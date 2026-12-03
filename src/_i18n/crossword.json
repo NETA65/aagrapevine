@@ -1,0 +1,205 @@
+{
+  "crossword.title": { "en": "Grapevine & La Viña Crossword", "es": "Crucigrama de La Viña y Grapevine" },
+  "crossword.meta_desc": {
+    "en": "Make a crossword about Grapevine, La Viña, the books and our history — easy with a word bank or hard without one — and print it or save it as a PDF.",
+    "es": "Haz un crucigrama sobre La Viña, Grapevine, los libros y nuestra historia —fácil con banco de palabras o difícil sin él— e imprímelo o guárdalo como PDF."
+  },
+  "crossword.eyebrow": { "en": "Games · Crossword", "es": "Juegos · Crucigrama" },
+  "crossword.hero_sub": {
+    "en": "Clues about Grapevine, La Viña, the books and our history for a home group, a district, an assembly, a workshop or our table. Every sheet can be different, with an answer key.",
+    "es": "Pistas sobre La Viña, Grapevine, los libros y nuestra historia para el grupo base, el distrito, una asamblea, un taller o nuestra mesa. Cada hoja puede ser diferente, con sus respuestas."
+  },
+  "crossword.hero_tips": { "en": "Tips for using it", "es": "Consejos para usarlo" },
+  "crossword.builder_eyebrow": { "en": "Make your crossword", "es": "Haz tu crucigrama" },
+  "crossword.builder_title": { "en": "Choose, look, print", "es": "Elige, revisa, imprime" },
+  "crossword.builder_sub": {
+    "en": "Pick the difficulty and the clues; the sheet beside the settings is what prints. Everything fits on one page.",
+    "es": "Elige la dificultad y las pistas; la hoja junto a la configuración es lo que se imprime. Todo cabe en una página."
+  },
+  "crossword.sample": { "en": "A sample crossword", "es": "Un crucigrama de muestra" },
+  "crossword.nojs_short": {
+    "en": "The sample sheet is not available right now: there are not enough clues.",
+    "es": "La hoja de muestra no está disponible por ahora: no hay suficientes pistas."
+  },
+  "crossword.g_puzzle": { "en": "Your puzzle", "es": "Tu crucigrama" },
+  "crossword.g_clues": { "en": "Clues", "es": "Pistas" },
+  "crossword.g_sheets": { "en": "Sheets and paper", "es": "Hojas y papel" },
+  "crossword.level_easy": {
+    "en": "About 10 well-known answers, with a word bank and the number of letters after each clue.",
+    "es": "Unas 10 respuestas conocidas, con banco de palabras y el número de letras después de cada pista."
+  },
+  "crossword.level_medium": {
+    "en": "About 15 answers, the number of letters after each clue, no word bank.",
+    "es": "Unas 15 respuestas, el número de letras después de cada pista, sin banco de palabras."
+  },
+  "crossword.level_hard": {
+    "en": "About 22 answers from every level: no word bank and no number of letters.",
+    "es": "Unas 22 respuestas de todos los niveles: sin banco de palabras y sin número de letras."
+  },
+  "crossword.level_custom": {
+    "en": "You choose how many words, which levels and what helps to print.",
+    "es": "Tú eliges cuántas palabras, qué niveles y qué ayudas imprimir."
+  },
+  "crossword.f_count": { "en": "How many words", "es": "Cuántas palabras" },
+  "crossword.f_count_less": { "en": "One word less", "es": "Una palabra menos" },
+  "crossword.f_count_more": { "en": "One word more", "es": "Una palabra más" },
+  "crossword.f_levels": { "en": "Which clues", "es": "Qué pistas" },
+  "crossword.f_levels_help": {
+    "en": "Level 1 is what most members know; level 3 is for those who know Grapevine and La Viña well.",
+    "es": "El nivel 1 es lo que sabe la mayoría de los miembros; el nivel 3 es para quienes conocen bien La Viña y Grapevine."
+  },
+  "crossword.lv_1": { "en": "Level 1 · well known", "es": "Nivel 1 · conocidas" },
+  "crossword.lv_2": { "en": "Level 2 · some know", "es": "Nivel 2 · algo conocidas" },
+  "crossword.lv_3": { "en": "Level 3 · hard", "es": "Nivel 3 · difíciles" },
+  "crossword.f_bank": { "en": "A word bank with every answer", "es": "Un banco de palabras con todas las respuestas" },
+  "crossword.f_lengths": { "en": "The number of letters after each clue: (8), (4,2,3)", "es": "El número de letras después de cada pista: (8), (4,2,3)" },
+  "crossword.f_first": { "en": "The first letter of every answer in its square", "es": "La primera letra de cada respuesta en su casilla" },
+  "crossword.f_reveal": { "en": "More letters printed in the grid", "es": "Más letras impresas en la cuadrícula" },
+  "crossword.f_reveal_less": { "en": "One letter less", "es": "Una letra menos" },
+  "crossword.f_reveal_more": { "en": "One letter more", "es": "Una letra más" },
+  "crossword.f_reveal_help": {
+    "en": "Picked at random on each sheet (never every letter of an answer).",
+    "es": "Se eligen al azar en cada hoja (nunca todas las letras de una respuesta)."
+  },
+  "crossword.themes_help": {
+    "en": "The number on each topic is how many clues it has in the sheet's language at this difficulty.",
+    "es": "El número de cada tema es cuántas pistas tiene en el idioma de la hoja con esta dificultad."
+  },
+  "crossword.theme.grapevine": { "en": "Grapevine", "es": "Grapevine" },
+  "crossword.theme.lavina": { "en": "La Viña", "es": "La Viña" },
+  "crossword.theme.books": { "en": "The books", "es": "Los libros" },
+  "crossword.theme.history": { "en": "Our history", "es": "Nuestra historia" },
+  "crossword.theme.service": { "en": "Service and GVRs", "es": "Servicio y RLV" },
+  "crossword.theme.steps": { "en": "The Steps", "es": "Los Pasos" },
+  "crossword.theme.traditions": { "en": "The Traditions", "es": "Las Tradiciones" },
+  "crossword.theme.concepts": { "en": "The Concepts", "es": "Los Conceptos" },
+  "crossword.theme.fun": { "en": "Just for fun", "es": "Por diversión" },
+  "crossword.f_mine": { "en": "Your own clues", "es": "Tus propias pistas" },
+  "crossword.f_mine_help": {
+    "en": "One a line: the answer, a | and the clue. Write them in the sheet's language: they go first on every sheet, as you typed them.",
+    "es": "Una por línea: la respuesta, una | y la pista. Escríbelas en el idioma de la hoja: van primero en cada hoja, tal como las escribes."
+  },
+  "crossword.f_mine_ph": {
+    "en": "SPONSOR | Someone who helps a newcomer through the Steps",
+    "es": "PADRINO | Quien ayuda a un recién llegado con los Pasos"
+  },
+  "crossword.f_only": { "en": "Only my clues", "es": "Solo mis pistas" },
+  "crossword.f_only_help": { "en": "Type a clue above to use only your own.", "es": "Escribe una pista arriba para usar solo las tuyas." },
+  "crossword.f_anon": {
+    "en": "First names only in your clues — and only with the person's OK.",
+    "es": "Solo nombres de pila en tus pistas, y solo si la persona está de acuerdo."
+  },
+  "crossword.tips_eyebrow": { "en": "At the table", "es": "En la mesa" },
+  "crossword.tips_title": { "en": "Tips for a crossword", "es": "Consejos para un crucigrama" },
+  "crossword.tips_sub": {
+    "en": "A crossword is a quiet way to learn about our magazines while people arrive.",
+    "es": "Un crucigrama es una manera tranquila de conocer nuestras revistas mientras llega la gente."
+  },
+  "crossword.tip1_t": { "en": "Start easy", "es": "Empieza fácil" },
+  "crossword.tip1": {
+    "en": "Easy has a word bank: a newcomer can finish it. Keep Hard for a workshop or a GVR / RLV meeting.",
+    "es": "Fácil trae banco de palabras: un recién llegado lo puede terminar. Deja Difícil para un taller o una reunión de RLV y GVR."
+  },
+  "crossword.tip2_t": { "en": "Every sheet different", "es": "Cada hoja diferente" },
+  "crossword.tip2": {
+    "en": "Print a different puzzle for each table, or the same one for everybody — the answer key comes at the end.",
+    "es": "Imprime un crucigrama diferente para cada mesa, o el mismo para todos: las respuestas van al final."
+  },
+  "crossword.tip3_t": { "en": "Your own clues", "es": "Tus propias pistas" },
+  "crossword.tip3": {
+    "en": "Add clues about your district, your assembly or your group's history; turn on “Only my clues” for a puzzle of your own.",
+    "es": "Agrega pistas sobre tu distrito, tu asamblea o la historia de tu grupo; activa «Solo mis pistas» para un crucigrama propio."
+  },
+  "crossword.tip4_t": { "en": "Then talk about it", "es": "Luego conversen" },
+  "crossword.tip4": {
+    "en": "Go over the answers together: each one is a chance to show the magazines, the app and the books.",
+    "es": "Revisen juntos las respuestas: cada una es una oportunidad para mostrar las revistas, la app y los libros."
+  },
+  "crossword.next_title": { "en": "More for your group", "es": "Más para tu grupo" },
+  "crossword.next_sub": {
+    "en": "Other games to print, the books behind the clues, and a story of your own.",
+    "es": "Otros juegos para imprimir, los libros detrás de las pistas y una historia tuya."
+  },
+  "search.kw.crossword": {
+    "en": "crossword puzzle clues across down word bank answer key print pdf game grapevine la vina quiz",
+    "es": "crucigrama pasatiempo pistas horizontales verticales banco de palabras respuestas imprimir pdf juego la viña grapevine"
+  },
+
+  "crossword.ui.pool_line": { "en": "{n} clues to choose from", "es": "{n} pistas para elegir" },
+  "crossword.ui.pool_one": { "en": "1 clue to choose from", "es": "1 pista para elegir" },
+  "crossword.ui.mine_count": { "en": "{n} clues read", "es": "{n} pistas leídas" },
+  "crossword.ui.mine_one": { "en": "1 clue read", "es": "1 pista leída" },
+  "crossword.ui.mine_pipe": { "en": "Line {n}: put a | between the answer and the clue.", "es": "Línea {n}: pon una | entre la respuesta y la pista." },
+  "crossword.ui.mine_answer": { "en": "Line {n}: an answer has 3 to 15 letters.", "es": "Línea {n}: una respuesta tiene de 3 a 15 letras." },
+  "crossword.ui.mine_clue": {
+    "en": "Line {n}: the clue is missing or longer than 160 characters.",
+    "es": "Línea {n}: falta la pista o tiene más de 160 caracteres."
+  },
+  "crossword.ui.mine_twice": { "en": "Line {n}: this answer is already in a line above.", "es": "Línea {n}: esta respuesta ya está en una línea anterior." },
+  "crossword.ui.mine_many": { "en": "Only the first 60 clues are used.", "es": "Solo se usan las primeras 60 pistas." },
+  "crossword.ui.short_title": { "en": "Not enough clues", "es": "No hay suficientes pistas" },
+  "crossword.ui.short_text": {
+    "en": "A crossword needs at least {need} answers. Turn on more topics or levels, or type your own clues.",
+    "es": "Un crucigrama necesita al menos {need} respuestas. Activa más temas o niveles, o escribe tus propias pistas."
+  },
+  "crossword.ui.short_only": {
+    "en": "A crossword needs at least {need} answers. Type at least {need} clues, or turn off “Only my clues”.",
+    "es": "Un crucigrama necesita al menos {need} respuestas. Escribe al menos {need} pistas o desactiva «Solo mis pistas»."
+  },
+  "crossword.ui.large_level": {
+    "en": "Large print: about {n} answers, so the bigger squares and clues fit on one page.",
+    "es": "Letra grande: unas {n} respuestas, para que las casillas y las pistas más grandes quepan en una página."
+  },
+  "crossword.ui.large_custom": {
+    "en": "Large print: {n} of the {asked} words (60 %), so the bigger squares and clues fit on one page.",
+    "es": "Letra grande: {n} de las {asked} palabras (60 %), para que las casillas y las pistas más grandes quepan en una página."
+  },
+  "crossword.ui.note_pool": {
+    "en": "Only {n} clues match these settings, so the puzzles have fewer words than {want}. Turn on more topics or levels.",
+    "es": "Solo {n} pistas coinciden con esta configuración, así que los crucigramas tienen menos de {want} palabras. Activa más temas o niveles."
+  },
+  "crossword.ui.note_join": {
+    "en": "Sheet {sheet}: {n} of the {want} words could join the grid.",
+    "es": "Hoja {sheet}: {n} de las {want} palabras cupieron en la cuadrícula."
+  },
+  "crossword.ui.note_cut": {
+    "en": "Sheet {sheet} has {n} words instead of {want}, so that everything fits on one page in letters of {pt} pt or more.",
+    "es": "La hoja {sheet} tiene {n} palabras en vez de {want}, para que todo quepa en una página con letras de {pt} pt o más."
+  },
+  "crossword.ui.room": { "en": "For more room: {ways}.", "es": "Para tener más espacio: {ways}." },
+  "crossword.ui.room_fewer": { "en": "fewer words", "es": "menos palabras" },
+  "crossword.ui.room_landscape": { "en": "landscape", "es": "horizontal" },
+  "crossword.ui.room_large": { "en": "Large print off", "es": "sin letra grande" },
+  "crossword.ui.room_or": { "en": "or", "es": "o" },
+  "crossword.ui.note_missing": {
+    "en": "Left out of sheet {sheet} (no place to cross the other words): {words}.",
+    "es": "Fuera de la hoja {sheet} (sin lugar para cruzarse con las demás palabras): {words}."
+  },
+  "crossword.ui.note_over": {
+    "en": "Sheet {sheet} has room for {want} words, so these clues of yours are not on it: {words}.",
+    "es": "La hoja {sheet} tiene lugar para {want} palabras, así que estas pistas tuyas no están en ella: {words}."
+  },
+  "crossword.ui.over_custom": { "en": "Custom takes up to 30 words.", "es": "Personalizado admite hasta 30 palabras." },
+  "crossword.ui.over_large": { "en": "Large print takes fewer words.", "es": "Letra grande usa menos palabras." },
+  "crossword.ui.over_count": { "en": "Choose more under “How many words”.", "es": "Elige más en «Cuántas palabras»." },
+  "crossword.ui.note_keys": {
+    "en": "The answer keys come after the puzzles.",
+    "es": "Las respuestas van después de los crucigramas."
+  },
+  "crossword.ui.preview_sheet": { "en": "Preview of sheet {n} of {total}", "es": "Vista previa de la hoja {n} de {total}" },
+  "crossword.ui.preview_key": { "en": "Preview of the answers to sheet {n}", "es": "Vista previa de las respuestas de la hoja {n}" },
+  "crossword.ui.grid_label": { "en": "Crossword grid, {cols} squares across and {rows} down", "es": "Cuadrícula del crucigrama, {cols} casillas de ancho y {rows} de alto" },
+
+  "crossword.sheet.title": { "en": "Grapevine & La Viña Crossword", "es": "Crucigrama de La Viña y Grapevine" },
+  "crossword.sheet.intro": {
+    "en": "Write the answer to each clue in the squares, one letter a square.",
+    "es": "Escribe la respuesta de cada pista en las casillas, una letra por casilla."
+  },
+  "crossword.sheet.intro_bank": {
+    "en": "Write the answer to each clue in the squares, one letter a square. Every answer is in the word bank.",
+    "es": "Escribe la respuesta de cada pista en las casillas, una letra por casilla. Todas las respuestas están en el banco de palabras."
+  },
+  "crossword.sheet.across": { "en": "Across", "es": "Horizontales" },
+  "crossword.sheet.down": { "en": "Down", "es": "Verticales" },
+  "crossword.sheet.bank": { "en": "Word bank", "es": "Banco de palabras" }
+}

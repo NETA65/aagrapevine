@@ -1,0 +1,5 @@
+id,on,theme,level,answer_en,clue_en,answer_es,clue_es,source,notes
+first,,lavina,1,La Viña,A clue,La Viña,Una pista,,
+again,,lavina,1,Lavina,Another clue,,,,
+again-es,,lavina,1,,,Laviña,Otra pista,,
+off-twice,no,lavina,1,La Vina,Off: not counted,,,,

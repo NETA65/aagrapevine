@@ -1,0 +1,136 @@
+---
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}games/index.html"
+layout: layouts/base.njk
+pageKey: games
+titleKey: nav.games
+descKey: games.meta_desc
+bodyClass: gm-hub-page
+pageStyles: ["/assets/css/games.css"]
+ldType: CollectionPage
+---
+{#- /games/ — GAMES (Committee › Games, round 40; /es/games/ in Spanish). The hub of the committee's games for a home
+    group, a district, an assembly, a workshop or our table: the ones to print, the ones to play on a screen at the
+    event, tips for a game the AA way, and where to write.
+    Flow (docs: ui.njk): hero (the page's one line; two buttons down to the two groups) → the committee sub-nav
+    (page-overlap, Games the current tab, as on every Committee page: committeeNav, eleventy/filters/committee.js — a
+    game's own page has none) → "Printable games" (#print: Bingo, Word Search, Crossword, Missing Titles) → "At the
+    event" (#event: the Prize Wheel, the Raffle number picker) → tips (#tips) → "Questions?" (#ask: the committee's
+    e-mail). No page nav (four short sections).
+    Only what is built: a group's section (and its hero button) shows when one of its games does, the hero's line says
+    "play them on a screen" only with an "At the event" game, and a tip that names a game (4: the raffle; 6: the Prize
+    Wheel and the raffle) only when that game's page is there (games.slugs).
+    The games: src/_data/games.js (`games`: one entry a game — slug, icon, its words' key, kinds, group), each shown
+    only when its page file src/pages/games-<slug>.njk exists, so a game's page is all it takes to list it here (and
+    nothing links to a page that is not built). A card: the icon, the name, what it is (games.list.<key>.name / .text),
+    the "Print" / "On screen" chips (words and an icon: never colour alone — labels, not buttons), the one button to
+    the game. Words: src/_i18n/games.json (games.*); the look: src/assets/css/areas/games.css (gm-*: the cards, the
+    chips, the tips), linked through /assets/css/games.css. Every game page under it has pageKey "games" too: the menu
+    marks Committee › Games there and the breadcrumb search engines read is Home › Games › <game> (base.njk).
+    Nothing here needs a script of its own (the sub-nav's: app.js, on every page). The owner's guide: how-to/games.md. -#}
+{% import "macros/ui.njk" as ui with context %}
+{%- set tones = { bingo: "bg-grape-soft text-grape", word_search: "bg-gv-soft text-gv", crossword: "bg-lv-soft text-lv",
+  missing_titles: "bg-vine-soft text-vine", prize_wheel: "bg-grape-soft text-grape", raffle: "bg-gv-soft text-gv" } -%}
+
+{#- One game's card: its icon, its name (the card's heading), what it is, how it is used, the way in. -#}
+{% macro gameCard(g, lang) %}
+{%- set k = "games.list." + g.key -%}
+<li class="card gm-game" data-game="{{ g.slug }}">
+  <div class="gm-game-head">
+    <span class="gm-game-ic {{ tones[g.key] or 'bg-gv-soft text-gv' }}" aria-hidden="true">{% icon g.icon, "size-6" %}</span>
+    <div class="gm-game-t">
+      <h3 class="gm-game-name" id="gm-{{ g.slug }}-name">{{ (k + ".name") | t(lang) }}</h3>
+      <p class="gm-game-text">{{ (k + ".text") | t(lang) }}</p>
+    </div>
+  </div>
+  <ul class="gm-kinds" role="list" aria-label="{{ 'games.kinds_label' | t(lang) }}">
+    {%- for kind in g.kinds %}
+    {%- set kic = "printer" if kind == "print" else "monitor" %}
+    <li class="gm-kind is-{{ kind }}">{% icon kic, "size-4" %}<span>{{ ("games.kind_" + kind) | t(lang) }}</span></li>
+    {%- endfor %}
+  </ul>
+  <div class="gm-game-foot">
+    <a class="btn-primary" href="{{ g.url | lurl(lang) }}" aria-describedby="gm-{{ g.slug }}-name">{% icon g.icon, "size-4" %} {{ (k + ".cta") | t(lang) }} {% icon "arrow-right", "size-4" %}</a>
+  </div>
+</li>
+{% endmacro %}
+
+{%- set hasPrint = games.print | length -%}
+{%- set hasEvent = games.event | length -%}
+{% call ui.pageHero(lang, "nav.games" | t(lang), ("games.hero_sub" if hasEvent else "games.hero_sub_print") | t(lang), "dices", "games.eyebrow" | t(lang)) %}
+  {%- if hasPrint or hasEvent %}
+  <div class="hero-actions">
+    {%- if hasPrint %}<a class="btn-light" href="#print">{% icon "printer", "size-4" %} {{ "games.hero_print" | t(lang) }}</a>{% endif %}
+    {%- if hasEvent %}<a class="{{ 'btn-on-dark' if hasPrint else 'btn-light' }}" href="#event">{% icon "monitor", "size-4" %} {{ "games.hero_event" | t(lang) }}</a>{% endif %}
+  </div>
+  {%- endif %}
+{% endcall %}
+
+{% committeeNav lang, "games", db %}
+
+{%- if hasPrint %}
+{#- ================= Printable games ================= -#}
+<section id="print" class="section container-page pt-10 sm:pt-12" aria-labelledby="print-title">
+  {{ ui.sectionHead("games.print_title" | t(lang), "games.print_sub" | t(lang), "", "", "printer", { eyebrow: "games.print_eyebrow" | t(lang), tone: "text-grape", id: "print-title", lang: lang }) }}
+  <ul class="gm-hub-grid" role="list">
+    {%- for g in games.print %}{{ gameCard(g, lang) }}{% endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{%- if hasEvent %}
+{#- ================= At the event ================= -#}
+<section id="event" class="section container-page{{ ' pt-0' if hasPrint else ' pt-10 sm:pt-12' }}" aria-labelledby="event-title">
+  {{ ui.sectionHead("games.event_title" | t(lang), "games.event_sub" | t(lang), "", "", "monitor", { eyebrow: "games.event_eyebrow" | t(lang), tone: "text-gv", id: "event-title", lang: lang }) }}
+  <ul class="gm-hub-grid" role="list">
+    {%- for g in games.event %}{{ gameCard(g, lang) }}{% endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{%- if not (hasPrint or hasEvent) %}
+<section class="section container-page pt-10 sm:pt-12">
+  <div class="panel-muted"><p class="leading-relaxed text-muted">{{ "games.none" | t(lang) }}</p></div>
+</section>
+{%- endif %}
+
+{#- ================= Tips ================= -#}
+<section id="tips" class="section section-band" aria-labelledby="tips-title">
+  <div class="container-page">
+    {{ ui.sectionHead("games.tips_title" | t(lang), "games.tips_sub" | t(lang), "", "", "lightbulb", { eyebrow: "games.tips_eyebrow" | t(lang), tone: "text-lv", id: "tips-title", lang: lang }) }}
+    {#- (n: the tip's words, games.tip<n>_t / games.tip<n>; show: false while a game the tip names has no page) -#}
+    {%- set tips = [
+      { n: 1, icon: "shield-check", tone: "bg-vine-soft text-vine", show: true },
+      { n: 2, icon: "gift", tone: "bg-grape-soft text-grape", show: true },
+      { n: 3, icon: "handshake", tone: "bg-gv-soft text-gv", show: true },
+      { n: 4, icon: "ticket", tone: "bg-lv-soft text-lv", show: "raffle" in games.slugs },
+      { n: 5, icon: "file-down", tone: "bg-grape-soft text-grape", show: true },
+      { n: 6, icon: "wifi-off", tone: "bg-gv-soft text-gv", show: ("prize-wheel" in games.slugs) and ("raffle" in games.slugs) }
+    ] %}
+    <ul class="gm-tips" role="list">
+      {%- for tip in tips %}{% if tip.show %}
+      <li class="card card-pad gm-tip" data-tip="{{ tip.n }}">
+        <span class="gm-tip-ic {{ tip.tone }}" aria-hidden="true">{% icon tip.icon, "size-5" %}</span>
+        <div class="gm-tip-t">
+          <h3 class="gm-tip-h">{{ ("games.tip" + tip.n + "_t") | t(lang) }}</h3>
+          <p class="gm-tip-text">{{ ("games.tip" + tip.n) | t(lang) }}</p>
+        </div>
+      </li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{#- ================= Questions? ================= -#}
+<section id="ask" class="section container-page" aria-labelledby="ask-title">
+  <div class="card card-pad gm-ask">
+    <div class="gm-ask-t">
+      <p class="eyebrow flex items-center gap-2 text-vine">{% icon "mail", "size-4 shrink-0" %}<span>{{ "games.ask_eyebrow" | t(lang) }}</span></p>
+      <h2 id="ask-title" class="h-card mt-2">{{ "games.ask_title" | t(lang) }}</h2>
+      <p class="mt-1 text-sm leading-relaxed text-muted">{{ "games.ask_text" | t(lang) }}{% if site.contact_email %} <a class="link" href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>{% endif %}</p>
+    </div>
+    {%- if site.contact_email %}
+    <a class="btn-secondary" href="mailto:{{ site.contact_email }}?subject={{ ('nav.games' | t(lang)) | urlencode }}">{% icon "mail", "size-4" %} {{ "games.ask_btn" | t(lang) }}</a>
+    {%- endif %}
+  </div>
+</section>

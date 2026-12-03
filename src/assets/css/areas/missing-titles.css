@@ -1,0 +1,117 @@
+/* =====================================================================
+   Area styles — Missing Titles (Títulos escondidos), /games/missing-titles/ (src/pages/games-missing-titles.njk; the
+   builder src/assets/js/missing-titles.js draws its pages from the page models of missing-titles-core.js). Owned by
+   the "missing-titles" area; class names start with mtl-. Linked through /assets/css/missing-titles.css, which
+   imports areas/games.css first: the builder frame (gm-layout, gm-group, gm-seg …), the white paper (.gm-sheet: its
+   head, name line, body and footer), the print container and its rules are that file's; this one draws what goes on
+   this game's paper:
+     · THE SHEET (data-kind "sheet", and its answer key "key-sheet") — the covers' grid (--cols columns of --cell
+       squares, --gap apart) with a number box on each (--box: blank on the puzzle, the list number on the key), the
+       Hard sheet's write-in lines under each cover (--below), the numbered list of titles in columns (--pt, the
+       number column --num);
+     · MEMORY CARDS ("memory-covers", "memory-titles") — square cards (--card, --pad inside) in a grid with dashed cut
+       lines (areas/games.css .gm-cut), a cover card (the art, --side; Hard: two lines under it) or a title card (the
+       title centred, --pt);
+     · SHOW CARDS ("show") — one or two big covers a page (--cover), each with its number and "Which book is this?";
+     · BIG LISTS ("list-show": the titles to choose from; "key-show": the answers) — a list in big print (--pt);
+     · THE CARDS' KEY ("key-cards") — small covers (--thumb, --tcols columns) with their titles, the decoys as an
+       empty dashed box.
+   Every size is the core's, in inches and points (the page model): the builder sets them as custom properties and
+   only ever makes them smaller (fitPage). Paper is white with dark ink in both themes (the --ink … tokens of
+   .gm-sheet); nothing printed under 7 pt; the ink saver (data-ink="bw") prints the covers in grey. Each text box
+   sets its own --lh (and --mb for a gap under it): the "Aa" panel's relaxed spacing is undone on paper through them
+   (areas/games.css).
+   ===================================================================== */
+
+/* ================= the page ================= */
+.mtl-none { max-width: 48rem; }
+/* the count's presets: a chip that does not fit the books is off (areas/games.css .gm-chips > .chip:disabled) */
+.mtl-presets { margin-bottom: 0.25rem; }
+
+/* ================= on paper: shared ================= */
+.mtl-sheet { --lh: 1.3; }
+.mtl-logo-svg { display: block; width: 100%; height: 100%; }
+.mtl-body { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+/* "Answer key" beside the title of an answer page */
+.mtl-key-tag { --lh: 1.2; flex: none; align-self: center; padding: 2pt 8pt; border-radius: 999px; background: var(--grape); color: #fff;
+  font-size: 9pt; font-weight: 700; line-height: var(--lh); white-space: nowrap; }
+.mtl-art { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2pt; background: var(--grape-soft);
+  outline: 0.5pt solid var(--hair); outline-offset: -0.5pt; }
+.gm-sheet[data-ink="bw"] .mtl-art { filter: grayscale(1); }
+/* the footer: the books' address (left) and the meta (right) on one line — as every game's sheet —, the credit on
+   the next */
+.mtl-books + .gm-sheet-meta { text-align: end; }
+.mtl-credit { flex: 1 1 100%; }
+
+/* ================= the sheet ================= */
+.mtl-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), var(--cell, 2in)); justify-content: center; gap: var(--gap, 0.14in);
+  margin: 0; padding: 0; list-style: none; flex: none; }
+.mtl-cover { display: flex; flex-direction: column; width: var(--cell, 2in); min-width: 0; }
+.mtl-art-box { position: relative; display: block; width: var(--cell, 2in); height: var(--cell, 2in); }
+/* the number box: blank on the puzzle (written in), the matching title's number on the key */
+.mtl-box { --lh: 1; position: absolute; top: 0.04in; left: 0.04in; display: grid; place-items: center; width: var(--box, 0.3in); height: var(--box, 0.3in);
+  border: 1pt solid var(--ink); border-radius: 2pt; background: #fff; color: var(--grape); font-size: calc(var(--box, 0.3in) * 0.52);
+  font-weight: 700; line-height: var(--lh); font-variant-numeric: tabular-nums; }
+/* Hard: the lines to write a title on (the key: the title over them) */
+.mtl-write { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: var(--below, 0.36in); }
+.mtl-line { flex: none; height: 0.3in; border-bottom: 0.75pt solid var(--ink); }
+.mtl-ans { --lh: 1.2; position: absolute; inset: 0 0 0.04in; overflow: hidden; color: var(--grape); font-size: var(--pt, 9pt); font-weight: 700;
+  line-height: var(--lh); text-align: center; overflow-wrap: anywhere; }
+/* the list of titles, in columns (down, then across), under the covers */
+.mtl-list { flex: none; margin-top: 0.16in; font-size: var(--pt, 10pt); }
+.mtl-list-h { --lh: 1.2; height: 0.22in; font-size: 10pt; font-weight: 700; line-height: var(--lh); color: var(--grape); }
+.mtl-cols { display: flex; gap: 0.22in; }
+.mtl-col { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.mtl-entry { --lh: 1.2; --mb: 0.02in; display: flex; gap: 0.04in; margin-bottom: var(--mb); line-height: var(--lh); color: var(--ink); }
+.mtl-num { flex: none; width: var(--num, 0.3in); font-weight: 700; text-align: end; color: var(--grape); font-variant-numeric: tabular-nums; }
+.mtl-t { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* ================= memory cards ================= */
+.mtl-mhead { flex: none; padding-bottom: 0.06in; border-bottom: 1.5pt solid var(--vine); }
+.mtl-mtitle { --lh: 1.2; font-family: var(--font-display); font-size: 12pt; font-weight: 600; line-height: var(--lh); color: var(--ink); }
+.mtl-mintro { --lh: 1.25; margin-top: 0.03in; font-size: 8pt; line-height: var(--lh); color: var(--muted); }
+.mtl-memory .mtl-body { margin-top: 0.12in; }
+.mtl-cards { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 3), var(--card, 2.4in)); grid-auto-rows: var(--card, 2.4in);
+  width: calc(var(--cols, 3) * var(--card, 2.4in)); margin: 0 auto; flex: none; }
+.mtl-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.04in;
+  padding: var(--pad, 0.14in); overflow: hidden; }
+.mtl-card[data-type="cover"] .mtl-art { flex: none; width: var(--side, 2in); height: var(--side, 2in); }
+.mtl-card .mtl-write { flex: none; width: 100%; height: 0.52in; }
+.mtl-card .mtl-line { height: 0.26in; }
+/* a title card: the title in the middle (its size fitted: --pt), the grapes small under it */
+.mtl-ctitle { --lh: 1.2; display: flex; align-items: center; justify-content: center; width: calc(var(--card, 2.4in) - 2 * var(--pad, 0.14in) - 0.08in);
+  height: calc(var(--card, 2.4in) - 2 * var(--pad, 0.14in) - 0.36in); overflow: hidden; font-family: var(--font-display); font-size: var(--pt, 14pt);
+  font-weight: 600; line-height: var(--lh); text-align: center; color: var(--ink); overflow-wrap: anywhere; }
+.mtl-cmark { position: absolute; bottom: var(--pad, 0.14in); left: 50%; width: 0.22in; height: 0.22in; transform: translateX(-50%); color: var(--grape); }
+.mtl-cmark > svg { display: block; width: 100%; height: 100%; }
+.mtl-cuts { position: absolute; inset: 0; pointer-events: none; }
+
+/* ================= show cards ================= */
+.mtl-shows { display: flex; flex-direction: column; align-items: center; justify-content: space-around; gap: 0.3in; }
+.mtl-showp[data-side="1"] .mtl-shows { flex-direction: row; align-items: flex-start; }
+.mtl-scard { display: flex; flex-direction: column; align-items: center; gap: 0.1in; min-width: 0; }
+.mtl-scard .mtl-art { flex: none; width: var(--cover, 5in); height: var(--cover, 5in); border-radius: 4pt; }
+.mtl-shead { display: flex; align-items: center; justify-content: center; gap: 0.14in; height: 0.72in; }
+.mtl-badge { --lh: 1; display: grid; place-items: center; flex: none; width: 0.62in; height: 0.62in; border-radius: 999px; background: var(--grape); color: #fff;
+  font-size: 24pt; font-weight: 700; line-height: var(--lh); font-variant-numeric: tabular-nums; }
+.mtl-q { --lh: 1.15; font-family: var(--font-display); font-size: 24pt; font-weight: 600; line-height: var(--lh); color: var(--ink); }
+.mtl-showp[data-per="2"] .mtl-shead { height: 0.4in; gap: 0.1in; }
+.mtl-showp[data-per="2"] .mtl-badge { width: 0.4in; height: 0.4in; font-size: 16pt; }
+.mtl-showp[data-per="2"] .mtl-q { font-size: 16pt; }
+
+/* ================= big lists: the titles to choose from, the show cards' answers ================= */
+.mtl-big { flex: none; font-size: var(--pt, 14pt); }
+.mtl-big-h { --lh: 1.2; height: 0.4in; font-family: var(--font-display); font-size: 16pt; font-weight: 600; line-height: var(--lh); color: var(--grape); }
+.mtl-big .mtl-cols { gap: 0.22in; }
+.mtl-big .mtl-entry { --lh: 1.25; --mb: 0.06in; }
+.mtl-bigp .mtl-num { color: var(--grape); }
+
+/* ================= the memory cards' key ================= */
+.mtl-thumbs { display: grid; grid-template-columns: repeat(var(--tcols, 5), var(--thumb, 1.2in)); justify-content: space-between; row-gap: 0.14in;
+  margin: 0; padding: 0; list-style: none; }
+.mtl-thumb { display: flex; flex-direction: column; gap: 0.06in; width: var(--thumb, 1.2in); min-width: 0; }
+.mtl-thumb .mtl-art { flex: none; width: var(--thumb, 1.2in); height: var(--thumb, 1.2in); }
+.mtl-nocover { --lh: 1.2; display: grid; place-items: center; flex: none; width: var(--thumb, 1.2in); height: var(--thumb, 1.2in); border: 0.75pt dashed var(--line);
+  border-radius: 2pt; font-size: 7.5pt; line-height: var(--lh); color: var(--muted); }
+.mtl-cap { --lh: 1.2; font-size: 7.5pt; line-height: var(--lh); color: var(--ink); overflow-wrap: anywhere; }
+.mtl-cap-n { font-weight: 700; color: var(--grape); }

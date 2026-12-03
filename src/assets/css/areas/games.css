@@ -1,0 +1,284 @@
+/* =====================================================================
+   Area styles — the Games section (Committee › Games): the hub /games/ (src/pages/games.njk) and the BUILDER FRAME
+   every new game's page shares (Word Search, Crossword, Missing Titles, the Prize Wheel, the Raffle number picker;
+   Bingo, /games/bingo/, keeps its own: areas/bingo.css). Owned by the "games" area; class names start with gm-.
+   The hub links /assets/css/games.css (this file alone); a game's own entry stylesheet imports this file THEN its
+   own area file (src/assets/css/<game>.css: @reference "./main.css"; @import "./areas/games.css"; @import
+   "./areas/<game>.css";), so each game page links ONE stylesheet (tests/test_page_weight.py AREA_INCLUDES says which
+   entry carries this area). Five parts:
+     · THE HUB — the game cards (icon, name, what it is, the "Print" / "On screen" chips, the button), the tips.
+     · THE BUILDER — the settings column (option groups as fieldsets, chips, segmented controls, switches, steppers,
+       the game code) and the preview column beside it, sticky from 1024px (one column below, and up to 1536px at
+       130 % and 150 % text, with "Go to the preview" links: .gm-jump); the action bar (Print / Save as PDF, Copy a
+       link, New code, Start over, its question), the notes. The site's tokens (var(--c-*)): light, dark and high
+       contrast work.
+     · THE PAPER — a sheet: always white with dark ink, whatever the screen theme (fixed colours: the sheet is what
+       prints), drawn in inches (--pw × --ph, the page; --m, the margin, as its padding) and scaled to the preview
+       column by the script (games-ui.js fitPaper: transform + the stage's height). A game draws inside .gm-sheet;
+       nothing on paper under 7 pt (GVGames.MIN_PT — each game's own rules keep to it). Relaxed spacing (main.css's
+       !important spacing for reading) is undone inside a sheet: a sheet is printed paper.
+     · PRINTING — html[data-print] (games-ui.js print / watchPrint: the game's name) shows only the page's .gm-print
+       container (a child of <main>), one .gm-sheet a page (break-after), at the paper's size from the @page rule the
+       script adds while printing (no unnamed @page here: every page of the site would print with it). Without
+       JavaScript a page with a no-JS sample (.gm-sample) prints that sample alone.
+     · WITHOUT JAVASCRIPT — the builder's notices (.gm-nojs, .gm-alert) and the sample sheet's stage.
+   ===================================================================== */
+
+/* ================= THE HUB ================= */
+.gm-hub-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+@media (width >= 48rem) { .gm-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* (at 130 % text and more, two columns only once each keeps room for its words) */
+@media (48rem <= width < 80rem) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .gm-hub-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.gm-game { display: flex; flex-direction: column; gap: 0.875rem; min-width: 0; padding: 1.25rem; }
+@media (width >= 40rem) { .gm-game { padding: 1.5rem; } }
+.gm-game-head { display: flex; align-items: flex-start; gap: 0.875rem; min-width: 0; }
+.gm-game-ic { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.875rem; }
+.gm-game-ic > svg { width: 1.5rem; height: 1.5rem; }
+.gm-game-t { flex: 1 1 0; min-width: 0; }
+.gm-game-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.25; color: var(--c-ink); overflow-wrap: anywhere; }
+.gm-game-text { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.55; color: var(--c-muted); }
+/* "Print" / "On screen": what a game is for, said in words and an icon (never colour alone); labels, not buttons */
+.gm-kinds { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+.gm-kind { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 1.75rem; padding: 0.125rem 0.625rem; border-radius: 999px;
+  border: 1px solid var(--c-line); background: var(--c-surface-2); font-size: 0.8125rem; font-weight: 600; line-height: 1.3; color: var(--c-ink); }
+.gm-kind > svg { width: 1rem; height: 1rem; flex: none; }
+.gm-kind.is-print > svg { color: var(--c-grape); }
+.gm-kind.is-screen > svg { color: var(--c-gv); }
+.gm-game-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-top: 0.25rem; }
+/* the tips: an icon tile beside each tip's words */
+.gm-tips { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+@media (width >= 48rem) { .gm-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width >= 80rem) { .gm-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.gm-tip { display: flex; align-items: flex-start; gap: 0.875rem; min-width: 0; }
+.gm-tip-ic { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; }
+.gm-tip-ic > svg { width: 1.25rem; height: 1.25rem; }
+.gm-tip-t { flex: 1 1 0; min-width: 0; }
+.gm-tip-h { font-weight: 700; line-height: 1.35; color: var(--c-ink); }
+.gm-tip-text { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.55; color: var(--c-muted); }
+.gm-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.gm-ask-t { flex: 1 1 18rem; min-width: 0; }
+/* larger text and relaxed spacing (the "Aa" panel): a card's name and a tip's words keep at least ~7 characters' room
+   beside their icon, else they go under it — as main.css does for a text column beside an icon (a 320px phone at 150 %
+   with relaxed spacing broke "Guárdalo", "Pregunta" and "pequeños" in two) */
+:root:where(.gv-prefs):is([data-text="130"], [data-text="150"], [data-spacing="relaxed"]) :is(.gm-game-head, .gm-tip) { flex-wrap: wrap; }
+:root:where(.gv-prefs):is([data-text="130"], [data-text="150"], [data-spacing="relaxed"]) :is(.gm-game-t, .gm-tip-t) {
+  flex: 1 1 0%; min-width: min(100%, var(--text-col-min, 7em)); }
+/* …and a button's words keep the button's whole width: its icon goes above them when both do not fit on one line (a
+   hub card's button, a builder's actions), and on a small phone a hub card's button leaves its trailing arrow out (only
+   when it has a leading icon too): a 320px phone at 150 % or with relaxed spacing broke "portadas", "crucigrama",
+   "configuración" and "números" ("Sacar números") in two between the icons — one rule for every game's card (round 40:
+   the Crossword, Missing Titles and Raffle work each found it) */
+:root:where(.gv-prefs):is([data-text="130"], [data-text="150"], [data-spacing="relaxed"]) :is(.gm-game-foot > .btn-primary, .gm-actions > .btn-sm) {
+  flex-wrap: wrap; }
+@media (width < 30rem) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .gm-game-foot > .btn-primary > svg:last-child:not(:first-child) { display: none; }
+}
+
+/* ================= THE BUILDER ================= */
+.gm-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+@media (width >= 64rem) {
+  .gm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; }
+}
+@media (64rem <= width < 96rem) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .gm-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.gm-settings { display: grid; gap: 1rem; min-width: 0; }
+/* a fieldset is as wide as its content by default (min-inline-size: min-content): never wider than the column */
+.gm-group { min-width: 0; margin: 0; padding: 1.125rem 1.125rem 1.25rem; }
+@media (width >= 40rem) { .gm-group { padding: 1.375rem 1.5rem 1.5rem; } }
+/* the legend as a heading inside the card (floated: never on the card's top border) */
+.gm-legend { float: left; width: 100%; display: flex; align-items: center; gap: 0.625rem; margin: 0 0 1rem; padding: 0;
+  font-family: var(--font-display); font-size: 1.1875rem; font-weight: 600; line-height: 1.25; color: var(--c-ink); }
+.gm-legend > .step-num { background: var(--c-grape); }
+.gm-fields { clear: both; display: grid; gap: 1rem; min-width: 0; }
+.gm-field-row { min-width: 0; }
+@media (width >= 30rem) { .gm-field-half { max-width: 16rem; } }
+.gm-label { display: block; margin-bottom: 0.375rem; font-size: 0.875rem; font-weight: 600; color: var(--c-ink); }
+.gm-help { margin-top: 0.375rem; font-size: 0.8125rem; line-height: 1.45; color: var(--c-muted); }
+.gm-help.is-err, .gm-help .is-err { color: var(--c-danger); font-weight: 600; }
+.gm-help.is-ok { color: var(--c-vine); font-weight: 600; }
+/* chips: a row of toggles (aria-pressed) or of one-of choices */
+.gm-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; }
+.gm-chips > .chip:disabled { opacity: 0.45; cursor: not-allowed; }
+/* a stepper's − / + and the pager's ‹ / › at their limit: aria-disabled (never disabled — the keyboard's focus stays
+   on them, review of round 40), the click does nothing there; the icon fades, never the button, so its focus ring
+   keeps its strength (tests/test_r39_a11y.py DisabledFocus) */
+:is(.gm-step, .gm-pg)[aria-disabled="true"] { cursor: not-allowed; }
+:is(.gm-step, .gm-pg)[aria-disabled="true"] > * { opacity: 0.4; }
+/* "Show the answers" over the preview (every game's: a ghost button that stays pressed while the key shows) */
+.gm-key-btn[aria-pressed="true"] { color: var(--c-grape); background: var(--c-grape-soft); box-shadow: inset 0 0 0 1px var(--c-grape); }
+@media (forced-colors: active) { .gm-key-btn[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+.gm-chips > .chip:disabled:hover { border-color: var(--c-line); color: var(--c-muted); }
+.gm-chip-num { min-width: 2.75rem; justify-content: center; font-variant-numeric: tabular-nums; }
+.gm-chip-n { display: inline-grid; place-items: center; min-width: 1.5rem; padding: 0 0.375rem; border-radius: 999px;
+  background: var(--c-surface-2); color: var(--c-muted); font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] > .gm-chip-n { background: rgb(0 0 0 / 0.2); color: inherit; }
+/* a segmented control (exactly one of a few: "2 · 4 · 8", "Easy · Medium · Hard"): buttons with aria-pressed in one
+   rounded bar; it wraps onto two lines rather than scroll sideways (a 320px phone at 150 % text) */
+.gm-seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; padding: 0.25rem; gap: 0.25rem; border: 1px solid var(--c-line);
+  border-radius: 1.25rem; background: var(--c-surface-2); }
+.gm-seg > button { flex: 1 0 auto; min-height: 2.25rem; min-width: 2.75rem; padding: 0.25rem 0.875rem; border: 0; border-radius: 999px;
+  background: transparent; color: var(--c-muted); font-size: 0.875rem; font-weight: 600; line-height: 1.25; cursor: pointer;
+  font-variant-numeric: tabular-nums; }
+@media (width < 40rem), (pointer: coarse) { .gm-seg > button { min-height: 2.75rem; } }
+.gm-seg > button:hover { color: var(--c-ink); }
+.gm-seg > button[aria-pressed="true"] { background: var(--c-gv); color: #fff; }
+:root[data-theme="dark"] .gm-seg > button[aria-pressed="true"] { color: var(--c-paper); }
+/* (forced colours: the pressed one keeps a frame, not only a fill) */
+@media (forced-colors: active) { .gm-seg > button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+.gm-orient-ic { display: inline-block; flex-shrink: 0; border: 1.5px solid currentColor; border-radius: 2px; }
+.gm-orient-ic.is-portrait { width: 0.625rem; height: 0.8125rem; }
+.gm-orient-ic.is-landscape { width: 0.8125rem; height: 0.625rem; }
+.gm-switch-row { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; font-weight: 500; color: var(--c-ink); line-height: 1.35; }
+.gm-switch-row:has(input:disabled) { color: var(--c-faint); cursor: not-allowed; }
+.gm-indent { padding-inline-start: 3.5rem; }
+@media (width < 30rem) { .gm-indent { padding-inline-start: 0; } }
+.gm-textarea { min-height: 6.5rem; padding-block: 0.625rem; line-height: 1.45; resize: vertical; text-overflow: clip; }
+/* "How many": − [box] + (the box gives up width on a short row, down to 3.5rem; no little arrows of its own) */
+.gm-stepper { display: flex; align-items: center; gap: 0.5rem; max-width: 100%; }
+.gm-step { flex: none; min-width: 2.75rem; padding-inline: 0.5rem; }
+.gm-num { flex: 0 1 5.5rem; width: 5.5rem; min-width: 3.5rem; padding-inline: 0.5rem; text-align: center; text-overflow: clip;
+  font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+.gm-num::-webkit-inner-spin-button, .gm-num::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
+.gm-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.gm-code { width: 9.5rem; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.gm-count { font-size: 0.9375rem; font-weight: 600; color: var(--c-vine); }
+.gm-count.is-short { color: var(--c-danger); }
+.gm-anon-note { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.8125rem; line-height: 1.45; color: var(--c-muted); }
+.gm-anon-note > svg { margin-top: 0.125rem; }
+/* the way down to the preview: only where the builder is one column (under 1024px, and up to 1536px at 130 % and
+   150 % text: .gm-layout above) */
+.gm-jump { margin: 0; }
+@media (width >= 64rem) { .gm-jump, .gm-onecol { display: none; } }
+@media (64rem <= width < 96rem) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) :is(.gm-jump, .gm-onecol) { display: block; }
+}
+
+/* the preview column (sticky beside the settings: main.css sticky-aside) */
+.gm-aside { min-width: 0; }
+.gm-preview { padding: 1.125rem; }
+@media (width >= 40rem) { .gm-preview { padding: 1.25rem 1.5rem 1.5rem; } }
+.gm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.875rem; }
+.gm-print-btn { flex: 1 1 100%; }
+/* "Copy a link" when nothing could copy it: the address in a box to copy by hand */
+.gm-link-field { margin-top: 0.5rem; font-size: 0.8125rem; }
+/* "Start over?" asked in the page */
+.gm-confirm { margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.875rem; background: var(--c-surface);
+  border: 1px solid color-mix(in srgb, var(--c-danger) 45%, var(--c-line)); }
+.gm-confirm-q { font-size: 0.875rem; font-weight: 600; line-height: 1.45; color: var(--c-ink); }
+.gm-confirm-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+/* how to get a PDF, beside Print: its one line, then the rest folded */
+.gm-pdf { margin-top: 0.625rem; }
+.gm-pdf > .gm-help { display: flex; align-items: flex-start; gap: 0.375rem; margin: 0; }
+.gm-pdf > .gm-help > svg { margin-top: 0.1875rem; }
+.gm-pdf-more > summary { display: inline-flex; align-items: center; min-height: 2rem; cursor: pointer; font-size: 0.8125rem; font-weight: 600;
+  color: var(--c-gv); text-decoration: underline; text-underline-offset: 3px; }
+@media (pointer: coarse) { .gm-pdf-more > summary { min-height: 2.75rem; } }
+.gm-pdf-more > .gm-help { margin-top: 0; }
+.gm-busy { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--c-grape); text-align: center; }
+/* what goes on paper ("12 pages on Letter paper"): under the print help, above the sheet */
+.gm-sheet-line { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--c-ink); }
+.gm-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem; margin: 0.75rem 0 0.625rem; }
+.gm-pg { min-width: 2.75rem; padding-inline: 0.5rem; }
+.gm-pager-n { min-width: 7.5rem; text-align: center; font-size: 0.875rem; font-weight: 600; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+/* the stage: the sheet at its real size, scaled down to the column (games-ui.js fitPaper: transform + this height) */
+.gm-stage { position: relative; overflow: hidden; min-height: 6rem; }
+.gm-stage > .gm-sheet { position: absolute; top: 0; left: 0; transform-origin: 0 0; border-radius: 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 12px 30px -14px rgb(0 0 0 / 0.38); }
+:root[data-theme="dark"] .gm-stage > .gm-sheet { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 12px 30px -14px rgb(0 0 0 / 0.7); }
+.gm-short { padding: 1.25rem; border-radius: 0.875rem; background: var(--c-surface-2); }
+.gm-short .card-h > span:first-child { color: var(--c-danger); }
+.gm-notes { display: grid; gap: 0.375rem; margin-top: 0.875rem; padding-top: 0.875rem; border-top: 1px solid var(--c-line); }
+.gm-notes > p { margin: 0; }
+.gm-saved { font-size: 0.75rem; line-height: 1.45; color: var(--c-muted); }
+
+/* ================= THE PAPER ================= */
+.gm-sheet {
+  --ink: #1d1a26; --muted: #4f4a60; --hair: #cfc8d8; --line: #8d879a;
+  --gv: #0a5fa8; --lv: #b8430b; --vine: #2f6e2c; --grape: #5b2a86; --grape-soft: #f0e6f8;
+  --lh: 1.3;
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column;
+  width: var(--pw, 8.5in); height: var(--ph, 11in); padding: var(--m, 0.5in); overflow: hidden;
+  background: #fff; color: var(--ink); color-scheme: light; forced-color-adjust: none;
+  font-family: var(--font-sans); font-size: 10pt; font-weight: 400; line-height: var(--lh); text-align: start;
+  -webkit-print-color-adjust: economy; print-color-adjust: economy;
+}
+.gm-sheet * { box-sizing: border-box; }
+/* the ink saver (data-ink="bw"): every accent in ink */
+.gm-sheet[data-ink="bw"] { --gv: var(--ink); --lv: var(--ink); --vine: var(--ink); --grape: var(--ink); --grape-soft: #fff; }
+/* the parts most sheets have: the head (the grapes, the title, a line under it), the name line, the small print */
+.gm-sheet-head { flex: none; display: flex; align-items: center; gap: 0.12in; padding-bottom: 0.07in; border-bottom: 2.25pt solid var(--vine); }
+.gm-sheet-logo { flex: none; width: 0.44in; height: 0.44in; color: var(--grape); }
+.gm-sheet-logo > svg { display: block; width: 100%; height: 100%; }
+.gm-sheet-titles { flex: 1 1 auto; min-width: 0; }
+.gm-sheet-title { --lh: 1.1; font-family: var(--font-display); font-size: 20pt; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.gm-sheet-sub { --lh: 1.3; margin-top: 2pt; font-size: 10pt; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.gm-sheet-intro { --lh: 1.35; margin-top: 0.08in; font-size: 10.5pt; color: var(--ink); }
+.gm-sheet-name { flex: none; display: flex; gap: 0.25in; margin-top: 0.1in; font-size: 9pt; font-weight: 600; color: var(--muted); }
+.gm-sheet-field { flex: 1 1 0; display: flex; align-items: flex-end; gap: 4pt; min-width: 0; white-space: nowrap; }
+.gm-sheet-field::after { content: ""; flex: 1 1 auto; height: 0.24in; border-bottom: 0.75pt solid var(--ink); }
+.gm-sheet-body { flex: 1 1 0; min-height: 0; margin-top: 0.12in; }
+.gm-sheet-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1pt 0.15in; margin-top: 0.1in;
+  padding-top: 0.04in; border-top: 0.5pt solid var(--hair); font-size: 7.5pt; color: var(--muted); }
+.gm-sheet-foot > * { --lh: 1.25; }
+.gm-sheet-meta { font-variant-numeric: tabular-nums; }
+/* a cut line (memory cards, a wheel to cut out) */
+.gm-cut { position: absolute; pointer-events: none; }
+.gm-cut-v { border-left: 0.75pt dashed #9b95ae; }
+.gm-cut-h { border-top: 0.75pt dashed #9b95ae; }
+/* relaxed spacing is undone on paper: each line height is a --lh of its own above */
+@layer base {
+  /* (an id in :not() outweighs main.css's selectors there: an !important in the same layer goes by specificity) */
+  :root:where(.gv-prefs)[data-spacing="relaxed"] body .gm-sheet:not(#gm-x),
+  :root:where(.gv-prefs)[data-spacing="relaxed"] body .gm-sheet *:not(#gm-x) {
+    line-height: var(--lh) !important; letter-spacing: normal !important; word-spacing: normal !important; margin-bottom: var(--mb, 0) !important; }
+}
+/* no transitions on paper or its stage (a game measures its sheets, and games-ui.js fitPaper sets the stage's height:
+   main.css's reduced-motion rules make every transition 0.01 ms, which still holds the old size until the next frame —
+   a measure taken at once would read it. Those rules set only transition-duration, so this property wins) */
+@media (prefers-reduced-motion: reduce) {
+  .gm-stage, .gm-sheet, .gm-sheet *, .gm-sheet *::before, .gm-sheet *::after { transition-property: none !important; }
+}
+:root[data-motion="reduce"] :is(.gm-stage, .gm-sheet, .gm-sheet *) { transition-property: none !important; }
+
+/* ================= PRINTING ================= */
+/* the print-only container: hidden on screen (shown while a game measures it: laid out but out of sight) */
+.gm-print { display: none; }
+.gm-print.is-measuring { display: block; position: fixed; top: 0; left: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+@media print {
+  :root[data-print] body > :not(main, svg[data-icon-sprite]),
+  :root[data-print] main > :not(.gm-print, .gm-keep) { display: none !important; }
+  :root[data-print] body { display: block !important; min-height: 0 !important; background: #fff !important; }
+  :root[data-print] main { margin: 0 !important; padding: 0 !important; }
+  :root[data-print] .gm-print { display: block !important; position: static !important; width: auto !important; height: auto !important;
+    overflow: visible !important; visibility: visible !important; }
+  .gm-print > .gm-sheet { break-after: page; break-inside: avoid; box-shadow: none !important; border-radius: 0 !important; }
+  .gm-print > .gm-sheet:last-child { break-after: auto; }
+  /* the browser's own Print with no sheets to make (the builder not started): the page's notice alone */
+  :root.js:not([data-print]) body.gm-page > :not(main, svg[data-icon-sprite]),
+  :root.js:not([data-print]) .gm-page main > :not(.gm-builder),
+  :root.js:not([data-print]) .gm-page .gm-builder :is(.gm-settings, .gm-actions, .gm-confirm, .gm-pdf, .gm-sheet-line, .gm-busy, .gm-pager, .gm-stage, .gm-notes) { display: none !important; }
+  /* without JavaScript, on a page with a sample sheet: the sample alone, at its real size */
+  :root:not(.js):has(.gm-sample) body > :not(main, svg[data-icon-sprite]),
+  :root:not(.js):has(.gm-sample) main > :not(.gm-builder),
+  :root:not(.js):has(.gm-sample) .gm-builder > :not(.gm-nojs),
+  :root:not(.js):has(.gm-sample) .gm-nojs > :not(.gm-sample) { display: none !important; }
+  :root:not(.js):has(.gm-sample) body { display: block !important; min-height: 0 !important; }
+  :root:not(.js):has(.gm-sample) main, :root:not(.js):has(.gm-sample) .gm-builder { margin: 0 !important; padding: 0 !important; }
+  :root:not(.js) .gm-sample-stage { display: block; padding: 0; overflow: visible; }
+  :root:not(.js) .gm-sample-stage > .gm-sheet { zoom: 1; margin: 0 auto; box-shadow: none; page: gm-sample; }
+}
+/* the sample's own page: margin 0, as the script's (each sheet carries its margin as padding). A named page, so no
+   other page of the site prints with it */
+@page gm-sample { margin: 0; }
+
+/* ================= WITHOUT JAVASCRIPT, A BROKEN START ================= */
+.gm-nojs-note { margin-bottom: 1.25rem; }
+/* the sample sheet, shown smaller on a screen (zoom: the layout shrinks with it), real size on paper */
+.gm-sample-stage { display: flex; justify-content: center; overflow-x: auto; padding: 0.5rem 0 1rem; }
+.gm-sample-stage > .gm-sheet { zoom: 0.38; box-shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 12px 30px -14px rgb(0 0 0 / 0.38); }
+@media (width >= 30rem) { .gm-sample-stage > .gm-sheet { zoom: 0.5; } }
+@media (width >= 48rem) { .gm-sample-stage > .gm-sheet { zoom: 0.72; } }
+.gm-alert .card-h > span:first-child { color: var(--c-danger); }

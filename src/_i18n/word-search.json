@@ -1,0 +1,240 @@
+{
+  "wordsearch.title": { "en": "Word Search", "es": "Sopa de letras" },
+  "wordsearch.meta_desc": {
+    "en": "Make Grapevine and La Viña word search puzzles to print or save as a PDF: easy to expert, every sheet different, with answer keys.",
+    "es": "Haz sopas de letras de La Viña y Grapevine para imprimir o guardar como PDF: de fácil a experto, cada hoja diferente y con respuestas."
+  },
+  "wordsearch.eyebrow": { "en": "Games · Word Search", "es": "Juegos · Sopa de letras" },
+  "wordsearch.hero_sub": {
+    "en": "Grapevine and La Viña words hidden in a grid, for a home group, a district, an assembly or our table — easy to expert, every sheet different, with an answer key.",
+    "es": "Palabras de La Viña y Grapevine escondidas en una cuadrícula, para el grupo base, el distrito, una asamblea o nuestra mesa: de fácil a experto, cada hoja diferente y con respuestas."
+  },
+  "wordsearch.hero_tips": { "en": "Ideas for using it", "es": "Ideas para usarla" },
+  "search.kw.word_search": {
+    "en": "word search wordsearch puzzle game print pdf find words hidden grid answer key grapevine la viña",
+    "es": "sopa de letras juego pasatiempo imprimir pdf buscar palabras escondidas cuadrícula respuestas la viña grapevine"
+  },
+
+  "wordsearch.builder_eyebrow": { "en": "Puzzle builder", "es": "Creador de sopas de letras" },
+  "wordsearch.builder_title": { "en": "Make your word search", "es": "Haz tu sopa de letras" },
+  "wordsearch.builder_sub": {
+    "en": "Choose the words and the difficulty: the preview changes as you go. Then print the sheets or save them as a PDF.",
+    "es": "Elige las palabras y la dificultad: la vista previa cambia al instante. Luego imprime las hojas o guárdalas como PDF."
+  },
+  "wordsearch.g_words": { "en": "Words", "es": "Palabras" },
+  "wordsearch.g_puzzle": { "en": "Puzzle", "es": "Sopa de letras" },
+  "wordsearch.g_sheet": { "en": "On each sheet", "es": "En cada hoja" },
+  "wordsearch.g_paper": { "en": "Sheets and paper", "es": "Hojas y papel" },
+  "wordsearch.themes_help": {
+    "en": "The words come from these themes. The number says how many each has for this language and difficulty.",
+    "es": "Las palabras salen de estos temas. El número dice cuántas tiene cada uno para este idioma y esta dificultad."
+  },
+  "wordsearch.f_mine": { "en": "Your own words", "es": "Tus propias palabras" },
+  "wordsearch.f_mine_help": {
+    "en": "One a line, 3 letters at least. To give a clue: WORD | clue. They go on every sheet (40 at most).",
+    "es": "Una por línea, de 3 letras como mínimo. Para dar una pista: PALABRA | pista. Van en todas las hojas (40 como máximo)."
+  },
+  "wordsearch.f_anon": {
+    "en": "First names only in your words — and only with the person's OK.",
+    "es": "Solo nombres de pila en tus palabras, y solo si la persona está de acuerdo."
+  },
+  "wordsearch.f_mine_ph": { "en": "Home group | Where we belong", "es": "Grupo base | Donde pertenecemos" },
+  "wordsearch.f_only": { "en": "Only my words", "es": "Solo mis palabras" },
+  "wordsearch.f_list": { "en": "The word list", "es": "La lista de palabras" },
+  "wordsearch.list_words": { "en": "The words", "es": "Las palabras" },
+  "wordsearch.list_clues": { "en": "Clues", "es": "Pistas" },
+  "wordsearch.list_lengths": { "en": "Only the lengths", "es": "Solo cuántas letras" },
+  "wordsearch.list_hidden": { "en": "No list", "es": "Sin lista" },
+  "wordsearch.f_rows": { "en": "Rows", "es": "Filas" },
+  "wordsearch.f_cols": { "en": "Columns", "es": "Columnas" },
+  "wordsearch.f_words": { "en": "How many words", "es": "Cuántas palabras" },
+  "wordsearch.f_dirs": { "en": "Directions", "es": "Direcciones" },
+  "wordsearch.dir_E": { "en": "Across", "es": "A la derecha" },
+  "wordsearch.dir_S": { "en": "Down", "es": "Hacia abajo" },
+  "wordsearch.dir_SE": { "en": "Diagonal down", "es": "Diagonal abajo" },
+  "wordsearch.dir_NE": { "en": "Diagonal up", "es": "Diagonal arriba" },
+  "wordsearch.dir_W": { "en": "Backwards", "es": "A la izquierda" },
+  "wordsearch.dir_N": { "en": "Up", "es": "Hacia arriba" },
+  "wordsearch.dir_NW": { "en": "Diagonal up, backwards", "es": "Diagonal arriba, al revés" },
+  "wordsearch.dir_SW": { "en": "Diagonal down, backwards", "es": "Diagonal abajo, al revés" },
+  "wordsearch.f_levels": { "en": "Which words", "es": "Qué palabras" },
+  "wordsearch.lvl_1": { "en": "Short and common", "es": "Cortas y comunes" },
+  "wordsearch.lvl_2": { "en": "Medium", "es": "Intermedias" },
+  "wordsearch.lvl_3": { "en": "Long and rare", "es": "Largas y poco comunes" },
+  "wordsearch.f_filler": { "en": "Letters around the words", "es": "Letras alrededor de las palabras" },
+  "wordsearch.filler_random": { "en": "Any letters", "es": "Cualquier letra" },
+  "wordsearch.filler_words": { "en": "The words' own letters (harder)", "es": "Las letras de las palabras (más difícil)" },
+  "wordsearch.f_cross": { "en": "Words crossing", "es": "Palabras que se cruzan" },
+  "wordsearch.cross_allow": { "en": "When they meet", "es": "Cuando coinciden" },
+  "wordsearch.cross_prefer": { "en": "As many as possible", "es": "Todas las posibles" },
+  "wordsearch.large_help": {
+    "en": "Bigger letters on paper. The grid is 15 × 15 at most, with fewer words.",
+    "es": "Letras más grandes en el papel. La cuadrícula es de 15 × 15 como máximo, con menos palabras."
+  },
+  "wordsearch.f_intro": { "en": "Instructions", "es": "Instrucciones" },
+  "wordsearch.f_intro_help": {
+    "en": "Leave it empty for the instructions that go with the difficulty.",
+    "es": "Déjalo vacío para usar las instrucciones de la dificultad."
+  },
+  "wordsearch.f_art": { "en": "The grapes drawing", "es": "El dibujo de las uvas" },
+  "wordsearch.f_link": {
+    "en": "The line “Find more at aagrapevine.org and aalavina.org”",
+    "es": "La línea «Encuentra más en aalavina.org y aagrapevine.org»"
+  },
+  "wordsearch.key_page": { "en": "One a page", "es": "Una por página" },
+  "wordsearch.key_help": {
+    "en": "At the end: the answers after the puzzles, up to 4 small ones a page. One a page: big enough to post on a wall.",
+    "es": "Al final: las respuestas después de las sopas de letras, hasta 4 pequeñas por página. Una por página: grandes, para ponerlas en la pared."
+  },
+  "wordsearch.nojs_short": {
+    "en": "The sample sheet is not available right now.",
+    "es": "La hoja de muestra no está disponible en este momento."
+  },
+  "wordsearch.sample": { "en": "A sample word search", "es": "Una sopa de letras de muestra" },
+
+  "wordsearch.tips_eyebrow": { "en": "How to use it", "es": "Cómo usarla" },
+  "wordsearch.tips_title": { "en": "A word search where you serve", "es": "Una sopa de letras donde sirves" },
+  "wordsearch.tips_sub": {
+    "en": "A quiet game for a table, a waiting room or the minutes before a meeting starts.",
+    "es": "Un juego tranquilo para una mesa, una sala de espera o los minutos antes de una reunión."
+  },
+  "wordsearch.tip1_t": { "en": "Choose the themes", "es": "Elige los temas" },
+  "wordsearch.tip1": {
+    "en": "A Traditions meeting? Only “The Traditions”. Our table? Grapevine and La Viña. A workshop on the books? “Books”.",
+    "es": "¿Una reunión sobre las Tradiciones? Solo «Las Tradiciones». ¿Nuestra mesa? La Viña y Grapevine. ¿Un taller sobre los libros? «Libros»."
+  },
+  "wordsearch.tip2_t": { "en": "Every sheet different", "es": "Cada hoja diferente" },
+  "wordsearch.tip2": {
+    "en": "Each sheet has its own puzzle, so nobody copies a neighbor. Or print them all the same for a race to the last word.",
+    "es": "Cada hoja tiene su propia sopa de letras, así nadie copia al vecino. O imprímelas todas iguales para una carrera hasta la última palabra."
+  },
+  "wordsearch.tip3_t": { "en": "Clues for an expert", "es": "Pistas para expertos" },
+  "wordsearch.tip3": {
+    "en": "Expert lists clues or only the lengths of the words. Add your own words with a clue: WORD | clue.",
+    "es": "Experto muestra pistas o solo cuántas letras tiene cada palabra. Agrega tus propias palabras con una pista: PALABRA | pista."
+  },
+  "wordsearch.tip4_t": { "en": "Keep the answers", "es": "Guarda las respuestas" },
+  "wordsearch.tip4": {
+    "en": "Print the answer keys at the end, four small ones a page, or one a page to post when time is up.",
+    "es": "Imprime las respuestas al final, cuatro pequeñas por página, o una por página para mostrarla cuando se acabe el tiempo."
+  },
+  "wordsearch.next_title": { "en": "Where to next", "es": "Qué sigue" },
+  "wordsearch.next_sub": {
+    "en": "More games, and the books and magazines behind the words.",
+    "es": "Más juegos, y los libros y las revistas detrás de las palabras."
+  },
+  "wordsearch.ns_shop": {
+    "en": "The Grapevine and La Viña books and magazines many of these words come from.",
+    "es": "Los libros y las revistas de La Viña y Grapevine de donde vienen muchas de estas palabras."
+  },
+  "wordsearch.ns_shop_cta": { "en": "See the books", "es": "Ver los libros" },
+  "wordsearch.ns_gvr_cta": { "en": "Go to the corner", "es": "Ir al rincón" },
+
+  "wordsearch.theme.grapevine": { "en": "Grapevine", "es": "Grapevine" },
+  "wordsearch.theme.lavina": { "en": "La Viña", "es": "La Viña" },
+  "wordsearch.theme.books": { "en": "Books", "es": "Libros" },
+  "wordsearch.theme.steps": { "en": "The Steps", "es": "Los Pasos" },
+  "wordsearch.theme.traditions": { "en": "The Traditions", "es": "Las Tradiciones" },
+  "wordsearch.theme.concepts": { "en": "The Concepts", "es": "Los Conceptos" },
+  "wordsearch.theme.slogans": { "en": "Slogans", "es": "Lemas" },
+  "wordsearch.theme.service": { "en": "Service", "es": "Servicio" },
+  "wordsearch.theme.committee": { "en": "Our committee", "es": "Nuestro comité" },
+  "wordsearch.theme.events": { "en": "Events", "es": "Eventos" },
+  "wordsearch.theme.fun": { "en": "Just for fun", "es": "Para divertirse" },
+
+  "wordsearch.ui.level_line": { "en": "{rows} × {cols} · {words} words · {dirs}", "es": "{rows} × {cols} · {words} palabras · {dirs}" },
+  "wordsearch.ui.dirs_2": { "en": "across and down", "es": "a la derecha y hacia abajo" },
+  "wordsearch.ui.dirs_4": { "en": "across, down and diagonally", "es": "a la derecha, hacia abajo y en diagonal" },
+  "wordsearch.ui.dirs_8": { "en": "every direction, backwards too", "es": "en todas las direcciones, también al revés" },
+  "wordsearch.ui.dirs_n": { "en": "these directions: {arrows}", "es": "estas direcciones: {arrows}" },
+  "wordsearch.ui.dirs_one": { "en": "one direction: {arrows}", "es": "una dirección: {arrows}" },
+  "wordsearch.ui.pool": { "en": "{n} words to choose from", "es": "{n} palabras para elegir" },
+  "wordsearch.ui.pool_short": {
+    "en": "Only {have} words for {need} on a sheet: choose more themes or fewer words.",
+    "es": "Solo hay {have} palabras para {need} en cada hoja: elige más temas o menos palabras."
+  },
+  "wordsearch.ui.only_none": {
+    "en": "No words of yours yet: type them in “Your own words”, or turn off “Only my words”.",
+    "es": "Aún no hay palabras tuyas: escríbelas en «Tus propias palabras» o desactiva «Solo mis palabras»."
+  },
+  "wordsearch.ui.empty_title": { "en": "No words for a puzzle yet", "es": "Aún no hay palabras para una sopa de letras" },
+  "wordsearch.ui.empty_themes": {
+    "en": "No words for these settings: turn on more themes, add your own words, or (Custom) choose a larger grid or other words.",
+    "es": "No hay palabras para esta configuración: activa más temas, agrega tus propias palabras o (Personalizado) elige una cuadrícula más grande u otras palabras."
+  },
+  "wordsearch.ui.mine_n": { "en": "{n} of your words on every sheet", "es": "{n} de tus palabras en cada hoja" },
+  "wordsearch.ui.mine_short": { "en": "“{word}” is too short: 3 letters at least.", "es": "«{word}» es muy corta: 3 letras como mínimo." },
+  "wordsearch.ui.mine_long": {
+    "en": "“{word}” has {n} letters: this grid takes {max} at most.",
+    "es": "«{word}» tiene {n} letras: esta cuadrícula admite {max} como máximo."
+  },
+  "wordsearch.ui.mine_twice": { "en": "“{word}” is in your list twice.", "es": "«{word}» está dos veces en tu lista." },
+  "wordsearch.ui.mine_many": { "en": "Only your first 40 words are used.", "es": "Solo se usan tus primeras 40 palabras." },
+  "wordsearch.ui.inside": {
+    "en": "“{word}” is inside “{other}”, so it was left out (it would be found twice).",
+    "es": "«{word}» está dentro de «{other}», así que se dejó fuera (se encontraría dos veces)."
+  },
+  "wordsearch.ui.fit_one": {
+    "en": "1 word did not fit on this sheet ({words}) — make the grid larger or choose fewer words.",
+    "es": "1 palabra no cupo en esta hoja ({words}): haz la cuadrícula más grande o elige menos palabras."
+  },
+  "wordsearch.ui.fit_many": {
+    "en": "{n} words did not fit on this sheet ({words}) — make the grid larger or choose fewer words.",
+    "es": "{n} palabras no cupieron en esta hoja ({words}): haz la cuadrícula más grande o elige menos palabras."
+  },
+  "wordsearch.ui.room_one": {
+    "en": "1 word left out on this sheet ({words}): no room for its line in the list — choose fewer words, a shorter list or a smaller grid.",
+    "es": "1 palabra se dejó fuera en esta hoja ({words}): no cabe su línea en la lista; elige menos palabras, una lista más corta o una cuadrícula más pequeña."
+  },
+  "wordsearch.ui.room_many": {
+    "en": "{n} words left out on this sheet ({words}): no room for their lines in the list — choose fewer words, a shorter list or a smaller grid.",
+    "es": "{n} palabras se dejaron fuera en esta hoja ({words}): no caben sus líneas en la lista; elige menos palabras, una lista más corta o una cuadrícula más pequeña."
+  },
+  "wordsearch.ui.short_sheet": {
+    "en": "Only {have} words for {need} on this sheet (a word inside another one is never used with it): choose more themes or fewer words.",
+    "es": "Solo hay {have} palabras para {need} en esta hoja (una palabra dentro de otra nunca va con ella): elige más temas o menos palabras."
+  },
+  "wordsearch.ui.run_one": {
+    "en": "Puzzle {list} of {total} has fewer words: see it in the preview for why.",
+    "es": "La sopa de letras {list} de {total} tiene menos palabras: mírala en la vista previa para ver por qué."
+  },
+  "wordsearch.ui.run_many": {
+    "en": "Puzzles {list} of {total} have fewer words: see them in the preview for why.",
+    "es": "Las sopas de letras {list} de {total} tienen menos palabras: míralas en la vista previa para ver por qué."
+  },
+  "wordsearch.ui.run_more": { "en": "{list} and {n} more", "es": "{list} y {n} más" },
+  "wordsearch.ui.crowded": {
+    "en": "A lot for one page: the grid prints small. Choose fewer words, a shorter list or a smaller grid.",
+    "es": "Mucho para una página: la cuadrícula sale pequeña. Elige menos palabras, una lista más corta o una cuadrícula más pequeña."
+  },
+  "wordsearch.ui.large_capped": { "en": "Large print: {rows} × {cols}, {words} words.", "es": "Letra grande: {rows} × {cols}, {words} palabras." },
+  "wordsearch.ui.preview_of": { "en": "Preview of puzzle {n} of {total}", "es": "Vista previa de la sopa de letras {n} de {total}" },
+  "wordsearch.ui.key_of": { "en": "Preview of the answers to puzzle {n}", "es": "Vista previa de las respuestas de la sopa de letras {n}" },
+  "wordsearch.ui.busy_n": { "en": "Getting the sheets ready… {done} of {total}", "es": "Preparando las hojas… {done} de {total}" },
+
+  "wordsearch.sheet.title": { "en": "Grapevine Word Search", "es": "Sopa de letras de La Viña" },
+  "wordsearch.sheet.how_find": { "en": "Find the words in the list.", "es": "Encuentra las palabras de la lista." },
+  "wordsearch.sheet.how_clues": {
+    "en": "Solve each clue, then find the answer in the grid.",
+    "es": "Resuelve cada pista y busca la respuesta en la cuadrícula."
+  },
+  "wordsearch.sheet.how_lengths": {
+    "en": "Find the words: the list shows only how many letters each one has.",
+    "es": "Encuentra las palabras: la lista solo muestra cuántas letras tiene cada una."
+  },
+  "wordsearch.sheet.how_hidden": { "en": "Find the {n} words hidden in the grid.", "es": "Encuentra las {n} palabras escondidas en la cuadrícula." },
+  "wordsearch.sheet.dirs_ad": { "en": "They go across (→) and down (↓).", "es": "Van hacia la derecha (→) y hacia abajo (↓)." },
+  "wordsearch.sheet.dirs_diag": {
+    "en": "They go across, down and diagonally (→ ↓ ↘ ↗).",
+    "es": "Van hacia la derecha, hacia abajo y en diagonal (→ ↓ ↘ ↗)."
+  },
+  "wordsearch.sheet.dirs_any": {
+    "en": "Words can go in any direction, even backwards, and can share letters as they cross over each other.",
+    "es": "Las palabras pueden ir en cualquier dirección, incluso al revés, y pueden compartir letras al cruzarse."
+  },
+  "wordsearch.sheet.dirs_some": { "en": "They go {arrows}.", "es": "Van así: {arrows}." },
+  "wordsearch.sheet.list_words": { "en": "Words to find", "es": "Palabras para encontrar" },
+  "wordsearch.sheet.list_clues": { "en": "Clues", "es": "Pistas" },
+  "wordsearch.sheet.list_lengths": { "en": "How many letters", "es": "Cuántas letras" },
+  "wordsearch.sheet.grid_label": { "en": "A grid of {rows} by {cols} letters", "es": "Una cuadrícula de {rows} por {cols} letras" }
+}

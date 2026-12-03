@@ -1,0 +1,871 @@
+{
+ "generated": "2026-12-03T12:11:12Z",
+ "updated": "2026-12-03T12:11:12Z",
+ "fixture": false,
+ "sources": [
+  {
+   "source": "drive",
+   "label": "Google Drive (committee uploads)",
+   "label_es": "Google Drive (archivos del comité)",
+   "ok": true,
+   "updated": "2026-12-03T12:10:47Z",
+   "attempted": "2026-12-03T12:10:47Z",
+   "count": 1233,
+   "new_7d": 13,
+   "error": null,
+   "stats": {
+    "mode": "html",
+    "root": "A65_GV",
+    "panels": [
+     "Panel 77 (2027–2028)"
+    ],
+    "panel_folders": [
+     {
+      "panel": 77,
+      "label": "Panel 77 (2027–2028)",
+      "name": "2027-2028_Panel77_GVLV",
+      "id": "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0"
+     }
+    ],
+    "include_loose": false,
+    "loose_skipped": 1,
+    "skipped_panels": [],
+    "folders": 111,
+    "files": 1233,
+    "fetched": 1233,
+    "new": 0,
+    "returned": 0,
+    "removed": 0,
+    "kept_unverified": 0,
+    "by_category": {
+     "photos": 1160,
+     "flyers": 33,
+     "booth": 19,
+     "slides": 13,
+     "reports": 4,
+     "notes": 2,
+     "announcements": 1,
+     "workshops": 1
+    },
+    "by_kind": {
+     "photo": 1202,
+     "document": 14,
+     "slides": 13,
+     "video_file": 3,
+     "announcement": 1
+    },
+    "albums": {
+     "2026 Displays": 67,
+     "International-Equivalent": 30,
+     "Grapevine covers 2026": 12,
+     "Historical Archive": 12,
+     "Grapevine covers 2025": 12,
+     "Grapevine covers 2024": 12,
+     "Grapevine covers 2023": 12,
+     "Grapevine covers 2022": 12,
+     "Grapevine covers 2021": 12,
+     "Grapevine covers 2020": 12,
+     "Grapevine covers 2019": 12,
+     "Grapevine covers 2018": 12,
+     "Grapevine covers 2017": 12,
+     "Grapevine covers 2016": 12,
+     "Grapevine covers 2015": 12,
+     "Grapevine covers 2014": 12,
+     "Grapevine covers 2013": 12,
+     "Grapevine covers 2012": 12,
+     "Grapevine covers 2011": 12,
+     "Grapevine covers 2010": 12,
+     "Grapevine covers 2009": 12,
+     "Grapevine covers 2008": 12,
+     "Grapevine covers 2007": 12,
+     "Grapevine covers 2006": 12,
+     "Grapevine covers 2005": 12,
+     "Grapevine covers 2004": 12,
+     "Grapevine covers 2003": 12,
+     "Grapevine covers 2002": 12,
+     "Grapevine covers 2001": 12,
+     "Grapevine covers 2000": 12,
+     "Grapevine covers 1999": 12,
+     "Grapevine covers 1998": 12,
+     "Grapevine covers 1997": 12,
+     "Grapevine covers 1996": 12,
+     "Grapevine covers 1995": 12,
+     "Grapevine covers 1994": 12,
+     "Grapevine covers 1993": 12,
+     "Grapevine covers 1992": 12,
+     "Grapevine covers 1991": 12,
+     "Grapevine covers 1990": 12
+    },
+    "covers": 1051,
+    "covers_unrecognized": 0,
+    "covers_fixed": 0,
+    "covers_duplicate": 0,
+    "events_from_flyers": 2,
+    "excluded": 3,
+    "excluded_by_reason": {
+     "type text/csv": 2,
+     "name contains 'PRIVATE'": 1
+    },
+    "unreadable_folders": 0,
+    "unconfirmed_folders": 0,
+    "depth_limited": 0,
+    "shortcuts_resolved": 0,
+    "announcements": {
+     "reused": 1
+    },
+    "forms": {},
+    "requests": 111,
+    "truncated": false,
+    "warnings": [
+     "booth folder: 2 file(s) the booth display cannot show — AA’S TWELFTH STEP TOOLS GRAPEVINE AND LA VIÑA.en.vtt, La Viña Su historia y el impacto en la Comunidad Hispana de AA.es.vtt (data/site/booth.json → problems says why)"
+    ],
+    "booth_texts": {
+     "reused": 2
+    }
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "announcements",
+   "label": "Bulletin (content/bulletin)",
+   "label_es": "Boletín (content/bulletin)",
+   "ok": true,
+   "updated": "2026-12-03T12:10:47Z",
+   "attempted": "2026-12-03T12:10:47Z",
+   "count": 2,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "files": 2,
+    "new": 0,
+    "problems": 0,
+    "errors": [],
+    "active": 1
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "manual_events",
+   "label": "Events (content/events)",
+   "label_es": "Eventos (content/events)",
+   "ok": true,
+   "updated": "2026-12-03T12:10:47Z",
+   "attempted": "2026-12-03T12:10:47Z",
+   "count": 21,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "files": 21,
+    "new": 0,
+    "problems": 0,
+    "errors": []
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "articles",
+   "label": "Grapevine & La Viña articles",
+   "label_es": "Artículos de Grapevine y La Viña",
+   "ok": true,
+   "updated": "2026-12-03T09:15:43Z",
+   "attempted": "2026-12-03T09:15:43Z",
+   "count": 329,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "hub_articles": 56,
+    "details_fetched": 0,
+    "details_failed": 0,
+    "thumbs": 0,
+    "archive_pages": 13,
+    "archive_new": 0,
+    "covers": 0,
+    "details_pending": 0,
+    "byline_pending": 0,
+    "details_left": 0,
+    "new": 0,
+    "total": 329,
+    "requests": 15
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "writers_archive",
+   "label": "Texas writers archive (content/archive)",
+   "label_es": "Archivo de escritores de Texas (content/archive)",
+   "ok": true,
+   "updated": "2026-12-03T12:10:55Z",
+   "attempted": "2026-12-03T12:10:55Z",
+   "count": 1261,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "files": "aagrapevine_archive_2026-10-04.csv, aalavina_archive_2026-10-04.csv",
+    "rows": 39549,
+    "texas": 1261,
+    "neta65": 376,
+    "new": 0,
+    "changed": false,
+    "notes": [],
+    "warnings": []
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "editorial",
+   "label": "Editorial themes (upcoming issues)",
+   "label_es": "Temas editoriales (próximos números)",
+   "ok": true,
+   "updated": "2026-12-03T09:16:04Z",
+   "attempted": "2026-12-03T09:16:04Z",
+   "count": 49,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "gv": {
+     "parsed": 34,
+     "kept": 23,
+     "with_deadline": 14,
+     "open": 5,
+     "topics": 8
+    },
+    "lv": {
+     "parsed": 19,
+     "kept": 19,
+     "with_deadline": 0,
+     "open": 0
+    },
+    "lv_themes": {
+     "parsed": 12,
+     "kept": 7,
+     "with_deadline": 7,
+     "open": 3,
+     "years": [
+      2026,
+      2027
+     ],
+     "document": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+     "label": "Temas de LV 2026 y 2027"
+    },
+    "new": 0
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "pdfs",
+   "label": "Document library (Grapevine, La Viña and AA)",
+   "label_es": "Biblioteca de documentos (La Viña, Grapevine y AA)",
+   "ok": true,
+   "updated": "2026-12-03T09:21:31Z",
+   "attempted": "2026-12-03T09:21:31Z",
+   "count": 100,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "known_pages": 3465,
+    "crawled_pages": 3465,
+    "never_crawled": 0,
+    "never_crawled_events": 0,
+    "pdfs": 137,
+    "pdfs_gone": 13,
+    "pdfs_with_details": 137,
+    "pdfs_with_thumbs": 137,
+    "last_run_pages": 27,
+    "fetched": 27,
+    "reused": 13,
+    "new": 0,
+    "not_modified": 0,
+    "page_errors": 0,
+    "discovered": 0,
+    "details": 0,
+    "heads": 0,
+    "requests": 29,
+    "pruned_pages": 0,
+    "queue_remaining": 0,
+    "est_days_to_full": 0.0
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "youtube",
+   "label": "YouTube videos",
+   "label_es": "Videos de YouTube",
+   "ok": true,
+   "updated": "2026-12-03T09:12:51Z",
+   "attempted": "2026-12-03T09:12:51Z",
+   "count": 556,
+   "new_7d": 3,
+   "error": null,
+   "stats": {
+    "channels": 1,
+    "rss_feeds": 36,
+    "rss_failed": 0,
+    "rss_404": 1,
+    "backfill": "not due (last 2026-11-29T16:26:39Z)",
+    "playlist_feeds": 32,
+    "shorts_probes": 0,
+    "details_pending": 2,
+    "details_fetched": 0,
+    "details_failed": 1,
+    "gone_checks": 0,
+    "gone_marked": 0,
+    "fetched": 252,
+    "new": 0,
+    "total": 556,
+    "active": 556,
+    "gone": 0,
+    "spanish": 99,
+    "shorts": 18,
+    "approx_dates": 1,
+    "playlists": 32,
+    "seconds": 44.5,
+    "warnings": [
+     "details stopped: YouTube answered with a bot check (“confirm you’re not a bot”) — nothing is wrong on our side; videos keep their last known details"
+    ]
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "podcasts",
+   "label": "Podcasts",
+   "label_es": "Pódcasts",
+   "ok": true,
+   "updated": "2026-12-03T12:10:51Z",
+   "attempted": "2026-12-03T12:10:51Z",
+   "count": 319,
+   "new_7d": 3,
+   "error": null,
+   "stats": {
+    "fetched": 319,
+    "new": 0,
+    "total": 319,
+    "active": 319,
+    "gone": 0,
+    "spanish": 4,
+    "shows": {
+     "gv": {
+      "ok": true,
+      "name": "AA Grapevine's Podcast",
+      "episodes": 272,
+      "latest": "2026-11-30T05:15:00Z",
+      "updated": "2026-12-03T12:10:51Z"
+     },
+     "wo": {
+      "ok": true,
+      "name": "Grapevine Weekly Open AA Meeting",
+      "episodes": 43,
+      "latest": "2026-11-27T05:15:00Z",
+      "updated": "2026-12-03T12:10:51Z"
+     },
+     "lvo": {
+      "ok": true,
+      "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
+      "episodes": 4,
+      "latest": "2026-11-30T05:15:00Z",
+      "updated": "2026-12-03T12:10:51Z"
+     }
+    },
+    "missing_from_feed": 0,
+    "gone_checks": 0,
+    "discovery_checked": "2026-11-27T17:33:32Z",
+    "discovered_feeds": [],
+    "seconds": 3.8,
+    "artwork": 4,
+    "artwork_missing": 0,
+    "artwork_removed": 0
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "instagram",
+   "label": "Instagram posts",
+   "label_es": "Publicaciones de Instagram",
+   "ok": true,
+   "updated": "2026-12-03T09:14:15Z",
+   "attempted": "2026-12-03T09:14:15Z",
+   "count": 281,
+   "new_7d": 33,
+   "error": null,
+   "stats": {
+    "strategy": {
+     "gv": "profile_embed",
+     "lv": "profile_embed"
+    },
+    "attempts": {
+     "gv": [
+      "graph_api: skipped — not configured (optional GitHub secrets IG_ACCESS_TOKEN + IG_BUSINESS_ID)",
+      "profile_embed: 6 posts"
+     ],
+     "lv": [
+      "graph_api: skipped — not configured (optional GitHub secrets IG_ACCESS_TOKEN + IG_BUSINESS_ID)",
+      "profile_embed: 6 posts"
+     ]
+    },
+    "fetched": 12,
+    "manual": 0,
+    "removal": {
+     "checked": 30,
+     "missing": [],
+     "removed": []
+    },
+    "pruned": 0,
+    "thumbs_deleted": 0,
+    "new": 0,
+    "total": 281,
+    "per_account": {
+     "gv": 141,
+     "lv": 140
+    },
+    "requests": 32,
+    "anonymous": true,
+    "graph_api": false
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "weekly_open",
+   "label": "Grapevine Weekly Open meeting",
+   "label_es": "Reunión Grapevine Weekly Open",
+   "ok": true,
+   "updated": "2026-12-03T09:16:09Z",
+   "attempted": "2026-12-03T09:16:09Z",
+   "count": 2,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "found": [
+     "zoom_id",
+     "passcode",
+     "day",
+     "time"
+    ],
+    "missing": []
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "events_external",
+   "label": "GV/LV event calendars",
+   "label_es": "Calendarios de eventos de GV/LV",
+   "ok": true,
+   "updated": "2026-12-03T09:18:37Z",
+   "attempted": "2026-12-03T09:18:37Z",
+   "count": 5,
+   "new_7d": 3,
+   "error": null,
+   "stats": {
+    "discovery": "sitemap",
+    "discovery_complete": true,
+    "upcoming_urls": 18,
+    "kept_from_cache": 0,
+    "fetched": 0,
+    "refreshed": 1,
+    "failed": 0,
+    "pending": 0,
+    "missing": 0,
+    "cached": 19,
+    "texas": 3,
+    "online_es": 2,
+    "items": 5,
+    "new": 0,
+    "requests": 39
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "shop",
+   "label": "Book of the Month, prices, books & specialty items",
+   "label_es": "Libro del mes, precios, libros y artículos especiales",
+   "ok": true,
+   "updated": "2026-12-03T09:17:26Z",
+   "attempted": "2026-12-03T09:17:26Z",
+   "count": 121,
+   "new_7d": 59,
+   "error": null,
+   "stats": {
+    "botm": 2,
+    "plans": 52,
+    "specialty": 8,
+    "types_refreshed": false,
+    "specialty_refreshed": false,
+    "books": 59,
+    "books_without_art": [
+     "book:gv:GV48",
+     "book:gv:ENGLOH_IC25",
+     "book:gv:GV41",
+     "book:gv:GV40",
+     "book:gv:GV22"
+    ],
+    "requests": 14,
+    "images_downloaded": 0
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "audio_project",
+   "label": "Record your story by phone (Grapevine & La Viña)",
+   "label_es": "Graba tu historia por teléfono (La Viña y Grapevine)",
+   "ok": true,
+   "updated": "2026-12-03T09:17:42Z",
+   "attempted": "2026-12-03T09:17:42Z",
+   "count": 2,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "parts": 2,
+    "fresh": [
+     "gv",
+     "lv"
+    ],
+    "requests": 3
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "meetings",
+   "label": "Grapevine meetings (our Area and nearby)",
+   "label_es": "Reuniones de Grapevine (nuestra Área y cercanas)",
+   "ok": true,
+   "updated": "2026-12-03T09:18:31Z",
+   "attempted": "2026-12-03T09:18:31Z",
+   "count": 23,
+   "new_7d": 0,
+   "error": null,
+   "stats": {
+    "offices": 8,
+    "offices_ok": 8,
+    "listed": 5927,
+    "grapevine": 24,
+    "meetings": 23,
+    "in_area": 13,
+    "nearby": 10,
+    "inactive": 0,
+    "incomplete": 0,
+    "duplicates_merged": 1,
+    "kept_from_before": 0,
+    "requests": 8
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  },
+  {
+   "source": "quote",
+   "label": "Daily quote",
+   "label_es": "Cita del día",
+   "ok": true,
+   "updated": "2026-12-03T12:11:10Z",
+   "attempted": "2026-12-03T12:11:10Z",
+   "count": 2,
+   "new_7d": 2,
+   "error": null,
+   "stats": {
+    "fetched": 2,
+    "parsed": 2,
+    "requests": 2,
+    "today": "2026-12-03",
+    "new": 0
+   },
+   "changes": {
+    "added": 0,
+    "removed": 0,
+    "held": 0
+   },
+   "held": null
+  }
+ ],
+ "scheduled": [
+  {
+   "publish": "2027-01-01",
+   "title": "New Grapevine and La Viña prices are now in effect",
+   "source": "committee",
+   "file": "content/bulletin/2027-01-01-new-prices-in-effect.md"
+  }
+ ],
+ "quote_days": {
+  "goal": "05:30",
+  "days": [
+   {
+    "day": "2026-12-03",
+    "goal_at": "2026-12-03T11:30:00Z",
+    "gv": "2026-12-03T09:18:42Z",
+    "lv": "2026-12-03T09:18:47Z"
+   },
+   {
+    "day": "2026-12-02",
+    "goal_at": "2026-12-02T11:30:00Z",
+    "gv": "2026-12-02T08:02:41Z",
+    "lv": "2026-12-02T08:02:51Z"
+   },
+   {
+    "day": "2026-12-01",
+    "goal_at": "2026-12-01T11:30:00Z",
+    "gv": "2026-12-01T09:02:52Z",
+    "lv": "2026-12-01T09:03:03Z"
+   },
+   {
+    "day": "2026-11-30",
+    "goal_at": "2026-11-30T11:30:00Z",
+    "gv": "2026-11-30T11:58:43Z",
+    "lv": "2026-11-30T11:58:53Z"
+   },
+   {
+    "day": "2026-11-29",
+    "goal_at": "2026-11-29T11:30:00Z",
+    "gv": "2026-11-29T09:00:12Z",
+    "lv": "2026-11-29T09:00:23Z"
+   },
+   {
+    "day": "2026-11-28",
+    "goal_at": "2026-11-28T11:30:00Z",
+    "gv": "2026-11-28T10:44:11Z",
+    "lv": "2026-11-28T10:44:21Z"
+   },
+   {
+    "day": "2026-11-27",
+    "goal_at": "2026-11-27T11:30:00Z",
+    "gv": "2026-11-27T09:04:59Z",
+    "lv": "2026-11-27T09:05:10Z"
+   }
+  ]
+ },
+ "full_update": "2026-12-03T09:18:37Z",
+ "morning_alarm_since": null,
+ "crawl": {
+  "attempted": "2026-12-03T09:21:31Z",
+  "crawled_pages": 3465,
+  "est_days_to_full": 0.0,
+  "known_pages": 3465,
+  "last_run_pages": 27,
+  "never_crawled": 0,
+  "never_crawled_events": 0,
+  "new": 0,
+  "page_errors": 0,
+  "pdfs": 100,
+  "pdfs_gone": 13,
+  "pdfs_with_details": 137,
+  "pdfs_with_thumbs": 100,
+  "queue_remaining": 0,
+  "updated": "2026-12-03T09:21:31Z"
+ },
+ "translations": {
+  "cached": 4393,
+  "engine": "argos1.0-ct2/v6",
+  "model_enabled": true,
+  "translated_this_run": 0,
+  "from_cache": 4393,
+  "pending": 0,
+  "rejected_by_guard": 0,
+  "seconds": 0.2,
+  "model_seconds": 0.0,
+  "texts_per_second": null,
+  "glossary_entries": 269,
+  "problems": [],
+  "file_notes": [],
+  "kept_original": [
+   {
+    "text": "Este fin de semana empieza la II Convención Hispana de Arkansas de AA, organizada por el Distrito 13 en Little Rock Arkansas.",
+    "from": "es",
+    "to": "en",
+    "since": "2026-11-29",
+    "line": "\"Este fin de semana empieza la II Convención Hispana de Arkansas de AA, organizada por el Distrito 13 en Little Rock Arkansas.\": { en: \"\" }"
+   },
+   {
+    "text": "La Viña esta presente este fin de semana en el XIII Congreso Hispano “Cuando Cualquiera y Donde Quiera” en Phoenix, AZ Area 03.",
+    "from": "es",
+    "to": "en",
+    "since": "2026-11-29",
+    "line": "\"La Viña esta presente este fin de semana en el XIII Congreso Hispano “Cuando Cualquiera y Donde Quiera” en Phoenix, AZ Area 03.\": { en: \"\" }"
+   },
+   {
+    "text": "La Viña esta presente este fin de semana en el XIII Congreso Hispano “Cuando Cualquiera…",
+    "from": "es",
+    "to": "en",
+    "since": "2026-11-29",
+    "line": "\"La Viña esta presente este fin de semana en el XIII Congreso Hispano “Cuando Cualquiera…\": { en: \"\" }"
+   },
+   {
+    "text": "Mail Call for A.A.s at Home and Abroad",
+    "from": "en",
+    "to": "es",
+    "since": "2026-11-29",
+    "line": "\"Mail Call for A.A.s at Home and Abroad\": { es: \"\" }"
+   },
+   {
+    "text": "ONE WAY TO LOOK AT IT",
+    "from": "en",
+    "to": "es",
+    "since": "2026-11-29",
+    "line": "\"ONE WAY TO LOOK AT IT\": { es: \"\" }"
+   },
+   {
+    "text": "To Egg or not to Egg",
+    "from": "en",
+    "to": "es",
+    "since": "2026-11-29",
+    "line": "\"To Egg or not to Egg\": { es: \"\" }"
+   }
+  ]
+ },
+ "counts": {
+  "videos": 556,
+  "episodes": 319,
+  "instagram": 281,
+  "articles": 329,
+  "pdfs": 100,
+  "drive": 1213,
+  "editorial": 49,
+  "weekly_open": 2,
+  "announcements": 2,
+  "events": 126,
+  "whatsnew": 150,
+  "shop": 121,
+  "writers_archive": 1268,
+  "meetings": 23,
+  "audio_project": 2,
+  "quote": 2,
+  "booth": 16
+ },
+ "problems": {},
+ "feeds": [
+  {
+   "key": "neta-65-workshops",
+   "url": "https://neta65.org/events/category/workshop/list/?ical=1",
+   "label": "NETA 65 workshops",
+   "label_es": "Talleres de NETA 65",
+   "category": "neta65",
+   "group": "neta",
+   "state": "paused",
+   "paused": "the site blocks automated readers (Cloudflare's bot check)",
+   "http_status": 403,
+   "error": "neta65.org answered with a bot check (HTTP 403) — nothing is wrong on our side; there is no good copy of it yet",
+   "last_success": null,
+   "last_attempt": "2026-11-27T02:47:28Z",
+   "checked_this_run": false,
+   "from_copy": false,
+   "events_count": 0,
+   "duplicates": 0,
+   "notes": []
+  }
+ ],
+ "items": [],
+ "spotlight": {
+  "today": "2026-12-03",
+  "home_days": 60,
+  "list_days": [
+   60,
+   90
+  ],
+  "counts": {
+   "60": {
+    "neta65": 3,
+    "texas": 7,
+    "all": 75
+   },
+   "90": {
+    "neta65": 3,
+    "texas": 8,
+    "all": 107
+   }
+  },
+  "items": 107
+ },
+ "writers_archive": {
+  "files": {
+   "gv": {
+    "name": "aagrapevine_archive_2026-10-04.csv",
+    "name_date": "2026-10-04",
+    "rows": 35942,
+    "texas_rows": 819,
+    "imported_at": "2026-10-05T01:28:59Z"
+   },
+   "lv": {
+    "name": "aalavina_archive_2026-10-04.csv",
+    "name_date": "2026-10-04",
+    "rows": 3607,
+    "texas_rows": 444,
+    "imported_at": "2026-10-05T01:28:59Z"
+   }
+  },
+  "items": 1268,
+  "neta65": 379,
+  "texas": 1268,
+  "csv_only": 1245,
+  "capture_only": 7,
+  "both": 16
+ },
+ "reminders": []
+}

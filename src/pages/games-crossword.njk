@@ -1,0 +1,396 @@
+---
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}games/crossword/index.html"
+layout: layouts/base.njk
+pageKey: games
+titleKey: crossword.title
+descKey: crossword.meta_desc
+bodyClass: gm-page xw-page
+gamesWords: true
+pageScripts: ["/assets/js/games-core.js", "/assets/js/games-ui.js", "/assets/js/crossword-core.js", "/assets/js/crossword.js"]
+pageStyles: ["/assets/css/crossword.css"]
+---
+{#- /games/crossword/ — THE GRAPEVINE & LA VIÑA CROSSWORD (Committee › Games, round 40; /es/games/crossword/ in Spanish:
+    "Crucigrama de La Viña y Grapevine"). pageKey "games": the menu marks Committee › Games, and the breadcrumb search
+    engines read is Home › Games › Grapevine & La Viña Crossword (base.njk). A GVR, an RLV or a group makes a crossword
+    about Grapevine, La Viña, the books and our history for a home group, a district, an assembly, a workshop or our
+    table, prints it or saves it as a PDF: one sheet or up to 100, the same or each different, with the answer keys.
+    Flow (docs: ui.njk): hero → the builder (#builder: the settings on the left, the live preview on the right and
+    sticky from 1024px; one column on phones and at larger text, with links down to the preview, #xw-preview) → tips
+    (#tips) → next steps (the Games hub first). No page nav (three sections).
+    The clues: content/games/crossword.csv (content/games/README.md "Crossword", the owner's guide), read and checked at
+    build by eleventy/filters/crossword.js → the `crossword` global (src/_data/crossword.js). The puzzles' logic:
+    src/assets/js/crossword-core.js (window.GVCrossword: the settings, the pool, the seeded layout, the numbering, the
+    one-page fit, the link) on src/assets/js/games-core.js (window.GVGames); the builder: src/assets/js/crossword.js
+    (Alpine `crosswordBuilder`: the form, the preview, printing) with src/assets/js/games-ui.js (window.GVGamesUI:
+    storage, the link, printing); the words: src/_i18n/crossword.json (crossword.*: the page's; crossword.ui.*: the
+    builder's; crossword.sheet.*: a SHEET's, both languages — a sheet's language is chosen apart from the page's) and
+    games.json (games.ui.*: the builder words every game shares; games.sheet.*: the sheet words they share — the layout
+    hands both to games-ui.js: gamesWords); the look: src/assets/css/areas/games.css (gm-*: the builder frame, the
+    paper, printing) and areas/crossword.css (xw-*: the grid, the clues, the word bank) through /assets/css/crossword.css.
+    #xw-data hands the script the clues (crossword.items), the themes, their names, the builder's words and the sheet
+    words of both languages, and the site's address for the small print (eleventy/script-json.js jsonScript).
+    #xw-print, the print-only container at the end of the page (a child of <main>), is filled with the sheets when
+    printing (html[data-print="crossword"]: only the sheets go on paper; the browser's own Print fills it too, on
+    beforeprint). If crossword.js itself does not arrive, the notice before the component (.xw-alert-load) says so; the
+    one inside it (.gm-alert) covers the rest (the clues or a core missing).
+    Without JavaScript: the builder says it needs it and shows a SAMPLE sheet the build made with the very same core
+    (eleventy/filters/crossword.js crosswordSample: Easy, the page's language, game code GV65 — no date on it, so
+    nothing on the page moves with the build's day), which prints as it is (areas/games.css). Every word from the CSV
+    and the builder goes in as text (autoescape here, textContent / x-text in the script), never as HTML. -#}
+{% import "macros/ui.njk" as ui with context %}
+{%- set otherLang = "en" if lang == "es" else "es" -%}
+{%- set SW = { title: "crossword.sheet.title" | t(lang), intro: "crossword.sheet.intro" | t(lang),
+  intro_bank: "crossword.sheet.intro_bank" | t(lang), across: "crossword.sheet.across" | t(lang),
+  down: "crossword.sheet.down" | t(lang), bank: "crossword.sheet.bank" | t(lang), name: "games.sheet.name" | t(lang),
+  puzzle_of: "games.sheet.puzzle_of" | t(lang), answers_for: "games.sheet.answers_for" | t(lang),
+  answer_key: "games.sheet.answer_key" | t(lang), more: "games.sheet.more" | t(lang), site: games.site } -%}
+{%- set sample = crossword | crosswordSample(lang, { words: SW }) -%}
+
+{#- ======== A puzzle sheet, as the build draws it (the no-JS sample): the same markup the script builds (crossword.js
+    sheetEl), the same stylesheet, the core's sizes (crossword-core.js fit: the cell, the clue size, the clue columns,
+    "below" or "beside"). Empty squares are left out (blank paper, not black blocks: it saves ink); each letter square
+    is placed on the grid by its row and column. ======== -#}
+{% macro sheetHtml(sm, L) %}
+{%- set sh = sm.sheet -%}
+{%- set p = sh.plan -%}
+{%- set W = sm.words -%}
+<article class="gm-sheet xw-sheet" lang="{{ L }}" data-kind="puzzle" data-mode="{{ p.mode }}" data-large="{{ '1' if sh.large else '0' }}" style="--pw:{{ p.box.page.w }}in;--ph:{{ p.box.page.h }}in;--m:{{ p.box.margin }}in;--cell:{{ p.cell }}in;--clue:{{ p.cluePt }}pt;--num:{{ p.numPt }}pt;--letter:{{ p.letterPt }}pt;--title:{{ p.titlePt }}pt;--sub:{{ p.subPt }}pt;--rows:{{ sh.rows }};--cols:{{ sh.cols }};--ccols:{{ p.cols }}">
+  <header class="gm-sheet-head">
+    <span class="gm-sheet-logo" aria-hidden="true">{% icon "grapes", "xw-logo-svg" %}</span>
+    <div class="gm-sheet-titles">
+      <p class="gm-sheet-title xw-title">{{ W.title }}</p>
+      <p class="gm-sheet-sub xw-sub">{{ W.intro_bank if sh.bank.length else W.intro }}</p>
+    </div>
+  </header>
+  {%- if sm.settings.name %}
+  <div class="gm-sheet-name"><p class="gm-sheet-field"><span>{{ W.name }}</span></p></div>
+  {%- endif %}
+  <div class="gm-sheet-body xw-body">
+    <div class="xw-left">
+      <div class="xw-grid" role="img" aria-label="{{ 'crossword.ui.grid_label' | t(lang, { rows: sh.rows, cols: sh.cols }) }}">
+        {%- for c in sh.cells %}<span class="xw-c{{ ' is-shown' if c.show }}" style="grid-area:{{ c.r + 1 }}/{{ c.c + 1 }}">{% if c.n %}<span class="xw-n">{{ c.n }}</span>{% endif %}{% if c.show %}<span class="xw-l">{{ c.ch }}</span>{% endif %}</span>{% endfor -%}
+      </div>
+      {%- if sh.bank.length %}
+      <div class="xw-bank"><p class="xw-h">{{ W.bank }}</p><p class="xw-bank-words">{% for b in sh.bank %}{% if not loop.first %} {% endif %}<span class="xw-bw">{{ b }}</span>{% endfor %}</p></div>
+      {%- endif %}
+    </div>
+    <div class="xw-clues">
+      {%- for part in [["across", sh.across], ["down", sh.down]] %}{% if part[1].length %}
+      <div class="xw-list"><p class="xw-h">{{ W[part[0]] }}</p><ol class="xw-ol">
+        {%- for e in part[1] %}<li class="xw-clue"><b>{{ e.n }}</b><span>{{ e.clue }}{% if sh.lengths and e.enumeration %} <span class="xw-enum">({{ e.enumeration }})</span>{% endif %}</span></li>{% endfor -%}
+      </ol></div>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+  <footer class="gm-sheet-foot"><p>{{ W.more }}</p><p class="gm-sheet-meta">{{ "games.sheet.puzzle_of" | t(L, { n: 1, total: 1, code: sh.code }) }}{% if W.site %} · {{ W.site }}{% endif %}</p></footer>
+</article>
+{% endmacro %}
+
+{#- The way down to the preview and Print where the builder is one column (a phone, a laptop at larger text): a link,
+    never a floating button. Hidden where the preview sits beside the settings (areas/games.css .gm-jump). -#}
+{% macro jump(L) %}<p class="gm-jump" x-show="P().ok"><a class="btn-secondary btn-sm" href="#xw-preview">{% icon "arrow-down", "size-4" %} {{ "games.ui.jump" | t(L) }}</a></p>{% endmacro %}
+
+{#- Hero: the page's one task first (btn-light → the builder), then the tips -#}
+{% call ui.pageHero(lang, "crossword.title" | t(lang), "crossword.hero_sub" | t(lang), "square-pen", "crossword.eyebrow" | t(lang)) %}
+  <div class="hero-actions">
+    <a class="btn-light" href="#builder">{% icon "square-pen", "size-4" %} {{ "games.list.crossword.cta" | t(lang) }}</a>
+    <a class="btn-on-dark" href="#tips">{% icon "lightbulb", "size-4" %} {{ "crossword.hero_tips" | t(lang) }}</a>
+  </div>
+{% endcall %}
+
+{#- ================= The builder =================
+    One Alpine component (crosswordBuilder, src/assets/js/crossword.js): the settings (GVCrossword's, normalized on every
+    change, kept in this browser and in the address's #hash once a link is made), the preview (the real sheet, drawn
+    in inches and scaled to its column) and the actions. Every control is a real button, input or textarea with its
+    label; a chip or a segment that is on says so (aria-pressed). The groups: 1 Your puzzle · 2 Difficulty · 3 Clues
+    · 4 Sheets and paper; the actions and the preview beside them. -#}
+<section id="builder" class="section container-page page-start gm-builder" aria-labelledby="builder-title">
+  {{ ui.sectionHead("crossword.builder_title" | t(lang), "crossword.builder_sub" | t(lang), "", "", "square-pen", { eyebrow: "crossword.builder_eyebrow" | t(lang), tone: "text-grape", id: "builder-title", lang: lang }) }}
+
+  {#- without JavaScript: the sample sheet, which prints as it is -#}
+  <div class="gm-nojs" data-nojs-only>
+    <div class="panel-muted gm-nojs-note">
+      <p class="card-h"><span>{% icon "info", "size-5" %}</span>{{ "games.ui.nojs_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.nojs_sample" | t(lang) }}</p>
+    </div>
+    {%- if sample.ok %}
+    <div class="gm-sample" role="group" aria-label="{{ 'crossword.sample' | t(lang) }}">
+      <div class="gm-sample-stage">{{ sheetHtml(sample, lang) }}</div>
+    </div>
+    {%- else %}
+    <p class="mt-4 text-sm text-muted">{{ "crossword.nojs_short" | t(lang) }}</p>
+    {%- endif %}
+  </div>
+
+  {#- (outside the component: shown when crossword.js did not run, so there is no component to show the one below) -#}
+  <div class="card card-pad gm-alert xw-alert-load" data-js-only x-data x-show="!window.GVCrosswordBuilder" x-cloak role="alert">
+    <div>
+      <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+      <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+    </div>
+  </div>
+
+  <div class="xw-app" data-js-only x-data="crosswordBuilder('{{ lang }}')">
+    <div class="card card-pad gm-alert" x-show="broken" x-cloak role="alert">
+      <div>
+        <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+        <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+        <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+      </div>
+    </div>
+
+    <div class="gm-layout" x-show="!broken">
+      {#- ---------- the settings ---------- -#}
+      <div class="gm-settings">
+        {{ jump(lang) }}
+
+        {#- 1. Your puzzle -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">1</span><span>{{ "crossword.g_puzzle" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <p class="gm-label" id="xw-lang-l">{{ "games.ui.sheet_lang" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="xw-lang-l">
+                {%- for l in [lang, otherLang] %}
+                <button type="button" class="chip" lang="{{ l }}" :aria-pressed="String(s.lang === '{{ l }}')" @click="set('lang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <div class="gm-field-row">
+              <label class="gm-label" for="xw-title">{{ "games.ui.title" | t(lang) }}</label>
+              <input id="xw-title" class="input" type="text" maxlength="60" autocomplete="off" :lang="s.lang" :value="s.title" :placeholder="sw().title" @input="set('title', $event.target.value)">
+            </div>
+            <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.name" @change="set('name', $event.target.checked)"><span>{{ "games.ui.name_line" | t(lang) }}</span></label>
+          </div>
+        </fieldset>
+
+        {#- 2. Difficulty -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">2</span><span>{{ "games.ui.level" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <div class="gm-seg" role="group" aria-label="{{ 'games.ui.level' | t(lang) }}">
+                {%- for lv in ["easy", "medium", "hard", "custom"] %}
+                <button type="button" :aria-pressed="String(s.level === '{{ lv }}')" @click="set('level', '{{ lv }}')">{{ ("games.ui.level_" + lv) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+              {%- for lv in ["easy", "medium", "hard", "custom"] %}
+              <p class="gm-help" x-show="s.level === '{{ lv }}'"{% if lv != "easy" %} x-cloak{% endif %}>{{ ("crossword.level_" + lv) | t(lang) }}</p>
+              {%- endfor %}
+              {#- Large print takes fewer words (GVCrossword.rules): how many, said here (also under Custom's own count) -#}
+              <p class="gm-help" x-show="s.large" x-cloak x-text="largeLine()"></p>
+            </div>
+            <div id="xw-custom" class="xw-custom" x-show="s.level === 'custom'" x-cloak>
+              <div class="gm-field-row">
+                <label class="gm-label" for="xw-count">{{ "crossword.f_count" | t(lang) }}</label>
+                <div class="gm-stepper">
+                  <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.count <= 5)" @click="if (!(s.count <= 5)) set('count', s.count - 1)">{% icon "minus", "size-4" %}<span class="sr-only">{{ "crossword.f_count_less" | t(lang) }}</span></button>
+                  <input id="xw-count" class="input gm-num" type="number" inputmode="numeric" min="5" max="30" step="1" :value="s.count" @change="numDone('count', $event.target)">
+                  <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.count >= 30)" @click="if (!(s.count >= 30)) set('count', s.count + 1)">{% icon "plus", "size-4" %}<span class="sr-only">{{ "crossword.f_count_more" | t(lang) }}</span></button>
+                </div>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="xw-levels-l">{{ "crossword.f_levels" | t(lang) }}</p>
+                <div class="gm-chips" role="group" aria-labelledby="xw-levels-l" aria-describedby="xw-levels-help">
+                  {%- for n in [1, 2, 3] %}
+                  <button type="button" class="chip" :aria-pressed="String(levelOn({{ n }}))" :disabled="levelOn({{ n }}) && s.levels.length === 1" @click="toggleLevel({{ n }})">{{ ("crossword.lv_" + n) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+                <p id="xw-levels-help" class="gm-help">{{ "crossword.f_levels_help" | t(lang) }}</p>
+              </div>
+              <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.bank" @change="set('bank', $event.target.checked)"><span>{{ "crossword.f_bank" | t(lang) }}</span></label>
+              <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.lengths" @change="set('lengths', $event.target.checked)"><span>{{ "crossword.f_lengths" | t(lang) }}</span></label>
+              <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.first" @change="set('first', $event.target.checked)"><span>{{ "crossword.f_first" | t(lang) }}</span></label>
+              <div class="gm-field-row">
+                <label class="gm-label" for="xw-reveal">{{ "crossword.f_reveal" | t(lang) }}</label>
+                <div class="gm-stepper">
+                  <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.reveal <= 0)" @click="if (!(s.reveal <= 0)) set('reveal', s.reveal - 1)">{% icon "minus", "size-4" %}<span class="sr-only">{{ "crossword.f_reveal_less" | t(lang) }}</span></button>
+                  <input id="xw-reveal" class="input gm-num" type="number" inputmode="numeric" min="0" max="20" step="1" aria-describedby="xw-reveal-help" :value="s.reveal" @change="numDone('reveal', $event.target)">
+                  <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.reveal >= 20)" @click="if (!(s.reveal >= 20)) set('reveal', s.reveal + 1)">{% icon "plus", "size-4" %}<span class="sr-only">{{ "crossword.f_reveal_more" | t(lang) }}</span></button>
+                </div>
+                <p id="xw-reveal-help" class="gm-help">{{ "crossword.f_reveal_help" | t(lang) }}</p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        {#- 3. Clues -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">3</span><span>{{ "crossword.g_clues" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <p class="gm-label" id="xw-themes-l">{{ "games.ui.themes" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="xw-themes-l" aria-describedby="xw-themes-help">
+                {%- for th in crossword.themes or [] %}
+                <button type="button" class="chip" :aria-pressed="String(themeOn('{{ th }}'))" :disabled="s.only" @click="toggleTheme('{{ th }}')"><span>{{ ("crossword.theme." + th) | t(lang) }}</span><span class="gm-chip-n" x-text="themeN('{{ th }}')"></span></button>
+                {%- endfor %}
+              </div>
+              <p id="xw-themes-help" class="gm-help">{{ "crossword.themes_help" | t(lang) }}</p>
+            </div>
+            {#- the pool, said aloud as it changes; too few: what to do, here too -#}
+            <p class="gm-count" aria-live="polite" :class="P().ok ? '' : 'is-short'" x-text="poolLine()"></p>
+            <p class="gm-help gm-onecol" x-show="!P().ok" x-cloak x-text="shortText()"></p>
+            {{ jump(lang) }}
+            <div class="gm-field-row">
+              <label class="gm-label" for="xw-mine">{{ "crossword.f_mine" | t(lang) }}</label>
+              <textarea id="xw-mine" class="input gm-textarea" rows="4" maxlength="4000" spellcheck="true" aria-describedby="xw-mine-help xw-mine-check" :lang="s.lang" placeholder="{{ 'crossword.f_mine_ph' | t(lang) }}" :value="s.mine" @input="set('mine', $event.target.value)"></textarea>
+              <p id="xw-mine-help" class="gm-help">{{ "crossword.f_mine_help" | t(lang) }}</p>
+              <div id="xw-mine-check" class="gm-help" aria-live="polite">
+                <p class="is-ok" x-show="mineN() > 0" x-text="mineLine()"></p>
+                <template x-for="m in mineProblems()" :key="m"><p class="is-err" x-text="m"></p></template>
+              </div>
+            </div>
+            <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.only" :disabled="!s.only && mineN() < 1" :aria-describedby="!s.only && mineN() < 1 ? 'xw-only-help' : null" @change="set('only', $event.target.checked)"><span>{{ "crossword.f_only" | t(lang) }}</span></label>
+            {#- (why the switch waits: no clue of your own yet) -#}
+            <p id="xw-only-help" class="gm-help gm-indent" x-show="!s.only && mineN() < 1">{{ "crossword.f_only_help" | t(lang) }}</p>
+            <p class="gm-anon-note">{% icon "shield-check", "size-4 shrink-0 text-vine" %}<span>{{ "crossword.f_anon" | t(lang) }}</span></p>
+          </div>
+        </fieldset>
+
+        {#- 4. Sheets and paper -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">4</span><span>{{ "crossword.g_sheets" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <label class="gm-label" for="xw-sheets">{{ "games.ui.sheets" | t(lang) }}</label>
+              <div class="gm-stepper">
+                <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.sheets <= 1)" @click="if (!(s.sheets <= 1)) set('sheets', s.sheets - 1)">{% icon "minus", "size-4" %}<span class="sr-only">{{ "games.ui.less" | t(lang) }}</span></button>
+                <input id="xw-sheets" class="input gm-num" type="number" inputmode="numeric" min="1" max="100" step="1" :value="s.sheets" @change="numDone('sheets', $event.target)">
+                <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.sheets >= 100)" @click="if (!(s.sheets >= 100)) set('sheets', s.sheets + 1)">{% icon "plus", "size-4" %}<span class="sr-only">{{ "games.ui.more" | t(lang) }}</span></button>
+              </div>
+            </div>
+            <div class="gm-chips" role="group" aria-label="{{ 'games.ui.same_label' | t(lang) }}">
+              <button type="button" class="chip" :aria-pressed="String(!s.same)" @click="set('same', false)">{% icon "shuffle", "size-4" %}{{ "games.ui.diff" | t(lang) }}</button>
+              <button type="button" class="chip" :aria-pressed="String(s.same)" @click="set('same', true)">{% icon "copy", "size-4" %}{{ "games.ui.same" | t(lang) }}</button>
+            </div>
+            <div class="gm-field-row">
+              <label class="gm-label" for="xw-code">{{ "games.ui.code" | t(lang) }}</label>
+              <div class="gm-code-row">
+                <input id="xw-code" class="input gm-code" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="xw-code-help" :aria-invalid="codeErr ? 'true' : null" :value="codeDraft" @input="codeDraft = $event.target.value" @change="codeDone()" @keydown.enter.prevent="codeDone()">
+                <button type="button" class="btn-secondary btn-sm" @click="newCode()">{% icon "dices", "size-4" %} {{ "games.ui.new_code" | t(lang) }}</button>
+              </div>
+              <p id="xw-code-help" class="gm-help"><span x-show="!codeErr">{{ "games.ui.code_help" | t(lang) }}</span><span class="is-err" x-show="codeErr" x-cloak>{{ "games.ui.code_bad" | t(lang) }}</span></p>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="xw-key-l">{{ "games.ui.key" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="xw-key-l">
+                <button type="button" :aria-pressed="String(s.key === 'none')" @click="set('key', 'none')">{{ "games.ui.key_none" | t(lang) }}</button>
+                <button type="button" :aria-pressed="String(s.key === 'end')" @click="set('key', 'end')">{{ "games.ui.key_end" | t(lang) }}</button>
+              </div>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="xw-paper-l">{{ "games.ui.paper" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="xw-paper-l">
+                {%- for pp in ["letter", "a4"] %}
+                <button type="button" class="chip" :aria-pressed="String(s.paper === '{{ pp }}')" @click="set('paper', '{{ pp }}')">{{ ("games.ui.paper_" + pp) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="xw-orient-l">{{ "games.ui.orient" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="xw-orient-l">
+                {%- for o in ["portrait", "landscape"] %}
+                <button type="button" class="chip" :aria-pressed="String(s.orient === '{{ o }}')" @click="set('orient', '{{ o }}')"><span class="gm-orient-ic is-{{ o }}" aria-hidden="true"></span>{{ ("games.ui.orient_" + o) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.large" @change="set('large', $event.target.checked)"><span>{{ "games.ui.large" | t(lang) }}</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      {#- ---------- the preview and the actions (sticky beside the settings from 1024px) ---------- -#}
+      <div class="gm-aside sticky-aside">
+        <div class="card gm-preview" id="xw-preview" x-ref="preview">
+          <h3 class="h-card">{{ "games.ui.preview" | t(lang) }}</h3>
+          <div class="gm-actions">
+            <button type="button" class="btn-primary gm-print-btn" :disabled="!P().ok || busy" @click="printNow()">{% icon "printer", "size-4" %} {{ "games.ui.print" | t(lang) }}</button>
+            <button type="button" class="btn-secondary btn-sm" @click="copyLink($el)">{% icon "link", "size-4" %} {{ "games.ui.copy_link" | t(lang) }}</button>
+            <button type="button" class="btn-ghost btn-sm" x-ref="overBtn" @click="askStartOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.start_over" | t(lang) }}</button>
+          </div>
+          <label class="sr-only" for="xw-link">{{ "games.ui.link_field" | t(lang) }}</label>
+          <input id="xw-link" class="input gm-link-field" type="text" readonly hidden x-ref="linkField">
+          {#- Start over? (asked in the page; Escape or "Keep my settings" keeps them) -#}
+          <div class="gm-confirm" x-show="asking" x-cloak role="group" aria-labelledby="xw-over-q" @keydown.escape.prevent.stop="keepSettings()">
+            <p id="xw-over-q" class="gm-confirm-q">{{ "games.ui.over_q" | t(lang) }}</p>
+            <div class="gm-confirm-btns">
+              <button type="button" class="btn-ghost btn-sm text-danger" @click="startOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.over_yes" | t(lang) }}</button>
+              <button type="button" class="btn-secondary btn-sm" x-ref="overNo" @click="keepSettings()">{{ "games.ui.over_no" | t(lang) }}</button>
+            </div>
+          </div>
+          <div class="gm-pdf">
+            <p class="gm-help">{% icon "file-down", "size-4 shrink-0" %}<span>{{ "games.ui.print_help" | t(lang) }}</span></p>
+            <details class="gm-pdf-more">
+              <summary>{{ "games.ui.print_more" | t(lang) }}</summary>
+              <p class="gm-help">{{ "games.ui.print_help_more" | t(lang) }}</p>
+            </details>
+          </div>
+          <p class="gm-sheet-line" x-show="P().ok" x-text="sheetLine()"></p>
+          <p class="gm-busy" x-show="busy" x-cloak role="status" x-text="busyText()"></p>
+          {#- what the sheet shown could not have as asked (words left out, fewer words to fit), said as it changes -#}
+          <div class="xw-notes" aria-live="polite">
+            <template x-for="m in notes()" :key="m"><p class="gm-help xw-note" x-text="m"></p></template>
+          </div>
+          <div class="gm-pager" x-show="P().ok">
+            <button type="button" class="btn-ghost btn-sm gm-pg" :aria-disabled="String(idx <= 0)" @click="go(-1)">{% icon "chevron-left", "size-4" %}<span class="sr-only">{{ "games.ui.prev" | t(lang) }}</span></button>
+            <p class="gm-pager-n" aria-live="polite" x-text="pagerLine()"></p>
+            <button type="button" class="btn-ghost btn-sm gm-pg" :aria-disabled="String(idx >= s.sheets - 1)" @click="go(1)">{% icon "chevron-right", "size-4" %}<span class="sr-only">{{ "games.ui.next" | t(lang) }}</span></button>
+            <button type="button" class="btn-ghost btn-sm gm-key-btn xw-key-btn" :aria-pressed="String(showKey)" @click="toggleKey()">{% icon "eye", "size-4" %} {{ "games.ui.show_key" | t(lang) }}</button>
+          </div>
+          {#- the sheet (crossword.js draws it here: the real sheet, in inches, scaled to the column) -#}
+          <div class="gm-stage" x-ref="stage" x-show="P().ok" role="group" :aria-label="previewLabel()"></div>
+          <div class="gm-short" x-show="!P().ok" x-cloak role="status">
+            <p class="card-h"><span>{% icon "circle-alert", "size-5" %}</span><span>{{ "crossword.ui.short_title" | t(lang) }}</span></p>
+            <p class="mt-2 text-sm leading-relaxed text-muted" x-text="shortText()"></p>
+          </div>
+          <div class="gm-notes">
+            <p class="gm-saved">{% icon "lock", "size-3 inline -mt-0.5" %} {{ "games.ui.saved_note" | t(lang) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= Tips ================= -#}
+<section id="tips" class="section section-band" aria-labelledby="tips-title">
+  <div class="container-page">
+    {{ ui.sectionHead("crossword.tips_title" | t(lang), "crossword.tips_sub" | t(lang), "", "", "lightbulb", { eyebrow: "crossword.tips_eyebrow" | t(lang), tone: "text-lv", id: "tips-title", lang: lang }) }}
+    <ul class="grid-cards-4" role="list">
+      {%- for tip in [["sprout", "bg-vine-soft text-vine"], ["shuffle", "bg-gv-soft text-gv"], ["pen-line", "bg-lv-soft text-lv"], ["message-circle", "bg-grape-soft text-grape"]] %}
+      <li class="card card-pad">
+        <span class="grid size-11 place-items-center rounded-xl {{ tip[1] }}">{% icon tip[0], "size-5" %}</span>
+        <h3 class="h-card mt-3">{{ ("crossword.tip" + loop.index + "_t") | t(lang) }}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-muted">{{ ("crossword.tip" + loop.index) | t(lang) }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="mt-6 flex max-w-3xl items-start gap-2 text-sm leading-relaxed text-muted">{% icon "shield-check", "mt-0.5 size-4 shrink-0 text-vine" %}<span>{{ "games.tip1" | t(lang) }}</span></p>
+  </div>
+</section>
+
+{#- ================= Next steps ================= -#}
+<section id="next" class="section container-page" aria-labelledby="next-title">
+  {{ ui.sectionHead("crossword.next_title" | t(lang), "crossword.next_sub" | t(lang), "", "", "compass", { eyebrow: "common.next_steps" | t(lang), id: "next-title", lang: lang }) }}
+  {{ ui.nextSteps([
+    { href: "/games/" | lurl(lang), title: "games.more" | t(lang), text: ui.gamesMore("crossword", lang), cta: "games.more_cta" | t(lang), icon: "dices", tone: "grape" },
+    { href: "/games/bingo/" | lurl(lang), title: "games.list.bingo.name" | t(lang), text: "games.list.bingo.text" | t(lang), cta: "games.list.bingo.cta" | t(lang), icon: "grid-3x3", tone: "vine" },
+    { href: "/shop/#books" | lurl(lang), title: "nav.shop" | t(lang), text: "nav.shop_desc" | t(lang), cta: "nav.shop" | t(lang), icon: "book-open", tone: "gv" },
+    { href: "/contribute/" | lurl(lang), title: "nav.contribute" | t(lang), text: "nav.contribute_desc" | t(lang), cta: "nav.contribute" | t(lang), icon: "pen-line", tone: "lv" }
+  ], lang) }}
+</section>
+
+{#- ================= For the script =================
+    The clues and the words (#xw-data); the logo the sheets draw (#xw-icons: copied by the script, never written as
+    HTML); the print-only container (#xw-print: a child of <main>, so the print rules leave out everything else). -#}
+<script type="application/json" id="xw-data">{{ {
+  items: crossword.items or [],
+  themes: crossword.themes or [],
+  ui: "crossword.ui." | tGroup(lang),
+  sheet: { en: "crossword.sheet." | tGroup("en"), es: "crossword.sheet." | tGroup("es") },
+  site: games.site
+} | jsonScript | safe }}</script>
+<template id="xw-icons"><span data-i="grapes">{% icon "grapes", "xw-logo-svg" %}</span></template>
+<div id="xw-print" class="gm-print" aria-hidden="true"></div>

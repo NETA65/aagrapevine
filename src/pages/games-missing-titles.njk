@@ -1,0 +1,397 @@
+---
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}games/missing-titles/index.html"
+layout: layouts/base.njk
+pageKey: games
+titleKey: titles.title
+descKey: titles.meta_desc
+bodyClass: gm-page mtl-page
+pageScripts: ["/assets/js/games-core.js", "/assets/js/games-ui.js", "/assets/js/missing-titles-core.js", "/assets/js/missing-titles.js"]
+pageStyles: ["/assets/css/missing-titles.css"]
+gamesWords: true
+---
+{#- /games/missing-titles/ — MISSING TITLES / TÍTULOS ESCONDIDOS (Committee › Games, round 40; pageKey "games": the menu
+    marks Committee › Games, the breadcrumb search engines read is Home › Games › Missing Titles). Grapevine and La Viña
+    book covers without their titles — the cropped cover ART the site keeps of every store book (no cover shows its
+    title) — to match with their titles: a sheet to print (the owner's sample: the covers' grid, a number box on each,
+    and the numbered list of titles), memory cards to cut apart, or big show cards for a group's "Name that book".
+    Flow (docs: ui.njk): hero → the builder (#builder: the settings on the left, the live preview on the right and
+    sticky from 1024px; one column on phones and at larger text, with links down to the preview, #gm-preview) → ways to
+    play (#tips) → next steps (the Games hub, the books on the Shop). No page nav.
+    The books: db.shop (data/site/shop.json `books`, the Shop's #books — the stores' listings read every day) through
+    eleventy/filters/missing-titles.js titlesBooks: only what the game needs (id, store, language, title, art, group,
+    the art's size). No covers at all (no shop.json, no books, no art files yet): the page says so and the builder is
+    not there. The game's logic: src/assets/js/missing-titles-core.js (window.GVTitles: the pool — one book a group —,
+    the settings, the seeded draw, the pages in inches); the builder: src/assets/js/missing-titles.js (Alpine
+    `titlesBuilder`); the shared pieces of every game: games-core.js (GVGames), games-ui.js (GVGamesUI: storage, the
+    link, printing — it waits for every cover to decode —, the live region), areas/games.css (gm-: the builder frame,
+    the paper, printing); this game's look: areas/missing-titles.css (mtl-), linked through /assets/css/missing-titles.css;
+    the words: src/_i18n/missing-titles.json (titles.*: the page's; titles.ui.*: the builder's; titles.sheet.*: a
+    SHEET's, in both languages — a sheet's language is chosen apart from the page's) and games.json (games.ui.*,
+    games.sheet.*: base.njk hands them over, gamesWords).
+    #mtl-data hands the script the books, the site's address and the sheet words of both languages; the print-only
+    container #mtl-print (.gm-print, a child of <main>) is filled with the pages while printing.
+    Without JavaScript: the builder says it needs it and shows a SAMPLE sheet the build drew with the very same core
+    (titlesSample: Easy, 9 covers of the page language's store, game code GV65), which prints as it is. Every title
+    goes in as text (autoescape here, textContent in the script). A cover's alt text is "Cover n" — never its title,
+    which is the answer. The owner's guide: how-to/missing-titles.md. -#}
+{% import "macros/ui.njk" as ui with context %}
+{%- set books = db.shop | titlesBooks -%}
+{%- set covers = books | selectattr("art") | length -%}
+{%- set sheetWords = ["games.sheet." | tGroup(lang), "titles.sheet." | tGroup(lang)] -%}
+{%- set sample = books | titlesSample(lang, sheetWords, games.site) -%}
+{%- set otherLang = "en" if lang == "es" else "es" -%}
+
+{#- ======== A sheet page as the build draws it (the no-JS sample): the same markup the script builds for a "sheet" page
+    (missing-titles.js sheetPage), the same stylesheet; the sizes are the core's (GVTitles.page: inches and points).
+    ======== -#}
+{% macro sheetPage(pg) %}
+{%- set g = pg.grid -%}
+<article class="gm-sheet mtl-sheet" lang="{{ pg.lang }}" data-kind="{{ pg.kind }}" data-ink="{{ pg.ink }}" style="--pw:{{ pg.paper.w }}in;--ph:{{ pg.paper.h }}in;--m:{{ pg.paper.m }}in;--cols:{{ g.cols }};--cell:{{ g.cell }}in;--gap:{{ g.gap }}in;--box:{{ g.box }}in;--below:{{ g.below }}in">
+  <header class="gm-sheet-head">
+    <span class="gm-sheet-logo" aria-hidden="true">{% icon "grapes", "mtl-logo-svg" %}</span>
+    <div class="gm-sheet-titles"><p class="gm-sheet-title">{{ pg.head.title }}</p><p class="gm-sheet-sub">{{ pg.head.sub }}</p></div>
+  </header>
+  <p class="gm-sheet-intro">{{ pg.head.intro }}</p>
+  {%- if pg.name %}
+  <div class="gm-sheet-name"><p class="gm-sheet-field"><span>{{ pg.nameWord }}</span></p></div>
+  {%- endif %}
+  <div class="gm-sheet-body mtl-body">
+    <ol class="mtl-grid" role="list">
+      {#- (loading="lazy": with JavaScript the sample is hidden and its covers are never fetched; without it — the only
+          time the sample shows — a browser loads them at once, as the HTML spec says, so it still prints whole) -#}
+      {%- for c in pg.covers %}
+      <li class="mtl-cover"><span class="mtl-art-box"><img class="mtl-art" src="{{ c.art }}" alt="{{ c.alt }}" width="{{ c.w }}" height="{{ c.h }}" loading="lazy" decoding="async">{% if not g.lines %}<span class="mtl-box" aria-hidden="true"></span>{% endif %}</span>{% if g.lines %}<span class="mtl-write" aria-hidden="true">{% for i in range(0, g.lines) %}<span class="mtl-line"></span>{% endfor %}</span>{% endif %}</li>
+      {%- endfor %}
+    </ol>
+    {%- if pg.list %}
+    <section class="mtl-list" style="--pt:{{ pg.list.pt }}pt;--num:{{ pg.list.numW }}in">
+      <p class="mtl-list-h">{{ pg.list.heading }}</p>
+      <div class="mtl-cols">
+        {%- for col in pg.list.cols %}
+        <ol class="mtl-col" role="list">
+          {%- for e in col %}
+          <li class="mtl-entry"><span class="mtl-num">{{ e.num }}.</span><span class="mtl-t" lang="{{ e.lang }}">{{ e.title }}</span></li>
+          {%- endfor %}
+        </ol>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+  </div>
+  <footer class="gm-sheet-foot"><p class="mtl-books">{{ pg.foot.books }}</p><p class="gm-sheet-meta">{{ pg.foot.meta }}</p><p class="mtl-credit">{{ pg.foot.credit }}</p></footer>
+</article>
+{% endmacro %}
+
+{#- The way down to the preview and Print where the builder is one column (a phone, a laptop at larger text): a link,
+    never a floating button (main.css: nothing covers content). Hidden where the preview sits beside the settings
+    (areas/games.css .gm-jump). -#}
+{% macro jump(L) %}<p class="gm-jump" x-show="ok()"><a class="btn-secondary btn-sm" href="#gm-preview">{% icon "arrow-down", "size-4" %} {{ "games.ui.jump" | t(L) }}</a></p>{% endmacro %}
+
+{#- Hero: the page's one task first (btn-light → the builder), then the ways to play -#}
+{% call ui.pageHero(lang, "titles.title" | t(lang), "titles.hero_sub" | t(lang), "book-image", "titles.eyebrow" | t(lang)) %}
+  <div class="hero-actions">
+    <a class="btn-light" href="#builder">{% icon "book-image", "size-4" %} {{ "titles.hero_btn" | t(lang) }}</a>
+    <a class="btn-on-dark" href="#tips">{% icon "lightbulb", "size-4" %} {{ "titles.hero_tips" | t(lang) }}</a>
+  </div>
+{% endcall %}
+
+{#- ================= The builder =================
+    One Alpine component (titlesBuilder, src/assets/js/missing-titles.js): the settings (GVTitles's, normalized on every
+    change, kept in this browser and in the address's #hash once a link is made), the preview (the real page, drawn in
+    inches and scaled to its column; a pager through every page that prints) and the actions. Every control is a real
+    button, input or select with its label; a choice that is on says so (aria-pressed). The groups: 1 The books ·
+    2 The game · 3 How many · 4 On paper; the actions and the preview beside them. -#}
+<section id="builder" class="section container-page page-start gm-builder" aria-labelledby="builder-title">
+  {{ ui.sectionHead("titles.builder_title" | t(lang), "titles.builder_sub" | t(lang), "", "", "book-image", { eyebrow: "titles.builder_eyebrow" | t(lang), tone: "text-grape", id: "builder-title", lang: lang }) }}
+
+  {%- if not covers %}
+  {#- no covers at all (no shop.json yet, no books, no art files): no builder, no sample — the books on the Shop -#}
+  <div class="panel-muted mtl-none" role="status">
+    <p class="card-h"><span>{% icon "book-image", "size-5" %}</span>{{ "titles.none_title" | t(lang) }}</p>
+    <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "titles.none_text" | t(lang) }}</p>
+    <a class="btn-secondary btn-sm mt-4" href="{{ '/shop/' | lurl(lang) }}#books">{% icon "library", "size-4" %} {{ "titles.none_btn" | t(lang) }}</a>
+  </div>
+  {%- else %}
+
+  {#- without JavaScript: the sample sheet, which prints as it is (areas/games.css: .gm-nojs > .gm-sample) -#}
+  <div class="gm-nojs" data-nojs-only>
+    <div class="panel-muted gm-nojs-note">
+      <p class="card-h"><span>{% icon "info", "size-5" %}</span>{{ "games.ui.nojs_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.nojs_sample" | t(lang) }}</p>
+    </div>
+    {%- if sample.ok %}
+    <div class="gm-sample" role="group" aria-label="{{ 'titles.sample' | t(lang) }}">
+      <div class="gm-sample-stage">{{ sheetPage(sample.page) }}</div>
+    </div>
+    {%- else %}
+    <p class="mt-4 text-sm text-muted">{{ "titles.nojs_short" | t(lang) }}</p>
+    {%- endif %}
+  </div>
+
+  {#- (outside the component: shown when missing-titles.js did not run, so there is no component to show the one below) -#}
+  <div class="card card-pad gm-alert" data-js-only x-data x-show="!window.GVTitlesBuilder" x-cloak role="alert">
+    <div>
+      <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+      <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+    </div>
+  </div>
+
+  <div class="mtl-app" data-js-only x-data="titlesBuilder('{{ lang }}')">
+    <div class="card card-pad gm-alert" x-show="broken" x-cloak role="alert">
+      <div>
+        <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+        <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+        <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+      </div>
+    </div>
+
+    <div class="gm-layout" x-show="ready && !broken" x-cloak>
+      {#- ---------- the settings ---------- -#}
+      <div class="gm-settings">
+        {{ jump(lang) }}
+
+        {#- 1. The books -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">1</span><span>{{ "titles.g_books" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <p class="gm-label" id="mtl-pubs-l">{{ "titles.f_pubs" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="mtl-pubs-l" aria-describedby="mtl-pubs-help">
+                {%- for p in (["lv", "gv", "both"] if lang == "es" else ["gv", "lv", "both"]) %}
+                <button type="button" class="chip" :aria-pressed="String(s.pubs === '{{ p }}')" @click="set('pubs', '{{ p }}')"><span>{{ ("titles.pub_" + p) | t(lang) }}</span><span class="gm-chip-n" x-text="haveOf('{{ p }}')"></span></button>
+                {%- endfor %}
+              </div>
+              <p id="mtl-pubs-help" class="gm-help">{{ "titles.f_pubs_help" | t(lang) }}</p>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="mtl-lang-l">{{ "games.ui.sheet_lang" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="mtl-lang-l" aria-describedby="mtl-lang-help">
+                {%- for l in [lang, otherLang] %}
+                <button type="button" lang="{{ l }}" :aria-pressed="String(s.lang === '{{ l }}')" @click="set('lang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+              <p id="mtl-lang-help" class="gm-help">{{ "titles.f_lang_help" | t(lang) }}</p>
+            </div>
+          </div>
+        </fieldset>
+
+        {#- 2. The game -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">2</span><span>{{ "titles.g_game" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <p class="gm-label" id="mtl-format-l">{{ "titles.f_format" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="mtl-format-l" aria-describedby="mtl-format-help">
+                {%- for f in [["sheet", "file-text"], ["memory", "layout-grid"], ["show", "presentation"]] %}
+                <button type="button" class="chip" :aria-pressed="String(s.format === '{{ f[0] }}')" @click="set('format', '{{ f[0] }}')">{% icon f[1], "size-4" %}{{ ("titles.fmt_" + f[0]) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+              <p id="mtl-format-help" class="gm-help">
+                {%- for f in ["sheet", "memory", "show"] %}<span x-show="s.format === '{{ f }}'"{% if f != "sheet" %} x-cloak{% endif %}>{{ ("titles.fmt_" + f + "_help") | t(lang) }}</span>{% endfor -%}
+              </p>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="mtl-level-l">{{ "games.ui.level" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="mtl-level-l" aria-describedby="mtl-level-help">
+                {%- for v in ["easy", "medium", "hard"] %}
+                <button type="button" :aria-pressed="String(s.level === '{{ v }}')" @click="set('level', '{{ v }}')">{{ ("games.ui.level_" + v) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+              <p id="mtl-level-help" class="gm-help">
+                {%- for v in ["easy", "medium", "hard"] %}<span x-show="s.level === '{{ v }}'"{% if v != "easy" %} x-cloak{% endif %}>{{ ("titles.level_" + v + "_help") | t(lang) }}</span>{% endfor -%}
+              </p>
+            </div>
+            <div class="gm-field-row">
+              <label class="gm-label" for="mtl-count">{{ "titles.f_count" | t(lang) }}</label>
+              <div class="gm-chips mtl-presets" role="group" aria-label="{{ 'titles.count_presets' | t(lang) }}">
+                {%- for n in [6, 9, 12, 16, 20, 24] %}
+                <button type="button" class="chip gm-chip-num" :aria-pressed="String(k() === {{ n }})" :disabled="have() < {{ n }}" @click="set('count', {{ n }})">{{ n }}</button>
+                {%- endfor %}
+                <button type="button" class="chip" :aria-pressed="String(have() > 0 && k() === have() && [6, 9, 12, 16, 20, 24].indexOf(have()) < 0)" :disabled="have() < 6" @click="set('count', have())" x-text="ui('all_n', { n: have() })"></button>
+              </div>
+              <div class="gm-stepper mt-2">
+                <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(k() <= 6)" @click="if (!(k() <= 6)) set('count', k() - 1)">{% icon "minus", "size-4" %}<span class="sr-only">{{ "games.ui.less" | t(lang) }}</span></button>
+                <input id="mtl-count" class="input gm-num" type="number" inputmode="numeric" min="6" :max="Math.max(6, have())" step="1" aria-describedby="mtl-count-help" :value="k()" @change="countDone($event.target)" @keydown.enter.prevent="countDone($event.target)">
+                <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(k() >= have())" @click="if (!(k() >= have())) set('count', k() + 1)">{% icon "plus", "size-4" %}<span class="sr-only">{{ "games.ui.more" | t(lang) }}</span></button>
+              </div>
+              <p id="mtl-count-help" class="gm-count" :class="ok() ? '' : 'is-short'" aria-live="polite" x-text="countLine()"></p>
+            </div>
+            <div class="gm-field-row" x-show="s.format === 'show'" x-cloak>
+              <p class="gm-label" id="mtl-per-l">{{ "titles.f_per" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="mtl-per-l">
+                {%- for n in [1, 2] %}
+                <button type="button" :aria-pressed="String(s.per === {{ n }})" @click="set('per', {{ n }})">{{ n }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            {{ jump(lang) }}
+          </div>
+        </fieldset>
+
+        {#- 3. How many -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">3</span><span>{{ "titles.g_sheets" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <label class="gm-label" for="mtl-sheets"><span x-show="s.format === 'sheet'">{{ "titles.f_sheets" | t(lang) }}</span><span x-show="s.format !== 'sheet'" x-cloak>{{ "titles.f_sets" | t(lang) }}</span></label>
+              <div class="gm-stepper">
+                <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.sheets <= 1)" @click="if (!(s.sheets <= 1)) set('sheets', s.sheets - 1)">{% icon "minus", "size-4" %}<span class="sr-only">{{ "games.ui.less" | t(lang) }}</span></button>
+                <input id="mtl-sheets" class="input gm-num" type="number" inputmode="numeric" min="1" max="100" step="1" aria-describedby="mtl-sheets-help" :value="s.sheets" @change="sheetsDone($event.target)" @keydown.enter.prevent="sheetsDone($event.target)">
+                <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.sheets >= 100)" @click="if (!(s.sheets >= 100)) set('sheets', s.sheets + 1)">{% icon "plus", "size-4" %}<span class="sr-only">{{ "games.ui.more" | t(lang) }}</span></button>
+              </div>
+              <p id="mtl-sheets-help" class="gm-help">{{ "titles.f_sheets_help" | t(lang) }}</p>
+            </div>
+            <div class="gm-chips" role="group" aria-label="{{ 'games.ui.same_label' | t(lang) }}">
+              <button type="button" class="chip" :aria-pressed="String(!s.same)" @click="set('same', false)">{% icon "shuffle", "size-4" %}{{ "games.ui.diff" | t(lang) }}</button>
+              <button type="button" class="chip" :aria-pressed="String(s.same)" @click="set('same', true)">{% icon "copy", "size-4" %}{{ "games.ui.same" | t(lang) }}</button>
+            </div>
+            <div class="gm-field-row">
+              <label class="gm-label" for="mtl-code">{{ "games.ui.code" | t(lang) }}</label>
+              <div class="gm-code-row">
+                <input id="mtl-code" class="input gm-code" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="mtl-code-help" :aria-invalid="codeErr ? 'true' : null" :value="codeDraft" @input="codeDraft = $event.target.value" @change="codeDone()" @keydown.enter.prevent="codeDone()">
+                <button type="button" class="btn-secondary btn-sm" @click="newCode()">{% icon "dices", "size-4" %} {{ "games.ui.new_code" | t(lang) }}</button>
+              </div>
+              <p id="mtl-code-help" class="gm-help"><span x-show="!codeErr">{{ "games.ui.code_help" | t(lang) }}</span><span class="is-err" x-show="codeErr" x-cloak>{{ "games.ui.code_bad" | t(lang) }}</span></p>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="mtl-key-l">{{ "games.ui.key" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="mtl-key-l" aria-describedby="mtl-key-help">
+                <button type="button" :aria-pressed="String(!s.key)" @click="set('key', false)">{{ "games.ui.key_none" | t(lang) }}</button>
+                <button type="button" :aria-pressed="String(s.key)" @click="set('key', true)">{{ "games.ui.key_end" | t(lang) }}</button>
+              </div>
+              <p id="mtl-key-help" class="gm-help">{{ "titles.f_key_help" | t(lang) }}</p>
+            </div>
+          </div>
+        </fieldset>
+
+        {#- 4. On paper -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">4</span><span>{{ "titles.g_paper" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <label class="gm-label" for="mtl-title">{{ "games.ui.title" | t(lang) }}</label>
+              <input id="mtl-title" class="input" type="text" maxlength="60" autocomplete="off" :lang="s.lang" :value="s.title" :placeholder="sw('title')" @input="set('title', $event.target.value)">
+            </div>
+            <label class="gm-switch-row" x-show="s.format === 'sheet'"><input type="checkbox" class="cm-switch" :checked="s.name" @change="set('name', $event.target.checked)"><span>{{ "games.ui.name_line" | t(lang) }}</span></label>
+            <div class="gm-field-row">
+              <p class="gm-label" id="mtl-ink-l">{{ "games.ui.ink" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="mtl-ink-l" aria-describedby="mtl-ink-help">
+                <button type="button" class="chip" :aria-pressed="String(s.ink === 'color')" @click="set('ink', 'color')">{% icon "palette", "size-4" %}{{ "games.ui.ink_color" | t(lang) }}</button>
+                <button type="button" class="chip" :aria-pressed="String(s.ink === 'bw')" @click="set('ink', 'bw')">{% icon "droplet", "size-4" %}{{ "games.ui.ink_bw" | t(lang) }}</button>
+              </div>
+              <p id="mtl-ink-help" class="gm-help">{{ "titles.f_ink_help" | t(lang) }}</p>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="mtl-paper-l">{{ "games.ui.paper" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="mtl-paper-l">
+                {%- for p in ["letter", "a4"] %}
+                <button type="button" :aria-pressed="String(s.paper === '{{ p }}')" @click="set('paper', '{{ p }}')">{{ ("games.ui.paper_" + p) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="mtl-orient-l">{{ "games.ui.orient" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="mtl-orient-l">
+                {%- for o in ["portrait", "landscape"] %}
+                <button type="button" :aria-pressed="String(s.orient === '{{ o }}')" @click="set('orient', '{{ o }}')"><span class="gm-orient-ic is-{{ o }}" aria-hidden="true"></span> {{ ("games.ui.orient_" + o) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <p class="gm-anon-note">{% icon "copyright", "size-4 shrink-0 text-vine" %}<span>{{ "titles.credit_note" | t(lang) }}</span></p>
+          </div>
+        </fieldset>
+      </div>
+
+      {#- ---------- the preview and the actions (sticky beside the settings from 1024px) ---------- -#}
+      <div class="gm-aside sticky-aside">
+        <div class="card gm-preview" id="gm-preview" x-ref="preview">
+          <h3 class="h-card">{{ "games.ui.preview" | t(lang) }}</h3>
+          <div class="gm-actions">
+            <button type="button" class="btn-primary gm-print-btn" :disabled="!ok() || busy" @click="printNow()">{% icon "printer", "size-4" %} {{ "games.ui.print" | t(lang) }}</button>
+            <button type="button" class="btn-secondary btn-sm" @click="copyLink($el)">{% icon "link", "size-4" %} {{ "games.ui.copy_link" | t(lang) }}</button>
+            <button type="button" class="btn-ghost btn-sm" x-ref="overBtn" @click="askStartOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.start_over" | t(lang) }}</button>
+          </div>
+          <label class="sr-only" for="mtl-link">{{ "games.ui.link_field" | t(lang) }}</label>
+          <input id="mtl-link" class="input gm-link-field" type="text" readonly hidden x-ref="linkField">
+          {#- Start over? (asked in the page; Escape or "Keep my settings" keeps them) -#}
+          <div class="gm-confirm" x-show="asking" x-cloak role="group" aria-labelledby="mtl-over-q" @keydown.escape.prevent.stop="keepSettings()">
+            <p id="mtl-over-q" class="gm-confirm-q">{{ "games.ui.over_q" | t(lang) }}</p>
+            <div class="gm-confirm-btns">
+              <button type="button" class="btn-ghost btn-sm text-danger" @click="startOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.over_yes" | t(lang) }}</button>
+              <button type="button" class="btn-secondary btn-sm" x-ref="overNo" @click="keepSettings()">{{ "games.ui.over_no" | t(lang) }}</button>
+            </div>
+          </div>
+          {#- how to get a PDF: the line that matters, then the rest folded -#}
+          <div class="gm-pdf">
+            <p class="gm-help">{% icon "file-down", "size-4 shrink-0" %}<span>{{ "games.ui.print_help" | t(lang) }}</span></p>
+            <details class="gm-pdf-more">
+              <summary>{{ "games.ui.print_more" | t(lang) }}</summary>
+              <p class="gm-help">{{ "games.ui.print_help_more" | t(lang) }}</p>
+            </details>
+          </div>
+          <p class="gm-sheet-line" x-show="ok()" x-text="pagesLine()"></p>
+          <p class="gm-busy" x-show="busy" x-cloak role="status">{{ "games.ui.busy" | t(lang) }}</p>
+          <div class="gm-pager" x-show="ok()">
+            <button type="button" class="btn-ghost btn-sm gm-pg" :aria-disabled="String(idx <= 0)" @click="go(-1)">{% icon "chevron-left", "size-4" %}<span class="sr-only">{{ "titles.ui.prev" | t(lang) }}</span></button>
+            <p class="gm-pager-n" aria-live="polite" x-text="pageLine()"></p>
+            <button type="button" class="btn-ghost btn-sm gm-pg" :aria-disabled="String(idx >= total() - 1)" @click="go(1)">{% icon "chevron-right", "size-4" %}<span class="sr-only">{{ "titles.ui.next" | t(lang) }}</span></button>
+          </div>
+          {#- the page (missing-titles.js draws it here: the real page, in inches, scaled to the column) -#}
+          <div class="gm-stage" x-ref="stage" x-show="ok()" role="group" :aria-label="previewLabel()"></div>
+          <div class="gm-short" x-show="!ok()" x-cloak role="status">
+            <p class="card-h"><span>{% icon "circle-alert", "size-5" %}</span><span x-text="ui('short_title')"></span></p>
+            <p class="mt-2 text-sm leading-relaxed text-muted" x-text="shortText()"></p>
+          </div>
+          <div class="gm-notes">
+            <p class="gm-saved">{% icon "lock", "size-3 inline -mt-0.5" %} {{ "games.ui.saved_note" | t(lang) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {%- endif %}
+</section>
+
+{#- ================= Ways to play ================= -#}
+<section id="tips" class="section section-band" aria-labelledby="tips-title">
+  <div class="container-page">
+    {{ ui.sectionHead("titles.tips_title" | t(lang), "titles.tips_sub" | t(lang), "", "", "lightbulb", { eyebrow: "titles.tips_eyebrow" | t(lang), tone: "text-lv", id: "tips-title", lang: lang }) }}
+    <ul class="grid-cards-4" role="list">
+      {%- for tip in [["store", "bg-gv-soft text-gv"], ["users", "bg-lv-soft text-lv"], ["scissors", "bg-vine-soft text-vine"], ["library", "bg-grape-soft text-grape"]] %}
+      <li class="card card-pad">
+        <span class="grid size-11 place-items-center rounded-xl {{ tip[1] }}">{% icon tip[0], "size-5" %}</span>
+        <h3 class="h-card mt-3">{{ ("titles.tip" + loop.index + "_t") | t(lang) }}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-muted">{{ ("titles.tip" + loop.index) | t(lang) }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="mt-6 flex max-w-3xl items-start gap-2 text-sm leading-relaxed text-muted">{% icon "shield-check", "mt-0.5 size-4 shrink-0 text-vine" %}<span>{{ "games.tip2" | t(lang) }}</span></p>
+  </div>
+</section>
+
+{#- ================= Next steps ================= -#}
+<section id="next" class="section container-page" aria-labelledby="next-title">
+  {{ ui.sectionHead("titles.next_title" | t(lang), "titles.next_sub" | t(lang), "", "", "compass", { eyebrow: "common.next_steps" | t(lang), id: "next-title", lang: lang }) }}
+  {{ ui.nextSteps([
+    { href: "/games/" | lurl(lang), title: "games.more" | t(lang), text: ui.gamesMore("missing-titles", lang), cta: "games.more_cta" | t(lang), icon: "dices", tone: "grape" },
+    { href: ("/shop/" | lurl(lang)) + "#books", title: "titles.ns_shop_title" | t(lang), text: "titles.ns_shop" | t(lang), cta: "titles.ns_shop_cta" | t(lang), icon: "library", tone: "gv" }
+  ], lang) }}
+</section>
+
+{%- if covers %}
+{#- ================= For the script =================
+    The books and the words (#mtl-data); the grapes the sheets draw (#mtl-icons: copied by the script, never written as
+    HTML); the print-only container (#mtl-print: a child of <main>, so the print rules leave out everything else). -#}
+<script type="application/json" id="mtl-data">{{ {
+  books: books,
+  site: games.site,
+  sheet: { en: "titles.sheet." | tGroup("en"), es: "titles.sheet." | tGroup("es") },
+  ui: "titles.ui." | tGroup(lang)
+} | jsonScript | safe }}</script>
+<template id="mtl-icons">
+  <span data-i="grapes">{% icon "grapes", "mtl-logo-svg" %}</span>
+</template>
+<div id="mtl-print" class="gm-print" aria-hidden="true"></div>
+{%- endif %}

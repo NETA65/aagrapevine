@@ -1,0 +1,220 @@
+{
+  "titles.title": { "en": "Missing Titles", "es": "Títulos escondidos" },
+  "titles.meta_desc": {
+    "en": "Match Grapevine and La Viña book covers with their titles: a sheet to print, memory cards or show cards, from easy to hard.",
+    "es": "Une las portadas de los libros de La Viña y Grapevine con sus títulos: una hoja para imprimir, tarjetas de memoria o para mostrar."
+  },
+  "titles.eyebrow": { "en": "Games · Missing Titles", "es": "Juegos · Títulos escondidos" },
+  "titles.hero_sub": {
+    "en": "Book covers without their titles — who can name them? Make a sheet, memory cards or cards to show a group, then print them or save them as a PDF.",
+    "es": "Portadas de libros sin sus títulos: ¿quién sabe cuál es cuál? Haz una hoja, tarjetas de memoria o tarjetas para mostrar a un grupo, y luego imprímelas o guárdalas como PDF."
+  },
+  "titles.hero_btn": { "en": "Make the game", "es": "Hacer el juego" },
+  "titles.hero_tips": { "en": "Ways to play", "es": "Formas de jugar" },
+
+  "titles.builder_eyebrow": { "en": "Make it", "es": "Hazlo" },
+  "titles.builder_title": { "en": "Your book covers game", "es": "Tu juego de portadas" },
+  "titles.builder_sub": {
+    "en": "Choose the books, the format and how hard it is. The preview shows each page as it prints.",
+    "es": "Elige los libros, el formato y qué tan difícil. La vista previa muestra cada página como se imprime."
+  },
+  "titles.g_books": { "en": "The books", "es": "Los libros" },
+  "titles.g_game": { "en": "The game", "es": "El juego" },
+  "titles.g_sheets": { "en": "How many", "es": "Cantidad" },
+  "titles.g_paper": { "en": "On paper", "es": "En papel" },
+  "titles.f_pubs": { "en": "Whose books", "es": "¿De quién son los libros?" },
+  "titles.pub_gv": { "en": "Grapevine (English)", "es": "Grapevine (inglés)" },
+  "titles.pub_lv": { "en": "La Viña (Spanish)", "es": "La Viña (español)" },
+  "titles.pub_both": { "en": "Both", "es": "Los dos" },
+  "titles.f_pubs_help": {
+    "en": "Every title stays as its store publishes it: Grapevine's in English, La Viña's in Spanish.",
+    "es": "Cada título queda como lo publica su tienda: los de La Viña en español, los de Grapevine en inglés."
+  },
+  "titles.f_lang_help": {
+    "en": "The sheet's own words: its title, the instructions, the small print.",
+    "es": "Las palabras de la hoja: su título, las instrucciones, la letra pequeña."
+  },
+  "titles.f_format": { "en": "Format", "es": "Formato" },
+  "titles.fmt_sheet": { "en": "Sheet", "es": "Hoja" },
+  "titles.fmt_memory": { "en": "Memory cards", "es": "Tarjetas de memoria" },
+  "titles.fmt_show": { "en": "Show cards", "es": "Tarjetas para mostrar" },
+  "titles.fmt_sheet_help": {
+    "en": "One page: the covers, each with a box for a number, and the list of titles to match.",
+    "es": "Una página: las portadas, cada una con un recuadro para un número, y la lista de títulos para unir."
+  },
+  "titles.fmt_memory_help": {
+    "en": "A card for each cover and a card for each title, to cut apart. Lay them face down and find the pairs.",
+    "es": "Una tarjeta para cada portada y otra para cada título, para recortar. Ponlas boca abajo y encuentra los pares."
+  },
+  "titles.fmt_show_help": {
+    "en": "Big covers to hold up for a group — “Name that book!” The answers come on a page of their own.",
+    "es": "Portadas grandes para mostrarle a un grupo: “¿Qué libro es?”. Las respuestas van en una página aparte."
+  },
+  "titles.level_easy_help": {
+    "en": "Only the titles of the covers shown.",
+    "es": "Solo los títulos de las portadas que salen."
+  },
+  "titles.level_medium_help": {
+    "en": "Extra titles too, of books that are not shown.",
+    "es": "También títulos de más, de libros que no salen."
+  },
+  "titles.level_hard_help": {
+    "en": "No titles to choose from: players write or say each one.",
+    "es": "Sin títulos para elegir: cada quien escribe o dice el título."
+  },
+  "titles.f_count": { "en": "How many covers", "es": "Cuántas portadas" },
+  "titles.count_presets": { "en": "Choose how many covers", "es": "Elige cuántas portadas" },
+  "titles.f_per": { "en": "Cards on a page", "es": "Tarjetas por página" },
+  "titles.f_sheets": { "en": "How many sheets", "es": "Cuántas hojas" },
+  "titles.f_sets": { "en": "How many sets of cards", "es": "Cuántos juegos de tarjetas" },
+  "titles.f_sheets_help": {
+    "en": "Each sheet gets its own covers in its own order, unless they are all the same.",
+    "es": "Cada hoja lleva sus propias portadas en su propio orden, a menos que todas sean iguales."
+  },
+  "titles.f_key_help": { "en": "The answers print after the game.", "es": "Las respuestas se imprimen después del juego." },
+  "titles.f_ink_help": {
+    "en": "Black & white prints the covers in grey.",
+    "es": "Blanco y negro imprime las portadas en gris."
+  },
+  "titles.credit_note": {
+    "en": "Every sheet credits the covers to The AA Grapevine, Inc. and leads to all these books on our Shop page.",
+    "es": "Cada hoja da el crédito de las portadas a The AA Grapevine, Inc. y lleva a todos estos libros en nuestra página de la Tienda."
+  },
+
+  "titles.none_title": { "en": "The book covers are not here yet", "es": "Las portadas todavía no están aquí" },
+  "titles.none_text": {
+    "en": "The site reads the Grapevine and La Viña stores' books every day. As soon as their covers are here, this game is ready to make. Meanwhile, see the books on our Shop page.",
+    "es": "El sitio lee los libros de las tiendas de La Viña y Grapevine todos los días. En cuanto estén aquí sus portadas, este juego estará listo. Mientras tanto, mira los libros en nuestra página de la Tienda."
+  },
+  "titles.none_btn": { "en": "See the books", "es": "Ver los libros" },
+  "titles.nojs_short": {
+    "en": "There are not enough book covers yet for a sample sheet.",
+    "es": "Todavía no hay suficientes portadas para una hoja de muestra."
+  },
+  "titles.sample": { "en": "Sample sheet", "es": "Hoja de muestra" },
+
+  "titles.tips_eyebrow": { "en": "Ideas", "es": "Ideas" },
+  "titles.tips_title": { "en": "Ways to play", "es": "Formas de jugar" },
+  "titles.tips_sub": {
+    "en": "A few minutes with the covers is a friendly way to talk about the books — and what is in them.",
+    "es": "Unos minutos con las portadas son una manera amistosa de hablar de los libros y de lo que hay en ellos."
+  },
+  "titles.tip1_t": { "en": "At our table", "es": "En nuestra mesa" },
+  "titles.tip1": {
+    "en": "Leave a few sheets and pens at the table. Whoever matches every title can pick a small prize — a bookmark, a sticker, candy.",
+    "es": "Deja unas hojas y plumas en la mesa. Quien una todos los títulos puede escoger un premio pequeño: un separador, una calcomanía, dulces."
+  },
+  "titles.tip2_t": { "en": "At a group or a workshop", "es": "En un grupo o un taller" },
+  "titles.tip2": {
+    "en": "Show cards: hold up each cover and let the room name the book. Then share a story you liked from it.",
+    "es": "Tarjetas para mostrar: levanta cada portada y que el grupo diga qué libro es. Luego compartan una historia que les gustó."
+  },
+  "titles.tip3_t": { "en": "Memory cards", "es": "Tarjetas de memoria" },
+  "titles.tip3": {
+    "en": "Print the cards on card stock, cut them apart along the dashed lines and play in pairs or small teams.",
+    "es": "Imprime las tarjetas en cartulina, recórtalas por las líneas punteadas y jueguen en parejas o en equipos pequeños."
+  },
+  "titles.tip4_t": { "en": "Find the books", "es": "Encuentra los libros" },
+  "titles.tip4": {
+    "en": "Every book in the game is sold by the official Grapevine and La Viña stores; our Shop page lists them with their prices.",
+    "es": "Todos los libros del juego los venden las tiendas oficiales de La Viña y Grapevine; nuestra página de la Tienda los muestra con sus precios."
+  },
+  "titles.next_title": { "en": "More with the books", "es": "Más con los libros" },
+  "titles.next_sub": {
+    "en": "Other games, and every Grapevine and La Viña book with its price.",
+    "es": "Otros juegos, y cada libro de La Viña y Grapevine con su precio."
+  },
+  "titles.ns_shop_title": { "en": "The books", "es": "Los libros" },
+  "titles.ns_shop": {
+    "en": "Every Grapevine and La Viña book, with its price at the official store.",
+    "es": "Todos los libros de La Viña y Grapevine, con su precio en la tienda oficial."
+  },
+  "titles.ns_shop_cta": { "en": "See the books", "es": "Ver los libros" },
+
+  "titles.ui.covers_n": { "en": "{n} covers on each sheet", "es": "{n} portadas en cada hoja" },
+  "titles.ui.covers_n_cards": { "en": "{n} covers in each set", "es": "{n} portadas en cada juego" },
+  "titles.ui.covers_of": { "en": "{have} covers to choose from", "es": "{have} portadas para elegir" },
+  "titles.ui.covers_capped": {
+    "en": "These books have {have} covers: all {have} are used.",
+    "es": "Estos libros tienen {have} portadas: se usan las {have}."
+  },
+  "titles.ui.decoys_n": { "en": "and {n} extra titles", "es": "y {n} títulos de más" },
+  "titles.ui.decoys_none": {
+    "en": "No extra titles: all these books are shown. For some, choose fewer covers or “Both”.",
+    "es": "Sin títulos de más: salen todos estos libros. Para tenerlos, elige menos portadas o “Los dos”."
+  },
+  "titles.ui.all_n": { "en": "All {n}", "es": "Todas ({n})" },
+  "titles.ui.short_title": { "en": "Not enough covers", "es": "No hay suficientes portadas" },
+  "titles.ui.short_text": {
+    "en": "These books have {have} covers, and the game needs at least {need}. Choose “Both”.",
+    "es": "Estos libros tienen {have} portadas, y el juego necesita al menos {need}. Elige “Los dos”."
+  },
+  "titles.ui.page_n": { "en": "Page {n} of {total}", "es": "Página {n} de {total}" },
+  "titles.ui.preview_label": { "en": "Page {n} of {total}: {what}", "es": "Página {n} de {total}: {what}" },
+  "titles.ui.prev": { "en": "Previous page", "es": "Página anterior" },
+  "titles.ui.next": { "en": "Next page", "es": "Página siguiente" },
+  "titles.ui.what_sheet": { "en": "the sheet", "es": "la hoja" },
+  "titles.ui.what_key": { "en": "answer key", "es": "respuestas" },
+  "titles.ui.what_covers": { "en": "cover cards", "es": "tarjetas de portadas" },
+  "titles.ui.what_titles": { "en": "title cards", "es": "tarjetas de títulos" },
+  "titles.ui.what_show": { "en": "show cards", "es": "tarjetas para mostrar" },
+  "titles.ui.what_list": { "en": "titles to choose from", "es": "títulos para elegir" },
+
+  "titles.sheet.title": { "en": "Missing Titles", "es": "Títulos escondidos" },
+  "titles.sheet.sub_gv": { "en": "AA Grapevine book covers", "es": "Portadas de libros de AA Grapevine" },
+  "titles.sheet.sub_lv": { "en": "La Viña book covers", "es": "Portadas de libros de La Viña" },
+  "titles.sheet.sub_both": { "en": "Grapevine & La Viña book covers", "es": "Portadas de libros de La Viña y Grapevine" },
+  "titles.sheet.intro_easy": {
+    "en": "Match each cover with its title: write the title's number in the box on the cover.",
+    "es": "Une cada portada con su título: escribe el número del título en el recuadro de la portada."
+  },
+  "titles.sheet.intro_medium": {
+    "en": "Match each cover with its title: write the title's number in the box on the cover. Careful: some titles have no cover here.",
+    "es": "Une cada portada con su título: escribe el número del título en el recuadro de la portada. Cuidado: algunos títulos no tienen portada aquí."
+  },
+  "titles.sheet.intro_hard": {
+    "en": "Do you know these books? Write each book's title on the line under its cover.",
+    "es": "¿Conoces estos libros? Escribe el título de cada uno en la línea debajo de su portada."
+  },
+  "titles.sheet.list_h": { "en": "The titles", "es": "Los títulos" },
+  "titles.sheet.cover_alt": { "en": "Cover {n}", "es": "Portada {n}" },
+  "titles.sheet.books": { "en": "All these books: {site}/shop/#books", "es": "Todos estos libros: {site}/es/shop/#books" },
+  "titles.sheet.credit": {
+    "en": "Book covers: Copyright © The AA Grapevine, Inc. Reprinted with permission. All rights reserved.",
+    "es": "Portadas de los libros: Copyright © The AA Grapevine, Inc. Reimpresas con permiso. Todos los derechos reservados."
+  },
+  "titles.sheet.set_of": { "en": "Set {n} of {total} · Code {code}", "es": "Juego {n} de {total} · Código {code}" },
+  "titles.sheet.answers_all": { "en": "Answers · every sheet · Code {code}", "es": "Respuestas · todas las hojas · Código {code}" },
+  "titles.sheet.answers_set": { "en": "Answers · Set {n} · Code {code}", "es": "Respuestas · Juego {n} · Código {code}" },
+  "titles.sheet.answers_all_sets": { "en": "Answers · every set · Code {code}", "es": "Respuestas · todos los juegos · Código {code}" },
+  "titles.sheet.memory_covers": { "en": "Memory cards: the covers", "es": "Tarjetas de memoria: las portadas" },
+  "titles.sheet.memory_titles": { "en": "Memory cards: the titles", "es": "Tarjetas de memoria: los títulos" },
+  "titles.sheet.memory_intro": {
+    "en": "Cut out the cards, mix them up and lay them face down. Turn over two at a time: a cover and its title make a pair.",
+    "es": "Recorta las tarjetas, revuélvelas y ponlas boca abajo. Voltea dos a la vez: una portada y su título forman un par."
+  },
+  "titles.sheet.memory_medium": {
+    "en": "Cut out the cards and lay them face down. Turn over two at a time: a cover and its title make a pair. Some titles have no cover.",
+    "es": "Recorta las tarjetas y ponlas boca abajo. Voltea dos a la vez: una portada y su título forman un par. Algunos títulos no tienen portada."
+  },
+  "titles.sheet.memory_hard": {
+    "en": "Cut out the cards. Who knows the book? Write its title on the line under the cover.",
+    "es": "Recorta las tarjetas. ¿Quién conoce el libro? Escribe su título en la línea debajo de la portada."
+  },
+  "titles.sheet.show_q": { "en": "Which book is this?", "es": "¿Qué libro es?" },
+  "titles.sheet.show_list_h": { "en": "Choose from these titles", "es": "Elige entre estos títulos" },
+  "titles.sheet.show_list_intro": {
+    "en": "Each card shows one of these books.",
+    "es": "Cada tarjeta muestra uno de estos libros."
+  },
+  "titles.sheet.show_list_medium": {
+    "en": "Each card shows one of these books — but some of these titles have no card.",
+    "es": "Cada tarjeta muestra uno de estos libros, pero algunos de estos títulos no tienen tarjeta."
+  },
+  "titles.sheet.no_cover": { "en": "no cover", "es": "sin portada" },
+
+  "search.kw.missing_titles": {
+    "en": "missing titles book covers books game match covers titles memory cards show cards name that book print pdf quiz literature",
+    "es": "títulos escondidos portadas libros juego unir portadas títulos tarjetas de memoria tarjetas para mostrar qué libro es imprimir pdf literatura"
+  }
+}

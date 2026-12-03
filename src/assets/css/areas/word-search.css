@@ -1,0 +1,101 @@
+/* =====================================================================
+   Area styles — the Word Search (/games/word-search/: src/pages/games-word-search.njk, src/assets/js/word-search.js).
+   Owned by the "word-search" area; class names start with wds-. Imported by /assets/css/word-search.css AFTER
+   areas/games.css (the builder frame and the paper every new game shares: gm-*), which it builds on. Two parts:
+     · THE BUILDER — what the word search adds to the shared frame: the Custom panel (rows × columns, the directions'
+       chips with their arrows), the "Show the answers" toggle. The site's tokens (var(--c-*)): light, dark and high
+       contrast work.
+     · THE SHEET — paper (.gm-sheet: white with dark ink in both themes, drawn in inches; nothing under 7 pt): the
+       head (the grapes, the title, the instructions), the name line, then .wds-body — the GRID, an SVG drawn in
+       squares (viewBox: one unit a square; preserveAspectRatio meet) that fills what the rest leaves of the page
+       (.wds-gridbox, flex), its letters LETTER of a square (word-search-core.js: the script and the build's sample
+       draw them so), its frame and, on an answer key, the CAPSULES around the words (an outline that reads in
+       black and white; a light tint in colour) — and the LIST: in columns under the grid ("below") or one column
+       beside it ("beside", data-layout), its size --list-pt (the script measures and chooses the layout and the
+       size that give the grid the most room: word-search.js fitSheet; the build's sample: below, 10.5 pt) —, then
+       the small print. data-list: words (UPPERCASE), clues (longer lines), lengths ("_ _ _"), hidden (no list).
+       data-large="1": Large print. data-ink="bw" (games.css): every accent in ink, no tint.
+       An answer-key page (.wds-keys): its keys in a grid of --across × --down (word-search-core.js keyPlan: 4, 2
+       or 1 a page, their letters at 7 pt or more), each a caption and the grid with its capsules.
+   Printing and the no-JS sample: areas/games.css (html[data-print="word-search"] shows only #wds-print).
+   ===================================================================== */
+
+/* ================= THE BUILDER ================= */
+.wds-custom { padding: 1rem; border-radius: 0.875rem; background: var(--c-surface-2); border: 1px solid var(--c-line); }
+@media (width >= 40rem) { .wds-custom { padding: 1.125rem 1.25rem; } }
+.wds-size { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 0.75rem; min-width: 0; }
+.wds-size > .gm-field-row { flex: 0 1 7.5rem; min-width: 5.5rem; }
+.wds-times { padding-bottom: 0.625rem; font-weight: 600; color: var(--c-muted); }
+.wds-arrow { font-weight: 700; color: var(--c-grape); }
+.chip[aria-pressed="true"] > .wds-arrow { color: inherit; }
+.wds-intro { min-height: 4rem; }
+/* a switch's words may break inside a long word (the "Find more at aagrapevine.org …" line: at 150 % text on a 320px
+   phone its site address alone is wider than the column) rather than widen the settings column */
+.wds-app .gm-switch-row > span { min-width: 0; overflow-wrap: anywhere; }
+/* the Custom panel's segmented controls: a long label ("Las letras de las palabras (más difícil)") shrinks and wraps
+   inside the panel rather than push it sideways (a 320px phone, also at 100 % text) */
+.wds-custom .gm-seg { display: flex; }
+.wds-custom .gm-seg > button { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+/* the steppers on a phone ("How many words" inside the panel, "How many sheets"): the panel runs to the card's edges
+   (its padding where the card's is: areas/games.css .gm-group), and the − box + row keeps to its column — a tighter
+   gap, the box down to 2.75rem (three digits at 150 % text) — on a 320px phone at 150 % text */
+@media (width < 40rem) {
+  .wds-custom { margin-inline: -1.125rem; padding: 1rem 1.125rem; border-inline: 0; border-radius: 0; }
+  .wds-app .gm-stepper { gap: 0.25rem; }
+  .wds-app .gm-num { min-width: 2.75rem; }
+}
+/* (a stepper's − / + and the pager's ‹ / › at their limit: areas/games.css, shared by every game) */
+/* the notes above the sheet (a live region, always there: role="status") and the panel when there are no words */
+.wds-notes-in { display: grid; gap: 0.375rem; margin: 0 0 0.75rem; }
+.wds-notes-in > p { margin: 0; }
+.wds-empty { margin-top: 0.75rem; }
+
+/* ================= THE SHEET ================= */
+/* (the list's widths: the same numbers as word-search-core.js LIST_COL / LIST_W — its ROOM estimate of a list's height
+   leaves out the words a page has no room for — tests/test_r40_word_search.py Room holds the two together) */
+.wds-sheet { --list-pt: 10.5pt; --list-col: 1.45in; --list-w: 2.3in; }
+.wds-sheet[data-list="clues"] { --list-col: 3.15in; --list-w: 3.2in; }
+.wds-sheet[data-list="lengths"] { --list-col: 2in; --list-w: 2.5in; }
+.wds-sheet .gm-sheet-intro { font-size: 10pt; }
+.wds-body { display: flex; flex-direction: column; gap: 0.16in; }
+.wds-gridbox { flex: 1 1 0; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+/* once fitted (word-search.js fitSheet: the grid's size set in inches, data-fitted), the grid's box hugs the grid and
+   the grid and its list sit together in the middle of the room the page leaves them — a small grid (Easy, letters
+   at their biggest) never floats far from its list */
+.wds-sheet[data-fitted="1"] .wds-body { justify-content: center; }
+.wds-sheet[data-fitted="1"] .wds-gridbox { flex: none; }
+.wds-grid { display: block; width: 100%; height: 100%; overflow: visible; }
+.wds-frame { fill: none; stroke: var(--vine); stroke-width: 1.5px; }
+.wds-letters { fill: var(--ink); font-family: var(--font-sans); font-weight: 600; text-anchor: middle; }
+.wds-letters > text { text-anchor: middle; }
+/* the answers: a rounded outline around each word (black and white), a light tint behind its letters in colour */
+.wds-cap { fill: rgb(91 42 134 / 0.13); stroke: var(--grape); stroke-width: 1.25px; }
+.gm-sheet[data-ink="bw"] .wds-cap { fill: none; stroke: var(--ink); }
+/* the list: in columns under the grid, or one column beside it */
+.wds-list { flex: none; min-width: 0; font-size: var(--list-pt); }
+.wds-list-h { --lh: 1.2; margin-bottom: 3pt; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vine); }
+.wds-words { margin: 0; padding: 0; list-style: none; columns: var(--list-col); column-gap: 0.24in; }
+.wds-words > li { --lh: 1.25; break-inside: avoid; padding: 0.6pt 0; overflow-wrap: anywhere; }
+.wds-sheet[data-list="words"] .wds-words > li { text-transform: uppercase; letter-spacing: 0.03em; }
+.wds-sheet[data-list="lengths"] .wds-words > li { letter-spacing: 0.02em; }
+.wds-sheet[data-list="clues"] .wds-words > li { padding: 1pt 0 1pt 0.9em; text-indent: -0.9em; }
+.wds-sheet[data-list="clues"] .wds-words > li::before { content: "•"; display: inline-block; width: 0.9em; text-indent: 0; color: var(--muted); }
+.wds-sheet[data-layout="beside"] .wds-body { flex-direction: row; gap: 0.24in; }
+.wds-sheet[data-layout="beside"] .wds-list { width: var(--list-w); align-self: center; }
+.wds-sheet[data-layout="beside"] .wds-words { columns: auto; }
+/* Large print */
+.wds-sheet[data-large="1"] { --list-col: 2.2in; --list-w: 2.8in; }
+.wds-sheet[data-large="1"][data-list="clues"] { --list-col: 3.5in; --list-w: 3.6in; }
+.wds-sheet[data-large="1"] .gm-sheet-title { font-size: 26pt; }
+.wds-sheet[data-large="1"] .gm-sheet-intro { font-size: 13pt; }
+.wds-sheet[data-large="1"] .gm-sheet-name { font-size: 12pt; }
+.wds-sheet[data-large="1"] .gm-sheet-foot { font-size: 9pt; }
+.wds-sheet[data-large="1"] .wds-list-h { font-size: 11pt; }
+.wds-sheet[data-large="1"] .wds-letters { font-weight: 700; }
+/* an answer-key page */
+.wds-keygrid { display: grid; grid-template-columns: repeat(var(--across, 2), minmax(0, 1fr)); grid-template-rows: repeat(var(--down, 2), minmax(0, 1fr));
+  gap: 0.3in; }
+.wds-key { display: flex; flex-direction: column; min-width: 0; min-height: 0; margin: 0; }
+.wds-key-cap { --lh: 1.25; flex: none; margin-bottom: 3pt; font-size: 8pt; font-weight: 600; color: var(--muted); }
+.wds-keybox { flex: 1 1 0; min-height: 0; display: flex; align-items: flex-start; justify-content: center; }
+.wds-keys .gm-sheet-title { font-size: 16pt; }

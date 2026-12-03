@@ -1,0 +1,88 @@
+/* =====================================================================
+   Area styles — the Grapevine & La Viña Crossword (Committee › Games: /games/crossword/, src/pages/games-crossword.njk;
+   its builder src/assets/js/crossword.js, its logic src/assets/js/crossword-core.js). Owned by the "crossword" area;
+   class names start with xw-. Linked through /assets/css/crossword.css, which imports areas/games.css first (the
+   builder frame, the white paper sheet .gm-sheet, printing: html[data-print="crossword"] puts only .gm-print's sheets
+   on paper). Three parts:
+     · THE BUILDER — what the crossword adds to the shared frame: the Custom panel, the notes under the preview, the
+       "Show the answers" chip beside the pager.
+     · THE SHEET — a puzzle (data-kind="puzzle") or its answer key (data-kind="key"): the head and the small print are
+       games.css's; here the body. Its sizes are custom properties the core works out for each sheet
+       (crossword-core.js fit) and the script — or the build's sample — writes on the <article>: --cell (a square,
+       inches), --rows / --cols (the grid), --clue (the clues, pt), --ccols (their columns), --num (a square's number),
+       --letter (an answer letter), --title / --sub (the head). data-mode: "below" (the grid, its word bank, then the
+       clues in columns the page's width) or "beside" (the grid and its bank on the left, the clues on the right).
+       INK-FRIENDLY: only the letter squares are drawn (an outline each, half inside and half outside its box, so two
+       side by side share one line); the empty squares are blank paper, never black blocks. A letter printed on a
+       puzzle (the first letter, a revealed one) is grey; a key's are black.
+     · Sizes and room: the core's estimate of every height is made from these rules (its constants — the gap after the
+       grid GAP, COL_GAP, the clues' line height LH and ITEM_GAP, the number's column — are these lengths): change
+       one here, change it there. The page measures each sheet after drawing it and only ever makes the part that
+       sticks out smaller — the squares, or the clues — (crossword.js settle), never under 7 pt.
+   Relaxed spacing (the "Aa" panel) sets every line height in a sheet to its own --lh and every margin-bottom to 0
+   (games.css): spacing in a sheet is gap, padding and margin-top only.
+   ===================================================================== */
+
+/* ================= THE BUILDER ================= */
+.xw-custom { display: grid; gap: 1rem; min-width: 0; padding-top: 0.25rem; border-top: 1px dashed var(--c-line); }
+.xw-notes { display: grid; gap: 0.25rem; margin-top: 0.5rem; }
+.xw-notes:empty { display: none; }
+.xw-note { margin: 0; padding: 0.5rem 0.75rem; border-radius: 0.625rem; background: var(--c-surface-2); color: var(--c-ink); }
+.xw-key-btn { margin-inline-start: 0.5rem; }
+@media (width < 30rem) { .xw-key-btn { margin-inline-start: 0; } }
+
+/* ================= THE SHEET ================= */
+.xw-sheet { --cell: 0.42in; --rows: 10; --cols: 10; --clue: 10pt; --ccols: 2; --num: 7pt; --letter: 16pt; --title: 20pt; --sub: 10pt; }
+/* (the title's and its line's own line heights, games.css's --lh for them, in every spacing: the core's estimate of
+   the head counts these — crossword-core.js TITLE_LH, SUB_LH) */
+.xw-sheet .xw-title { font-size: var(--title); line-height: var(--lh); }
+.xw-sheet .xw-sub { font-size: var(--sub); line-height: var(--lh); }
+.xw-sheet .gm-sheet-logo > svg { display: block; width: 100%; height: 100%; }
+.xw-body { display: flex; flex-direction: column; align-items: stretch; gap: 0.18in; }
+.xw-sheet[data-mode="beside"] .xw-body { flex-direction: row; align-items: flex-start; gap: 0.25in; }
+.xw-left { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0.108in; min-width: 0; }
+.xw-sheet[data-mode="beside"] .xw-left { align-items: flex-start; width: calc(var(--cols) * var(--cell)); }
+/* the grid: only the letter squares, each placed by its row and column (style="grid-area: r / c") */
+.xw-grid { flex: none; display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-template-rows: repeat(var(--rows), var(--cell));
+  width: calc(var(--cols) * var(--cell)); height: calc(var(--rows) * var(--cell)); }
+.xw-c { --lh: 1; position: relative; display: block; background: #fff; outline: 0.75pt solid var(--ink); outline-offset: -0.375pt; }
+.xw-n { --lh: 1; position: absolute; top: 0.9pt; left: 1.3pt; font-size: var(--num); font-weight: 600; line-height: 1; color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+.xw-l { --lh: 1; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: calc(var(--num) * 0.55);
+  font-size: var(--letter); font-weight: 600; line-height: 1; color: var(--ink); }
+.xw-c.is-shown .xw-l { color: #77708a; font-weight: 500; }
+/* the word bank: every answer, in capitals, in a thin box under the grid; a dot after each word but the last, kept
+   with its word (a line ends on a dot, never starts with one), a space between them where a line breaks
+   (crossword-core.js bankHeight counts these: BANK_DOT, BANK_PAD) */
+.xw-bank { --lh: 1.4; width: 100%; padding: 0.08in; border: 0.75pt solid var(--hair); border-radius: 4pt; font-size: var(--clue); }
+.xw-bank-words { --lh: 1.4; margin-top: 3pt; line-height: 1.4; }
+.xw-bw { white-space: nowrap; font-weight: 600; letter-spacing: 0.02em; }
+.xw-bw:not(:last-child)::after { content: "·"; margin-inline: 0.35em 0.07em; font-weight: 400; color: var(--muted); }
+/* the clues: Across, then Down, flowing in --ccols columns; never a clue split across two */
+.xw-clues { --lh: 1.25; flex: 1 1 auto; min-width: 0; column-count: var(--ccols); column-gap: 0.25in; font-size: var(--clue); line-height: 1.25; }
+.xw-sheet[data-mode="below"] .xw-clues { width: 100%; }
+.xw-list + .xw-list { margin-top: 6pt; }
+.xw-h { --lh: 1.25; font-size: calc(var(--clue) + 1pt); font-weight: 700; line-height: 1.25; color: var(--grape); break-after: avoid; padding-bottom: 3pt; }
+.xw-sheet .xw-bank .xw-h { padding-bottom: 0; }
+.xw-ol { margin: 0; padding: 0; list-style: none; }
+.xw-clue { display: flex; align-items: baseline; gap: 4pt; break-inside: avoid; }
+.xw-clue + .xw-clue { margin-top: 2.5pt; }
+.xw-clue > b { flex: none; min-width: 1.6em; text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.xw-clue > span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.xw-enum { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* the answer key: the answers in capitals beside their numbers */
+.xw-sheet[data-kind="key"] .xw-clue > span { font-weight: 600; letter-spacing: 0.02em; }
+
+/* ================= THE SAMPLE (without JavaScript) =================
+   The build's sample sheet is drawn smaller on screen with a transform in a box of the scaled size (the stage's flex
+   centres it; the negative margins give back the room the transform leaves), not with zoom as games.css does for
+   every game's sample: zoomed down to 0.38 on a phone, Chrome rounds the tiny fonts and the clues wrap otherwise than
+   on paper (the last clue ran into the small print). Printed: its real size (games.css's print rules; no transform). */
+.gm-sample-stage > .xw-sheet { --k: 0.38; flex: none; zoom: 1; transform: scale(var(--k)); transform-origin: 0 0;
+  margin: 0 calc(var(--pw) * (var(--k) - 1)) calc(var(--ph) * (var(--k) - 1)) 0; }
+/* (a 320px phone: a little smaller still, so it fits its stage without a sideways scroll; flex: none above — a sheet
+   is its paper's width, never squeezed narrower by the stage) */
+@media (width < 22.5rem) { .gm-sample-stage > .xw-sheet { --k: 0.34; } }
+@media (width >= 30rem) { .gm-sample-stage > .xw-sheet { --k: 0.5; } }
+@media (width >= 48rem) { .gm-sample-stage > .xw-sheet { --k: 0.72; } }
+@media print { .gm-sample-stage > .xw-sheet { transform: none; } }

@@ -1,0 +1,8 @@
+/* /assets/css/prize-wheel.css — the Prize Wheel (areas/games.css: the builder frame every game shares, classes gm-*;
+   then areas/prize-wheel.css: the wheel, presentation mode, the spins so far and the printed pages, classes whl-),
+   only on its page: /games/prize-wheel/ (pageStyles in src/pages/games-prize-wheel.njk). One of the page-area
+   stylesheets: see "Page-area styles" at the end of main.css. @reference reads main.css (theme, variants, utilities
+   for @apply) without writing any of it here. */
+@reference "./main.css";
+@import "./areas/games.css";
+@import "./areas/prize-wheel.css";

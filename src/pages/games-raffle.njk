@@ -1,0 +1,356 @@
+---
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}games/raffle/index.html"
+layout: layouts/base.njk
+pageKey: games
+titleKey: raffle.title
+descKey: raffle.meta_desc
+bodyClass: rfl-page
+gamesWords: true
+pageScripts: ["/assets/js/games-core.js", "/assets/js/games-ui.js", "/assets/js/raffle-core.js", "/assets/js/raffle.js"]
+pageStyles: ["/assets/css/raffle.css"]
+---
+{#- /games/raffle/ — THE RAFFLE NUMBER PICKER (Committee › Games, round 40; /es/games/raffle/ in Spanish: Sorteo de
+    números). A FREE door-prize drawing from the numbers already on the registration badges: the organizers type the
+    badges' numbers ("1-150, 201-260, 300"), the numbers not handed out and the prizes, then draw at the event, on a
+    phone, a laptop or a TV. Nothing is sold and no ticket is bought or printed (the Seventh Tradition): the page says
+    so (the tips). ONLINE ONLY — no Print button; the browser's own Print gives the results list plainly
+    (areas/raffle.css, @media print). pageKey "games": the menu marks Committee › Games, the breadcrumb search
+    engines read is Home › Games › Raffle number picker (base.njk).
+    Flow (docs: ui.njk): hero → the drawing (#raffle: the setup on the left — 1 the numbers on the badges, 2 how they
+    look, 3 the prizes —, the drawing and its history on the right, sticky from 1024px; one column on phones and at
+    larger text, the drawing first once a number is drawn) → how it works (#tips) → next steps. No page nav.
+    The logic: src/assets/js/raffle-core.js (window.GVRaffle: the badges' numbers read and checked, the pool, the fair
+    draw, the prizes, Claimed / Not here / Undo, keeping it, the results as text and CSV); the screen:
+    src/assets/js/raffle.js (Alpine `raffleApp`); the shared helpers: games-core.js, games-ui.js (gamesWords: the
+    games.ui.* words for them, base.njk); the words: src/_i18n/raffle.json (raffle.*; raffle.ui.*: the script's,
+    handed over in #raffle-data); the look: src/assets/css/areas/raffle.css (rfl-, after areas/games.css's gm- frame:
+    /assets/css/raffle.css). Everything typed stays in this browser (localStorage "gv-games:raffle"): a reload or a
+    closed tab loses nothing, nothing is sent anywhere. Offline: the service worker keeps the page and its files once
+    it has opened (tests/browser/test_r40_raffle.py proves it). Every typed word goes in as text (x-text, :value),
+    never as HTML. The owner's guide: how-to/raffle.md. -#}
+{% import "macros/ui.njk" as ui with context %}
+{%- set otherLang = "en" if lang == "es" else "es" -%}
+{#- the "Quick add" prizes, the page's language's publication first -#}
+{%- set presets = (["lv_book", "gv_book", "lv_mag", "gv_mag"] if lang == "es" else ["gv_book", "lv_book", "gv_mag", "lv_mag"]).concat(["bookmark", "candy", "sticker"]) -%}
+
+{% call ui.pageHero(lang, "raffle.title" | t(lang), "raffle.hero_sub" | t(lang), "ticket", "raffle.eyebrow" | t(lang)) %}
+  <div class="hero-actions">
+    <a class="btn-light" href="#raffle">{% icon "ticket", "size-4" %} {{ "raffle.hero_btn" | t(lang) }}</a>
+    <a class="btn-on-dark" href="#tips">{% icon "lightbulb", "size-4" %} {{ "raffle.hero_tips" | t(lang) }}</a>
+  </div>
+{% endcall %}
+
+{#- ================= The drawing =================
+    One Alpine component (raffleApp, src/assets/js/raffle.js). Every control is a real button, input or select with its
+    label; a one-of choice says which is on (aria-pressed); the setup's fieldsets are disabled while a drawing is under
+    way (one is once the first number is drawn). The number drawn is said by the site's live region (GVGamesUI.announce;
+    in presentation mode the view's own) once its digits have rolled. While a draw is shown (busy: the roll, or a short
+    hold with reduced motion) Draw, Claimed, Not here and Undo say aria-disabled and do nothing — they keep the focus a
+    disabled button would drop; `disabled` is for what cannot be done at all (no number left, a setup with mistakes).
+    The boxes hold one character more than the core reads (20,000): a longer paste is said ("long"), never cut short in
+    silence. -#}
+<section id="raffle" class="section container-page page-start" aria-labelledby="raffle-title">
+  {{ ui.sectionHead("raffle.app_title" | t(lang), "raffle.app_sub" | t(lang), "", "", "ticket", { eyebrow: "raffle.app_eyebrow" | t(lang), tone: "text-grape", id: "raffle-title", lang: lang }) }}
+
+  {#- without JavaScript: what it is, and that it needs JavaScript (no sample: it is a screen, not a sheet) -#}
+  <div class="gm-nojs" data-nojs-only>
+    <div class="panel-muted gm-nojs-note">
+      <p class="card-h"><span>{% icon "info", "size-5" %}</span>{{ "games.ui.nojs_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "raffle.nojs_text" | t(lang) }}</p>
+    </div>
+  </div>
+
+  {#- (outside the component: shown when raffle.js did not run, so there is no component to show the one below) -#}
+  <div class="card card-pad gm-alert rfl-alert-load" data-js-only x-data x-show="!window.GVRaffleApp" x-cloak role="alert">
+    <div>
+      <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+      <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+    </div>
+  </div>
+
+  <div class="rfl-app" data-js-only x-data="raffleApp('{{ lang }}')" :data-phase="st.drawn ? 'drawing' : 'setup'" @keydown.window="key($event)" @keyup.window="keyUp($event)">
+    <div class="card card-pad gm-alert" x-show="broken" x-cloak role="alert">
+      <div>
+        <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+        <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+        <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+      </div>
+    </div>
+
+    <div class="gm-layout rfl-layout" x-show="!broken">
+      {#- ---------- the setup ---------- -#}
+      <div class="gm-settings rfl-setup">
+        <p class="rfl-locked" x-show="locked()" x-cloak>{% icon "lock", "size-4 shrink-0" %}<span x-text="ui('locked')"></span></p>
+        <p class="gm-jump"><a class="btn-secondary btn-sm" href="#rfl-draw">{% icon "arrow-down", "size-4" %} {{ "raffle.jump" | t(lang) }}</a></p>
+
+        {#- 1. Numbers on the badges -#}
+        <fieldset class="card gm-group" :disabled="locked()">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">1</span><span>{{ "raffle.g_numbers" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <label class="gm-label" for="rfl-ranges">{{ "raffle.f_ranges" | t(lang) }}</label>
+              <textarea id="rfl-ranges" class="input gm-textarea rfl-box" rows="3" maxlength="20001" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="1-150, 201-260, 300" aria-describedby="rfl-ranges-help rfl-count" :aria-invalid="fieldBad('ranges') ? 'true' : null" :value="s.ranges" @input="setText('ranges', $event.target.value)"></textarea>
+              <p id="rfl-ranges-help" class="gm-help">{{ "raffle.f_ranges_help" | t(lang) }}</p>
+            </div>
+            <div class="gm-field-row">
+              <label class="gm-label" for="rfl-out">{{ "raffle.f_out" | t(lang) }}</label>
+              <textarea id="rfl-out" class="input gm-textarea rfl-box rfl-box-out" rows="2" maxlength="20001" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="13, 40-45" aria-describedby="rfl-out-help" :aria-invalid="fieldBad('out') ? 'true' : null" :value="s.out" @input="setText('out', $event.target.value)"></textarea>
+              <p id="rfl-out-help" class="gm-help">{{ "raffle.f_out_help" | t(lang) }}</p>
+            </div>
+            {#- the count, said as it changes; then every mistake (with a button that selects it in its box) and note -#}
+            <div class="rfl-check">
+              <p id="rfl-count" class="gm-count rfl-count" aria-live="polite" :class="chk.ok ? '' : 'is-short'" x-text="countLine()"></p>
+              <p class="gm-help rfl-count-detail" x-show="countDetail()" x-text="countDetail()"></p>
+              <ul class="rfl-msgs" role="list" x-show="msgs().length" x-cloak>
+                <template x-for="m in msgs()" :key="m.key">
+                  <li class="rfl-msg" :class="m.err ? 'is-err' : 'is-note'">
+                    <span class="rfl-msg-ic" aria-hidden="true"><span x-show="m.err">{% icon "circle-alert", "size-4" %}</span><span x-show="!m.err">{% icon "info", "size-4" %}</span></span>
+                    <span class="rfl-msg-t" x-text="m.text"></span>
+                    <button type="button" class="btn-ghost btn-sm rfl-show" x-show="m.start >= 0" :aria-label="ui('show_piece', { text: m.piece })" @click="showPiece(m)">{{ "raffle.show" | t(lang) }}</button>
+                  </li>
+                </template>
+              </ul>
+            </div>
+            <p class="gm-jump" x-show="chk.ok"><a class="btn-secondary btn-sm" href="#rfl-draw">{% icon "arrow-down", "size-4" %} {{ "raffle.jump" | t(lang) }}</a></p>
+          </div>
+        </fieldset>
+
+        {#- 2. How the numbers look -#}
+        <fieldset class="card gm-group" :disabled="locked()">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">2</span><span>{{ "raffle.g_look" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <p class="gm-label" id="rfl-look-l">{{ "raffle.look_label" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="rfl-look-l">
+                {%- for m in ["plain", "pad", "prefix"] %}
+                <button type="button" :aria-pressed="String(s.show.mode === '{{ m }}')" @click="setShow('mode', '{{ m }}')">{{ ("raffle.look_" + m) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <div class="gm-field-row gm-field-half" x-show="s.show.mode === 'pad'" x-cloak>
+              <label class="gm-label" for="rfl-digits">{{ "raffle.f_digits" | t(lang) }}</label>
+              <select id="rfl-digits" class="input" @change="setShow('digits', +$event.target.value)">
+                {%- for n in range(2, 8) %}<option value="{{ n }}" :selected="s.show.digits === {{ n }}">{{ n }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="gm-field-row gm-field-half" x-show="s.show.mode === 'prefix'" x-cloak>
+              <label class="gm-label" for="rfl-prefix">{{ "raffle.f_prefix" | t(lang) }}</label>
+              <input id="rfl-prefix" class="input" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="rfl-prefix-help" :value="s.show.prefix" @input="setShow('prefix', $event.target.value)">
+              <p id="rfl-prefix-help" class="gm-help">{{ "raffle.f_prefix_help" | t(lang) }}</p>
+            </div>
+            <p class="gm-help rfl-example" x-text="exampleLine()"></p>
+          </div>
+        </fieldset>
+
+        {#- 3. Prizes -#}
+        <fieldset class="card gm-group" :disabled="locked()" aria-describedby="rfl-prizes-help">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">3</span><span>{{ "raffle.g_prizes" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <p id="rfl-prizes-help" class="gm-help">{{ "raffle.prizes_help" | t(lang) }}</p>
+            <ol class="rfl-prizes" role="list" x-show="s.prizes.length" x-cloak>
+              <template x-for="(p, i) in s.prizes" :key="p.id">
+                <li class="rfl-prize" :data-prize="p.id">
+                  <span class="rfl-prize-n" aria-hidden="true" x-text="i + 1"></span>
+                  <div class="rfl-prize-name">
+                    <label class="sr-only" :for="'rfl-pn-' + p.id" x-text="ui('prize_name', { n: i + 1 })"></label>
+                    <input :id="'rfl-pn-' + p.id" class="input" type="text" maxlength="60" autocomplete="off" :placeholder="ui('prize_n', { n: i + 1 })" :value="p.name" @input="setPrize(i, 'name', $event.target.value)">
+                  </div>
+                  <div class="gm-stepper rfl-qty">
+                    <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(p.qty <= 1)" :aria-label="gw('less') + ': ' + nameOf(i)" @click="if (!(p.qty <= 1)) setPrize(i, 'qty', p.qty - 1)">{% icon "minus", "size-4" %}</button>
+                    <input class="input gm-num" type="number" inputmode="numeric" min="1" max="999" step="1" :aria-label="ui('prize_qty', { name: nameOf(i) })" :value="p.qty" @change="qtyBox(i, $event.target)">
+                    <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(p.qty >= max.qty)" :aria-label="gw('more') + ': ' + nameOf(i)" @click="if (!(p.qty >= max.qty)) setPrize(i, 'qty', p.qty + 1)">{% icon "plus", "size-4" %}</button>
+                  </div>
+                  <div class="rfl-prize-tools">
+                    <button type="button" class="btn-ghost btn-sm rfl-tool" data-move="up" :disabled="i === 0" :aria-label="ui('prize_up', { name: nameOf(i) })" @click="movePrize(i, -1, $event)">{% icon "arrow-up", "size-4" %}</button>
+                    <button type="button" class="btn-ghost btn-sm rfl-tool" data-move="down" :disabled="i === s.prizes.length - 1" :aria-label="ui('prize_down', { name: nameOf(i) })" @click="movePrize(i, 1, $event)">{% icon "arrow-down", "size-4" %}</button>
+                    <button type="button" class="btn-ghost btn-sm rfl-tool" :aria-label="ui('prize_remove', { name: nameOf(i) })" @click="removePrize(i)">{% icon "trash-2", "size-4" %}</button>
+                  </div>
+                </li>
+              </template>
+            </ol>
+            <p class="gm-count" :class="s.prizes.length ? '' : 'rfl-none'" x-text="prizesLine()"></p>
+            <div>
+              <button type="button" id="rfl-add" x-ref="addBtn" class="btn-secondary btn-sm" :disabled="s.prizes.length >= max.prizes" @click="addPrize('')">{% icon "plus", "size-4" %} {{ "raffle.add_prize" | t(lang) }}</button>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="rfl-quick-l">{{ "raffle.quick_add" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="rfl-quick-l">
+                {%- for p in presets %}
+                <button type="button" class="chip" data-name="{{ ('raffle.preset.' + p) | t(lang) }}" :disabled="s.prizes.length >= max.prizes" @click="addPrize($el.dataset.name)">{{ ("raffle.preset." + p) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="rfl-order-l">{{ "raffle.f_order" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="rfl-order-l">
+                <button type="button" :aria-pressed="String(s.order === 'top')" @click="setOrder('top')">{{ "raffle.order_top" | t(lang) }}</button>
+                <button type="button" :aria-pressed="String(s.order === 'bottom')" @click="setOrder('bottom')">{{ "raffle.order_bottom" | t(lang) }}</button>
+              </div>
+              <p class="gm-help rfl-order-line" x-show="orderLine()" x-text="orderLine()"></p>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {#- ---------- the drawing and its history (sticky beside the setup from 1024px) ---------- -#}
+      <div class="gm-aside sticky-aside rfl-side" x-ref="side">
+        <div class="card rfl-draw" id="rfl-draw">
+          <div class="rfl-draw-head">
+            <h3 class="h-card">{{ "raffle.draw_title" | t(lang) }}</h3>
+            <button type="button" class="btn-ghost btn-sm" x-ref="presentBtn" :disabled="!st.ready" @click="openPresent()">{% icon "presentation", "size-4" %} {{ "games.ui.present" | t(lang) }}</button>
+          </div>
+          <p class="rfl-notice" role="status" x-show="notice" x-cloak x-text="notice"></p>
+          {#- the stage: the number big (the roll writes it: raffle.js setNum), its prize, its status -#}
+          <div class="rfl-stage" x-ref="stage" :data-state="stageState()" :style="'--chars:' + chars()">
+            <p class="rfl-idle" x-show="!shownText" x-text="idleLine()"></p>
+            <p class="rfl-num" x-ref="num" x-show="shownText" :aria-hidden="rolling ? 'true' : null"></p>
+            <p class="rfl-for" x-show="forLine() && !rolling" x-text="forLine()"></p>
+            <p class="rfl-state" x-show="lastRow && !rolling" x-cloak>
+              <span x-show="lastRow && lastRow.s === 'c'">{% icon "circle-check", "size-4" %}</span><span x-show="lastRow && lastRow.s === 'a'">{% icon "user-x", "size-4" %}</span><span x-show="lastRow && lastRow.s === 'p'">{% icon "hourglass", "size-4" %}</span>
+              <span x-text="lastRow ? statusWord(lastRow.s) : ''"></span>
+            </p>
+          </div>
+          <div class="rfl-buttons">
+            <button type="button" class="btn-primary rfl-draw-btn" x-ref="drawBtn" :disabled="!drawable()" :aria-disabled="busy ? 'true' : null" @click="drawNow()">{% icon "ticket", "size-5" %} {{ "raffle.draw" | t(lang) }}</button>
+            <div class="rfl-pending" x-show="pendingNow()" x-cloak>
+              <button type="button" class="btn-secondary rfl-claim" x-ref="claimBtn" :aria-disabled="busy ? 'true' : null" @click="claimNow()">{% icon "user-check", "size-4" %} {{ "raffle.claimed" | t(lang) }}</button>
+              <button type="button" class="btn-secondary rfl-absent" :aria-disabled="busy ? 'true' : null" @click="notHereNow()">{% icon "user-x", "size-4" %} {{ "raffle.not_here" | t(lang) }}</button>
+            </div>
+            <p class="gm-help" x-show="pendingNow()" x-cloak x-text="ui('pending_help')"></p>
+            <div>
+              <button type="button" class="btn-ghost btn-sm rfl-undo" x-ref="undoBtn" :disabled="!st.drawn" :aria-disabled="busy ? 'true' : null" @click="undoNow()">{% icon "undo-2", "size-4" %} {{ "raffle.undo" | t(lang) }}</button>
+            </div>
+          </div>
+          <div class="rfl-tally">
+            <p class="rfl-counts" x-show="st.ready || st.drawn" x-text="countsLine()"></p>
+            <p class="rfl-given" x-show="st.prizes" x-cloak x-text="givenLine()"></p>
+          </div>
+          <p class="rfl-all" role="status" x-show="st.allGiven" x-cloak><span>{% icon "party-popper", "size-4 shrink-0" %}</span><span x-text="allGivenLine()"></span></p>
+          <p class="rfl-empty" x-show="st.ready && !st.left" x-cloak x-text="ui('empty')"></p>
+          <p class="gm-help is-err" x-show="noCrypto" x-cloak x-text="ui('no_crypto')"></p>
+        </div>
+
+        <div class="card rfl-history">
+          <h3 class="h-card" id="rfl-hist-title">{{ "raffle.history_title" | t(lang) }}</h3>
+          {#- (on paper only: the title and the drawing's day — the printed list is a record) -#}
+          <p class="rfl-print-head" x-text="printHead"></p>
+          <p class="gm-help rfl-hist-none" x-show="!st.drawn" x-text="ui('history_none')"></p>
+          {#- (a box of its own that scrolls when the list is long: focusable, named by its heading. In a narrow box — a
+              phone, larger text — each row is laid out on its own: the number and its status, then the prize, then the
+              time (areas/raffle.css), never in columns hidden off to the side; the table's roles are said in the markup,
+              so screen readers keep it a table whatever the layout) -#}
+          <div class="rfl-table-wrap" x-show="st.drawn" x-cloak role="region" aria-labelledby="rfl-hist-title" tabindex="0">
+            <table class="rfl-table" role="table">
+              <thead role="rowgroup"><tr role="row">
+                <th scope="col" role="columnheader" class="rfl-th-n">{{ "raffle.col_n" | t(lang) }}</th>
+                <th scope="col" role="columnheader">{{ "raffle.col_number" | t(lang) }}</th>
+                <th scope="col" role="columnheader">{{ "raffle.col_prize" | t(lang) }}</th>
+                <th scope="col" role="columnheader">{{ "raffle.col_time" | t(lang) }}</th>
+                <th scope="col" role="columnheader">{{ "raffle.col_status" | t(lang) }}</th>
+              </tr></thead>
+              <tbody role="rowgroup">
+                <template x-for="r in rowsView" :key="r.i">
+                  <tr role="row" :data-s="r.s">
+                    <td role="cell" class="rfl-td-n" x-text="r.i"></td>
+                    <td role="cell" class="rfl-td-num" x-text="r.show"></td>
+                    <td role="cell" class="rfl-td-prize" x-text="r.prize"></td>
+                    <td role="cell" class="rfl-td-time" x-text="r.time"></td>
+                    <td role="cell" class="rfl-td-s"><span class="rfl-s" :data-s="r.s" x-text="r.status"></span></td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+          <p class="gm-help rfl-hist-more" x-show="st.drawn > rowsView.length" x-cloak x-text="ui('history_more', { n: rowsView.length })"></p>
+          <div class="gm-actions">
+            <button type="button" class="btn-secondary btn-sm rfl-copy" :disabled="!st.drawn" @click="copyResults()">{% icon "copy", "size-4" %} <span x-show="!copied">{{ "raffle.copy" | t(lang) }}</span><span x-show="copied" x-cloak x-text="ui('copied')"></span></button>
+            <button type="button" class="btn-secondary btn-sm rfl-csv" :disabled="!st.drawn" @click="downloadCsv()">{% icon "download", "size-4" %} {{ "raffle.download" | t(lang) }}</button>
+            <button type="button" class="btn-ghost btn-sm rfl-over" x-ref="overBtn" @click="askStartOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.start_over" | t(lang) }}</button>
+          </div>
+          {#- "Copy the results" where nothing could copy them: the text, selected, to copy by hand -#}
+          <label class="sr-only" for="rfl-copy-field">{{ "raffle.copy_field" | t(lang) }}</label>
+          <textarea id="rfl-copy-field" class="input gm-textarea gm-link-field rfl-copy-field" rows="5" readonly hidden x-ref="copyField"></textarea>
+          {#- Start over? (asked in the page; Escape or "Keep it" keeps everything) -#}
+          <div class="gm-confirm rfl-confirm" x-show="asking" x-cloak role="group" aria-labelledby="rfl-over-q" @keydown.escape.prevent.stop="keepIt()">
+            <p id="rfl-over-q" class="gm-confirm-q" x-text="st.drawn ? ui('over_q') : ui('over_q_setup')"></p>
+            <div class="gm-confirm-btns">
+              <button type="button" class="btn-ghost btn-sm text-danger rfl-over-draws" x-show="st.drawn" @click="clearDraws()">{% icon "rotate-ccw", "size-4" %} {{ "raffle.over_draws" | t(lang) }}</button>
+              <button type="button" class="btn-ghost btn-sm text-danger rfl-over-all" @click="clearAll()">{% icon "trash-2", "size-4" %} {{ "raffle.over_all" | t(lang) }}</button>
+              <button type="button" class="btn-secondary btn-sm rfl-over-no" x-ref="overNo" @click="keepIt()">{{ "raffle.over_no" | t(lang) }}</button>
+            </div>
+          </div>
+          <div class="gm-notes">
+            <p class="gm-saved" x-show="kept">{% icon "lock", "size-3 inline -mt-0.5" %} {{ "raffle.saved_note" | t(lang) }}</p>
+            <p class="gm-saved rfl-not-kept" x-show="!kept" x-cloak x-text="ui('not_kept')"></p>
+            <p class="gm-saved">{% icon "wifi-off", "size-3 inline -mt-0.5" %} {{ "games.ui.offline" | t(lang) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {#- ---------- presentation mode: the number, its prize and the buttons, big, over everything (full screen where the
+        browser can: GVGamesUI.fullscreen; else this view alone). Space draws, Esc leaves; the focus stays inside. ---------- -#}
+    <div class="rfl-present" x-ref="present" x-show="present" x-cloak role="dialog" aria-modal="true" aria-label="{{ 'raffle.present_label' | t(lang) }}">
+      <div class="rfl-present-top">
+        <p class="rfl-present-title">{% icon "ticket", "size-6 shrink-0" %}<span>{{ "raffle.title" | t(lang) }}</span></p>
+        <p class="rfl-present-counts" x-text="countsLine()"></p>
+        <button type="button" class="rfl-pbtn rfl-pbtn-close" x-ref="pClose" @click="closePresent()">{% icon "x", "size-5" %} {{ "games.ui.present_exit" | t(lang) }}</button>
+      </div>
+      <div class="rfl-present-stage" :data-state="stageState()" :style="'--chars:' + chars()">
+        <p class="rfl-present-idle" x-show="!shownText" x-text="idleLine()"></p>
+        <p class="rfl-present-num" x-ref="pnum" x-show="shownText" :aria-hidden="rolling ? 'true' : null"></p>
+        <p class="rfl-present-for" x-show="forLine() && !rolling" x-text="forLine()"></p>
+        <p class="rfl-present-state" x-show="lastRow && !rolling && lastRow.s !== 'p'" x-text="lastRow ? statusWord(lastRow.s) : ''"></p>
+        <p class="rfl-present-all" x-show="st.allGiven && !rolling" x-text="allGivenLine()"></p>
+      </div>
+      <div class="rfl-present-btns">
+        <button type="button" class="rfl-pbtn is-main" x-ref="pDraw" :disabled="!drawable()" :aria-disabled="busy ? 'true' : null" @click="drawNow()">{% icon "ticket", "size-6" %} {{ "raffle.draw" | t(lang) }}</button>
+        <button type="button" class="rfl-pbtn" x-ref="pClaim" x-show="pendingNow()" :aria-disabled="busy ? 'true' : null" @click="claimNow()">{% icon "user-check", "size-5" %} {{ "raffle.claimed" | t(lang) }}</button>
+        <button type="button" class="rfl-pbtn" x-ref="pAbsent" x-show="pendingNow()" :aria-disabled="busy ? 'true' : null" @click="notHereNow()">{% icon "user-x", "size-5" %} {{ "raffle.not_here" | t(lang) }}</button>
+        <button type="button" class="rfl-pbtn" x-ref="pUndo" :disabled="!st.drawn" :aria-disabled="busy ? 'true' : null" @click="undoNow()">{% icon "undo-2", "size-5" %} {{ "raffle.undo" | t(lang) }}</button>
+      </div>
+      <p class="rfl-present-keys">{% icon "keyboard", "size-4 shrink-0" %}<span>{{ "raffle.present_keys" | t(lang) }}</span></p>
+      {#- (what is said in presentation mode: the site's live region is outside the full-screen view — and the dialog —,
+          so screen readers would not hear it here; raffle.js say()) -#}
+      <p class="sr-only" role="status" aria-live="polite" x-ref="pLive"></p>
+    </div>
+  </div>
+</section>
+
+{#- ================= How it works ================= -#}
+<section id="tips" class="section section-band" aria-labelledby="tips-title">
+  <div class="container-page">
+    {{ ui.sectionHead("raffle.tips_title" | t(lang), "raffle.tips_sub" | t(lang), "", "", "lightbulb", { eyebrow: "raffle.tips_eyebrow" | t(lang), tone: "text-lv", id: "tips-title", lang: lang }) }}
+    <ul class="grid-cards-4" role="list">
+      {%- for tip in [["id-card", "bg-gv-soft text-gv"], ["gift", "bg-grape-soft text-grape"], ["book-open", "bg-lv-soft text-lv"], ["wifi-off", "bg-vine-soft text-vine"]] %}
+      <li class="card card-pad">
+        <span class="grid size-11 place-items-center rounded-xl {{ tip[1] }}">{% icon tip[0], "size-5" %}</span>
+        <h3 class="h-card mt-3">{{ ("raffle.tip" + loop.index + "_t") | t(lang) }}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-muted">{{ ("raffle.tip" + loop.index) | t(lang) }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="mt-6 flex max-w-3xl items-start gap-2 text-sm leading-relaxed text-muted">{% icon "shield-check", "mt-0.5 size-4 shrink-0 text-vine" %}<span>{{ "raffle.tip_anon" | t(lang) }}</span></p>
+  </div>
+</section>
+
+{#- ================= Next steps ================= -#}
+<section id="next" class="section container-page" aria-labelledby="next-title">
+  {{ ui.sectionHead("raffle.next_title" | t(lang), "raffle.next_sub" | t(lang), "", "", "compass", { eyebrow: "common.next_steps" | t(lang), id: "next-title", lang: lang }) }}
+  {#- (the Games hub first, its card naming the OTHER games whose pages are built — as Bingo's does: games.shown) -#}
+  {{ ui.nextSteps([
+    { href: "/games/" | lurl(lang), title: "games.more" | t(lang), text: ui.gamesMore("raffle", lang), cta: "games.more_cta" | t(lang), icon: "dices", tone: "grape" },
+    { href: "/events/" | lurl(lang), title: "nav.events" | t(lang), text: "raffle.ns_events" | t(lang), cta: "raffle.ns_events_cta" | t(lang), icon: "calendar-days", tone: "gv" },
+    { href: "/gvr/" | lurl(lang), title: "nav.gvr" | t(lang), text: "nav.gvr_desc" | t(lang), cta: "raffle.ns_gvr_cta" | t(lang), icon: "badge-check", tone: "vine" }
+  ], lang) }}
+</section>
+
+{#- ================= For the script: the words (raffle.ui.* in the page's language; the history's column names, which
+    the CSV's header row uses too) ================= -#}
+<script type="application/json" id="raffle-data">{{ {
+  ui: "raffle.ui." | tGroup(lang),
+  cols: { n: "raffle.col_n" | t(lang), number: "raffle.col_number" | t(lang), prize: "raffle.col_prize" | t(lang),
+          time: "raffle.col_time" | t(lang), status: "raffle.col_status" | t(lang) }
+} | jsonScript | safe }}</script>
