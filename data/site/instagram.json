@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:14:15Z",
+ "updated": "2026-12-03T15:03:12Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17127,
-   "posts": 4078,
+   "followers": 17137,
+   "posts": 4081,
    "owner_id": "48108439509",
-   "checked": "2026-12-03T09:12:51Z",
+   "checked": "2026-12-03T15:02:01Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,185 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3107,
+   "posts": 3110,
    "owner_id": "48275839129",
-   "checked": "2026-12-03T09:12:54Z",
+   "checked": "2026-12-03T15:02:03Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DgfZqkJjS1T",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgfZqkJjS1T/",
+   "title": "Humor noviembre/diciembre 2026",
+   "summary": "Humor noviembre/diciembre 2026 Conocen a nuestro próximo orador por su popular charla sobre el Cuarto Paso: “Hacer una lista y revisarla dos veces”. —Lucas M., Filadelfia, Pennsylvania Grapevine, diciembre de 2025 www.aalavina.org/revista/noviembre-diciembre-2026/humor-noviembrediciembre-2026",
+   "lang": "es",
+   "date": "2026-12-03T15:00:15Z",
+   "first_seen": "2026-12-03T15:03:12Z",
+   "image": "/assets/cache/ig/DgfZqkJjS1T.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgfZqkJjS1T",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgfZqkJjS1T.webp",
+    "embed_url": "https://www.instagram.com/p/DgfZqkJjS1T/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgfZqkJjS1T/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Humor November / December 2026",
+     "es": "Humor noviembre/diciembre 2026"
+    },
+    "summary": {
+     "en": "Humor November / December 2026 Meet our next speaker for his popular talk about the Fourth Step: “Make a list and review it twice.” —Lucas M., Philadelphia Grapevine, December 2025 www.aalavina.org/revista/noviembre-diciembre-2026/humor-noviembrediciembre-2026",
+     "es": "Humor noviembre/diciembre 2026 Conocen a nuestro próximo orador por su popular charla sobre el Cuarto Paso: “Hacer una lista y revisarla dos veces”. —Lucas M., Filadelfia, Pennsylvania Grapevine, diciembre de 2025 www.aalavina.org/revista/noviembre-diciembre-2026/humor-noviembrediciembre-2026"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DgfZqg1jQIr",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgfZqg1jQIr/",
+   "title": "At Wit's End of December 2026",
+   "summary": "At Wit's End of December 2026 “Hello Rudolph? … I was wrong! I cannot do it alone!” —Tim O., La Jolla, Calif. Flex your funny bone If a great caption springs to mind when you look at our following cartoon pictures. www.aagrapevine.org/submit-caption",
+   "lang": "en",
+   "date": "2026-12-03T15:00:15Z",
+   "first_seen": "2026-12-03T15:03:12Z",
+   "image": "/assets/cache/ig/DgfZqg1jQIr.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgfZqg1jQIr",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgfZqg1jQIr.webp",
+    "embed_url": "https://www.instagram.com/p/DgfZqg1jQIr/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgfZqg1jQIr/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "At Wit's End of December 2026",
+     "es": "At Wit's End de diciembre de 2026"
+    },
+    "summary": {
+     "en": "At Wit's End of December 2026 “Hello Rudolph? … I was wrong! I cannot do it alone!” —Tim O., La Jolla, Calif. Flex your funny bone If a great caption springs to mind when you look at our following cartoon pictures. www.aagrapevine.org/submit-caption",
+     "es": "At Wit's End de diciembre de 2026 “¿Hola Rudolph? … ¡Me equivoqué! ¡No puedo hacerlo solo!” -Tim O., La Jolla, Calif. Flexione su hueso gracioso Si una gran capción brota a la mente cuando usted mira nuestras siguientes imágenes de dibujos animados. www.aagrapevine.org/submit-caption"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DgfIf36DY9H",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgfIf36DY9H/",
+   "title": "“No esperes a estar deprimido para practicar la gratitud”.",
+   "summary": "“No esperes a estar deprimido para practicar la gratitud”. \"“Gratitud” NEW CANAAN, CONNECTICUT, SEPTIEMBRE DE 1979 De Voices of Long-Term Sobriety\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-03T12:30:16Z",
+   "first_seen": "2026-12-03T15:03:12Z",
+   "image": "/assets/cache/ig/DgfIf36DY9H.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgfIf36DY9H",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgfIf36DY9H.webp",
+    "embed_url": "https://www.instagram.com/p/DgfIf36DY9H/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgfIf36DY9H/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Don’t wait to be depressed to practice gratitude.”",
+     "es": "“No esperes a estar deprimido para practicar la gratitud”."
+    },
+    "summary": {
+     "en": "“Don’t wait to be depressed to practice gratitude.” \"Gratitude\" NEW CANAAN, CONNECTICUT, SEPTEMBER 1979 From Voices of Long-Term Sobriety\" Daily Quote in www.aalavina.org",
+     "es": "“No esperes a estar deprimido para practicar la gratitud”. \"“Gratitud” NEW CANAAN, CONNECTICUT, SEPTIEMBRE DE 1979 De Voices of Long-Term Sobriety\" Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DgfIf19DWYg",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgfIf19DWYg/",
+   "title": "“As we listen to one another’s anxieties and problems, we understand that it’s not…",
+   "summary": "“As we listen to one another’s anxieties and problems, we understand that it’s not what’s happening to you ... it is how you cope with it, survive it, and don’t give up and drink over it ... dashed career hopes, unrequited love, crippling disease, poverty, approaching death. Together we face it, equipped only with the vast, previously undiscovered resources of power within us, which faced and…",
+   "lang": "en",
+   "date": "2026-12-03T12:30:15Z",
+   "first_seen": "2026-12-03T15:03:12Z",
+   "image": "/assets/cache/ig/DgfIf19DWYg.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgfIf19DWYg",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgfIf19DWYg.webp",
+    "embed_url": "https://www.instagram.com/p/DgfIf19DWYg/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgfIf19DWYg/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“As we listen to one another’s anxieties and problems, we understand that it’s not…",
+     "es": "“Como escuchamos las ansiedades y los problemas del otro, entendemos que no es …"
+    },
+    "summary": {
+     "en": "“As we listen to one another’s anxieties and problems, we understand that it’s not what’s happening to you ... it is how you cope with it, survive it, and don’t give up and drink over it ... dashed career hopes, unrequited love, crippling disease, poverty, approaching death. Together we face it, equipped only with the vast, previously undiscovered resources of power within us, which faced and…",
+     "es": "“A medida que nos escuchamos las ansiedades y los problemas de los demás, entendemos que no es lo que te está pasando... es cómo te enfrentas a ella, sobrevives a ella, y no te rindas y bebas sobre ella... esperanzas de carrera, amor no correspondido, enfermedad destructiva, pobreza, acercamiento a la muerte. Juntos lo enfrentamos, equipados sólo con los vastos recursos de poder no descubiertos anteriormente dentro de nosotros, que enfrentaban y …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:Dgc0tQ5xvkI",
    "source": "instagram",
@@ -2692,7 +2864,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Df7FXrgjepx",
@@ -2735,7 +2907,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Df4kAkuja_6",

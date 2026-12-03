@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-03T09:14:15Z",
- "attempted": "2026-12-03T09:14:15Z",
+ "updated": "2026-12-03T15:03:12Z",
+ "attempted": "2026-12-03T15:03:12Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 4,
   "removed": 0,
   "held": 0
  },
@@ -27,23 +27,144 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 30,
+   "checked": 25,
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 4,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 281,
+  "new": 4,
+  "total": 285,
   "per_account": {
-   "gv": 141,
-   "lv": 140
+   "gv": 143,
+   "lv": 142
   },
-  "requests": 32,
+  "requests": 27,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DgfZqg1jQIr",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgfZqg1jQIr/",
+   "title": "At Wit's End of December 2026",
+   "summary": "At Wit's End of December 2026 “Hello Rudolph? … I was wrong! I cannot do it alone!” —Tim O., La Jolla, Calif. Flex your funny bone If a great caption springs to mind when you look at our following cartoon pictures. www.aagrapevine.org/submit-caption",
+   "lang": "en",
+   "date": "2026-12-03T15:00:15Z",
+   "first_seen": "2026-12-03T15:03:12Z",
+   "last_seen": "2026-12-03T15:03:12Z",
+   "image": "/assets/cache/ig/DgfZqg1jQIr.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgfZqg1jQIr",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgfZqg1jQIr.webp",
+    "embed_url": "https://www.instagram.com/p/DgfZqg1jQIr/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgfZqg1jQIr/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DgfZqkJjS1T",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgfZqkJjS1T/",
+   "title": "Humor noviembre/diciembre 2026",
+   "summary": "Humor noviembre/diciembre 2026 Conocen a nuestro próximo orador por su popular charla sobre el Cuarto Paso: “Hacer una lista y revisarla dos veces”. —Lucas M., Filadelfia, Pennsylvania Grapevine, diciembre de 2025 www.aalavina.org/revista/noviembre-diciembre-2026/humor-noviembrediciembre-2026",
+   "lang": "es",
+   "date": "2026-12-03T15:00:15Z",
+   "first_seen": "2026-12-03T15:03:12Z",
+   "last_seen": "2026-12-03T15:03:12Z",
+   "image": "/assets/cache/ig/DgfZqkJjS1T.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgfZqkJjS1T",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgfZqkJjS1T.webp",
+    "embed_url": "https://www.instagram.com/p/DgfZqkJjS1T/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgfZqkJjS1T/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DgfIf36DY9H",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgfIf36DY9H/",
+   "title": "“No esperes a estar deprimido para practicar la gratitud”.",
+   "summary": "“No esperes a estar deprimido para practicar la gratitud”. \"“Gratitud” NEW CANAAN, CONNECTICUT, SEPTIEMBRE DE 1979 De Voices of Long-Term Sobriety\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-03T12:30:16Z",
+   "first_seen": "2026-12-03T15:03:12Z",
+   "last_seen": "2026-12-03T15:03:12Z",
+   "image": "/assets/cache/ig/DgfIf36DY9H.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgfIf36DY9H",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgfIf36DY9H.webp",
+    "embed_url": "https://www.instagram.com/p/DgfIf36DY9H/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgfIf36DY9H/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DgfIf19DWYg",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgfIf19DWYg/",
+   "title": "“As we listen to one another’s anxieties and problems, we understand that it’s not…",
+   "summary": "“As we listen to one another’s anxieties and problems, we understand that it’s not what’s happening to you ... it is how you cope with it, survive it, and don’t give up and drink over it ... dashed career hopes, unrequited love, crippling disease, poverty, approaching death. Together we face it, equipped only with the vast, previously undiscovered resources of power within us, which faced and…",
+   "lang": "en",
+   "date": "2026-12-03T12:30:15Z",
+   "first_seen": "2026-12-03T15:03:12Z",
+   "last_seen": "2026-12-03T15:03:12Z",
+   "image": "/assets/cache/ig/DgfIf19DWYg.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgfIf19DWYg",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgfIf19DWYg.webp",
+    "embed_url": "https://www.instagram.com/p/DgfIf19DWYg/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgfIf19DWYg/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:Dgc0tQ5xvkI",
    "source": "instagram",
@@ -8512,10 +8633,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17127,
-   "posts": 4078,
+   "followers": 17137,
+   "posts": 4081,
    "owner_id": "48108439509",
-   "checked": "2026-12-03T09:12:51Z",
+   "checked": "2026-12-03T15:02:01Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-11-27T17:34:34Z"
   },
@@ -8525,9 +8646,9 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3107,
+   "posts": 3110,
    "owner_id": "48275839129",
-   "checked": "2026-12-03T09:12:54Z",
+   "checked": "2026-12-03T15:02:03Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-11-27T17:34:34Z"
   }
@@ -8603,19 +8724,19 @@
    "checked": "2026-12-03T09:12:54Z"
   },
   "DeB9JEilxio": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DeB9JE0F9W5": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DeCJXcKljL7": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DeDYj3kMg0l": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DeEh8BJF5nf": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DeEh79gF1a3": {
    "checked": "2026-11-30T01:55:12Z"
@@ -8768,22 +8889,22 @@
    "checked": "2026-12-03T09:12:54Z"
   },
   "DemTKRtoMSE": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DemTxXaIFaa": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DemYT-3F1hx": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DemYUG8Fz_L": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DeolEMEF4Bu": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DeolEKMF5Ag": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "Deo9IrRyxuO": {
    "checked": "2026-11-30T01:55:12Z"
@@ -9029,34 +9150,34 @@
    "checked": "2026-12-02T16:04:01Z"
   },
   "DfcL1OBDRYS": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfcL1NfjZ_n": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfdMF0xAfR5": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfewoE9jaEP": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfewoDmjdZY": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DffILGEADOG": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DffIqUIjZ5g": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DffIqNvDcly": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfhVa_OjSPJ": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfhVbDYDX0Z": {
-   "checked": "2026-11-29T20:27:11Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfhdKf9OLk1": {
    "checked": "2026-12-03T09:12:54Z"
@@ -9092,16 +9213,16 @@
    "checked": "2026-11-30T01:55:12Z"
   },
   "DfpDzg3jSf_": {
-   "checked": "2026-11-30T01:55:12Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfpDze9DZe_": {
-   "checked": "2026-11-30T01:55:12Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfpU_DTyBBE": {
-   "checked": "2026-11-30T01:55:12Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfpVAeMvo1Z": {
-   "checked": "2026-11-30T01:55:12Z"
+   "checked": "2026-12-03T15:02:03Z"
   },
   "DfpUhn-uR2-": {
    "checked": "2026-11-30T20:23:02Z"
