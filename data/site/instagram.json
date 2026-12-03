@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T15:03:12Z",
+ "updated": "2026-12-03T20:34:04Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17137,
-   "posts": 4081,
+   "posts": 4082,
    "owner_id": "48108439509",
-   "checked": "2026-12-03T15:02:01Z",
+   "checked": "2026-12-03T20:32:49Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,9 +19,9 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3110,
+   "posts": 3111,
    "owner_id": "48275839129",
-   "checked": "2026-12-03T15:02:03Z",
+   "checked": "2026-12-03T20:32:52Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
@@ -2737,7 +2737,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Df7rIrujXJM",
@@ -2780,7 +2780,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Df7kdbxuYng",
@@ -2821,7 +2821,7 @@
     }
    },
    "machine": [],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Df7FXrIjTAd",
