@@ -695,6 +695,18 @@
     "en": "Flyer",
     "es": "Volante"
   },
+  "committee.events.page_desc_ours": {
+    "en": "{title}, on the events calendar of the {committee} of Alcoholics Anonymous.",
+    "es": "{title}, en el calendario de eventos del {committee} de Alcohólicos Anónimos."
+  },
+  "committee.events.page_desc_gv": {
+    "en": "{title}, from AA Grapevine's calendar of AA events.",
+    "es": "{title}, del calendario de eventos de AA Grapevine."
+  },
+  "committee.events.page_desc_lv": {
+    "en": "{title}, from La Viña's calendar of AA events.",
+    "es": "{title}, del calendario de eventos de AA de La Viña."
+  },
   "committee.events.flyer_alt": {
     "en": "Flyer: {title}",
     "es": "Volante: {title}"

@@ -122,8 +122,7 @@ class Pages(unittest.TestCase):
         self.assertRegex(src, r"(?m)^pageKey: offline$")
         base = read("src", "_includes", "layouts", "base.njk")
         self.assertNotIn('pageKey == "offline"', base)
-        noindex = base[base.index("{%- if pageKey == \"404\" %}"):base.index("{%- else %}", base.index("{%- if pageKey == \"404\" %}"))]
-        self.assertIn('<meta name="robots" content="noindex">', noindex)
+        self.assertNotIn('content="noindex', base)          # (round 43: no page of the site carries one)
         self.assertIn('"/offline/"', read("src", "pages", "sitemap.11ty.js"))       # REQUIRED there (test_pwa_install)
 
     def test_base_layout_wiring(self):

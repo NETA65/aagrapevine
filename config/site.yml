@@ -342,8 +342,8 @@ events_until: "2028-12-31"
 #  ("YYYY-MM-DD"). Without it the site also counts the rule's dates
 #  back before the series began: the calendar feed's past months list
 #  dates that never happened, and each gets a page that says it "took
-#  place" (kept out of search engines, but still wrong). To stop one:
-#  delete its block.
+#  place" — and that search engines may list, like every page of the
+#  site (since December 2026). To stop one: delete its block.
 #  If a block has a mistake, the rest of the site still updates; the
 #  problem is listed in the Actions run summary (and in status.json).
 #
@@ -364,10 +364,11 @@ events_until: "2028-12-31"
 #  Every date gets a page of its own (/events/ev-recurring-<key>-<date>/),
 #  and each series one more that stays: /events/series/<key>/ — its next
 #  6 dates (a moved date included, a cancelled one never), how to join,
-#  its flyer and the links that fit it; it is the one search engines
-#  keep. The key is that address: lowercase letters, digits and dashes,
-#  kept the same once published — never "committee-meeting" (the
-#  committee meeting's own dates page: two pages there stop the build).
+#  its flyer and the links that fit it; search engines may list both
+#  (since December 2026). The key is that address: lowercase letters,
+#  digits and dashes, kept the same once published — never
+#  "committee-meeting" (the committee meeting's own dates page: two
+#  pages there stop the build).
 #  A block with `enabled: false`, or with no date still to come, gets no
 #  series page (its dates still show).
 #  Optional `type:` — the kind of event, when the site guesses wrong:

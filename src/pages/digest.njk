@@ -88,8 +88,8 @@ pageScripts: ["/assets/js/community.js"]
         "[Season 11, Episode 12]" tail) + an "S11 · E12" badge. -#}
     {%- set isMedia = it.kind == "episode" or it.kind == "video" -%}
     {#- (an event's title as /events/ shows it: cmTidyTitle, no spaces a calendar left inside its brackets) -#}
-    {%- set title = (it | mediaTitle(lang)) if isMedia else ((it | tx("title", lang) | cmTidyTitle) if it.kind == "event" else (it | tx("title", lang))) -%}
-    {%- set otherTitle = (it | mediaTitle(other)) if isMedia else ((it | tx("title", other) | cmTidyTitle) if it.kind == "event" else (it | tx("title", other))) -%}
+    {%- set title = (it | mediaTitle(lang)) if isMedia else ((it | tx("title", lang) | cmTidyTitle(lang)) if it.kind == "event" else (it | tx("title", lang))) -%}
+    {%- set otherTitle = (it | mediaTitle(other)) if isMedia else ((it | tx("title", other) | cmTidyTitle(other)) if it.kind == "event" else (it | tx("title", other))) -%}
     {%- set se = (it | mediaSE(lang)) if isMedia else "" -%}
     {%- set isWeeklyVideo = it.kind == "video" and (it | mediaVideoKind) == "weekly" -%}
     <li class="cm-avoid-break relative flex items-start gap-3 py-3">
@@ -251,8 +251,8 @@ pageScripts: ["/assets/js/community.js"]
           <ul class="divide-y divide-line" role="list">
             {% for ev in md.events %}
             {#- (each title as /events/ shows it: cmTidyTitle) -#}
-            {%- set title = ("community.digest.committee_meeting" | t(lang)) if ev._committee else (ev | tx("title", lang) | cmTidyTitle) -%}
-            {%- set otherTitle = ("community.digest.committee_meeting" | t(other)) if ev._committee else (ev | tx("title", other) | cmTidyTitle) -%}
+            {%- set title = ("community.digest.committee_meeting" | t(lang)) if ev._committee else (ev | tx("title", lang) | cmTidyTitle(lang)) -%}
+            {%- set otherTitle = ("community.digest.committee_meeting" | t(other)) if ev._committee else (ev | tx("title", other) | cmTidyTitle(other)) -%}
             <li class="cm-avoid-break relative flex items-start gap-4 py-3">
               <span class="cm-datebox ev-tile ev-tone-{{ ev | eventTone }} grid w-12 shrink-0 place-items-center rounded-lg py-1.5 text-center" aria-hidden="true">
                 {#- "APR–MAY" / "30–2" for an event over several days that ends in another month -#}
@@ -287,7 +287,7 @@ pageScripts: ["/assets/js/community.js"]
             {% for iss in issues %}
             <li class="cm-avoid-break py-4">
               <div class="flex items-start gap-4">
-                {% if iss.cover %}<img src="{{ iss.cover }}" alt="" width="64" height="84" loading="lazy" decoding="async" class="aspect-[3/4] w-14 shrink-0 rounded-md bg-surface-2 object-cover shadow-sm ring-1 ring-line sm:w-16" onerror="this.remove()">{% endif %}
+                {% if iss.cover %}<img src="{{ iss.cover }}" alt="{{ 'committee.photos.cover_alt' | t(lang, { mag: iss.name, issue: iss.label[lang] }) }}" aria-hidden="true" width="64" height="84" loading="lazy" decoding="async" class="aspect-[3/4] w-14 shrink-0 rounded-md bg-surface-2 object-cover shadow-sm ring-1 ring-line sm:w-16" onerror="this.remove()">{% endif %}
                 <div class="min-w-0 flex-1">
                   <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                     <span class="{{ 'badge-lv' if iss.isLv else 'badge-gv' }}">{{ iss.name }}</span>
@@ -351,7 +351,7 @@ pageScripts: ["/assets/js/community.js"]
             {%- set isLv = it.source == "lavina" or it.extra.publication == "lv" -%}
             {%- set place = it | cmWriterPlace(lang) -%}
             <li class="cm-avoid-break relative flex items-start gap-3 py-3">
-              {% if it.image %}<span class="cm-thumb aspect-[4/3] w-20 sm:w-24"><img src="{{ it.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var b=this.parentNode;(b.getBoundingClientRect().top<innerHeight?this:b).remove()"></span>{% endif %}
+              {% if it.image %}<span class="cm-thumb aspect-[4/3] w-20 sm:w-24"><img src="{{ it.image }}" alt="{{ title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var b=this.parentNode;(b.getBoundingClientRect().top<innerHeight?this:b).remove()"></span>{% endif %}
               <div class="min-w-0 flex-1">
                 <a class="font-semibold leading-snug text-ink no-underline after:absolute after:inset-0 hover:text-gv" href="{{ it.url }}" target="_blank" rel="noopener">{{ title }}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span></a>
                 {% if otherTitle and otherTitle != title %}<p class="text-sm italic text-muted" x-show="bi" x-cloak lang="{{ other }}">{{ otherTitle }}</p>{% endif %}

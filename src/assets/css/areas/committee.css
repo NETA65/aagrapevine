@@ -18,20 +18,24 @@
   /* ---------- committee sub-navigation (pill bar under the hero) ----------
      On the six committee pages and (round 40) the Games hub /games/: main.css imports this file, so every page has
      these rules (the hub links only main.css and games.css). Its script: app.js (centerSubnav, subnavEdges, the focus
-     rule), on every page. */
+     rule), on every page. On a game's own page (round 43) the same frame holds two rows: the committee's tabs, Games
+     marked as the section you are in (.is-section, a tint: the page you are on is the solid one), and the games' under
+     a hairline (.is-two, .cm-subnav-row: the gamesNav shortcode). */
   .cm-subnav {
     display: flex; width: max-content; max-width: 100%; border-radius: 1.25rem; background: var(--c-surface);
     border: 1px solid var(--c-line); box-shadow: var(--shadow-lift);
   }
   /* The tabs scroll sideways inside the frame when they don't fit (phones); the side that has more
-     tabs fades out (app.js subnavEdges sets .is-overflow, .at-start, .at-end) */
+     tabs fades out (app.js subnavEdges sets .is-overflow, .at-start, .at-end) — over 2.5rem, at most a tenth of the row
+     (round 43: 2.5rem is 60px at 150 % text, and a long tab's white words lay under both fades of a 270px row), and never
+     more than what is hidden on that side (--off-l, --off-r: a row that misses one line by a few pixels at larger text) */
   .cm-subnav-scroll {
     display: flex; gap: 0.25rem; min-width: 0; padding: 0.375rem; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x proximity; scrollbar-width: none; border-radius: 1.2rem;
   }
   .cm-subnav-scroll::-webkit-scrollbar { display: none; }
   .cm-subnav-scroll.is-overflow {
-    --fade-l: 2.5rem; --fade-r: 2.5rem;
+    --fade: min(2.5rem, 10%); --fade-l: min(var(--fade), var(--off-l, 100%)); --fade-r: min(var(--fade), var(--off-r, 100%));
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
             mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
   }
@@ -56,6 +60,7 @@
   }
   @media (48rem <= width < 64rem) { .cm-subnav-link { padding: 0 0.5rem; } }
   .cm-subnav-link:hover { background: var(--c-surface-2); color: var(--c-ink); }
+  .cm-subnav-link.is-section { background: var(--c-gv-soft); color: var(--c-gv-strong); }
   .cm-subnav-link.is-current { background: var(--c-gv); color: #fff; }
   /* Windows High Contrast drops the blue fill — all that marked the page you are on (every tab the same colour): the
      current tab gets a Highlight frame and its name an underline (the frame gives way to the focus ring while it
@@ -63,7 +68,13 @@
   @media (forced-colors: active) {
     .cm-subnav-link.is-current:not(:focus-visible) { outline: 2px solid Highlight; outline-offset: -2px; }
     .cm-subnav-link.is-current > span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+    .cm-subnav-link.is-section > span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
   }
+  /* the two rows of a game's page: one frame, a hairline between them (the games' row and its icons: the unlayered rules
+     at "Dark mode" below) */
+  .cm-subnav.is-two { flex-direction: column; }
+  .cm-subnav-row { display: flex; min-width: 0; max-width: 100%; }
+  .cm-subnav-row + .cm-subnav-row { border-top: 1px solid var(--c-line); }
   /* on paper the bar is links to the other committee pages, of no use there: left out (it printed on every
      committee page, Meetings to Tracker, under the title) */
   @media print { .cm-subnav-bar { display: none !important; } }
@@ -1053,6 +1064,15 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 .cm-md th { background: var(--c-surface-2); font-weight: 600; color: var(--c-ink); }
 .cm-md tbody tr:last-child td { border-bottom: 0; }
 
+/* A game page's second row, the games (seven tabs, longer names; committeeNav's row above it fits as it is): on one line
+   from 768px too, in both languages — without its icons from 768 to 959px (with them it missed by 1–40px at 786–828px in
+   English, 872–896px in Spanish: a tab almost all there under the fade), and at 130 % and 150 % text up to 1535px (one
+   row from 1280px at 150 %; at 115 % up to 1151px) — tests/browser/test_r43_games.py Bars. (unlayered: the icons' own display is a utility) */
+@media (48rem <= width < 60rem) { .cm-subnav-row.is-games .cm-subnav-link > svg { display: none; } }
+@media (60rem <= width < 72rem) { :root:where(.gv-prefs)[data-text="115"] .cm-subnav-row.is-games .cm-subnav-link > svg { display: none; } }
+@media (60rem <= width < 96rem) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .cm-subnav-row.is-games .cm-subnav-link > svg { display: none; }
+}
 /* Dark mode: white text on light accent fills → use the page color instead. */
 [data-theme="dark"] .cm-subnav-link.is-current,
 [data-theme="dark"] .cm-gvg-today,
@@ -1205,7 +1225,7 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 .glightbox-container.cm-lightbox .goverlay { background: rgb(9 10 20 / 0.94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
 /* ---------- Round 37 · an event's own page and a monthly series' page (.evp-*) ----------
-   src/_includes/partials/event-page.njk and macros/event-page.njk (src/pages/event-share-leaf.njk, -date, -series).
+   src/_includes/partials/event-page.njk and macros/event-page.njk (src/pages/event-share-leaf.njk, -series).
    Phones first: one column — the breadcrumb, the banners, the lede (what a reader, a search engine and a screen
    reader meet first), the card (its Join and Add to calendar within reach; a series' page: its flyer under it), the
    quick facts, then the sections; from 64rem the card beside the quick facts (the facts on the right: .evp-top).
@@ -1370,10 +1390,15 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 /* A date pill is one line while it fits. When it doesn't — a "new date" / "nueva fecha" beside the date at 150 % text
    on a phone: with relaxed spacing on 320px the series page scrolled 34–51px sideways, and on /events/ the card cut the
    note off — the note goes under the date, inside the pill: max-width keeps the pill inside its row, flex-wrap gives
-   its parts two lines (each still whole: nowrap), centred. One line, it looks as before. */
-.ev-series-date { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.05rem 0.35rem; max-width: 100%; min-height: 2rem;
+   its parts two lines (each still whole: nowrap), centred. One line, it looks as before. (round 43) The rest of a
+   link's words for who hears only those — ", 2026 — <the series>", sr-only — stays inside its pill; a past date says its
+   year, so it may take two lines. */
+.ev-series-date { position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.05rem 0.35rem; max-width: 100%; min-height: 2rem;
   padding: 0.2rem 0.65rem; border-radius: 9999px;
   border: 1px solid var(--c-line); background: var(--c-surface); color: var(--c-ink); font-weight: 500; white-space: nowrap; text-decoration: none; }
+.ev-series-date > .sr-only { top: 0; left: 0; }
+.evp-past-dates { margin-top: 1.25rem; }
+.evp-past-dates .ev-series-date { white-space: normal; text-align: center; }
 a.ev-series-date:hover { border-color: var(--ev, var(--c-gv)); color: var(--c-gv); }
 .ev-series-dates > .is-next > .ev-series-date { border-color: transparent; background: var(--ev-soft, var(--c-surface-2)); color: var(--ev-ink, var(--c-ink)); font-weight: 700; }
 .ev-series-moved { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }

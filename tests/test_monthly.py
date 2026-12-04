@@ -1726,8 +1726,9 @@ class PastMonths(unittest.TestCase):
         self.assertEqual(r["keys"][0], "2026-10")
         page = (ROOT / "src" / "pages" / "monthly-past.njk").read_text(encoding="utf-8")
         for needle in ("pagination: { data: monthlyPastPages", "sitemap: false", "eleventyExcludeFromCollections: true",
-                       '<meta name="robots" content="noindex">'):
+                       '{% include "partials/redirect-head.njk" %}'):
             self.assertIn(needle, page)
+        self.assertNotIn("noindex", page)          # (round 43: a redirect with a canonical to /monthly/)
         self.assertIn("if (p.data?.sitemap === false) continue;", (ROOT / "src" / "pages" / "sitemap.11ty.js").read_text(encoding="utf-8"))
 
 

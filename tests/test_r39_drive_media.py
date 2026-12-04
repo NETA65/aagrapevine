@@ -259,10 +259,11 @@ class Pages(unittest.TestCase):
                     length = mmss(SECONDS[fid])
                     title = TITLES[(lang, fid)]
                     self.assertEqual(v["kind"], "video")
-                    # the site's own poster, the file's shape, loaded as a picture of the page — nothing from Drive
-                    self.assertEqual(v["img"], {"class": "drive-poster", "src": f"/assets/img/media/{key}.webp", "alt": "",
+                    # the site's own poster, the file's shape, loaded as a picture of the page — nothing from Drive (its words,
+                    # the title, are for image searches: the button says it)
+                    self.assertEqual(v["img"], {"class": "drive-poster", "src": f"/assets/img/media/{key}.webp", "alt": title, "aria-hidden": "true",
                                                 "width": "1920" if fid == GV else "1280", "height": "1080" if fid == GV else "720",
-                                                "loading": "lazy", "decoding": "async"})
+                                                "loading": "lazy", "decoding": "async", "onerror": "this.alt=''"})
                     self.assertEqual(v["band"], title)
                     # a real button, JavaScript only (data-js-only: hidden without it and on paper), named in the page's words
                     b = v["button"]

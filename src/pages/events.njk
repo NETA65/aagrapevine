@@ -50,9 +50,11 @@ calendarFeed: "/events.ics"
 {% import "macros/ui.njk" as ui with context %}
 {%- set all = db.events.items | cmEvents(site, lang) | cmCollapseRecurring -%}
 {%- set upcoming = all | where("past", false) -%}
-{#- Past list: real one-off events only (a monthly meeting / booth date that has passed is not news — its calendar
-    entry links to its own date page, /events/<its anchor>/, while events.json keeps it: committee.js detailsUrl) -#}
-{%- set past = all | where("past", true) | whereNot("committee", true) | whereNot("recurring", true) | reverse -%}
+{#- Past list: real one-off events only (a monthly meeting / booth date that has passed is not news — its own page,
+    /events/<its anchor>/, while events.json keeps it, is linked from its series' page, "Past dates", and by its calendar
+    entry: committee.js detailsUrl) — but, since round 43, the past dates of a series that has no page (no date still to
+    come, or taken out of the settings): nothing else would link their pages (evPastRows, eleventy/filters/event-links.js) -#}
+{%- set past = all | where("past", true) | whereNot("committee", true) | evPastRows(db, site) | reverse -%}
 {%- set meetings = upcoming | where("committee", true) -%}
 {%- set next = meetings[0] -%}
 {#- nNetaOwn — our NETA 65 events without the committee meetings: no flyer or event of ours yet (the empty state
@@ -118,15 +120,14 @@ calendarFeed: "/events.ics"
 {%- for ev in ahead %}{% if loop.index0 > 0 and not sdPick.length and (ev | isAssembly) and sdPick.push(ev) %}{% endif %}{% endfor -%}
 {%- for ev in ahead %}{% if loop.index0 > 0 and not sdPick.length and (ev.category == "gv-calendar" or ev.category == "lv-calendar") and sdPick.push(ev) %}{% endif %}{% endfor -%}
 {%- set sd = sdPick[0] -%}
-{#- Structured data (schema.org): the upcoming events held at a place, for search engines' event listings —
-    built by cmEventLd (eleventy/filters/committee.js eventLd, where every rule is explained): only events at a
-    physical place with a postal address the public may attend (an online-only event gets none: this page, the .ics
-    files and the events' own pages still show it), a monthly series by its next date. At the START of the page
-    content, before the hero: Googlebot reads only the first 2 MB of a page's HTML. It is the first ld+json block in
-    the page's <body> (tests read that one; the site's own graph comes before it, at the end of the <head>:
+{#- Structured data (schema.org): since round 43 an ItemList of the events still to come, each by its own page
+    (eleventy/filters/event-links.js eventListLd) — every event's facts, its Event, are on that page alone (committee.js
+    eventLd): Google's event results take only "pages that focus on a single event", never a list of them. At the START
+    of the page content, before the hero: Googlebot reads only the first 2 MB of a page's HTML. It is the first ld+json
+    block in the page's <body> (tests read that one; the site's own graph comes before it, at the end of the <head>:
     base.njk). -#}
-{%- set ldEvents = upcoming | cmEventLd(site, lang, pageAbs) -%}
-{% if ldEvents | length %}<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": ldEvents } | rpJson | safe }}</script>{% endif %}
+{%- set ldList = upcoming | evListLd(db, site, lang, pageAbs) -%}
+{% if ldList %}<script type="application/ld+json">{{ ldList | rpJson | safe }}</script>{% endif %}
 {% call(slot) ui.pageHero(lang, "nav.events" | t(lang), "committee.events.hero_sub" | t(lang), "calendar-days", "committee.events.eyebrow" | t(lang), { side: "below" }) %}
 {%- if slot == "side" %}
   {%- if sd %}
@@ -409,7 +410,7 @@ calendarFeed: "/events.ics"
             <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
               {% if ev.multiDay %}<li class="inline-flex items-center gap-1.5">{% icon "calendar-range", "size-4 text-faint" %} <s>{{ ev.rangeLabel }}</s></li>{% endif %}
               {% if ev.timeLabel %}<li class="inline-flex items-center gap-1.5">{% icon "clock-3", "size-4 text-faint" %} <s>{{ ev.timeLabel }}</s></li>{% endif %}
-              {% if ev.location %}<li class="inline-flex items-center gap-1.5">{% icon "map-pin", "size-4 text-faint" %} <s>{{ ev.location }}</s></li>{% endif %}
+              {% if ev.location %}<li class="inline-flex items-center gap-1.5">{% icon "map-pin", "size-4 text-faint" %} <s>{{ ev.location | escape | cmNoSnippet | safe }}</s></li>{% endif %}
             </ul>
             <p class="mt-2.5 text-sm font-medium text-ink">{{ ev.cancelledNote or ("evcancel.banner" | t(lang)) }}</p>
             <div class="cm-ev-actions"><div class="cm-ev-btns"><a class="btn-secondary btn-sm" href="{{ ev.noticePath }}">{% icon "info", "size-4" %} {{ "evlist.notice" | t(lang) }}</a></div></div>
@@ -418,8 +419,7 @@ calendarFeed: "/events.ics"
       </li>
       {%- else %}
       {#- Share: the event's own page, /events/<anchor>/ (eleventy/event-pages.js eventPagePlan — src/pages/
-          event-share-leaf.njk while it is to come, event-share-date.njk for an outside calendar's event), whose link
-          preview shows its title, day and flyer (the card's title links to it below) -#}
+          event-share-leaf.njk), whose link preview shows its title, day and flyer (the card's title links to it below) -#}
       {%- set shareUrl = ("/events/" + ev.anchor + "/") | lurl(lang) | siteUrl(site) %}
       {#- data-group: who it is from (committee · neta · calendar); evFacets: its filters (see the filter bar above).
           x-ignore: Alpine never walks into a card. A card holds NO Alpine directive (x-…, @…, :…) — its x-show is on
@@ -463,9 +463,10 @@ calendarFeed: "/events.ics"
               {#- Several days (an Area assembly): the date range; the tile shows it too -#}
               {% if ev.multiDay %}<li class="inline-flex items-center gap-1.5 font-medium text-ink">{% icon "calendar-range", "size-4 text-faint" %} {{ ev.rangeLabel }}</li>{% endif %}
               {% if ev.timeLabel %}<li class="inline-flex items-center gap-1.5">{% icon "clock-3", "size-4 text-faint" %} {{ ev.timeLabel }}</li>{% endif %}
-              {#- A place not known yet ("Venue to be announced"): plain italic text, no map pin -#}
+              {#- A place not known yet ("Venue to be announced"): plain italic text, no map pin; a place that is how to join (an outside
+                  calendar's "Zoom ID: …"): never quoted by search engines, as on the event's own page -#}
               {% if ev.location and ev.locationTba %}<li class="inline-flex items-center gap-1.5 italic">{% icon "hourglass", "size-4 text-faint" %} {{ ev.location }}</li>
-              {% elif ev.location %}<li class="inline-flex items-center gap-1.5">{% icon "map-pin", "size-4 text-faint" %} {{ ev.location }}</li>{% endif %}
+              {% elif ev.location %}<li class="inline-flex items-center gap-1.5">{% icon "map-pin", "size-4 text-faint" %} <span>{{ ev.location | escape | cmNoSnippet | safe }}</span></li>{% endif %}
               {% if ev.isOnline %}<li class="inline-flex items-center gap-1.5">{% icon "video", "size-4 text-faint" %} {{ ("committee.events.online_on" | t(lang, { platform: ev.platform })) if ev.platform else ("committee.events.online" | t(lang)) }}</li>{% endif %}
               {#- the meeting ID or code to type into the meeting app — inline-block: with larger text the number moves to
                   the next line in one piece; data-nosnippet: never quoted by search engines -#}
@@ -689,7 +690,7 @@ calendarFeed: "/events.ics"
         <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
           {% if s.every %}<li class="inline-flex items-start gap-1.5">{% icon "repeat", "mt-0.5 size-4 shrink-0 text-faint" %} <span class="min-w-0">{{ s.every }}{% if s.time %} <span aria-hidden="true">·</span> {{ s.time }}{% endif %}</span></li>{% endif %}
           {% if ev.location and ev.locationTba %}<li class="inline-flex items-center gap-1.5 italic">{% icon "hourglass", "size-4 text-faint" %} {{ ev.location }}</li>
-          {% elif ev.location %}<li class="inline-flex items-start gap-1.5">{% icon "map-pin", "mt-0.5 size-4 shrink-0 text-faint" %} <span class="min-w-0">{{ ev.location }}</span></li>{% endif %}
+          {% elif ev.location %}<li class="inline-flex items-start gap-1.5">{% icon "map-pin", "mt-0.5 size-4 shrink-0 text-faint" %} <span class="min-w-0">{{ ev.location | escape | cmNoSnippet | safe }}</span></li>{% endif %}
           {% if ev.isOnline %}<li class="inline-flex items-center gap-1.5">{% icon "video", "size-4 text-faint" %} {{ ("committee.events.online_on" | t(lang, { platform: ev.platform })) if ev.platform else ("committee.events.online" | t(lang)) }}</li>{% endif %}
           {% if ev.meetingId %}<li class="inline-flex items-center gap-1.5">{% icon "hash", "size-4 text-faint" %} <span>{{ ev.meetingIdKey | t(lang) }} <span class="inline-block whitespace-nowrap font-mono font-medium text-ink" translate="no" data-nosnippet>{{ ev.meetingId }}</span></span></li>{% endif %}
           {% if ev.contact %}<li class="inline-flex min-w-0 items-center gap-1.5">{% icon "mail", "size-4 shrink-0 text-faint" %} <a class="link tap-link min-w-0 break-words" href="mailto:{{ ev.contact }}" translate="no"><span class="sr-only">{{ "committee.events.contact" | t(lang) }}: </span>{{ ev.contact | replace("@", "@<wbr>") | safe }}</a></li>{% endif %}
@@ -834,7 +835,9 @@ calendarFeed: "/events.ics"
       {% for ev in past | limit(40) %}
       <li id="{{ ev.anchor }}" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5 sm:px-6">{% for a in ev.item | evOldAnchors %}<span id="{{ a }}" class="sr-only"></span>{% endfor %}
         <time class="inline-flex w-32 shrink-0 items-center gap-2.5 text-sm font-semibold text-muted" datetime="{{ ev.startIso }}"><span class="ev-dot ev-tone-{{ ev | eventTone }}" aria-hidden="true"></span>{{ ev.startIso | fmtDate(lang, "short") }}</time>
-        <span class="min-w-[11rem] flex-1 break-words font-medium text-ink">{{ ev.title }}{% if ev.location and not ev.locationTba %} <span class="text-sm font-normal text-muted">· {{ ev.location }}</span>{% endif %}</span>
+        {#- (its title links its own page, as the cards' do — a date of a series the host moved: its series' page) -#}
+        {%- set evh = ev | evHref(lang, db, site, "page") %}
+        <span class="min-w-[11rem] flex-1 break-words font-medium text-ink">{% if evh %}<a class="link tap-link" href="{{ evh }}">{{ ev.title }}</a>{% else %}{{ ev.title }}{% endif %}{% if ev.location and not ev.locationTba %} <span class="text-sm font-normal text-muted">· {{ ev.location | escape | cmNoSnippet | safe }}</span>{% endif %}</span>
         {% if ev.flyer %}{{ ui.flyerButton(ev.flyer, ev.title, lang, "btn-ghost btn-sm") }}
         {% elif ev.link and ev.linkExternal %}{{ organizerButton(ev, "btn-ghost btn-sm") }}{% endif %}
       </li>

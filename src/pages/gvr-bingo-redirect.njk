@@ -4,8 +4,8 @@
 # same pattern as announcements-redirect.njk): JavaScript keeps any ?query and the #hash — a bingo link carries its
 # whole setup there (#grid=5x5&code=K7Q2&lang=es&…, GVBingo.encode; an event page's "Make a GVR/RLV Bingo card for
 # this event" link too, before round 40), so a link shared before the move still makes the very same cards; without
-# JavaScript the meta refresh goes to the page itself. noindex + canonical point search engines at /games/bingo/, and
-# the stub is kept out of the sitemap, the search index and page lists.
+# JavaScript the meta refresh goes to the page itself. Its canonical and its link previews are /games/bingo/'s
+# (partials/redirect-head.njk), and the stub is kept out of the sitemap, the search index and page lists.
 pagination: { data: languages, size: 1, alias: lang }
 permalink: "{{ '/' if lang == 'en' else '/es/' }}gvr/bingo/index.html"
 layout: false
@@ -13,18 +13,15 @@ sitemap: false
 eleventyExcludeFromCollections: true
 ---
 {%- set target = "/games/bingo/" | lurl(lang) -%}
+{%- set headTitle = "bingo.title" | headTitleOf(lang) -%}
+{%- set headDesc = "bingo.meta_desc" | t(lang) -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 {#- the base plugin does not rewrite script text, so the url filter adds the path prefix -#}
 <script>location.replace({{ (target | url) | dump | safe }} + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url={{ target }}">{#- the HTML base plugin adds the path prefix here -#}
-<meta name="robots" content="noindex">
-<link rel="canonical" href="{{ target | siteUrl(site) }}">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-{% include "partials/icon-links.njk" %}
-<title>{{ "bingo.title" | t(lang) }} · {{ site | pick(lang, "title") }}</title>
+{% include "partials/redirect-head.njk" %}
 <style>
   :root { color-scheme: light; --paper: #fbf8f2; --ink: #1d1a26; --muted: #57526a; --link: #0a5fa8; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box;

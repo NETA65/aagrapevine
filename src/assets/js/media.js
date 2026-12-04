@@ -14,6 +14,8 @@
    • podcastPage / videoPage  list components: the server renders the newest 24
      items; the full list comes from /episodes-index.json or /videos-index.json
      (fetched on first filter/search/"Load more", or when the list end nears).
+     Listen's rows come 24 at a time; Watch's grid as many as fill its rows (round 43:
+     24 in one to four columns, 20 in five — videoPage cols, page, limit).
      /listen/?show=wo (&season=2) opens pre-filtered; the address follows the show /
      season chips (history.replaceState), so a filtered view can be shared.
      /listen/?ep=<episode id> opens ONE episode (each row's Share button): loaded into the player
@@ -35,7 +37,7 @@
 
   var GV = window.GV || {};
   var LANG = GV.lang || document.documentElement.lang || "en";
-  var PAGE = 24; // keep in sync with MEDIA_SSR in eleventy/filters/media.js
+  var PAGE = 24; // keep in sync with MEDIA_SSR in eleventy/filters/media.js (Watch's grid: at most this many at a time — fullRows)
   var RATES = [0.75, 1, 1.25, 1.5, 2]; // the speed button: 1 → 1.25 → 1.5 → 2 → 0.75 → 1 (0.75: slower, for older or second-language listeners)
   var K_POS = "gv:audio:pos"; // { episodeId: [seconds (-1 = finished), savedAt] }
   var K_LAST = "gv:audio:last"; // last episode played (for "Continue listening")
@@ -506,11 +508,14 @@
         q: "",
         shown: PAGE,
 
+        page: PAGE, // how many "Load more" adds, and a new filter starts with (Watch: as many as fill its rows)
+        get limit() { return this.shown; }, // how many are on the screen at most (Watch: `shown`, its last row filled)
+
         get client() { return this.ready && (this.filtering || this.shown > PAGE); },
-        get visible() { return this.filtered.slice(0, this.shown); },
-        get hasMore() { return this.client ? this.filtered.length > this.shown : this.total > this.initial.length; },
+        get visible() { return this.filtered.slice(0, this.limit); },
+        get hasMore() { return this.client ? this.filtered.length > this.limit : this.total > this.initial.length; },
         get statusText() {
-          if (this.client) { var n = this.filtered.length; return fmt(T.showing, { n: Math.min(this.shown, n), total: n }); }
+          if (this.client) { var n = this.filtered.length; return fmt(T.showing, { n: Math.min(this.limit, n), total: n }); }
           return fmt(T.showing, { n: this.initial.length, total: this.total });
         },
         setupList: function (watchKeys) {
@@ -518,7 +523,7 @@
           this.indexUrl = this.$el.dataset.index || "";
           this.total = Number(this.$el.dataset.total) || this.initial.length;
           watchKeys.forEach(function (k) {
-            self.$watch(k, function () { self.shown = PAGE; if (self.filtering) self.fetchIndex(); });
+            self.$watch(k, function () { self.shown = self.page; if (self.filtering) self.fetchIndex(); });
           });
           // Prefetch the full index when the end of the list comes near.
           var sentinel = this.$refs.more;
@@ -560,10 +565,10 @@
             .then(function () { clearTimeout(timer); self.ready = true; self.loading = false; inflight = null; });
           return inflight;
         },
-        retryIndex: function () { this.ready = false; this.failed = false; this.fetchIndex(); },
+        retryIndex: function () { this.ready = false; this.failed = false; return this.fetchIndex(); },
         more: function () {
           var self = this;
-          this.fetchIndex().then(function () { self.shown += PAGE; });
+          this.fetchIndex().then(function () { self.shown += self.page; });
         },
         date: function (d, monthOnly) { return day(d, monthOnly); },
         clock: clock,
@@ -906,6 +911,18 @@
        playlist ("All playlists") goes back to the default kinds unless a chip was touched (implied). Kinds the
        visitor chose beside a playlist are written (every kind too: ?type=video,short,weekly,podcast&pl=…), so the
        address opens the same state again.
+       Round 43 (the owner: "when a monitor is wide it leaves a empty box … calculated dynamically from anywhere between
+       15 to 24, that way whatever grid the page displays is always full"): how many cards show is worked out from the
+       grid's columns, counted as the browser drew them (cols: watch.njk's ruler, an empty grid like the list's) — a
+       page is the most full rows 24 cards fill (page, fullRows: 24 in one to four columns, 20 in five), "Load more"
+       adds a page. While the list goes on past what shows, what shows ends in a full row — after a window is resized or
+       turned, or a text size that changes the columns, too (fitGrid): the first page is then the new columns' own (24 in
+       four columns, 20 in five, 24 in four again: never more than 24), and after "Load more" the last row is filled with the
+       next videos, none that was asked for goes away (limit: `shown`, the last row filled up). Nor does the card that has
+       the keyboard, or whose video is playing, go away: on the last four of the 24, as four columns become five, its row
+       is filled up instead (25, the full list fetched for it — fillRow). Only the end of the list is a short row; a list of
+       24 or fewer is shown whole. In the server's grid the cards past the limit are hidden (watch.njk :hidden), before this
+       script by areas/media.css, where it has five columns.
        KINDS / DEFAULT_KINDS / lenOf: keep in sync with WATCH_KINDS / WATCH_DEFAULT_KINDS / lenBucket in
        eleventy/filters/media.js (a test compares them); KIND_WORDS with media.json's chip and badge words, KIND_NAMES
        with the names the cards' titles lose (WO_PREFIXES there) and the channel's (a test too). */
@@ -1100,17 +1117,31 @@
       return Math.max(0, Math.ceil(h));
     }
     /* The height of a grid's first n cards' rows (from its top to the n-th card's bottom), every card in its place
-       for the measure — the ones x-show hides put back for it and hidden again at once (one task: nothing drawn
-       between), so it is right whenever it is taken: before or after the filter hid them, at any width. */
+       for the measure — the ones x-show or the limit hides put back for it and hidden again at once (one task: nothing
+       drawn between), so it is right whenever it is taken: before or after the filter hid them, at any width. */
     function slotsHeight(grid, n) {
       var cards = grid.children, back = [], h = 0;
       if (!n || !cards.length || grid.hidden) return 0;
-      for (var i = 0; i < cards.length; i++) if (cards[i].style.display === "none") { back.push(cards[i]); cards[i].style.display = ""; }
+      for (var i = 0; i < cards.length; i++) {
+        var el = cards[i];
+        if (el.style.display === "none" || el.hidden) { back.push([el, el.style.display, el.hidden]); el.style.display = ""; el.hidden = false; }
+      }
       var last = cards[Math.min(n, cards.length) - 1];
       if (last) h = last.getBoundingClientRect().bottom - grid.getBoundingClientRect().top;
-      back.forEach(function (el) { el.style.display = "none"; });
+      back.forEach(function (b) { b[0].style.display = b[1]; b[0].hidden = b[2]; });
       return Math.max(0, Math.ceil(h));
     }
+    /* How many columns the browser gave a grid: its computed track list, one length for each ("341.6px 341.6px …"; a grid
+       that is not drawn, or has no width, has none to count: "none", "0px", or the rule as it was written). 0 when it
+       cannot be told. */
+    function columnsOf(grid) {
+      var s = grid && typeof window.getComputedStyle === "function" ? window.getComputedStyle(grid).gridTemplateColumns || "" : "";
+      var tracks = s.trim().split(/\s+/);
+      return tracks.every(function (t) { return /^[\d.]+px$/.test(t) && parseFloat(t) > 0; }) ? tracks.length : 0;
+    }
+    /* The most cards of a page's 24 (PAGE) that fill whole rows of this many columns: 24 in one, two, three, four, six
+       or eight, 21 in seven, 20 in five (0, not known: 24). */
+    function fullRows(cols) { return cols > 0 && cols <= PAGE ? PAGE - (PAGE % cols) : PAGE; }
 
     Alpine.data("videoPage", function () {
       var initial = Array.isArray(INITIAL.items) ? INITIAL.items.slice() : [];
@@ -1125,7 +1156,7 @@
       var memo = { key: null, list: [], facets: null };
       var ssrGrid = null; // the server's grid (data-watch-ssr): holdGrid keeps its height while the full list loads
       var wasClient = false; // (the client watcher: the swap to the browser's grid)
-      var gridWidth = 0; // (the server's grid's width: held, it is measured again when that changes)
+      var ruler = null; // an empty grid like the list's (data-watch-ruler): the columns are counted on it, whichever grid is shown
       var featured = null, featuredAt = 0; // the "Latest video" (the page's JSON) and its place among the server's cards: a search lists it
       var moreBtn = null; // "More filters" (phones): a pill that is taken off hands it the keyboard (drop)
       /* a video's search text in two parts, a space at each end of each. _h: its titles, its playlists' names, then
@@ -1178,6 +1209,8 @@
         defTotal: 0, // how many videos the default view lists (data-total: the server's "Showing 24 of N")
         implied: false, // every kind is on only because a playlist's link said nothing of kinds (readUrl)
         moreOpen: false, // phones: the Year / Length / Sort / Playlist menus unfolded ("More filters"; folded on arrival)
+        cols: 0, // the grid's columns, as drawn (fitGrid; 0: not known yet — then every count is as for 24)
+        own: false, // the default view stays in the browser's grid: a 25th card filled a row (fillRow)
         cur: null,
         opener: null,
 
@@ -1192,6 +1225,8 @@
           }
           ssrGrid = this.$el.querySelector("[data-watch-ssr]");
           moreBtn = this.$el.querySelector(".watch-more-toggle");
+          ruler = this.$el.querySelector("[data-watch-ruler]");
+          this.fitGrid();
           var fromUrl = this.readUrl();
           this.setupList(WATCH_KEYS);
           this.defTotal = this.total;
@@ -1203,23 +1238,25 @@
             if (v === "" && self.implied) { self.implied = false; self.types = new Set(DEFAULT_KINDS); }
           });
           WATCH_KEYS.forEach(function (k) { self.$watch(k, function () { self.holdGrid(); self.syncUrl(); }); });
-          // a held grid measured at another width (or before the page's fonts were in: a title on more lines) would
-          // be too tall or too short there: measured again once the grid has its new width (a ResizeObserver: after
-          // the page's own layout of that width, not at the window's resize event)
+          // the columns counted again whenever they may have changed: the ruler's one cell is as wide as a column, so its
+          // width changes with the list's and with their number — a window resized or turned, a text size (the list's own
+          // width may stay) — and (round 41) a held grid measured again then: at another width (or before the page's
+          // fonts were in: a title on more lines) it would be too tall or too short. A ResizeObserver: after the page's
+          // own layout of the new width, not at the window's resize event, and before it is drawn (never a frame with a
+          // hole); on the ruler, whose own size nothing here changes (the grids' change with the cards they show).
           var again = function () { if (ssrGrid && ssrGrid.style.minHeight) self.holdGrid(); };
-          if (ssrGrid && typeof window.ResizeObserver === "function") {
-            new window.ResizeObserver(function (entries) {
-              var w = entries[0] && entries[0].contentRect ? Math.round(entries[0].contentRect.width) : 0;
-              if (w && w !== gridWidth) { var was = gridWidth; gridWidth = w; if (was) again(); }
-            }).observe(ssrGrid);
+          if (ruler && ruler.firstElementChild && typeof window.ResizeObserver === "function") {
+            new window.ResizeObserver(function () { self.fitGrid(); again(); }).observe(ruler.firstElementChild);
           }
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+          this.$watch("ready", function () { self.fillRow(); });
           // The browser's grid takes the server's place (the full list in under a filter, or the first "Load more"):
           // the page's scroll anchoring off for that frame. With it on, the browser kept a card or the "Load more"
           // row where it was on the screen as the grids changed places, and the view jumped thousands of pixels up
           // (to the first cards) or down. Off, the view stays: the browser's first cards are where the server's were.
           this.$watch("client", function (on) {
             if (on && !wasClient) {
+              self.handOver();
               var de = document.documentElement;
               de.style.overflowAnchor = "none";
               nextFrame(function () { nextFrame(function () { de.style.overflowAnchor = ""; }); });
@@ -1232,10 +1269,70 @@
             wasClient = !!on;
           });
         },
+        /* the browser's grid in the server's place (listBase's, and own) */
+        get client() { return this.ready && (this.filtering || this.shown > PAGE || this.own); },
+        /* How many cards a page is: as many full rows as 24 fill (fullRows) */
+        get page() { return fullRows(this.cols); },
+        /* `shown` with its last row filled up: the next multiple of the columns */
+        get rounded() { var c = this.cols || 1; return Math.ceil(this.shown / c) * c; },
+        /* How many cards are on the screen at most (listBase: visible, hasMore, statusText): whole rows — but a list of
+           24 or fewer is shown whole, its last row the list's end (no "Load more" for one to four videos; without
+           JavaScript the server's 24 are all there is). */
+        get limit() {
+          var n = this.rounded;
+          return n < PAGE && (this.client ? this.filtered.length : this.defTotal || this.total) <= PAGE ? PAGE : n;
+        },
+        /* The columns counted on the ruler (as drawn: the window, the list's own width and the text size all decide them).
+           Until "Load more" the cards are the first page of those columns: as the page starts, nothing drawn between
+           (the stylesheet's part, data-watch-fill, is over: the cards' own :hidden says the same), and whenever they
+           change — another width, another text size: 24 in four, 20 in five, 24 again, with nothing to download. After it
+           the row that became short is filled up (rounded). How many show depends on what was asked for and on the
+           columns only, never on the widths passed on the way — but the card in use (cardAt) stays, its row filled up. */
+        fitGrid: function () {
+          var n = columnsOf(ruler), first = !this.cols;
+          if (!n || n === this.cols) return;
+          var at = first ? -1 : this.cardAt(this.client ? this.$refs.cards : ssrGrid);
+          this.cols = n;
+          if (this.shown <= PAGE && at < this.page) this.shown = this.page;
+          else if (at >= this.limit) this.shown = at + 1;
+          if (first && ssrGrid) ssrGrid.removeAttribute("data-watch-fill");
+          if (!first) this.fillRow();
+        },
+        /* where the keyboard is: while a video plays, the link it was opened from (the player's close gives it back) */
+        keysAt: function () { return this.opener || document.activeElement; },
+        /* which of a grid's cards is in use, the keyboard on it (0 the first; -1: none) */
+        cardAt: function (grid) {
+          var a = this.keysAt(), card = grid && a && a !== document.body && grid.contains(a) ? a.closest("article") : null;
+          return card ? [].indexOf.call(grid.getElementsByTagName("article"), card) : -1;
+        },
+        /* The default view in the server's grid, the card in use one of the last four of its 24 as four columns become
+           five: they stay, so a 25th fills the row — the full list is fetched for it (as a rule it is in already: the end
+           of the list came near) and the browser's grid takes over, and stays (own: not the server's again at the next
+           width). The list could not load: the 24 stay (and fillRow looks again after "Try again": the ready watcher). */
+        fillRow: function () {
+          if (this.own || this.filtering || this.shown > PAGE || this.rounded <= PAGE || (this.defTotal || this.total) <= PAGE) return;
+          if (!this.ready) { this.fetchIndex(); return; }
+          if (!this.failed) this.own = true;
+        },
+        /* The keyboard on a card of the server's grid (a link, its Share button) as the browser's takes its place (a
+           window made wider: fillRow; the full list in): it goes on from the same card's, in the new grid — while a
+           video plays, once its player closes (onClose). */
+        handOver: function () {
+          var self = this, a = this.keysAt(), at = this.cardAt(ssrGrid), what = a && a.tagName === "BUTTON" ? "button" : "h3 a";
+          if (at === -1) return;
+          this.$nextTick(function () {
+            var now = document.activeElement, grid = self.$refs.cards, to = grid && grid.getElementsByTagName("article")[at];
+            to = to && to.querySelector(what);
+            if (!to) return;
+            if (self.opener === a) { self.opener = to; return; }
+            if (now && now !== a && now !== document.body) return; // (gone on elsewhere)
+            try { to.focus({ preventScroll: true }); } catch (e) { to.focus(); }
+          });
+        },
         /* While the full list downloads under a filter, the server's grid keeps the room the list will take
            (holdRange): the cards the filter hides leave a space, not a hole the browser's cards then push everything
            down into (the "Load more" row, the footer — the page jumped once the list was in), and no more room than
-           the list can fill (a held 24 cards' height that a short list then gave back pulled the footer up as far).
+           the list can fill (a held page's height that a short list then gave back pulled the footer up as far).
            Where the count is known (n = most) exactly that many cards' rows; where it is not (a search, a playlist
            beside a language, year or length) the rows of the cards it surely has (n), or more — down to the foot of
            the screen, never past the rows of the most it can have: whatever it then finds, what comes after the
@@ -1257,7 +1354,8 @@
           }
           ssrGrid.style.minHeight = h ? h + "px" : "";
         },
-        /* How many of the server's 24 places the filtered list will fill, from the server's counts (the page's
+        /* How many of the server's 24 places the filtered list will fill (places: a list of more than 24 starts with
+           a page — 20 in five columns —, a shorter one is shown whole), from the server's counts (the page's
            JSON): { n: the cards it surely has, most: the cards it can have at most }. most: for each kind shown, its
            videos (the chip's count) — in the chosen language, year and length together (byKind.j: exactly), else
            no more than its own count in each of those (byKind: exactly the list's length for one of them) — and no
@@ -1265,10 +1363,11 @@
            playlist alone or beside none of the three); else the server's cards that pass every filter (the list has
            those: a search finds how many more only once the list is in) — and, with a search, the "Latest video",
            which no count has. (A page JSON without byKind: the default view's counts, for the default kinds only;
-           without counts, all 24.) */
+           without counts, a whole page.) */
         holdRange: function () {
           var c = COUNTS, all = this.initial.length, kinds = this.kindList(), most = 0, self = this;
-          if (!c || !c.k) return { n: all, most: all };
+          var places = function (n) { return Math.min(n > PAGE ? self.page : n, all); };
+          if (!c || !c.k) return { n: places(PAGE + 1), most: places(PAGE + 1) };
           var some = (this.vlang ? 1 : 0) + (this.year ? 1 : 0) + (this.len ? 1 : 0), joint = !!BY_KIND;
           var capped = function (n, f) { // n, at most f's count of each filter set (j: the three together)
             var cap = function (o, key) { n = Math.min(n, (o && o[key]) || 0); };
@@ -1291,17 +1390,16 @@
           var within = kinds.every(function (k) { return DEFAULT_KINDS.indexOf(k) !== -1; });
           kinds.forEach(function (k) { most += BY_KIND ? (BY_KIND[k] ? capped(c.k[k] || 0, BY_KIND[k]) : 0) : c.k[k] || 0; });
           if (!BY_KIND && within) most = capped(most, c);
-          most = Math.min(most, all);
           // (a kind outside the default view's, without byKind: its chip's count is its count with no other filter)
           var known = !this.q.trim() && (BY_KIND || within ? (this.pl === "" || !some) && (some <= 1 || joint) : this.pl === "" && !some);
-          if (known) return { n: most, most: most };
+          if (known) return { n: places(most), most: places(most) };
           var test = this.checks(), sure = this.initial.filter(function (v) { return !test(v).n; }).length;
           if (featured && this.searching) {
             var r = test(featured);
             if (!r.n) sure++;
-            if (!r.n || (r.n === 1 && r.last === "q")) most = Math.min(most + 1, all); // (found or not: it can be in it)
+            if (!r.n || (r.n === 1 && r.last === "q")) most++; // (found or not: it can be in it)
           }
-          return { n: Math.min(most, sure), most: most };
+          return { n: Math.min(places(most), sure), most: places(most) };
         },
         /* the full list is on its way under a filter: the server's grid held, "Load more" unseen in its place */
         get held() { return this.filtering && !this.ready; },
@@ -1329,12 +1427,18 @@
           this[k] = k === "sort" ? "new" : "";
           if (moreBtn) try { moreBtn.focus({ preventScroll: true }); } catch (e) { moreBtn.focus(); }
         },
-        /* "Load more" (listBase's, then): the keyboard goes on from the first new card — not from the button, now 24
-           cards further down — and that card is on the screen (Listen keeps listBase's own) */
+        /* "Load more": a page more than what is on the screen (as the grid is then: a list that filled its last row, or a
+           window resized while the full list came in). The keyboard goes on from the first new card — not from the
+           button, now a page further down — and that card is on the screen (Listen keeps listBase's own). The full list
+           could not load: the default view stays as it is (full rows, "Showing 20 of N", the button, to try once more),
+           and the message says so, above the grid and under the button; a filter's list, the server's cards, goes on to
+           its end. */
         more: function () {
-          var self = this, from = this.shown, btn = document.activeElement;
-          this.fetchIndex().then(function () {
-            self.shown += PAGE;
+          var self = this, btn = document.activeElement;
+          (this.failed && !this.filtering ? this.retryIndex() : this.fetchIndex()).then(function () {
+            if (self.failed && !self.filtering) return;
+            var from = Math.min(self.limit, self.client ? self.filtered.length : self.initial.length);
+            self.shown = self.limit + self.page;
             self.$nextTick(function () {
               var a = document.activeElement, grid = self.$refs && self.$refs.cards;
               if (!grid || (a && a !== btn && a !== document.body)) return; // (the visitor has gone on elsewhere)
@@ -1504,18 +1608,18 @@
           }
           return false;
         },
-        get hasMore() { return this.client ? this.filtered.length > this.shown : (this.defTotal || this.total) > this.initial.length; },
+        get hasMore() { return this.client ? this.filtered.length > this.limit : (this.defTotal || this.total) > Math.min(this.limit, this.initial.length); },
         get statusText() {
-          if (this.client) { var n = this.filtered.length; return fmt(T.showing, { n: Math.min(this.shown, n), total: n }); }
+          if (this.client) { var n = this.filtered.length; return fmt(T.showing, { n: Math.min(this.limit, n), total: n }); }
           if (this.filtering) return ""; // the total is not known until the full list is here ("Loading…" shows)
-          return fmt(T.showing, { n: this.initial.length, total: this.defTotal || this.total });
+          return fmt(T.showing, { n: Math.min(this.limit, this.initial.length), total: this.defTotal || this.total });
         },
         /* "Reset filters": back to the default view (videos and Shorts, newest first) */
         clear: function () {
           this.q = ""; this.vlang = ""; this.pl = ""; this.year = ""; this.len = ""; this.sort = "new";
           this.implied = false;
           this.types = new Set(DEFAULT_KINDS);
-          this.shown = PAGE;
+          this.shown = this.page;
         },
         /* …from a button that the reset hides (the status row's, the empty list's): the keyboard goes on from the
            status line ("Showing 24 of 237"). Alpine's x-show hides that button in the next animation frame, while

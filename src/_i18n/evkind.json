@@ -4,8 +4,8 @@
     "es": "Taller de escritura"
   },
   "evkind.writing-workshop.phrase": {
-    "en": "a writing workshop",
-    "es": "un taller de escritura"
+    "en": "an AA writing workshop",
+    "es": "un taller de escritura de AA"
   },
   "evkind.writing-workshop.who": {
     "en": "Any AA member — no experience needed.",
@@ -16,8 +16,8 @@
     "es": "Taller de grabación"
   },
   "evkind.recording-workshop.phrase": {
-    "en": "a recording workshop",
-    "es": "un taller de grabación"
+    "en": "an AA recording workshop",
+    "es": "un taller de grabación de AA"
   },
   "evkind.recording-workshop.who": {
     "en": "Any AA member — no experience needed.",
@@ -28,8 +28,8 @@
     "es": "Taller de información"
   },
   "evkind.information-workshop.phrase": {
-    "en": "an information workshop",
-    "es": "un taller de información"
+    "en": "an AA information workshop",
+    "es": "un taller de información de AA"
   },
   "evkind.information-workshop.who": {
     "en": "Any AA member — no experience needed.",
@@ -40,8 +40,8 @@
     "es": "Orientación para RLV y GVR"
   },
   "evkind.gvr-orientation.phrase": {
-    "en": "an orientation for GVRs and RLVs",
-    "es": "una orientación para RLV y GVR"
+    "en": "an AA service orientation for GVRs and RLVs",
+    "es": "una orientación de servicio de AA para RLV y GVR"
   },
   "evkind.gvr-orientation.who": {
     "en": "GVRs, RLVs and any AA member who wants to learn about the service.",
@@ -52,48 +52,48 @@
     "es": "Orientación para RSG y MCD"
   },
   "evkind.gsr-dcm-orientation.phrase": {
-    "en": "an orientation for GSRs and DCMs",
-    "es": "una orientación para RSG y MCD"
+    "en": "an AA service orientation for GSRs and DCMs",
+    "es": "una orientación de servicio de AA para RSG y MCD"
   },
   "evkind.assembly.label": {
     "en": "Area assembly",
     "es": "Asamblea de Área"
   },
   "evkind.assembly.phrase": {
-    "en": "an Area assembly",
-    "es": "una asamblea de Área"
+    "en": "an AA Area assembly",
+    "es": "una asamblea de Área de AA"
   },
   "evkind.acm.label": {
     "en": "Area Committee Meeting",
     "es": "Reunión del Comité de Área"
   },
   "evkind.acm.phrase": {
-    "en": "an Area Committee Meeting",
-    "es": "una reunión del Comité de Área"
+    "en": "an AA Area Committee Meeting",
+    "es": "una reunión del Comité de Área de AA"
   },
   "evkind.town-hall.label": {
     "en": "Town hall",
     "es": "Reunión informativa"
   },
   "evkind.town-hall.phrase": {
-    "en": "a town hall",
-    "es": "una reunión informativa"
+    "en": "an AA town hall",
+    "es": "una reunión informativa de AA"
   },
   "evkind.intergroup.label": {
     "en": "Intergroup meeting",
     "es": "Reunión de intergrupo"
   },
   "evkind.intergroup.phrase": {
-    "en": "an intergroup meeting",
-    "es": "una reunión de intergrupo"
+    "en": "an AA intergroup meeting",
+    "es": "una reunión de intergrupo de AA"
   },
   "evkind.booth.label": {
     "en": "Literature booth",
     "es": "Mesa de literatura"
   },
   "evkind.booth.phrase": {
-    "en": "our Grapevine and La Viña literature table",
-    "es": "nuestra mesa de literatura de La Viña y Grapevine"
+    "en": "our AA Grapevine and La Viña literature table",
+    "es": "nuestra mesa de literatura de La Viña y AA Grapevine"
   },
   "evkind.online-meeting.label": {
     "en": "Online AA meeting",
@@ -108,16 +108,16 @@
     "es": "Taller mensual en línea"
   },
   "evkind.magazine-workshop.phrase": {
-    "en": "a monthly online workshop",
-    "es": "un taller mensual en línea"
+    "en": "a monthly online AA workshop",
+    "es": "un taller mensual de AA en línea"
   },
   "evkind.calendar.label": {
     "en": "Event",
     "es": "Evento"
   },
   "evkind.calendar.phrase": {
-    "en": "an event",
-    "es": "un evento"
+    "en": "an AA event",
+    "es": "un evento de AA"
   },
   "evkind.committee-meeting.label": {
     "en": "Committee meeting",
@@ -132,8 +132,8 @@
     "es": "Evento"
   },
   "evkind.other.phrase": {
-    "en": "an event",
-    "es": "un evento"
+    "en": "an AA event",
+    "es": "un evento de AA"
   },
   "evkind.series_title": {
     "en": "{title} — {when}",

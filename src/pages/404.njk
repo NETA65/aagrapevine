@@ -1,7 +1,9 @@
 ---
-# GitHub Pages serves /404.html for EVERY missing address (English or Spanish),
-# so the page is fully bilingual. /es/404.html (Spanish first) also exists so
-# the header's language switch works from this page. Not listed in the sitemap.
+# GitHub Pages serves /404.html for EVERY missing address (English or Spanish), with the status 404,
+# so the page is fully bilingual. Not listed in the sitemap; no canonical, no hreflang (base.njk). /es/404.html
+# (Spanish first) is written too, for whoever saved its address: nothing links it — the language switch here goes to
+# the other language's home page since round 43 (altLangUrl, eleventy.config.js): the file itself answers 200, and a
+# linked "Page not found" that answers 200 is a "soft 404" for search engines.
 pagination: { data: languages, size: 1, alias: lang }
 permalink: "{{ '/' if lang == 'en' else '/es/' }}404.html"
 layout: layouts/base.njk
@@ -10,6 +12,8 @@ titleKey: community.nf.page_title
 descKey: community.nf.meta_desc
 sitemap: false
 eleventyExcludeFromCollections: true
+# no "Install this site as an app" notice here (base.njk data-no-install, pwa.js)
+noInstall: true
 pageScripts: ["/assets/js/community.js"]
 ---
 {% import "macros/ui.njk" as ui with context %}

@@ -58,8 +58,8 @@ squares: content/bingo/bingo.csv.
   * Limits        — the builder at its edges, on the English page: too few squares (10×10 with only "Just for fun":
                     the pool line says so, the way out shows, Print waits, and the browser's own Print makes one page
                     — the note, not the form); black and white (every square white paper; in colour the information
-                    squares are tinted); the help lines (small squares: little room to write; a long "How to play" on
-                    a small card: the short one prints, and does); the settings remembered after a reload; "Start
+                    squares are tinted); the help lines (small squares: little room to write; our short "How to play" on
+                    small cards — one's own words: test_r43_bingo.py); the settings remembered after a reload; "Start
                     over" asks first ("Keep my settings" focused, Escape keeps them), then gives the start and a new
                     code that a reload keeps; 60 cards of 10×10 printed (60 sheets, all different) in a few seconds.
   * Phone         — a 390-pixel phone, light and dark, English and Spanish: nothing scrolls sideways (with "Choose
@@ -1011,19 +1011,12 @@ class Limits(unittest.TestCase):
                 self.assertTrue(small.is_hidden(), "5×5, one on a sheet: room to write")
                 grid(page, 7, 7)
                 self.assertTrue(small.is_visible(), "7×7: little room to write")
-                # a "How to play" too long for small cards: they print the short one, and the builder says so
+                # our "How to play" on small cards: the short one (one's own words: tests/browser/test_r43_bingo.py)
                 grid(page, 4, 4)
                 per_sheet(page, 4)
-                typed = "Walk around, meet people and talk about the magazines. " * 4
-                page.fill("#bgo-rules", typed)
-                page.wait_for_selector("#bgo-rules-help", state="visible", timeout=5_000)
                 page.wait_for_function("(t) => (document.querySelector('.bgo-stage .bgo-rules-txt') || {}).textContent === t",
                                        arg=fmt(cw["rules_square_short"], n=4), timeout=5_000)
                 per_sheet(page, 1)
-                page.wait_for_selector("#bgo-rules-help", state="hidden", timeout=5_000)
-                page.wait_for_function("(t) => ((document.querySelector('.bgo-stage .bgo-rules-txt') || {}).textContent || '').trim() === t",
-                                       arg=typed.strip(), timeout=5_000)
-                page.fill("#bgo-rules", "")
             with self.subTest(step="remembered, then Start over"):
                 grid(page, 7, 7)
                 page.fill("#bgo-event", "Fall Workshop 2027")

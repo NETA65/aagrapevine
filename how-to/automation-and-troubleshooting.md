@@ -151,7 +151,7 @@ All six (five until the Gate list check came, in November 2026) live in
 |---|---|---|---|---|---|
 | **Website update** | [`update.yml`](../.github/workflows/update.yml) | 3 schedules (the nightly full update, the midday and evening refreshes), a push to a watched file, *Run workflow*, the Morning check | sync → translate → commit the data → build (with the posters' share pictures), and test the code at the same time → publish only when both worked; then reports sources that stopped updating and updates that keep failing | data-only runs and saves of content or settings: quick about 3 min, full usually 12–25 min (time box 2 h 10 min), a 300-minute PDF crawl about 6 h; a save of code about 5 min (the tests) | a data commit, the new website, a run summary, maybe an issue |
 | **Morning check (new day by 5:30 AM)** | [`morning.yml`](../.github/workflows/morning.yml) | GitHub's schedule, every hour from the early afternoon through the night (the main way while no morning alarm is set up, November 2026); the morning alarm, once it is set up; *Run workflow* | makes sure the new day and both daily quotes are on the site by 5:30 AM Central | a few seconds when there is nothing to do; a scheduled run that comes from 8:15 PM Central waits until 2:00 AM (up to 5 h 45 min), then does the morning's work | a run summary; its no-op runs are deleted a day later |
-| **Code check (tests and test build)** | [`check.yml`](../.github/workflows/check.yml) | every pull request; a push that changes code, settings, content or a workflow; *Run workflow* | a strict test build + the browser checks + every Python test + an e-mail dry run. Publishes nothing | about 20–30 minutes | a ✓ or ✗ on the commit or pull request |
+| **Code check (tests and test build)** | [`check.yml`](../.github/workflows/check.yml) | every pull request; a push that changes code, settings, content or a workflow; *Run workflow* | a strict test build + the browser checks + every Python test + an e-mail dry run. Publishes nothing | about 45–60 minutes since round 43 (a slip in a file shows in 20–30) | a ✓ or ✗ on the commit or pull request |
 | **Monthly e-mail digest** | [`monthly-digest.yml`](../.github/workflows/monthly-digest.yml) | 5 tries a day on the 1st–3rd; *Run workflow* | e-mails last month's bilingual digest, once. **Off until NETA65 adds the e-mail secrets** | seconds | the e-mail; the month's markers `digest-sending-YYYY-MM`, `digest-sent-YYYY-MM` or `digest-unsent-YYYY-MM`; a `digest-preview` download |
 | **Gate list check** (since November 2026) | [`gate-lists.yml`](../.github/workflows/gate-lists.yml) | every pull request; a push that changes code, settings, content or a workflow (as the Code check); every night; *Run workflow* | runs the tests the publish gate runs again, in copies of the repository with committee-like edits (4.8): a gated test that judges the committee's files fails here first | 5 to 10 min | a ✓ or ✗ (never touches the site) |
 | **Weekly link check** | [`link-check.yml`](../.github/workflows/link-check.yml) | Sundays; *Run workflow* | finds the address GitHub Pages serves (job *Find the site's address*), then checks every link on the site built for it, the official links in the settings and the root robots.txt (skipped with the custom domain: the site's own is that file) (job *Check links*), then keeps the issue (job *Report broken links (the issue)*) | up to 45 min | a summary; the `link-check-report` download (7 days); maybe the issue "Broken links found by the weekly check" |
@@ -353,9 +353,10 @@ leave something wrong on the site: a missing icon (`[icon] missing icon: …`, a
 `[read]` or `[published]` for an icon missing from a page's own icon set), a page missing from the sitemap
 (`[sitemap] missing page(s): …`), or a link in the site data that had to be repaired or hidden (`[links] …`, mostly
 a link written by hand in `content/events` or `content/bulletin`), or a problem in what search engines read
-(`[seo] …`: a page in the sitemap that is not built, not its own canonical, `noindex`, or without a title or
-description; two pages of one language with one title; a page that may be indexed but is not in the sitemap, or
-one with neither a canonical nor noindex; an hreflang link to a page that is missing, noindex or does not link back —
+(`[seo] …`: any page marked `noindex` — none may be, since round 43 —; a page in the sitemap that is not built, not
+its own canonical, or without a title or description; two pages of one language with one title or one description; a
+page with its own canonical that is not in the sitemap, or one without a canonical; a redirect that does not name its
+target; an hreflang link to a page that is missing or does not link back —
 [Pages and code §7.4](pages-and-code.md#74-unused-code-settings-nobody-reads-and-the-builds-warnings)). *Website
 update* builds with `BUILD_WARNINGS` set: *Check the build* prints them and adds **Build warnings (N)** to the run
 summary ("published all the same; please fix them (the Code check fails on them)", the first 50), and each one is a
@@ -490,9 +491,9 @@ checks that the monthly e-mail still builds (`send_digest --dry-run`, nothing is
 two jobs run side by side: **Test build of the website** (steps *Build the website (as for GitHub Pages)*, *Check
 the build*, then *Set up Python (for the browser checks)*, *Install the browser checks' tools (Playwright, for the
 runner's Chrome)*, *Browser checks (focus ring, sticky bar, large text, offline update, script errors)* and, since
-round 39, *Offline checks of this build (Shop, booth display, a Spanish deck)* — the Python tests that read a built
-site, which the offline job, building none, always skipped (a missing build fails them here); time limit 60 minutes,
-50 of them for the browser checks, since round 40 — 50 and 40 before) and **Python tests (offline)** (about 6 to 25 minutes,
+round 39, *Offline checks of this build (Shop, booth display, a Spanish deck, what search engines read)* — the Python tests that read a built
+site, which the offline job, building none, always skipped (a missing build fails them here); time limit 95 minutes,
+85 of them for the browser checks, since round 43 — 60 and 50 before) and **Python tests (offline)** (about 6 to 25 minutes,
 depending on GitHub's machine, a little more since round 40's games; time limit 45 since round 40 — 35 from November 2026). A push or a pull request keeps GitHub's own title (the commit message, the pull request's
 title); a run started by hand is "Code check (started by hand)". Besides code, settings, content and workflows, a
 change of `data/geo/**` (the Texas places list the place tests read) starts it too.
@@ -693,7 +694,7 @@ Actions**.
 | Put today's quote up | *Morning check (new day by 5:30 AM)*, no boxes | does only what is missing | seconds to a few minutes |
 | See what the Morning check would do | *Morning check (new day by 5:30 AM)*, tick **check_only** | it looks and reports, starts nothing | seconds |
 | The same refresh the Morning check starts | *Website update*, tick **morning** | morning refresh | ~3 min |
-| Run the tests, a test build and the browser checks | *Code check (tests and test build)* | ✓ or ✗ | ~20–30 min |
+| Run the tests, a test build and the browser checks | *Code check (tests and test build)* | ✓ or ✗ | ~45–60 min |
 | Preview the monthly e-mail | *Monthly e-mail digest*, keep **Preview only**, `month` empty or e.g. `2026-09` | the `digest-preview` download | ~1 min |
 | Send the monthly e-mail now | *Monthly e-mail digest*, untick **Preview only** | sends at once, unless that month was already sent (⚠ *Already sent*) or a send of it was not confirmed (4.6) | ~1 min |
 | Send a month's e-mail **again** | *Monthly e-mail digest*, untick **Preview only**, tick **force** | sends it a second time to everyone (check the group first) | ~1 min |
@@ -1461,7 +1462,7 @@ Optional, for checking how pages really look, on a phone-sized screen, with no J
 Playwright is **not** in `requirements.txt` (the sync does not need it). Since October 2026 the Code check's browser
 checks and the posters' share pictures install it from
 [`scripts/ops/requirements-browser.txt`](../scripts/ops/requirements-browser.txt), pinned to one version (with
-Pillow); install the same on a PC:
+Pillow, PyYAML and pypdfium2); install the same on a PC:
 
 ```powershell
 python -m pip install -r scripts/ops/requirements-browser.txt      # into the .venv only

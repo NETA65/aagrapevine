@@ -38,10 +38,11 @@
      words: letters drawn from the hidden words' own, harder) · cross (allow | prefer: as many crossings as the
      words allow) · levels (custom: the word levels 1–3, at least one) · mine (your own words, the text as typed)
      · only (true: only your own words, none from the list) · title (≤ LIMITS.title; "" = the sheet's own title) ·
-     intro (the instructions line, ≤ LIMITS.intro; "" = the level's own) · name (a Name line) · art (the grapes
-     drawing) · link (the "Find more at aagrapevine.org and aalavina.org" line) · sheets (1–100) · same (every sheet
-     sheet 1's puzzle) · code (the game code, GVGames.cleanCode; "" until the page draws one) · key (none | end — up
-     to 4 small keys a page — | page — one a page) · paper (letter | a4) · orient (portrait | landscape) · ink
+     intro (the instructions as typed, GVGames.introText — the sheet prints TWO lines of them at most:
+     GVGamesUI.twoLines; "" = the level's own) · name (a Name line) · art (the grapes drawing) · info (the Meetings &
+     contact strip, on at first: GVGames.infoBox) · sheets (1–100) · same (every sheet sheet 1's puzzle) · code (the
+     game code, GVGames.cleanCode; "" until the page draws one) · key (none | end — up to 4 small keys a page — | page —
+     one a page) · paper (letter | a4) · orient (portrait | landscape) · ink
      (color | bw) · large (Large print: bigger letters, the grid LIMITS.large × LIMITS.large at most, fewer words with
      it).
    plan(s) → what the sheets are made with: { rows, cols, words, dirs, list, filler, cross, levels, maxLen (the
@@ -58,7 +59,8 @@
    "fit" | "inside" | "room", other }] (words left out: "fit", no place in this grid — the builder says "2 words did
    not fit"; "inside", one of yours inside another word of the sheet, which would show it twice; "room", their lines
    in the list would leave the grid too little room on its page: ROOM), short (how many words the pool lacked for
-   the plan's number) }. index counts from 0 ("Puzzle 1 of 10" is index 0); its numbers are seeded by
+   the plan's number), strip ("normal" or "compact": the Meetings & contact strip's size — compact on a page too full
+   for the normal one, before any word is left out) }. index counts from 0 ("Puzzle 1 of 10" is index 0); its numbers are seeded by
    GVGames.subSeed(code, index + 1) — sheet 1's for every sheet when s.same —: the same code and settings give the
    same sheets on any device. The steps:
      1. the words: your own first (all of them, up to LIMITS.mine — a word inside another one left out: ownWords),
@@ -84,8 +86,8 @@
    word of the pool counted once (the builder's "22 words to choose from"; a sheet that still comes out short says
    so: its `short`). howTo(s, words, sheet) → the instructions line in the sheet's words (words:
    src/_i18n/word-search.json wordsearch.sheet.* in that language, without the prefix; the typed intro when there is
-   one). listEntry(w, mode) → { text, len } for the list: the word as written, its clue (or its lengths when it has
-   none), or its lengths (lengthsOf: "_ _ _  _ _ _ _", one "_" a letter, a wider gap between a phrase's words).
+   one: GVGames.introLines, its one line break kept). listEntry(w, mode) → { text, len } for the list: the word as
+   written, its clue (or its lengths when it has none), or its lengths (lengthsOf: "_ _ _  _ _ _ _", one "_" a letter, a wider gap between a phrase's words).
    capsules(sheet) → the answer key's shapes: [{ x1, y1, x2, y2, len, d }] — the first and the last letter's centres
    in squares (a square is 1 × 1, the grid's top left corner 0, 0): the page draws each as a rounded outline around
    the word (readable in black and white).
@@ -93,7 +95,9 @@
    THE PAGES — keyPlan(s) → { per (answer keys on a page: 4, 2 or 1 — the most that keep the key's letters at
    GVGames.MIN_PT or more; 1 for "page"), across, down, cell (inches), pt } · pagesOf(s) → { puzzles, keys, total }
    (keys: 0 for "none"; one key for all when every sheet is the same) · roomCell(s, p, texts) → the biggest square
-   (inches) a grid gets on its page beside or under a list of these lines (ROOM: what leaves words out, "room").
+   (inches) a grid gets on its page beside or under a list of these lines (ROOM: what leaves words out, "room") ·
+   stripPlan(s, mode, size, grid, texts) → { full, side, left }: the Meetings & contact strip's boxes (GVGames.infoBox;
+   null: none).
 
    THE LINK — encode(s) → "#ws=1&code=K7Q2&lang=en&level=medium&…": the code, the language and the level always,
    then only what differs from DEFAULTS. decode(hash) → the part of the settings the address holds (only this game's
@@ -111,7 +115,7 @@
   var G = root.GVGames;
   if (!G) return;      // games-core.js did not load: the page says the builder could not start
 
-  var VERSION = "1.1.0";
+  var VERSION = "1.2.0";
   var LANGS = ["en", "es"];
   var THEMES = ["grapevine", "lavina", "books", "steps", "traditions", "concepts", "slogans", "service", "committee", "events", "fun"];
   var LEVELS = ["easy", "medium", "hard", "expert", "custom"];
@@ -127,7 +131,7 @@
   var PAPERS = ["letter", "a4"];
   var LIMITS = {
     rows: [6, 25], cols: [6, 25], words: [4, 40], sheets: [1, 100], len: [3, 20],
-    title: 60, intro: 160, mine: 40, mineWord: 30, clue: 60, mineText: 4000, large: 15, largeWords: 30,
+    title: 60, mine: 40, mineWord: 30, clue: 60, mineText: 4000, large: 15, largeWords: 30,
   };
   var MIN_LEN = LIMITS.len[0], MAX_LEN = LIMITS.len[1];
   var ALL8 = DIRS.slice();
@@ -140,7 +144,7 @@
   var DEFAULTS = {
     lang: "en", level: "medium", off: [], rows: 13, cols: 13, words: 12, dirs: ["E", "S", "SE", "NE"], list: "words",
     filler: "random", cross: "allow", levels: [1, 2], mine: "", only: false, title: "", intro: "", name: true, art: true,
-    link: true, sheets: 10, same: false, code: "", key: "end", paper: "letter", orient: "portrait", ink: "color", large: false,
+    info: true, sheets: 10, same: false, code: "", key: "end", paper: "letter", orient: "portrait", ink: "color", large: false,
   };
   // layouts tried for a sheet (the first that places every word wins), and how many times the filler of a failing
   // find is drawn again before a layout is given up
@@ -163,7 +167,9 @@
   // in one column beside it, as areas/word-search.css lays them out (LIST_COL: the columns' width, --list-col; LIST_W:
   // the column beside the grid, --list-w — the same numbers), the page's other parts as tall as they come out in
   // Chrome (inches: the name line, the small print …) and the head worked out from the sheet's own title and
-  // instructions (their lines beside the grapes). A sheet
+  // instructions (their lines beside the grapes: two of the instructions' at most, GVGamesUI.twoLines), less the
+  // Meetings & contact strip's box (stripPlan: across the page over the small print; in landscape also under the grid, or
+  // under the list beside it — that column as wide as the grid leaves it: SIDE_W at most, Large print SIDE_W_LARGE). A sheet
   // whose grid would get squares under ROOM.floor pt letters loses its last words until it fits (why "room"). A line's
   // width: its characters' (WIDTH, in ems — Inter's, measured in Chrome: a space, a small letter, a capital, a digit
   // or a sign), the list of words in capitals (text-transform); a line that does not fit whole takes ROOM.wrap more
@@ -172,17 +178,23 @@
   var LIST_MIN = 8, LIST_MIN_LARGE = 12;
   var LIST_COL = { words: 1.45, clues: 3.15, lengths: 2 }, LIST_COL_LARGE = { words: 2.2, clues: 3.5, lengths: 2.2 };
   var LIST_W = { words: 2.3, clues: 3.2, lengths: 2.5 }, LIST_W_LARGE = { words: 2.8, clues: 3.6, lengths: 2.8 };
+  // (Large print's column may be wider: its strip is taller, its list's letters bigger — in a 3.4 in column (clues: 3.6)
+  // neither Medium's list at 16 pt nor Expert's clues left room for the strip under them, and the strip went under the
+  // grid, which then printed a quarter smaller; as wide as the grid leaves it, they have room)
+  var SIDE_W = 3.4, SIDE_W_LARGE = 4.4;
   var ROOM = {
     line: 1.25, itemPt: 2.2, listHead: 0.21, listHeadLarge: 0.26, colGap: 0.24, bodyGap: 0.16, indent: 0.9, wrap: 1.08,
     // the head (inches): its title (TITLE_PT, display letters about TITLE_EM wider than the list's), its instructions
     // (INTRO_PT; INTRO_CHARS characters when the level's own: the longest of them, in Spanish), its line and padding
     titlePt: 20, titlePtLarge: 26, titleEm: 1.12, introPt: 10, introPtLarge: 13, introChars: 165, headPad: 0.21, logo: 0.56,
     name: 0.35, foot: 0.3, footLarge: 0.32, top: 0.12, floor: 7.4, floorLarge: 9,
+    // the list's biggest size (word-search.js SIZES): with it, the strip under the list may be Large print's
+    listTop: 11,
   };
   // the link: its marker (an address with ws=… holds this game's settings) and each setting's name in it
   var LINK = { lang: "lang", level: "level", off: "off", rows: "rows", cols: "cols", words: "words", dirs: "dirs",
     list: "list", filler: "filler", cross: "cross", levels: "levels", mine: "mine", only: "only", title: "title",
-    intro: "intro", name: "name", art: "art", link: "link", sheets: "sheets", same: "same", code: "code", key: "key",
+    intro: "intro", name: "name", art: "art", info: "info", sheets: "sheets", same: "same", code: "code", key: "key",
     paper: "paper", orient: "orient", ink: "ink", large: "large" };
 
   // BLOCKED — words no filler letter may help to spell, in any direction: rude words and slurs in English and Spanish,
@@ -271,10 +283,10 @@
     }
     if (has(src, "only")) s.only = G.bool(src.only, s.only);
     if (has(src, "title")) s.title = G.text(Array.isArray(src.title) ? src.title.join(",") : src.title, LIMITS.title);
-    if (has(src, "intro")) s.intro = G.text(Array.isArray(src.intro) ? src.intro.join(",") : src.intro, LIMITS.intro);
+    if (has(src, "intro")) s.intro = G.introText(Array.isArray(src.intro) ? src.intro.join(",") : src.intro);
     if (has(src, "name")) s.name = G.bool(src.name, s.name);
     if (has(src, "art")) s.art = G.bool(src.art, s.art);
-    if (has(src, "link")) s.link = G.bool(src.link, s.link);
+    if (has(src, "info")) s.info = G.bool(src.info, s.info);
     if (has(src, "sheets")) s.sheets = G.int(src.sheets, LIMITS.sheets[0], LIMITS.sheets[1], s.sheets);
     if (has(src, "same")) s.same = G.bool(src.same, s.same);
     if (has(src, "code")) { var c = G.cleanCode(src.code); if (c || src.code === "") s.code = c; }
@@ -692,55 +704,96 @@
     }
     return w;
   }
-  /** The biggest square (inches) a grid of plan p gets on its page beside or under a list of these lines (texts), at
-   *  the list's smallest size (see ROOM). */
-  function roomCell(s, p, texts) {
-    var large = !!s.large, mode = p.list;
-    var box = G.sheetBox(s.paper, s.orient), W = box.area.w;
-    // the head: the title's and the instructions' lines in the room beside the grapes
-    var tw = (W - (s.art ? ROOM.logo : 0)) * 72;
+  /** The height (inches) a page leaves its body, the head's title and instructions on the lines they take (tLines,
+   *  iLines: the estimate's, or 1 and 1: the most it can leave). */
+  function bodyHeight(s, tLines, iLines) {
+    var large = !!s.large, tpt = large ? ROOM.titlePtLarge : ROOM.titlePt, ipt = large ? ROOM.introPtLarge : ROOM.introPt;
+    var head = (tpt * 1.1 * tLines + ipt * 1.35 * iLines) / 72 + ROOM.headPad;
+    return G.sheetBox(s.paper, s.orient).area.h - head - (s.name ? ROOM.name : 0) - (large ? ROOM.footLarge : ROOM.foot) - ROOM.top;
+  }
+  /** …as the estimate has it: the title's and the instructions' lines in the room beside the grapes. */
+  function leastBody(s) {
+    var large = !!s.large, tw = (G.sheetBox(s.paper, s.orient).area.w - (s.art ? ROOM.logo : 0)) * 72;
     var tpt = large ? ROOM.titlePtLarge : ROOM.titlePt, ipt = large ? ROOM.introPtLarge : ROOM.introPt;
     var title = G.str(s.title).trim() || "Sopa de letras de La Viña";
-    var intro = G.str(s.intro).trim() || new Array(ROOM.introChars + 1).join("n");
+    var intro = G.introLines(s.intro) || new Array(ROOM.introChars + 1).join("n");
     var tLines = Math.max(1, Math.ceil(emsOf(title) * ROOM.titleEm * ROOM.wrap / (tw / tpt)));
-    var iLines = Math.max(1, Math.ceil(emsOf(intro) * ROOM.wrap / (tw / ipt)));
-    var head = (tpt * 1.1 * tLines + ipt * 1.35 * iLines) / 72 + ROOM.headPad;
-    var H = box.area.h - head - (s.name ? ROOM.name : 0) - (large ? ROOM.footLarge : ROOM.foot) - ROOM.top;
+    // (two lines of instructions at most, whatever is typed: GVGamesUI.twoLines)
+    var iLines = Math.min(2, Math.max(intro.indexOf("\n") >= 0 ? 2 : 1, Math.ceil(emsOf(intro) * ROOM.wrap / (tw / ipt))));
+    return bodyHeight(s, tLines, iLines);
+  }
+  /** The height of a list of these lines (texts) at pt in one column w inches wide, or in k of them. */
+  function listIn(mode, texts, pt, w, k, large) {
+    var room = w * 72 / pt - (mode === "clues" ? ROOM.indent : 0), n = 0;
+    texts.forEach(function (t) {
+      var e = emsOf(mode === "words" ? G.str(t).toUpperCase() : t);
+      n += e <= room ? 1 : Math.ceil(e * ROOM.wrap / room);
+    });
+    return (large ? ROOM.listHeadLarge : ROOM.listHead) + (Math.ceil(n / k) + (k > 1 ? 1 : 0)) * (pt * ROOM.line + ROOM.itemPt) / 72;
+  }
+  /** The Meetings & contact strip's boxes (GVGames.infoBox): { full (across the page, over the small print) } — and in
+   *  landscape, where the list is beside the grid, { side (under the list), left (under the grid) } — each null when the
+   *  sheet has none (settings.info off) or no room. mode: the list's (its column's width); size: "normal" or "compact" (a
+   *  sheet's `strip`: a full page's is the compact one, before any word is left out — makeRoom). grid: { rows, cols }:
+   *  the column of the strip under the list is then as wide as the grid leaves it (it is as tall as the page there, so
+   *  this takes nothing off it), SIDE_W at most (Large print SIDE_W_LARGE). texts: the list's lines: that strip is Large print's on an ordinary sheet
+   *  too where they leave it room. */
+  function stripPlan(s, mode, size, grid, texts) {
+    if (!s.info) return { full: null, side: null, left: null };
+    var box = G.sheetBox(s.paper, s.orient), large = !!s.large, compact = size === "compact", W = box.area.w;
+    var lw = (large ? LIST_W_LARGE : LIST_W)[mode] || 2.5, land = box.orient === "landscape", sw = lw, side = null;
+    var strip = function (w, big, less) { return G.infoBox(w, { large: big, compact: less, lang: s.lang }); };
+    if (land) {
+      if (grid) sw = Math.max(lw, Math.min(large ? SIDE_W_LARGE : SIDE_W, Math.floor((W - ROOM.colGap - bodyHeight(s, 1, 1) * grid.cols / grid.rows) * 100) / 100));
+      // (Large print's own is too tall for a column narrower than INFO.colLarge)
+      side = strip(sw, large, compact || (large && sw < G.INFO.colLarge));
+      var big = large || compact || sw < G.INFO.colLarge ? null : strip(sw, true, false);
+      var listH = mode === "hidden" ? 0 : texts ? listIn(mode, texts, ROOM.listTop, sw, 1, false) : Infinity;
+      if (big && listH + big.room <= leastBody(s)) side = big;
+    }
+    return { full: strip(W, large, compact), side: side, left: land && mode !== "hidden" ? strip(W - lw - ROOM.colGap, large, compact) : null };
+  }
+  /** The biggest square (inches) a grid of plan p gets on its page beside or under a list of these lines (texts), at
+   *  the list's smallest size (see ROOM). */
+  function roomCell(s, p, texts, size) {
+    var large = !!s.large, mode = p.list;
+    var W = G.sheetBox(s.paper, s.orient).area.w;
+    var strip = stripPlan(s, mode, size, p, texts), full = strip.full ? strip.full.room : 0;
+    var H0 = leastBody(s), H = H0 - full;
     var pt = large ? LIST_MIN_LARGE : LIST_MIN;
-    var lineIn = (pt * ROOM.line + ROOM.itemPt) / 72;
-    var ems = texts.map(function (t) { return emsOf(mode === "words" ? G.str(t).toUpperCase() : t); });
-    var linesIn = function (width) {
-      var room = width * 72 / pt - (mode === "clues" ? ROOM.indent : 0), n = 0;
-      for (var i = 0; i < ems.length; i++) n += ems[i] <= room ? 1 : Math.ceil(ems[i] * ROOM.wrap / room);
-      return n;
-    };
     // under the grid: as many columns as fit, each widened to share the width
     var col = (large ? LIST_COL_LARGE : LIST_COL)[mode] || 2;
     var k = Math.max(1, Math.floor((W + ROOM.colGap) / (col + ROOM.colGap)));
     var colW = (W - ROOM.colGap * (k - 1)) / k;
-    var perCol = Math.ceil(linesIn(colW) / k) + (k > 1 ? 1 : 0);
-    var lh = large ? ROOM.listHeadLarge : ROOM.listHead;
-    var below = Math.min(W / p.cols, (H - lh - perCol * lineIn - ROOM.bodyGap) / p.rows);
+    var below = Math.min(W / p.cols, (H - listIn(mode, texts, pt, colW, k, large) - ROOM.bodyGap) / p.rows);
     // beside it: one column, as tall as the body
     var lw = (large ? LIST_W_LARGE : LIST_W)[mode] || 2.5;
-    var beside = lh + linesIn(lw) * lineIn <= H ? Math.min((W - lw - ROOM.colGap) / p.cols, H / p.rows) : 0;
-    return Math.max(below, beside, 0);
+    var listH = listIn(mode, texts, pt, lw, 1, large);
+    var beside = listH <= H ? Math.min((W - lw - ROOM.colGap) / p.cols, H / p.rows) : 0;
+    // …in landscape the strip goes under the grid there (the list as tall as the page leaves it), or under the list (the
+    // grid as tall as that)
+    var left = strip.left && listH <= H0 ? Math.min((W - lw - ROOM.colGap) / p.cols, (H0 - strip.left.room) / p.rows) : 0;
+    var sw = strip.side ? strip.side.w : lw;
+    var under = strip.side && listIn(mode, texts, pt, sw, 1, large) + strip.side.room <= H0 ? Math.min((W - sw - ROOM.colGap) / p.cols, H0 / p.rows) : 0;
+    return Math.max(below, beside, left, under, 0);
   }
-  /** The words a sheet keeps so that its list leaves the grid room (see ROOM): the last of the list's words left out
-   *  ("room") — and when only your own words are left, the last of yours — until the grid's letters keep the floor. */
+  /** The words a sheet keeps so that its list leaves the grid room (see ROOM) → { words, strip (the Meetings & contact
+   *  strip's size: "normal", or "compact" where the page is too full for that one) }: the last of the list's words left
+   *  out ("room") — and when only your own words are left, the last of yours — until the grid's letters keep the floor. */
   function makeRoom(s, p, words, dropped) {
-    if (p.list === "hidden") return words;
+    if (p.list === "hidden") return { words: words, strip: "normal" };
     var floorIn = (s.large ? ROOM.floorLarge : ROOM.floor) / 72 / (s.large ? LETTER_LARGE : LETTER);
     var out = words.slice();
     var texts = function () { return out.map(function (w) { return listEntry({ word: w.word, clue: w.clue, len: w.letters.length }, p.list, s.lang).text; }); };
-    while (out.length > 1 && roomCell(s, p, texts()) < floorIn) {
+    var strip = roomCell(s, p, texts(), "normal") >= floorIn ? "normal" : "compact";
+    while (out.length > 1 && roomCell(s, p, texts(), strip) < floorIn) {
       var at = -1;
       for (var i = out.length - 1; i >= 0 && at < 0; i--) if (!out[i].custom) at = i;
       if (at < 0) at = out.length - 1;
       dropped.push({ word: out[at].word, why: "room", other: "" });
       out.splice(at, 1);
     }
-    return out;
+    return { words: out, strip: strip };
   }
 
   /* ------------------------------------------------------------------ a sheet */
@@ -751,7 +804,7 @@
     var n = s.same ? 1 : i + 1;
     var rand = G.rng(G.subSeed(s.code, n));
     var pick = chooseWords(items, s, p, rand);
-    var words = makeRoom(s, p, pick.words, pick.dropped);
+    var made = makeRoom(s, p, pick.words, pick.dropped), words = made.words;
     // your own words first (they go on every sheet: an empty grid has room for them), then the list's; each longest
     // first (the chosen order breaks a tie: it is already random)
     var order = words.map(function (w, k) { return [w, k]; });
@@ -784,6 +837,7 @@
     return {
       index: i, n: n, code: s.code, lang: s.lang, rows: p.rows, cols: p.cols, dirs: p.dirs.slice(), list: p.list,
       filler: p.filler, grid: grid, words: ordered(best.placed, p.list), dropped: dropped, short: pick.short,
+      strip: made.strip,
     };
   }
   /** Every sheet of these settings. */
@@ -811,7 +865,7 @@
   }
   /** The instructions line (see A SHEET). words: wordsearch.sheet.* of the sheet's language, without the prefix. */
   function howTo(s, words, sh) {
-    var typed = G.str(s.intro).replace(/\s+/g, " ").trim();
+    var typed = G.introLines(s.intro);
     if (typed) return typed;
     var w = isMap(words) ? words : {};
     var p = plan(s);
@@ -891,7 +945,7 @@
     // a sheet
     sheet: sheet, sheets: sheets, find: find, capsules: capsules, howTo: howTo, listEntry: listEntry, lengthsOf: lengthsOf,
     // the pages
-    keyPlan: keyPlan, pagesOf: pagesOf, roomCell: roomCell, LIST_MIN: LIST_MIN, LIST_MIN_LARGE: LIST_MIN_LARGE,
+    keyPlan: keyPlan, pagesOf: pagesOf, roomCell: roomCell, stripPlan: stripPlan, LIST_MIN: LIST_MIN, LIST_MIN_LARGE: LIST_MIN_LARGE,
     LIST_COL: copy(LIST_COL), LIST_COL_LARGE: copy(LIST_COL_LARGE), LIST_W: copy(LIST_W), LIST_W_LARGE: copy(LIST_W_LARGE),
     ROOM: copy(ROOM), WIDTH: copy(WIDTH),
     // the link

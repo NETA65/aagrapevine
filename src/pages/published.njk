@@ -42,7 +42,7 @@ pageStyles: ["/assets/css/published.css"]
 <article class="pw-card" data-scope="{{ it.scope }}" data-pub="{{ it.pub }}" data-date="{{ it.date }}" data-s="{{ it.search }}"{% if it.over %} data-pw-over{% elif not it.visible %} hidden{% endif %}{% if wide %} data-pw-wide{% endif %}><div class="pw-card-in">
 <div class="pw-media" data-pub="{{ it.pub }}">
 <div class="pw-tile" aria-hidden="true"><span class="pw-tile-mark">{{ "quote" | pwIcon("size-6") | safe }}</span><span class="pw-tile-pub">{{ pubName[it.pub] }}</span>{% if it.issue %}<span class="pw-tile-issue">{{ it.issue }}</span>{% endif %}</div>
-{%- if it.image %}<img src="{{ it.image }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
+{%- if it.image %}<img src="{{ it.image }}" alt="{{ it.title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
 <span class="pw-scope" data-scope="{{ it.scope }}">{{ scopeIcon[it.scope] | pwIcon("size-3.5") | safe }}{{ ("published.badge." + it.scope) | t(lang) }}</span>
 </div>
 <div class="pw-body">

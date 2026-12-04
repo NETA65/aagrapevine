@@ -65,7 +65,7 @@ pageScripts: ["/assets/js/shop.js"]
 <a href="{{ p.url }}" target="_blank" rel="noopener" class="card card-link group flex flex-col overflow-hidden no-underline">
   <div class="relative {{ aspect }} overflow-hidden rounded-t-[var(--radius-card)] border-b border-line bg-surface-2">
     {% if p.extra and p.extra.thumb %}
-      <img src="{{ p.extra.thumb }}" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]">
+      <img src="{{ p.extra.thumb }}" alt="{{ info.title }}" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]" onerror="this.alt=''">
     {% else %}
       <div class="read-pdf-ph {{ 'read-accent-lv' if pub == 'lv' else 'read-accent-gv' }} absolute inset-0">
         <div class="relative text-center">
@@ -134,7 +134,7 @@ pageScripts: ["/assets/js/shop.js"]
     <div class="shop-book-art read-cover {{ 'read-cover--lv' if b.isLv else 'read-cover--gv' }}">
       <svg class="read-cover-art" viewBox="0 0 200 240" fill="none" aria-hidden="true"><g fill="currentColor"><circle cx="82" cy="96" r="17"/><circle cx="116" cy="96" r="17"/><circle cx="150" cy="100" r="15"/><circle cx="66" cy="126" r="17"/><circle cx="100" cy="126" r="17"/><circle cx="134" cy="128" r="17"/><circle cx="82" cy="156" r="17"/><circle cx="116" cy="156" r="17"/><circle cx="100" cy="186" r="17"/></g></svg>
       {% if b.image %}
-      <img class="shop-book-cover read-cover-frame" src="{{ b.image }}" alt="" width="389" height="600" loading="lazy" decoding="async">
+      <img class="shop-book-cover read-cover-frame" src="{{ b.image }}" alt="{{ 'shop.cover_alt' | t(lang, { title: b.title }) }}" aria-hidden="true" width="389" height="600" loading="lazy" decoding="async" onerror="this.alt=''">
       {% else %}
       <span class="shop-book-cover shop-book-ph read-cover-frame" aria-hidden="true">{% icon "book-open", "size-10" %}<span>{{ b.mag }}</span></span>
       {% endif %}
@@ -327,7 +327,7 @@ pageScripts: ["/assets/js/shop.js"]
 {%- set ex = p.extra or {} -%}
 <a href="{{ p.url }}" target="_blank" rel="noopener" class="card card-link group flex items-stretch overflow-hidden no-underline">
   <span class="shop-cat-thumb relative w-28 shrink-0 overflow-hidden border-r border-line bg-surface-2 sm:w-36">
-    {% if ex.thumb %}<img src="{{ ex.thumb }}" alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]">
+    {% if ex.thumb %}<img src="{{ ex.thumb }}" alt="{{ info.title }}" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]" onerror="this.alt=''">
     {% else %}<span class="read-pdf-ph {{ 'read-accent-lv' if pub == 'lv' else 'read-accent-gv' }} absolute inset-0">{% icon "book-open", "relative size-8" %}</span>{% endif %}
   </span>
   <span class="flex min-w-0 flex-1 flex-col gap-1.5 p-4 sm:p-5">
@@ -548,7 +548,7 @@ pageScripts: ["/assets/js/shop.js"]
         {% for b in p.books %}
         <li id="{{ b.anchor }}" class="shop-bk card" data-kind="{{ b.kind }}">
           <span class="shop-bk-img" aria-hidden="true">
-            {%- if b.image %}<img src="{{ b.image }}" alt="" width="400" height="600" loading="lazy" decoding="async">{% endif -%}
+            {%- if b.image %}<img src="{{ b.image }}" alt="{{ 'shop.cover_alt' | t(lang, { title: b.title }) }}" width="400" height="600" loading="lazy" decoding="async" onerror="this.alt=''">{% endif -%}
             <span class="shop-bk-ph">{% icon "book-open", "size-7" %}</span>
           </span>
           <div class="shop-bk-body">
@@ -714,13 +714,13 @@ pageScripts: ["/assets/js/shop.js"]
   <ul class="shop-special-grid" data-count="{{ specials.length }}" role="list">
     {% for sp in specials %}
     <li id="{{ sp.anchor }}" class="shop-special card">
-      {#- The picture tile is decoration (aria-hidden). A seasonal item's "Seasonal" pill sits on it, top left —
+      {#- The picture tile is decoration (aria-hidden: the picture's alt, its title, is for image searches). A seasonal item's "Seasonal" pill sits on it, top left —
           not in the badge row, where "De temporada" next to "La Viña" and "Paquete de 12" would take a second
           line in a row of four and push the title of every card in that row down (the row is shared); the
           badge row says it to screen readers instead. With Data saver the picture is hidden, the tile and
           the pill stay. -#}
       <span class="shop-special-img" aria-hidden="true">
-        {%- if sp.image %}<img src="{{ sp.image }}" alt="" width="480" height="480" loading="lazy" decoding="async">{% endif -%}
+        {%- if sp.image %}<img src="{{ sp.image }}" alt="{{ sp.title }}" width="480" height="480" loading="lazy" decoding="async" onerror="this.alt=''">{% endif -%}
         <span class="shop-special-ph">{% icon spIcons[sp.type] or "gift", "size-8" %}</span>
         {%- if sp.seasonal %}<span class="shop-special-flag badge-grape">{% icon "snowflake", "size-3" %} {{ "shop.special_seasonal" | t(lang) }}</span>{% endif -%}
       </span>

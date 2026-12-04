@@ -80,7 +80,8 @@ eleventyComputed:
     "hide": the poster stays the first thing on smaller screens. -#}
 {%- set covers = [] -%}
 {%- for p in (["lv", "gv"] if lang == "es" else ["gv", "lv"]) %}{% set iss = m[p] %}{% if iss and iss.cover and iss.url %}
-  {%- set _n = covers.push({ src: iss.cover, href: iss.url, title: ("La Viña" if p == "lv" else "Grapevine"), text: iss.label, alt: "" }) -%}
+  {%- set _n = covers.push({ src: iss.cover, href: iss.url, title: ("La Viña" if p == "lv" else "Grapevine"), text: iss.label,
+    alt: "committee.photos.cover_alt" | t(lang, { mag: "La Viña" if p == "lv" else "Grapevine", issue: iss.label }), quiet: true }) -%}
 {%- endif %}{% endfor -%}
 {%- set around = [] -%}
 {%- if not covers.length -%}

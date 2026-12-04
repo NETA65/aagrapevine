@@ -194,6 +194,7 @@
   "shop.books_ed_conv": { "en": "Convention edition", "es": "Edición de la Convención" },
   "shop.books_botm": { "en": "Book of the Month", "es": "Libro del mes" },
   "shop.books_botm_sr": { "en": "on sale this month — see the offer", "es": "en oferta este mes: ver la oferta" },
+  "shop.cover_alt": { "en": "Cover of {title}", "es": "Portada de {title}" },
   "shop.books_price_store": { "en": "Price at the store", "es": "Precio en la tienda" },
   "shop.books_buy": { "en": "Buy at the store", "es": "Comprar en la tienda" },
   "shop.books_store": { "en": "{mag} store", "es": "tienda de {mag}" },

@@ -201,9 +201,10 @@ pageScripts: ["/assets/js/read.js"]
 
 {#- Small cover thumbnail for an archive row (read.css .read-mini-cover: 36 px wide): the sync's 256 px list copy of
     the cover when there is one (cmListThumb: "<name>.sm.webp" next to the 480 px file, else that file, unchanged).
-    (The older issues' rows that "Load older issues" adds take their cover from /read-archive.json: the 480 px file.) -#}
-{% macro miniCover(v) %}
-{% if v.cover %}<img src="{{ v.cover | cmListThumb }}" width="48" height="69" alt="" loading="lazy" decoding="async" class="read-mini-cover">
+    (The older issues' rows that "Load older issues" adds take their cover from /read-archive.json: the 480 px file.) Its
+    words are for image searches: the row's name is beside it, so it is aria-hidden. -#}
+{% macro miniCover(v, lang) %}
+{% if v.cover %}<img src="{{ v.cover | cmListThumb }}" width="48" height="69" alt="{{ 'read.cover_alt' | t(lang, { pub: 'La Viña' if v.pub == 'lv' else 'Grapevine', issue: v.label | readInSentence(lang, v.pub) }) }}" aria-hidden="true" loading="lazy" decoding="async" class="read-mini-cover" onerror="this.alt=''">
 {% else %}<span class="read-past-bar {{ 'bg-lv' if v.pub == 'lv' else 'bg-gv' }}" aria-hidden="true"></span>{% endif %}
 {% endmacro %}
 
@@ -340,7 +341,7 @@ pageScripts: ["/assets/js/read.js"]
       {% for is in archive | limit(SSR_ARCHIVE) %}{% set v = is | readIssueView(lang) %}
       <details class="read-past card @container group/past" data-pub="{{ v.pub }}" x-show="show('{{ v.pub }}')">
         <summary class="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 sm:px-5">
-          {{ miniCover(v) }}
+          {{ miniCover(v, lang) }}
           <span class="min-w-0 flex-1">
             <span class="flex flex-wrap items-center gap-x-2 gap-y-1">{% if v.pub == "lv" %}<span class="badge-lv">La Viña</span>{% else %}<span class="badge-gv">Grapevine</span>{% endif %}<span class="font-display text-lg font-semibold text-ink">{{ v.label or ("read.undated" | t(lang)) }}</span></span>
             <span class="meta-row mt-0.5 text-sm text-muted">{% if v.topic %}<span lang="{{ v.topicLang }}" class="whitespace-normal!">{{ v.topic }}</span>{% endif %}<span>{{ ("read.n_stories_one" if v.count == 1 else "read.n_stories") | t(lang, {n: v.count}) }}</span></span>
@@ -384,7 +385,7 @@ pageScripts: ["/assets/js/read.js"]
       <template x-for="is in older" :key="is.id">
         <details class="read-past card @container group/past" x-show="show(is.pub)">
           <summary class="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 sm:px-5">
-            <template x-if="is.c"><img :src="assetUrl(is.c)" width="48" height="69" alt="" loading="lazy" decoding="async" class="read-mini-cover"></template>
+            <template x-if="is.c"><img :src="assetUrl(is.c)" width="48" height="69" :alt="(is.pub === 'lv' ? 'La Viña' : 'Grapevine') + ' — ' + is.label" aria-hidden="true" loading="lazy" decoding="async" class="read-mini-cover" @error="$el.alt = ''"></template>
             <template x-if="!is.c"><span class="read-past-bar" :class="is.pub === 'lv' ? 'bg-lv' : 'bg-gv'" aria-hidden="true"></span></template>
             <span class="min-w-0 flex-1">
               <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span :class="is.pub === 'lv' ? 'badge-lv' : 'badge-gv'" x-text="is.pub === 'lv' ? 'La Viña' : 'Grapevine'"></span><span class="font-display text-lg font-semibold text-ink" x-text="is.label"></span></span>

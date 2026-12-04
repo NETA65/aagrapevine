@@ -32,7 +32,8 @@ different puzzle, and the answer keys print after the puzzles.
 
 The grid is a real crossword: one connected grid, words crossing only on the same letter, never two words side by
 side. The empty squares are left blank (no black blocks: it saves ink). Everything — the grid, the clues, the word
-bank — fits on **one page**, in letters of 7 pt or more (11 pt in Large print).
+bank, the Meetings & contact strip — fits on **one page**, in letters of 7 pt or more (in Large print, the clues in 11 pt
+or more).
 
 ## 2. Quick start: a crossword for this weekend
 
@@ -50,7 +51,18 @@ The sheet you see in the preview is what prints.
 - **Language of the sheet:** English or Español — chosen apart from the page's language (a Spanish sheet from the
   English page is fine). The clues, the headings and the small print all follow it.
 - **Title:** empty = "Grapevine & La Viña Crossword" / "Crucigrama de La Viña y Grapevine". 60 characters at most.
+- **Instructions:** empty = "Write the answer to each clue in the squares, one letter a square." (with a word bank, also
+  "Every answer is in the word bank."). Your own: as much as you like in the box, **two lines on the sheet** (a little
+  smaller when that helps; what still does not fit is left out after a whole word, with "…", and the line under the box
+  says which words). One line break of yours is kept.
 - **A line for a name:** a "Name" line under the title.
+- **Meetings & contact** (on at first): the strip Bingo's cards have — our meetings, how to write to us, the QR code to
+  our site; the site's own facts, nothing to type ([games.md](games.md#4-printing-and-saving-as-pdf)). Each sheet puts it
+  where the grid and the clues stay biggest: across the page over the small print, in an empty corner of the grid (or
+  beside a grid narrower than the page), under the grid, under the clues, or after the last clue. It is on every puzzle,
+  once, never on an answer key. Easy, Medium and Hard keep all their words with it, Large print too; on a page that is
+  full (a Hard puzzle now and then, Custom with many words, many long clues of your own) it takes a smaller size, and
+  when words must be left out all the same, the note under the buttons says that switching it off gives room.
 
 **2 · Difficulty** — Easy, Medium, Hard or Custom ([§4](#4-what-each-difficulty-means)). Custom opens its own
 settings: how many words (5–30), which levels of clues, the word bank, the number of letters after each clue, the
@@ -66,7 +78,11 @@ of an answer).
 **4 · Sheets and paper**
 
 - **How many sheets** (1–100), **Every sheet different** or **All the same**.
-- **Game code:** the same code and settings make the same sheets on any device. **New code** draws another.
+- **Game code:** the same code and settings make the same sheets on any device. **New code** draws another. (A puzzle
+  printed before round 43 (December 2026: smaller margins, the strip) comes back with its code as it was when it is
+  Easy or Medium, or Custom with up to about 15 words, in normal print. A Hard one held upright is another one time in
+  five, Custom with more words and a Large print one may be others: for those, use the answer key you printed with them.
+  In Large print the Meetings & contact switch may change a Hard puzzle too.)
 - **Answer key:** none, or at the end (one key a different puzzle; one key for "All the same").
 - **Paper** (Letter or A4), **Orientation** (portrait or landscape), **Large print** (fewer words, bigger squares
   and clues).
@@ -125,6 +141,8 @@ HOME GROUP | Where we belong
 - Each sheet is measured once drawn: if a part sticks out of its page, that part is made a little smaller (the
   squares, or the clues — never under 7 pt, 11 pt in Large print); if it still does, the sheet is made again with a
   word fewer, and the note under the buttons says so.
+- The margins are 0.4 in, as on every game's sheets; the small print says "Puzzle 1 of 10 · Code K7Q2" at the left and
+  "© 2026 grapevine.neta65.org" at the right (the current year). An answer key has no Meetings & contact strip.
 - If the date or the page's address shows on the sheets, turn off **Headers and footers** in the print window.
   On an iPhone or iPad: the Share button in the print options, then **Save to Files**.
 - Without JavaScript the page shows a sample sheet (Easy, code GV65) that prints as it is.
@@ -151,7 +169,9 @@ PHOTO — is the committee's to reword.)
 | "Not enough clues" and Print waits | Fewer than 3 answers match: turn on more themes or levels, or type your own clues (or turn "Only my clues" off). |
 | "Only N clues match these settings…" | The pool has fewer clues than the difficulty's words: the puzzles have fewer words. Turn on more themes or levels. |
 | "Sheet 2: 12 of the 15 words could join the grid" | Some words could not cross the others and no other clue could take their place. Another code (New code) or more themes usually fixes it. |
-| "Sheet 1 has 18 words instead of 22, so that everything fits…" | With that many clues the page had no room at 7 pt (11 pt in Large print), even with shorter words in a smaller grid. The note lists what gives it room — fewer words, landscape (when the sheet is portrait), Large print off (when it is on). The difficulties fit as they are; Custom with many words can need it. |
+| "Sheet 1 has 18 words instead of 22, so that everything fits…" | With that many clues the page had no room at 7 pt (11 pt in Large print), even with shorter words in a smaller grid. The note lists what gives it room — fewer words, landscape (when the sheet is portrait), Large print off (when it is on), Meetings & contact off (when the sheet has it). The difficulties fit as they are; Custom with many words can need it. |
+| "Meetings & contact has no room on sheet 1…" | Nothing fits that page as asked, not even with fewer words: shorten your clues, choose landscape, or turn Large print off. |
+| "Only two lines fit: “…” is left out." | Under the Instructions box: the sheet prints two lines. Say it shorter, or choose landscape (its lines are longer). |
 | "Left out of sheet 1 (no place to cross the other words): QQQ" | One of your own answers found no place to cross the others (QQQ shares no letter with them): change it, or add clues it can cross. |
 | "Sheet 1 has room for 10 words, so these clues of yours are not on it: …" | You typed more clues than the difficulty's words: each sheet takes its own share of them. Custom takes up to 30 words. |
 | A different puzzle on another computer | The code or a setting differs: send the link (**Copy a link to these settings**). |
@@ -160,10 +180,13 @@ PHOTO — is the committee's to reword.)
 
 - The page: `src/pages/games-crossword.njk` (the builder's form, the no-JS sample sheet).
 - The puzzles' logic: `src/assets/js/crossword-core.js` (`window.GVCrossword`: the settings, the pool, the seeded
-  layout, the numbering, the one-page fit, the link), on `src/assets/js/games-core.js` (what every game shares).
-- The builder: `src/assets/js/crossword.js` (Alpine `crosswordBuilder`), with `src/assets/js/games-ui.js`.
+  layout, the numbering, the one-page fit with the Meetings & contact strip's place, the link), on
+  `src/assets/js/games-core.js` (what every game shares).
+- The builder: `src/assets/js/crossword.js` (Alpine `crosswordBuilder`), with `src/assets/js/games-ui.js` (the strip, the
+  two-line instructions, "© 2026 …").
 - The clues at build: `eleventy/filters/crossword.js` (reading and checking the CSV, the sample) and
   `src/_data/crossword.js`.
 - The words: `src/_i18n/crossword.json` (and `games.json` for the words every game shares); the look:
   `src/assets/css/areas/crossword.css` (classes `xw-`) through `src/assets/css/crossword.css`.
-- The tests: `tests/test_r40_crossword.py`, `tests/test_crossword_csv.py`, `tests/browser/test_r40_crossword.py`.
+- The tests: `tests/test_r40_crossword.py`, `tests/test_r43_xword.py` (the strip's place, the instructions),
+  `tests/test_crossword_csv.py`, `tests/browser/test_r40_crossword.py`, `tests/browser/test_r43_xword.py`.

@@ -138,8 +138,9 @@ la mañana** (sección [10 d](#d-the-morning-alarm-todays-quote-on-the-site-by-5
   letras**, el **Crucigrama** y **Títulos escondidos** (las portadas de los libros de La Viña y Grapevine); en
   pantalla, en la mesa: la **Rueda de premios** (también se imprime) y el **Sorteo de números** (un sorteo gratis de
   premios con los números de los gafetes de registro: no se vende nada). Cada hoja puede ser diferente, en español
-  o en inglés; un código de juego da las mismas hojas en cualquier dispositivo; la rueda y el sorteo funcionan sin
-  conexión una vez abiertos. El Bingo estaba en `/es/gvr/bingo/`: esa dirección sigue funcionando. Detalles:
+  o en inglés, y lleva las reuniones y el contacto del comité (con el código QR de nuestro sitio) y «© <el año en curso>
+  grapevine.neta65.org» desde la ronda 43; un código de juego da las mismas hojas en cualquier dispositivo; la rueda y el
+  sorteo funcionan sin conexión una vez abiertos. El Bingo estaba en `/es/gvr/bingo/`: esa dirección sigue funcionando. Detalles:
   [Games](#games-committee--games) y la guía [how-to/games.md](how-to/games.md).
 - **Bingo de La Viña y Grapevine** (`/es/games/bingo/` — en **Juegos** desde la ronda 40 —, y la sección **Bingo**
   del Rincón, `/es/gvr/#bingo`):
@@ -1111,7 +1112,8 @@ To add another one, copy the whole block (from `- key:` down), paste it under th
 change the values — and give it `starts:`, its first real date (`"YYYY-MM-DD"`, as the Grapevine Meeting's
 block has `starts: "2027-01-06"`, [below](#our-grapevine-meeting-the-1st-wednesday-on-google-meet)). Without it the site also
 counts the rule's dates back before the series began: the calendar feed's past months list dates that never
-happened, and each of them gets a page saying it "took place" (kept out of search engines, but wrong).
+happened, and each of them gets a page saying it "took place" — wrong, and since round 43 a page that search engines
+may list, like every page of the site.
 Every date then shows on the **Events** page (with an "Every month" badge) and in the
 **monthly toolkit** (the month's page, poster and message); the next date of each series of ours always
 keeps a place in the home page's **Upcoming events** row (the other places go to the soonest workshops and
@@ -1129,10 +1131,11 @@ the **Actions** tab shows a yellow **Settings problem** saying what to fix. The 
 that month still shows, and the note gives the date to use instead.
 
 **Each series gets pages of its own, by itself** (since round 37, November 2026): every date has its page,
-`/events/ev-recurring-<key>-<date>/` (for people: search engines are told not to list it), and the series one page
-that stays, `/events/series/<key>/` — for example
+`/events/ev-recurring-<key>-<date>/` (with its day in its title and its heading, the dates around it and — at a street
+address — its event for Google's event listings; in the sitemap since round 43), and the series one page that stays, `/events/series/<key>/` — for example
 [grapevine.neta65.org/events/series/citywide-dallas/](https://grapevine.neta65.org/events/series/citywide-dallas/):
-how to join (online), its flyer, its next 6 dates (a moved date included, a skipped one never), the links that fit
+how to join (online), its flyer, its next 6 dates (a moved date included, a skipped one never), every date to come and
+the past ones that still have a page, the links that fit
 it and the month's magazines. That page is in the sitemap; its title has no date ("GV/LV booth at CityWide Dallas —
 Every second Saturday of the month"), and its description names the next one ("… — Next: Saturday, December 12,
 2026. …"), as its line in `/llms.txt` does. The key is its address: keep it the same once published — and never
@@ -1703,7 +1706,7 @@ saved (nothing has to be fetched again), but the website is only republished by 
   and, for a source that no run has even tried for 3 days, **NOT CHECKED** ("not checked for N days").
 - **The badge** at the top of this page is green when the last update succeeded.
 - **"Code check (tests and test build)" runs:** when a settings, content or code file is saved, a
-  **Code check** run also appears next to **Website update** (about 20–30 minutes). It builds a test copy of
+  **Code check** run also appears next to **Website update** (about 45–60 minutes). It builds a test copy of
   the site, opens it in a real browser and runs every automatic test; nothing is published. A red ✗ there
   means that change broke something: fix it, or undo it from the file's **History** (or send the run to whoever
   helps with the website). The live site keeps working either way. A change to the **code** that fails the tests
@@ -2098,21 +2101,25 @@ Nothing to do here: every update writes all of it, in both languages.
   Texas, and "La Viña" means "the vineyard", so a search engine or an AI tool could not tell from the name alone.
   The owner may reword them (step E): `site.home_title_tail` and `footer.about` in `src/_i18n/common.json`,
   `home.meta_desc` in `home.json`, `read.about.meta_desc` in `read.json` — plain facts, 70 to 160 characters for
-  a description (`tests/test_seo_descriptions.py` checks it).
+  a description (`tests/test_seo_descriptions.py` checks it). Since round 43 (December 2026) the other pages' titles say
+  in full what the page is — "Watch AA Grapevine & La Viña videos · NETA 65", not "Watch · …" — while the menu and the
+  page's heading keep their short word: one line a page in `src/_i18n/headtitle.json`, English and Spanish, about 55
+  characters at most; a page without one there keeps its short name. A link preview (WhatsApp, Facebook) shows that name
+  alone.
 - **The site's name** — "Grapevine / La Viña — NETA 65" (since round 35): the name Google can show above a result
   instead of the address, the same as the installed app's name and the pages' `og:site_name`. The committee's
   full name, "NETA 65 Grapevine & La Viña Committee", and the app's short name "GV/LV 65" are given as its other
   names. A site on an address of its own, such as grapevine.neta65.org, can get one; Google can take weeks to
   show a new name.
 - **The sitemap** — grapevine.neta65.org/sitemap.xml, the list of the pages meant to be found (both languages):
-  90 fixed pages (45 in each language: 26 main pages, the 13 month pages and the 6 GVR / RLV 101 sessions) and the
-  event pages meant to be found (*An event's own page*, below): 122 on November 22, 2026, 32 of them event pages
-  (102 on November 19, 2026, before round 37). Each one carries
+  104 fixed pages (52 in each language: the main pages — the games' and, since round 43, *Update status* —, the 13
+  month pages and the 6 GVR / RLV 101 sessions) and every event's page (*An event's own page*, below): 314 on
+  December 3, 2026, 210 of them event pages (134 in all before round 43). Each one carries
   the **date its content last changed**, not the day of the update: the
   site is rebuilt several times a day, and a date that always moves teaches search engines to ignore it. Each
   Website update compares what every page says with what it said in the last publish (GitHub keeps that list for
   the next run), and only a page whose words, links or pictures changed gets a new date. Its run summary says how
-  many: *Sitemap dates: 3 of 122 page(s) got this build's date* (the second number is the sitemap's pages that
+  many: *Sitemap dates: 3 of 314 page(s) got this build's date* (the second number is the sitemap's pages that
   day). The first publish after this was added dated
   every page once. Should the last publish's list ever be unreadable, that run gives no page a date rather than a
   wrong one (*no page got a date this time*), and the next run compares again. A yellow warning *"N of T pages
@@ -2125,18 +2132,19 @@ Nothing to do here: every update writes all of it, in both languages.
   count. The first publish after round 37 dates the new event and series pages once, and the pages whose links to
   an event now go to its page: Home, Events, Contribute, Bulletin, Photos, What's New, the month pages. On the
   pages of the events the blocks that change with other events — the next of its kind, *Coming up*, past events,
-  similar flyers, the month's magazines — are marked, so a page is dated anew only when its own event changes.)
+  similar flyers, the month's magazines — are marked, so a page is dated anew only when its own event changes. The first publish after round 43 dates every
+  event page once — its heading names its day now — and tells IndexNow about the 180 pages that are new in the sitemap.)
 - **Structured data** (schema.org): a small block on every page that tells machines who runs the site (the
   committee, part of NETA 65, with its page on neta65.org — never a person's name), what kind of page it is,
   where it sits on the site (Home → GVR / RLV 101 → a session) and, on *Share your story* (`/contribute/`), the
   questions and answers the page shows. Since round 35 it is at the end of each page's `<head>`, about 6 KB into
   the page: Googlebot reads only the first 2 MB of a page, and at the end of `/photos/` (about 1.5 MB) it had come
-  last of all. On `/events/`, every upcoming **event held at a place**, with its address
+  last of all. `/photos/` and `/watch/` say that they are a gallery of pictures and of videos (since round 43). On the
+  own page of every upcoming **event held at a place** (below), that event with its address
   (best written `Venue, street, city, TX ZIP` in a `content/events` file —
-  [how-to/flyers-and-events.md](how-to/flyers-and-events.md)); a place with no city, state or ZIP code (a
-  venue's name alone) is not enough. Since round 35 that list of events comes first in the page's content (about
-  75 KB into `/events/`, where it used to start after 1.3 MB); an event with a page of its own (below) points to
-  that page, the others to their card on `/events/`; its times are Central time with the offset of the day
+  [how-to/flyers-and-events.md](how-to/flyers-and-events.md)); a place with no street, or no city, state or ZIP code (a
+  venue's name or a city alone) is not enough. `/events/` has the list of those pages (since round 43; until then every
+  event was on `/events/` itself, which Google does not read); an event's times are Central time with the offset of the day
   ("2027-01-17T13:00:00-06:00", -05:00 in daylight time), as the cards show them. Online-only events (the
   committee meeting, our Grapevine Meeting, La Viña's
   Zoom workshop) are not given to search engines: Google lists only events people can go to. Their cards and
@@ -2174,21 +2182,23 @@ Nothing to do here: every update writes all of it, in both languages.
   the flyers of similar events and the Grapevine and La Viña issues of its month (a Grapevine Meeting's page: the
   issue's theme, "Coming soon" until it is out, and the newest issue). The whole table, kind by kind:
   [content/events/README.md → Its own page](content/events/README.md#its-own-page-automatic); a wrong guess is
-  fixed with `type:`. **What search engines get:** a one-off event still to come is in the sitemap with its twin;
-  one held at a real address with no page elsewhere also carries the structured data of that one event (on
-  November 22, 2026: the Fort Worth La Viña workshop of December 12, the La Viña intergroup meeting of December 22,
-  the GSR/DCM orientations of January 17, 24 and 31, 2027, and the Winter ACM of February 21, 2027). Google's event
-  results take only such pages ("a unique URL … that focus on a single event"), and an AI answer quotes a short
-  page about one event far better than the whole Events page. The page of a date of a monthly series, of an event
-  from Grapevine's or La Viña's own calendar and of an event that is over is a full page for people but `noindex`
-  (out of search results and the sitemap). Each page's title has its date ("La Viña Writing Workshop (in Spanish) —
-  Fort Worth, December 12, 2026"; " — <city>" or " — <time>" when two would be the same), the year only once —
-  a title that already has it says "Winter ACM 2027, February 21" — and then a short tail: "· Events — NETA 65",
-  just "· Events" when the title names NETA 65 ("NETA 65 Spring Assembly 2027, March 19 – 21 · Events"), just
-  "· NETA 65" after a title of more than 60 characters (about what a search result shows). Its description is
-  its day, time, venue and city and the start of its summary (at most 160 characters, never how to join). Once the
-  event is over the next update makes its page `noindex` ("This event is over"), takes it out of the sitemap, and
-  IndexNow tells Bing so.
+  fixed with `type:`. **What search engines get:** every one of these pages is in the sitemap with its twin
+  (since round 43; the owner: "remove all noindex" — until then a date of a monthly series, an event from Grapevine's
+  or La Viña's own calendar and an event that is over were kept out of search results). One still to come that is held
+  at a real street address also carries the structured data of that one event (on December 3, 2026: the Fort Worth La
+  Viña workshop of December 12, the La Viña intergroup meeting of December 22, the three GSR/DCM orientations, the
+  Winter ACM, the Spring and Fall Assemblies and each Saturday of the CityWide booth). Google's event results take only
+  such pages ("a unique URL … that focus on a single event", at a place — never an online-only meeting), and an AI
+  answer quotes a short page about one event far better than the whole Events page. Each page's title has its date ("GV/LV booth at CityWide Dallas,
+  January 9, 2027"; since round 43 a long one with its month in short, "La Viña Writing Workshop (in Spanish) — Fort
+  Worth, Dec 12, 2026"; " — <city>" or " — <time>" when two would be the same), the year only once — a title that
+  already has it says "Winter ACM 2027, February 21" — and then a short tail, which since round 43 says what kind of
+  events these are: "· AA events — NETA 65", just "· AA events" when the title names NETA 65 ("NETA 65 Spring Assembly
+  2027, March 19 – 21 · AA events") or has more than 60 characters (about what a search result shows). Its description is
+  its day, time, venue and city (an online one: "Online on Google Meet") and the start of its summary (at most 160
+  characters, never how to join); its heading is its title. Once the event is over the next update says "This event is
+  over" on its page and takes its Event out; the page stays while the site lists the event (the 12 newest past events, a
+  series' dates for 90 days), then its address answers "not found" and sends people to the Events page.
 - **A series' own page** (since round 37) — each monthly series (`recurring_events:`) with a date still to come
   has `/events/series/<key>/` (+ `/es/`): CityWide Dallas, the Grapevine Meeting and La Viña's monthly workshop on
   November 22, 2026. Its title has no date ("Grapevine Meeting — Every first Wednesday of the month"), so the
@@ -2257,10 +2267,11 @@ Nothing to do here: every update writes all of it, in both languages.
     "Presentación"), on the search page, What's New and the Documents page.
 
   The Code check makes sure every page of the sitemap can be found by it (a `[search]` warning otherwise).
-- **Pages kept out of search results** — the *Update status* page (`/status/`: the build's own figures), the
-  "page not found" page, the old addresses that forward to new ones, and (since round 37) the pages of a date of a
-  monthly series (the CityWide booth's December 12, say: its series' page is the one to find), of an event from
-  Grapevine's or La Viña's calendars and of an event that is over — full pages for people, marked `noindex`.
+- **No page is kept out of search results** (since round 43; the owner: "remove all noindex"): the dates of the monthly
+  series, the events of Grapevine's and La Viña's calendars, the events that are over and *Update status* are pages to
+  find like the others, and the build says so when any page ever carries a `noindex` again (an `[seo]` warning: the
+  Code check goes red). Only the old addresses that forward to new ones (they name the new page: search engines read
+  them as permanent redirects) and the "page not found" page are outside the sitemap.
 - **IndexNow, after each publish** — Website update tells Bing, Yandex and the other IndexNow search engines
   exactly which pages changed (only those — every page only the very first time; at most 2,000 a publish), so
   they look at them again soon. The summary of the run's publish part says *IndexNow: 3 changed page(s) sent … —
@@ -2271,8 +2282,8 @@ Nothing to do here: every update writes all of it, in both languages.
   are explained in
   [how-to/automation-and-troubleshooting.md → 14](how-to/automation-and-troubleshooting.md#14-troubleshooting).
 - **A check in every Code check** — every page in the sitemap must have a title, a description and its own
-  address, and no two pages of one language the same title (an `[seo]` build warning otherwise: for whoever
-  changes the code). Since round 35 also: no page in the sitemap over 1.8 MB of HTML, and no page whose
+  address, no two pages of one language the same title or (since round 43) the same description, and no page of the
+  site may be marked `noindex` (an `[seo]` build warning otherwise: for whoever changes the code). Since round 35 also: no page in the sitemap over 1.8 MB of HTML, and no page whose
   structured data ends after 1.5 MB (Googlebot reads only the first 2 MB; the largest page, `/es/photos/`, was
   1.52 MB on November 19, 2026, `/es/events/` 1.23 MB), and `ai_training` (step D) must say `"allow"` or
   `"disallow"`. Since round 37 also (`[search]`): every page of the sitemap has a result in the site's search, every
@@ -2452,8 +2463,20 @@ update run is green; open `https://grapevine.neta65.org/robots.txt` to see the n
 3. **In Bing Webmaster Tools** → **URL Submission** → submit `https://grapevine.neta65.org/` once. (Website update
    already tells Bing about every page that changed, IndexNow; this asks it to look at the home page's icon too.)
 4. **After a few weeks, in Search Console** → **Indexing → Pages**: the event pages and the three series' pages
-   should be among the indexed pages. The pages of a series' dates and of events that are over show under
-   *Excluded by 'noindex' tag*: that is right.
+   should be among the indexed pages.
+
+**G. After round 43 (the owner, December 2026)** — once the pages without `noindex` are live:
+
+1. In Google Search Console (property `https://grapevine.neta65.org/`) → **Sitemaps** → submit `sitemap.xml` once more
+   (it has 314 addresses now). **Indexing → Pages** → *Excluded by 'noindex' tag* → **Validate fix**. Google looks at
+   the pages again over the next days and weeks.
+2. What the other lines of that report mean — nothing to do for either, and neither ever reaches zero: *Page with
+   redirect* — the old addresses that forward to new ones (`/library/`, `/gvr/bingo/` …), `http://…` and the old
+   neta65.github.io address; *Alternate page with proper canonical tag* — a page's address with a `?…` after it (a
+   filter or a player opened by its link, `/watch/?pl=…`, `/documents/?cat=…`), which counts as the page itself.
+3. Later some dates far ahead may show under *Crawled — currently not indexed* or *Duplicate …*: Google chooses not to
+   list every date of a monthly meeting, and the series' page is the one that counts. An event that has left the site
+   (a series' date 90 days old) shows under *Not found (404)*: that is right too.
 
 ### What not to expect, and what not to do
 
@@ -2464,15 +2487,15 @@ update run is green; open `https://grapevine.neta65.org/robots.txt` to see the n
   (section 12) it can, once Google has read the new address.
 - **No question-and-answer or step-by-step boxes.** Google retired its FAQ and HowTo results (and the search box
   under a site's link). The questions on `/contribute/` still help search engines and AI tools read the page.
-- **No event listing for online-only events** (Google's own rule), nor for an event whose place has no city,
-  state or ZIP code (a venue's name alone: Google wants the address). Google also wants events open to the
+- **No event listing for online-only events** (Google's own rule), nor for an event whose place has no street, or no
+  city, state or ZIP code (a venue's name or a city alone: Google wants the venue's street address). Google also wants events open to the
   public, so it may leave out an ACM or a GSR/DCM orientation even though its page and its structured data are
   right; other search engines and AI tools still read them.
 - **`/llms.txt` brings no ranking.** Google says Search does not use it; it is there for the AI tools that read
   one.
-- **No event listing for a series' page or a date's page.** Google lists events only from a page about one event at
-  a place: the CityWide booth's dates stay on `/events/` (by its next date), and its series' page is a page to find,
-  not an event listing.
+- **No event listing for a series' page or the Events page.** Google lists events only from a page about one event at
+  a place: since round 43 each Saturday of the CityWide booth has its event on its own page; its series' page and
+  `/events/` are pages to find, not event listings.
 - **The new icon is not instant.** Google, Bing and the browsers keep the old favicon for a while (step F).
 - **Nothing to add "for SEO":** no keywords tag (Google ignores it), no sitemap "pings" (Google and Bing retired
   them), no analytics or trackers, no promotional wording and no member's name anywhere (the AA principles,
@@ -2500,8 +2523,11 @@ there, pick **one** of these (signed in to GitHub as **NETA65**):
 
 A few minutes later, visitors of the old page land on the matching new page — for example
 `…/Grapevine/#events` opens the new **Events** page, in Spanish if they had chosen Spanish on the old
-site. If the new site's address ever changes, open the uploaded files with the pencil icon and change
-`NEW_SITE` at the very top — plus the same address in the three places marked *NO-JAVASCRIPT FALLBACK*.
+site. The page leads straight to **https://grapevine.neta65.org/** (since December 2026: not to
+neta65.github.io/aagrapevine, which only forwards there) and an old link shared in WhatsApp or on Facebook shows the
+new site's card. If the new site's address ever changes, open the uploaded files with the pencil icon and change
+`NEW_SITE` at the very top — plus the same address everywhere below it (*Find & Replace*): the three places marked
+*NO-JAVASCRIPT FALLBACK* and the *LINK PREVIEW* lines.
 
 **Option B — the new site takes over the old address**
 
@@ -2573,7 +2599,7 @@ For a later move, follow
   `.github/dependabot.yml` tells Dependabot not to offer 0.4 or any later release): version 0.4 would stop the
   videos from staying on YouTube's privacy-enhanced youtube-nocookie.com, and would make iPhones and iPads load
   YouTube (1–2 MB, with Google ad requests) before anyone taps play. Taking it later is a code change, not a merge:
-  [docs/OPERATIONS.md](docs/OPERATIONS.md#dependabotyml) says what it takes. About 20–30 minutes after GitHub opens a
+  [docs/OPERATIONS.md](docs/OPERATIONS.md#dependabotyml) says what it takes. About 45–60 minutes after GitHub opens a
   pull request, the **Code check** has built the website with the update, opened it in a real
   browser and run the tests: **merge only if the pull request shows a green ✓**. If it shows a red ✗, leave it open (or close it) — the live site is not
   affected. After merging, glance at the next **Website update** run; if it is red, open the merged
@@ -2705,9 +2731,10 @@ under "Committee", committee shorthand in the menus and about 250 KB of fonts on
   the latest magazines (three stories each, and the Book of the Month while it is on), **Listen & Watch** (the newest
   podcast episode beside three more, and the newest video as one compact strip under them — since round 41 of a kind
   Watch lists by default, a story or an ASL share, so **All videos** opens a list that has it), the next three events,
-  and **More on this site** (Bulletin, Documents, Published writers, Instagram, Photos, Stay updated — since round 41
-  one Documents tile where the Library's and the Portfolio's were). The bulletin's other posts, the published
-  writers, the documents, Instagram, the committee's uploads and the service band are on their own pages. On a phone
+  and **More on this site** (Bulletin, Documents, Presentations, Games, Published writers, Photos, Instagram, Stay
+  updated — since round 41 one Documents tile where the Library's and the Portfolio's were; Presentations, the
+  ready-made decks on GVR / RLV 101, and Games joined in round 43: eight tiles). The bulletin's other posts, the
+  published writers, the documents, Instagram, the committee's uploads and the service band are on their own pages. On a phone
   the page went from 14,240 to about 8,200 pixels (with this month's pinned post).
 - **The menus** (`src/_data/nav.js`): **Meetings** is a top link; the GVR pages say what they are (**Group reps
   (GVR/RLV)**, **New rep orientation** — the pages keep their own names); **Share your story** leads *Get involved*. The
@@ -3362,8 +3389,11 @@ Nothing to set up: everything here builds itself from the podcast and YouTube sy
   pass every other filter); **Reset filters** goes back to videos and Shorts, newest first. The "Latest video" at the top is the newest story or ASL share (never a Short, a weekly open
   meeting's recording or a podcast episode); the list under it leaves it out until something is searched — a search
   finds it like any other; its year is in the menu even when it is that year's only video, and a list that is empty
-  only because it leaves it out says so. Without JavaScript the page shows the newest 24 videos and Shorts and
-  says the filters need it. Details: [how-to/automatic-sources.md → YouTube](how-to/automatic-sources.md).
+  only because it leaves it out says so. Without JavaScript the page shows the newest 24 videos and Shorts (20 on a
+  wide screen) and says the filters need it. **The grid is always full** (since round 43, December 2026 — the owner: "when a
+  monitor is wide it leaves a empty box … calculated dynamically from anywhere between 15 to 24"): as many videos as fill
+  the rows of the columns the screen has — 24 in one to four columns, 20 in five —, **Load more** adds as many, and only
+  the end of the list can be a short row, whatever the window's width or the text size. Details: [how-to/automatic-sources.md → YouTube](how-to/automatic-sources.md).
 - **Addresses that open a filtered list**, to copy and send: Listen `?show=…` / `?season=…` (as before) and
   `?ep=<episode id>` (one episode, below); Watch `?type=` (the kinds shown, a comma list — `?type=short` the Shorts
   alone, `?type=weekly` the weekly open meetings' recordings, `?type=weekly,podcast` both; written only when it is
@@ -3404,10 +3434,11 @@ Nothing to set up: everything here builds itself from the podcast and YouTube sy
 |---|---|
 | `eleventy/filters/media.js` | `mediaSpanishStories` (the La Viña card's playlists: `SPOKEN_MIN` = 3), the playlists' `id`, Watch's `plIds` and `plKinds`; since round 41 Watch's default (`WATCH_KINDS`, `WATCH_DEFAULT_KINDS`), `mediaFeaturedVideo` (the newest of the kind "video"), `mediaWatchDefault`, `mediaWatchCounts` (every count before the full list is in), the compact `y` |
 | `src/pages/listen.njk` | the card (macro `lvCard`, `#la-vina-audio`: first on `/es/`, last on `/listen/`) |
-| `src/assets/js/media.js` | the player (`RATES`), `?ep=` (`openLinked`, the `held` flag: nothing saved until the visitor plays, skips or seeks), Watch's `videoPage` (since round 41: `KINDS` / `DEFAULT_KINDS`, `types`, `vlang`, `pl`, `year`, `len`, `sort`, `q`; `filtering` = differs from the default; the counts of `compute`; `keep` while the full list loads; `readUrl` / `syncUrl`), the share links |
-| `src/pages/watch.njk` | Watch: the "Latest video", the filter card (`data-js-only`, a `<noscript>` line), the 24 cards of the default view |
+| `src/assets/js/media.js` | the player (`RATES`), `?ep=` (`openLinked`, the `held` flag: nothing saved until the visitor plays, skips or seeks), Watch's `videoPage` (since round 41: `KINDS` / `DEFAULT_KINDS`, `types`, `vlang`, `pl`, `year`, `len`, `sort`, `q`; `filtering` = differs from the default; the counts of `compute`; `keep` while the full list loads; `readUrl` / `syncUrl`; since round 43 `cols`, `page`, `limit`, `fitGrid`, `fillRow`: full rows in as many columns as the browser drew), the share links |
+| `src/pages/watch.njk` | Watch: the "Latest video", the filter card (`data-js-only`, a `<noscript>` line), the 24 cards of the default view, the ruler the columns are counted on (`data-watch-ruler`); `areas/media.css` hides the last four of the 24 where the grid has five columns until the script counts (`data-watch-fill`) |
 | `src/assets/js/home.js` | Home's player on Listen's saved places (`gv:audio:pos`, `gv:audio:last`), "Continue listening" |
 | `eleventy/filters/library.js`, `src/assets/js/search.js` | the search index: an episode's `u` is `/listen/?ep=<id>`, its host page the optional `u2` (since round 37 `u2` is also a presentation's player address; everything else the index holds: [how-to/pages-and-code.md → 5.4](how-to/pages-and-code.md#54-files-that-are-not-pages)) |
+| `tests/test_r43_watch.py`, `tests/browser/test_r43_watch.py` | Watch's grid, always full (round 43) |
 | `tests/test_r12_u1_listen.py`, `tests/browser/test_r12_u1_listen_browser.py` | the card, the addresses, the shared episode, the share texts, Home's places |
 
 ### What's New: new since your last visit
@@ -3599,7 +3630,9 @@ games** link) and the site search lead there too.
   name lines, the rules and a Meetings & contact strip with a QR code (the meetings' day, time with its time zone
   and place, in shorter lines when the card is small: the builder measures what fits). A live preview shows the real
   card; every square's words are fitted to it, nothing smaller than 6 points. Help lines say when the squares leave
-  little room to write, and when a long "How to play" of your own gives way to the short one on small cards.
+  little room to write, and which words of a "How to play" of your own do not fit on its two lines
+  (no limit of characters in the box since round 43). The small print ends with "© <the current year>
+  grapevine.neta65.org".
 - **Print or save as PDF** opens the browser's print window with only the cards, one sheet per page; the line under
   it says how to get a PDF ("Save as PDF"; **More help with printing**: Headers and footers, and an iPhone or iPad's
   Share → Save to Files). **Copy a link to these settings** gives the very same cards on any device (the settings
@@ -3619,16 +3652,21 @@ How to make and print cards, step by step, tips for running a game the AA way, a
 `eleventy/filters/bingo.js` (`loadBingo`: the CSV read, checked and filled in) and `bingo-sample.js` (the sample
 cards), `src/assets/css/areas/bingo.css` (`bgo-`), `src/_i18n/bingo.json`; tests `tests/test_bingo_csv.py`,
 `tests/test_r34_bingo.py` (its pages built from the fixture pool `tests/fixtures/bingo_csv/pool.csv`, so the tests
-before publishing never judge the committee's file; its `RealContent` class reads the real one) and
-`tests/browser/test_r34_bingo.py`.
+before publishing never judge the committee's file; its `RealContent` class reads the real one),
+`tests/test_r43_bingo.py`, `tests/browser/test_r34_bingo.py` and `tests/browser/test_r43_bingo.py`.
 
 ### Games (Committee › Games)
 
 **Games** (Spanish: **Juegos**), `/games/` and `/es/games/`, is the hub of the committee's games, in the menu under
 **Committee → Games** (between *Bulletin* and *Tracker*; the phone menu and the footer follow), and a **Games** tab
 in the committee pages' row of tabs (Meetings · Events · Documents · Photos · Bulletin · Games · Tracker), which the
-hub shows too. Since round 40 (November 2026). Each game has its own page under it, in both languages — without the
-row of tabs —, and the menu marks *Games* on all of them (search engines read Home › Games › the game):
+hub shows too. Since round 40 (November 2026). Each game has its own page under it, in both languages — since round 43
+with the same row of tabs and, under it, a row with every game (*All games* · Bingo · Word Search …), so from any game
+one tap goes to another game or to any Committee page —, and the menu marks *Games* on all of them (search engines
+read Home › Games › the game). The games' printed sheets have Bingo's 0.4-inch margins, its **Meetings & contact** strip
+(our meetings, how to write to us, the QR code to our site: the settings' own facts, a switch in each game; no strip on an
+answer key), "© <the current year> grapevine.neta65.org" at the right of the small print, and typed instructions on two
+lines at most:
 
 - **Printable games** — made on the page, then printed or saved as a PDF, every sheet different or all the same, the
   sheet's language chosen apart from the page's, Letter or A4: **Bingo** (`/games/bingo/`, the cards
@@ -3638,7 +3676,8 @@ row of tabs —, and the menu marks *Games* on all of them (search engines read 
 - **At the event** — on a phone, a tablet or a laptop at the table, offline once opened: the **Prize Wheel**
   (`/games/prize-wheel/`: 2, 4 or 8 small prizes, ready-made — *Blind date with a Grapevine*, *Candy* … — or your
   own; it prints too) and the **Raffle number picker** (`/games/raffle/`: a free door-prize drawing from the
-  ranges of numbers on the registration badges, never a ticket sale; screen only).
+  ranges of numbers on the registration badges, never a ticket sale; its list of the numbers drawn prints with the
+  browser's own Print).
 - **Tips for games at AA events** (first names only, small prizes, nothing sold, ask the organizers first, saving a
   PDF, the wheel and the raffle without Wi-Fi) and **Questions?** with the committee's e-mail.
 
@@ -3656,10 +3695,12 @@ How to use each game, print, use the wheel and the raffle at a table, and add a 
 For maintainers: `src/pages/games.njk` (the hub) and `games-<slug>.njk` (one a game), `src/_data/games.js`, `src/assets/js/games-core.js` (`window.GVGames`: seeded
 chance, the game code, `letters()`, the paper, the settings link, the fair draw `unbiasedIndex`; the build runs it
 too, `eleventy/game-cores.js`) and `games-ui.js` (`window.GVGamesUI`: storage, copying a link, printing, the live
-region, reduced motion, the screen wake lock, full screen), `src/assets/css/areas/games.css` (`gm-`: the hub and the
-builder frame every new game shares), `src/pages/gvr-bingo-redirect.njk` (the old Bingo address, keeping a link's
-`?query` and `#hash`); tests `tests/test_r40_games_core.py`, `tests/test_r40_games_hub.py` and
-`tests/browser/test_r40_games_hub.py`, and each game's own.
+region, reduced motion, the screen wake lock, full screen, and what every sheet shares: the Meetings & contact strip —
+`eleventy/filters/games.js`, `src/_includes/macros/games.njk` —, "© <year> …", the two-line instructions),
+`src/assets/css/areas/games.css` (`gm-`: the hub and the
+builder frame every new game shares), the shortcode `gamesNav` (`eleventy/filters/committee.js`: the two rows of tabs), `src/pages/gvr-bingo-redirect.njk` (the old Bingo address, keeping a link's
+`?query` and `#hash`); tests `tests/test_r40_games_core.py`, `tests/test_r40_games_hub.py`, `tests/test_r43_games.py`,
+`tests/browser/test_r40_games_hub.py`, `tests/browser/test_r43_games.py`, and each game's own.
 
 ### Documents (Committee › Documents)
 

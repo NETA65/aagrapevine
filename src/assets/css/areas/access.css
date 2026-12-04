@@ -526,6 +526,11 @@ html:root.tts-bar-on {
 /* Committee pages' tabs (Meetings · Events · … · Bulletin) below 360px at 150%: the tab icons go, so
    the current tab's name fits in its pill inside the row that scrolls sideways */
 @media (width < 22.5rem) { :root:where(.gv-prefs)[data-text="150"] .cm-subnav-link > svg { display: none; } }
+/* …and with relaxed spacing at 130 % and 150 % a name longer than the row (the games' "Títulos escondidos", "Rueda de
+   premios") takes two lines inside its tab instead of running out of it — the tab is no taller for it (round 43) */
+@media (width < 30rem) {
+  :root:where(.gv-prefs)[data-spacing="relaxed"]:is([data-text="130"], [data-text="150"]) .cm-subnav-link { flex: none; justify-content: center; white-space: normal; text-align: center; }
+}
 /* Home magazine columns: the name ("Grapevine", "La Viña") and the kicker never break inside a word next
    to the floated cover — a word that doesn't fit beside it moves below it — and the name is at most
    10% of the column's width (.home-mag-head is a size container: home.css) */

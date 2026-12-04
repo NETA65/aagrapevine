@@ -3,16 +3,16 @@
     "en": "Cancelled: {title}, {date}",
     "es": "Cancelado: {title}, {date}"
   },
-  "evcancel.h1": {
-    "en": "Cancelled: {title}",
-    "es": "Cancelado: {title}"
-  },
   "evcancel.banner": {
     "en": "This event has been cancelled. It will not take place.",
     "es": "Este evento se canceló. No se realizará."
   },
   "evcancel.was": {
     "en": "It was planned for {when} at {place}.",
+    "es": "Estaba previsto para el {when} en {place}."
+  },
+  "evcancel.was_city": {
+    "en": "It was planned for {when} in {place}.",
     "es": "Estaba previsto para el {when} en {place}."
   },
   "evcancel.was_online": {
@@ -25,6 +25,10 @@
   },
   "evcancel.was_range": {
     "en": "It was planned from {from} to {to} at {place}.",
+    "es": "Estaba previsto del {from} al {to} en {place}."
+  },
+  "evcancel.was_range_city": {
+    "en": "It was planned from {from} to {to} in {place}.",
     "es": "Estaba previsto del {from} al {to} en {place}."
   },
   "evcancel.was_range_online": {

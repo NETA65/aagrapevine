@@ -43,8 +43,8 @@ from browser.test_site_in_browser import (S, SIDEWAYS, contrast, episode_search,
 
 # ----------------------------------------------------------------------------------------------- chip focus
 # The focused element, when it is inside a row that scrolls sideways: how much of it is clear of the row's fades —
-# a chip row's are as wide as its padding-right (the left one once scrolled: .is-scrolled), the sub-nav's 2.5rem
-# (except at an end: app.js subnavEdges .at-start / .at-end) — and how wide the clear middle is.
+# a chip row's are as wide as its padding-right (the left one once scrolled: .is-scrolled), the sub-nav's 2.5rem, at most a
+# tenth of the row and no more than what is hidden on that side (committee.css) — and how wide the clear middle is.
 IN_ROW = r"""async () => {
   // (two frames later: the row's scroll event has set its fade classes — what the visitor sees)
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -58,10 +58,10 @@ IN_ROW = r"""async () => {
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   let item = el; while (item.parentElement !== row) item = item.parentElement;
   const rr = row.getBoundingClientRect(), er = item.getBoundingClientRect();
-  const fade = nav ? 2.5 * rem : parseFloat(cs.paddingRight);
+  const fade = nav ? Math.min(2.5 * rem, row.clientWidth / 10) : parseFloat(cs.paddingRight);
   let l = rr.left + row.clientLeft, r = l + row.clientWidth;
-  if (nav ? !row.classList.contains('at-start') : row.classList.contains('is-scrolled')) l += fade;
-  if (!nav || !row.classList.contains('at-end')) r -= fade;
+  if (nav) { l += Math.min(fade, row.scrollLeft); r -= Math.min(fade, row.scrollWidth - row.clientWidth - row.scrollLeft); }
+  else { if (row.classList.contains('is-scrolled')) l += fade; r -= fade; }
   r = Math.min(r, document.documentElement.clientWidth);
   const what = (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
   return { what, row: nav ? 'sub-nav' : (row.getAttribute('aria-label') || row.className.split(' ')[0]),
@@ -147,7 +147,7 @@ PARTLY_FADED = r"""(inside) => {
     if (!row.closest(inside) || !row.getClientRects().length || row.scrollWidth <= row.clientWidth + 1
         || getComputedStyle(row).overflowX === 'visible') continue;
     const rr = row.getBoundingClientRect(), nav = row.classList.contains('cm-subnav-scroll');
-    const fade = nav ? 2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize) : parseFloat(getComputedStyle(row).paddingRight);
+    const fade = nav ? Math.min(2.5 * parseFloat(getComputedStyle(document.documentElement).fontSize), row.clientWidth / 10) : parseFloat(getComputedStyle(row).paddingRight);
     const chips = [...row.querySelectorAll('a, button')];
     for (let ci = 0; ci < chips.length; ci++) {
       const r = chips[ci].getBoundingClientRect(), right = Math.min(rr.right, document.documentElement.clientWidth);

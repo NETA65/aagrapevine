@@ -4,17 +4,17 @@
 // the flyers of similar events and the magazines of its month. Worked out at build time from the data alone — the
 // page plan (eleventy/event-pages.js eventPagePlan: which event gets which page), the event's kind (eventKind, the
 // judge's spec §4) and the data the rest of the site shows (db.drive's flyers, db.pdfs' guides, the presentations,
-// the photo albums, the bulletin, the month models) — so an event file, a dated Drive flyer or a recurring_events
+// the photo albums, the month models) — so an event file, a dated Drive flyer or a recurring_events
 // entry added tomorrow gets a full page with every section of its kind at the next build, and nobody writes one.
 // A pure module (not in eleventy/filters/, whose files are plugins whose filters must all be used —
-// test_unused_code), read by the three page templates' pagination `before` (src/pages/event-share-leaf.njk,
-// event-share-date.njk, event-share-series.njk), which hand each page its entry (`share`):
+// test_unused_code), read by the two page templates' pagination `before` (src/pages/event-share-leaf.njk,
+// event-share-series.njk), which hand each page its entry (`share`):
 //
-//   eventPageData(full) → { pages, hubs } — memoized: one answer for the three templates of a build (the same plan,
+//   eventPageData(full) → { pages, hubs } — memoized: one answer for the two templates of a build (the same plan,
 //                         the same data); full: a template's data (db, site, languages, presentations,
 //                         orientation, monthlyKeys).
-//     pages[]  { lang, anchor, path, tier, index, ld, target, hubKey, hubPath, head, ev, kind, m }   (plan.pages)
-//     hubs[]   { lang, key, path, index, target, head, kind, ev (its next date), series, m }        (plan.hubs)
+//     pages[]  { lang, anchor, path, tier, ld, target, hubKey, hubPath, head, ev, kind, m }   (plan.pages)
+//     hubs[]   { lang, key, path, target, head, kind, ev (its next date), series, m }         (plan.hubs)
 //     m        the page's model (below) — plain data: the other events as small copies (mini), never a page of the
 //              plan, so no cycle (Eleventy deep-copies a pagination's items: a cycle would never end)
 //
@@ -22,7 +22,8 @@
 // macros/event-page.njk — every key in src/_i18n/evpage.json, evkind.json):
 //   mode        "event" | "series"
 //   summary     an event that is over: its summary without how to join (else "": the page shows the whole text)
-//   lede        { key ("evpage.lede.*"), when, from, to, place, platform, recurrence, next, hybrid (a platform for
+//   lede        { key ("evpage.lede.*"), when, from, to, place, platform, recurrence, next, cal (since round 43: whose
+//               calendar an outside event is from, "evpage.lede.cal_gv" / "cal_lv", else ""), hybrid (a platform for
 //               "You can also join online …", else ""), held ("evpage.lede.es", "…_past" once it is over: only for
 //               an event the data says is held in Spanish — never a guess that the others are in English; "" too when
 //               its title says its language), org (the organizer's name in the page's language: our committee's
@@ -35,7 +36,8 @@
 //               v (a value) | vKey (a key to translate) | vOnline (a platform: "Online on …"), href, ext (outside),
 //               mail, map (a map link: an upcoming event held at a real address) }]
 //   banners     { past, tentative, partOf ({ title, href }: its series' page) }
-//   crumbs      [{ key | label, href }] — Home › Events › [its series ›] (the page itself last, no link)
+//   crumbs      [{ key | label, href }] — Home › Events › [its series ›] (the page itself last, no link): the visible
+//               breadcrumb, and (since round 43) the site graph's BreadcrumbList too (base.njk ldTrail)
 //   prep        { heading ("evpage.sec.prep", "evpage.sec.more" once it is over), deck ({ id, href (start it:
 //               /orientation/?present=<id>), card (/orientation/#pres-<id>), title, summary, minutes, close } | null),
 //               bingo (bingoHref: the builder filled in — upcoming events only), resources: [{ id, labelKey, label,
@@ -43,15 +45,29 @@
 //               href, ext, icon, links: [{ href, labelKey, label, vars, ext, file (a file of the site — the deadlines'
 //               .ics —: the template gives it its language, `| lurl(lang)`, once the build knows which files it
 //               writes in each language) }] }] }
-//   dates       a series' next dates (its page's list; a date page's too, its own marked) → [mini]
+//   hero        the line under an event's title (since round 43 the title names the day, so this one names the day of the
+//               week and the time, "Wednesday · 7:00 – 8:00 PM CST"; several days: their range) — a series' page: its
+//               rule
+//   dates       a series' next dates (its page's list; a date page's too, its own marked) → [mini]. Since round 43 a
+//               date's page lists the DATES_SHOWN dates around its own (datesAround) — one that is months ahead listed
+//               the series' next six, never itself —: its own list, and links to its neighbours
+//   datesNear   those dates start after the series' next one: the list is "Dates around this one", not "Next dates"
 //   every       a series' page only (since the events list's redesign): EVERY date of it still to come, by year —
-//               { years: [{ year, notes, dates: [{ anchor, label ("Sat, Dec 12"), href (its own page, "" when it has
-//               none), moved (a date the host moved) }] }] } | null (an event's page). A year's notes: what changed
-//               about its dates (event-list.js seriesNotes — a date moved, cancelled, a month the rule skips, through
-//               the last date), so "Not held on Dec 24" is under its year; a year with notes and no date has its own.
+//               { years: [{ year, notes, dates: [{ anchor, label ("Sat, Dec 12"), tail (", 2026 — <the series>": said to
+//               screen readers and search engines, a link's words must make sense alone), href (its own page, "" when
+//               it has none), moved (a date the host moved) }] }] } | null (an event's page). A year's notes: what
+//               changed about its dates (event-list.js seriesNotes — a date moved, cancelled, a month the rule skips,
+//               through the last date), so "Not held on Dec 24" is under its year; a year with notes and no date has
+//               its own.
+//   pastDates   a series' page only (since round 43): its dates that are over and still have a page, newest first →
+//               [{ anchor, label ("Sat, Nov 14, 2026"), tail (" — <the series>", as above), href }] ([] on an event's page)
 //   nextSame    the next event of the same kind (mini) | null
-//   coming      the next events of any kind (mini × ≤ 3)
-//   meeting     the committee's next meeting ({ when }: its day and time — its page is /meetings/#committee-meeting)
+//   coming      the next events of any kind (mini × ≤ 3) — on the page of a series' date still to come (since round 43)
+//               the nearest to ITS day, within AROUND_DAYS of it, "Around this date" (comingNear): the same next three on
+//               each of 25 dates of a series said nothing about any of them
+//   meeting     the committee's next meeting ({ when, start }: its day and time — its page is /meetings/#committee-meeting)
+//               — under "Around this date" the committee meeting of that date's own month ({ when: with its year, href:
+//               that date on the committee's dates page }; none listed, or it is over: null)
 //   pastSame    past events of the same kind (mini × ≤ 3, newest first)
 //   flyers      flyers of similar events (Drive: [{ title, titleLang, view, preview, thumb }] × ≤ 4, never its own)
 //   flyer       a series page's own flyer ({ view, preview, thumb }) | null
@@ -70,8 +86,8 @@
 // (booth.js startPage: only a `bs` value is ever saved).
 import { eventPagePlan, relatedEvents, bingoHref } from "./event-pages.js";
 import {
-  eventOrganizer, isCommitteeOrganizer, eventPlace, driveMatch, photoAlbums, announcementList, flyerLinks,
-  withoutJoinDetails, withoutJoinValues, normalizeEvents, ownPageOf, platformOf,
+  eventOrganizer, isCommitteeOrganizer, eventPlace, driveMatch, photoAlbums, flyerLinks,
+  withoutJoinDetails, withoutJoinValues, normalizeEvents, ownPageOf, platformOf, placeWords, cityAlone, committeeDatesPage,
 } from "./filters/committee.js";
 import { eventTone } from "./filters/event-tone.js";
 import { seriesNotes, heldInSaid } from "./filters/event-list.js";
@@ -88,12 +104,14 @@ const line = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
 // SAYS_LANG) — its lede says it no second time
 const SAYS_LANG = /\((?:in|en) (?:english|spanish|inglés|español)\)/i;
 const FLYERS_SHOWN = 4;
+const DATES_SHOWN = 6;          // a series' dates on one of its dates' pages (as many as its hub's `dates`)
+const AROUND_DAYS = 31;         // "Around this date": the events at most this many days before or after it
 
 /* ------------------------------------------------------------------ */
 /*  The resource catalogue (the judge's spec §4)                       */
 /* ------------------------------------------------------------------ */
 // Each kind's "Get ready" links, by id (eleventy/event-pages.js EVENT_KINDS resources). A resource the data cannot
-// give (no writer's guide among the official documents, no display album, no pinned bulletin post, no official page) is left out.
+// give (no writer's guide among the official documents, no display album, no official page) is left out.
 // Labels: "evpage.res." + id (and + "_t" for its line), a lesson's own title and summary (config/orientation.yml),
 // or a key.
 const LESSON = { omag: "magazines", osubs: "subscriptions", role: "role", littable: "literature-table", stories: "stories" };
@@ -146,7 +164,11 @@ function resource(id, c) {
       const album = c.displays;
       return album ? r(lurl(`/photos/#${album.slug}`, lang)) : null;
     }
-    case "offers": return r(lurl("/shop/#offers", lang));
+    // (the Shop itself: what the stores offer now is at its top, right under its menu — since round 43 never its #offers
+    // section, which is there only while an offer the stores announced runs (config/site.yml store_offers): the link of
+    // every booth's and assembly's page led to no section once the last one was over. The Books of the Month and the
+    // bulk discounts stay, so the row's words stay true, and no page is dated again when an offer starts or ends)
+    case "offers": return r(lurl("/shop/", lang));
     case "mags": {
       const links = mag === "both" ? [] : [sub(lurl(`/shop/#mag-${mag}`, lang), `evpage.res.mag_${mag}`)];
       return r(lurl("/shop/#magazines", lang), { links });
@@ -188,7 +210,10 @@ function resource(id, c) {
     case "read": return r(lurl("/read/", lang));
     case "lvshare": return site.links?.lv_share_story ? r(site.links.lv_share_story) : null;
     case "calfilter": return r(lurl("/events/?kind=calendar", lang));
-    case "bulletin": return c.bulletin ? r(lurl(`/bulletin/#${c.bulletin}`, lang)) : null;
+    // (the page, whose first post is the pinned one — since round 43 never the pinned post's own anchor: these links are
+    // part of a page's sitemap date, and every date of the CityWide booth was dated again, and sent to IndexNow, each
+    // time another post was pinned or one came to its last day)
+    case "bulletin": return r(lurl("/bulletin/", lang));
     default: {
       if (LESSON[id]) {
         // (its title and its own one-line summary — "Set up a table people stop at …" —; a lesson without one: "A
@@ -228,6 +253,23 @@ function whenWords(ev, lang) {
   return lang === "es" ? lowerFirst(s) : s;
 }
 
+// The line under an event's title in the hero: its day of the week and its time (its title has the date: eventPageMeta),
+// or its range of days.
+function heroLine(ev, lang) {
+  if (ev.multiDay) return line(ev.rangeLabel);
+  const tz = ev.allDay ? "UTC" : TZ;
+  const d = ev.allDay ? new Date(`${ev.startYmd}T12:00:00Z`) : new Date(ev.startMs);
+  const day = new Intl.DateTimeFormat(LOCALES[lang] || "en-US", { weekday: "long", timeZone: tz }).format(d);
+  return [day.charAt(0).toUpperCase() + day.slice(1), line(ev.timeLabel)].filter(Boolean).join(" · ");
+}
+
+// A day in a few characters: "Sat, Nov 14, 2026" ("Sáb, 14 de nov de 2026").
+function shortDay(ev, lang) {
+  const d = ev.allDay ? new Date(`${ev.startYmd}T12:00:00Z`) : new Date(ev.startMs);
+  const s = new Intl.DateTimeFormat(LOCALES[lang] || "en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: ev.allDay ? "UTC" : TZ }).format(d);
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 // The first and last day of an event over several days, in full words: { from: "Friday, March 19", to: "Sunday,
 // March 21, 2027" } (the year once, on the last day; on both when they differ) — "from … to …", "del … al …".
 function dayRange(ev, lang) {
@@ -245,8 +287,9 @@ function onlinePlatform(ev) {
   return ev.isOnline ? line(ev.platform) : "";
 }
 
-// Held at a place with a real address (committee.js heldAt's rule: a city, a state or a ZIP code; never one "to be
-// announced", never an outside calendar's online event) → its place's text, else "".
+// Held at a place people can be shown on a map (a city, a state or a ZIP code — committee.js heldAt, for search
+// engines, asks for a street too; never one "to be announced", never an outside calendar's online event) → its place's
+// text, else "".
 function realAddress(ev) {
   if (!ev || ev.locationTba || !ev.location || ev.item?.extra?.scope === "online") return "";
   const p = eventPlace(String(ev.location), ev.item?.extra);
@@ -262,6 +305,7 @@ function orgName(org, site, lang) {
   return line(isCommitteeOrganizer(org, site) ? (lang !== "en" && site[`committee_${lang}`]) || org.name : org.name);
 }
 
+const recordCategory = (ev) => String(ev.category || ev.item?.category || "");
 function lede(ev, kind, site, lang, opt = {}) {
   const org = opt.outside ? null : eventOrganizer(ev, site, lang);
   const ours = isCommitteeOrganizer(org, site);
@@ -275,7 +319,8 @@ function lede(ev, kind, site, lang, opt = {}) {
   // (round 37's fixer: the Area by its name, with its article in Spanish — "Lo organiza el Área 65 del Noreste de
   // Texas" —, as eventOrganizer names it for an assembly; any other organizer as the data writes it)
   const area = !ours && org && org.name && line(org.name) === line((lang !== "en" && site[`area_${lang}`]) || site.area);
-  const base = { when: "", from: "", to: "", place: "", platform: "", recurrence: "", next: "", hybrid: "", held,
+  const cal = !opt.outside ? "" : recordCategory(ev) === "gv-calendar" ? "evpage.lede.cal_gv" : recordCategory(ev) === "lv-calendar" ? "evpage.lede.cal_lv" : "";
+  const base = { cal, when: "", from: "", to: "", place: "", platform: "", recurrence: "", next: "", hybrid: "", held,
     org: orgName(org, site, lang),
     orgKey: ours ? `evpage.lede.org_ours${was}` : area ? `evpage.lede.org_area${was}` : `evpage.lede.org${was}` };
   if (opt.series) {
@@ -290,9 +335,10 @@ function lede(ev, kind, site, lang, opt = {}) {
   const R = range ? "_range" : "";
   if (ev.past) return { ...base, key: `evpage.lede.past${R}`, when, ...(range || {}) };
   const platform = onlinePlatform(ev);
-  const place = ev.locationTba ? "" : line(ev.location);
+  const place = placeWords(ev);
   if (ev.locationTba) return { ...base, key: `evpage.lede.tba${R}`, when, ...(range || {}) };
-  if (place) return { ...base, key: `evpage.lede.place${R}`, when, place, hybrid: platform, ...(range || {}) };
+  // (a city alone: "in El Paso, Texas", never "at" it)
+  if (place) return { ...base, key: `evpage.lede.${cityAlone(place, ev.item?.extra) ? "city" : "place"}${R}`, when, place, hybrid: platform, ...(range || {}) };
   // (a kind that says "online" itself — "an online AA meeting" —: "… on <its day>, on Google Meet", never "online … held
   // online"; over several days: "… held online on Zoom, from <its first day> to <its last>")
   const saysOnline = kind.kind === "online-meeting" || kind.kind === "magazine-workshop";
@@ -308,7 +354,7 @@ function facts(ev, kind, site, lang, opt = {}) {
   const outside = opt.outside;
   out.push({ k: "what", vKey: kind.label });
   out.push({ k: "when", v: line(opt.series ? opt.series.recurrence : ev.multiDay ? ev.rangeLabel : ev.shareWhen) });
-  const where = ev.locationTba ? "" : line(ev.location);
+  const where = placeWords(ev);
   const platform = onlinePlatform(ev);
   if (ev.locationTba) out.push({ k: "where", vKey: "evpage.where_tba" });
   else if (where || ev.isOnline) {
@@ -321,8 +367,9 @@ function facts(ev, kind, site, lang, opt = {}) {
   if (/^\d{1,3}$/.test(district)) out.push({ k: "district", v: district });
   // (round 39) its language only when the data says it (event-list.js heldInSaid: its `language:`, its series' setting,
   // its words, La Viña as its host) — or a Grapevine event's (kind.mag "gv": the English magazine's): never "English"
-  // as a guess for the GV/LV booth (both languages), an Area assembly (often interpreted) or an orientation
-  const held = heldInSaid(ev, site) || (kind.mag === "gv" ? "en" : "");
+  // as a guess for the GV/LV booth (both languages), an Area assembly (often interpreted) or an orientation — nor
+  // (round 43) beside the "ES — Originally in Spanish" of a listing on Grapevine's calendar whose own words are Spanish
+  const held = heldInSaid(ev, site) || (kind.mag === "gv" && ev.item?.lang !== "es" ? "en" : "");
   if (held) out.push({ k: "language", vKey: `evpage.lang_${held}` });
   const org = outside ? null : eventOrganizer(ev, site, lang);
   // (the committee itself: its About page on this site — its Organization's url is the site's own home; anyone else:
@@ -344,8 +391,9 @@ function facts(ev, kind, site, lang, opt = {}) {
 /* ------------------------------------------------------------------ */
 // (opt.same: a series' date among its series' dates — { title, location }: what every date shares is left out, so
 // the list says each date's day and time, and only what differs)
+const placeOf = (ev) => (ev.locationTba ? line(ev.location) : placeWords(ev));
 function mini(ev, href, current = false, same = null) {
-  const title = line(ev.title), location = line(ev.location);
+  const title = line(ev.title), location = placeOf(ev);
   return {
     href, current, title: same && same.title === title ? "" : title, when: line(ev.multiDay ? ev.rangeLabel : ev.shareWhen),
     tile: { ...ev.tile }, location: same && same.location === location ? "" : location, locationTba: !!ev.locationTba,
@@ -411,8 +459,7 @@ function context(full, plan) {
   const site = full.site || {};
   const albums = photoAlbums(db.drive?.items || [], "en").filter((a) => /display/.test(String(a.slug || "")));
   albums.sort((a, b) => String(b.newest || "").localeCompare(String(a.newest || "")));
-  const pinned = announcementList(db.announcements?.items || [], new Date(plan.now)).find((a) => a._pinned);
-  return { full, db, site, plan, now: new Date(plan.now), displays: albums[0] || null, bulletin: pinned ? pinned._anchor : "",
+  return { full, db, site, plan, now: new Date(plan.now), displays: albums[0] || null,
     months: new Map(), meetings: new Map(), decks: Array.isArray(full.presentations?.decks) ? full.presentations.decks : [] };
 }
 
@@ -448,8 +495,45 @@ function nextMeeting(c, lang) {
   return c.meetings.get(lang);
 }
 
+// The committee's meeting of a month ("2028-12": an event's monthKey), while it is to come: { when: its day WITH its year
+// and its time ("Wednesday, December 20, 2028, 7:00 – 8:00 PM CST"), href: that date on the committee's dates page
+// (/events/series/committee-meeting/#ev-committee-2028-12-20) } — or null. For a series' date's "Around this date"
+// (since round 43's review): the NEXT meeting, without its year, on the page of a date of 2028 read as a day of 2028.
+function meetingOfMonth(c, lang, monthKey) {
+  const page = committeeDatesPage(c.db.events?.items, c.site, lang);
+  const ev = page.dates.find((d) => d.monthKey === monthKey);
+  return ev ? { when: whenWords(ev, lang), href: `${page.path}#${ev.anchor}` } : null;
+}
+
 // what a series' dates share (its title, its next date's place): left out of each date's small card
-const sameOf = (h) => ({ title: line(h.series.title), location: line(h.next.location) });
+const sameOf = (h) => ({ title: line(h.series.title), location: placeOf(h.next) });
+
+// The dates a series' date page lists: at most DATES_SHOWN of its series' dates still to come, around its own — one or
+// two before it, the rest after, always its own among them —, or the series' next ones for a date that is over →
+// { dates, pages, near (they start after the next one) }.
+function datesAround(hub, ev) {
+  const i = ev.past ? -1 : hub.allDates.findIndex((d) => d.anchor === ev.anchor);
+  const from = Math.max(0, Math.min(i - 2, hub.allDates.length - DATES_SHOWN));
+  return { dates: hub.allDates.slice(from, from + DATES_SHOWN), pages: hub.allPages.slice(from, from + DATES_SHOWN), near: from > 0 };
+}
+
+// The (at most) n events still to come nearest to an event's own day, within AROUND_DAYS of it (of any kind; never itself
+// or a date of its own series; of another series the date nearest to it), in date order. Fewer, or none, when nothing is
+// near: without the limit the one event of the last year's list was "around" every date of the year after it.
+function comingNear(c, p, n) {
+  const near = (x) => Math.abs(x.ev.startMs - p.ev.startMs);
+  const pool = c.plan.pages.filter((x) => x.lang === p.lang && !x.ev.past && x.anchor !== p.anchor && x.hubKey !== p.hubKey
+    && near(x) <= AROUND_DAYS * 864e5)
+    .sort((a, b) => near(a) - near(b) || a.ev.startMs - b.ev.startMs || a.anchor.localeCompare(b.anchor));
+  const out = [], seen = new Set();
+  for (const x of pool) {
+    if (out.length >= n) break;
+    if (x.hubKey && seen.has(x.hubKey)) continue;
+    if (x.hubKey) seen.add(x.hubKey);
+    out.push(x);
+  }
+  return out.sort((a, b) => a.ev.startMs - b.ev.startMs || a.anchor.localeCompare(b.anchor));
+}
 
 function eventModel(c, p) {
   const lang = p.lang, ev = p.ev, kind = p.kind, site = c.site;
@@ -458,13 +542,17 @@ function eventModel(c, p) {
   const hub = p.hubPath ? c.plan.byPath[p.hubPath] : null;
   const series = hub ? { title: line(hub.series.title), href: hub.path } : null;
   const recurrence = hub ? hub.series.recurrence : ev.recurrence;
-  const dates = hub ? hub.dates.map((d, i) => mini(d, hub.datePages[i] ? hub.datePages[i].path : p.target, d.anchor === ev.anchor,
+  const near = hub ? datesAround(hub, ev) : null;
+  const dates = near ? near.dates.map((d, i) => mini(d, near.pages[i] ? near.pages[i].path : hub.path, d.anchor === ev.anchor,
     sameOf(hub))) : [];
   const nextSame = relatedEvents(c.plan, p, { sameKind: true, n: 1, site })[0] || null;
-  const coming = relatedEvents(c.plan, p, { n: 4, site }).filter((x) => !nextSame || x.anchor !== nextSame.anchor).slice(0, 3);
+  const around = !!hub && !ev.past;
+  const coming = around ? comingNear(c, p, 3)
+    : relatedEvents(c.plan, p, { n: 4, site }).filter((x) => !nextSame || x.anchor !== nextSame.anchor).slice(0, 3);
   const pastSame = relatedEvents(c.plan, p, { sameKind: true, past: true, n: 3, site });
   return {
     mode: "event",
+    hero: heroLine(ev, lang),
     // once it is over: its summary without how to join (withoutJoinDetails: the sentences that say it; withoutJoinValues:
     // those that give its own meeting ID or link bare) — never its body, which the page then leaves out
     summary: ev.past ? withoutJoinValues(withoutJoinDetails(ev.summary), [ev.meetingId, ev.online]).trim() : "",
@@ -475,10 +563,13 @@ function eventModel(c, p) {
     prep: { heading: ev.past ? "evpage.sec.more" : "evpage.sec.prep", deck: ev.past ? null : deckOf(c, kind, lang),
       bingo: bingoHref(ev, kind, lang), resources: resources(cl) },
     dates,
+    datesNear: !!near && near.near,
     every: null,
+    pastDates: [],
     nextSame: nextSame ? miniOf(nextSame) : null,
     coming: coming.map(miniOf),
-    meeting: nextMeeting(c, lang),
+    comingNear: around,
+    meeting: around ? meetingOfMonth(c, lang, ev.monthKey) : nextMeeting(c, lang),
     pastSame: pastSame.map(miniOf),
     flyers: similarFlyers(cl, ev.flyer ? ev.flyer.view : ""),
     flyer: null,
@@ -501,7 +592,8 @@ function everyDate(c, h) {
     return byYear.get(y);
   };
   dates.forEach((d, i) => {
-    yearOf(d.startYmd).dates.push({ anchor: d.anchor, label: `${d.tile.wd}, ${d.shortLabel}`, href: pages[i] ? pages[i].path : "", moved: !!d.seriesOf });
+    yearOf(d.startYmd).dates.push({ anchor: d.anchor, label: `${d.tile.wd}, ${d.shortLabel}`,
+      tail: `, ${d.startYmd.slice(0, 4)} — ${line(h.series.title)}`, href: pages[i] ? pages[i].path : "", moved: !!d.seriesOf });
   });
   const cancelled = c.notices.filter((p) => p.lang === h.lang && String(p.ev.seriesOf || (p.ev.recurring ? p.ev.series : "")) === h.key);
   const notes = seriesNotes({ dates, rule: h.series.rule, skip: h.series.rule?.skip || [], lang: h.lang,
@@ -523,15 +615,20 @@ function hubModel(c, h) {
   const flyer = next.flyer || null;
   return {
     mode: "series",
+    hero: line(s.recurrence),
     lede: lede(next, kind, site, lang, { series: s }),
     facts: facts(next, kind, site, lang, { series: s, contact: s.contact, noMap: false }),
     banners: { past: false, tentative: false, partOf: null },
     crumbs: crumbs(lang, null),
     prep: { heading: "evpage.sec.prep", deck: deckOf(c, kind, lang), bingo: bingoHref(next, kind, lang), resources: resources(cl) },
     dates: h.dates.map((d, i) => mini(d, h.datePages[i] ? h.datePages[i].path : h.target, false, sameOf(h))),
+    datesNear: false,
     every: everyDate(c, h),
+    pastDates: h.pastDates.map((d, i) => ({ anchor: d.anchor, label: shortDay(d, lang), tail: ` — ${line(s.title)}`, href: h.pastPages[i] ? h.pastPages[i].path : "" }))
+      .filter((d) => d.href),
     nextSame: null,
     coming: coming.map(miniOf),
+    comingNear: false,
     meeting: nextMeeting(c, lang),
     pastSame: [],
     flyers: similarFlyers(cl, flyer ? flyer.view : ""),
@@ -553,23 +650,23 @@ const memo = new WeakMap();          // plan → [{ keys, data }]
 /**
  * Every event page's and series page's entry, with its model (see the top of this file) → { pages, hubs }. One
  * answer per build: the plan is memoized (eventPagePlan), and so is this for that plan and the same data (db's
- * drive, pdfs, announcements, articles and audio_project, the presentations, the GVR / RLV 101 lessons).
+ * drive, pdfs, articles and audio_project, the presentations, the GVR / RLV 101 lessons).
  */
 export function eventPageData(full) {
   const f = full || {};
   const db = f.db || {};
   const plan = eventPagePlan(db.events?.items, f.site, f.languages, { cancelled: db.events?.cancelled });
-  const keys = [db.drive, db.pdfs, db.announcements, db.articles, db.audio_project, f.presentations, f.orientation, f.carry];
+  const keys = [db.drive, db.pdfs, db.articles, db.audio_project, f.presentations, f.orientation, f.carry];
   const list = memo.get(plan) || [];
   const hit = list.find((m) => m.keys.every((k, i) => k === keys[i]));
   if (hit) return hit.data;
   const c = context(f, plan);
   const pages = plan.pages.map((p) => ({
-    lang: p.lang, anchor: p.anchor, path: p.path, tier: p.tier, index: p.index, ld: p.ld, target: p.target,
+    lang: p.lang, anchor: p.anchor, path: p.path, tier: p.tier, ld: p.ld, target: p.target,
     hubKey: p.hubKey, hubPath: p.hubPath, head: { ...p.head }, ev: p.ev, kind: p.kind, m: eventModel(c, p),
   }));
   const hubs = plan.hubs.map((h) => ({
-    lang: h.lang, key: h.key, path: h.path, index: h.index, target: h.target, head: { ...h.head }, kind: h.kind,
+    lang: h.lang, key: h.key, path: h.path, target: h.target, head: { ...h.head }, kind: h.kind,
     ev: h.next, series: leanSeries(h.series), m: hubModel(c, h),
   }));
   const data = { pages, hubs };

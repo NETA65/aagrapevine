@@ -13,9 +13,10 @@ fixed build moment (site.built 2099-01-10 18:00 UTC):
   * The table (EVENT_KINDS): every kind has its label and phrase in both languages (src/_i18n/evkind.json), "Who can
     come" for exactly the workshops and the GVR/RLV orientation, a bingo occasion the builder knows, flyer patterns
     that match the right flyers; frozen.
-  * The tiers (eventPageTier): leaf, page, date, cancelled, none — as the judge's spec §3 table says.
-  * The plan (eventPagePlan): every event /events/ lists has a page in both languages (paired: indexable or with its
-    Event only when it is so in each), never a committee meeting, a cancelled event or an anchor twice; its path,
+  * The tiers (eventPageTier): leaf, page, past, cancelled, none — since round 43 (every page indexable: no tier "date"
+    any more) a leaf is any event still to come at a real street address in both languages, a series' date too.
+  * The plan (eventPagePlan): every event /events/ lists has a page in both languages (paired: none when one language's
+    list lacks it, its Event only when it has one in each), never a committee meeting, a cancelled event or an anchor twice; its path,
     target and hub; titles unique in each language (" — <city>", " — <time>"), descriptions ≤ 160 characters;
     worked out once per build. The series' pages: only for an enabled config entry with a key fit for an address and
     a date still to come in the data — 6 dates in date order (the rule's and the ones the host moved: a skipped
@@ -188,7 +189,7 @@ EVENTS = [
          at(date(2099, 8, 7), "12:00"), tags=["workshop", "grapevine"], **PLANO),
     item("2099-08-14-lv-open-house", "La Viña Open House", at(date(2099, 8, 14), "10:00"), at(date(2099, 8, 14), "12:00"),
          host="lv", **PLANO),
-    # an event that is over: a page all the same (noindex)
+    # an event that is over: a page all the same
     item("2098-12-05-old-workshop", "Old Writing Workshop", at(date(2098, 12, 5), "10:00"), at(date(2098, 12, 5), "12:00"),
          **TYLER),
     # cancelled, in the items themselves: no ordinary page
@@ -308,7 +309,7 @@ const K = await imp("eleventy/filters/committee.js");
 const vm = await import("node:vm");
 const site = input.site, langs = ["en", "es"];
 const now = new Date(site.built);
-const sum = (p) => ({ lang: p.lang, anchor: p.anchor, path: p.path, tier: p.tier, index: p.index, ld: p.ld,
+const sum = (p) => ({ lang: p.lang, anchor: p.anchor, path: p.path, tier: p.tier, ld: p.ld,
   kind: p.kind.kind, source: p.kind.source, mag: p.kind.mag, spanish: p.kind.spanish, outside: p.kind.outside,
   series: p.kind.series, hubKey: p.hubKey, hubPath: p.hubPath, target: p.target, titleSuffix: p.titleSuffix,
   head: p.head, title: p.ev.title, past: p.ev.past });
@@ -317,7 +318,7 @@ const r = {};
 r.pages = plan.pages.map(sum);
 r.hubs = plan.hubs.map((h) => ({ lang: h.lang, key: h.key, path: h.path, kind: h.kind.kind, source: h.kind.source,
   next: h.next.anchor, dates: h.dates.map((d) => d.anchor), datePages: h.datePages.map((p) => (p ? p.path : null)),
-  target: h.target, index: h.index, head: h.head, recurrenceDay: h.series.recurrenceDay, title: h.series.title }));
+  target: h.target, head: h.head, recurrenceDay: h.series.recurrenceDay, title: h.series.title }));
 r.hubKeys = plan.hubKeys;
 r.cancelledAnchors = plan.cancelledAnchors;
 r.byAnchorKeys = Object.keys(plan.byAnchor).sort();
@@ -639,12 +640,16 @@ class TheTiers(Spine):
         t = r["tiers"]
         for a in ("2099-02-07-test-writing", "2099-02-14-test-recording", "2099-04-18-test-town-hall", "2099-05-01-test-gsr"):
             self.assertEqual(t[a], "leaf", a)                     # tentative too
-        for a in ("2099-03-13-gvr-orientation", "2099-03-19-test-assembly", "2099-04-11-test-acm-tba"):
-            self.assertEqual(t[a], "page", a)                     # online only, a page elsewhere, a place to be announced
+        # (since round 43) a date of a series at a real address, and an event with a page of its own elsewhere, too
+        for a in ("2099-03-19-test-assembly", f"ev-recurring-citywide-dallas-{cw1}"):
+            self.assertEqual(t[a], "leaf", a)
+        # online only (a series' moved date too), a place to be announced
+        for a in ("2099-03-13-gvr-orientation", "2099-04-11-test-acm-tba", "ev-flyer-lvflyer1234567"):
+            self.assertEqual(t[a], "page", a)
         self.assertEqual(t["2099-07-10-en-only-place"], "page", "a real address in English only (eventLeaf reads both)")
-        for a in (f"ev-recurring-citywide-dallas-{cw1}", "ev-flyer-lvflyer1234567", "ev-gvcal-abcdef123456",
-                  "2098-12-05-old-workshop", f"ev-recurring-citywide-dallas-{cw0}"):
-            self.assertEqual(t[a], "date", a)                     # a series date, a moved date, outside, over
+        for a in ("2098-12-05-old-workshop", f"ev-recurring-citywide-dallas-{cw0}"):
+            self.assertEqual(t[a], "past", a)                     # over: a series' date too
+        self.assertEqual(t["ev-gvcal-abcdef123456"], "leaf", "from the magazines' own calendar: at a street address, a leaf too")
         self.assertEqual(t["2099-08-14-lv-open-house"], "leaf", "La Viña's own event we share: ours to describe")
         self.assertEqual(t["2099-02-21-cancelled-workshop"], "cancelled")
         self.assertEqual(t["cancelled:2099-02-28-moved-out"], "cancelled")
@@ -652,9 +657,10 @@ class TheTiers(Spine):
         self.assertEqual(r["committeeTier"], "none")
         self.assertEqual(r["tierBadAnchor"], "none")
         self.assertEqual(r["tierNull"], "none")
-        self.assertEqual(r["tiersTable"]["leaf"], {"index": True, "ld": True})
-        self.assertEqual(r["tiersTable"]["page"], {"index": True, "ld": False})
-        self.assertEqual(r["tiersTable"]["date"], {"index": False, "ld": False})
+        # (since round 43 every page is indexable: a tier only says whether the page carries its Event)
+        self.assertEqual({k: v for k, v in r["tiersTable"].items()},
+                         {"leaf": {"ld": True}, "page": {"ld": False}, "past": {"ld": False}, "cancelled": {"ld": False},
+                          "none": {"ld": False}})
 
 
 class ThePlan(Spine):
@@ -664,17 +670,17 @@ class ThePlan(Spine):
         for p in en:
             with self.subTest(anchor=p["anchor"]):
                 twin = self.page("es", p["anchor"])
-                self.assertEqual((twin["tier"], twin["index"], twin["ld"]), (p["tier"], p["index"], p["ld"]))
+                self.assertEqual((twin["tier"], twin["ld"]), (p["tier"], p["ld"]))
                 self.assertEqual(p["path"], f"/events/{p['anchor']}/")
                 self.assertEqual(twin["path"], f"/es/events/{p['anchor']}/")
-                self.assertEqual(p["index"], p["tier"] in ("leaf", "page"))
                 self.assertEqual(p["ld"], p["tier"] == "leaf")
-        # an address in English only: indexable in both, its Event in neither
+        # an address in English only: a page in both, its Event in neither
         self.assertEqual([(p["tier"], p["ld"]) for p in (self.page("en", "2099-07-10-en-only-place"), self.page("es", "2099-07-10-en-only-place"))],
                          [("page", False), ("page", False)])
         self.assertEqual(self.page("en", "2099-02-07-test-writing")["tier"], "leaf")
-        self.assertEqual(self.page("en", "2098-12-05-old-workshop")["tier"], "date")
-        self.assertEqual(self.page("en", f"ev-recurring-citywide-dallas-{cw0}")["tier"], "date")
+        self.assertEqual(self.page("en", "2098-12-05-old-workshop")["tier"], "past")
+        self.assertEqual(self.page("en", f"ev-recurring-citywide-dallas-{cw0}")["tier"], "past")
+        self.assertEqual(self.page("en", f"ev-recurring-citywide-dallas-{cw1}")["tier"], "leaf")
 
     def test_what_gets_no_page(self):
         r = self.run_spine()
@@ -720,10 +726,15 @@ class ThePlan(Spine):
                     self.assertNotIn(" · ", h["title"])
                     self.assertLessEqual(len(h["description"]), 160)
                     self.assertTrue(h["description"])
-                    # (round 37's fixer) never "NETA 65" twice; after a long title the site's name alone
-                    events = "Events" if lang == "en" else "Eventos"
-                    tail = events if re.search(r"\bNETA\s*65\b", h["title"]) else "NETA 65" if len(h["title"]) > 60 else f"{events} — NETA 65"
+                    # (round 37's fixer) never "NETA 65" twice; after a long title "AA events" alone (round 43: the tail says AA)
+                    events = "AA events" if lang == "en" else "Eventos de AA"
+                    tail = events if re.search(r"\bNETA\s*65\b", h["title"]) or len(h["title"]) > 60 else f"{events} — NETA 65"
                     self.assertEqual(h["titleTail"], tail)
+                    # (round 43) the tab's own name: a long title's month in short; a series' page has none
+                    if len(h["title"]) <= 60:
+                        self.assertIn(h.get("headTitle"), (None, h["title"]))
+                    elif "headTitle" in h:
+                        self.assertLessEqual(len(h["headTitle"]), len(h["title"]))
                     for secret in ("abc-defg-hij", "123 4567 8901", "zoom.us", "meet.google.com"):
                         self.assertNotIn(secret, h["description"])
         a, b, c = (self.page("en", f"2099-06-05-twin-{x}") for x in "abc")
@@ -737,11 +748,11 @@ class ThePlan(Spine):
 
     def test_the_year_and_the_name_once(self):
         t = json.loads(re.sub(r"[   ]", " ", json.dumps(self.run_spine()["titles"], ensure_ascii=False)))
-        self.assertEqual((t["yearEn"]["title"], t["yearEn"]["titleTail"]), ("NETA 65 Spring Assembly 2099, March 19 – 21", "Events"))
-        self.assertEqual((t["yearEs"]["title"], t["yearEs"]["titleTail"]), ("Asamblea de Primavera 2099, 19–21 de marzo", "Eventos — NETA 65"))
+        self.assertEqual((t["yearEn"]["title"], t["yearEn"]["titleTail"]), ("NETA 65 Spring Assembly 2099, March 19 – 21", "AA events"))
+        self.assertEqual((t["yearEs"]["title"], t["yearEs"]["titleTail"]), ("Asamblea de Primavera 2099, 19–21 de marzo", "Eventos de AA — NETA 65"))
         self.assertEqual(t["otherYear"], "Spring Assembly 2098 follow-up, March 19 – 21, 2099", "another year in the title: the day's year stays")
         self.assertEqual(t["noYear"], "Test Spring Assembly, March 19 – 21, 2099")
-        self.assertEqual(t["tails"], ["Events — NETA 65", "Eventos — NETA 65", "NETA 65", "Eventos"])
+        self.assertEqual(t["tails"], ["AA events — NETA 65", "Eventos de AA — NETA 65", "AA events", "Eventos de AA"])
 
     def test_worked_out_once(self):
         self.assertEqual(self.run_spine()["memo"], [True, False, False, False])
@@ -762,7 +773,7 @@ class TheSeriesPages(Spine):
         r = self.run_spine()
         hubs = {(h["lang"], h["key"]): h for h in r["hubs"]}
         cw = hubs[("en", "citywide-dallas")]
-        self.assertEqual((cw["path"], cw["target"], cw["index"], cw["kind"]), ("/events/series/citywide-dallas/", "/events/", True, "booth"))
+        self.assertEqual((cw["path"], cw["target"], cw["kind"]), ("/events/series/citywide-dallas/", "/events/", "booth"))
         self.assertEqual(hubs[("es", "citywide-dallas")]["path"], "/es/events/series/citywide-dallas/")
         self.assertEqual(hubs[("es", "citywide-dallas")]["target"], "/es/events/")
         self.assertEqual(len(cw["dates"]), 6)
@@ -810,7 +821,7 @@ class TheSeriesPages(Spine):
                                                        f"{pre}/events/{lv_key}{lvw1}/", f"{pre}/events/ev-flyer-lvflyerfeb7654/"])
                 self.assertEqual(lv["datePages"][3:], [None] * 3)
                 moved = self.page(lang, "ev-flyer-lvflyerfeb7654")
-                self.assertEqual((moved["tier"], moved["hubPath"]), ("date", f"{pre}/events/series/lv-monthly-workshop/"))
+                self.assertEqual((moved["tier"], moved["hubPath"]), ("page", f"{pre}/events/series/lv-monthly-workshop/"))
         self.assertIn("Online on Zoom", hubs[("en", "lv-monthly-workshop")]["head"]["description"],
                       "the moved date's room: the series' own")
 

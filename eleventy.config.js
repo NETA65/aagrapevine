@@ -169,6 +169,27 @@ export function translateKey(key, lang = "en", vars) {
   return interpolate(s, vars);
 }
 
+/** The name of an ordinary page in its browser tab, in search results and on its share card (since round 43): the words
+    of "headtitle.<its titleKey>" (src/_i18n/headtitle.json — "Watch AA Grapevine & La Viña videos"), else the page's
+    short name itself (its titleKey: "Accessibility"). The menu, the breadcrumb and the page's own heading keep their
+    short words ("Watch"): alone in a list of results they say nothing. A forwarding page takes the same words for the
+    page it leads to (partials/redirect-head.njk). */
+export function headTitleOf(titleKey, lang = "en") {
+  if (!I18N) I18N = loadI18n();
+  const entry = I18N[`headtitle.${titleKey}`];
+  return (entry && (entry[lang] ?? entry.en)) || translateKey(titleKey, lang);
+}
+
+/** A page's whole tab title: its name, " · " and what follows it — the page's own `tail` (an event's, a session's), else
+    the site's name ("Grapevine / La Viña — NETA 65"), and only "NETA 65" after a name that already says both magazines
+    (never the same words twice: a search result shows about 60 characters). One " · " in every title, after the name:
+    the offline page's stand-in and the list of saved pages read it (offline.njk, pwa.js). */
+export function tabTitle(name, site, lang = "en", tail = "") {
+  const own = String(name ?? "");
+  const siteTitle = (lang !== "en" && site?.[`title_${lang}`]) || site?.title || "";
+  return `${own} · ${tail || (/grapevine/i.test(own) && /la vi[ñn]a/i.test(own) ? "NETA 65" : `${siteTitle} — NETA 65`)}`;
+}
+
 // An item's text in a language: its translation (i18n[lang]), else the field written for that language
 // (title_es), else the item's own words — its language's entry (i18n[item.lang]) or the field as published
 // (extra.<field>, else <field>) — and English only when the item has no words of its own (a Spanish story
@@ -328,12 +349,13 @@ export function langLink(links, key, lang) {
 // and YouTube's video pictures, which have none.
 const SHARE_PICTURE = /\.(?:png|jpe?g|gif|webp)$/i;
 const SHARE_PICTURE_HOST = /^(?:lh\d\.googleusercontent\.com|i\d?\.ytimg\.com)$/i;
-// …and its type (og:image:type), known from the file name only: Google's and YouTube's addresses without one say none.
+// …and its type (og:image:type), known from the file name — or from the "-rj" of a Google picture asked for as a JPEG
+// (an event's flyer: committee.js eventSharePicture); Google's and YouTube's other addresses without one say none.
 const SHARE_PICTURE_TYPE = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp" };
 
 /** A page's share picture (its `ogImage`: an address, or { src, width, height, alt }) → { url (absolute),
     width, height, alt, type } — width and height only when both are known (0 otherwise), alt "" when not given,
-    type (image/png …) "" when the address has no picture's file name —, or null when there is none or it is not a
+    type (image/png …) "" when the address does not say it —, or null when there is none or it is not a
     picture the previews show (the page then keeps the committee's card). */
 export function shareImage(img, site) {
   const o = img && typeof img === "object" ? img : { src: img };
@@ -346,7 +368,17 @@ export function shareImage(img, site) {
   const w = Math.round(Number(o.width)) || 0, h = Math.round(Number(o.height)) || 0;
   const ext = SHARE_PICTURE.test(parsed.pathname) ? parsed.pathname.slice(parsed.pathname.lastIndexOf(".") + 1).toLowerCase() : "";
   return { url: abs, width: w > 0 && h > 0 ? w : 0, height: w > 0 && h > 0 ? h : 0, alt: String(o.alt ?? "").replace(/\s+/g, " ").trim(),
-           type: SHARE_PICTURE_TYPE[ext] || "" };
+           type: SHARE_PICTURE_TYPE[ext] || (/^lh\d\.googleusercontent\.com$/i.test(parsed.hostname) && /=[\w-]*-rj$/.test(parsed.pathname) ? "image/jpeg" : "") };
+}
+
+/** The committee's share card in a language (1200 × 630): what a page without a picture of its own gives the link
+    previews, and an Event of the committee's own without a flyer (committee.js eventLd). The ONE place its address is
+    written (since round 43). ?v=3: the card shows the site's address — a new ?v when the picture changes makes the apps
+    that keep an old copy of a preview (WhatsApp, Facebook, Slack…) fetch the new one (3 since round 35: the cards say
+    grapevine.neta65.org, the address since November 12, 2026, no longer neta65.github.io/aagrapevine). */
+export function shareCard(site, lang) {
+  return { url: siteUrl(lang === "es" ? "/assets/img/og-default-es.png?v=3" : "/assets/img/og-default.png?v=3", site), width: 1200, height: 630,
+           alt: `${(lang !== "en" && site?.[`title_${lang}`]) || site?.title || ""} — ${translateKey("site.tagline", lang)}`, type: "image/png" };
 }
 
 /* ------------------------------------------------------------------ */
@@ -714,6 +746,10 @@ export default function (eleventyConfig) {
 
   /* ---------- i18n filters ---------- */
   eleventyConfig.addFilter("t", (key, lang, vars) => translateKey(key, lang, vars));
+  // {{ titleKey | headTitleOf(lang) }}, {{ name | tabTitle(site, lang, tail) }}: a page's name in its tab title and the
+  // whole title (base.njk, partials/redirect-head.njk)
+  eleventyConfig.addFilter("headTitleOf", headTitleOf);
+  eleventyConfig.addFilter("tabTitle", tabTitle);
   eleventyConfig.addFilter("tx", (item, field, lang) => pickLang(item, field, lang));
   eleventyConfig.addFilter("machineFor", (item, lang) => !!(item && item.machine && item.machine.includes(lang)));
   // {{ "/events/" | lurl(lang) }}: our page (or file) in the page's language — langPath above. It learns which files
@@ -722,8 +758,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("lurl", langPath);
   // {{ site.links | langLink("carry_the_message", lang) }}: a config link in the page's language (its Spanish twin on /es/)
   eleventyConfig.addFilter("langLink", langLink);
+  // The page's address in the other language (the header's and the phone menu's switch, the language banner, hreflang).
+  // The 404 page's twin is the other language's HOME page (since round 43): GitHub Pages answers a missing address with
+  // /404.html, but /es/404.html itself answers 200 — a link to it would have search engines read "Page not found" as a
+  // page (a "soft 404"), and it helps nobody who is lost.
   eleventyConfig.addFilter("altLangUrl", (url, lang) => {
     const u = url || "/";
+    if (/^\/(?:es\/)?404\.html$/.test(u)) return lang === "es" ? "/" : "/es/";
     if (lang === "es") return u.replace(/^\/es(\/|$)/, "/") || "/";
     return "/es" + (u.startsWith("/") ? u : "/" + u);
   });
@@ -805,8 +846,11 @@ export default function (eleventyConfig) {
   });
   // Absolute URL on the public site (feeds, QR codes, share pictures): {{ "/es/documents/" | siteUrl(site) }} — siteUrl above
   eleventyConfig.addFilter("siteUrl", siteUrl);
-  // A page's share picture (base.njk og:image / twitter:image): {{ ogImage | shareImage(site) }} — shareImage above
+  // A page's share picture (og:image / twitter:image — base.njk, partials/redirect-head.njk, written by
+  // partials/share-tags.njk): {{ ogImage | shareImage(site) }} — shareImage above
   eleventyConfig.addFilter("shareImage", shareImage);
+  // …and the committee's card, for a page without one: {{ site | shareCard(lang) }} — shareCard above
+  eleventyConfig.addFilter("shareCard", shareCard);
   // Data-driven href/src: {{ item.extra.website | extUrl }} → "" when the value is not a safe link.
   eleventyConfig.addFilter("extUrl", safeUrl);
   eleventyConfig.addFilter("hostname", (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } });

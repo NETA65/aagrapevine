@@ -74,9 +74,17 @@ Without JavaScript the page shows a **sample sheet** (Medium, the page's languag
 **3 · On each sheet**
 - **Title** — empty: "Grapevine Word Search" / "Sopa de letras de La Viña".
 - **Instructions** — empty: the ones that go with the difficulty ("Words can go in any direction, even backwards, and
-  can share letters as they cross over each other.").
-- **A line for a name**, **the grapes drawing**, and **the line "Find more at aagrapevine.org and aalavina.org"** —
-  each on or off. Every sheet says "Puzzle 1 of 10 · Code K7Q2 · grapevine.neta65.org" at the bottom.
+  can share letters as they cross over each other."). Your own: as much as you like in the box, **two lines on the
+  sheet** (a little smaller when that helps; what still does not fit is left out after a whole word, with "…", and the
+  line under the box says which words). One line break of yours is kept.
+- **A line for a name**, **the grapes drawing** and **Meetings & contact** — each on or off. Meetings & contact is the
+  strip Bingo's cards have (our meetings, how to write to us, the QR code to our site; the site's own facts, nothing to
+  type — [games.md](games.md#4-printing-and-saving-as-pdf)): across the page over the small print; on a landscape page
+  with the list beside the grid it goes under the grid or under the list, whichever leaves the grid bigger (under the
+  list, in a column as wide as the grid leaves it, in bigger letters where there is room). On a page
+  too full for it, it takes a smaller size before any word is left out.
+- Every sheet says "Puzzle 1 of 10 · Code K7Q2" at the bottom left and "© 2026 grapevine.neta65.org" at the right (the
+  current year). (Until round 43 there was a line "Find more at …", with a switch; an old link that has it still works.)
 
 **4 · Sheets and paper**
 - **How many sheets** (1–100), **Every sheet different** or **All the same**.
@@ -120,8 +128,10 @@ only sometimes mean a drink or a drug, like *pot* or *coke*, are not on the list
   the sheets ready… 20 of 100" shows while a big run is made. The browser's own Print (Ctrl+P) gives the same pages.
 - The line above the preview says how many pages ("13 pages on Letter paper": 10 puzzles and 3 pages of keys).
 - **Every sheet fits its page**: the builder puts the list under the grid in columns, or beside it on a wide page,
-  in the biggest size that still leaves the grid big — nothing on paper is smaller than 7 points. When a page would
-  be too full (40 long clues on a 25 × 25 landscape grid), its last words are left out, and the note says so.
+  in the biggest size that still leaves the grid big — or a size or two smaller, when that lets the list go beside the
+  grid (or Meetings & contact under the list) and the grid comes out a fifth bigger or more. Nothing on paper is
+  smaller than 7 points. When a page would be too full (40 long clues on a 25 × 25 landscape grid), its last words are
+  left out, and the note says so.
 - The answer key draws a rounded outline around each word (it reads in black and white too).
 - More on printing and PDFs: [games.md](games.md#4-printing-and-saving-as-pdf).
 
@@ -167,7 +177,7 @@ with a single small theme comes out with fewer words — the builder says how ma
 | "Only 21 words for 22 on this sheet" | Two words of the list are one inside the other (VID and VIDAS): a sheet never hides both. Turn on more themes or choose fewer words. |
 | "No words for a puzzle yet" instead of the sheet | Every theme is off, no word fits these settings, or "Only my words" is on with none typed: turn on themes or type your words. Nothing prints until there are words. |
 | A word of yours is missing | The note under "Your own words" says why: too short (under 3 letters), too long for the grid, or typed twice. A word inside another one (ART in HEART) is named above the preview's sheet. |
-| "3 words left out on this sheet: no room for their lines in the list" | Many long clues for one page (often your own): choose fewer words, shorter clues, a smaller grid, or the words instead of clues. Landscape does not help: its page is shorter. |
+| "3 words left out on this sheet: no room for their lines in the list" | Many long clues for one page (often your own): choose fewer words, shorter clues, a smaller grid, the words instead of clues, or switch off **Meetings & contact**. Landscape does not help: its page is shorter. |
 | "A lot for one page: the grid prints small" | Close to the limit: choose fewer words, a shorter list or a smaller grid. |
 | The sheets differ from a colleague's | Not the same code or settings: send them **Copy a link to these settings** instead. |
 | "The game couldn't start" | Part of the page did not load: reload it with a better connection. |
@@ -184,4 +194,4 @@ with a single small theme comes out with fewer words — the builder says how ma
 | The look | `src/assets/css/areas/word-search.css` (`wds-*`) on `areas/games.css` (`gm-*`), through `/assets/css/word-search.css` |
 | The words of the page and the sheets | `src/_i18n/word-search.json` (`wordsearch.*`), `src/_i18n/games.json` |
 | The CSV's reader and checker, the no-JS sample | `eleventy/filters/word-search.js`, `src/_data/wordsearch.js` |
-| Tests | `tests/test_r40_word_search.py` (the core in Node, the built page), `tests/test_word_search_csv.py` (the CSV's checker and the real file), `tests/browser/test_r40_word_search.py` (the builder in a browser) |
+| Tests | `tests/test_r40_word_search.py` (the core in Node, the built page), `tests/test_word_search_csv.py` (the CSV's checker and the real file), `tests/browser/test_r40_word_search.py` (the builder in a browser); the strip, "© …" and the two-line instructions: `tests/test_r43_games.py`, `tests/browser/test_r43_games.py` (Word Search is their game) |

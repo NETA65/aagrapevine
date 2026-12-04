@@ -48,6 +48,10 @@
 .bgo-label { display: block; margin-bottom: 0.375rem; font-size: 0.875rem; font-weight: 600; color: var(--c-ink); }
 .bgo-help { margin-top: 0.375rem; font-size: 0.8125rem; line-height: 1.45; color: var(--c-muted); }
 .bgo-help .is-err, .bgo-help.is-err { color: var(--c-danger); font-weight: 600; }
+/* (the line under the "How to play" box: it all fits — or what is left out, .is-err — as under every game's box) */
+.bgo-help.is-ok { color: var(--c-vine); font-weight: 600; }
+/* (empty: no room of its own) */
+.bgo-own-note:empty { margin-top: 0; }
 .bgo-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; }
 .bgo-chips > .chip:disabled { opacity: 0.45; cursor: not-allowed; }
 /* the − / + of the count and the pager's ‹ / › at their limit: aria-disabled, as every game's (areas/games.css) */
@@ -75,6 +79,14 @@
 .bgo-indent { padding-inline-start: 3.5rem; }
 @media (width < 30rem) { .bgo-indent { padding-inline-start: 0; } }
 .bgo-textarea { min-height: 6.5rem; padding-block: 0.625rem; line-height: 1.45; resize: vertical; text-overflow: clip; }
+/* ("How to play": as tall as its words, the card's own — shown while it is empty — too: areas/games.css .gm-intro) */
+.bgo-textarea { field-sizing: content; max-height: 30rem; }
+@supports not (field-sizing: content) {
+  @media (width < 64rem) { .bgo-textarea { min-height: 11rem; } }
+}
+@supports (field-sizing: content) and (-webkit-nbsp-mode: space) {
+  .bgo-textarea::placeholder { padding-bottom: calc(1.25rem + 2px); }
+}
 /* "How many cards": − [box] +. The − and + keep their touch size (2.75rem); the box between them gives up width where
    the row is short (a 320px phone at 150 % text: the + ended 20px past the screen and the page scrolled sideways),
    down to 3.5rem, still room for "60" (the most) with its 0.5rem sides. The browser's own little arrows are left out:
@@ -210,6 +222,10 @@
   -webkit-print-color-adjust: economy; print-color-adjust: economy;
 }
 .bgo-card * { box-sizing: border-box; }
+/* no automatic hyphens on a card: main.css sets them for larger text and relaxed spacing on a phone's screen only (below
+   40rem — a page of paper is wider), so a card measured there broke its words elsewhere on paper (as areas/games.css;
+   round 43). A square's last resort keeps its own (.bgo-w.is-hy, .bgo-lab.is-hy below: the same on paper) */
+.bgo-card, .bgo-card * { hyphens: manual; }
 .bgo-card[data-ink="bw"] { --gv: var(--ink); --lv: var(--ink); --vine: var(--ink); --grape: var(--ink); --write: #77717f; }
 /* the head: the grapes, the title (the display face), the event and its date */
 .bgo-head { flex: none; display: flex; align-items: center; gap: calc(0.12in * var(--k)); padding-bottom: calc(0.07in * var(--k));
@@ -261,7 +277,7 @@
 .bgo-card.is-placing .bgo-grid:not(.bgo-probe) > .bgo-cell > * { display: none; }
 .bgo-txt { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; justify-content: safe center; overflow: hidden; }
 .bgo-w { --lh: 1.16; display: block; font-size: 9pt; font-weight: 600; color: var(--ink); text-align: center;
-  overflow-wrap: normal; word-break: normal; hyphens: manual; text-wrap: balance; }
+  overflow-wrap: normal; word-break: normal; text-wrap: balance; }
 .bgo-w.is-hy { overflow-wrap: anywhere; hyphens: auto; }
 /* a time range kept on one line, in a square and in the meetings strip: "7 – 8 PM", never "7 –" / "8 PM" (bingo.js
    textIn; the no-JS sample: eleventy/filters/bingo-sample.js bingoBreaks) */
@@ -291,7 +307,7 @@
 .bgo-free-svg { display: block; width: 100%; height: auto; }
 .bgo-cell[data-type="free"] .bgo-w { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.04em; color: var(--grape); }
 .bgo-card[data-ink="bw"] .bgo-cell[data-type="info"], .bgo-card[data-ink="bw"] .bgo-cell[data-type="free"] { background: #fff; }
-/* how to play, and the meetings strip with the QR code: side by side under the grid, or one above the other in the
+/* how to play (ours), and the meetings strip with the QR code: side by side under the grid, or one above the other in the
    side column of a wide card (the strip's QR beside its words when the column has room for both). A small card
    (data-compact: 2 or 4 on a sheet) has the short "How to play" and its own smaller floor for their size; the meeting
    lines are the long, mid or short ones, whichever fit (bingo.js placeCard measures). */
@@ -299,6 +315,19 @@
 .bgo-card[data-compact="1"] .bgo-side { font-size: max(6pt, calc(8.25pt * var(--k))); }
 .bgo-side > * { min-width: 0; padding: calc(0.07in * var(--k)) calc(0.1in * var(--k)); border: 0.75pt solid var(--hair); border-radius: calc(5pt * var(--k)); }
 .bgo-rules { flex: 1 1 0; }
+/* "How to play" in the visitor's own words (round 43): across the whole card, under the grid — in every layout —, its
+   heading at the start of the first line; two lines at most (bingo.js fitOwn measures them, smaller, then cut). They
+   go where ours do, in the box below (.bgo-own-box: two lines there too, no more while the card is laid out), when all
+   of them fit there and the squares come out bigger so, or when the squares need the room (bingo.js LAYOUT: ownBox) */
+.bgo-own { flex: none; padding: calc(0.045in * var(--k)) calc(0.1in * var(--k)); border: 0.75pt solid var(--hair); border-radius: calc(5pt * var(--k)); }
+.bgo-own-txt { --lh: 1.3; line-height: var(--lh); font-size: max(7.5pt, calc(9pt * var(--k))); color: var(--ink); overflow-wrap: anywhere; }
+.bgo-own-txt > .bgo-h { margin-inline-end: 0.15em; white-space: nowrap; }
+/* (a small card: the words alone, no frame, and the strip under them — the whole card wide — no taller than its code:
+   its caption on one line. The squares keep what they can: 6 pt) */
+.bgo-card[data-compact="1"] .bgo-own { padding: 0; border: 0; }
+.bgo-card[data-compact="1"] .bgo-own-txt { font-size: 7pt; }
+.bgo-card[data-compact="1"][data-own="1"][data-layout="stack"] .bgo-info { padding-block: calc(0.04in * var(--k)); }
+.bgo-card[data-compact="1"][data-own="1"][data-layout="stack"] figcaption { white-space: nowrap; margin-inline: -0.15in; }
 .bgo-info { flex: 1.45 1 0; display: flex; align-items: center; gap: calc(0.1in * var(--k)); }
 /* a wide card ("side": landscape, two on a portrait sheet): the grid takes the whole height on the left; the head,
    the name lines, how to play and the meetings strip make a column of --side on its right; the small print runs
@@ -317,6 +346,9 @@
 .bgo-card:is([data-layout="side"], [data-layout="top"]) .bgo-side { grid-column: 2; grid-row: 3; min-height: 0; flex-direction: column;
   gap: calc(0.08in * var(--k)); container: bgo-col / inline-size; }
 .bgo-card:is([data-layout="side"], [data-layout="top"]) .bgo-foot { grid-column: 1 / -1; grid-row: 4; }
+.bgo-card[data-own="1"]:is([data-layout="side"], [data-layout="top"]) { grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+.bgo-card:is([data-layout="side"], [data-layout="top"]) .bgo-own { grid-column: 1 / -1; grid-row: 4; }
+.bgo-card[data-own="1"]:is([data-layout="side"], [data-layout="top"]) .bgo-foot { grid-row: 5; }
 .bgo-card:is([data-layout="side"], [data-layout="top"]) .bgo-side > * { flex: none; }
 .bgo-card:is([data-layout="side"], [data-layout="top"]) .bgo-info { flex-direction: column; align-items: stretch; margin-top: auto; }
 .bgo-card[data-layout="side"] .bgo-title { font-size: max(11pt, calc(17pt * var(--k))); }
@@ -330,19 +362,25 @@
 }
 .bgo-h { --lh: 1.2; --mb: calc(2pt * var(--k)); margin-bottom: var(--mb); font-size: max(6pt, calc(7.5pt * var(--k))); font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--vine); }
 .bgo-rules-txt { --lh: 1.33; white-space: pre-line; overflow-wrap: anywhere; color: var(--ink); }
+.bgo-own-box > .bgo-rules-txt { --lh: 1.3; line-height: var(--lh); font-size: max(7pt, calc(8.25pt * var(--k))); }
+.bgo-card.is-placing .bgo-own-box > .bgo-rules-txt { max-height: calc(2em * var(--lh)); overflow: hidden; }
 .bgo-info-txt { flex: 1 1 auto; min-width: 0; }
 .bgo-li { --lh: 1.3; color: var(--ink); overflow-wrap: anywhere; }
 .bgo-li + .bgo-li { margin-top: calc(1.5pt * var(--k)); }
 .bgo-li > b { font-weight: 700; }
+/* an address whole while its line has room for it (else it breaks at its own places), as on the other games' strip */
+.bgo-ad { display: inline-block; max-width: 100%; }
 /* the QR code, its caption 4 of its squares below it: its own 2-square white edge and 2 more (the quiet zone a reader
    needs; 0.06 × the width is 2 squares of a 29- or 33-square code) */
 .bgo-qr { --qr-w: calc(0.82in * var(--k)); flex: none; width: var(--qr-w); margin: 0; text-align: center; }
 .bgo-card:is([data-layout="side"], [data-layout="top"]) .bgo-qr { align-self: center; }
 .bgo-qr-svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 .bgo-qr > figcaption { --lh: 1.15; margin-top: calc(var(--qr-w) * 0.06); font-size: max(6pt, calc(6.5pt * var(--k))); font-weight: 600; color: var(--muted); }
-/* the small print: anonymity, and which card of which game */
+/* the small print: anonymity, and which card of which game (data-foot="2": one under the other, on every card of the
+   run — bingo.js footTwo) */
 .bgo-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(1pt * var(--k)) calc(0.15in * var(--k));
   padding-top: calc(0.04in * var(--k)); border-top: 0.5pt solid var(--hair); font-size: max(6pt, calc(7pt * var(--k))); color: var(--muted); }
+.bgo-card[data-foot="2"] .bgo-foot { flex-direction: column; flex-wrap: nowrap; }
 .bgo-anon { --lh: 1.25; font-style: italic; }
 .bgo-meta { --lh: 1.25; font-variant-numeric: tabular-nums; }
 /* relaxed spacing (main.css: !important spacing on every element for reading) is undone on the card: the same
@@ -381,7 +419,9 @@
 @media print {
   :root[data-print="bingo"] body > :not(main, svg[data-icon-sprite]),
   :root[data-print="bingo"] main > :not(#bgo-print, .bgo-qr-defs) { display: none !important; }
-  :root[data-print="bingo"] body { display: block !important; min-height: 0 !important; }
+  /* (no padding: the room the body keeps under a notice at the bottom of the screen — the site's update, the language
+     banner, the player — printed a blank page at the end) */
+  :root[data-print="bingo"] body { display: block !important; min-height: 0 !important; padding: 0 !important; }
   :root[data-print="bingo"] main { margin: 0 !important; padding: 0 !important; }
   :root[data-print="bingo"] .bgo-print { display: block !important; }
   .bgo-sheet { break-after: page; break-inside: avoid; }

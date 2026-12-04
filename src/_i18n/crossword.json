@@ -170,7 +170,12 @@
   "crossword.ui.room_fewer": { "en": "fewer words", "es": "menos palabras" },
   "crossword.ui.room_landscape": { "en": "landscape", "es": "horizontal" },
   "crossword.ui.room_large": { "en": "Large print off", "es": "sin letra grande" },
+  "crossword.ui.room_info": { "en": "Meetings & contact off", "es": "sin «Reuniones y contacto»" },
   "crossword.ui.room_or": { "en": "or", "es": "o" },
+  "crossword.ui.note_info": {
+    "en": "Meetings & contact has no room on sheet {sheet}: it is left out there.",
+    "es": "«Reuniones y contacto» no cabe en la hoja {sheet}: ahí no aparece."
+  },
   "crossword.ui.note_missing": {
     "en": "Left out of sheet {sheet} (no place to cross the other words): {words}.",
     "es": "Fuera de la hoja {sheet} (sin lugar para cruzarse con las demás palabras): {words}."

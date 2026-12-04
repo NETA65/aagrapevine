@@ -1233,7 +1233,8 @@ class MeetingSkipDates(unittest.TestCase):
 # --------------------------------------------------------------------------- our own calendar files, read back
 # src/pages/events-ics.11ty.js as the build runs it (its `this.t`, the build's clock — fixed here, as it would be
 # read by the feed and by /events/ alike) and the cards /events/ has: events.njk lists every date still to come and,
-# under "Past events", the newest 40 that took place — but no committee meeting and no date of a monthly series.
+# under "Past events", the newest 40 that took place — but no committee meeting and no date of a monthly series that has
+# a page (evPastRows: tests/test_r43_seo.py PastRows).
 FEED_JS = r"""
 const RealDate = Date;
 const fixed = RealDate.parse(input.now);
@@ -1280,7 +1281,7 @@ class OurCalendarFiles(TempState):
         page = (ROOT / "src" / "pages" / "events.njk").read_text(encoding="utf-8")
         for bit in ('{%- set all = db.events.items | cmEvents(site, lang) | cmCollapseRecurring -%}',
                     '{%- set upcoming = all | where("past", false) -%}',
-                    '{%- set past = all | where("past", true) | whereNot("committee", true) | whereNot("recurring", true) | reverse -%}',
+                    '{%- set past = all | where("past", true) | whereNot("committee", true) | evPastRows(db, site) | reverse -%}',
                     '{%- set L = upcoming | evList(db, site, lang, wos) -%}',
                     '{% for ev in past | limit(40) %}', '<li id="{{ ev.anchor }}" data-group="{{ ev.group }}" data-cm-expire="{{ ev.expireIso }}"',
                     '<li id="{{ d.anchor }}" data-cm-expire="{{ d.expireIso }}"', '<span id="{{ d.anchor }}"></span>',
@@ -1506,15 +1507,16 @@ class OnlineAndHybridEvents(TempState):
     """A content/events file with an `online_url` gets its platform from the link (build_data.build_events), as
     `recurring_events:` and the calendars' events do: its card says "Online on Zoom" / "En línea por Zoom", as
     content/events/README.md promises, not just "Online". A hybrid event (a place AND an online link, like the
-    Arlington workshop) keeps its place for search engines: the structured data on /events/ gives its Place with
-    a postal address, attendance "Mixed" — its address is not lost. An online-only event (and the committee
-    meeting, on Zoom) gets no Event there: Google lists only events held at a place (its card and calendar entry
-    stay). And the members' help on /events/ ("Add an
+    Arlington workshop) keeps its place for search engines: its Event (on its own page: committee.js eventLd) gives its
+    Place with a postal address, attendance "Mixed" — its address is not lost. An online-only event (and the committee
+    meeting, on Zoom) gets no Event: Google lists only events held at a place (its card and calendar entry stay); its
+    page is in the list /events/ gives search engines all the same (round 43). And the members' help on /events/ ("Add an
     event") explains both kinds of flyers: a dated name makes an event; the flyer of an event written in
     content/events gets a name without a date and is linked with `flyer:` (a dated one would list it twice)."""
 
     PLACE = "Primary Purpose Group, 1802 West Division Street, Arlington, TX 76012"
     _pages: dict[str, str] | None = None          # /events/ EN + ES, rendered once for the class
+    _lds: dict[str, list] | None = None
 
     def events(self) -> list[dict]:
         """Four content/events files, ten days on, through build_events as the daily update runs it."""
@@ -1532,7 +1534,7 @@ class OnlineAndHybridEvents(TempState):
             "zz-other-link.md": ('title: "Streamed Workshop"\ntitle_es: "Taller transmitido"\n' + when(2)
                                  + 'online_url: "https://example.org/live"\nlang: en\n'),
             "zz-in-person.md": ('title: "In-person Workshop"\ntitle_es: "Taller en persona"\n' + when(3)
-                                + 'location: "Tyler, TX"\nlang: en\n')})
+                                + 'location: "Grupo Uno, 100 Main St, Tyler, TX 75702"\nlang: en\n')})
         with mock.patch.object(B, "ics_events", lambda c: []), \
                 mock.patch.object(B.Ctx, "items", lambda self, name: manual if name == "manual_events" else []):
             return B.build_events(ctx_with(now=datetime.now(timezone.utc)))
@@ -1544,6 +1546,18 @@ class OnlineAndHybridEvents(TempState):
             from nodejs import run_js
             OnlineAndHybridEvents._pages = run_js(self, EVENTS_PAGE_JS, data={"items": self.events()})
         return OnlineAndHybridEvents._pages
+
+    def lds(self) -> dict[str, list]:
+        """The events' Events (committee.js eventLd: what their own pages carry), in each language."""
+        if OnlineAndHybridEvents._lds is None:
+            self.pages()
+            from nodejs import run_js
+            OnlineAndHybridEvents._lds = run_js(self, r"""
+                const C = await imp("eleventy/filters/committee.js");
+                const site = (await imp("src/_data/site.js")).default();
+                out(Object.fromEntries(["en", "es"].map((l) => [l, C.eventLd(C.normalizeEvents(input.items, site, l, {}), site, l)])));
+            """, data={"items": self.events()})
+        return OnlineAndHybridEvents._lds
 
     def test_a_files_online_link_gives_its_platform(self):
         extra = {e["id"].removeprefix("ev:manual:"): e["extra"] for e in self.events() if e["id"].startswith("ev:manual:")}
@@ -1557,11 +1571,16 @@ class OnlineAndHybridEvents(TempState):
         mode = "https://schema.org/{}EventAttendanceMode".format
         for lang, online in (("en", "Online on {}"), ("es", "En línea por {}")):
             cards = event_cards(pages[lang])
-            # (the first block in its <body>: since round 35 the site-wide graph comes before it, in <head>)
+            # (the first block in its <body>: since round 35 the site-wide graph comes before it, in <head> — since round 43
+            # the list of the events' pages)
             body = pages[lang][pages[lang].index("<body"):]
             ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S).group(1))
-            # (an Event's url: its card "/events/#<anchor>", or — since round 35 — its own page "/events/<anchor>/")
-            by = {re.split(r"[#/]", e["url"].rstrip("/"))[-1]: e for e in ld["@graph"]}
+            self.assertEqual(ld["@type"], "ItemList")
+            listed = [e["url"].rstrip("/").rsplit("/", 1)[1] for e in ld["itemListElement"]]
+            for anchor in ("zz-hybrid", "zz-online", "zz-other-link", "zz-in-person"):
+                self.assertIn(anchor, listed)
+            # (their Events, each on its own page: "/events/<anchor>/")
+            by = {re.split(r"[#/]", e["url"].rstrip("/"))[-1]: e for e in self.lds()[lang]}
             with self.subTest(lang=lang):
                 # the cards: the place AND the platform; an online-only one: its platform; another link: "Online"
                 hybrid = card_lines(cards["zz-hybrid"])
@@ -1579,13 +1598,13 @@ class OnlineAndHybridEvents(TempState):
                                 "addressLocality": "Arlington", "addressRegion": "TX", "postalCode": "76012",
                                 "addressCountry": "US"}})
                 self.assertTrue(hybrid["url"].endswith("/events/zz-hybrid/"), hybrid["url"])
-                self.assertNotIn("VirtualLocation", json.dumps(ld))
-                # in person only: Offline, its Place ("Tyler, TX": the city and state)
+                self.assertNotIn("VirtualLocation", json.dumps(self.lds()[lang]))
+                # in person only: Offline, its Place
                 self.assertEqual(by["zz-in-person"]["eventAttendanceMode"], mode("Offline"))
                 self.assertEqual(by["zz-in-person"]["location"], {
-                    "@type": "Place", "name": "Tyler, TX",
-                    "address": {"@type": "PostalAddress", "addressLocality": "Tyler", "addressRegion": "TX",
-                                "addressCountry": "US"}})
+                    "@type": "Place", "name": "Grupo Uno",
+                    "address": {"@type": "PostalAddress", "streetAddress": "100 Main St", "addressLocality": "Tyler",
+                                "addressRegion": "TX", "postalCode": "75702", "addressCountry": "US"}})
                 self.assertTrue(by["zz-in-person"]["url"].endswith("/events/zz-in-person/"), by["zz-in-person"]["url"])
                 # online only — a Google Meet link, another link, the committee meeting on Zoom: no Event (Google
                 # lists only events held at a place), but their cards stay on the page
@@ -1595,7 +1614,7 @@ class OnlineAndHybridEvents(TempState):
                 # (since the list's redesign the committee meeting is one card — its dates' anchors on it)
                 self.assertRegex(pages[lang], r'<span id="ev-committee-\d{4}-\d{2}-\d{2}"></span>')
                 self.assertEqual([a for a in by if a.startswith("ev-committee-")], [])
-                self.assertEqual({e["eventAttendanceMode"] for e in ld["@graph"]} - {mode("Offline"), mode("Mixed")}, set())
+                self.assertEqual({e["eventAttendanceMode"] for e in by.values()} - {mode("Offline"), mode("Mixed")}, set())
 
     def test_the_members_help_explains_both_kinds_of_flyers(self):
         pages = self.pages()

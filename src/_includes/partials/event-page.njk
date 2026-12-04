@@ -1,18 +1,19 @@
 {#- Round 37 · the page of ONE event, or of one monthly series — every event /events/ lists has one (but a committee
     meeting: its page is /meetings/#committee-meeting), built at every build from the data alone
     (eleventy/event-pages.js eventPagePlan: which page, its tier, its address; eleventy/event-page-model.js
-    eventPageData: what it says). Included by the three templates that write them, which differ only in their tier:
-      src/pages/event-share-leaf.njk    an event still to come (indexable, in the sitemap; its Event's structured data
-                                        when it is a "leaf": share.ld);
-      src/pages/event-share-date.njk    a date of a monthly series, an event from Grapevine's or La Viña's own calendar,
-                                        an event that is over (noindex, out of the sitemap);
-      src/pages/event-share-series.njk  a monthly series' page, /events/series/<key>/ (indexable).
+    eventPageData: what it says). Included by the two templates that write them — all of their pages indexable and in
+    the sitemap (since round 43: until then a series' dates, the magazines' calendars' events and those that are over
+    were noindex pages of a template of their own, event-share-date.njk):
+      src/pages/event-share-leaf.njk    every event (its Event's structured data when it is a "leaf": share.ld);
+      src/pages/event-share-series.njk  a monthly series' page, /events/series/<key>/.
     `share` is the page's entry (eventPageData: { lang, path, tier, ld, target, hubPath, head, ev, kind, m … }); its
     model `share.m` gives the keys, the template translates them (macros/event-page.njk). Everything is written in the
     page — no script needed to read it:
-      · the Event's structured data FIRST in the body (cmEventPageLd: the same Event as /events/ gives it — never a
-        meeting link, ID or code, never a person's name), only for a leaf;
-      · the hero: the title (h1), its day and time (a series: how often) and its actions, above the fold on a phone —
+      · the Event's structured data FIRST in the body (cmEventPageLd: never a meeting link, ID or code, never a
+        person's name), only for a leaf;
+      · the hero: the title with its day (h1 — since round 43 the words of the tab's title and of the breadcrumb's last
+        step, so no two dates of a series share one; a series' page: its title), the day of the week and time (a
+        series: how often) and its actions, above the fold on a phone —
         while it is to come, Join online (online), Add to calendar and Directions (a real address: a map) —, then, on
         a series' date, "All dates" (its series' page) and, quieter, "See all events" (its card on /events/; a
         series' page: /events/);
@@ -25,15 +26,17 @@
         over, none of how to join: no meeting ID, its summary without the sentences that give one
         (withoutJoinDetails) and never its body;
         a series' page: how to join its next date and its summary, its flyer under it, then its next 6 dates (each
-        to its date's page);
+        to its date's page), every date to come and the past ones that still have a page; a date's page: the dates
+        around its own;
       · the quick facts (a map link for an event still to come at a real address) — after the card in the page (on a
         phone the card's buttons come first), beside it from 64rem;
       · "Get ready" ("Learn more" once it is over): the presentation of its kind (/orientation/?present=<id>), its
         GVR/RLV Bingo card made for it (the builder filled in), the pages and guides of its kind (the booth display,
         Share your story, the writing guides, GVR / RLV 101 …);
-      · the next event of its kind, what else is coming up (and the next committee meeting), past events like it,
+      · the next event of its kind, what else is coming up (and the next committee meeting) — on a series' date what is
+        within a month of its day, "Around this date", and that month's committee meeting —, past events like it,
         flyers of similar events, the magazines of its month (and the newest Grapevine issue for the Grapevine
-        Meeting) — each of these blocks data-lastmod="skip": they change with the other events and the months, not
+        Meeting — alone, under its own name, for a month whose magazines are not known yet) — each of these blocks data-lastmod="skip": they change with the other events and the months, not
         with this page, so they never re-date it in the sitemap (eleventy/lastmod.js). A series' list of its dates is
         its own content: not skipped;
       · Subscribe to the calendar, "See all events" again; the flyer viewer (its words kept out of search snippets:
@@ -48,6 +51,7 @@
 {%- set selfAbs = page.url | siteUrl(site) -%}
 {%- set when = share.series.recurrence if series else (ev.rangeLabel if ev.multiDay else ev.shareWhen) -%}
 {%- set title = share.series.title if series else ev.title -%}
+{%- set h1 = title if series else share.head.title -%}
 {%- set kindName = share.kind.label | t(lang) -%}
 {%- if share.ld %}{%- set ld = ev | cmEventPageLd(site, lang, selfAbs) -%}{% if ld %}<script type="application/ld+json">{{ ld | rpJson | safe }}</script>{% endif %}{% endif %}
 {#- the hero's actions, above the fold on a phone: while it is to come, Join online (an online event: its link), Add
@@ -59,7 +63,7 @@
     page's own card at the end (#subscribe), not /events/' (it landed ~600px past it there). -#}
 {%- set maps = [] -%}{%- for f in m.facts %}{% if f.map and maps.push(f.map) %}{% endif %}{% endfor -%}
 {%- set mapHref = maps[0] if not ev.past else "" -%}
-{% call ui.pageHero(lang, title, when | escape, "repeat" if series else "calendar-days", kindName) %}
+{% call ui.pageHero(lang, h1, m.hero | escape, "repeat" if series else "calendar-days", kindName) %}
   <div class="hero-actions evp-hero-actions">
     {%- if not ev.past %}
     {%- if ev.online %}
@@ -142,7 +146,7 @@
             {% if not ev.ownWords %}{{ ui.langPill(ev.item, lang) }}{% endif %}
           </div>
           <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted">
-            {% if ev.location %}<li class="inline-flex min-w-0 items-start gap-1.5">{% set lIcon = "hourglass" if ev.locationTba else "map-pin" %}{% icon lIcon, "mt-0.5 size-4 shrink-0 text-faint" %} <span class="min-w-0 font-medium text-ink{{ ' italic' if ev.locationTba }}">{{ ev.location }}</span></li>{% endif %}
+            {% if ev.location %}<li class="inline-flex min-w-0 items-start gap-1.5">{% set lIcon = "hourglass" if ev.locationTba else "map-pin" %}{% icon lIcon, "mt-0.5 size-4 shrink-0 text-faint" %} <span class="min-w-0 font-medium text-ink{{ ' italic' if ev.locationTba }}">{{ ev.location | escape | cmNoSnippet | safe }}</span></li>{% endif %}
             {% if ev.isOnline %}<li class="inline-flex items-center gap-1.5">{% icon "video", "size-4 text-faint" %} {{ ("committee.events.online_on" | t(lang, { platform: ev.platform })) if ev.platform else ("committee.events.online" | t(lang)) }}</li>{% endif %}
             {#- (how to join: only while it is still to come — the number moves to the next line in one piece; never
                 quoted by search engines, data-nosnippet) -#}
@@ -179,10 +183,11 @@
     <div class="evp-top-facts">{{ evp.facts(m.facts) }}</div>
   </div>
 
-  {#- a series' dates — on its page (its own content: in the page's sitemap date) and on each date's page -#}
+  {#- a series' dates — on its page its next ones (its own content: in the page's sitemap date), on each date's page the
+      ones around it -#}
   {%- if m.dates | length %}
   <section class="mt-12" aria-labelledby="evp-dates-h"{% if not series %} data-lastmod="skip"{% endif %}>
-    {{ evp.head("evp-dates-h", "evpage.sec.dates" | t(lang), "", "calendar-range", "", (m.banners.partOf.href + "#evp-all-dates") if m.banners.partOf else "", "evpage.sec.all_dates" | t(lang)) }}
+    {{ evp.head("evp-dates-h", ("evpage.sec.dates_near" if m.datesNear else "evpage.sec.dates") | t(lang), "", "calendar-range", "", (m.banners.partOf.href + "#evp-all-dates") if m.banners.partOf else "", "evpage.sec.all_dates" | t(lang)) }}
     {{ evp.minis(m.dates) }}
   </section>
   {%- endif %}
@@ -210,11 +215,24 @@
     {%- if y.dates | length %}
     <ul class="ev-series-dates" role="list">
       {%- for d in y.dates %}
-      <li>{% if d.href %}<a class="ev-series-date" href="{{ d.href }}">{% else %}<span class="ev-series-date">{% endif %}{{ d.label }}{% if d.moved %} <span class="ev-series-moved">{{ "evlist.moved" | t(lang) }}</span>{% endif %}{% if d.href %}</a>{% else %}</span>{% endif %}</li>
+      <li>{% if d.href %}<a class="ev-series-date" href="{{ d.href }}">{% else %}<span class="ev-series-date">{% endif %}{{ d.label }}<span class="sr-only">{{ d.tail }}</span>{% if d.moved %} <span class="ev-series-moved">{{ "evlist.moved" | t(lang) }}</span>{% endif %}{% if d.href %}</a>{% else %}</span>{% endif %}</li>
       {%- endfor %}
     </ul>
     {%- endif %}
     {%- endfor %}
+  </section>
+  {%- endif %}
+
+  {#- a series' page: its dates that are over and still have a page (events.json keeps them 90 days), newest first — the
+      only links to some of those pages, which search engines may list too (since round 43). Its own content. -#}
+  {%- if m.pastDates | length %}
+  <section class="mt-12" aria-labelledby="evp-pastdates-h">
+    {{ evp.head("evp-pastdates-h", "evpage.sec.past_dates" | t(lang), "", "history") }}
+    <ul class="ev-series-dates evp-past-dates" role="list">
+      {%- for d in m.pastDates %}
+      <li><a class="ev-series-date" href="{{ d.href }}">{{ d.label }}<span class="sr-only">{{ d.tail }}</span></a></li>
+      {%- endfor %}
+    </ul>
   </section>
   {%- endif %}
 
@@ -235,11 +253,13 @@
     {%- endif %}
     {%- if (m.coming | length) or nm %}
     <section aria-labelledby="evp-coming-h">
-      {{ evp.head("evp-coming-h", "evpage.sec.coming" | t(lang), "", "calendar-days", "", "/events/" | lurl(lang), "committee.events.page_all" | t(lang)) }}
+      {{ evp.head("evp-coming-h", ("evpage.sec.around" if m.comingNear else "evpage.sec.coming") | t(lang), "", "calendar-days", "", "/events/" | lurl(lang), "committee.events.page_all" | t(lang)) }}
       {% if m.coming | length %}{{ evp.minis(m.coming) }}{% endif %}
       {#- (round 39) data-gv-meeting: rolled on to the next date in the browser once this one is over — also in a copy saved
           for offline use (app.js GV.meetingLines; "weekday": the build's whenLabel, no year) -#}
-      {% if nm %}<p class="mt-4 flex items-start gap-2 text-sm text-muted">{% icon "users", "mt-0.5 size-4 shrink-0 text-faint" %}<a class="link tap-link" href="{{ '/meetings/#committee-meeting' | lurl(lang) }}"><span data-gv-meeting="{{ meeting.rule | json }}" data-at="{{ nm.start }}" data-tpl="{{ 'evpage.sec.next_meeting' | t(lang, { when: '{date} · {time}' }) }}" data-date="weekday">{{ "evpage.sec.next_meeting" | t(lang, { when: nm.when }) }}</span></a></p>{% endif %}
+      {#- (under "Around this date": that month's meeting, with its year — never the next one, which is the build's month) -#}
+      {% if nm and nm.href %}<p class="mt-4 flex items-start gap-2 text-sm text-muted">{% icon "users", "mt-0.5 size-4 shrink-0 text-faint" %}<a class="link tap-link" href="{{ nm.href }}">{{ "evpage.sec.month_meeting" | t(lang, { when: nm.when }) }}</a></p>
+      {%- elif nm %}<p class="mt-4 flex items-start gap-2 text-sm text-muted">{% icon "users", "mt-0.5 size-4 shrink-0 text-faint" %}<a class="link tap-link" href="{{ '/meetings/#committee-meeting' | lurl(lang) }}"><span data-gv-meeting="{{ meeting.rule | json }}" data-at="{{ nm.start }}" data-tpl="{{ 'evpage.sec.next_meeting' | t(lang, { when: '{date} · {time}' }) }}" data-date="weekday">{{ "evpage.sec.next_meeting" | t(lang, { when: nm.when }) }}</span></a></p>{% endif %}
     </section>
     {%- endif %}
   </div>
@@ -260,15 +280,20 @@
   {%- endif %}
 
   {#- the magazines of its month (this month's, or the event's): each issue, "Coming soon" while it is not out; its
-      monthly toolkit; for the Grapevine Meeting also Grapevine's newest issue (we read a story from it) -#}
+      monthly toolkit; for the Grapevine Meeting also Grapevine's newest issue (we read a story from it) — and since round
+      43 that issue alone, under its own name, for a month none of whose issues is known yet (a date of 2028: until then
+      "The magazines in May 2028" over this month's issue) -#}
   {%- set mo = m.month -%}
   {%- set newest = (db.articles.items | homeLatestIssue(m.latest, 0, db.articles.issues, lang)) if m.latest else null -%}
   {%- set showNewest = newest and newest.key and not (mo and mo.gv and mo.key == newest.key) -%}
   {%- if mo and (mo.gv or mo.lv or mo.toolkit) or showNewest %}
   {#- (the month inside a sentence: "The magazines in December 2026", "Las revistas de diciembre de 2026") -#}
   {%- set monthName = ev.monthLabel if lang == "en" else (ev.monthLabel.charAt(0) | lower) + ev.monthLabel.slice(1) -%}
+  {%- set moNamed = mo and (mo.gv or mo.lv or not showNewest) -%}
+  {%- set moH = ("evpage.sec.month_h" | t(lang)) if (mo and mo.current) else ("evpage.sec.month_h_of" | t(lang, { month: monthName })) -%}
+  {%- set moEyebrow = ("evpage.sec.month" | t(lang)) if (mo and mo.current) else ("evpage.sec.month_of" | t(lang, { month: monthName })) -%}
   <section class="mt-12" aria-labelledby="evp-month-h" data-lastmod="skip">
-    {{ evp.head("evp-month-h", ("evpage.sec.month_h" | t(lang)) if (mo and mo.current) else ("evpage.sec.month_h_of" | t(lang, { month: monthName })), ("evpage.sec.month" | t(lang)) if (mo and mo.current) else ("evpage.sec.month_of" | t(lang, { month: monthName })), "book-open", "", mo.toolkit if mo else "", ("evpage.sec.toolkit" | t(lang, { month: monthName })) if (mo and mo.toolkit) else "") }}
+    {{ evp.head("evp-month-h", moH if moNamed else ("evpage.sec.newest_h" | t(lang, { mag: "Grapevine" if m.latest == "gv" else "La Viña" })), moEyebrow if moNamed else "", "book-open", "", mo.toolkit if mo else "", ("evpage.sec.toolkit" | t(lang, { month: monthName })) if (mo and mo.toolkit) else "") }}
     <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {% if mo and mo.gv %}{{ evp.issue(mo.gv, "gv") }}{% endif %}
       {% if mo and mo.lv %}{{ evp.issue(mo.lv, "lv") }}{% endif %}

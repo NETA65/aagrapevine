@@ -904,7 +904,7 @@ class SharePages(unittest.TestCase):
                 if "data-total=" not in html:
                     self.skipTest("no videos in the day's data")
                 total = attr(html, "data-total")
-                status = re.search(r'<span x-text="statusText">([^<]*)</span>', html).group(1)
+                status = re.sub(r"<[^>]+>", "", re.search(r'<span x-text="statusText">(.*?)</span><span x-show="loading', html).group(1))
                 shown = re.findall(r"\d+", status.replace(",", ""))
                 self.assertEqual(shown[-1], total, status)
                 self.assertEqual(int(shown[0]), min(24, int(total)), status)

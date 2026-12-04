@@ -13,14 +13,18 @@
        link, New code, Start over, its question), the notes. The site's tokens (var(--c-*)): light, dark and high
        contrast work.
      · THE PAPER — a sheet: always white with dark ink, whatever the screen theme (fixed colours: the sheet is what
-       prints), drawn in inches (--pw × --ph, the page; --m, the margin, as its padding) and scaled to the preview
-       column by the script (games-ui.js fitPaper: transform + the stage's height). A game draws inside .gm-sheet;
+       prints), drawn in inches (--pw × --ph, the page; --m, the margin, as its padding: 0.4in, GVGames.MARGIN) and
+       scaled to the preview column by the script (games-ui.js fitPaper: transform + the stage's height). A game
+       draws inside .gm-sheet: its head (.gm-sheet-head, the instructions on two lines at most: .gm-sheet-two), the
+       name line, its body, the Meetings & contact strip (.gm-sheet-info, round 43), the small print;
        nothing on paper under 7 pt (GVGames.MIN_PT — each game's own rules keep to it). Relaxed spacing (main.css's
-       !important spacing for reading) is undone inside a sheet: a sheet is printed paper.
+       !important spacing for reading) and the automatic hyphens of larger text are undone inside a sheet: a sheet is
+       printed paper, measured on the screen and the same on every one.
      · PRINTING — html[data-print] (games-ui.js print / watchPrint: the game's name) shows only the page's .gm-print
-       container (a child of <main>), one .gm-sheet a page (break-after), at the paper's size from the @page rule the
-       script adds while printing (no unnamed @page here: every page of the site would print with it). Without
-       JavaScript a page with a no-JS sample (.gm-sample) prints that sample alone.
+       container (a child of <main>), one .gm-sheet a page (break-after; a hair less than the page, so no browser adds
+       a blank one), at the paper's size from the @page rule the script adds while printing (no unnamed @page here:
+       every page of the site would print with it). Without JavaScript a page with a no-JS sample (.gm-sample) prints
+       that sample alone.
      · WITHOUT JAVASCRIPT — the builder's notices (.gm-nojs, .gm-alert) and the sample sheet's stage.
    ===================================================================== */
 
@@ -116,10 +120,11 @@
   background: var(--c-surface-2); color: var(--c-muted); font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"] > .gm-chip-n { background: rgb(0 0 0 / 0.2); color: inherit; }
 /* a segmented control (exactly one of a few: "2 · 4 · 8", "Easy · Medium · Hard"): buttons with aria-pressed in one
-   rounded bar; it wraps onto two lines rather than scroll sideways (a 320px phone at 150 % text) */
+   rounded bar; it wraps onto two lines rather than scroll sideways (a 320px phone at 150 % text), and a choice longer
+   than the bar wraps inside its button (the raffle's draw order in Spanish on a 320px phone: round 43) */
 .gm-seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; padding: 0.25rem; gap: 0.25rem; border: 1px solid var(--c-line);
   border-radius: 1.25rem; background: var(--c-surface-2); }
-.gm-seg > button { flex: 1 0 auto; min-height: 2.25rem; min-width: 2.75rem; padding: 0.25rem 0.875rem; border: 0; border-radius: 999px;
+.gm-seg > button { flex: 1 0 auto; min-height: 2.25rem; min-width: 2.75rem; max-width: 100%; padding: 0.25rem 0.875rem; border: 0; border-radius: 999px;
   background: transparent; color: var(--c-muted); font-size: 0.875rem; font-weight: 600; line-height: 1.25; cursor: pointer;
   font-variant-numeric: tabular-nums; }
 @media (width < 40rem), (pointer: coarse) { .gm-seg > button { min-height: 2.75rem; } }
@@ -136,6 +141,20 @@
 .gm-indent { padding-inline-start: 3.5rem; }
 @media (width < 30rem) { .gm-indent { padding-inline-start: 0; } }
 .gm-textarea { min-height: 6.5rem; padding-block: 0.625rem; line-height: 1.45; resize: vertical; text-overflow: clip; }
+/* the instructions (macros/games.njk): two lines and a little, a shorter box */
+.gm-textarea.gm-intro { min-height: 4.75rem; }
+/* as tall as its words — the game's own, shown while it is empty, too: a placeholder does not scroll, and on a phone its
+   last line was cut by the box's edge. (A browser without field-sizing: a taller box on narrow screens.) */
+.gm-textarea.gm-intro { field-sizing: content; max-height: 20rem; }
+@supports not (field-sizing: content) {
+  @media (width < 64rem) { .gm-textarea.gm-intro { min-height: 7.75rem; } }
+}
+/* (Safari — the one with -webkit-nbsp-mode — leaves the box's own padding and border out of a placeholder's height) */
+@supports (field-sizing: content) and (-webkit-nbsp-mode: space) {
+  .gm-textarea.gm-intro::placeholder { padding-bottom: calc(1.25rem + 2px); }
+}
+/* (the line under the box, empty: no room of its own) */
+.gm-intro-note:empty { margin-top: 0; }
 /* "How many": − [box] + (the box gives up width on a short row, down to 3.5rem; no little arrows of its own) */
 .gm-stepper { display: flex; align-items: center; gap: 0.5rem; max-width: 100%; }
 .gm-step { flex: none; min-width: 2.75rem; padding-inline: 0.5rem; }
@@ -200,12 +219,16 @@
   --gv: #0a5fa8; --lv: #b8430b; --vine: #2f6e2c; --grape: #5b2a86; --grape-soft: #f0e6f8;
   --lh: 1.3;
   position: relative; box-sizing: border-box; display: flex; flex-direction: column;
-  width: var(--pw, 8.5in); height: var(--ph, 11in); padding: var(--m, 0.5in); overflow: hidden;
+  width: var(--pw, 8.5in); height: var(--ph, 11in); padding: var(--m, 0.4in); overflow: hidden;
   background: #fff; color: var(--ink); color-scheme: light; forced-color-adjust: none;
   font-family: var(--font-sans); font-size: 10pt; font-weight: 400; line-height: var(--lh); text-align: start;
   -webkit-print-color-adjust: economy; print-color-adjust: economy;
 }
 .gm-sheet * { box-sizing: border-box; }
+/* no automatic hyphens on paper: main.css sets them for larger text and relaxed spacing on a phone's screen only (below
+   40rem — a page of paper is wider), so words measured with them there broke elsewhere on paper: a third line of the
+   instructions, the strip's last line cut off (round 43; a browser without hyphenation words never showed it) */
+.gm-sheet, .gm-sheet * { hyphens: manual; }
 /* the ink saver (data-ink="bw"): every accent in ink */
 .gm-sheet[data-ink="bw"] { --gv: var(--ink); --lv: var(--ink); --vine: var(--ink); --grape: var(--ink); --grape-soft: #fff; }
 /* the parts most sheets have: the head (the grapes, the title, a line under it), the name line, the small print */
@@ -223,17 +246,56 @@
 .gm-sheet-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1pt 0.15in; margin-top: 0.1in;
   padding-top: 0.04in; border-top: 0.5pt solid var(--hair); font-size: 7.5pt; color: var(--muted); }
 .gm-sheet-foot > * { --lh: 1.25; }
+/* (which sheet it is, at the left; "© 2026 grapevine.neta65.org" at the right, never broken inside) */
 .gm-sheet-meta { font-variant-numeric: tabular-nums; }
+.gm-sheet-copy { margin-inline-start: auto; white-space: nowrap; }
+/* a line of instructions the visitor typed (or the game's own): their line break kept, two lines at most — measured
+   and made a little smaller, then cut, by games-ui.js twoLines */
+.gm-sheet-two { white-space: pre-line; overflow-wrap: anywhere; }
+/* MEETINGS & CONTACT (round 43: games-ui.js contactStrip; the no-JS sample: macros/games.njk contactStrip) — Bingo's
+   strip on every game's sheet: the words and the QR code of our home page, in a box of a FIXED size (--iw × --ih:
+   GVGames.infoBox, which a game's layout reserves). The words are --ipt points, the code --iq inches wide (its own
+   2-square white edge included; 2 more squares of white all around it: the quiet zone a reader needs). data-dir
+   "row": the code at the words' right; "col" (a narrow column): under them. data-cap "side" (a compact strip, wide): the
+   code's caption beside it. The words never stick out: games-ui.js fitInfo measures them (the longest that fit at 7 pt or
+   more; Large print 9). Its lines have their own line heights, wherever a game puts it (else they would take the place's:
+   other words or sizes in one than in another, while fitInfo keeps one answer a box). The numbers here are GVGames
+   INFO_CSS's (the build's estimate). */
+.gm-sheet-info { flex: none; display: flex; align-items: center; gap: 0.1in; width: var(--iw, 100%); max-width: 100%; height: var(--ih, 0.86in);
+  margin-top: 0.1in; padding: 0.05in 0.1in; border: 0.75pt solid var(--hair); border-radius: 5pt; overflow: hidden;
+  font-size: var(--ipt, 8.25pt); color: var(--ink); background: #fff; }
+.gm-sheet-info-txt { flex: 1 1 0; min-width: 0; max-height: 100%; }
+.gm-sheet-info-h { --lh: 1.15; --mb: 1.5pt; --ls: 0.09em; margin-bottom: var(--mb); font-size: max(7pt, 0.9em); font-weight: 700; letter-spacing: var(--ls);
+  text-transform: uppercase; color: var(--vine); }
+.gm-sheet-info-li { --lh: 1.24; overflow-wrap: break-word; text-wrap: pretty; }
+.gm-sheet-info :is(.gm-sheet-info-h, .gm-sheet-info-li, figcaption) { line-height: var(--lh); }
+.gm-sheet-info-li > b { font-weight: 700; }
+/* a time range on one line; an address too, while its line has room for it whole (else it breaks at its own places) */
+.gm-sheet-info-nb { white-space: nowrap; }
+.gm-sheet-info-ad { display: inline-block; max-width: 100%; }
+.gm-sheet-info-qr { --cap: 7pt; flex: none; width: var(--iq, 0.6in); margin: 0; text-align: center; }
+.gm-sheet-info-qr > svg { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.gm-sheet-info-qr > figcaption { --lh: 1; margin: calc(var(--iq, 0.6in) * 0.06) -0.08in 0; font-size: var(--cap); font-weight: 600; white-space: nowrap; color: var(--muted); }
+.gm-sheet-info[data-large="1"] .gm-sheet-info-qr { --cap: 9pt; }
+.gm-sheet-info[data-large="1"] .gm-sheet-info-h { font-size: max(9pt, 0.9em); }
+.gm-sheet-info[data-dir="col"] { flex-direction: column; align-items: stretch; justify-content: center; }
+.gm-sheet-info[data-dir="col"] .gm-sheet-info-txt { flex: 0 1 auto; }
+.gm-sheet-info[data-dir="col"] .gm-sheet-info-qr { align-self: center; }
+.gm-sheet-info[data-cap="side"] .gm-sheet-info-qr { display: flex; flex-direction: row-reverse; align-items: center; gap: 4pt; width: auto; }
+.gm-sheet-info[data-cap="side"] .gm-sheet-info-qr > svg { flex: none; width: var(--iq, 0.6in); }
+.gm-sheet-info[data-cap="side"] .gm-sheet-info-qr > figcaption { --lh: 1.1; margin: 0; width: min-content; white-space: normal; text-align: end; }
+/* (the QR codes themselves: once a page, at the end of the body — base.njk —, kept on paper too) */
+.gm-qr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* a cut line (memory cards, a wheel to cut out) */
 .gm-cut { position: absolute; pointer-events: none; }
 .gm-cut-v { border-left: 0.75pt dashed #9b95ae; }
 .gm-cut-h { border-top: 0.75pt dashed #9b95ae; }
-/* relaxed spacing is undone on paper: each line height is a --lh of its own above */
+/* relaxed spacing is undone on paper: each line height is a --lh of its own above (the strip's heading: its letters' --ls) */
 @layer base {
   /* (an id in :not() outweighs main.css's selectors there: an !important in the same layer goes by specificity) */
   :root:where(.gv-prefs)[data-spacing="relaxed"] body .gm-sheet:not(#gm-x),
   :root:where(.gv-prefs)[data-spacing="relaxed"] body .gm-sheet *:not(#gm-x) {
-    line-height: var(--lh) !important; letter-spacing: normal !important; word-spacing: normal !important; margin-bottom: var(--mb, 0) !important; }
+    line-height: var(--lh) !important; letter-spacing: var(--ls, normal) !important; word-spacing: normal !important; margin-bottom: var(--mb, 0) !important; }
 }
 /* no transitions on paper or its stage (a game measures its sheets, and games-ui.js fitPaper sets the stage's height:
    main.css's reduced-motion rules make every transition 0.01 ms, which still holds the old size until the next frame —
@@ -248,20 +310,26 @@
 .gm-print { display: none; }
 .gm-print.is-measuring { display: block; position: fixed; top: 0; left: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 @media print {
-  :root[data-print] body > :not(main, svg[data-icon-sprite]),
+  :root[data-print] body > :not(main, svg[data-icon-sprite], .gm-qr-defs),
   :root[data-print] main > :not(.gm-print, .gm-keep) { display: none !important; }
-  :root[data-print] body { display: block !important; min-height: 0 !important; background: #fff !important; }
+  /* (no padding: the room the body keeps under a notice at the bottom of the screen — the site's update, the language
+     banner, the player — printed a blank page at the end) */
+  :root[data-print] body { display: block !important; min-height: 0 !important; padding: 0 !important; background: #fff !important; }
   :root[data-print] main { margin: 0 !important; padding: 0 !important; }
   :root[data-print] .gm-print { display: block !important; position: static !important; width: auto !important; height: auto !important;
     overflow: visible !important; visibility: visible !important; }
   .gm-print > .gm-sheet { break-after: page; break-inside: avoid; box-shadow: none !important; border-radius: 0 !important; }
   .gm-print > .gm-sheet:last-child { break-after: auto; }
+  /* a hair less than the page, off the bottom margin alone (the rest stays where the preview shows it): A4 is 210 mm
+     = 8.2677in on its short side (595 points where a printer rounds it: 8.2639in), GVGames.PAPERS says 8.27, and
+     Firefox printed a blank page after each landscape one */
+  .gm-print > .gm-sheet { height: calc(var(--ph, 11in) - 0.007in); padding-bottom: calc(var(--m, 0.4in) - 0.007in); }
   /* the browser's own Print with no sheets to make (the builder not started): the page's notice alone */
-  :root.js:not([data-print]) body.gm-page > :not(main, svg[data-icon-sprite]),
+  :root.js:not([data-print]) body.gm-page > :not(main, svg[data-icon-sprite], .gm-qr-defs),
   :root.js:not([data-print]) .gm-page main > :not(.gm-builder),
   :root.js:not([data-print]) .gm-page .gm-builder :is(.gm-settings, .gm-actions, .gm-confirm, .gm-pdf, .gm-sheet-line, .gm-busy, .gm-pager, .gm-stage, .gm-notes) { display: none !important; }
   /* without JavaScript, on a page with a sample sheet: the sample alone, at its real size */
-  :root:not(.js):has(.gm-sample) body > :not(main, svg[data-icon-sprite]),
+  :root:not(.js):has(.gm-sample) body > :not(main, svg[data-icon-sprite], .gm-qr-defs),
   :root:not(.js):has(.gm-sample) main > :not(.gm-builder),
   :root:not(.js):has(.gm-sample) .gm-builder > :not(.gm-nojs),
   :root:not(.js):has(.gm-sample) .gm-nojs > :not(.gm-sample) { display: none !important; }

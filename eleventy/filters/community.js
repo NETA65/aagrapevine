@@ -1156,14 +1156,14 @@ export function monthlyDigestText(md, langs, style, site, t, media = {}) {
   const titleOf = (item, l) => {
     const raw = clean(pickLang(item, "title", l));
     // (an event's title as /events/ shows it: committee.js tidyBrackets)
-    if (item?.kind === "event") return tidyBrackets(raw);
+    if (item?.kind === "event") return tidyBrackets(raw, l);
     if (!isMediaItem(item) || !media.title) return raw;
     // A Weekly Open recording's display title drops the show name on the web pages, which show
     // the show next to it; a text message has no such label, so only the numbering tail goes.
     if (media.cleanTitle && media.videoKind && media.videoKind(item) === "weekly") return clean(media.cleanTitle(raw)) || raw;
     return clean(media.title(item, l)) || raw;
   };
-  const titleLines = (item) => { const ts = uniq(L.map((l) => titleOf(item, l))); return ts.length ? ts : [item?.kind === "event" ? tidyBrackets(clean(item.title)) : clean(item.title)]; };
+  const titleLines = (item) => { const ts = uniq(L.map((l) => titleOf(item, l))); return ts.length ? ts : [item?.kind === "event" ? tidyBrackets(clean(item.title), main) : clean(item.title)]; };
   const more = (n, page) => `${wa ? "➕" : "+"} ${both("community.digest.text_more", { n })} ${url(page)}`;
   const out = [];
 

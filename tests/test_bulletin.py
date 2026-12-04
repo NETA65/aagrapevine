@@ -264,9 +264,11 @@ class Place(unittest.TestCase):
         stub = (ROOT / "src/pages/announcements-redirect.njk").read_text(encoding="utf-8")
         self.assertIn("announcements/index.html", stub)
         self.assertIn('"/bulletin/" | lurl(lang)', stub)
-        for bit in ("location.search + location.hash", 'name="robots" content="noindex"', 'rel="canonical"',
+        # (round 43: its refresh, its canonical and its link previews: partials/redirect-head.njk, tests/test_r43_seo.py)
+        for bit in ("location.search + location.hash", '{% include "partials/redirect-head.njk" %}',
                     "sitemap: false", "eleventyExcludeFromCollections: true"):
             self.assertIn(bit, stub)
+        self.assertNotIn("noindex", stub)
         page = (ROOT / "src/pages/bulletin.njk").read_text(encoding="utf-8")
         self.assertIn("bulletin/index.html", page)
         self.assertRegex(page, r"(?m)^pageKey: bulletin$")

@@ -31,8 +31,8 @@
     "es": "Cada título queda como lo publica su tienda: los de La Viña en español, los de Grapevine en inglés."
   },
   "titles.f_lang_help": {
-    "en": "The sheet's own words: its title, the instructions, the small print.",
-    "es": "Las palabras de la hoja: su título, las instrucciones, la letra pequeña."
+    "en": "The sheet's own words: its title, the instructions, Meetings & contact, the small print.",
+    "es": "Las palabras de la hoja: su título, las instrucciones, Reuniones y contacto, la letra pequeña."
   },
   "titles.f_format": { "en": "Format", "es": "Formato" },
   "titles.fmt_sheet": { "en": "Sheet", "es": "Hoja" },
@@ -85,6 +85,10 @@
   "titles.none_text": {
     "en": "The site reads the Grapevine and La Viña stores' books every day. As soon as their covers are here, this game is ready to make. Meanwhile, see the books on our Shop page.",
     "es": "El sitio lee los libros de las tiendas de La Viña y Grapevine todos los días. En cuanto estén aquí sus portadas, este juego estará listo. Mientras tanto, mira los libros en nuestra página de la Tienda."
+  },
+  "titles.info_some": {
+    "en": "Pages full of cards print without it; the set's other pages have it.",
+    "es": "Las páginas llenas de tarjetas salen sin esto; las otras páginas del juego lo llevan."
   },
   "titles.none_btn": { "en": "See the books", "es": "Ver los libros" },
   "titles.nojs_short": {
@@ -178,7 +182,7 @@
   },
   "titles.sheet.list_h": { "en": "The titles", "es": "Los títulos" },
   "titles.sheet.cover_alt": { "en": "Cover {n}", "es": "Portada {n}" },
-  "titles.sheet.books": { "en": "All these books: {site}/shop/#books", "es": "Todos estos libros: {site}/es/shop/#books" },
+  "titles.sheet.books": { "en": "All these books: {site}/shop/", "es": "Todos estos libros: {site}/es/shop/" },
   "titles.sheet.credit": {
     "en": "Book covers: Copyright © The AA Grapevine, Inc. Reprinted with permission. All rights reserved.",
     "es": "Portadas de los libros: Copyright © The AA Grapevine, Inc. Reimpresas con permiso. Todos los derechos reservados."

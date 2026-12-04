@@ -387,7 +387,7 @@ eleventyComputed:
       <article class="card show-card {{ 'is-weekly' if s.weekly else 'is-podcast' }}{{ ' is-lv' if isLvShow }} flex flex-col overflow-hidden{{ ' lg:col-span-2' if wide }}" aria-labelledby="show-{{ s.key }}-title"
                x-data="{ ep: latestOf('{{ s.key }}') }">
         <div class="show-card-head flex items-start gap-4 p-5 sm:gap-5 sm:p-6">
-          {% if s.thumb or s.image %}<img src="{{ s.thumb or s.image }}" alt="" width="112" height="112" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="show-card-art" onerror="this.style.visibility='hidden'">
+          {% if s.thumb or s.image %}<img src="{{ s.thumb or s.image }}" alt="{{ s.name }}" aria-hidden="true" width="112" height="112" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="show-card-art" onerror="this.style.visibility='hidden'">
           {% else %}<span class="show-card-art ep-art-ph">{% micon "headphones", "size-10" %}</span>{% endif %}
           <div class="min-w-0 flex-1">
             {#- what the show is — a weekly open meeting's recordings, or a podcast — and, with shows in both languages, its language -#}

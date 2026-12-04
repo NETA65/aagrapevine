@@ -16,22 +16,25 @@ const pageKey = "events";
 const pageScripts = ["/assets/js/committee.js"];
 // its title ("<title> — <how often>": no date, so it stays the same month after month), the tab title's tail, its
 // description (how often, where, its next date — "Next: Thursday, January 28, 2027." —, its summary: ≤ 160
-// characters, never how to join) and its share picture (the next date's flyer): committee.js seriesPageMeta, through
-// eventPageHead
+// characters, never how to join) and its share picture (the next date's flyer — the committee's card for an online
+// meeting's, which prints how to join): committee.js seriesPageMeta, through eventPageHead
 const eleventyComputed = {
   lang: (data) => data.share.lang,
   title: (data) => data.share.head.title,
   titleTail: (data) => data.share.head.titleTail,
   description: (data) => data.share.head.description,
   ogImage: (data) => data.share.head.ogImage,
+  // (the site graph's breadcrumb, base.njk: the visible one's steps)
+  ldTrail: (data) => data.share.m.crumbs,
 };
 ---
 {#- Since round 37: a monthly series' own page — the CityWide booth, La Viña's monthly workshop, the Grapevine
     Meeting, and any series config/site.yml's recurring_events gets later (an enabled entry with a date to come) —,
     INDEXABLE, in the sitemap with its twin: the page search engines and AI answers should give for "the Grapevine
-    Meeting", while each of its dates has a noindex page (event-share-date.njk). No Event markup (it is not one event:
-    Google's event results want "pages that focus on a single event"); the site's graph only (base.njk). It says how
-    often and when it is held, where (or how to join, its code kept out of search snippets), its next 6 dates (each to
-    its date's page: its own content, so in the page's sitemap date), its flyer, "Get ready", the magazines of its next
-    date's month and how to subscribe: src/_includes/partials/event-page.njk. -#}
+    Meeting" — every other link to the series leads here —, while each of its dates has a page of its own
+    (event-share-leaf.njk, indexable too since round 43). No Event markup (it is not one event: Google's event results
+    want "pages that focus on a single event"); the site's graph only (base.njk). It says how often and when it is held,
+    where (or how to join, its code kept out of search snippets), its next 6 dates, every date to come and the past ones
+    that still have a page (each to its date's page: its own content, so in the page's sitemap date), its flyer, "Get
+    ready", the magazines of its next date's month and how to subscribe: src/_includes/partials/event-page.njk. -#}
 {% include "partials/event-page.njk" %}

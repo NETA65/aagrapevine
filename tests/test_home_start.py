@@ -30,12 +30,17 @@ whole of something. One build of Home (English and Spanish) on the day's data:
                 shown above (homeVideos, given the rows too), and (round 41) it is of a kind Watch lists by default
                 (a story or an ASL share — a weekly open meeting's recording or a podcast episode only when there is
                 no other), so "All videos" (/watch/) opens a list that has it.
-  * More      — one link each to the Bulletin, the Library, Published writers, Instagram, the Portfolio, Photos and
-                Stay updated, in the page language.
+  * More      — eight link tiles, in the page language: the Bulletin, Documents (the Library and the Portfolio in one
+                since round 41), since round 43 Presentations (GVR / RLV 101's section of that id, by the name that
+                page's own button has for it — that page itself on a build without any deck) and Games, Published
+                writers, Photos, Instagram and Stay updated; each with its icon, its name and its page's line, none of
+                the lines with a full stop (what the browser draws, and where the links land:
+                tests/browser/test_r43_home.py).
   * Words     — (round 38) at 115 % text with relaxed spacing the start buttons take fewer columns where a word would
                 break in two (one under the other below 672px, two in a row below 1440px); the Book of the Month
-                card's arrow and "More on this site"'s icon tiles step aside, and that grid takes fewer columns, where
-                a word broke in two (what the browser draws: tests/browser/test_r38_home_layout.py WholeWords); the
+                card's arrow steps aside where a word broke in two; "More on this site" asks its own tiles what fits
+                (round 43: container queries in em, areas/home.css 8) instead of a list of widths per text size (what
+                the browser draws: tests/browser/test_r38_home_layout.py WholeWords, test_r43_home.py); the
                 meeting cards under the hero are one column at 150 % on tablets, and the Grapevine Meeting's time,
                 wrapped, keeps its first letters. (round 38b) Two in a row the start buttons are a flex row whose line
                 with the write button gives it the wider share; "Also on"'s buttons keep one line; the "More episodes"
@@ -210,8 +215,37 @@ class Home(unittest.TestCase):
             sec = page[page.index('aria-labelledby="more-title"'):]
             sec = sec[:sec.index("</section>")]
             hrefs = re.findall(r'<a href="([^"]+)" class="home-more-link', sec)
-            # (round 41) one Documents tile — the Library and the Portfolio in one page — in the Library's place: six tiles
-            self.assertEqual(hrefs, [pre + u for u in ("/bulletin/", "/documents/", "/published/", "/instagram/", "/photos/", "/stay-updated/")])
+            # (round 41) one Documents tile — the Library and the Portfolio in one page — in the Library's place;
+            # (round 43, the owner) Presentations and Games: eight tiles, Stay updated still the last one
+            tiles = (("/bulletin/", "nav.bulletin", "nav.bulletin_desc"), ("/documents/", "nav.documents", "nav.documents_desc"),
+                     ("/orientation/#presentations", "orientation.nav_pres", "home.pres_sub"), ("/games/", "nav.games", "nav.games_desc"),
+                     ("/published/", "nav.published", "nav.published_desc"), ("/photos/", "nav.photos", "nav.photos_desc"),
+                     ("/instagram/", "nav.instagram", "home.ig_sub"), ("/stay-updated/", "nav.stay_updated", "stay.short_desc"))
+            self.assertEqual(hrefs, [pre + u for u, _, _ in tiles])
+            # each tile: its icon (decorative), its name, its page's line (from 640px) — one link named by the two
+            links = re.findall(r'<a href="[^"]+" class="home-more-link .*?</a>', sec, re.S)
+            self.assertEqual([text(a) for a in links], [f"{t(name, lang)} {t(line, lang)}" for _, name, line in tiles])
+            self.assertEqual([line for _, _, line in tiles if t(line, lang).endswith(".")], [], "the lines are not sentences: no full stop")
+            for a in links:
+                self.assertRegex(a, r'<span class="home-more-icon [^"]*" aria-hidden="true"><svg')
+            self.assertEqual(len(set(re.findall(r'<span class="home-more-icon [^>]*>(<svg.*?</svg>)', sec, re.S))), 8, "an icon of its own each")
+        self.assertEqual((t("orientation.nav_pres", "en"), t("orientation.nav_pres", "es")), ("Presentations", "Presentaciones"))
+        self.assertIn('<section id="presentations" ', (ROOT / "src" / "pages" / "orientation.njk").read_text(encoding="utf-8"),
+                      "the section the Presentations tile lands on")
+
+    def test_the_tiles_fill_their_rows(self):
+        """(round 43) one, two or four columns — never three —, so eight tiles leave no hole at any width"""
+        page = (ROOT / "src" / "pages" / "index.njk").read_text(encoding="utf-8")
+        self.assertIn('<div class="container-page home-more-box">', page)
+        self.assertIn('<ul class="home-more mt-5" role="list">', page, "its columns are areas/home.css', not grid-cols-* classes")
+        css = (ROOT / "src" / "assets" / "css" / "areas" / "home.css").read_text(encoding="utf-8")
+        cols = re.findall(r"\.home-more \{ (?:display: grid; )?grid-template-columns: (?:repeat\((\d), )?minmax\(0, 1fr\)", css)
+        self.assertEqual([int(c or 1) for c in cols], [2, 1, 1, 4, 2])
+        self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; }", css, "rows of one height")
+        self.assertIn("@media print { .home-more > li { break-inside: avoid; } }", css, "on paper no card is cut in two")
+        n = len(re.findall(r'\{ url: "', re.search(r"set moreLinks = \[(.*?)\]", page, re.S).group(1)))
+        for c in cols:
+            self.assertEqual(n % int(c or 1), 0, f"{n} tiles in {c or 1} columns")
 
     def test_its_own_stylesheet(self):
         for page, lang, pre in self.each():
@@ -308,21 +342,33 @@ class StripVideo(unittest.TestCase):
         self.assertNotIn("@media (width >= 40rem) { .home-choose-grid { grid-template-columns: repeat(2", start)
 
     def test_whole_words_at_larger_text(self):
-        """(round 38) the Book of the Month card's arrow and "More on this site"'s icon tiles step aside, and its grid
-        takes fewer columns, where a word broke in two (what the browser draws: tests/browser/test_r38_home_layout.py
-        WholeWords, tests/browser/test_r38_large_text.py HomeSmall)"""
+        """(round 38) the Book of the Month card's arrow steps aside where a word broke in two; "More on this site" (round
+        43) is measured by the room its tiles have (what the browser draws: tests/browser/test_r38_home_layout.py
+        WholeWords, tests/browser/test_r38_large_text.py HomeSmall, tests/browser/test_r43_home.py)"""
         css = (ROOT / "src" / "assets" / "css" / "areas" / "home.css").read_text(encoding="utf-8")
-        for rule in ('@media (width < 25rem) { :root:where(.gv-prefs)[data-text="115"] .home-botm-go { display: none; } }',
-                     '@media (width < 30rem) { :root:where(.gv-prefs)[data-text="115"] .home-more-icon { display: none; } }',
-                     '@media (40rem <= width < 48rem) { :root:where(.gv-prefs)[data-text="150"][data-spacing="relaxed"] .home-more { grid-template-columns: minmax(0, 1fr); } }',
-                     '@media (64rem <= width < 72rem) { :root:where(.gv-prefs)[data-text="115"][data-spacing="relaxed"] .home-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }'):
-            self.assertIn(rule, css)
-        # (round 41) "Documentos", one word: the tile steps aside below 400px (it broke at 384–399px) and sits closer to
-        # the name to 415px; at 115 % below 360px the card's sides are 0.5rem and the name a touch smaller
-        self.assertIn("@media (width < 25rem) { .home-more-icon { display: none; } }", css)
-        self.assertIn("@media (25rem <= width < 26rem) { .home-more-link { gap: 0.5rem; } }", css)
-        self.assertIn('@media (width < 22.5rem) {\n  :root:where(.gv-prefs)[data-text="115"] .home-more-link { padding-inline: 0.5rem; }\n'
-                      '  :root:where(.gv-prefs)[data-text="115"] .home-more-link .font-semibold { font-size: 0.9375rem; }\n}', css)
+        self.assertIn('@media (width < 25rem) { :root:where(.gv-prefs)[data-text="115"] .home-botm-go { display: none; } }', css)
+        # (round 43) "Presentaciones", the longest name, is 7.5em wide (9.2em with relaxed spacing): the icon's tile gets
+        # smaller, then steps aside, then the card's sides and the name shrink a little; two columns only where two such
+        # tiles fit, four (from 1024px) only where four with their icons do — in em of the visitor's text size, so no
+        # rule names a text size (the one for relaxed spacing is wider)
+        relaxed = ':root:where(.gv-prefs)[data-spacing="relaxed"] '
+        self.assertIn(".home-more-box { container: home-more / inline-size; }", css)
+        self.assertIn(".home-more > li { container: home-more-tile / inline-size; }", css)
+        for at, pre in (("13.2em", ""), ("14.9em", relaxed)):
+            self.assertIn(f"@container home-more-tile (width < {at}) {{\n  {pre}.home-more-link {{ gap: 0.5rem; padding: 0.5rem; }}\n"
+                          f"  {pre}.home-more-icon {{ width: 1.75rem; height: 1.75rem; }}\n}}", css)
+        for at, pre in (("11.1em", ""), ("12.85em", relaxed)):
+            self.assertIn(f"@container home-more-tile (width < {at}) {{\n  {pre}.home-more-link {{ padding: 0.75rem; }}\n"
+                          f"  {pre}.home-more-icon {{ display: none; }}\n}}", css)
+        for at, pre in (("9.4em", ""), ("11.1em", relaxed)):
+            self.assertIn(f"@container home-more-tile (width < {at}) {{\n  {pre}.home-more-link {{ padding-inline: 0.5rem; }}\n"
+                          f"  {pre}.home-more-name {{ font-size: 0.9375rem; }}\n}}", css)
+        for at, pre in (("17.55em", ""), ("20.75em", relaxed)):
+            self.assertIn(f"@container home-more (width < {at}) {{ {pre}.home-more {{ grid-template-columns: minmax(0, 1fr); }} }}", css)
+        self.assertIn("@media (width >= 64rem) {\n  @container home-more (width >= 55.1em) { .home-more { grid-template-columns: "
+                      f"repeat(4, minmax(0, 1fr)); }} }}\n  @container home-more (width < 61.9em) {{ {relaxed}.home-more {{ "
+                      "grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n}", css)
+        self.assertNotRegex(css, r'data-text="\d+"\][^{]*\.home-more(?:-link|-icon|-name)?[ ,{]', "no list of widths per text size")
         page = (ROOT / "src" / "pages" / "index.njk").read_text(encoding="utf-8")
         self.assertIn('<span class="home-botm-go shrink-0', page)
         # (round 38b) "Also on": each button keeps one line in the row that scrolls sideways below 1024px ("Pod|casts");
@@ -382,11 +428,11 @@ NONE_PINNED = {"announcements": {"updated": "2026-11-26T06:00:00Z", "items": [
 ]}}
 
 
-def build_with(case, data: dict) -> dict:
+def build_with(case, data: dict, **env: str) -> dict:
     with tempfile.TemporaryDirectory(prefix="gv-home-pins-") as folder:
         for name, body in data.items():
             Path(folder, name + ".json").write_text(json.dumps(body), encoding="utf-8")
-        return run_js(case, PAGES_JS, now="2026-11-26T15:00:00Z", timeout=600, env={"SITE_DATA": folder, "WRITERS_ARCHIVE": ""})
+        return run_js(case, PAGES_JS, now="2026-11-26T15:00:00Z", timeout=600, env={"SITE_DATA": folder, "WRITERS_ARCHIVE": "", **env})
 
 
 class PinnedBulletin(unittest.TestCase):
@@ -394,7 +440,9 @@ class PinnedBulletin(unittest.TestCase):
 
     def setUp(self):
         if PinnedBulletin.built is None:
-            PinnedBulletin.built = {"pinned": build_with(self, PINNED_DATA), "none": build_with(self, NONE_PINNED)}
+            # (the second build has no deck either: src/_data/presentations.js reads a folder that is not there)
+            PinnedBulletin.built = {"pinned": build_with(self, PINNED_DATA),
+                                    "none": build_with(self, NONE_PINNED, PRESENTATIONS_DIR="tests/fixtures/no-such-decks")}
 
     def test_the_pinned_posts_near_the_top(self):
         for url, lang in (("/", "en"), ("/es/", "es")):
@@ -429,6 +477,22 @@ class PinnedBulletin(unittest.TestCase):
                 page = PinnedBulletin.built["none"][url]
                 self.assertNotIn("home-pins", page)
                 self.assertNotIn("pins-title", page)
+
+    def test_without_decks_the_presentations_tile_is_gvr_101s(self):
+        """(round 43) no deck file, no #presentations on GVR / RLV 101 (tests/test_orientation.py): the tile opens that page
+        under its own name — eight tiles still —, and with decks the section"""
+        for build, tile in (("none", ("/orientation/", "nav.orientation", "nav.orientation_desc")),
+                            ("pinned", ("/orientation/#presentations", "orientation.nav_pres", "home.pres_sub"))):
+            for url, lang in (("/", "en"), ("/es/", "es")):
+                with self.subTest(build=build, url=url):
+                    links = re.findall(r'<a href="([^"]+)" class="home-more-link (.*?)</a>', PinnedBulletin.built[build][url], re.S)
+                    self.assertEqual(len(links), 8)
+                    href, name, line = tile
+                    self.assertEqual(links[2][0], ("/es" if lang == "es" else "") + href)
+                    self.assertEqual(text("<a " + links[2][1]), f"{t(name, lang)} {t(line, lang)}")
+                    icons = [re.search(r"<svg.*?</svg>", a, re.S).group(0) for _, a in links]
+                    self.assertEqual(len(set(icons)), 8, "an icon of its own each")
+                    self.assertFalse(t(line, lang).endswith("."))
 
     def test_its_look(self):
         css = (ROOT / "src" / "assets" / "css" / "areas" / "home.css").read_text(encoding="utf-8")

@@ -24,8 +24,8 @@ old address forwarding with its #hash, GVGamesUI) is tests/browser/test_r40_game
                   › Grapevine & La Viña Bingo, the next steps start with the Games hub (its card naming the other games,
                   OnlyBuilt); /gvr/'s Bingo section keeps its
                   button (now to /games/bingo/) and adds "More games" (/games/).
-  * OldAddress  — /gvr/bingo/ and /es/gvr/bingo/ are forwarding stubs: noindex, canonical /games/bingo/, a meta
-                  refresh to it, and the script — run here with a made-up address — sends a link's ?query and #hash
+  * OldAddress  — /gvr/bingo/ and /es/gvr/bingo/ are forwarding stubs: canonical /games/bingo/, a meta refresh
+                  to it, its link previews that page's (round 43; until then noindex), and the script — run here with a made-up address — sends a link's ?query and #hash
                   along (a bingo link's whole setup is in its hash); its "go" link too; never in the sitemap or the
                   site search.
   * Found       — the hub (page:games, from the menu) and Bingo (page:games-bingo) in both search indexes, with their
@@ -220,8 +220,8 @@ class Hub(unittest.TestCase):
             soup = self.b["soup"][url]
             with self.subTest(lang=L):
                 self.assertEqual(soup.html.get("lang"), L)
-                site_title = (site["title_es"] or site["title"]) if L == "es" else site["title"]
-                self.assertEqual(soup.title.string, f"{self.s['nav.games'][L]} · {site_title} — NETA 65")
+                # (round 43: its name in full, src/_i18n/headtitle.json — it says both magazines, so only "NETA 65" follows)
+                self.assertEqual(soup.title.string, f"{self.s['headtitle.nav.games'][L]} · NETA 65")
                 self.assertEqual(soup.select_one('meta[name="description"]')["content"], self.s["games.meta_desc"][L])
                 self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], base + url)
                 alt = {a["hreflang"]: a["href"] for a in soup.select('link[rel="alternate"][hreflang]')}
@@ -319,7 +319,12 @@ class BingoMoved(unittest.TestCase):
                 self.assertEqual([(i["name"], i.get("item")) for i in crumbs["itemListElement"]],
                                  [(self.s["nav.home"][L], base + ("/es/" if L == "es" else "/")),
                                   (self.s["nav.games"][L], base + HUB[L]), (self.s["bingo.title"][L], None)])
-                self.assertEqual({a["href"] for a in soup.select('a[aria-current="page"]')}, {HUB[L]})
+                # the menu marks Committee › Games; the page's own tab is in the games' bar (round 43: the bars on a
+                # game's page, tests/test_r43_games.py)
+                own = soup.select('.cm-subnav-row.is-games a[aria-current="page"]')
+                self.assertEqual([a["href"] for a in own], [url])
+                self.assertEqual([a["href"] for a in soup.select('a[aria-current="page"]') if a not in own], [], "one page is the one you are on")
+                self.assertEqual({a["href"] for a in soup.select('a[aria-current="true"]')}, {HUB[L]}, "its section, in the menus and the bar")
                 nxt = [a["href"] for a in soup.select("section#next a[href]")]
                 self.assertEqual(nxt[:2], [HUB[L], CORNER[L]], "the Games hub first, then the GVR / RLV corner")
                 self.assertNotIn("/gvr/bingo/", soup.decode())
@@ -423,7 +428,10 @@ class OldAddress(unittest.TestCase):
             target = BINGO[L]
             with self.subTest(lang=L):
                 self.assertIsNone(soup.select_one("header"), "a stand-alone page, no layout")
-                self.assertEqual(soup.select_one('meta[name="robots"]')["content"], "noindex")
+                self.assertIsNone(soup.select_one('meta[name="robots"]'))
+                page = self.b["soup"][target]
+                for sel in ('meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:image"]', 'meta[property="og:url"]'):
+                    self.assertEqual(soup.select_one(sel)["content"], page.select_one(sel)["content"], sel)
                 self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], base + target)
                 self.assertEqual(soup.select_one('meta[http-equiv="refresh"]')["content"], f"0; url={target}")
                 self.assertEqual(soup.html.get("lang"), L)
@@ -528,13 +536,15 @@ class Strings(unittest.TestCase):
         for k in ("print", "print_help", "copy_link", "link_copied", "link_select", "new_code", "code", "code_help",
                   "code_bad", "sheets", "same", "diff", "key", "key_none", "key_end", "paper", "paper_letter", "paper_a4",
                   "orient", "orient_portrait", "orient_landscape", "ink_color", "ink_bw", "sheet_lang", "lang_en", "lang_es",
-                  "title", "name_line", "large", "level_easy", "level_medium", "level_hard", "level_expert", "level_custom",
+                  "title", "intro", "intro_help", "intro_fits", "intro_cut", "info", "info_help", "name_line", "large", "level_easy", "level_medium", "level_hard", "level_expert", "level_custom",
                   "start_over", "over_q", "over_yes", "over_no", "preview", "jump", "prev", "next", "sheet_n",
                   "pages_one", "pages_many", "busy", "saved_note", "nojs_title", "nojs_sample", "nojs_screen",
                   "broken_title", "broken_text", "reload", "fullscreen", "fullscreen_exit", "present", "present_exit", "offline"):
             self.assertIn("games.ui." + k, ui)
-        for k in ("name", "group", "date", "puzzle_of", "sheet_of", "page_of", "answer_key", "answers_for", "more", "anon"):
+        for k in ("name", "group", "date", "puzzle_of", "sheet_of", "page_of", "answer_key", "answers_for", "anon"):
             self.has("games.sheet." + k, "a sheet")
+        # (round 43: no sheet says "Find more at aagrapevine.org and aalavina.org" any more)
+        self.assertNotIn("games.sheet.more", self.s)
         for L in LANGS:
             self.assertEqual(set(re.findall(r"\{(\w+)\}", self.s["games.sheet.puzzle_of"][L])), {"n", "total", "code"})
         # a game page (gamesWords: true) gets them from the layout, for games-ui.js: the builder's in the page's

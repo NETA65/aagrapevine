@@ -173,7 +173,7 @@ class EventsPage(unittest.TestCase):
                     self.assertEqual(attr(tile["attrs"], "data-cm-title"), title)
                     self.assertEqual(attr(tile["attrs"], "aria-label"),
                                      T["committee.events.view_flyer_of"][lang].replace("{title}", title))
-                    self.assertIn(f'<img src="{THUMB.format(fid)}" alt=""', tile["body"])
+                    self.assertIn(f'<img src="{THUMB.format(fid)}" alt="{T["committee.events.flyer_alt"][lang].replace("{title}", title)}"', tile["body"])
                     self.assertIn(f'<span class="cm-flyer-word">{T["committee.events.flyer"][lang]}</span>', tile["body"])
                     self.assertIn('class="card ev-accent ev-tone-' + key + ' cm-event"', card, "tile | text, like an event card")
                     self.assertLess(card.index('<div class="min-w-0 flex-1">'), card.index('class="cm-flyer-thumb'))
@@ -221,7 +221,7 @@ class MeetingsPage(unittest.TestCase):
                     self.assertEqual(attr(tile["attrs"], "data-cm-preview"), PREVIEW.format(fid))
                     self.assertEqual(attr(tile["attrs"], "aria-label"),
                                      T["committee.events.view_flyer_of"][lang].replace("{title}", title))
-                    self.assertIn(f'<img src="{THUMB.format(fid)}" alt=""', tile["body"])
+                    self.assertIn(f'<img src="{THUMB.format(fid)}" alt="{T["committee.events.flyer_alt"][lang].replace("{title}", title)}"', tile["body"])
                     # the card's coloured top part holds it; the title and the text keep the whole width
                     top = card[:card.index('<div class="@container')]
                     self.assertIn("cm-flyer-thumb", top)

@@ -46,7 +46,7 @@ export function eventRedirects(items, cancelled, site, langs = ["en", "es"]) {
     if (!olds.length || !EVENT_PAGE_ANCHOR.test(anchor)) continue;
     if (eventCancelled(it) && (it.extra?.past === true || (eventEndMs(it) ?? 0) <= now)) continue;
     for (const lang of langs) {
-      const title = tidyBrackets(String(it.i18n?.title?.[lang] || it.title || "").replace(/\s+/g, " ").trim());
+      const title = tidyBrackets(String(it.i18n?.title?.[lang] || it.title || "").replace(/\s+/g, " ").trim(), lang);
       for (const a of olds) {
         const path = eventPagePath({ anchor: a }, lang);
         if (seen.has(path)) continue;

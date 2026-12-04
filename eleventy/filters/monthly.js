@@ -361,7 +361,7 @@ function dateRow(e, L, ctx, extra = {}) {
   const shownDay = d.start < ctx.first ? ctx.first : d.start;
   const overAt = iso(eventEndMs(e));
   const href = extra.kind === "committee" ? COMMITTEE_MEETING_PATH : eventLink(e, "en", ctx.links, { page: true }) || e.url || "/events/";
-  const title = tidyBrackets(clean(tr(e, "title", L)));
+  const title = tidyBrackets(clean(tr(e, "title", L)), L);
   const city = clean(ex.city);
   const state = clean(ex.state);
   return Object.defineProperty({

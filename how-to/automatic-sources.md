@@ -751,8 +751,17 @@ come in). The search box's hint is short (*Title or season…*, so it fits a 320
 readers says it all (*Search videos by title, playlist or season*). **Reset filters** (shown whenever
 the filters are not the default) goes back to videos and Shorts, newest first. The server writes the default view:
 its first 24 cards, "Showing 24 of N" and the counts; every other choice loads the full list (`/videos-index.json`,
-every video) in the browser. Without JavaScript the page shows those 24 cards and a line saying the filters need
-JavaScript, with the channel's link. The hero's numbers: the videos shown by default, the weekly open meeting
+every video) in the browser. Without JavaScript the page shows those cards and a line saying the filters need
+JavaScript, with the channel's link. **The grid is always full** (since round 43, December 2026): how many videos show
+is worked out from the columns the screen has — the most full rows that 24 cards fill, so 24 in one, two, three or
+four columns and 20 in five (from a window 1800 px wide; fewer columns with larger text) —, **Load more** adds as many,
+and the last row is never short while there are more videos, also after the window is resized, a phone or tablet turned, or
+the text size changed (before **Load more** the new columns' own first page: 24 in four columns, 20 in five, 24 again;
+after it the last row is filled with the next videos). Only one thing goes over 24 without **Load more**: a card that the
+keyboard is on, or whose video is playing, never goes away, so its row is filled up instead (25 in five columns). Only the
+end of the list can be a short row, and a list of 24 or fewer is shown whole. If the full list cannot load, **Load more**
+leaves the grid as it is, says so and stays, to try again. The same holds before the page's script has
+started and without JavaScript. The hero's numbers: the videos shown by default, the weekly open meeting
 recordings and the podcast episodes. Home *Listen & Watch*: the
 newest non-Short as one compact strip under the episodes (since November 2026), skipping YouTube copies of
 the episodes shown above it — since round 41 of a kind Watch lists by default (a story or an ASL share; a weekly open
@@ -2167,7 +2176,7 @@ More on runs, the Morning check and the run summary: [Automation and troubleshoo
 
 | Page (English · Spanish) | What the automatic sources put there |
 |---|---|
-| Home `/` · `/es/` | (a short page since November 2026) the next committee meeting's and the next Grapevine Meeting's cards; *Where would you like to start?* (four buttons: the writing one with the next story deadline, the subscribing one "from $… a month" once the stores' prices are known); *Pinned on the Bulletin* (only the pinned posts, two at most, and only while one is on); the daily quote card; *From the magazines* (each magazine's current cover and 3 stories from its latest issue, the featured ones first), "this month in the Shop" (while the Book of the Month offer is on) and the *Write for the magazines* line (the themes and deadlines; the deadlines calendar while a deadline is open); *Listen & watch* (the newest episode, which plays there, beside *More episodes* — the next 3, 2 on phones — with the weekly open meetings' line under them, then the newest video as one compact strip); *Upcoming events* (the next 3 — our two monthly meetings are in the cards at the top — and a *Grapevine meetings near you* button while our Area has one); *More on this site*: links, no sections, to the Bulletin, Documents, Published writers, Instagram, Photos and Stay updated |
+| Home `/` · `/es/` | (a short page since November 2026) the next committee meeting's and the next Grapevine Meeting's cards; *Where would you like to start?* (four buttons: the writing one with the next story deadline, the subscribing one "from $… a month" once the stores' prices are known); *Pinned on the Bulletin* (only the pinned posts, two at most, and only while one is on); the daily quote card; *From the magazines* (each magazine's current cover and 3 stories from its latest issue, the featured ones first), "this month in the Shop" (while the Book of the Month offer is on) and the *Write for the magazines* line (the themes and deadlines; the deadlines calendar while a deadline is open); *Listen & watch* (the newest episode, which plays there, beside *More episodes* — the next 3, 2 on phones — with the weekly open meetings' line under them, then the newest video as one compact strip); *Upcoming events* (the next 3 — our two monthly meetings are in the cards at the top — and a *Grapevine meetings near you* button while our Area has one); *More on this site*: links, no sections, to the Bulletin, Documents, the Presentations on GVR / RLV 101, Games, Published writers, Photos, Instagram and Stay updated |
 | `/read/` · `/es/read/` | magazine stories: the current issues and the archive |
 | `/published/` · `/es/published/` | stories by writers from Area 65 and Texas; editorial themes; the Texas writers archive (`#archive`: the archive files + every captured Texas story) |
 | `/documents/` · `/es/documents/` | official documents (next to the committee's own files from Drive) |

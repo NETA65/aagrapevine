@@ -15,13 +15,18 @@
        big as the screen allows, the result in big words. A grid: the title, the result and the buttons take the
        room their words need (they never shrink under them, whatever the text size), the wheel the rest (a size
        container: the wheel is the biggest square in it); on a short landscape screen (a phone on its side) the
-       wheel on the left, the rest beside it.
+       wheel on the left, the rest beside it. "© 2026 grapevine.neta65.org" (round 43) is the last thing, small, in a
+       place of its own in the grid — the last row; at the buttons' right on a laptop or a TV —, so it is never over
+       anything.
      · THE SETTINGS — the prize rows (a colour swatch, the ready-made prize or "Your own words…", the box for them),
        the tools; the rest is the games' frame (gm-*).
      · THE PAGES — the printed sheets (.gm-sheet.whl-sheet, white paper with dark ink in both themes): the wheel page
-       (its SVG sized in inches by the script, its words at 9 pt or more), the pointer page (the arrow and the stand
-       to cut out, the steps), the prize sign (every prize on one line at the size the core chose: --pt). Nothing on
-       paper under 7 pt (the small print is 7.5 pt).
+       (its SVG sized in inches by the script, its words at 9 pt or more, its line of instructions under it), the
+       pointer page (the arrow and the stand to cut out, the steps), the prize sign (every prize on one line at the size
+       the core chose: --pt). Each with the games' Meetings & contact strip (round 43) across the page, over the small
+       print — or, data-layout="side" (landscape), in a column (--col) beside the wheel, with its instructions, or
+       beside the list. Nothing on paper under 7 pt (the small print is 7.5 pt). The sizes the core reserves for the head,
+       the instructions and the small print are prize-wheel-core.js HEAD_IN, HOW_IN, FOOT_IN …
    ===================================================================== */
 
 /* ================= THE WHEEL ================= */
@@ -80,11 +85,15 @@
 .whl-last > li { overflow-wrap: anywhere; }
 .whl-clear { justify-self: start; margin-top: 0.25rem; }
 .whl-clear-ask { margin-top: 0.5rem; }
+/* ("© 2026 grapevine.neta65.org", small, under the buttons; in presentation mode at its own place, below) */
+.whl-copy { font-size: 0.8125rem; line-height: 1.3; color: var(--c-muted); text-align: center; overflow-wrap: anywhere; }
 #whl-hist-h:focus { outline: none; }
 #whl-hist-h:focus-visible { outline: 2px solid var(--c-gv); outline-offset: 3px; border-radius: 0.25rem; }
-/* the component waits for its script (x-ignore, taken away by prize-wheel.js on alpine:init): without it, out of sight
-   — the page's notice says the game could not start */
-.whl-app[x-ignore] { display: none; }
+/* the component waits for its script (x-ignore, taken away by prize-wheel.js on alpine:init): out of sight, a screen's
+   height kept for it — what is under it never jumps as it starts —, and gone when the script did not run: the page's
+   notice says the game could not start (its x-show: no display: none) */
+.whl-app[x-ignore] { height: 100vh; overflow: hidden; visibility: hidden; }
+.whl-alert-wrap:has(> .whl-alert-load:not([x-cloak]):not([style*="none"])) + .whl-app[x-ignore] { display: none; }
 
 /* ================= PRESENTATION MODE ================= */
 /* (a grid, not the play area's flex column: a flex item with a min-height of its own — the banner's 3.5rem — shrank
@@ -94,10 +103,11 @@
    small phone at 150 % text and pushed the wheel and Spin off the screen), and so do the gaps on a short screen. On a
    screen too small for all of it — a 320px phone at large text — the view scrolls) */
 .whl-play:fullscreen, .whl-play.is-own {
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content minmax(10rem, 1fr) max-content max-content;
-  grid-template-areas: "title" "wheel" "banner" "controls"; justify-items: center; align-items: center; gap: min(1rem, 2dvh);
-  width: 100%; height: 100%; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
-  max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  --copy: clamp(11px, 0.4rem + 0.55vmin, 1.125rem);
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content minmax(min(10rem, 36dvh), 1fr) max-content max-content max-content;
+  grid-template-areas: "title" "wheel" "banner" "controls" "copy"; justify-items: center; align-items: center; gap: min(1rem, 2dvh);
+  width: 100%; height: 100%; padding: max(min(1rem, 2.5dvh), env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+  max(min(1rem, 2.5dvh), env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   background: var(--c-paper); overflow: auto; }
 .whl-play::backdrop { background: var(--c-paper); }
 .whl-play.is-own { position: fixed; inset: 0; z-index: 70; }
@@ -105,8 +115,19 @@ html.whl-own-view, html.whl-own-view body { overflow: hidden; }
 :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-title { grid-area: title; font-size: clamp(1.75rem, 1rem + 2.5vw, 3rem); }
 :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-banner { grid-area: banner; width: auto; max-width: min(100%, 60rem); }
 :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-controls { grid-area: controls; }
+/* (small and quiet — the muted ink reads at 4.5:1 or more in every theme —, one line, the last thing on the screen) */
+:is(.whl-play:fullscreen, .whl-play.is-own) > .whl-copy { grid-area: copy; max-width: 100%; margin-top: calc(min(1rem, 2dvh) * -0.4); font-size: var(--copy);
+  line-height: 1.2; color: var(--c-muted); text-align: center; overflow-wrap: anywhere; }
 /* (big, and never over 7 % of the screen's height: with the title and the buttons, the wheel keeps the most of it) */
 :is(.whl-play:fullscreen, .whl-play.is-own) .whl-banner.has-result .whl-result { font-size: clamp(1.25rem, min(1rem + 3.5vw, 7dvh), 4rem); }
+/* (a laptop, a TV: at the right end of the buttons' row — the wheel keeps the whole height it had; the buttons stay in the
+   middle, with the line's room kept free at both their ends: 20 of its ems, our address takes 15) */
+@media (orientation: landscape) and (min-width: 80rem) and (min-height: 40.0625rem) {
+  .whl-play:fullscreen, .whl-play.is-own { grid-template-rows: max-content minmax(min(10rem, 36dvh), 1fr) max-content max-content;
+    grid-template-areas: "title" "wheel" "banner" "controls"; }
+  :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-controls { padding-inline: calc(20 * var(--copy)); }
+  :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-copy { grid-area: controls; align-self: end; justify-self: end; max-width: calc(20 * var(--copy)); margin-top: 0; text-align: end; }
+}
 /* (one big Spin button right under the result: no "Spin again" beside it — Space and Enter spin too) */
 :is(.whl-play:fullscreen, .whl-play.is-own) .whl-again { display: none !important; }
 /* the wheel: the biggest square its room holds (a size container — its own size never comes from the wheel; the
@@ -124,15 +145,17 @@ html.whl-own-view, html.whl-own-view body { overflow: hidden; }
    its bottom and the Leave button pushed under the screen */
 @media (orientation: landscape) and (max-height: 40rem) {
   .whl-play:fullscreen, .whl-play.is-own {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) max-content max-content max-content minmax(0, 1fr);
-    grid-template-areas: "wheel ." "wheel title" "wheel banner" "wheel controls" "wheel ."; gap: 0 1.25rem; }
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) max-content max-content max-content minmax(max-content, 1fr);
+    grid-template-areas: "wheel ." "wheel title" "wheel banner" "wheel controls" "wheel copy"; gap: 0 1.25rem; }
   :is(.whl-play:fullscreen, .whl-play.is-own) .whl-wheel { width: min(55vw, calc(100vh - 2rem)); width: min(55vw, calc(100dvh - 2rem));
     width: min(100cqw, 99cqh, calc(100dvh - 2rem)); }
   :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-title { font-size: clamp(1.25rem, 0.75rem + 2vw, 2.25rem); }
   :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-banner { width: 100%; margin-block: 0.75rem; }
   :is(.whl-play:fullscreen, .whl-play.is-own) .whl-banner.has-result .whl-result { font-size: clamp(1.125rem, min(0.75rem + 2.5vw, 8dvh), 3rem); }
+  /* (under the buttons, at the bottom: its row is the one that centred them with the empty one above) */
+  :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-copy { align-self: end; margin-top: 0; padding-top: 0.5rem; }
   :is(.whl-play:fullscreen, .whl-play.is-own) > .whl-wheel-box { align-self: start; position: sticky; top: 0;
-    max-height: calc(100dvh - max(1rem, env(safe-area-inset-top)) - max(1rem, env(safe-area-inset-bottom))); }
+    max-height: calc(100dvh - max(min(1rem, 2.5dvh), env(safe-area-inset-top)) - max(min(1rem, 2.5dvh), env(safe-area-inset-bottom))); }
 }
 
 /* ================= THE SETTINGS ================= */
@@ -146,29 +169,44 @@ html.whl-own-view, html.whl-own-view body { overflow: hidden; }
 .whl-swatch { flex: none; width: 1.125rem; height: 1.125rem; border-radius: 50%; border: 1.5px solid var(--c-field); }
 .whl-own { margin-top: 0.5rem; }
 .whl-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* (a switch's words go under it where its longest word has no room beside it: a 320px phone at 150 % with relaxed spacing) */
+.whl-app .gm-switch-row { flex-wrap: wrap; row-gap: 0.25rem; }
+.whl-app .gm-switch-row > span { flex: 1 1 0%; }
 
 /* ================= THE PAGES ================= */
-.whl-sheet-title { font-size: 24pt; }
-.whl-sheet-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15in;
-  margin-top: 0.15in; }
+/* (a title of one line, or two: a longer one is made smaller, then cut — prize-wheel.js fitSheet, GVGamesUI.twoLines) */
+.whl-sheet-title { --lh: 1.1; font-size: 24pt; line-height: var(--lh); }
+.whl-sheet-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.06in;
+  margin-top: 0.12in; }
+/* (the wheel's drawing has a blank edge outside its cut circle: the script's negative margin, the core's trim, takes it
+   off, so the cut circle is what the page is laid out with) */
 .whl-sheet-svg, .whl-pointer-svg { display: block; flex: none; overflow: visible; font-family: var(--font-sans); }
-.whl-sheet-how { --lh: 1.3; flex: 1 1 100%; font-size: 8.5pt; color: var(--ink); }
-.whl-steps { --lh: 1.4; align-self: stretch; font-size: 10.5pt; color: var(--ink); }
+.whl-sheet-how { --lh: 1.3; flex: none; max-width: 100%; font-size: 9pt; color: var(--ink); text-align: center; }
+.whl-steps { --lh: 1.3; flex: none; align-self: stretch; margin-top: 0.06in; font-size: 10.5pt; color: var(--ink); white-space: pre-line; }
+/* in landscape: the wheel, and beside it a column with its instructions over the Meetings & contact strip (or the prize
+   sign's list, and the strip; the strip in Large print's size: the column has the room). With no strip the instructions stand in the wheel's right margin, the wheel in the
+   page's middle (an empty column as wide on its left) */
+.whl-sheet[data-layout="side"] > .whl-sheet-body { flex-direction: row; align-items: stretch; justify-content: space-between; gap: 0.25in; }
+.whl-sheet[data-layout="side"] > .whl-sheet-body > .whl-sheet-svg { align-self: center; }
+.whl-sheet-col { flex: none; width: var(--col); display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.whl-sheet-col > .whl-sheet-how { font-size: 9.5pt; text-align: start; }
+.whl-sheet[data-layout="side"] > .whl-sheet-body:has(> .is-bare) { gap: 0.125in; }
+.whl-sheet[data-layout="side"] > .whl-sheet-body:has(> .is-bare)::before { content: ""; flex: none; width: var(--col); }
 /* the prize sign: one prize a line, the number in its segment's colour (in ink with the ink saver) */
 .whl-sign-list { --pt: 24pt; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--pt) * 0.45);
   align-self: stretch; margin: 0; padding: 0; list-style: none; }
 .whl-sign-item { --lh: 1.15; display: flex; align-items: center; gap: 0.18in; min-width: 0; font-size: var(--pt); font-weight: 700; color: var(--ink);
   white-space: nowrap; }
 .whl-sign-sw { flex: none; display: grid; place-items: center; width: 0.5in; height: 0.5in; border-radius: 50%; border: 1pt solid var(--ink);
-  font-size: 14pt; font-weight: 700; line-height: 1; }
+  font-size: 14pt; font-weight: 700; line-height: 1;
+  /* (its colour prints with the browser's "Background graphics" off too: a dark one's number is white) */
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .whl-sheet[data-ink="bw"] .whl-sign-sw { background: #fff !important; color: var(--ink) !important; }
 .whl-sign-t { min-width: 0; }
 /* the sample (no JavaScript) and the preview show the wheel page as it prints */
 .whl-stage { min-height: 10rem; }
-/* without JavaScript, on paper: the sample wheel alone (areas/games.css), its section's spacing taken away (the page's
-   .gm-nojs is a section of its own here), and at 94 % — a Letter-sized page that fits A4 paper too (the wheel's words
-   still 8.5 pt and more) */
+/* without JavaScript, on paper: the sample wheel alone at its real size (areas/games.css), its section's spacing taken
+   away (the page's .gm-nojs is a section of its own here) */
 @media print {
   :root:not(.js) .whl-nojs { margin: 0 !important; padding: 0 !important; max-width: none !important; }
-  :root:not(.js) .whl-nojs .gm-sample-stage > .whl-sheet { zoom: 0.94; }
 }

@@ -12,10 +12,11 @@
 //   loadCrossword(opts)           → the `crossword` global: { file, found, rows, items, problems, themes }
 //   logCrosswordProblems(problems)→ the build log's "[crossword] N problem(s) — left out:" lines
 //   themeNamesOf(json)            → the themes src/_i18n/crossword.json names ("crossword.theme.<theme>", en and es)
-//   crosswordSample(crossword, lang, opts) → { ok, settings, sheet } — puzzle 1 of the game code SAMPLE_CODE ("GV65")
-//                                  at Easy in the page's language, made by crossword-core.js itself (game-cores.js
-//                                  gameCore: the very sheet the builder draws with those settings); ok false (sheet
-//                                  null) when the clues are too few or the core is missing. opts.words: the page's
+//   crosswordSample(crossword, lang, opts) → { ok, settings, sheet, words, intro (the line under the title) } — puzzle 1
+//                                  of the game code SAMPLE_CODE ("GV65") at Easy in the page's language, made by
+//                                  crossword-core.js itself (game-cores.js gameCore: the very sheet the builder draws
+//                                  with those settings); ok false (sheet null) when the clues are too few or the
+//                                  core is missing. opts.words: the page's
 //                                  sheet words in that language (src/_i18n/crossword.json crossword.sheet.* and
 //                                  games.json games.sheet.*: what is missing comes from GVCrossword.WORDS).
 //
@@ -318,7 +319,7 @@ export function crosswordSample(crossword, lang = "en", opts = {}) {
   const words = plain(X.wordsFor(L, isMap(opts) ? opts.words : null));
   const sheet = plain(X.sheet(items, settings, 0, words));
   if (sheet.error) return { ok: false, settings, sheet: null, words };
-  return { ok: true, settings, sheet, words };
+  return { ok: true, settings, sheet, words, intro: X.introOf(settings, words, sheet.bank.length) };
 }
 
 export default function (eleventyConfig) {

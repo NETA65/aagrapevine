@@ -518,7 +518,8 @@ class Calendars(unittest.TestCase):
         g, ge = en["ev:manual:2099-11-28-garland"], es["ev:manual:2099-11-28-garland"]
         self.assertEqual(g["title"], "Cancelled: Test Writing Workshop — Garland, November 28, 2099")
         self.assertEqual(ge["title"], "Cancelado: Taller de Prueba — Garland, 28 de noviembre de 2099")
-        self.assertEqual((g["h1"], ge["h1"]), ("Cancelled: Test Writing Workshop — Garland", "Cancelado: Taller de Prueba — Garland"))
+        # (round 43: the notice's h1 is its title with the day — two cancelled dates of a series had one h1)
+        self.assertNotIn("h1", g)
         self.assertEqual(g["description"], "Cancelled. It was planned for Saturday, November 28, 2099, 7:00 – 9:00 PM CST · "
                                            "Grupo Uno, Garland.")
         self.assertEqual(g["was"], "It was planned for Saturday, November 28, 2099, 7:00 – 9:00 PM CST at Grupo Uno, "
@@ -548,6 +549,7 @@ class Calendars(unittest.TestCase):
                          slug="2099-03-19-timed", **loc), "title": "Timed Assembly"}
         cancelled = [day("ev:manual:2099-03-19-assembly", "2099-03-19", "2099-03-21", **loc),
                      day("ev:manual:2099-12-31-new-year", "2099-12-31", "2100-01-02", **loc),
+                     day("ev:manual:2099-01-09-city", "2099-01-09", "2099-01-11", location="El Paso, Texas", city="El Paso", state="TX"),
                      day("ev:manual:2099-04-09-online", "2099-04-09", "2099-04-10", online_url="https://zoom.us/j/1",
                          platform="Zoom"),
                      day("ev:manual:2099-05-14-tba", "2099-05-14", "2099-05-15", location="Tyler, TX", location_tba=True),
@@ -573,6 +575,9 @@ class Calendars(unittest.TestCase):
             "It was planned from Thursday, December 31, 2099 to Saturday, January 2, 2100 at "), en["ev:manual:2099-12-31-new-year"]["was"])
         self.assertTrue(es["ev:manual:2099-12-31-new-year"]["was"].startswith(
             "Estaba previsto del jueves, 31 de diciembre de 2099 al sábado, 2 de enero de 2100 en "))
+        # a city alone: "in" it, never "at"
+        self.assertEqual(en["ev:manual:2099-01-09-city"]["was"], "It was planned from Friday, January 9 to Sunday, January 11, 2099 in El Paso, Texas.")
+        self.assertEqual(es["ev:manual:2099-01-09-city"]["was"], "Estaba previsto del viernes, 9 de enero al domingo, 11 de enero de 2099 en El Paso, Texas.")
         # online; a place to be announced: its days alone
         self.assertEqual(en["ev:manual:2099-04-09-online"]["was"], "It was planned from Thursday, April 9 to Friday, April 10, "
                                                                    "2099, online.")
@@ -739,6 +744,7 @@ class TheNoticePage(unittest.TestCase):
                     p = pages[f"{lang}/events/{slug}/"]
                     self.assertIn("<h1", p)
                     self.assertIn("Cancelled: " if not lang else "Cancelado: ", text_of(p[p.index("<h1"):]))
+                    self.assertIn("2099", text_of(p[p.index("<h1"):p.index("</h1>")]), "its day too (round 43)")
                     self.assertNotIn("evcancel.", p)
                     self.assertNotIn("noindex", "".join(re.findall(r'<meta name="robots"[^>]*>', p)))
                     self.assertIn(f'<link rel="canonical" href="{BASE}{lang}/events/{slug}/">', p)
@@ -770,8 +776,8 @@ class TheNoticePage(unittest.TestCase):
             words = text_of(main)
             with self.subTest(lang=lang):
                 title = re.search(r"<title>(.*?)</title>", p).group(1)
-                self.assertEqual(html.unescape(title), "Cancelled: Test LV Workshop — Garland, November 28, 2099 · Events — NETA 65"
-                                 if not lang else "Cancelado: Taller LV — Garland, 28 de noviembre de 2099 · Eventos — NETA 65")
+                self.assertEqual(html.unescape(title), "Cancelled: Test LV Workshop — Garland, November 28, 2099 · AA events — NETA 65"
+                                 if not lang else "Cancelado: Taller LV — Garland, 28 de noviembre de 2099 · Eventos de AA — NETA 65")
                 desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', p).group(1))
                 self.assertLessEqual(len(desc), 160)
                 self.assertTrue(desc.startswith("Cancelled. " if not lang else "Cancelado. "), desc)

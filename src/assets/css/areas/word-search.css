@@ -11,9 +11,11 @@
        (.wds-gridbox, flex), its letters LETTER of a square (word-search-core.js: the script and the build's sample
        draw them so), its frame and, on an answer key, the CAPSULES around the words (an outline that reads in
        black and white; a light tint in colour) — and the LIST: in columns under the grid ("below") or one column
-       beside it ("beside", data-layout), its size --list-pt (the script measures and chooses the layout and the
-       size that give the grid the most room: word-search.js fitSheet; the build's sample: below, 10.5 pt) —, then
-       the small print. data-list: words (UPPERCASE), clues (longer lines), lengths ("_ _ _"), hidden (no list).
+       beside it ("beside", data-layout; in landscape "left", the Meetings & contact strip under the grid, or "side",
+       under the list), its size --list-pt (the script measures and chooses the layout and the
+       size that give the grid the most room: word-search.js fitSheet; the build's sample: below, 10.5 pt) —, the
+       Meetings & contact strip across the page (.gm-sheet-info.is-full: areas/games.css) unless it is under the grid
+       (.is-left) or the list (.is-side), then the small print. data-list: words (UPPERCASE), clues (longer lines), lengths ("_ _ _"), hidden (no list).
        data-large="1": Large print. data-ink="bw" (games.css): every accent in ink, no tint.
        An answer-key page (.wds-keys): its keys in a grid of --across × --down (word-search-core.js keyPlan: 4, 2
        or 1 a page, their letters at 7 pt or more), each a caption and the grid with its capsules.
@@ -28,9 +30,8 @@
 .wds-times { padding-bottom: 0.625rem; font-weight: 600; color: var(--c-muted); }
 .wds-arrow { font-weight: 700; color: var(--c-grape); }
 .chip[aria-pressed="true"] > .wds-arrow { color: inherit; }
-.wds-intro { min-height: 4rem; }
-/* a switch's words may break inside a long word (the "Find more at aagrapevine.org …" line: at 150 % text on a 320px
-   phone its site address alone is wider than the column) rather than widen the settings column */
+/* a switch's words may break inside a long word (at 150 % text on a 320px phone one alone can be wider than the column)
+   rather than widen the settings column */
 .wds-app .gm-switch-row > span { min-width: 0; overflow-wrap: anywhere; }
 /* the Custom panel's segmented controls: a long label ("Las letras de las palabras (más difícil)") shrinks and wraps
    inside the panel rather than push it sideways (a 320px phone, also at 100 % text) */
@@ -72,6 +73,7 @@
 .wds-cap { fill: rgb(91 42 134 / 0.13); stroke: var(--grape); stroke-width: 1.25px; }
 .gm-sheet[data-ink="bw"] .wds-cap { fill: none; stroke: var(--ink); }
 /* the list: in columns under the grid, or one column beside it */
+.wds-side { flex: none; display: flex; flex-direction: column; gap: 0.1in; min-width: 0; }
 .wds-list { flex: none; min-width: 0; font-size: var(--list-pt); }
 .wds-list-h { --lh: 1.2; margin-bottom: 3pt; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vine); }
 .wds-words { margin: 0; padding: 0; list-style: none; columns: var(--list-col); column-gap: 0.24in; }
@@ -80,9 +82,22 @@
 .wds-sheet[data-list="lengths"] .wds-words > li { letter-spacing: 0.02em; }
 .wds-sheet[data-list="clues"] .wds-words > li { padding: 1pt 0 1pt 0.9em; text-indent: -0.9em; }
 .wds-sheet[data-list="clues"] .wds-words > li::before { content: "•"; display: inline-block; width: 0.9em; text-indent: 0; color: var(--muted); }
-.wds-sheet[data-layout="beside"] .wds-body { flex-direction: row; gap: 0.24in; }
-.wds-sheet[data-layout="beside"] .wds-list { width: var(--list-w); align-self: center; }
-.wds-sheet[data-layout="beside"] .wds-words { columns: auto; }
+.wds-sheet:is([data-layout="beside"], [data-layout="side"]) .wds-body { flex-direction: row; gap: 0.24in; }
+.wds-sheet:is([data-layout="beside"], [data-layout="side"], [data-layout="left"]) .wds-side { width: var(--list-w); align-self: center; }
+.wds-sheet:is([data-layout="beside"], [data-layout="side"], [data-layout="left"]) .wds-words { columns: auto; }
+/* (with the strip under the list, the column is as wide as the strip: what the grid leaves — word-search-core.js stripPlan) */
+.wds-sheet[data-layout="side"] .wds-side { width: var(--side-w, var(--list-w)); }
+/* the Meetings & contact strip: one of them (word-search.js buildSheet makes three in landscape) — across the page, under
+   the grid beside the list ("left") or under the list ("side"; no list: a column for the strip alone) */
+.wds-sheet:not([data-layout="side"]) .gm-sheet-info.is-side, .wds-sheet:not([data-layout="left"]) .gm-sheet-info.is-left,
+.wds-sheet:is([data-layout="side"], [data-layout="left"]) > .gm-sheet-info.is-full { display: none; }
+.wds-body .gm-sheet-info { margin-top: 0; }
+.wds-sheet[data-layout="left"] .wds-body { display: grid; grid-template-columns: minmax(0, 1fr) var(--list-w); grid-template-rows: minmax(0, 1fr) auto; gap: 0.1in 0.24in; }
+.wds-sheet[data-layout="left"] .wds-gridbox { grid-area: 1 / 1; }
+.wds-sheet[data-layout="left"] .gm-sheet-info.is-left { grid-area: 2 / 1; }
+.wds-sheet[data-layout="left"] .wds-side { grid-area: 1 / 2 / 3 / 3; }
+.wds-sheet[data-layout="left"][data-fitted="1"] .wds-body { grid-template-rows: auto auto; align-content: center; justify-content: normal; }
+.wds-sheet[data-list="hidden"]:not([data-layout="side"]) .wds-side { display: none; }
 /* Large print */
 .wds-sheet[data-large="1"] { --list-col: 2.2in; --list-w: 2.8in; }
 .wds-sheet[data-large="1"][data-list="clues"] { --list-col: 3.5in; --list-w: 3.6in; }

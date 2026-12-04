@@ -200,8 +200,11 @@ class Play(unittest.TestCase):
                         self.assertEqual(len(ctx.pages), 1, "played in place, not in a new tab")
                         # the other video: the first player goes (one at a time), its Play comes back
                         page.locator("main [data-gv-media-play]").nth(1).click()
-                        page.wait_for_function("() => { const w = document.querySelectorAll('main [data-gv-media]'); "
-                                               "return !w[0].querySelector('iframe') && !!w[1].querySelector('iframe'); }", timeout=10_000)
+                        # (and shown again: a transition of 0.01 ms — reduced motion — still holds the button's old
+                        # visibility in the pass the player leaves in; the focus comes to the new player a moment later)
+                        page.wait_for_function("() => { const w = document.querySelectorAll('main [data-gv-media]'), f = w[1].querySelector('iframe'); "
+                                               "return !w[0].querySelector('iframe') && !!f && document.activeElement === f && "
+                                               "getComputedStyle(w[0].querySelector('[data-gv-media-play]')).visibility === 'visible'; }", timeout=10_000)
                         ps = page.evaluate(PLAYERS)
                         self.assertEqual((ps[0]["on"], ps[0]["buttonVisible"], ps[1]["on"], ps[1]["frame"]["focused"]), (False, True, True, True))
                         self.assertTrue(any(PREVIEW.match(u) for u in asked))

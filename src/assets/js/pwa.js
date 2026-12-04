@@ -44,7 +44,8 @@
         browser's mini bar is not shown) or "Show me how" (/offline/#<guide>), and "Not now". After
         the 3rd page view (the 2nd when the browser offers one-tap install), 20 s on the page and a
         first tap, key or scroll; never inside another app, in the app itself, offline, on the
-        offline page or a noindex page, for automated browsers, while typing, with the language
+        offline page or a page that says so (data-no-install on <html>: Update status and "Page not
+        found", base.njk noInstall), for automated browsers, while typing, with the language
         banner, the podcast player, the read-aloud bar, the Aa panel, the phone menu or a photo
         open, nor with another notice (it steps aside while any of those is up). "Not now" (or
         Escape inside it) = 30 days of quiet, twice at most; 4 showings in all; focus goes back to
@@ -185,10 +186,11 @@
     document.querySelectorAll(HIDE).forEach(function (img) {
       if (img.closest(".glightbox-container, [data-saver-keep]")) return;
       // A hidden picture leaves the accessibility tree too: its text alternative stays as
-      // screen-reader text (a cover that is a link keeps its name).
+      // screen-reader text (a cover that is a link keeps its name) — but not the words of a picture
+      // that screen readers never hear (aria-hidden: its title is written beside it).
       var alt = (img.getAttribute("alt") || "").trim();
       var next = img.nextElementSibling;
-      if (alt && !(next && next.classList.contains("pwa-alt"))) alts.push([img, alt]);
+      if (alt && !img.closest('[aria-hidden="true"]') && !(next && next.classList.contains("pwa-alt"))) alts.push([img, alt]);
       var p = img.parentElement;
       if (!p || p.classList.contains("pwa-ph")) return;
       var w = p.offsetWidth, h = p.offsetHeight;
@@ -466,7 +468,7 @@
   }
   var guideUrl = OFFLINE_URL + "#" + (dev ? dev.guide : "steps");
   var appSteps = document.querySelector("[data-pwa-app]");      // the offline page's install steps
-  var isNoindex = !!document.querySelector('meta[name="robots"][content*="noindex"]');
+  var isQuiet = document.documentElement.hasAttribute("data-no-install");   // base.njk noInstall
 
   function standalone() {
     try {
@@ -496,7 +498,7 @@
   if (GI) {
     rec = loadRec();
     if (state.installed) rec = saveRec(GI.opened(rec, Date.now()));
-    else if (!isFallback && !isNoindex) rec = saveRec(GI.view(rec));   // (the steps read: readSteps)
+    else if (!isFallback && !isQuiet) rec = saveRec(GI.view(rec));   // (the steps read: readSteps)
     state.known = recKnown();
   }
 
@@ -673,7 +675,7 @@
         prompt: !!state.installEvt, online: state.online,
         dwell: dwell + (seenSince ? now - seenSince : 0), touched: touched || window.scrollY > 200,
         busy: document.hidden || other || busy(),
-        page: isOfflinePage ? "offline" : isNoindex ? "noindex" : "",
+        page: isOfflinePage ? "offline" : isQuiet ? "quiet" : "",
       });
       if (!ok) return;
       rec = saveRec(GI.shown(rec, now));
@@ -686,7 +688,7 @@
   }
   function stopOffer() { if (offerTimer) { clearInterval(offerTimer); offerTimer = 0; } }
   function startOffer() {
-    if (!canOffer() || isOfflinePage || isNoindex) return;
+    if (!canOffer() || isOfflinePage || isQuiet) return;
     offerTimer = setInterval(function () { if (++checks > 36) stopOffer(); else maybeOffer(); }, 5000);
   }
   // Once offered, the notice follows the page: it steps aside while something else is up and comes

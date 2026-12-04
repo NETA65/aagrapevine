@@ -620,11 +620,15 @@ class Pages(unittest.TestCase):
             if not link.count():
                 self.skipTest("no monthly series with a page in the day's data")
             link.tap()
-            page.wait_for_load_state("load")
-            page.wait_for_timeout(300)
-            self.assertIn("/events/series/", page.url)
+            # (the page the link opens, not the load of the one before it; then its section, where the scroll ends)
+            page.wait_for_url("**/events/series/**", wait_until="load")
             sec = page.locator("#evp-all-dates")
-            self.assertTrue(sec.is_visible())
+            sec.wait_for(state="visible")
+            try:
+                page.wait_for_function("() => Math.abs(document.getElementById('evp-all-dates').getBoundingClientRect().top) < 200",
+                                       timeout=10000)
+            except Exception:  # noqa: BLE001 — where it stands is said below
+                pass
             box = sec.bounding_box()
             self.assertLess(abs(box["y"]), 200, "scrolled to it")
             hrefs = page.evaluate("[...document.querySelectorAll('#evp-all-dates a.ev-series-date')].map((a) => a.pathname)")

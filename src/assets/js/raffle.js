@@ -1,6 +1,6 @@
 /* The Raffle number picker on /games/raffle/ (src/pages/games-raffle.njk): the page's Alpine component, "raffleApp".
    A FREE door-prize drawing from the numbers on the registration badges — screen only, nothing prints but a plain
-   results list (areas/raffle.css). The logic — reading the badges' numbers, the pool, the fair draw, the prizes, the
+   results list (areas/raffle.css), at the foot of each page the games' Meetings & contact strip and "© 2026 …". The logic — reading the badges' numbers, the pool, the fair draw, the prizes, the
    drawing's steps, keeping it, the results as text and CSV — is raffle-core.js (window.GVRaffle, loaded just before
    this file; tests/test_r40_raffle.py); the browser helpers every game shares are games-ui.js (window.GVGamesUI:
    storage, the live region, reduced motion, the wake lock, full screen, the crypto source). This file is the screen:
@@ -32,7 +32,12 @@
        else the page's own view over everything), Space draws, Esc leaves; the screen kept on (wake lock); focus
        kept inside while it is open, and given back to the button that opened it once the full screen has gone
        (while it is on, all but the full-screen view is inert: a focus() there is lost); what is said (the number
-       drawn, claimed, undone) goes to a live region of the view's own (`say`: the site's is outside it, unheard);
+       drawn, claimed, undone) goes to a live region of the view's own (`say`: the site's is outside it, unheard); its
+       last row has "© 2026 grapevine.neta65.org" (the year worked out each time the view opens);
+     · the printed list's foot (round 43): the Meetings & contact strip (fillInfo: GVGamesUI.contactStrip, measured out
+       of sight at PRINT_W inches, so it is ready whatever asks for the print) unless the switch under the list is off
+       — a choice of its own ("gv-games:raffle:print"), not the drawing's setup: it can change at any time, also while
+       the setup is locked —, and the small print: the title and the drawing's day, "© <the year> grapevine.neta65.org";
      · memory: the setup AND the drawing in this browser (GVGamesUI.storage "gv-games:raffle": GVRaffle.serialize —
        one key, so the two never disagree), written at once after every draw (before its roll), so a reload or a
        closed tab loses nothing; another tab's change is taken up (the storage event — one that comes during a roll
@@ -53,6 +58,8 @@
   window.GVRaffleApp = true;
   var KEY = "raffle";          // GVGamesUI.storage → localStorage "gv-games:raffle"
   var STORE_KEY = "gv-games:raffle";
+  var PRINT = "print";         // …and the printed list's choice: "gv-games:raffle:print"
+  var PRINT_W = 7.4;           // the strip is measured for a list this wide (inches): Letter's is 7.7, A4's 7.47
   var ROLL_MS = 2000;          // the digit roll (1.5–3 s by the spec)
   var SETTLE_FROM = 900;       // the first digit settles then, the last at ROLL_MS
   var FADE_MS = 250;           // reduced motion: the number fades in
@@ -141,6 +148,8 @@
         copied: false,
         printAll: false,
         printHead: "",       // the printed list's first line: the title and the drawing's day
+        printCopy: "",       // its small print: "© 2026 grapevine.neta65.org"
+        info: true,          // the Meetings & contact strip on the printed list
         max: { prizes: 50, qty: 999 },
 
         /* ================= start-up ================= */
@@ -152,7 +161,11 @@
           if (!RF || !U || !window.GVGames || !D || typeof RF.drawing !== "function") { this.broken = true; return; }
           this.max = { prizes: RF.MAX_PRIZES, qty: RF.MAX_QTY };
           this.noCrypto = U.randomUint32() === null;
+          var print = U.storage.get(KEY, PRINT);
+          this.info = !(print && typeof print === "object" && print.info === false);
           this.load(true);
+          this.fillInfo();
+          U.onFonts(function () { self.fillInfo(); });      // (a font that arrives changes every width: measured again)
           // another tab of this browser changed the drawing: take it up (in the middle of a roll: when it ends)
           window.addEventListener("storage", function (e) {
             if (e.key !== STORE_KEY) return;
@@ -165,7 +178,7 @@
             else self.giveFocusBack();
           });
           // the printed list: every row, not only the last SHOW_ROWS (the browser lays the page out after this)
-          window.addEventListener("beforeprint", function () { self.printAll = true; self.refresh(); });
+          window.addEventListener("beforeprint", function () { self.printAll = true; self.refresh(); self.fillInfo(); });
           window.addEventListener("afterprint", function () { self.printAll = false; self.refresh(); });
         },
         /** The drawing from this browser's memory (or a fresh one). A kept value this page cannot read (broken, or
@@ -398,7 +411,43 @@
           });
           this.lastRow = n ? RF.rows(R, n - 1, n)[0] : null;
           this.printHead = this.ui("results_head", { date: longDate(this.dayOf()) });
+          this.printCopy = U.copyright();
         },
+        /** The printed list's Meetings & contact strip: made, measured out of sight (its place is on paper only) and put in
+         *  the list's foot — nothing there with the switch off, or when the settings say nothing. */
+        fillInfo: function () {
+          var place = this.$refs.printInfo;
+          if (!place) return;
+          place.textContent = "";
+          var strip = this.info ? U.contactStrip(L, { w: PRINT_W }) : null;
+          if (!strip) return;
+          var host = document.createElement("div"), paper = document.createElement("div");
+          host.className = "gm-print is-measuring";
+          paper.className = "gm-sheet rfl-paper";
+          paper.appendChild(strip);
+          host.appendChild(paper);
+          document.body.appendChild(host);
+          U.fitInfo(host);
+          document.body.removeChild(host);
+          // (the QR code's own drawing in place of its <use>: in a foot repeated on each page Chrome draws a <use> of a
+          // <symbol> at 56 % of its size — a code of 0.34 in, under what a phone reads)
+          var code = strip.querySelector("figure > svg"), symbol = document.getElementById("gm-qr-" + L);
+          if (code && symbol) {
+            code.setAttribute("viewBox", symbol.getAttribute("viewBox"));
+            code.textContent = "";
+            Array.prototype.forEach.call(symbol.childNodes, function (n) { code.appendChild(n.cloneNode(true)); });
+          }
+          place.appendChild(strip);
+        },
+        setInfo: function (on) {
+          this.info = !!on;
+          if (this.info) U.storage.remove(KEY, PRINT);
+          else U.storage.set(KEY, { v: 1, info: false }, PRINT);
+          this.fillInfo();
+        },
+        /** The small line under the drawing and in presentation mode (worked out again when that view opens or closes: the
+         *  year of then). */
+        copyright: function () { return this.present !== undefined && U ? U.copyright() : ""; },
         statusWord: function (s) { return s === "c" ? this.ui("s_claimed") : s === "a" ? this.ui("s_absent") : this.ui("s_pending"); },
         /** A number can be drawn (the Draw buttons' disabled: the setup is fine, a number is left, crypto is there)… */
         drawable: function () { return this.st.ready && this.st.left > 0 && !this.noCrypto; },
@@ -709,6 +758,7 @@
           clearTimeout(T.type);
           R = RF.drawing(RF.DEFAULTS);
           this.s = withIds(R.setup);
+          this.setInfo(true);
           this.after();
         },
         after: function () {

@@ -975,7 +975,7 @@ class Built(unittest.TestCase):
             with self.subTest(lang=L):
                 self.assertEqual(soup.html.get("lang"), L)
                 site_title = (site["title_es"] or site["title"]) if L == "es" else site["title"]
-                self.assertEqual(soup.title.string, f"{self.s['raffle.title'][L]} · {site_title} — NETA 65")
+                self.assertEqual(soup.title.string, f"{self.s['headtitle.raffle.title'][L]} · {site_title} — NETA 65")
                 self.assertEqual(soup.select_one('meta[name="description"]')["content"], self.s["raffle.meta_desc"][L])
                 self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], base + url)
                 alt = {a["hreflang"]: a["href"] for a in soup.select('link[rel="alternate"][hreflang]')}
@@ -985,7 +985,8 @@ class Built(unittest.TestCase):
                 self.assertEqual([(i["position"], i["name"], i.get("item")) for i in crumbs["itemListElement"]],
                                  [(1, self.s["nav.home"][L], base + ("/es/" if L == "es" else "/")),
                                   (2, self.s["nav.games"][L], base + HUB[L]), (3, self.s["raffle.title"][L], None)])
-                self.assertEqual({a["href"] for a in soup.select('a[aria-current="page"]')}, {HUB[L]})
+                # (the menu's; the page's own tab, in the games' bar, is tests/test_r43_games.py Bars)
+                self.assertEqual({a["href"] for a in soup.select('a[aria-current="true"]:not(.cm-subnav-link)')}, {HUB[L]})
                 self.assertEqual(soup.select_one(".gv-hero-eyebrow").get_text(" ", strip=True), self.s["raffle.eyebrow"][L])
                 self.assertEqual(soup.select_one("h1").get_text(" ", strip=True), self.s["raffle.title"][L])
 

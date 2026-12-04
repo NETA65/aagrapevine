@@ -1,13 +1,14 @@
 """Round 37 · every event's own page, every monthly series' page — built at every build from the data alone
 (eleventy/event-pages.js eventPagePlan: which page, its tier, its address; eleventy/event-page-model.js eventPageData:
-what it says; the templates src/pages/event-share-leaf.njk (indexable), event-share-date.njk (noindex) and
-event-share-series.njk (/events/series/<key>/); src/_includes/partials/event-page.njk). A build of those templates and
-the sitemap (ONLY=event-share,sitemap) from a fixture (SITE_DATA: never the day's data) at a fixed moment in 2099:
+what it says; the templates src/pages/event-share-leaf.njk and event-share-series.njk (/events/series/<key>/);
+src/_includes/partials/event-page.njk). A build of those templates and the sitemap (ONLY=event-share,sitemap) from a
+fixture (SITE_DATA: never the day's data) at a fixed moment in 2099:
 
-  * Tiers        — the sitemap's event addresses are exactly the indexable pages (upcoming one-off events and the series'
-                   pages); every other event's page (a series' date, an outside calendar's, one that is over) is noindex
-                   and out of the sitemap; each page has its twin; no two pages of a language share a <title>; every
-                   description ≤ 160 characters; the [seo] check finds nothing; no page forwards (no location.replace).
+  * Tiers        — since round 43 every event's page (a series' date, an outside calendar's, one that is over too) and
+                   every series' page is indexable — its own canonical, its twin by hreflang, the site's graph — and
+                   the sitemap's event addresses are exactly those; no two pages of a language share a <title>, a
+                   description or an h1 (a date's h1 names its day); every description ≤ 160 characters; the [seo] check
+                   finds nothing; no page forwards (no location.replace).
   * Each kind    — the links the owner asked for, by kind: a writing workshop's presentation (/orientation/?present=
                    writing-workshop and its card), its Bingo cards filled in (lang, magazine, occasion, title,
                    day), Share your story, the booth display (/about/#booth, and /about/?booth=start — never `bs`, which
@@ -17,10 +18,12 @@ the sitemap (ONLY=event-share,sitemap) from a fixture (SITE_DATA: never the day'
                    calendars' filter; a series' page: its next dates, each to its date's page.
   * Privacy      — an event that is over shows no way to join (no meeting ID, no online link, no calendar menu, never its
                    body — its summary without how to join); no ld+json or meta description gives a meeting link, ID or
-                   code; only a "leaf" carries its Event (the same as /events/ gives it).
+                   code; only a "leaf" carries its Event; an online meeting's share picture is never its flyer, which
+                   prints how to join (round 43).
   * Lastmod      — the blocks that change with OTHER events and the months (next of its kind, coming up, past ones,
                    similar flyers, the magazines) are data-lastmod="skip" (eleventy/lastmod.js leaves them out of the
-                   page's date); a series' list of its dates is its own content.
+                   page's date); a series' list of its dates is its own content (a date's page lists the dates around
+                   its own).
   * Automation   — a second build with one more event file (a GVR/RLV orientation, a kind the first data lacks) and one
                    more dated Drive flyer: both get their pages, in the sitemap, with their kind's sections — no
                    template, no list written by hand.
@@ -98,27 +101,27 @@ EVENTS = [
     item(PAST, "Grapevine Writing Workshop — Plano", at(date(2098, 12, 5), "14:00"), at(date(2098, 12, 5), "17:00"),
          tags=["workshop", "grapevine"], summary=PAST_SUMMARY, body_md=PAST_BODY, past=True,
          online_url="https://us02web.zoom.us/j/9876543210?pwd=zzz", meeting_id="987 654 3210", platform="Zoom", **PLANO),
-    # the Area's assembly with its page on the Area's site: indexable, no Event markup ("page")
+    # the Area's assembly with its page on the Area's site: a leaf too (round 43; its page there is sameAs)
     item(ASM, "Test Spring Assembly", "2099-03-20", "2099-03-22", url="https://neta65.org/event/test-assembly/",
          tags=["neta65", "assembly"], **PLANO),
     # the Area's GSR/DCM orientation: a leaf
     item(GSR, "GSR/DCM Orientation — West", at(date(2099, 1, 24), "13:00"), at(date(2099, 1, 24), "18:00"),
          tags=["neta65", "gsr-dcm-orientation"], **TYLER),
-    # an online-only information workshop: indexable, no Event markup
+    # an online-only information workshop: no Event markup
     item(ONLINE, "La Viña Information Workshop (online)", at(date(2099, 2, 20), "10:00"), at(date(2099, 2, 20), "12:00"),
          tags=["workshop", "la-vina"], online_url="https://us02web.zoom.us/j/5555555555", platform="Zoom",
          meeting_id="555 555 5555"),
-    # La Viña's own calendar: noindex
+    # La Viña's own calendar, at a street address
     item("lvcal1", "Reunión de Prueba", "2099-02-28", "2099-02-28", category="lv-calendar", source="calendar",
          url="https://www.aalavina.org/get-involved/events/2099-02-28/prueba", location="Salón Uno, 1 Main St, Dallas, TX 75201"),
     # the magazines' calendars with a flyer each: an SVG (no picture the previews show: the committee's share card)
-    # and a JPEG (itself) — noindex pages, their heads as rendered
+    # and a JPEG (itself) — their heads as rendered
     item("svgflyer", "Reunión del Volante SVG", at(date(2099, 6, 1), "14:00"), at(date(2099, 6, 1), "15:00"),
          category="lv-calendar", source="calendar", flyer_url=SVG_FLYER, flyer_thumb=SVG_FLYER),
     item("jpgflyer", "Grapevine JPEG Flyer Gathering", at(date(2099, 7, 1), "14:00"), at(date(2099, 7, 1), "15:00"),
          category="gv-calendar", source="calendar", flyer_url=JPG_FLYER, flyer_thumb=JPG_FLYER),
     # (+ the CityWide booth's and the Grapevine Meeting's next dates as config/site.yml gives them: events(), below —
-    # noindex dates, a page each, and each series' own page)
+    # a page each, and each series' own page)
 ]
 DRIVE = [
     {"id": f"drive:{fid}", "source": "drive", "kind": "photo", "url": f"https://drive.google.com/file/d/{fid}/view",
@@ -191,6 +194,7 @@ const os = await import("node:os");
 const { Eleventy } = await import("@11ty/eleventy");
 const C = await imp("eleventy/seo-check.js");
 const LM = await imp("eleventy/lastmod.js");
+const K = await imp("eleventy/filters/committee.js");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gv-r37-evp-"));
 try {
   const elev = new Eleventy("src", dir, { quietMode: true, configPath: "eleventy.config.js" });
@@ -199,7 +203,7 @@ try {
   const want = {};
   for (const lang of ["en", "es"]) {
     const evs = filters.cmCollapseRecurring(filters.cmEvents(input.items, { ...site, built: input.now }, lang)).filter((e) => !e.past);
-    want[lang] = filters.cmEventLd(evs, site, lang, site.url + (lang === "es" ? "/es" : "") + "/events/");
+    want[lang] = K.eventLd(evs, site, lang, site.url + (lang === "es" ? "/es" : "") + "/events/");
   }
   const ev = pages.filter((p) => /\/events\/./.test(p.url || "") || p.url === "/sitemap.xml");
   out({ pages: Object.fromEntries(ev.map((p) => [p.url, p.content])), outputs: pages.map((p) => p.outputPath),
@@ -283,25 +287,25 @@ class EventPages(unittest.TestCase):
         pages = self.event_pages()
         sm = r["pages"]["/sitemap.xml"]
         locs = {loc[len(BASE):] for loc in re.findall(r"<loc>([^<]*)</loc>", sm)}
-        indexable = {u for u, p in pages.items() if not noindex(p)}
-        self.assertEqual({u for u in locs if "/events/" in u}, indexable)
+        self.assertEqual([u for u, p in pages.items() if noindex(p)], [])
+        self.assertEqual({u for u in locs if "/events/" in u}, set(pages))
         series = settings(self)["series"]
-        want = {f"{pre}/events/{a}/" for a in (WS, ASM, GSR, ONLINE) for pre in ("", "/es")} | \
-               {f"{pre}/events/series/{k}/" for k in series for pre in ("", "/es")}
-        self.assertEqual(indexable, want)
-        for a in (PAST, CAL, SVG, JPG, *(a for s in series.values() for a in s["anchors"])):
-            for pre in ("", "/es"):
-                p = pages[f"{pre}/events/{a}/"]
-                with self.subTest(page=f"{pre}/events/{a}/"):
-                    self.assertTrue(noindex(p))
-                    self.assertIn(f'<link rel="canonical" href="{BASE}{pre}/events/{a}/">', p)
-                    self.assertNotIn("hreflang", head_of(p))
-                    self.assertNotIn("application/ld+json", p, "no structured data on a noindex page")
-                    self.assertIn('<main id="main"', p)                      # a full page, never a forwarding stub
+        want = {f"{pre}/events/{a}/" for a in (WS, ASM, GSR, ONLINE, PAST, CAL, SVG, JPG, *(a for s in series.values() for a in s["anchors"]))
+                for pre in ("", "/es")} | {f"{pre}/events/series/{k}/" for k in series for pre in ("", "/es")}
+        self.assertEqual(set(pages), want)
+        for u, p in pages.items():
+            with self.subTest(page=u):
+                en = u[3:] if u.startswith("/es/") else u
+                self.assertIn(f'<link rel="canonical" href="{BASE}{u}">', p)
+                for hl, href in (("en", en), ("es", "/es" + en), ("x-default", en)):
+                    self.assertIn(f'<link rel="alternate" hreflang="{hl}" href="{BASE}{href}">', p)
+                self.assertIn('<meta name="robots" content="max-image-preview:large', p)
+                self.assertIn('"@type":"BreadcrumbList"', head_of(p))
+                self.assertIn('<main id="main"', p)                      # a full page, never a forwarding stub
         # no committee meeting has a page (its page is /meetings/); each address written once
         self.assertFalse([u for u in pages if "ev-committee" in u])
         self.assertEqual(len(r["outputs"]), len(set(r["outputs"])))
-        titles = {}
+        titles, descs, h1s = {}, {}, {}
         for u, p in pages.items():
             with self.subTest(page=u):
                 lang = "es" if u.startswith("/es/") else "en"
@@ -310,8 +314,28 @@ class EventPages(unittest.TestCase):
                 title = html.unescape(re.search(r"<title>(.*?)</title>", p).group(1))
                 self.assertNotIn((lang, title), titles, f"the same title as {titles.get((lang, title))}")
                 titles[(lang, title)] = u
+                # (round 43) the h1 names the page too: an event's with its day, as its title before the " · " and the
+                # visible breadcrumb's last step do; a series' its title
+                h1 = re.findall(r"<h1\b.*?</h1>", p, re.S)
+                self.assertEqual(len(h1), 1)
+                h1 = text_of(h1[0])
+                self.assertNotIn((lang, h1), h1s, f"the same h1 as {h1s.get((lang, h1))}")
+                h1s[(lang, h1)] = u
+                crumb = text_of(re.search(r'<span aria-current="page">(.*?)</span>', p, re.S).group(1))
+                self.assertEqual(crumb, re.sub(r"\s+", " ", title.split(" · ")[0]))
+                if "/series/" not in u:
+                    self.assertEqual(h1, crumb)
+                # the site graph's breadcrumb is the visible one
+                graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head_of(p), re.S).group(1))["@graph"]
+                ld = next(g for g in graph if g["@type"] == "BreadcrumbList")["itemListElement"]
+                nav = p[p.index('<nav class="evp-crumbs"'):]
+                nav = nav[:nav.index("</nav>")]
+                self.assertEqual([re.sub(r"\s+", " ", i["name"]) for i in ld], [text_of(li) for li in re.findall(r"<li>(.*?)</li>", nav, re.S)])
+                self.assertEqual([i["item"] for i in ld[:-1]], [BASE + h for h in re.findall(r'<a class="link tap-link" href="([^"]+)"', nav)])
                 desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', p).group(1))
                 self.assertTrue(0 < len(desc) <= 160, desc)
+                self.assertNotIn((lang, desc), descs, f"the same description as {descs.get((lang, desc))}")
+                descs[(lang, desc)] = u
                 self.assertNotIn("location.replace", p)
                 self.assertNotIn("evpage.", text_of(p), "every key translated")
                 self.assertLess(len(p.encode("utf-8")), 200_000)
@@ -325,24 +349,42 @@ class EventPages(unittest.TestCase):
                 descs = re.findall(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"', p)
                 for word in join_words(self):
                     self.assertFalse([b for b in blocks + descs if word in b], word)
-        # only a leaf carries its Event — exactly the one /events/ gives it
-        for a in (WS, GSR):
+        # only a leaf carries its Event (eventLd's) — since round 43 the assembly with a page elsewhere and the event from
+        # La Viña's own calendar, held at a street address, too
+        for a in (WS, GSR, ASM, CAL):
             for lang, pre in (("en", ""), ("es", "/es")):
                 ld = body_ld(self.page(f"{pre}/events/{a}/"))
                 self.assertEqual(len(ld), 1)
                 ld[0].pop("@context")
-                self.assertEqual([e for e in r["want"][lang] if e["url"] == f"{BASE}{pre}/events/{a}/"], ld)
-        for a in (ASM, ONLINE):
+                url = f"{BASE}{pre}/events/{a}/"
+                self.assertEqual([e for e in r["want"][lang] if e["url"] == url], ld)
+                self.assertEqual((ld[0]["@id"], ld[0]["mainEntityOfPage"]), (url + "#event", {"@id": url + "#webpage"}))
+                # the page's own node names it
+                graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head_of(self.page(f"{pre}/events/{a}/")), re.S).group(1))["@graph"]
+                self.assertEqual(next(g for g in graph if g["@id"] == url + "#webpage")["mainEntity"], {"@id": url + "#event"})
+        self.assertEqual(body_ld(self.page(f"/events/{ASM}/"))[0]["sameAs"], "https://neta65.org/event/test-assembly/")
+        # online only, over, or with no place: no Event
+        for a in (ONLINE, PAST, SVG):
             self.assertEqual(body_ld(self.page(f"/events/{a}/")), [])
+            self.assertNotIn('"mainEntity"', head_of(self.page(f"/events/{a}/")))
+        # a series' dates: each its Event on its own page when it is held at a place (the CityWide booth's Saturdays) …
+        for key, s in settings(self)["series"].items():
+            for a in s["anchors"]:
+                with self.subTest(series_date=a):
+                    ld = body_ld(self.page(f"/es/events/{a}/"))
+                    self.assertEqual([e["startDate"][:10] for e in ld], [a[-10:]] if not s["online"] else [])
+                    # … and never the flyer of an online meeting, which prints how to join, as its share picture
+                    if s["online"]:
+                        self.assertIn("/og-default-es.png", metas(self.page(f"/es/events/{a}/"))["og:image"])
         # a series' page: no Event; its twin; its title says how often (its words and its rule: config/site.yml)
         for key, s in settings(self)["series"].items():
             with self.subTest(series=key):
                 hub = self.page(f"/events/series/{key}/")
                 self.assertEqual(body_ld(hub), [])
                 self.assertIn(f'<link rel="alternate" hreflang="es" href="{BASE}/es/events/series/{key}/">', hub)
-                # (its tail: "Events — NETA 65", "NETA 65" alone after a title over 60 characters — round 37's fixer)
+                # (its tail: "AA events — NETA 65", "AA events" alone after a title over 60 characters — round 43)
                 name = f"{s['title']} — {s['recurrenceDay']}".replace(" · ", " — ")
-                tail = "Events" if re.search(r"\bNETA\s*65\b", name) else "NETA 65" if len(name) > 60 else "Events — NETA 65"
+                tail = "AA events" if re.search(r"\bNETA\s*65\b", name) or len(name) > 60 else "AA events — NETA 65"
                 self.assertEqual(html.unescape(re.search(r"<title>(.*?)</title>", hub).group(1)), f"{name} · {tail}")
                 # the visible breadcrumb of one of its dates: Home › Events › its series › the page
                 if len(s["anchors"]) > 1:
@@ -351,7 +393,7 @@ class EventPages(unittest.TestCase):
                     self.assertEqual(re.findall(r'<a class="link tap-link" href="([^"]+)"', nav),
                                      ["/", "/events/", f"/events/series/{key}/"])
                     self.assertIn('aria-current="page"', nav)
-        # a noindex page's head as rendered (its own address, its language, its share picture): a flyer the previews
+        # an outside calendar's event's head as rendered (its own address, its language, its share picture): a flyer the previews
         # cannot show (an SVG) → the committee's share card; a JPEG → itself, with its words in the page's language
         for pre, locale, alt, card in (("", "en_US", "Flyer", "og-default.png"), ("/es", "es_US", "Volante", "og-default-es.png")):
             with self.subTest(head=pre or "en"):
@@ -408,11 +450,11 @@ class EventPages(unittest.TestCase):
                 self.assertNotIn(OWN, flyers)
                 # the lede and the quick facts, written in the page
                 words = text_of(p)
-                lede = {"en": "La Viña Writing Workshop — Tyler is a writing workshop on Friday, February 6, 2099, "
+                lede = {"en": "La Viña Writing Workshop — Tyler is an AA writing workshop on Friday, February 6, 2099, "
                               "7:00 – 9:00 PM CST, at Grupo Uno, 100 Main St, Tyler, TX 75702. It is held in Spanish. "
                               "It is organized by District 99 La Viña Committee.",
-                        "es": "Taller de Escritura de La Viña — Tyler es un taller de escritura el viernes, 6 de febrero "
-                              "de 2099, 7:00–9:00 p. m. CST, en Grupo Uno, 100 Main St, Tyler, TX 75702. Es en español. "
+                        "es": "Taller de Escritura de La Viña — Tyler es un taller de escritura de AA el viernes, 6 de "
+                              "febrero de 2099, 7:00–9:00 p. m. CST, en Grupo Uno, 100 Main St, Tyler, TX 75702. Es en español. "
                               "Lo organiza District 99 La Viña Committee."}[lang]
                 self.assertIn(lede.replace(" ", " "), words.replace(" ", " ").replace(" ", " "))
                 facts = section(p, "evp-facts-h")
@@ -471,10 +513,18 @@ class EventPages(unittest.TestCase):
                 prep = section(hub, "evp-prep-h")
                 first = re.search(r'<a class="[^"]*evp-res-link[^"]*" href="([^"]+)"', prep) or re.search(r'href="(https?://[^"]+)"', prep)
                 self.assertEqual(html.unescape(first.group(1)), cws["link"])
-            # a date's page: its series' dates (its own marked), "All dates" to its series' page
-            d = main_of(self.page(f"/events/{cws['anchors'][0]}/"))
-            self.assertIn('aria-current="page"', section(d, "evp-dates-h"))
-            self.assertIn('href="/events/series/citywide-dallas/"', d[:d.index('class="evp-crumbs"')])
+            # a date's page: the dates around its own (its own marked), "All dates" to its series' page
+            for i, a in enumerate(cws["anchors"]):
+                d = main_of(self.page(f"/events/{a}/"))
+                block = section(d, "evp-dates-h")
+                self.assertIn('data-lastmod="skip"', block[:block.index(">")])
+                self.assertEqual(re.findall(r'href="([^"]+)"[^>]*aria-current="page"', block), [f"/events/{a}/"])
+                self.assertIn('href="/events/series/citywide-dallas/"', d[:d.index('class="evp-crumbs"')])
+            # every date of the series' "All dates" says which one it is also to who hears only the link's words
+            allb = section(hub, "evp-all-h")
+            for a in cws["anchors"]:
+                m = re.search(rf'<a class="ev-series-date" href="/events/{a}/">(.*?)</a>', allb, re.S)
+                self.assertIn(f", {a[-10:-6]} — {cws['title']}", text_of(m.group(1)))
         # the Grapevine Meeting: its presentation, what happens at it (/meetings/), how to join (its code kept out of
         # snippets)
         gms = self.series("grapevine-meeting")
@@ -516,7 +566,7 @@ class EventPages(unittest.TestCase):
         dated = self.built()["dated"][f"/events/{WS}/"]
         self.assertNotIn("GSR/DCM Orientation — West", text_of(dated[dated.index("<main"):]),
                          "another event's card is not this page's content")
-        self.assertIn("La Viña Writing Workshop — Tyler is a writing workshop", text_of(dated))
+        self.assertIn("La Viña Writing Workshop — Tyler is an AA writing workshop", text_of(dated))
         # the flyer viewer's own words: never in search snippets
         self.assertRegex(self.page(f"/events/{WS}/"), r'<div data-nosnippet>\s*<dialog id="cm-preview"')
 
@@ -640,7 +690,9 @@ class EveryKind(unittest.TestCase):
         self.assertFalse(r["rec"]["close"], "the recording workshop's deck is its own, not the closest one")
         self.assertIn("tel:+15550100002", r["rec"]["hrefs"], "La Viña's record-your-story line")
         self.assertIn("/listen/?show=lvo", r["rec"]["hrefs"])
-        self.assertIn("/bulletin/#2099-01-01-offers", r[CW_DATES[1]]["hrefs"])
+        # (round 43: the bulletin's page, never the pinned post's anchor — it would date every booth page again)
+        self.assertIn("/bulletin/", r[CW_DATES[1]]["hrefs"])
+        self.assertFalse([h for h in r[CW_DATES[1]]["hrefs"] if "2099-01-01-offers" in h])
         self.assertIn("/shop/#mag-lv", r["ig"]["hrefs"])
         self.assertIn("https://lv.example.org/share", r[lvw]["hrefs"])
         self.assertEqual(r["acm-page"]["hrefs"][0], "https://area.example.org/events/fall-acm/")
@@ -728,22 +780,21 @@ class Parity(unittest.TestCase):
 
 
 class Templates(unittest.TestCase):
-    """One plan, three templates by tier (plus the cancelled notices'): no address is written twice; the old
-    forwarding stubs are gone."""
+    """One plan, two templates (plus the cancelled notices'): no address is written twice; the old forwarding stubs and
+    (since round 43) the noindex pages' template are gone."""
 
     def test_the_paginations(self):
         pages = ROOT / "src" / "pages"
         self.assertFalse((pages / "event-share.11ty.js").exists())
-        leaf, date_, series = ((pages / f"event-share-{n}.njk").read_text(encoding="utf-8") for n in ("leaf", "date", "series"))
-        self.assertIn("eventPageData(full).pages.filter((p) => p.index)", leaf)
-        self.assertIn("eventPageData(full).pages.filter((p) => !p.index)", date_)
+        self.assertFalse((pages / "event-share-date.njk").exists())
+        leaf, series = ((pages / f"event-share-{n}.njk").read_text(encoding="utf-8") for n in ("leaf", "series"))
+        self.assertIn("before: (items, full) => eventPageData(full).pages,", leaf)
         self.assertIn("eventPageData(full).hubs", series)
-        for t in (leaf, date_, series):
+        for t in (leaf, series):
             self.assertIn('const layout = "layouts/base.njk";', t)
             self.assertIn('{% include "partials/event-page.njk" %}', t)
-        for flag in ("const noindex = true;", "const sitemap = false;", "const eleventyExcludeFromCollections = true;"):
-            self.assertIn(flag, date_)
-            self.assertNotIn(flag, leaf + series)
+            for flag in ("const noindex", "const sitemap", "eleventyExcludeFromCollections"):
+                self.assertNotIn(flag, t)
 
 
 if __name__ == "__main__":

@@ -5,21 +5,26 @@
    link", printing, the live region, the paper's scale — is games-ui.js (window.GVGamesUI). This file is the screen:
      · the settings form (four groups: your puzzle, difficulty — Custom opens its own settings —, clues — the topics
        with their counts, your own clues, "Only my clues" —, sheets and paper), every change normalized by
-       GVCrossword.normalize and drawn at once in the preview — the typed words (the title, your own clues) a moment
-       after the last key (TYPE_WAIT);
+       GVCrossword.normalize and drawn at once in the preview — the typed words (the title, the instructions, your own
+       clues) a moment after the last key (TYPE_WAIT);
      · the preview: the real sheet (the same DOM that prints), in inches and points, scaled to its stage's width and
        centred (scale: where the column sticks beside the settings, no taller than the column leaves it, its foot
        above the column's faded edge — as bingo.js does); "Sheet 3 of 10" with previous / next; "Show the answers"
        draws that sheet's answer key instead; the notes under the actions say what the sheet shown could not have as
        asked (fewer clues than words asked for, your own clues that could not join the grid or that are more than
-       the level's words — named —, words taken off so it fits on one page, with the ways to more room that apply);
+       the level's words — named —, words taken off so it fits on one page, with the ways to more room that apply — a
+       sheet that could not have the Meetings & contact strip would say so too);
+     · on each puzzle (settled: measured the same way in the preview and for the paper): the instructions — the
+       visitor's own, or the sheet words' — on two lines at most (GVGamesUI.twoLines; the line under their box says what
+       is left out), and the Meetings & contact strip (GVGamesUI.contactStrip + fitInfo) where the core's fit puts it
+       (plan.strip); a key has neither;
      · the fit, checked: the core sizes each sheet from its estimate (crossword-core.js fit); once drawn, settle()
-       measures it and, should something stick out of the sheet's body, makes THAT part smaller — the squares (never
-       under data-min-cell) when it is the grid and its word bank, the clues (0.5 pt at a time, never under the floor
-       the sheet carries: data-min-pt, 7 pt — 11 in Large print) when it is the clues — and, once the squares are
-       smaller, puts the clues back up toward the planned size while it all fits; never bigger than planned. A sheet
-       still sticking out at the floors (this device's fonts measure wider than the estimate) is made again with less
-       room (GVCrossword.sheet's squeeze: fewer words or smaller sizes; SQUEEZE_MAX times at most);
+       measures it (from settled) and, should something stick out of the sheet's body, makes THAT part smaller — the
+       squares (never under data-min-cell) when it is the grid and its word bank, the clues (0.5 pt at a time, never
+       under the floor the sheet carries: data-min-pt, 7 pt — 11 in Large print) when it is the clues — and, once the
+       squares are smaller, puts the clues back up toward the planned size while it all fits; never bigger than
+       planned. A sheet still sticking out at the floors (this device's fonts measure wider than the estimate) is made
+       again with less room (GVCrossword.sheet's squeeze: fewer words or smaller sizes; SQUEEZE_MAX times at most);
      · ahead: a moment after each change, the other sheets are made in small slices while the page is idle, so
        "Print" and the browser's own Print find them made;
      · printing: "Print or save as PDF" makes every sheet a few at a time (the page answers meanwhile; "Getting the
@@ -38,8 +43,9 @@
    window.GVCrosswordBuilder = true says this file ran: the page's notice outside the component shows when it did not.
    The clues (#xw-data: crossword.items, checked at build by eleventy/filters/crossword.js), the themes, the builder's
    words (crossword.ui.*, the page's language) and the sheet words of BOTH languages (crossword.sheet.*; the ones all
-   games share, games.sheet.*, through GVGamesUI.sheetWord) come from the page; the logo from <template
-   id="xw-icons"> (copied). Never innerHTML: every word the CSV or the visitor wrote goes in with textContent / x-text. */
+   games share, games.sheet.*, through GVGamesUI.sheetWord) come from the page; the strip's facts and its QR codes from
+   the layout (#gm-info, games-ui.js); the logo from <template id="xw-icons"> (copied). Never innerHTML: every word the
+   CSV or the visitor wrote goes in with textContent / x-text. */
 (function () {
   "use strict";
 
@@ -50,7 +56,8 @@
   var IDLE_WAIT = 400;        // ms after a change before the other sheets are made ahead, a slice at a time
   var SQUEEZE_MAX = 2;        // a sheet that still sticks out at the smallest sizes is made again with less room
   var K_LEAST = 0.3;          // the stuck preview column's sheet never smaller than this (a short window: it scrolls)
-  var TYPED = { title: 1, mine: 1 };
+  var INTRO_MIN = 8, INTRO_MIN_LARGE = 11;   // the instructions' smallest size (points): two lines of them at most
+  var TYPED = { title: 1, intro: 1, mine: 1 };
 
   /* ---------------- small helpers ---------------- */
   function trim(s) { return String(s == null ? "" : s).replace(/^\s+|\s+$/g, ""); }
@@ -65,10 +72,12 @@
 
   /* ---------------- the sheet (the same markup as the page's no-JS sample: games-crossword.njk sheetHtml) ---------------- */
   /** A puzzle (o.kind "puzzle") or its answer key ("key") as an <article class="gm-sheet xw-sheet">.
-   *  o: { kind, name (the Name line), title (typed, "" = the sheet words'), total (puzzles in all), logo (an svg to
-   *  copy), gridLabel (the grid's name for a screen reader, in the page's language: labelLang) }. */
+   *  o: { kind, name (the Name line), title (typed, "" = the sheet words'), intro (a puzzle's line under it), total
+   *  (puzzles in all), logo (an svg to copy), gridLabel (the grid's name for a screen reader, in the page's language:
+   *  labelLang), strip (the Meetings & contact strip's element — a puzzle's, where its plan puts it: plan.strip) }. The
+   *  instructions' two lines and the strip's words are measured once the sheet is laid out (settled). */
   function sheetEl(sh, W, o, G) {
-    var p = sh.plan, key = o.kind === "key";
+    var p = sh.plan, key = o.kind === "key", strip = !key && o.strip && p.strip ? o.strip : null;
     var art = el("article", "gm-sheet xw-sheet");
     art.setAttribute("lang", sh.lang);
     art.setAttribute("data-kind", key ? "key" : "puzzle");
@@ -84,6 +93,11 @@
     var vars = { "--pw": p.box.page.w + "in", "--ph": p.box.page.h + "in", "--m": p.box.margin + "in", "--cell": p.cell + "in",
                  "--clue": p.cluePt + "pt", "--num": p.numPt + "pt", "--letter": p.letterPt + "pt", "--title": p.titlePt + "pt",
                  "--sub": p.subPt + "pt", "--rows": String(sh.rows), "--cols": String(sh.cols), "--ccols": String(p.cols) };
+    if (strip) {
+      art.setAttribute("data-strip", p.strip.place);
+      if (p.strip.place === "corner") art.setAttribute("data-corner", p.strip.v + "-" + p.strip.h);
+      vars["--strip"] = p.strip.box.w + "in";
+    }
     Object.keys(vars).forEach(function (k) { art.style.setProperty(k, vars[k]); });
     // the head: the grapes, the title, the line under it
     var head = el("header", "gm-sheet-head");
@@ -93,7 +107,8 @@
     var titles = el("div", "gm-sheet-titles");
     titles.appendChild(el("p", "gm-sheet-title xw-title", o.title || W.title));
     titles.appendChild(el("p", "gm-sheet-sub xw-sub", key ? G.fmt(W.answers_for, { n: sh.puzzle, code: sh.code })
-      : sh.bank.length ? W.intro_bank : W.intro));
+      : o.intro));
+    if (!key) art._xwIntro = o.intro;
     head.appendChild(logo);
     head.appendChild(titles);
     art.appendChild(head);
@@ -130,6 +145,8 @@
       bank.appendChild(words);
       left.appendChild(bank);
     }
+    // (the strip: under the grid or in its empty corner, under the clues or after the last of them, else across the page)
+    if (strip && (p.strip.place === "left" || p.strip.place === "corner")) left.appendChild(strip);
     body.appendChild(left);
     var clues = el("div", "xw-clues");
     [["across", sh.across], ["down", sh.down]].forEach(function (part) {
@@ -151,13 +168,16 @@
       list.appendChild(ol);
       clues.appendChild(list);
     });
+    if (strip && p.strip.place === "flow") clues.appendChild(strip);
     body.appendChild(clues);
+    if (strip && p.strip.place === "right") body.appendChild(strip);
     art.appendChild(body);
-    // the small print, as every game's sheet has it: "Find more at …" on the left, the puzzle, its code and the
-    // site's address on the right (Word Search's, Bingo's)
+    if (strip && p.strip.place === "full") art.appendChild(strip);
+    // the small print, as every game's sheet has it: the puzzle and its code on the left, "© 2026 grapevine.neta65.org"
+    // on the right (Word Search's)
     var foot = el("footer", "gm-sheet-foot");
-    foot.appendChild(el("p", "", W.more));
-    foot.appendChild(el("p", "gm-sheet-meta", G.fmt(W.puzzle_of, { n: sh.puzzle, total: o.total, code: sh.code }) + (W.site ? " · " + W.site : "")));
+    foot.appendChild(el("p", "gm-sheet-meta", G.fmt(W.puzzle_of, { n: sh.puzzle, total: o.total, code: sh.code })));
+    if (W.copy) foot.appendChild(el("p", "gm-sheet-copy", W.copy));
     art.appendChild(foot);
     return art;
   }
@@ -175,13 +195,26 @@
     var overClues = clues.offsetHeight / 96 - px(art.getAttribute("data-plan-clues"));
     return overLeft > overClues ? "left" : "clues";
   }
+  /** The strip in the grid's empty corner (data-strip "corner") comes on a letter square: the squares are smaller than
+   *  planned, so their corner is too. */
+  function strikes(art) {
+    var strip = art.getAttribute("data-strip") === "corner" ? art.querySelector(".gm-sheet-info") : null;
+    if (!strip) return false;
+    var b = strip.getBoundingClientRect(), all = art.querySelectorAll(".xw-c");
+    for (var i = 0; i < all.length; i++) {
+      var c = all[i].getBoundingClientRect();
+      if (c.left < b.right && c.right > b.left && c.top < b.bottom && c.bottom > b.top) return true;
+    }
+    return false;
+  }
   /** The sheet measured: while something sticks out (sticksOut), THAT part is made smaller — the squares 0.01 in
    *  (down to data-min-cell) when it is the grid and its bank, the clues 0.5 pt (down to data-min-pt) when it is
    *  the clues; a part at its floor, or squares that made the bank no shorter (narrower, it wraps more), hand over
    *  to the other (the bank's words are the clues' size). Once the squares are smaller, the clues go back up toward
    *  the planned size (data-plan-pt) while everything still fits. Never bigger than planned. Returns true when it
-   *  fits; false when it still sticks out at the floors (the builder then makes that sheet again with less room:
-   *  GVCrossword.sheet's squeeze). */
+   *  fits; false when it still sticks out at the floors, or smaller squares would come under the strip in their
+   *  corner (strikes) — the builder then makes that sheet again with less room (GVCrossword.sheet's squeeze: no strip
+   *  in a corner then). */
   function settle(art) {
     if (!art.isConnected) return true;
     var pt = px(art.style.getPropertyValue("--clue")), cell = px(art.style.getPropertyValue("--cell"));
@@ -211,7 +244,19 @@
       setPt(pt + 0.5);
       if (sticksOut(art)) { setPt(pt - 0.5); break; }
     }
-    return true;
+    return !(smaller && strikes(art));
+  }
+  /** A sheet just put in its place (the preview's stage, or #xw-print while it is measured): its instructions on their
+   *  two lines (GVGamesUI.twoLines → art._xwTwo, for the line under the Instructions box), everything fitted (settle), the
+   *  strip's words at their size (GVGamesUI.fitInfo). Returns settle's answer. */
+  function settled(art, U) {
+    if (art._xwIntro) {
+      var min = art.getAttribute("data-large") === "1" ? INTRO_MIN_LARGE : INTRO_MIN;
+      art._xwTwo = U.twoLines(art.querySelector(".xw-sub"), art._xwIntro, { minPt: min });
+    }
+    var ok = settle(art);
+    U.fitInfo(art);
+    return ok;
   }
 
   document.addEventListener("alpine:init", function () {
@@ -233,6 +278,8 @@
         showKey: false,
         codeDraft: "",
         codeErr: false,
+        // what the instructions' two lines hold of them on the sheet shown (GVGamesUI.twoLines)
+        intro: null,
         busy: false,
         done: 0,
         asking: false,
@@ -304,9 +351,7 @@
           // (and the window: its height is the sticky column's)
           window.addEventListener("resize", resized);
           // the fonts: the sheet measured again once they are in
-          try {
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self.queueDraw(); });
-          } catch (e) { /* no font loading API: the first drawing stays */ }
+          U.onFonts(function () { self.queueDraw(); });
         },
 
         /* ================= the settings ================= */
@@ -369,9 +414,14 @@
           return X.wordsFor(Lg, {
             title: cs.title, intro: cs.intro, intro_bank: cs.intro_bank, across: cs.across, down: cs.down, bank: cs.bank,
             name: U.sheetWord(Lg, "name"), puzzle_of: U.sheetWord(Lg, "puzzle_of"), answers_for: U.sheetWord(Lg, "answers_for"),
-            answer_key: U.sheetWord(Lg, "answer_key"), more: U.sheetWord(Lg, "more"), site: (D && D.site) || "",
+            answer_key: U.sheetWord(Lg, "answer_key"), copy: U.copyright(),
           });
         },
+        /** The line under the title when nothing is typed: the box's placeholder (with a word bank, the longer one). */
+        defaultIntro: function () { return X ? X.introOf({ lang: this.s.lang }, this.sw(), this.rulesNow().bank) : ""; },
+        // the line under the Instructions box: what fits on the sheet's two lines (macros/games.njk instructions)
+        introNote: function () { return U ? U.introNote(this.intro, this.s.intro) : ""; },
+        introCut: function () { return !!(this.intro && this.intro.cut); },
 
         /* ================= the clues ================= */
         /** The pool of these settings (memo: once a change). */
@@ -449,12 +499,12 @@
           delete M.sheets[k];
           return true;
         },
-        /** Sheet i drawn by draw(sh) — the DOM in its place — and measured (settle); made again with less room while
+        /** Sheet i drawn by draw(sh) — the DOM in its place — and measured (settled); made again with less room while
          *  it sticks out (squeezeMore). Returns the sheet's element. */
         fitted: function (i, draw) {
           for (;;) {
             var art = draw(this.sheetAt(i));
-            if (settle(art) || !this.squeezeMore(i)) return art;
+            if (settled(art, U) || !this.squeezeMore(i)) return art;
           }
         },
         /** After a change, the other sheets made ahead in small slices while the page is idle (so "Print" and the
@@ -473,7 +523,9 @@
         },
         total: function () { return this.s.same ? 1 : this.s.sheets; },
         /** What the sheet shown could not have as asked, in the page's language — each hint only where it applies
-         *  (landscape when it is portrait, Large print off when it is on, Custom's word count). */
+         *  (landscape when it is portrait, Large print off when it is on, Meetings & contact off when the sheet has it,
+         *  Custom's word count). The strip is never left out without a word (note_info: a sheet that could not fit at
+         *  all, shown at the smallest sizes without it). */
         notes: function () {
           if (!this.P().ok) return [];
           var sh = this.sheetAt(this.idx);
@@ -488,6 +540,7 @@
             var ways = [this.ui("room_fewer")];
             if (s.orient === "portrait") ways.push(this.ui("room_landscape"));
             if (s.large) ways.push(this.ui("room_large"));
+            if (s.info && sh.plan.strip) ways.push(this.ui("room_info"));
             out.push(this.ui("note_cut", { sheet: n, n: sh.placed, want: want, pt: sh.plan.minPt }) + " " + this.ui("room", { ways: list(ways) }));
           } else if (sh.placed < want) out.push(this.ui("note_join", { sheet: n, n: sh.placed, want: want }));
           if (sh.missing.length) out.push(this.ui("note_missing", { sheet: n, words: sh.missing.join(", ") }));
@@ -495,6 +548,7 @@
             var more = s.level !== "custom" ? this.ui("over_custom") : s.large ? this.ui("over_large") : s.count < X.LIMITS.count[1] ? this.ui("over_count") : "";
             out.push(this.ui("note_over", { sheet: n, want: sh.want, n: sh.over.length, words: sh.over.join(", ") }) + (more ? " " + more : ""));
           }
+          if (s.info && !sh.plan.strip) out.push(this.ui("note_info", { sheet: n }));
           return out;
         },
         keysN: function () { return this.s.key === "none" ? 0 : this.total(); },
@@ -519,9 +573,11 @@
         },
         /** The sheet's DOM, as it prints (o.kind: "puzzle" | "key"). */
         build: function (sh, kind) {
-          return sheetEl(sh, this.sw(sh.lang), {
-            kind: kind, name: this.s.name, title: trim(this.s.title), total: this.total(), logo: logo,
-            gridLabel: this.ui("grid_label", { rows: sh.rows, cols: sh.cols }), labelLang: L,
+          var W = this.sw(sh.lang);
+          return sheetEl(sh, W, {
+            kind: kind, name: this.s.name, title: trim(this.s.title), intro: X.introOf(this.s, W, sh.bank.length), total: this.total(),
+            logo: logo, gridLabel: this.ui("grid_label", { rows: sh.rows, cols: sh.cols }), labelLang: L,
+            strip: kind === "puzzle" && sh.plan.strip ? U.contactStrip(sh.lang, sh.plan.strip.box) : null,
           }, G);
         },
 
@@ -544,12 +600,14 @@
           }
           var first = this.sheetAt(this.idx);
           if (!first || first.error) return;
-          this.fitted(this.idx, function (sh) {
-            var art = self.build(sh, self.showKey ? "key" : "puzzle");
+          var show = function (art) {
             while (stage.firstChild) stage.removeChild(stage.firstChild);
-            stage.appendChild(art);
-            return art;
-          });
+            return stage.appendChild(art);
+          };
+          var puzzle = this.fitted(this.idx, function (sh) { return show(self.build(sh, "puzzle")); });
+          this.intro = puzzle._xwTwo || null;
+          // (the answers: the key of the puzzle as it ended up, as it prints)
+          if (this.showKey) settled(show(this.build(this.sheetAt(this.idx), "key")), U);
           this.scale();
           this.ahead();
         },
@@ -616,7 +674,7 @@
                 box.replaceChild(fresh, art);
                 art = fresh;
               }
-              while (!settle(art) && self.squeezeMore(sh.index)) {
+              while (!settled(art, U) && self.squeezeMore(sh.index)) {
                 var again = self.build(self.sheetAt(sh.index), "puzzle");
                 box.replaceChild(again, art);
                 art = again;
@@ -631,7 +689,7 @@
               f.keys.push(box.appendChild(self.build(list[f.i], "key")));
               if (++f.i >= list.length) { f.phase = "keyfit"; f.i = 0; }
             } else {
-              settle(f.keys[f.i]);
+              settled(f.keys[f.i], U);
               if (++f.i >= f.keys.length) f.phase = "done";
             }
           }

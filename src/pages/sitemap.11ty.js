@@ -1,8 +1,8 @@
 // /sitemap.xml — every HTML page in both languages, each with hreflang
 // alternates (en / es / x-default) so search engines pair the translations.
 // Built from collections.all, so new pages are picked up automatically.
-// A page opts out with `sitemap: false` in its front matter; a page marked `noindex: true` (the layout tells search
-// engines not to index it) is left out too — a sitemap lists only pages meant to be found.
+// A page opts out with `sitemap: false` in its front matter: the 404 page and the forwarding pages at old addresses
+// (a redirect is no page to find). Since round 43 no page of the site is noindex, so every other one is listed.
 // <lastmod> is added after the build by eleventy/lastmod.js, and only in Website update's builds: each page's own
 // date — when its content last changed (a fingerprint of its title, description and <main>, compared with the live
 // site's /lastmod.json) — never the build's date (the site is built several times a day, and search engines learn
@@ -14,13 +14,12 @@
 // the Code check fails on it). Not checked in ONLY= dev builds.
 // /offline/ ("Saved pages & app") holds the steps the committee sends to install the site on a phone.
 // The events' own pages (since round 37 every event has one: one plan for all of them, eleventy/event-pages.js
-// eventPagePlan) are in the collections like any page when search engines may list them, so each is listed with its
-// twin: an event still to come (src/pages/event-share-leaf.njk — with its Event markup for the leaves, eventLeaf),
-// a monthly series' page (/events/series/<key>/, event-share-series.njk) and a cancelled event's notice while its day
-// is to come (event-share-cancelled.njk). The rest — each date of a monthly series, an event from Grapevine's or La
-// Viña's own calendar, an event that is over — are noindex pages out of the collections (event-share-date.njk), so an
-// event leaves the list by itself once it is over. (Until round 37 only the leaves had a page; every other event's
-// address was a small noindex page that sent people on to its card, src/pages/event-share.11ty.js, now gone.)
+// eventPagePlan) are in the collections like any page, so each is listed with its twin: every event
+// (src/pages/event-share-leaf.njk — with its Event markup for the leaves, eventLeaf — since round 43 each date of a
+// monthly series, the magazines' calendars' events and those that are over too, while events.json keeps them), a monthly
+// series' page (/events/series/<key>/, event-share-series.njk) and a cancelled event's notice while its day is to come
+// (event-share-cancelled.njk). (Until round 43 a series' dates, the calendars' events and those that were over were
+// noindex pages out of the sitemap; until round 37 only the leaves had a page at all.)
 import { buildWarning } from "../../eleventy/build-warnings.js";
 
 const REQUIRED = ["/", "/whats-new/", "/published/", "/read/", "/monthly/", "/digest/", "/offline/"];
@@ -37,14 +36,13 @@ export function render(data) {
   const base = String(data.site?.url || "").replace(/\/$/, "");
   const abs = (u) => base + u;
 
-  // Collect HTML page URLs (skip feeds, JSON, .ics, 404, opted-out and noindex pages).
+  // Collect HTML page URLs (skip feeds, JSON, .ics, 404 and opted-out pages).
   // Eleventy only puts the FIRST page of a paginated template in collections
   // (our pages paginate over languages), so also add every pagination href.
   const urls = new Set();
   const isPage = (u) => typeof u === "string" && (u.endsWith("/") || u.endsWith(".html")) && !/\/404(\.html)?$/.test(u);
   for (const p of data.collections?.all || []) {
     if (p.data?.sitemap === false) continue;
-    if (p.data?.noindex) continue;
     if (isPage(p.url)) urls.add(p.url);
     for (const h of p.data?.pagination?.hrefs || []) if (isPage(h)) urls.add(h);
   }

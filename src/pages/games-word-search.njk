@@ -15,7 +15,8 @@ pageStyles: ["/assets/css/word-search.css"]
     hidden in a grid, made for wherever a GVR, an RLV or the committee is going — a home group, a district meeting, an
     assembly, a workshop, our table —, printed or saved as a PDF: easy to expert, every sheet different (or all the
     same), with an answer key.
-    Flow (docs: ui.njk): hero → the builder (#builder: the settings on the left, the live preview on the right and
+    Flow (docs: ui.njk): hero → the committee bar and the games bar under it (gamesNav, round 43) → the builder
+    (#builder: the settings on the left, the live preview on the right and
     sticky from 1024px — areas/games.css, the frame every new game shares; one column on phones and at larger text,
     with links down to the preview, #wds-preview: the jump macro) → tips (#tips) → next steps (the Games hub first). No
     page nav (three sections).
@@ -31,7 +32,7 @@ pageStyles: ["/assets/css/word-search.css"]
     areas/games.css (gm-*), through /assets/css/word-search.css (a sheet is paper — white with dark ink in both themes
     —, drawn in inches).
     #wds-data hands the script the words (wordsearch.items), the themes and their names, the builder's words and the
-    sheet's words of both languages, and the site's short address for the sheets' small print. #wds-print is the
+    sheet's words of both languages (the site's address for the small print: #gm-info, base.njk). #wds-print is the
     print-only container (.gm-print, a child of <main>) the script fills with the sheets when printing
     (html[data-print="word-search"]: only the sheets go on paper; the browser's own Print fills it too, on
     beforeprint: GVGamesUI.watchPrint).
@@ -40,9 +41,14 @@ pageStyles: ["/assets/css/word-search.css"]
     word-search-core.js missing).
     Without JavaScript: the builder says it needs it and shows a SAMPLE sheet the build drew with the very same core
     (eleventy/filters/word-search.js wordSearchSample: Medium, the page's language, game code GV65), which prints as
-    it is (areas/games.css). No date on it: nothing on the page moves with the build's day. Every word from the CSV and
-    the builder goes in as text (autoescape here, textContent in the script), never as HTML. -#}
+    it is (areas/games.css). Nothing on the page moves with the build's day but the year of its "© 2026 …"
+    (data-lastmod="skip") and, once a year, our meeting's first date in its strip. Every word from the CSV and
+    the builder goes in as text (autoescape here, textContent in the script), never as HTML.
+    The Meetings & contact strip (round 43: the switch in "On each sheet", on at first) is every game's
+    (macros/games.njk, games-ui.js contactStrip, areas/games.css .gm-sheet-info): its facts are config/site.yml's, as
+    on Bingo's cards. The instructions print on two lines at most (GVGamesUI.twoLines), however many are typed. -#}
 {% import "macros/ui.njk" as ui with context %}
+{% import "macros/games.njk" as gm with context %}
 {%- set sample = wordsearch | wordSearchSample(lang) -%}
 {%- set otherLang = "en" if lang == "es" else "es" -%}
 
@@ -57,7 +63,7 @@ pageStyles: ["/assets/css/word-search.css"]
     <span class="gm-sheet-logo" aria-hidden="true">{% icon "grapes", "wds-logo-svg" %}</span>
     <div class="gm-sheet-titles">
       <p class="gm-sheet-title">{{ sm.title }}</p>
-      <p class="gm-sheet-intro wds-how">{{ sm.how }}</p>
+      <p class="gm-sheet-intro gm-sheet-two wds-how">{{ sm.how }}</p>
     </div>
   </header>
   <div class="gm-sheet-name"><p class="gm-sheet-field">{{ "games.sheet.name" | t(L) }}</p></div>
@@ -70,14 +76,16 @@ pageStyles: ["/assets/css/word-search.css"]
         </g>
       </svg>
     </div>
-    <div class="wds-list">
+    <div class="wds-side"><div class="wds-list">
       <p class="wds-list-h">{{ sm.listHead }}</p>
       <ul class="wds-words" role="list">
         {%- for e in sm.entries %}<li>{{ e.text }}</li>{% endfor %}
       </ul>
-    </div>
+    </div></div>
   </div>
-  <footer class="gm-sheet-foot"><p>{{ "games.sheet.more" | t(L) }}</p><p class="gm-sheet-meta">{{ sm.foot }}{% if games.site %} · {{ games.site }}{% endif %}</p></footer>
+  {{ gm.contactStrip(bingo.info, L, sm.box.area.w) }}
+  {#- (data-lastmod="skip": the © line's year is the build's, eleventy/lastmod.js) #}
+  <footer class="gm-sheet-foot"><p class="gm-sheet-meta">{{ sm.foot }}</p>{% if games.copyright %}<p class="gm-sheet-copy" data-lastmod="skip">{{ games.copyright }}</p>{% endif %}</footer>
 </article>
 {% endmacro %}
 
@@ -102,13 +110,15 @@ pageStyles: ["/assets/css/word-search.css"]
   </div>
 {% endcall %}
 
+{% gamesNav lang, "word-search", games.shown %}
+
 {#- ================= The builder =================
     One Alpine component (wordSearchBuilder, src/assets/js/word-search.js): the settings (GVWordSearch's, normalized on
     every change, kept in this browser and in the address's #hash once a link is made), the preview sheet (the real
     sheet, drawn in inches and scaled to its column) and the actions. Every control is a real button, input or select
     with its label; a chip that is on says so (aria-pressed). The groups: 1 Words · 2 Puzzle · 3 On each sheet ·
     4 Sheets and paper; the actions and the preview beside them. -#}
-<section id="builder" class="section container-page page-start gm-builder" aria-labelledby="builder-title">
+<section id="builder" class="section container-page pt-10 sm:pt-12 gm-builder" aria-labelledby="builder-title">
   {{ ui.sectionHead("wordsearch.builder_title" | t(lang), "wordsearch.builder_sub" | t(lang), "", "", "text-search", { eyebrow: "wordsearch.builder_eyebrow" | t(lang), tone: "text-grape", id: "builder-title", lang: lang }) }}
 
   {#- without JavaScript: the sample sheet, which prints as it is -#}
@@ -276,14 +286,10 @@ pageStyles: ["/assets/css/word-search.css"]
               <label class="gm-label" for="wds-title">{{ "games.ui.title" | t(lang) }}</label>
               <input id="wds-title" class="input" type="text" maxlength="60" autocomplete="off" :lang="s.lang" :placeholder="sw().title" :value="s.title" @input="set('title', $event.target.value)">
             </div>
-            <div class="gm-field-row">
-              <label class="gm-label" for="wds-intro">{{ "wordsearch.f_intro" | t(lang) }}</label>
-              <textarea id="wds-intro" class="input gm-textarea wds-intro" rows="2" maxlength="160" aria-describedby="wds-intro-help" :lang="s.lang" :placeholder="defaultHow()" :value="s.intro" @input="set('intro', $event.target.value)"></textarea>
-              <p id="wds-intro-help" class="gm-help">{{ "wordsearch.f_intro_help" | t(lang) }}</p>
-            </div>
+            {{ gm.instructions("wds-intro", lang, "defaultHow()") }}
             <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.name" @change="set('name', $event.target.checked)"><span>{{ "games.ui.name_line" | t(lang) }}</span></label>
             <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.art" @change="set('art', $event.target.checked)"><span>{{ "wordsearch.f_art" | t(lang) }}</span></label>
-            <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.link" @change="set('link', $event.target.checked)"><span>{{ "wordsearch.f_link" | t(lang) }}</span></label>
+            {{ gm.infoSwitch(lang) }}
           </div>
         </fieldset>
 
@@ -441,8 +447,7 @@ pageStyles: ["/assets/css/word-search.css"]
   items: wordsearch.items or [],
   themes: wordsearch.themes or [],
   ui: "wordsearch.ui." | tGroup(lang),
-  sheet: { en: "wordsearch.sheet." | tGroup("en"), es: "wordsearch.sheet." | tGroup("es") },
-  site: games.site
+  sheet: { en: "wordsearch.sheet." | tGroup("en"), es: "wordsearch.sheet." | tGroup("es") }
 } | jsonScript | safe }}</script>
 <template id="wds-icons"><span data-i="grapes">{% icon "grapes", "wds-logo-svg" %}</span></template>
 <div id="wds-print" class="gm-print wds-print" aria-hidden="true"></div>

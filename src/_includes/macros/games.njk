@@ -1,0 +1,60 @@
+{#- =========================================================================
+    The pieces every game's page shares (Committee › Games, round 43). Import with:
+      {% import "macros/games.njk" as gm with context %}
+
+    ── THE BARS ── are a shortcode: {% gamesNav lang, "word-search", games.shown %} right after the hero
+      (eleventy/filters/committee.js: the committee pages' bar and the games' under it).
+
+    ── IN THE BUILDER'S FORM (Alpine: the component has s — the settings — and set(key, value)) ──
+    gm.instructions(id, L, placeholder)
+      The "Instructions" box: what prints under the sheet's title, TWO lines at most. No maxlength: the sheet decides
+      (games-ui.js twoLines), and the line under the box says what it found (introNote) — at once on the screen, and to a
+      screen reader when the typing rests (GVGamesUI.showNote: the words left out change at every key). The box keeps the
+      visitor's own words as typed (GVGamesUI.keepBox). id: the box's ("wds-intro"); placeholder: an Alpine
+      expression, the game's own line ("defaultHow()"). The component has introNote() (GVGamesUI.introNote(what
+      twoLines gave, s.intro)) and introCut() (true when words were left out).
+    gm.infoSwitch(L, note)
+      The "Meetings & contact" switch of the group "On each sheet" (the setting `info`, on at first) and its line.
+      note (optional): { text, show } — a second line under it (#gm-info-note), shown while the Alpine expression show
+      is true and only then in the switch's description (aria-describedby), so a screen reader hears it with the
+      switch: Missing Titles' "Pages full of cards print without it…".
+
+    ── ON THE BUILD'S SAMPLE SHEET (no JavaScript) ──
+    gm.contactStrip(info, L, w, opts)
+      The Meetings & contact strip, as games-ui.js contactStrip draws it: the same markup, in the longest words that
+      should fit (eleventy/filters/games.js gamesStrip). info: bingo.info; w: the place's width in inches (the sheet's
+      box.area.w for a strip across the page); opts: { large, compact, lang } (the box's). Nothing when there is nothing to say.
+    ========================================================================= -#}
+
+{% macro instructions(id, L, placeholder) %}
+<div class="gm-field-row">
+  <label class="gm-label" for="{{ id }}">{{ "games.ui.intro" | t(L) }}</label>
+  <textarea id="{{ id }}" class="input gm-textarea gm-intro" rows="2" aria-describedby="{{ id }}-help {{ id }}-note" :lang="s.lang" :placeholder="{{ placeholder }}" x-effect="window.GVGamesUI && GVGamesUI.keepBox($el, s.intro)" @input="set('intro', $event.target.value)"></textarea>
+  <p id="{{ id }}-help" class="gm-help">{{ "games.ui.intro_help" | t(L) }}</p>
+  <p id="{{ id }}-note" class="gm-help gm-intro-note" :class="introCut() ? 'is-err' : 'is-ok'" x-effect="window.GVGamesUI && GVGamesUI.showNote($el, introNote())"></p>
+</div>
+{% endmacro %}
+
+{% macro infoSwitch(L, note) %}
+<div class="gm-field-row">
+  <label class="gm-switch-row"><input type="checkbox" class="cm-switch gm-info-switch" aria-describedby="gm-info-help"{% if note %} :aria-describedby="({{ note.show }}) ? 'gm-info-help gm-info-note' : 'gm-info-help'"{% endif %} :checked="s.info" @change="set('info', $event.target.checked)"><span>{{ "games.ui.info" | t(L) }}</span></label>
+  <p id="gm-info-help" class="gm-help gm-indent">{{ "games.ui.info_help" | t(L) }}</p>
+  {%- if note %}
+  <p id="gm-info-note" class="gm-help gm-indent" x-show="{{ note.show }}" x-cloak>{{ note.text }}</p>
+  {%- endif %}
+</div>
+{% endmacro %}
+
+{% macro contactStrip(info, L, w, opts) %}
+{%- set st = info | gamesStrip(L, w, opts) -%}
+{%- if st -%}
+<div class="gm-sheet-info" lang="{{ L }}" data-dir="{{ st.box.dir }}" data-form="{{ st.id }}" data-large="{{ '1' if st.box.large else '0' }}" data-cap="{{ st.box.cap }}" style="--iw:{{ st.box.w }}in;--ih:{{ st.box.h }}in;--iq:{{ st.box.qr }}in;--ipt:{{ st.pt }}pt">
+  <div class="gm-sheet-info-txt"><p class="gm-sheet-info-h">{{ st.h }}</p>
+  {%- for ln in st.lines %}<p class="gm-sheet-info-li"><b>{{ ln.label }}:</b> {% for x in ln.pieces %}{% if x.kind %}<span class="gm-sheet-info-{{ 'nb' if x.kind == 'time' else 'ad' }}">{% for pt in x.parts %}{% if not loop.first %}<wbr>{% endif %}{{ pt }}{% endfor %}</span>{% else %}{{ x.t }}{% endif %}{% endfor %}</p>{% endfor -%}
+  </div>
+  {%- if st.qr %}
+  <figure class="gm-sheet-info-qr"><svg aria-hidden="true" focusable="false"><use href="#gm-qr-{{ L }}"></use></svg><figcaption>{{ st.qr }}</figcaption></figure>
+  {%- endif %}
+</div>
+{%- endif -%}
+{% endmacro %}

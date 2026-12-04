@@ -42,8 +42,8 @@
    THE OFFER — offer(rec, ctx) → true when the install notice may show now. ctx: now (ms), phone,
    canInstall, inApp, installed (running as the app), knownInstalled (the app is on this device),
    prompt (the browser offers one-tap install), online, busy (another bar, panel or field is in use),
-   page (non-empty on the offline page — the steps are there — and on a noindex page), dwell (ms
-   visible on this page), touched (a tap, a key or a scroll on this page). Never on a computer,
+   page (non-empty on the offline page — the steps are there — and on a page that takes no notice,
+   data-no-install: Update status, "Page not found"), dwell (ms visible on this page), touched (a tap, a key or a scroll on this page). Never on a computer,
    inside another app, in the app itself, offline, while something else is up, on those pages, or
    once it is known to be installed. Otherwise only after RULES.views page views
    (RULES.viewsWithPrompt when the browser offers one-tap install), RULES.dwell on the page and a

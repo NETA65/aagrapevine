@@ -16,8 +16,9 @@ const pageKey = "events";
 const pageScripts = ["/assets/js/committee.js"];
 // its title ("<the meeting's title> — Every third Wednesday of the month": no date, so it stays the same month after
 // month), the tab title's tail, its description (how often, where, its next date: ≤ 160 characters, never how to
-// join) and its share picture (the next date's flyer): committee.js committeeDatesPage. (Eleventy first runs these with
-// stand-in data to see what they read: no page then, so no head — "" until the real run.)
+// join) and its share picture (the committee's card: its flyer prints how to join, eventSharePicture): committee.js
+// committeeDatesPage. (Eleventy first runs these with stand-in data to see what they read: no page then, so no head —
+// "" until the real run.)
 const cdOf = (data) => committeeDatesPage(data.db?.events?.items, data.site, data.lang);
 const headOf = (data, k) => (cdOf(data).head || {})[k] || "";
 const eleventyComputed = {

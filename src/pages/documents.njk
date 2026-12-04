@@ -65,7 +65,7 @@ pageStyles: ["/assets/css/library.css"]
     <div class="lib-tile" data-tone="{{ d.s }}" aria-hidden="true">
       <span class="lib-sheet"><span class="lib-sheet-icon">{% icon catIcon, "size-6" %}</span><span class="lib-sheet-lines"></span>{% if d.ft != "pdf" %}<span class="lib-sheet-ft">{{ ("library.ft." + d.ft) | t(lang) }}</span>{% endif %}</span>
     </div>
-    {%- if d.th %}{% if d.tf %}<img class="lib-th-blur" src="{{ d.th }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}<img{% if d.tf %} class="lib-th-fit"{% endif %} src="{{ d.th }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
+    {%- if d.th %}{% if d.tf %}<img class="lib-th-blur" src="{{ d.th }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}<img{% if d.tf %} class="lib-th-fit"{% endif %} src="{{ d.th }}" alt="{{ d.t }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
     {%- if d.n and not d.or %}<span class="badge-new lib-new">{{ "common.new" | t(lang) }}</span>{% endif %}
   </div>
   <div class="lib-body">
@@ -153,7 +153,7 @@ pageStyles: ["/assets/css/library.css"]
   <ul class="hero-aside-{{ haLayout }}" role="list">
     {%- for ld in teaser.docs %}
     <li><a class="hero-aside-item" href="{{ ld.view }}" target="_blank" rel="noopener"{% if ld.preview %} data-lib-preview="{{ ld.preview }}" data-title="{{ ld.title }}" data-open="{{ ld.view }}" data-dl="{{ ld.download }}"{% endif %}>
-      <span class="hero-aside-thumb {{ 'is-square' if many else 'is-portrait' }} cm-ha-doc">{% icon ld.type.icon, "size-7" %}{% if ld.thumb %}<img src="{{ ld.thumb }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
+      <span class="hero-aside-thumb {{ 'is-square' if many else 'is-portrait' }} cm-ha-doc">{% icon ld.type.icon, "size-7" %}{% if ld.thumb %}<img src="{{ ld.thumb }}" alt="{{ ld.title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
       <span class="hero-aside-item-body">
         <span class="hero-aside-item-title">{{ ld.title }}</span>
         {%- if not many %}

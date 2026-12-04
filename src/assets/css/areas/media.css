@@ -418,6 +418,25 @@ html.has-player { scroll-padding-bottom: calc(var(--player-h, 6rem) + var(--bann
 /* …and the list's heading a little closer to the filter card (the section head's own margin: a later layer) */
 @media (width < 40rem) { .section-head:has(+ .watch-filters) { margin-bottom: 1rem; } }
 
+/* WATCH's grid is always full (round 43, watch.njk): where it has five columns, 20 of the server's 24 cards — four full
+   rows, not four and four fifths —, in the moment before media.js counts the columns itself (it then takes data-watch-fill
+   away and hides by the columns it measured: the same 20, so nothing moves) and without JavaScript. Five columns come
+   out exactly when both are true: the screen is 112.5rem wide (the grid's --cards-max:5, a media query, whose rem is
+   the browser's own font size) and the LIST is 80rem wide — five cards of --cards-min 15rem and four gaps of 1.25rem —
+   with the rem of the "Aa" text size (a container query's rem is the page's): at 130 % text from about 1790px, so from
+   1800; at 150 % from about 2065px. .watch-n is the status line's number, "Showing 24 of N": there its data-n, 20 (one
+   number in the page's text: a reader mode, or a browser without styles, has the 24 cards and reads 24).
+   Unlayered: the cards' own display is a utility (a later layer than components). Keep in step with watch.njk's cardGrid and
+   MEDIA_SSR (a test compares them). */
+.watch-list { container: watch-list / inline-size; }
+@media (width >= 112.5rem) {
+  @container watch-list (width >= 80rem) {
+    [data-watch-fill] > :nth-child(n + 21) { display: none; }
+    .watch-n > span { display: none; }
+    .watch-n::after { content: attr(data-n); }
+  }
+}
+
 /* WATCH: the featured "Latest video" player. These rules must stay UNLAYERED:
    the vendor lite-yt-embed.css is unlayered too, and an unlayered rule always
    beats a rule inside @layer, whatever its specificity. The element sits in a

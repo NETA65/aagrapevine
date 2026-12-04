@@ -20,12 +20,13 @@
 //       An art file that is not there (a sync that has not fetched it yet) leaves the book without art, and the build
 //       log says so (never a broken picture). No
 //       shop.json, or no books in it: [] (the page then says the covers are not here yet, and its builder hides).
-//   titlesSample(books, lang, words, site) → the no-JS sample: the sheet the builder draws for an Easy sheet of
+//   titlesSample(books, lang, words, copy, site) → the no-JS sample: the sheet the builder draws for an Easy sheet of
 //       SAMPLE_COVERS covers of the page language's store (English: Grapevine, Spanish: La Viña), game code
 //       SAMPLE_CODE (GV65), no answer key → { ok, settings, page (GVTitles.page: the sheet in inches and points) } or
 //       { ok: false, error: "none" | "short" | "core", have, need } (the page then shows no sample). words: the
 //       sheet's words of that language — a list of groups merged in order (["games.sheet." | tGroup(lang),
-//       "titles.sheet." | tGroup(lang)]); site: the site's address for the footer (games.site).
+//       "titles.sheet." | tGroup(lang)]); copy: the footer's "© 2026 grapevine.neta65.org" (games.copyright);
+//       site: the address in its line about the books (games.site).
 //
 // The game's logic is src/assets/js/missing-titles-core.js itself (window.GVTitles, the builder's pure functions), run
 // here in a vm context after games-core.js (eleventy/game-cores.js gameCore), so the sample is the very sheet the
@@ -131,7 +132,7 @@ export function titlesBooks(shop) {
 const plain = (v) => JSON.parse(JSON.stringify(v));
 
 /** The page's no-JS sample sheet (the header says what comes back). */
-export function titlesSample(books, lang = "en", words = [], site = "") {
+export function titlesSample(books, lang = "en", words = [], copy = "", site = "") {
   const T = titlesCore();
   if (!T) return { ok: false, error: "core", have: 0, need: 0 };
   const L = lang === "es" ? "es" : "en";
@@ -139,7 +140,7 @@ export function titlesSample(books, lang = "en", words = [], site = "") {
   const settings = plain(T.normalize({ lang: L, pubs: L === "es" ? "lv" : "gv", level: "easy", format: "sheet",
     count: SAMPLE_COVERS, sheets: 1, same: false, code: SAMPLE_CODE, key: false, name: true, ink: "color" }, { lang: L }));
   const list = Array.isArray(books) ? books : [];
-  const opts = { site: String(site || "") };
+  const opts = { copy: String(copy || ""), site: String(site || "") };
   const info = T.plan(list, settings, w, opts);
   if (!info.ok) return { ok: false, error: info.error, have: info.have, need: info.need, settings };
   return { ok: true, settings, page: plain(T.page(list, settings, w, 0, opts)) };
@@ -149,6 +150,6 @@ export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", () => { sizes.clear(); told = null; });
   // {%- set books = db.shop | titlesBooks -%} — src/pages/games-missing-titles.njk (the builder's JSON, the sample)
   eleventyConfig.addFilter("titlesBooks", (shop) => titlesBooks(shop));
-  // {%- set sample = books | titlesSample(lang, [games words, titles words], games.site) -%} — the no-JS sample sheet
-  eleventyConfig.addFilter("titlesSample", (books, lang, words, site) => titlesSample(books, lang, words, site));
+  // {%- set sample = books | titlesSample(lang, [games words, titles words], games.copyright, games.site) -%} — the no-JS sample sheet
+  eleventyConfig.addFilter("titlesSample", (books, lang, words, copy, site) => titlesSample(books, lang, words, copy, site));
 }

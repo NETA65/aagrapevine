@@ -102,8 +102,7 @@
   "bingo.f_names": { "en": "Name & group lines at the top (to draw a winner)", "es": "Líneas de nombre y grupo arriba (para un sorteo)" },
   "bingo.f_rules": { "en": "How to play", "es": "Cómo jugar" },
   "bingo.f_rules_text": { "en": "Your own words (leave empty to use ours)", "es": "Tu propio texto (déjalo vacío para usar el nuestro)" },
-  "bingo.f_rules_long": { "en": "Too long for small cards (2 or 4 on a sheet): they get the short “How to play” instead.", "es": "Es demasiado largo para tarjetas pequeñas (2 o 4 por hoja): llevarán el «Cómo jugar» corto." },
-  "bingo.f_strip": { "en": "Meetings & contact, with a QR code", "es": "Reuniones y contacto, con código QR" },
+  "bingo.f_rules_help": { "en": "Your words print on the card on two lines at most.", "es": "Tu texto sale en la tarjeta en dos líneas como máximo." },
   "bingo.f_anon": { "en": "Every card also says, in small print:", "es": "Cada tarjeta también dice, en letra pequeña:" },
 
   "bingo.print": { "en": "Print or save as PDF", "es": "Imprimir o guardar como PDF" },

@@ -82,7 +82,7 @@ export function render(data) {
     const mt = meetingTitleParts(it);
     const raw = String(pick(it, "title", lang) || it.title || "");
     const title = (mt ? `${t(mt.label)}, ${this.fmtDate(mt.date, lang, "medium")}`
-      : it.kind === "event" ? tidyBrackets(raw) : raw).replace(/\s+/g, " ").trim();
+      : it.kind === "event" ? tidyBrackets(raw, lang) : raw).replace(/\s+/g, " ").trim();
     if (!title) continue;
     const link = abs(site, hrefOf(it, lang, links)) || home;
     const summary = withoutJoinDetails(String(pick(it, "summary", lang) || "")).trim();

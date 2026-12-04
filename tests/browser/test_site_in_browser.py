@@ -573,8 +573,15 @@ def worker_rewritten() -> str:
     then about AdGuard, not the site; GitHub's Code check (no such filter) still runs it. A page cannot see this from
     inside (only the browser sends Sec-Fetch-Dest: serviceworker), so it is asked here, like the browser asks."""
     ask = urllib.request.Request(url("sw.js"), headers={"Sec-Fetch-Dest": "serviceworker", "Service-Worker": "script"})
-    with urllib.request.urlopen(ask, timeout=15) as res:
-        sent = res.read().decode("utf-8", errors="replace")
+    for left in (2, 1, 0):
+        try:
+            with urllib.request.urlopen(ask, timeout=15) as res:
+                sent = res.read().decode("utf-8", errors="replace")
+            break
+        except ConnectionResetError:        # (such a filter, busy, closes a connection now and then: asked again)
+            if not left:
+                raise
+            time.sleep(0.5)
     built = (S["site"] / "sw.js").read_text(encoding="utf-8")
     if sent == built:
         return ""

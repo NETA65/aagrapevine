@@ -35,7 +35,8 @@ tests/browser/test_r41_documents.py does the same in a real browser.
                   the Spanish words keep the committee's files apart from the magazines' documents (", y los archivos
                   del comité" — never "La Viña y Grapevine y los archivos"), on the page too.
   * Stubs       — /library/ and /portfolio/ (+ /es/): forward to /documents/ keeping the ?query and the #anchor (JS and
-                  the link), meta refresh, noindex, canonical to /documents/, never in the sitemap; the old
+                  the link), meta refresh, canonical to /documents/ and its link previews (round 43; until then noindex),
+                  never in the sitemap; the old
                   documents-redirect.njk is gone (/documents/ is the page).
   * ThePage     — the page built on made-up files (ONLY documents., library-index, the stubs, the sitemap — the clock
                   stopped on November 20, 2026), both languages: the hero (Browse documents and — round 41 review,
@@ -100,7 +101,7 @@ def words(fragment: str) -> str:
 
 
 STRINGS: dict = {}
-for _f in ("library.json", "committee.json", "common.json"):
+for _f in ("library.json", "committee.json", "common.json", "orientation.json"):
     STRINGS.update(json.loads(read("src", "_i18n", _f)))
 
 
@@ -782,7 +783,10 @@ class Stubs(unittest.TestCase):
                     self.assertIn("location.replace(to + location.search + location.hash)", page)
                     self.assertIn(f'<noscript><meta http-equiv="refresh" content="0; url={target}"></noscript>', page)
                     self.assertEqual(len(re.findall(r"http-equiv=", page)), 1)
-                    self.assertIn('<meta name="robots" content="noindex">', page)
+                    self.assertNotIn("noindex", page)
+                    real = self.b[f"/{pre}documents/"].split("</head>")[0]
+                    for tag in (r"<title>.*?</title>", r'<meta property="og:(?:title|description|image|url)" content="[^"]*">'):
+                        self.assertEqual(re.findall(tag, page), re.findall(tag, real), tag)
                     self.assertRegex(page, r'<link rel="canonical" href="https?://[^"]+/' + re.escape(f"{pre}documents/") + '">')
                     self.assertIn(f'<a id="go" href="{target}">', page)
                     self.assertIn('document.getElementById("go").href += location.search + location.hash;', page)
@@ -2141,10 +2145,11 @@ class Guides(unittest.TestCase):
 
     def test_the_readme_names_homes_tiles_and_the_committee_tabs_as_built(self):
         njk = read("src", "pages", "index.njk")
-        tiles = [s("nav." + k, "en") for k in re.findall(r'key: "nav\.(\w+)"', re.search(r"set moreLinks = \[(.*?)\]", njk, re.S).group(1))]
-        self.assertEqual(tiles, ["Bulletin", "Documents", "Published writers", "Instagram", "Photos", "Stay updated"])
+        # (round 43) Presentations — by the name GVR / RLV 101's own button has for its section — and Games: eight tiles
+        tiles = [s(k, "en") for k in re.findall(r'key: "([\w.]+)"', re.search(r"set moreLinks = \[(.*?)\]", njk, re.S).group(1))]
+        self.assertEqual(tiles, ["Bulletin", "Documents", "Presentations", "Games", "Published writers", "Photos", "Instagram", "Stay updated"])
         js = read("eleventy", "filters", "committee.js")
-        bar = re.search(r'addShortcode\("committeeNav".*?const pages = \[(.*?)\];', js, re.S).group(1)
+        bar = re.search(r"const pages = \[(.*?)\];", js, re.S).group(1)     # (the file's only list of that name: the tabs)
         tabs = [s("committee.subnav." + k, "en") for k in re.findall(r'key: "(\w+)"', bar)]
         self.assertEqual(tabs, ["Meetings", "Events", "Documents", "Photos", "Bulletin", "Games", "Tracker"])
         readme = re.sub(r"\s+", " ", read("README.md"))

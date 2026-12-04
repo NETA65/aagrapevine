@@ -25,7 +25,9 @@ const require = createRequire(import.meta.url);
 
 /* How many items the pages render on the server (no-JS / SEO). The rest is
    loaded from the JSON index by assets/js/media.js ("Load more"). Keep in sync
-   with PAGE in media.js. */
+   with PAGE in media.js. Watch's grid shows as many of them as fill its rows (round
+   43): all 24 in one to four columns, 20 in five (watch.njk; areas/media.css's rule
+   for five columns counts on 24: a test compares them). */
 export const MEDIA_SSR = 24;
 
 /* Titles arrive clean from the sync ("Gated Communities [Season 11, Episode 12]" /
@@ -260,7 +262,7 @@ function playlistKind(title) {
    So /watch/ has a "Show" row of four toggle chips, one per kind (videoKind's four values, in this order), and shows
    the stories and the ASL shares (kind "video") and the Shorts by default; the weekly open meetings' recordings and
    the podcast's episodes — each with its own home, /meetings/ and /listen/ — are one tap away. Everything the page
-   says on the server (its 24 cards, "Showing 24 of N", the chips' and the menus' counts, the "Latest video") is of
+   says on the server (its 24 cards, "Showing 24 of N" — 20 on a wide screen, round 43 —, the chips' and the menus' counts, the "Latest video") is of
    that default view; /videos-index.json keeps every video, so any other choice is made in the browser.
    KEEP IN SYNC with KINDS / DEFAULT_KINDS / lenOf in src/assets/js/media.js (a test compares them). */
 export const WATCH_KINDS = ["video", "short", "weekly", "podcast"];

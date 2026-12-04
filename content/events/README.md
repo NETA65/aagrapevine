@@ -124,21 +124,20 @@ What the page shows, from the top:
 | GSR/DCM orientation | our Area's website, GVR / RLV 101's *The GVR / RLV service position*, the GVR / RLV corner, the booth display, *Your literature table* |
 | Assembly, ACM, town hall | its official page (its `url:` — else our Area's website), the booth display, *Your literature table*, photos of our displays, current offers |
 | Intergroup meeting | magazine prices, current offers, the booth display |
-| Literature booth (CityWide) | the booth display, *Your literature table*, photos of our displays, current offers, magazine prices, our pinned bulletin post |
+| Literature booth (CityWide) | the booth display, *Your literature table*, photos of our displays, current offers, magazine prices, our bulletin |
 | Online AA meeting (our Grapevine Meeting) | the Grapevine Meeting presentation, what happens at the meeting, the weekly open meetings, read the magazines, the podcasts |
 | Monthly online workshop (La Viña's) | the podcasts, sending your story to La Viña, recording your story |
 | An event from Grapevine's or La Viña's own calendar | its own page on their site, and more from the magazines' calendars |
-| Anything else | read the magazines, magazine prices, Share your story, our pinned bulletin post |
+| Anything else | read the magazines, magazine prices, Share your story, our bulletin |
 
-A link the site cannot make is left out: a presentation whose file is not in `config/presentations/`, a bulletin
-post when none is pinned, the displays' photos when there is no such album.
+A link the site cannot make is left out: a presentation whose file is not in `config/presentations/`, the displays'
+photos when there is no such album.
 
-**Which pages search engines get.** The page of every one-off event still to come, and each monthly series' own page
-(below), are meant to be found: they are in the sitemap, in both languages. An event held at a real address (a city,
-a state or a ZIP code) with no page of its own elsewhere also carries the machine-readable Event Google's event
-results read. The page of one date of a monthly series, of an event from Grapevine's or La Viña's own calendar and
-of an event that is over is still a full page for people (the Share button sends it), but it tells search engines not
-to list it (`noindex`) and is not in the sitemap. Once an event is over, its page says **This event is over**, keeps
+**Which pages search engines get.** All of them (since round 43; until then the page of one date of a monthly series,
+of an event from Grapevine's or La Viña's own calendar and of an event that is over was `noindex`): they are in the
+sitemap, in both languages. An event still to come that is held at a real street address (a street, and a city, a state
+or a ZIP code) also carries the machine-readable Event Google's event results read — an online-only event cannot (Google's
+rule). Once an event is over, its page says **This event is over**, keeps
 its summary (without how to join) and the related links, but no Join or Add to calendar; it stays while the site still lists the event (the 12
 newest past events, a series' dates for 90 days). After that the address sends people to the Events page (a series'
 date: to its series' page).
@@ -321,7 +320,10 @@ Without `location:` the card says **Online on Zoom**, with a **Join online** but
 **Online on Zoom**. Search engines are told only about events held at a place: a hybrid event as one you can
 come to in person (never its online link), an online-only one not at all. The description they get also leaves
 out every sentence with a meeting ID or meeting code, a passcode, or a Zoom or Google Meet link (the page still
-shows them to people), so put those in a sentence of their own. The platform's name comes from the link (Zoom,
+shows them to people), so put those in a sentence of their own — and never in the **title**: since December 2026
+a link, a meeting ID, a code or a passcode in a title is left out wherever the title shows, for an event from
+Grapevine's or La Viña's calendar too (a title that was nothing else reads "Online on Zoom"), and out of the
+address made from it. The platform's name comes from the link (Zoom,
 Google Meet, Microsoft Teams, Webex …); a link from anywhere else says just **Online**.
 
 Once the event is over, the calendar files keep it for 90 days with its place (or **Online on Zoom**), but no
@@ -437,7 +439,7 @@ when you know it — never guess a district for an event. `language:` is needed 
 wrong: without it an event is "Spanish" when La Viña holds it, it comes from La Viña's calendar, its file is tagged
 `la-vina` or its title or summary says "(in Spanish)"; "Bilingual" when its title or summary says so ("bilingual",
 "in English and Spanish"); otherwise "English". The event's own page says the language in its quick facts only when
-one of these says it (or it is a Grapevine event: English) — since round 39 an event that says nothing (an Area
+one of these says it (or it is a Grapevine event whose own words are not Spanish: English) — since round 39 an event that says nothing (an Area
 assembly, which may be interpreted; the GV/LV booth, held in both languages) has no "Language" line there rather
 than a guessed "English": `language: both` (or `en`, `es`) gives it one. A value the site cannot read (`district: north`, `language:
 french`) is left out and the Status page lists the line to fix; the event still shows. (The city comes from

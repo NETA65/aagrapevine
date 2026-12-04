@@ -31,16 +31,22 @@
 
 `/games/` (Spanish `/es/games/`) is the hub of the committee's games, in the menu under **Committee → Games**
 (*Comité → Juegos*), between *Bulletin* and *Tracker*; the phone menu has it in the same place, and so does the
-footer. It is also a tab, **Games** (*Juegos*), in the row of tabs under the title of every Committee page
+footer; since round 43 Home's *More on this site* has a **Games** card too. It is
+also a tab, **Games** (*Juegos*), in the row of tabs under the title of every Committee page
 (Meetings · Events · Documents · Photos · Bulletin · Games · Tracker — the owner's choice of November 30, 2026;
 Documents since round 41, the Portfolio's tab before), and
-the hub shows that row too, with Games marked. A game's own page has no row of tabs: the menu marks *Committee →
-Games* there, and Bingo's *Next steps* lead back to the hub. The page has four parts:
+the hub shows that row too, with Games marked. Since round 43 (December 2026, the owner's request) **each game's own
+page has that row under its title too, with a second row under it, the games**: *All games* (*Todos*, the hub) · Bingo
+· Word Search · Crossword · Missing Titles · Prize Wheel · Raffle — so from any game one tap goes to another one, to
+the hub or to any other Committee page. *Games* is tinted in the first row (you are in that section), the game you are
+on is the filled tab of the second. On a phone each row scrolls sideways by itself, with your tab in view; on paper, in
+full screen and in presentation mode there are no rows. The hub has four parts:
 
 - **Printable games** — games you make on the page, then print or save as a PDF: **Bingo**, **Word Search**
   (*Sopa de letras*), **Crossword** (*Crucigrama*) and **Missing Titles** (*Títulos escondidos*).
 - **At the event** — games played on a phone, a tablet or a laptop at the table: the **Prize Wheel** (*Rueda de
-  premios*; it prints too) and the **Raffle number picker** (*Sorteo de números*; screen only).
+  premios*; it prints too) and the **Raffle number picker** (*Sorteo de números*; its list of the numbers drawn prints
+  with the browser's own Print).
 - **Tips for games at AA events** — first names only, small prizes, nothing sold, ask the organizers first, how to
   save a PDF, how to use the wheel and the raffle without Wi-Fi.
 - **Questions?** — the committee's e-mail (`config/site.yml` `contact_email`, today grapevine@neta65.org).
@@ -71,7 +77,7 @@ the very same cards. The corner keeps its **Bingo** section (GVRs and RLVs are t
 | **Crossword** (*Crucigrama*) | `/games/crossword/` | Clues about Grapevine, La Viña, the books and our history — easy with a word bank, or hard | Print | `content/games/crossword.csv`, its own `src/_i18n/` file | [crossword.md](crossword.md) |
 | **Missing Titles** (*Títulos escondidos*) | `/games/missing-titles/` | Match Grapevine and La Viña book covers with their titles — a sheet, memory cards or cards to show a group | Print | the store's books the site reads every day (the Shop's `#books`), its own `src/_i18n/` file | [missing-titles.md](missing-titles.md) |
 | **Prize Wheel** (*Rueda de premios*) | `/games/prize-wheel/` | Spin for a small prize at our table — 2, 4 or 8 prizes, ready-made or your own | Screen and print | `content/games/prize-wheel.csv` (the ready-made prizes), its own `src/_i18n/` file | [prize-wheel.md](prize-wheel.md) |
-| **Raffle number picker** (*Sorteo de números*) | `/games/raffle/` | A free door-prize drawing from the numbers on the registration badges — no tickets to buy or print | Screen only | nothing on the site: the numbers and prizes are typed at the event | [raffle.md](raffle.md) |
+| **Raffle number picker** (*Sorteo de números*) | `/games/raffle/` | A free door-prize drawing from the numbers on the registration badges — no tickets to buy or print | Screen (its list prints with the browser's own Print) | nothing on the site: the numbers and prizes are typed at the event | [raffle.md](raffle.md) |
 
 The words every game shares — the hub's, the builder's buttons and labels, the words printed on every sheet — are in
 `src/_i18n/games.json` (section [8](#8-where-the-words-live)).
@@ -109,11 +115,37 @@ Every printable game works the same way:
 - **Paper:** set the builder's **Paper** to the paper in the printer (Letter 8.5 × 11 in, or A4 210 × 297 mm). In
   the print window keep the scale at 100 % ("Default" / "Actual size"), and untick **Headers and footers** if the
   date or the page's address shows on the sheets.
-- **Nothing on paper is smaller than 7 points**, and no sheet runs onto a second page: each game makes its words,
-  grids and covers fit the page (a game that cannot, with your settings, says so and what to change).
+- **The margins are 0.4 in** on every game's sheets (as on Bingo's cards, since round 43; the raffle's printed list too).
+- **The settings of a sheet come in one order** in every game that has them: its title, its instructions, the name
+  line, *Meetings & contact*, then the paper, the orientation and the ink (the Prize Wheel's title and ink are its look on
+  the screen too: under *Look*, before *Print*).
+- **Meetings & contact** — the strip Bingo's cards have, on every game's sheets since round 43, and at the foot of the
+  raffle's printed list: our Grapevine Meeting and the committee meeting, how to write to us, and the QR code to our site
+  (the sheet language's home page). Each game puts it where its puzzle, covers or wheel stay biggest (its guide says
+  where); an answer key has none. It is **on at first**; a switch in the settings (*Meetings & contact*) takes it off,
+  and a link to the settings remembers it (the raffle, which has no such link: that browser does). Nobody types it: the
+  days, times, place and addresses are the site's own (`config/site.yml`, the same facts as Bingo's: `bingo.info`), so a
+  change there changes every game's sheets with the next build — "from Jan 6" goes away by itself once that day is past.
+  It never sticks out of its box (a fixed size for its width; Bingo's takes what its card can spare), and the box has
+  room for the whole lines in both languages (*1st Wednesday of the month, 7 – 8 PM Central, Google Meet*); only a sheet
+  that is full (a Hard crossword, forty words, very many covers) takes a smaller box, with shorter lines where these do
+  not fit (*1st Wed · 7 PM · Google Meet* → *1st Wed · 7 PM*). 7 points or more (Large print: 9 or more; Bingo's small
+  cards: 6).
+- **Instructions** (Word Search, Crossword, Missing Titles) — the line under the title, in your own words: as much as you
+  like in the box, **two lines on the sheet**. The sheet makes them a little smaller when that helps (8 points at least;
+  11 on a Large print sheet), and leaves out what still does not fit, after a whole word, with "…" — the line under the
+  box says what is left out. One line break of your own is kept. Bingo's *How to play* in your own words follows the same
+  rule ([bingo.md](bingo.md)).
+- **The small print** says which sheet it is at the left ("Puzzle 1 of 10 · Code K7Q2", the Prize Wheel's page, the
+  raffle's title and day; Bingo's "First names only …") and **"© 2026 grapevine.neta65.org"** at the right, with the year
+  it is drawn or printed (Central time; nobody has to change it in January). AA Grapevine's own copyright line (Missing
+  Titles' covers) stays as it is, under it.
+- **Nothing on paper is smaller than 7 points** (Bingo's cards: 6), and no sheet runs onto a second page: each game makes
+  its words, grids and covers fit the page (a game that cannot, with your settings, says so and what to change).
 - **An answer key** (Word Search, Crossword, Missing Titles) prints after the sheets, or not at all — your choice.
 - **Large print** (Word Search, Crossword) makes everything bigger, with fewer or smaller grids.
-- **Black & white (ink saver)**: white paper and black ink, no colour fills.
+- **Black & white (ink saver)**: white paper and black ink, no colour fills (the Crossword has no such setting: its grid
+  is lines alone).
 - **Without JavaScript** a printable game's page shows a **sample sheet** the site made when it was built (the
   same sheet the builder makes with code GV65), which prints as it is.
 
@@ -143,12 +175,14 @@ Every printable game works the same way:
   offline.)
 - **Presentation mode** shows the wheel (or the drawn number and its prize) big, on its own; **Esc** leaves it. While
   it is on, the screen stays on (where the browser allows it). Where a browser has no full screen for a page (an
-  iPhone), the page shows its own big view instead.
+  iPhone), the page shows its own big view instead. Its last line is "© 2026 grapevine.neta65.org", small, with the
+  current year (since round 43); on the page itself the line is under the wheel, and under the drawn number.
 - **The keyboard:** Space or Enter spins the wheel or draws a number.
 - **Less motion:** with the device's (or the site's "Aa" panel's) *reduce motion*, the wheel does not spin and the
   digits do not roll — the result shows at once, with a short fade.
 - **The raffle** keeps its drawing (the numbers drawn, the prizes given) in that browser, so a closed tab or a
-  reload loses nothing; **Start over** clears it. It prints nothing: it is for the screen.
+  reload loses nothing; **Start over** clears it. It is for the screen (no Print button; the browser's own Print gives
+  the list of the numbers drawn).
 
 ---
 
@@ -174,8 +208,9 @@ The hub's tips say it in short; in full:
 | Words | File |
 |---|---|
 | The hub (`games.*`: its title, sections, cards — `games.list.<game>.name / .text / .cta` —, the chips, the tips, *Questions?*), the menu entry (`nav.games`, `nav.games_desc` in `src/_i18n/common.json`) and the site search's words for it (`search.kw.games`) | `src/_i18n/games.json`, `src/_i18n/common.json` |
-| The builder's buttons and labels every game shares (`games.ui.*`: *Print or save as PDF*, *Copy a link to these settings*, *Game code*, *Paper*, *Letter*, *A4*, *Portrait*, *Landscape*, *Language of the sheet*, *Answer key*, *Large print*, *Easy* … *Expert*, *Start over* …) | `src/_i18n/games.json` |
-| The words printed on every game's sheets, in both languages (`games.sheet.*`: *Name*, *Puzzle {n} of {total} · Code {code}*, *Answer key*, *Find more at aagrapevine.org and aalavina.org* …) | `src/_i18n/games.json` |
+| The builder's buttons and labels every game shares (`games.ui.*`: *Print or save as PDF*, *Copy a link to these settings*, *Game code*, *Paper*, *Letter*, *A4*, *Portrait*, *Landscape*, *Language of the sheet*, *Answer key*, *Large print*, *Easy* … *Expert*, *Instructions*, *Meetings & contact*, *Start over* …) and the games' row of tabs (`games.subnav.*`: *All games*, and *Raffle*, the one game whose card name is too long for a tab) | `src/_i18n/games.json` |
+| The Meetings & contact strip's words (`bingo.card.info_h`, `.gv_meeting` …: Bingo's, the same words on every game) | `src/_i18n/bingo.json`; its facts: `config/site.yml` |
+| The words printed on every game's sheets, in both languages (`games.sheet.*`: *Name*, *Puzzle {n} of {total} · Code {code}*, *Answer key* …) | `src/_i18n/games.json` |
 | A game's own page and builder | its own file in `src/_i18n/` (Bingo: `bingo.json`) |
 | A game's lists (the words to hide, the clues, the ready-made prizes) | `content/games/*.csv` — the guide: [content/games/README.md](../content/games/README.md); Bingo's squares: `content/bingo/bingo.csv` |
 
@@ -207,12 +242,14 @@ stores every day — the same books as the Shop's **Books**), the sheet, memory 
 ### Prize Wheel
 
 See [prize-wheel.md](prize-wheel.md): 2, 4 or 8 prizes, the ready-made ones (`content/games/prize-wheel.csv`: *Blind
-date with a Grapevine*, *Candy* …) or your own, colours or ink saver, the printed wheel, presentation mode.
+date with a Grapevine*, *Candy* …) or your own, colours or ink saver, the printed wheel (its Meetings & contact strip:
+[§5](prize-wheel.md#5-a-wheel-on-paper)), presentation mode.
 
 ### Raffle number picker
 
 See [raffle.md](raffle.md): the ranges of badge numbers (`1-150, 201-260`), the numbers left out, the prizes and
-their order, drawing, "not here — draw again", undo, the results as text or a CSV file.
+their order, drawing, "not here — draw again", undo, the results as text or a CSV file — or on paper with the browser's
+own Print (the list, with the Meetings & contact strip at the foot of each page).
 
 ---
 
@@ -222,7 +259,8 @@ For whoever writes the code. A game is one page plus the shared pieces; the hub 
 exists.
 
 1. **The list:** its entry in `src/_data/games.js` (`GAMES`: `slug` — its address `/games/<slug>/` —, `key` — its
-   words —, `icon`, `kinds`, `group`), and its words `games.list.<key>.name`, `.text`, `.cta` in
+   words —, `icon`, `kinds`, `group`, and `tab`, a shorter name for its tab in the games' row when its card's name is too
+   long), and its words `games.list.<key>.name`, `.text`, `.cta` in
    `src/_i18n/games.json`, both languages. Its icon goes in `src/pages/search.njk`'s `ss-icons` too (the site search
    draws it).
 2. **The page:** `src/pages/games-<slug>.njk` — front matter like `games-bingo.njk`: `pagination` over the languages,
@@ -230,7 +268,10 @@ exists.
    breadcrumb reads Home › Games › the game), `titleKey`, `descKey`, `bodyClass: gm-page …`, `pageScripts`
    (`/assets/js/games-core.js`, `/assets/js/games-ui.js`, then the game's own core and builder), `pageStyles` (its
    own entry only) and `gamesWords: true` (the layout then hands `games-ui.js` the shared builder and sheet words:
-   `#gm-ui`, `#gm-sheet`). The moment this file exists, the hub shows the game's card.
+   `#gm-ui`, `#gm-sheet`, and the Meetings & contact strip's facts and QR codes: `#gm-info`, `#gm-qr-en`, `#gm-qr-es`).
+   Right after its hero: `{% gamesNav lang, "<slug>", games.shown %}` (the two rows of tabs), and its first section starts
+   as the Committee pages' do (`section container-page pt-10 sm:pt-12`). The moment this file exists, the hub — and
+   every game's row of tabs — shows the game.
 3. **The look:** an entry stylesheet `src/assets/css/<game>.css` with `@reference "./main.css";`
    `@import "./areas/games.css";` `@import "./areas/<game>.css";`, its own class prefix (registered in
    `tests/test_page_weight.py` `AREAS`, plus `AREA_INCLUDES = {"<game>": {"games"}}`: its entry carries the shared
@@ -240,6 +281,13 @@ exists.
    draw `unbiasedIndex`), run by the build too for the no-JS sample (`eleventy/game-cores.js` `gameCore()`).
    The browser side uses `window.GVGamesUI` (`games-ui.js`: storage under `gv-games:<game>`, `copyLink`, `print` /
    `watchPrint`, `announce`, `reducedMotion`, `wakeLock`, `fullscreen`, `randomIndex`, `fitPaper`).
+   A printed sheet has, since round 43: the Meetings & contact strip (the core reserves `GVGames.infoBox(w, opts).room`
+   for it — `opts.lang`, the sheet's language: English needs less in a narrow column —; the builder adds
+   `GVGamesUI.contactStrip(lang, box)` and calls `fitInfo(sheet)` once it is laid out; the no-JS sample:
+   `gm.contactStrip` of `src/_includes/macros/games.njk`), the setting `info` with its switch
+   (`gm.infoSwitch`), "© 2026 …" (`GVGamesUI.copyright()`; the sample: `games.copyright`, its line marked
+   `data-lastmod="skip"`) and, where the visitor may type the instructions, the box of `gm.instructions` with
+   `GVGamesUI.twoLines` on the sheet — all of it in Word Search, the game to copy.
 5. **The builder's markup:** the shared classes of `areas/games.css` (its header lists them: `.gm-layout`,
    `.gm-settings`, `.gm-group` / `.gm-legend`, `.gm-chips`, `.gm-seg`, `.gm-stepper`, `.gm-code-row`, `.gm-aside` /
    `.gm-preview` (id `gm-preview`, where `.gm-jump` links go), `.gm-actions`, `.gm-confirm`, `.gm-pdf`, `.gm-stage`
@@ -265,7 +313,8 @@ exists.
 src/_data/games.js (the six games; shown when src/pages/games-<slug>.njk exists) ──► src/pages/games.njk (the hub)
 src/pages/games-<slug>.njk (one a game: Bingo's is games-bingo.njk)
    ├─ src/assets/js/games-core.js (window.GVGames: chance, code, letters, paper, link, fair draw) ◄── eleventy/game-cores.js (the build's no-JS samples)
-   ├─ src/assets/js/games-ui.js   (window.GVGamesUI: storage, copy a link, print, live region, motion, wake lock, full screen)
+   ├─ src/assets/js/games-ui.js   (window.GVGamesUI: storage, copy a link, print, live region, motion, wake lock, full screen, the sheets' strip, © and two-line instructions)
+   ├─ eleventy/filters/games.js + src/_includes/macros/games.njk (the strip's facts and words; the form's shared pieces, the strip on the no-JS samples)
    ├─ the game's own core and builder
    └─ src/assets/css/<game>.css ── areas/games.css (gm-: the builder frame, the paper, printing) + areas/<game>.css
 src/pages/gvr-bingo-redirect.njk  /gvr/bingo/ → /games/bingo/ (keeps ?query and #hash)
@@ -274,11 +323,14 @@ src/pages/gvr-bingo-redirect.njk  /gvr/bingo/ → /games/bingo/ (keeps ?query an
 | File | What it does |
 |---|---|
 | [src/pages/games.njk](../src/pages/games.njk) | the hub: the cards of the games whose page exists, the tips, *Questions?* |
-| [src/_data/games.js](../src/_data/games.js) | the `games` global: the list, which are shown, the site's address for a sheet's small print |
+| [src/_data/games.js](../src/_data/games.js) | the `games` global: the list, which are shown, the site's address for a sheet's small print, "© <the build's year> …" for the no-JS samples |
+| [eleventy/filters/games.js](../eleventy/filters/games.js) | filters `gamesInfo` (the strip's facts and words for `#gm-info`: `bingo.info`, `bingo.card.*`) and `gamesStrip` (the strip on a no-JS sample) |
+| [src/_includes/macros/games.njk](../src/_includes/macros/games.njk) | `gm.instructions`, `gm.infoSwitch` (the builder's form), `gm.contactStrip` (a no-JS sample) |
+| [eleventy/filters/committee.js](../eleventy/filters/committee.js) | the shortcode `gamesNav`: the two rows of tabs of a game's page (the look: `.cm-subnav*` in `areas/committee.css`; the script: `app.js`) |
 | [src/assets/js/games-core.js](../src/assets/js/games-core.js) | `window.GVGames` — every function and rule is documented in its header comment |
 | [src/assets/js/games-ui.js](../src/assets/js/games-ui.js) | `window.GVGamesUI` — the same |
 | [eleventy/game-cores.js](../eleventy/game-cores.js) | `gamesCore()`, `gameCore(file, name)`, `SAMPLE_CODE` ("GV65"): the cores run once by the build |
-| [src/_includes/layouts/base.njk](../src/_includes/layouts/base.njk) | on a page with `gamesWords: true`: the shared words as JSON (`#gm-ui`, `#gm-sheet`) for `games-ui.js` |
+| [src/_includes/layouts/base.njk](../src/_includes/layouts/base.njk) | on a page with `gamesWords: true`: the shared words as JSON (`#gm-ui`, `#gm-sheet`) and the strip's facts (`#gm-info`) and QR codes for `games-ui.js` |
 | [src/assets/css/areas/games.css](../src/assets/css/areas/games.css) (entry `src/assets/css/games.css`) | the hub and the builder frame: classes `gm-` |
 | [src/_i18n/games.json](../src/_i18n/games.json) | the hub's words, `games.ui.*`, `games.sheet.*` |
 | [src/pages/gvr-bingo-redirect.njk](../src/pages/gvr-bingo-redirect.njk) | the old Bingo address |
@@ -287,10 +339,17 @@ src/pages/gvr-bingo-redirect.njk  /gvr/bingo/ → /games/bingo/ (keeps ?query an
 **Tests to run** after a change:
 
 ```text
-python -m unittest tests.test_r40_games_core tests.test_r40_games_hub -v
+python -m unittest tests.test_r40_games_core tests.test_r40_games_hub tests.test_r43_games -v
 # in a real browser, on a build as GitHub Pages gets it (tests/browser/__init__.py says how):
 GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r40_games_hub.py" -v
+GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r43_games.py" -v
 ```
+
+- `tests/test_r43_games.py` and `tests/browser/test_r43_games.py`: the two rows of tabs on every game's page (and the
+  current ones; one line from 768 px, never a near miss; 320 px at 150 %, the longest names between the fades), the
+  Meetings & contact strip (its words from the settings, its box and its fitting at every width, both languages, Large
+  print), "© <year> …" (the year by Central time), the two-line instructions and the line under their box, no "Find more at …"
+  anywhere, and the paper: a sheet drawn on a phone prints the same (no automatic hyphens), no blank page.
 
 - `tests/test_r40_games_core.py`: `GVGames` in Node — the same numbers from the same seed (and as Bingo's), shuffle,
   sample, the code's characters, `letters()` in English and Spanish (Ñ, accents; also on an older browser without

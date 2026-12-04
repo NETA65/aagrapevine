@@ -3,8 +3,8 @@
 # app (/offline/#steps). A tiny stand-alone page (the same pattern as expenses-redirect.njk): JavaScript
 # keeps the #anchor — a guide's (#android, #iphone, #in-app …: the same ids) — and any ?query; with no
 # anchor, and without JavaScript (the meta refresh), it goes to #steps, where the old page's steps are.
-# noindex + canonical point search engines at /offline/, and the stub is kept out of the sitemap, the
-# search index and page lists.
+# Its canonical and its link previews are /offline/'s (partials/redirect-head.njk), and the stub is kept out of
+# the sitemap, the search index and page lists.
 pagination: { data: languages, size: 1, alias: lang }
 permalink: "{{ '/' if lang == 'en' else '/es/' }}app/index.html"
 layout: false
@@ -12,18 +12,16 @@ sitemap: false
 eleventyExcludeFromCollections: true
 ---
 {%- set target = "/offline/" | lurl(lang) -%}
+{%- set headTitle = "nav.offline" | headTitleOf(lang) -%}
+{%- set headDesc = "pwa.offline.meta_desc" | t(lang) -%}
+{%- set refresh = target + "#steps" -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 {#- the base plugin does not rewrite script text, so the url filter adds the path prefix -#}
 <script>location.replace({{ (target | url) | dump | safe }} + location.search + (location.hash || "#steps"));</script>
-<meta http-equiv="refresh" content="0; url={{ target }}#steps">{#- the HTML base plugin adds the path prefix here -#}
-<meta name="robots" content="noindex">
-<link rel="canonical" href="{{ target | siteUrl(site) }}">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-{% include "partials/icon-links.njk" %}
-<title>{{ "nav.offline" | t(lang) }} · {{ site | pick(lang, "title") }}</title>
+{% include "partials/redirect-head.njk" %}
 <style>
   :root { color-scheme: light; --paper: #fbf8f2; --ink: #1d1a26; --muted: #57526a; --link: #0a5fa8; }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box;

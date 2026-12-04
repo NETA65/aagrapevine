@@ -3,12 +3,12 @@ the IndexNow key file (src/pages/indexnow-key.11ty.js) and Website update's Inde
 
   * Sitemap      — well-formed XML in the sitemaps.org namespace with the xhtml alternates; every <loc> absolute
                    under site.url, each once; en / es / x-default alternates that answer each other; pages with
-                   `sitemap: false` or `noindex: true` left out (both languages of a paginated page), as are feeds,
-                   files and the 404 page; valid against the sitemaps.org schema (tests/fixtures/sitemap_xsd/).
+                   `sitemap: false` left out (both languages of a paginated page), as are feeds, files and the 404 page; valid against the sitemaps.org schema (tests/fixtures/sitemap_xsd/).
   * [seo] check  — silent on a clean site; one problem each for a page the sitemap lists that is not built, is not
-                   its own canonical, is noindex, or has no title or description, for two pages of ONE language with
-                   one title (never across languages, never about lengths), and for a page that may be indexed but is
-                   not in the sitemap (a noindex share page or a redirect is not one); a real build of a few pages
+                   its own canonical, or has no title or description, for two pages of ONE language with one title or
+                   one description (never across languages, never about lengths), for a page with its own canonical that
+                   is not in the sitemap (a redirect is not one), and — since round 43 — for a robots noindex on ANY
+                   page; a real build of a few pages
                    passes it; it runs only on a whole build written to disk, and is registered before the build's
                    summing-up, so a full build lists a planted problem with its warnings (one full build).
   * IndexNow     — the key file holds exactly the key, at /<key>.txt, and is not built without a valid key; the build
@@ -63,7 +63,7 @@ class Sitemap(unittest.TestCase):
         xml = self.render([
             p("/"), p("/es/"), p("/about/", **{"pagination": {"hrefs": ["/about/", "/es/about/"]}}), p("/a&b/"), p("/es/a&b/"),
             p("/only-en/"),
-            p("/x/", noindex=True, **langs),                                    # noindex: both languages out
+            p("/x/", sitemap=False, **langs),                                   # opted out: both languages
             p("/old/", sitemap=False, pagination={"hrefs": ["/old/", "/es/old/"]}),   # opted out
             p("/feed.xml"), p("/404.html"), p("/es/404.html"), p("/build.json"), p(None), p("/about/"),
         ])
@@ -91,18 +91,20 @@ class Sitemap(unittest.TestCase):
                     self.assertEqual(alts[a[lang]], a, "the twin lists the same three")
         self.assertEqual(validate(xml), [])
 
-    def test_noindex_and_sitemap_false_are_both_left_out(self):
+    def test_sitemap_false_is_left_out_and_nothing_else(self):
         src = (ROOT / "src" / "pages" / "sitemap.11ty.js").read_text(encoding="utf-8")
         self.assertIn("if (p.data?.sitemap === false) continue;", src)   # (tests/test_monthly.py pins it too)
-        self.assertIn("if (p.data?.noindex) continue;", src)
+        self.assertNotIn("data?.noindex", src)                           # (round 43: no page of the site is noindex)
 
 
 # ============================================================================ the [seo] check
-def head(title: str | None = "About · Site", desc: str | None = "What we do", canonical: str | None = "", robots: str = "") -> str:
-    parts = ["<!doctype html><html><head><meta charset=\"utf-8\">"]
+def head(title: str | None = "About · Site", desc: str | None = None, canonical: str | None = "", robots: str = "", more: str = "") -> str:
+    parts = ["<!doctype html><html><head><meta charset=\"utf-8\">", more]
+    if desc is None:                    # (a description of its own, unless the test gives one: "" none)
+        desc = f"What we do: {canonical}"
     if title is not None:
         parts.append(f"<title>{title}</title>")
-    if desc is not None:
+    if desc:
         parts.append(f'<meta name="description" content="{desc}">')
     if robots:
         parts.append(f'<meta name="robots" content="{robots}">')
@@ -121,6 +123,11 @@ def site(pages: dict[str, str], listed: list[str], base: str = BASE) -> list[dic
     return out
 
 
+# a redirect stub's own tags: an instant refresh, the card of the page it leads to
+REDIRECT = ('<meta http-equiv="refresh" content="0; url=/instagram/"><meta property="og:title" content="Instagram">'
+            '<meta property="og:image" content="https://x.test/card.png">')
+
+
 class SeoCheck(unittest.TestCase):
     def problems(self, results: list[dict]) -> list[str]:
         return run_js(self, r"""
@@ -133,9 +140,9 @@ class SeoCheck(unittest.TestCase):
             "/es/": head("Inicio · Sitio", canonical=f"{BASE}/es/"),
             "/instagram/": head("Instagram · Site", canonical=f"{BASE}/instagram/"),
             "/es/instagram/": head("Instagram · Site", canonical=f"{BASE}/es/instagram/"),   # one title in two languages
-            "/share/e1/": head("Event", canonical=f"{BASE}/share/e1/", robots="noindex"),      # a share page: noindex
-            "/moved/": head("Moved", canonical=f"{BASE}/offline/", robots="noindex"),           # a redirect stub
-            "/404.html": head("Not found", canonical=None, robots="noindex"),
+            "/moved/": head("Moved", canonical=f"{BASE}/instagram/", more=REDIRECT),            # a redirect stub
+            "/404.html": head("Not found", canonical=None),
+            "/es/404.html": head("No encontramos esa página", canonical=None),
             "/googlef.html": "google-site-verification: googlef.html",
         }
 
@@ -152,27 +159,43 @@ class SeoCheck(unittest.TestCase):
                  "/c/": head(None, canonical=f"{BASE}/c/"),
                  "/d/": head("D", desc="", canonical=f"{BASE}/d/"),
                  "/e/": head("Home · Site", canonical=f"{BASE}/e/"),
+                 "/e2/": head("E2", desc=f"What we do: {BASE}/e/", canonical=f"{BASE}/e2/"),
+                 "/es/e2/": head("E2", desc=f"What we do: {BASE}/e/", canonical=f"{BASE}/es/e2/"),      # (another language)
                  "/es/e/": head("Inicio · Sitio", canonical=f"{BASE}/es/e/"),
                  "/f/": head("F", canonical=f"{BASE}/f/"),
                  "/g/": head("G", canonical=None),
                  "/h/": head("H", canonical=f"{BASE}/h/", robots="max-snippet:-1")}
-        listed = ["/", "/es/", "/instagram/", "/es/instagram/", "/a/", "/b/", "/c/", "/d/", "/e/", "/es/e/", "/missing/", "/g/"]
+        listed = ["/", "/es/", "/instagram/", "/es/instagram/", "/a/", "/b/", "/c/", "/d/", "/e/", "/es/e/", "/missing/", "/g/", "/e2/", "/es/e2/"]
         results = site(pages, listed)
         results[0]["content"] = results[0]["content"].replace("</urlset>", "<url><loc>https://other.test/x/</loc></url></urlset>")
         got = self.problems(results)
         self.assertEqual(got, [
             f'/a/: its canonical is "{BASE}/elsewhere/" — the sitemap lists "{BASE}/a/"',
-            "/b/: in the sitemap but marked noindex",
             "/c/: no <title>",
             "/d/: no meta description",
             "/e/: the same <title> as / (\"Home · Site\")",
             "/es/e/: the same <title> as /es/ (\"Inicio · Sitio\")",
             "/missing/: in the sitemap but not built",
             f"/g/: its canonical is missing — the sitemap lists \"{BASE}/g/\"",
+            f'/e2/: the same meta description as /e/ ("What we do: {BASE}/e/")',
             f"the sitemap lists https://other.test/x/, which is not under the site's address {BASE}/",
-            "/f/: may be indexed (its own canonical, no noindex) but is not in the sitemap — list it, or give it noindex: true",
-            "/h/: may be indexed (its own canonical, no noindex) but is not in the sitemap — list it, or give it noindex: true",
+            '/b/: marked noindex — no page of the site may be: take the robots "noindex" out (a page not to be found is not '
+            "written, or is a redirect)",
+            "/f/: its own canonical, but not in the sitemap — list it, or make it a redirect",
+            "/h/: its own canonical, but not in the sitemap — list it, or make it a redirect",
         ])
+
+    def test_no_noindex_anywhere(self):
+        """Round 43 (the owner: "remove all noindex"): a robots noindex on any page of the build — a redirect, the 404
+        page, a page in or out of the sitemap — is a problem; a robots meta that allows is not."""
+        pages = {**self.clean(),
+                 "/moved/": head("Moved", canonical=f"{BASE}/instagram/", more=REDIRECT, robots="noindex"),
+                 "/404.html": head("Not found", canonical=None, robots="none"),
+                 "/share/e1/": head("Event", canonical=f"{BASE}/instagram/", robots="NOINDEX, follow", more=REDIRECT),
+                 "/": head("Home · Site", canonical=f"{BASE}/", robots="max-image-preview:large, max-snippet:-1")}
+        got = self.problems(site(pages, ["/", "/es/", "/instagram/", "/es/instagram/"]))
+        self.assertEqual(sorted(p.split(" — ")[0] for p in got), ["/404.html: marked noindex", "/moved/: marked noindex",
+                                                                 "/share/e1/: marked noindex"])
 
     def test_only_on_a_whole_build_written_to_disk(self):
         bad = site({"/f/": head("F", canonical=f"{BASE}/f/")}, [])
@@ -190,7 +213,7 @@ class SeoCheck(unittest.TestCase):
           }
           res.address = [C.siteAddress({ SITE_URL: "https://a.test/b//" }), C.siteAddress({}, "no-such-file.yml")];
           out(res);""", data={"results": bad, "base": BASE})
-        want = "[seo] /f/: may be indexed (its own canonical, no noindex) but is not in the sitemap — list it, or give it noindex: true"
+        want = "[seo] /f/: its own canonical, but not in the sitemap — list it, or make it a redirect"
         self.assertEqual(r["fs"]["warnings"], [want])
         for k in ("json", "incremental", "only"):
             self.assertEqual((r[k]["problems"], r[k]["warnings"]), ([], []), k)
@@ -200,8 +223,8 @@ class SeoCheck(unittest.TestCase):
         """The real templates (base.njk's head, the event share pages, the sitemap) against the check: a build of a
         few pages (ONLY=) — its sitemap lists them; since round 35 the events with a page of their own
         (src/pages/event-share-leaf.njk, picked up by the same ONLY name) are in the sitemap, their own canonical, with
-        a <title> of their own; since round 37 every other event's page (event-share-date.njk) is noindex, and the
-        monthly series' pages (event-share-series.njk, /events/series/<key>/) are in the sitemap too."""
+        a <title> of their own; the monthly series' pages (event-share-series.njk, /events/series/<key>/) too, and since
+        round 43 every event's page; an event's old address (event-share-redirect.njk) is a redirect, never listed."""
         r = run_js(self, r"""
           process.env.ONLY = "about,sitemap,event-share";
           const os = await import("node:os");
@@ -216,20 +239,19 @@ class SeoCheck(unittest.TestCase):
                   sitemap: (pages.find((p) => p.url === "/sitemap.xml") || {}).content || "",
                   shares: pages.filter((p) => /^\/(es\/)?share\//.test(p.url || "")).length,
                   events: pages.filter((p) => /^\/(es\/)?events\/(series\/)?[a-z0-9-]+\/$/.test(p.url || ""))
-                    .map((p) => ({ url: p.url, noindex: /<meta name="robots" content="noindex">/.test(p.content) })),
+                    .map((p) => ({ url: p.url, noindex: /noindex/.test(p.content.split("</head>")[0]), moved: /http-equiv="refresh"/.test(p.content) })),
                   planted: C.seoProblems([...pages, { url: "/about/x/", outputPath: dir + "/about/x/index.html",
                     content: (pages.find((p) => p.url === "/about/") || {}).content.replace(/href="[^"]*\/about\/"/g, `href="${base}/about/x/"`) }], base) });
           } finally { fs.rmSync(dir, { recursive: true, force: true }); }""", env={"PATH_PREFIX": "/aagrapevine/"})
         self.assertIn(f"<loc>{r['base']}/about/</loc>", r["sitemap"])
         self.assertIn(f"<loc>{r['base']}/es/about/</loc>", r["sitemap"])
         self.assertEqual(r["problems"], [])
-        # every event's address (and every series' page): in the sitemap (an indexable page) or noindex (a series' date,
-        # an outside calendar's event, one that is over) — never both, never neither
+        # every event's address (and every series' page): in the sitemap, or a redirect to one that is — never noindex
         self.assertTrue(r["events"])
         for e in r["events"]:
-            self.assertNotEqual(f"<loc>{r['base']}{e['url']}</loc>" in r["sitemap"], e["noindex"], e["url"])
-        self.assertEqual(r["planted"], ["/about/x/: may be indexed (its own canonical, no noindex) but is not in the sitemap — "
-                                        "list it, or give it noindex: true"])
+            self.assertFalse(e["noindex"], e["url"])
+            self.assertNotEqual(f"<loc>{r['base']}{e['url']}</loc>" in r["sitemap"], e["moved"], e["url"])
+        self.assertEqual(r["planted"], ["/about/x/: its own canonical, but not in the sitemap — list it, or make it a redirect"])
 
     def test_registered_before_the_summing_up(self):
         cfg = (ROOT / "eleventy.config.js").read_text(encoding="utf-8")
@@ -266,8 +288,7 @@ class SeoCheck(unittest.TestCase):
           } finally { fs.rmSync(dir, { recursive: true, force: true }); }""",
                    env={"ONLY": "", "STRICT_BUILD": "", "BUILD_WARNINGS": str(listed), "GITHUB_ACTIONS": "", "LASTMOD": "",
                         "PATH_PREFIX": "/aagrapevine/"}, timeout=600)
-        want = ("[seo] /seo-planted/: may be indexed (its own canonical, no noindex) but is not in the sitemap — list it, "
-                "or give it noindex: true")
+        want = "[seo] /seo-planted/: its own canonical, but not in the sitemap — list it, or make it a redirect"
         self.assertTrue(r["ok"], r.get("error"))
         self.assertIn(want, listed.read_text(encoding="utf-8").splitlines())
         # (the release review, October 2026: it used to write the whole site into ./_site, so the tests that use a

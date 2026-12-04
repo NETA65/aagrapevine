@@ -14,13 +14,16 @@ const permalink = (data) => data.share.path + "index.html";
 const layout = "layouts/base.njk";
 // under Events in the menu and the breadcrumb (base.njk: Home → Events → the notice)
 const pageKey = "events";
-// its title ("Cancelled: <title>, <day>"), the tab title's tail, its description — and the committee's card as its
+// its title ("Cancelled: <title>, <day>"), the tab's own (a long one's month in short) and its tail, its description — and the committee's card as its
 // share picture (ogImage null: never the flyer of an event that will not take place)
 const eleventyComputed = {
   lang: (data) => data.share.lang,
   title: (data) => data.share.meta.title,
+  headTitle: (data) => data.share.meta.headTitle,
   titleTail: (data) => data.share.meta.titleTail,
   description: (data) => data.share.meta.description,
+  // (the page is about its Event, when it has one: base.njk)
+  ldEvent: (data) => data.share.ld,
 };
 ---
 {#- A cancelled event's notice page, since round 37: /events/<its anchor>/ (/es/events/…/) — the address its page had —
@@ -34,7 +37,8 @@ const eleventyComputed = {
     Written in the page (no script needed):
       · its Event's structured data FIRST, with every value it had and EventCancelled (cmEventPageLd: eventLd, its url
         this page, no picture) — only for an event that was to be held at a real address, in both languages;
-      · the hero: "Cancelled: <title>" (h1), the day and time it had, "See all events";
+      · the hero: "Cancelled: <title>, <day>" (h1: the words of the tab's title, as on an event's page), the day and time
+        it had, "See all events";
       · the breadcrumb Home › Events › the notice — the path the site's graph names (base.njk's BreadcrumbList), as on
         every event's page (macros/event-page.njk crumbs);
       · the notice: "This event has been cancelled. It will not take place.", the organizers' own note
@@ -54,7 +58,7 @@ const eleventyComputed = {
 {%- set selfAbs = page.url | siteUrl(site) -%}
 {%- set when = ev.rangeLabel if ev.multiDay else ev.shareWhen -%}
 {% if share.ld %}{%- set ld = ev | cmEventPageLd(site, lang, selfAbs) -%}{% if ld %}<script type="application/ld+json">{{ ld | rpJson | safe }}</script>{% endif %}{% endif %}
-{% call ui.pageHero(lang, m.h1, when | escape, "calendar-x", "nav.events" | t(lang)) %}
+{% call ui.pageHero(lang, m.title, when | escape, "calendar-x", "nav.events" | t(lang)) %}
   <div class="hero-actions">
     <a class="btn-light" href="{{ share.target }}">{% icon "calendar-days", "size-4" %} {{ "committee.events.page_all" | t(lang) }}</a>
   </div>
@@ -82,7 +86,7 @@ const eleventyComputed = {
     </div>
     {% endif %}
     <div class="mt-5 flex flex-wrap gap-2">
-      <button type="button" class="btn-ghost btn-sm" data-js-only data-share="{{ selfAbs }}" data-share-title="{{ m.h1 }}" data-share-text="{{ when }}">{% icon "share-2", "size-4" %}<span>{{ "common.share" | t(lang) }}</span></button>
+      <button type="button" class="btn-ghost btn-sm" data-js-only data-share="{{ selfAbs }}" data-share-title="{{ m.title }}" data-share-text="{{ when }}">{% icon "share-2", "size-4" %}<span>{{ "common.share" | t(lang) }}</span></button>
     </div>
   </article>
 

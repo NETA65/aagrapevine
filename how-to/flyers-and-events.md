@@ -614,7 +614,7 @@ Visit our table at the assembly.
 
 | Field (also accepted) | Values | When missing | Effect and where it shows |
 |---|---|---|---|
-| `title` | text — quote it if it contains `: ` | from the file name ("Gv lv booth") | card title, home card, calendars, search, toolkit, digest; machine-translated unless `title_es` / `title_en` |
+| `title` | text — quote it if it contains `: ` | from the file name ("Gv lv booth") | card title, home card, calendars, search, toolkit, digest; machine-translated unless `title_es` / `title_en`. Never how to join: since round 43 a link, a meeting ID, a code or a passcode in a title is left out wherever the title shows — write `online_url` and `meeting_id` |
 | `start` (`date`) | a **whole** date with its year, with or without a time, or a range of days — see [6.5](#65-start-and-end-every-form) | a date in the file name (all day; a range in the name, `Assembly March 19 - 21, 2027.md`, gives the start and the end); none → **error** | the day and time everywhere |
 | `end` | a date (the **last** day), a date-time, or a clock time | the event counts as **one hour**; the card shows the start only | time range or date range, calendar end, when the card disappears |
 | `location` | an address, a group, or "Venue to be announced" / "TBA" / "Lugar por anunciarse" | no place line | place line with a map pin, calendar LOCATION, home card, search, toolkit (its city); **never machine-translated**. Write it as `Venue, street, city, TX ZIP` ("Grupo Libro Grande, 623 West Bow, Tyler, TX 75702"): search engines then get each part of the address; a venue's name alone ("Hilton Tyler"), with no city, state or ZIP code, tells them nothing about the event ([11.5](#115-what-search-engines-are-told)) |
@@ -1127,9 +1127,10 @@ on `/meetings/#grapevine-meetings`.
 **Each series has a page of its own** (since round 37): `/events/series/<key>/` and `/es/events/series/<key>/` — for
 example `/events/series/citywide-dallas/` —, made by itself as soon as one of its dates is in the data: how to join
 (online), its flyer, its quick facts, its next 6 dates (each linked to that date's own page, a moved date included,
-a cancelled one never) and the links its kind needs ([11.1](#111-every-place)). Its title has no date, so it is the
-one address search engines keep for the series; each date's own page is for people (it is `noindex`). The key is
-the address: keep it the same once published.
+a cancelled one never), every date to come and the past ones that still have a page (since round 43), and the links
+its kind needs ([11.1](#111-every-place)). Its title has no date, so it is the address search engines keep for the
+series; each date's own page is in the search engines too since round 43 (until then it was `noindex`), with its day
+in its title, its heading and its description. The key is the address: keep it the same once published.
 
 ### 7.3 Example: add a new monthly booth
 
@@ -1162,7 +1163,7 @@ the next date always keeps a place among the four cards (a series **we** hold is
 workshops). The calendar files get every date, with the repeat line and "Central time" in the description.
 The toolkit (`/monthly/`) shows it every month; the search has one entry (its next date, found by "every
 month" and "booth / literature table"). A series date is never "New", never in What's New, and never in
-**Past events**; once a date has taken place it is in that month's digest.
+**Past events** while its series has a page; once a date has taken place it is in that month's digest.
 
 ### 7.4 Example: other days
 
@@ -1444,7 +1445,7 @@ A few more timings:
 | **Add to calendar** button | on each card | | that one event | Google Calendar, Outlook.com, or an Apple / Outlook `.ics` file. Since October 2026 the `.ics` file carries one reminder (1 hour before; 9 AM the day before for an all-day event), and the menu ends with one line that says so: "The .ics file comes with a reminder 1 hour before. Google Calendar skips it and uses your own notification settings." for a timed event, "The .ics file comes with a reminder at 9 AM the day before. Google Calendar skips it and uses your own notification settings." for an all-day one ([11.3](#113-what-goes-into-the-calendar-files)) |
 | **Next 5 weeks** (since November 2026) | [/events/#ev-cal](https://grapevine.neta65.org/events/#ev-cal) | [/es/events/#ev-cal](https://grapevine.neta65.org/es/events/#ev-cal) | every upcoming event of the list on each of its days — the committee meetings and every date of a monthly series too, an assembly on each of its days — and the two weekly open meetings (every Wednesday and Thursday), in the five weeks from this one: a calendar, Sunday first, Central time | the sidebar's top card (since November 2026; **Subscribe to calendar** under it): from 1024px wide it stays in view beside the list while you scroll (with larger text it scrolls with the page); below 1024px it comes before the list, folded under its heading (**Show the calendar**). Each day shows up to 3 dots in the events' colours (a ring: a weekly meeting; more: "+2"), today has a blue ring. Picking a day shows that day's list under the calendar (time and title, each a link to its card in the list — without JavaScript the day itself goes to its first card); at first it shows today's, else the next day with something on ("Next up"). The page keeps it right between builds: a week that is over goes and the next one shows (three more weeks are in the page, hidden), today and the days before it move on, an event that is over is faded. Not counted by the filter chips and not in the calendar files; nothing to edit — it shows what the list shows |
 | **Share** button | `/events/<card>/` | `/es/events/<card>/` | every event of `/events/` but the committee meeting | it sends the event's own page (next row): in WhatsApp, Facebook and other link previews it shows the event's title, day, place and **flyer**. The committee meeting's cards share `/events/#<card>`. (Until round 37 most events had only a small share page at that address, which sent the visitor on to the card.) When the event has left the data, the address still lands on `/events/` (the 404 page sends it on; a series' date: to its series' page) |
-| **An event's own page** (since round 35 for a few, since round 37 for every event) | `/events/<card>/` | `/es/events/<card>/` | every event of `/events/` but the committee meeting (its page is `/meetings/#committee-meeting`), past ones too while they are in the data | made by itself at every update — nothing to do. Every link to the event goes there: the card's title and **Share**, the home page, the monthly toolkit, What's New, the RSS feed, the search and the calendar entries; the card's **Organizer's page ↗** button still opens its page elsewhere. It shows a breadcrumb (Home › Events › …), the title and the day with **Join online**, **Add to calendar** and **Directions** right under them (above the fold on a phone, since November 2026), one sentence that says what, when, where and who organizes it, the card (**View flyer**, **Organizer's page ↗**, **Share**, the whole description), **Quick facts** (what, when, where with a **Map** link, the district, the language, who organizes it, "Free" for the committee's own events, who can come, how often, whom to ask), **Get ready** (the presentation for its kind, **Make Grapevine & La Viña Bingo cards for this event** — the builder opens filled in —, and the pages its kind needs: the table in [`content/events/README.md` → Its own page](../content/events/README.md#its-own-page-automatic)), the next event of its kind, **Coming up** (the next 3 events and our next committee meeting), **Past events like this**, **Flyers of similar events**, the Grapevine and La Viña issues of its month and that month's toolkit, and **Subscribe to the calendar**. A series' date also says "One date of …" and links its series' page. Once over: "This event is over", its summary without how to join, no Join and no Add to calendar. A one-off event still to come is in the search engines and the sitemap; a series' date, an event from the GV / LV calendars and an event that is over are `noindex` ([11.5](#115-what-search-engines-are-told)). Its kind comes from its title, tags and source, or from `type:` ([6.4](#64-every-field)) |
+| **An event's own page** (since round 35 for a few, since round 37 for every event) | `/events/<card>/` | `/es/events/<card>/` | every event of `/events/` but the committee meeting (its page is `/meetings/#committee-meeting`), past ones too while they are in the data | made by itself at every update — nothing to do. Every link to the event goes there: the card's title and **Share**, the home page, the monthly toolkit, What's New, the RSS feed, the search and the calendar entries; the card's **Organizer's page ↗** button still opens its page elsewhere. It shows a breadcrumb (Home › Events › …), the title and the day with **Join online**, **Add to calendar** and **Directions** right under them (above the fold on a phone, since November 2026), one sentence that says what, when, where and who organizes it, the card (**View flyer**, **Organizer's page ↗**, **Share**, the whole description), **Quick facts** (what, when, where with a **Map** link, the district, the language, who organizes it, "Free" for the committee's own events, who can come, how often, whom to ask), **Get ready** (the presentation for its kind, **Make Grapevine & La Viña Bingo cards for this event** — the builder opens filled in —, and the pages its kind needs: the table in [`content/events/README.md` → Its own page](../content/events/README.md#its-own-page-automatic)), the next event of its kind, **Coming up** (the next 3 events and our next committee meeting — on a series' date, since round 43, **Around this date**: the events nearest to its day, at most 3 and within a month of it, and that month's committee meeting), **Past events like this**, **Flyers of similar events**, the Grapevine and La Viña issues of its month and that month's toolkit, and **Subscribe to the calendar**. A series' date also says "One date of …" and links its series' page. Once over: "This event is over", its summary without how to join, no Join and no Add to calendar. Since round 43 its heading names its day ("Grapevine Meeting, February 3, 2027"), a series' date lists the dates around its own, and every one of these pages is in the search engines and the sitemap ([11.5](#115-what-search-engines-are-told)). Its kind comes from its title, tags and source, or from `type:` ([6.4](#64-every-field)) |
 | **The committee meeting's dates** (since round 38) | [/events/series/committee-meeting/](https://grapevine.neta65.org/events/series/committee-meeting/) | [/es/events/series/committee-meeting/](https://grapevine.neta65.org/es/events/series/committee-meeting/) | every committee meeting still to come (through `events_until`, 2028 too), by year | each date as a card, as `/events/` had one until November 2026: its day and time, its guest speaker and topic, **Add to calendar** (Google, Outlook, `.ics`), **View flyer** and **Share** (a link to that date on this page); **Join on Google Meet** and **Meeting details** at the top. In the sitemap and the search, like a series' page. Linked from the committee meeting's card on `/events/` (**All dates**) and from `/meetings/` (**See all dates**); an old shared link to a later date on `/events/` (`/events/#ev-committee-2027-04-21`) opens that date here |
 | **A series' own page** (since round 37) | `/events/series/<key>/` | `/es/events/series/<key>/` | each `recurring_events:` series with a date to come in the data (not one with `enabled: false`) — on November 22, 2026 the CityWide booth, the Grapevine Meeting and La Viña's monthly workshop | how to join (online), its flyer, the quick facts, its next 6 dates (each to its date's own page), Get ready, the month's magazines, Subscribe. Its title has no date ("Grapevine Meeting — Every first Wednesday of the month"); in the sitemap. The series' cards on `/events/`, the home page and the search link here ([7.2](#72-every-key)) |
 | **A cancelled event's notice** (since round 37) | `/events/<card>/` | `/es/events/<card>/` | a `content/events` event with `cancelled: true`, until its day is over | "This event has been cancelled. It will not take place.", when and where it was planned, the committee's note, **Share** and the next events like it. In the sitemap, with "EventCancelled" for search engines. After its day the address sends people to `/events/` ([6.2](#62-file-rules)) |
@@ -1557,34 +1558,38 @@ both, or a deadline added twice, shows it once, and a moved deadline moves. Noth
 | With a start and **no end** | **one hour** after the start (calendars also give it one hour) |
 
 After that, a one-off event moves to **Past events** (only the 12 newest are kept) and stays in the
-calendar files for about 90 days. Series dates and committee meetings never show under Past events. An event that
+calendar files for about 90 days. Committee meetings never show under Past events, nor do a series' dates: they are on
+its own page, under *Past dates* (only a series that has no page any more — no date still to come, or its block taken out
+of `config/site.yml` — has its last dates there, since round 43). An event that
 ends while `/events/` is open leaves the page, its filter chips' counts and the "Showing N events" line at once
 (since October 2026).
 
 ### 11.5 What search engines are told
 
-`/events/` and `/es/events/` carry, for search engines, a short machine-readable list of the events (schema.org
-"structured data", since October 2026; README → "Search engines"). Visitors never see it. Since round 35 it comes
-first in the page's content (about 75 KB into the page, where it used to start after 1.3 MB: Googlebot reads only
-the first 2 MB of a page). Google shows such events
-in its event listings only when they are **held at a place, with a postal address, and open to the public** (its
-rules since 2025), so the list holds only those:
+Each event's own page (`/events/<card>/`, [11.1](#111-every-place)) carries, for search engines, a short machine-readable
+description of its event (schema.org "structured data", on `/events/` since October 2026, on the pages themselves since
+round 35; README → "Search engines"). Visitors never see it; it comes first in the page's content. Google shows such
+events in its event listings only when they are **held at a place, with a postal address, and open to the public** (its
+rules since 2025) and only from "pages that focus on a single event", so:
 
 | Event | What search engines get |
 |---|---|
-| At a place (`location:` with a city, a state or a ZIP code), upcoming | an Event: its name, start and end, the place with its address, its picture, its summary (one plain line, at most 300 characters, without a sentence that says how to join online — below) and its own page on another site (neta65.org's event page …); its address: its own page on this site when it has one (below), else its card. A monthly series: its next date only; at most 30 events |
+| At a place (`location:` with a street, and a city, a state or a ZIP code), still to come — a date of a monthly series too (since round 43) | an Event on its own page: its name, start and end, the place with its address, its picture, its summary (one plain line, at most 300 characters, without a sentence that says how to join online — below) and its own page on another site (neta65.org's event page …) |
 | Hybrid (`location:` and `online_url:`) | the same, as "mixed attendance": the place only — never the online link, the meeting ID or code, or a passcode |
-| A place that is only a venue's name (`location: "Hilton Tyler"`: no city, state or ZIP code) | nothing — Google wants the venue's address. Write the place in full (below) and the event is listed |
-| Online only (`online_url:` without `location:`; the committee meeting and its guest speakers; our Grapevine Meeting; La Viña's Zoom workshop) | no Event. Its card and calendar entry are as before; since round 37 a one-off online event still to come has its own page in the sitemap, without an Event (below) |
-| A place "to be announced" | nothing until the place is known |
-| From the magazines' calendars, online (La Viña's lists Spanish-language online events from anywhere) | nothing; one with a real place: an Event without organizer or summary (their words; their own page tells search engines about it) |
+| A place that is only a venue's name or a city (`location: "Hilton Tyler"`, `"El Paso, Texas"`: no street) | its page, without an Event — Google wants the venue's "detailed street address" (since round 43 a city alone no longer counts). Write the place in full (below) and the event is listed |
+| Online only (`online_url:` without `location:`; the committee meeting and its guest speakers; our Grapevine Meeting; La Viña's Zoom workshop) | its page, without an Event: Google takes none without a place. Its card and calendar entry are as before |
+| A place "to be announced" | its page, without an Event until the place is known |
+| From the magazines' calendars, online (La Viña's lists Spanish-language online events from anywhere) | its page, without an Event; one with a street address: an Event without organizer or summary (their words; their own page tells search engines about it) |
+
+`/events/` and `/es/events/` themselves give the list of those pages (since round 43; until then every event's Event,
+which Google does not read from a list).
 
 **The address.** Search engines get each part of the place as written: "Venue, street, city, TX ZIP" is best
 (`location: "Grupo Libro Grande, 623 West Bow, Tyler, TX 75702"` → the venue, 623 West Bow, Tyler, TX, 75702, US).
-A place with only a city ("Tyler, TX") gives the city and state. A place with no city, state or ZIP code (in its
-text, or in the event's own `city` / `state`) gives no Event at all: Google wants the venue's address, not just its
-name. A venue's name alone ("Hilton Tyler") is always the place's name, never its street: a text that cannot be
-split counts as the street only when it starts with a house number ("1802 West Division Street").
+A place with only a city ("Tyler, TX"), or with no city, state or ZIP code (in its text, or in the event's own
+`city` / `state`), gives no Event at all: Google wants the venue's street address, not just its name. A venue's name
+alone ("Hilton Tyler") is always the place's name, never its street: a text that cannot be split counts as the street
+only when it starts with a house number ("1802 West Division Street") — and a place with no venue named has no name.
 
 **How to join stays on the page.** The summary search engines get leaves out every sentence that says how to join
 online — a meeting ID ("Meeting ID", "Zoom ID") or meeting code, a Zoom number right after the word ("Zoom 871
@@ -1621,25 +1626,36 @@ gives its days. The calendar files are unchanged (UTC).
 
 **An event's own page** (since round 35 for a few events, since round 37 for every one, [11.1](#111-every-place)).
 Google's event results take only "a unique URL (a leaf page) and markup on that URL", on pages that "focus on a
-single event", and never a page kept out of search. So the pages tell search engines different things:
+single event" — so since round 43 each event's facts are on its own page alone, and `/events/` itself gives search
+engines the list of those pages (an `ItemList`: each event's and each series' page with its name; until then every
+event's Event, half of them pointing to a card). **Every page is in the sitemap with its twin** (since round 43; the
+owner: "remove all noindex" — until then a series' date, an event from the magazines' calendars and an event that is over
+were `noindex`, and Search Console listed them under *Excluded by 'noindex' tag*). What each page tells search engines:
 
 | Page | What search engines get |
 |---|---|
-| A one-off event still to come, held at a place with a real address, that nobody else gives a page (not a series' date, not from the magazines' calendars, no `url:` to its page on another site) | in the sitemap with its twin, with the same Event as on `/events/` (whose `url` is then that page). On November 22, 2026: the Fort Worth La Viña workshop (December 12), the La Viña intergroup meeting (December 22), the three GSR/DCM orientations and the Winter ACM |
-| Any other one-off event still to come (an assembly or an ACM with its page on neta65.org, an online-only event, a place still to be announced) | in the sitemap, without an Event on the page: one held at a place keeps its Event on `/events/`, pointing to its card (`/events/#<card>`), and an assembly's `sameAs` sends search engines to its neta65.org page |
-| A monthly series' own page (`/events/series/<key>/`, [7.2](#72-every-key)) | in the sitemap, without an Event (Google wants one only on a page about one date). Its title has no date, so the address search engines keep for the series never changes |
-| The committee meeting's dates page (`/events/series/committee-meeting/`, since round 38) | the same: in the sitemap with its twin, without an Event; its title has no date |
-| A cancelled event's notice, until its day | in the sitemap, its Event marked "EventCancelled" (with no picture) |
-| A series' date, an event from the magazines' calendars, an event that is over | `noindex` and out of the sitemap: a page for people (the **Share** button sends it), never a search result |
+| An event still to come, held at a place with a real street address (a street, and a city, a state or a ZIP code) — a one-off event, each date of the CityWide booth, an assembly with its page on neta65.org (named as its `sameAs`) | its Event on the page. On December 3, 2026: 8 one-off events and 25 CityWide dates in each language |
+| Any other event still to come (an online-only event — the Grapevine Meeting, La Viña's workshop —, a place still to be announced, a city alone: "El Paso, Texas") | the page, without an Event: Google takes no event without a place ("Virtual experiences … aren't supported") |
+| An event that is over, while the site still lists it | the page ("This event is over"), without an Event |
+| A monthly series' own page (`/events/series/<key>/`, [7.2](#72-every-key)) | the page, without an Event (Google wants one only on a page about one date). Its title has no date, so the address search engines keep for the series never changes |
+| The committee meeting's dates page (`/events/series/committee-meeting/`, since round 38) | the same: without an Event; its title has no date |
+| A cancelled event's notice, until its day | its Event marked "EventCancelled" (with no picture) |
 
-On November 22, 2026 that is 16 addresses in each language (13 events, the Garland notice among them, and the 3
-series' pages), 32 of the sitemap's 122. Each page's title names its day ("La Viña Writing Workshop (in Spanish) —
-Fort Worth, December 12, 2026 · NETA 65"; two events of one name on one day get " — <city>" or " — <time>"), the
-year only once ("Winter ACM 2027, February 21 · Events — NETA 65": the title has it already), and a tail that never
-says the same thing twice: "· Events — NETA 65", "· Events" when the title names NETA 65 ("NETA 65 Spring Assembly
-2027, March 19 – 21 · Events"), "· NETA 65" after a title over 60 characters. Its description is "day · time ·
-venue, city — summary", at most 160 characters, never how to join; a series' page's gives its next date ("… —
-Next: Thursday, January 28, 2027. …").
+On December 3, 2026 that is 105 addresses in each language (101 event pages, 4 series' pages), 210 of the sitemap's 314.
+Google may still leave some of a series' far dates out of its results (they say little that is new): that is its choice,
+and the series' page is the one that counts. An old date's address that has left the data answers "not found" (404):
+Search Console lists those too, and that is right.
+Each page's title names its day ("GV/LV booth at CityWide Dallas, January 9, 2027 · AA events — NETA 65"; a long one has
+its month in short since round 43: "La Viña Writing Workshop (in Spanish) — Fort Worth, Dec 12, 2026 · AA events"; two
+events of one name on one day get " — <city>" or " — <time>"), the year only once ("Winter ACM 2027, February 21": the
+title has it already), and a tail that never says the same thing twice and since round 43 says AA: "· AA events — NETA
+65", "· AA events" when the title names NETA 65 ("NETA 65 Spring Assembly 2027, March 19 – 21 · AA events") or is over 60
+characters. The first sentence on the page says it too ("… is an AA writing workshop on …"). Its description is "day · time ·
+venue, city — summary" (since round 43 an online event's "Online on Google Meet" in the place's place, and for an event
+without a summary its name and whose calendar it is from), at most 160 characters, never how to join; a series' page's
+gives its next date ("… — Next: Thursday, January 28, 2027. …"). Its share picture is the flyer (as a JPEG, so WhatsApp shows it) — never the flyer of an
+online meeting (since round 43: such a flyer prints the meeting's link, its code and a QR code to join; the committee's
+card stands in).
 The page also starts with one plain sentence that says what the event is, and a *Quick facts* list: what an AI
 answer quotes best. The blocks that change with other events (the next of its kind, Coming up, the past ones, the
 similar flyers, the month's magazines) are left out of the page's sitemap date (`data-lastmod="skip"`), so a page is
@@ -1656,7 +1672,7 @@ To see what Google reads, paste an event's own page into Google's Rich Results T
 (<https://search.google.com/test/rich-results>) — for example
 `https://grapevine.neta65.org/events/2026-12-12-lv-writing-workshop-fort-worth/` (one Event, with its address), or
 until November 28, 2026 the Garland notice, `https://grapevine.neta65.org/events/2026-11-28-lv-writing-workshop-garland/`
-(one Event, "EventCancelled") — rather than `/events/`. The code: `eventLd` in `eleventy/filters/committee.js`, the
+(one Event, "EventCancelled") — rather than `/events/` (a list, which since round 43 has no Event). The code: `eventLd` in `eleventy/filters/committee.js`, the
 page plan in `eleventy/event-pages.js` (13.2).
 
 ---
@@ -1755,8 +1771,8 @@ scripts/sync/build_data.py  build_events()   flyer_events() + files + series + m
 | the story deadlines calendar and the deadlines' **Add to my calendar** | [`eleventy/filters/monthly.js`](../eleventy/filters/monthly.js) → `src/pages/deadlines-ics.11ty.js` | `export function deadlineEntry(`, `openDeadlines(`, `deadlinesIcs(`, `deadlineCals(` (filter `mpDeadlineCals`); the card is `{% cmSubscribe lang, site, "deadlines" %}` in `contribute.njk` |
 | which words colour an event | [`eleventy/filters/event-tone.js`](../eleventy/filters/event-tone.js) | `const RE = {` |
 | words treated as "online, not a place" | `eleventy/filters/committee.js` | `const ONLINE_PLACE =` |
-| what search engines are told about the events (11.5) | `eleventy/filters/committee.js` → `src/pages/events.njk` (`cmEventLd`, the first `<script type="application/ld+json">` in the page's `<body>`: since round 35 the site's own graph comes before it, in the `<head>`) | `export function eventLd(` (which events, organizer, picture, `url` …), `export function eventPlace(` (a place → its address), `export function eventSharePicture(` (the flyer picture, shared with the event pages), `export function localIso(` (the times with their offset, since round 35) |
-| which page each event gets, its kind and its links (since round 37, 11.1) | [`eleventy/event-pages.js`](../eleventy/event-pages.js) (the plan, read once per build) → [`eleventy/event-page-model.js`](../eleventy/event-page-model.js) (what each page says) → [`src/pages/event-share-leaf.njk`](../src/pages/event-share-leaf.njk) (the indexable pages), `event-share-date.njk` (the `noindex` ones), `event-share-series.njk` (`/events/series/<key>/`) and `event-share-cancelled.njk` (the notices), all through `src/_includes/partials/event-page.njk` and `macros/event-page.njk` | `EVENT_KINDS` (each kind's presentation, bingo occasion, links and similar-flyer words), `export function eventKind(` (the 15 rules, `type:` first), `eventPageTier(` (leaf · page · date · cancelled · none), `eventPagePlan(` (every page and series' page, both languages), `bingoHref(`; in the model `eventPageData(`; in `committee.js` `eventLeaf(` (an Event on the page) and `eventPageMeta(` (its title, description, flyer); the words: `src/_i18n/evkind.json` (the kinds), `evpage.json` (the pages), `evcancel.json` (the notices). `content/events` `type:` is read by `def event_type(` in `scripts/sync/announcements.py` (`EVENT_TYPES` = the kinds: a test keeps them equal) |
+| what search engines are told about the events (11.5) | `eleventy/filters/committee.js` → `src/_includes/partials/event-page.njk` (`cmEventPageLd`, the first `<script type="application/ld+json">` in an event page's `<body>`: since round 35 the site's own graph comes before it, in the `<head>`); `/events/`' list of those pages: `eleventy/filters/event-links.js` (`eventListLd`, the filter `evListLd`) | `export function eventLd(` (organizer, picture, `url` …), `export function eventPlace(` (a place → its address), `export function eventSharePicture(` (the flyer picture, shared with the event pages), `export function localIso(` (the times with their offset, since round 35) |
+| which page each event gets, its kind and its links (since round 37, 11.1) | [`eleventy/event-pages.js`](../eleventy/event-pages.js) (the plan, read once per build) → [`eleventy/event-page-model.js`](../eleventy/event-page-model.js) (what each page says) → [`src/pages/event-share-leaf.njk`](../src/pages/event-share-leaf.njk) (every event's page), `event-share-series.njk` (`/events/series/<key>/`) and `event-share-cancelled.njk` (the notices), all through `src/_includes/partials/event-page.njk` and `macros/event-page.njk` | `EVENT_KINDS` (each kind's presentation, bingo occasion, links and similar-flyer words), `export function eventKind(` (the 15 rules, `type:` first), `eventPageTier(` (leaf · page · past · cancelled · none), `eventPagePlan(` (every page and series' page, both languages), `bingoHref(`; in the model `eventPageData(`; in `committee.js` `eventLeaf(` (an Event on the page) and `eventPageMeta(` (its title, description, flyer); the words: `src/_i18n/evkind.json` (the kinds), `evpage.json` (the pages), `evcancel.json` (the notices). `content/events` `type:` is read by `def event_type(` in `scripts/sync/announcements.py` (`EVENT_TYPES` = the kinds: a test keeps them equal) |
 | where every link to an event goes (since round 37) | [`eleventy/filters/event-links.js`](../eleventy/filters/event-links.js) | the filter `evHref` (`eventLink`: the event's page, a series' date → its series' page, the committee meeting → `/meetings/#committee-meeting`); `eventPageHref(` and `seriesPagePath(` in `committee.js`; the calendar's `detailsUrl` in `function shapeEvent(` |
 | a cancelled event (since round 37) | `scripts/sync/announcements.py` → `scripts/sync/build_data.py` → `src/_data/db.js` | `def event_cancelled(`, `def split_cancelled(` (events.json `cancelled`), `eleventy/cancelled-events.js` (the build's own cut, and the flyers only cancelled events use), `eleventy/cancelled-pages.js` (the notices), `cancelledPageMeta(` and the `cancelled` branch of `buildIcs(` in `committee.js` |
 | who organizes it, for search engines (`organizer:`, since round 35) | `scripts/sync/announcements.py` → `eleventy/filters/committee.js` | `def event_organizer(` (the two lines' rules, `ORGANIZER_MAX = 100`) → `extra.organizer` / `extra.organizer_url`; in `eventLd` the `organizer` order (`const named =`) |
@@ -1922,8 +1938,8 @@ Both languages are required: the published build runs with `I18N_STRICT=1` and s
 Other places that could show it (only if wanted): the home card (`homeEventInfo` in
 [`eleventy/filters/home.js`](../eleventy/filters/home.js) + its card in `src/pages/index.njk`), the search
 (`library.js`, the `"events"` block), the monthly toolkit (`dateRow` in `monthly.js`), the district report
-(`report.js`), and search engines (`eventLd` in `eleventy/filters/committee.js`, the `cmEventLd` filter that writes
-the structured data on `/events/` — an `offers` entry; Google wants `offers.url` to be a ticket page, so only with
+(`report.js`), and search engines (`eventLd` in `eleventy/filters/committee.js`, the `cmEventPageLd` filter that writes
+the structured data on an event's own page — an `offers` entry; Google wants `offers.url` to be a ticket page, so only with
 one). A monthly series would need the same key read in `recurring_specs` and copied in `recurring_events`.
 
 Document it: add a short "`cost:`" section to [`content/events/README.md`](../content/events/README.md) and the

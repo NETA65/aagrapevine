@@ -3,8 +3,8 @@
 # Library and the committee's Portfolio are one page under Committee (src/pages/documents.njk). A tiny stand-alone page
 # (the pattern of every forwarding page here: subscribe-redirect.njk, announcements-redirect.njk): JavaScript keeps
 # the ?query (?q=, ?col=gvr-kit, ?cat=… — the Documents page reads the Library's words) and any #anchor (a card's
-# #doc-…); without JavaScript the meta refresh goes to the top of the page. noindex + canonical point search engines
-# at /documents/, and the stub is kept out of the sitemap, the search index and page lists. (A device's kept copy of the
+# #doc-…); without JavaScript the meta refresh goes to the top of the page. Its canonical and its link previews
+# are /documents/'s (partials/redirect-head.njk), and the stub is kept out of the sitemap, the search index and page lists. (A device's kept copy of the
 # old /documents/, which forwarded to /portfolio/ until round 41, is dropped first: partials/forward-fresh.njk.)
 pagination: { data: languages, size: 1, alias: lang }
 permalink: "{{ '/' if lang == 'en' else '/es/' }}library/index.html"
@@ -13,16 +13,15 @@ sitemap: false
 eleventyExcludeFromCollections: true
 ---
 {%- set target = "/documents/" | lurl(lang) -%}
+{%- set headTitle = "nav.documents" | headTitleOf(lang) -%}
+{%- set headDesc = "library.meta_desc" | t(lang) -%}
+{%- set noRefresh = true -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 {% include "partials/forward-fresh.njk" %}
-<meta name="robots" content="noindex">
-<link rel="canonical" href="{{ target | siteUrl(site) }}">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-{% include "partials/icon-links.njk" %}
-<title>{{ "nav.documents" | t(lang) }} · {{ site | pick(lang, "title") }}</title>
+{% include "partials/redirect-head.njk" %}
 <style>
   :root { color-scheme: light dark; --paper: #fbf8f2; --ink: #1d1a26; --muted: #57526a; --link: #0a5fa8; }
   :root[data-theme="light"] { color-scheme: light; }

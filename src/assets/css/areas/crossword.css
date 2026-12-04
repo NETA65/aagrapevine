@@ -15,6 +15,8 @@
        INK-FRIENDLY: only the letter squares are drawn (an outline each, half inside and half outside its box, so two
        side by side share one line); the empty squares are blank paper, never black blocks. A letter printed on a
        puzzle (the first letter, a revealed one) is grey; a key's are black.
+       data-strip (a puzzle with the Meetings & contact strip): where the strip is — its rules are beside the grid's —;
+       --strip: its width.
      · Sizes and room: the core's estimate of every height is made from these rules (its constants — the gap after the
        grid GAP, COL_GAP, the clues' line height LH and ITEM_GAP, the number's column — are these lengths): change
        one here, change it there. The page measures each sheet after drawing it and only ever makes the part that
@@ -70,6 +72,24 @@
 .xw-clue > b { flex: none; min-width: 1.6em; text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
 .xw-clue > span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .xw-enum { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* MEETINGS & CONTACT (the strip itself: games.css .gm-sheet-info; its place: crossword-core.js fit, data-strip):
+   "full" across the page, over the small print · "left" under the grid (and its bank), beside the clues · "right" under
+   the clues, beside the grid · "flow" after the last clue, at the end of the clues' last column · "corner" in the grid's
+   place, where it has no squares — beside a grid narrower than the page, or in its empty corner (data-corner: which;
+   the grid goes to the other side of a place wider than it) */
+.xw-body .gm-sheet-info { margin-top: 0; }
+.xw-clues > .gm-sheet-info { margin-top: 0.1in; break-inside: avoid; }
+.xw-sheet[data-strip="left"] .xw-left { width: var(--strip); }
+.xw-sheet[data-strip="right"] .xw-body { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0.1in 0.25in; }
+.xw-sheet[data-strip="right"] .xw-left { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+.xw-sheet[data-strip="right"] .xw-clues { grid-area: 1 / 2; }
+.xw-sheet[data-strip="right"] .xw-body > .gm-sheet-info { grid-area: 2 / 2; align-self: end; }
+.xw-sheet[data-strip="corner"] .xw-left { display: grid; grid-template-columns: minmax(0, 1fr); }
+.xw-sheet[data-strip="corner"] :is(.xw-grid, .xw-left > .gm-sheet-info) { grid-area: 1 / 1; }
+.xw-sheet:is([data-corner="top-left"], [data-corner="bottom-left"]) .xw-grid { justify-self: end; }
+.xw-sheet:is([data-corner="top-right"], [data-corner="bottom-right"]) .xw-left > .gm-sheet-info { justify-self: end; }
+.xw-sheet:is([data-corner="bottom-left"], [data-corner="bottom-right"]) .xw-left > .gm-sheet-info { align-self: end; }
+.xw-sheet:is([data-corner="top-left"], [data-corner="top-right"]) .xw-left > .gm-sheet-info { align-self: start; }
 /* the answer key: the answers in capitals beside their numbers */
 .xw-sheet[data-kind="key"] .xw-clue > span { font-weight: 600; letter-spacing: 0.02em; }
 

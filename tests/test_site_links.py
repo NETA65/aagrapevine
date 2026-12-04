@@ -553,7 +553,7 @@ def ev(id_: str, category: str, start: str, end: str, **extra) -> dict:
 DRIVE_ID = "1AbCdEfGhIjKlMnOpQrStUvWxYz012345"
 EVENTS = [
     ev("ev:manual:2099-03-19-spring-assembly", "manual", "2099-03-19T14:00:00Z", "2099-03-21T20:00:00Z",
-       slug="2099-03-19-spring-assembly", title="Spring Assembly", location="Tyler Convention Center, Tyler, TX",
+       slug="2099-03-19-spring-assembly", title="Spring Assembly", location="Tyler Convention Center, 1 Main St, Tyler, TX 75702",
        flyer_url=f"https://drive.google.com/file/d/{DRIVE_ID}/view"),
     ev("ev:recurring:citywide-dallas:2099-04-11", "recurring", "2099-04-11T22:00:00Z", "2099-04-12T01:00:00Z", series="citywide-dallas"),
     ev("ev:recurring:citywide-dallas:2099-05-09", "recurring", "2099-05-09T22:00:00Z", "2099-05-10T01:00:00Z", series="citywide-dallas"),
@@ -603,11 +603,11 @@ def metas(html: str) -> dict[str, list[str]]:
     return out
 
 
-# Every event's own page for these events (since round 37 the one plan of src/pages/event-share-leaf.njk,
-# event-share-date.njk and event-share-series.njk: eleventy/event-pages.js eventPagePlan — no more small share pages
-# that forwarded to the card): its address, its tier (a "leaf" carries its Event), where "See all events" goes and
-# its head (eventPageHead: title, description, share picture). The Spring Assembly (a place, no page elsewhere) is a
-# leaf; given its own page on the Area's site (`elsewhere`) it is no leaf, but still a page of its own.
+# Every event's own page for these events (since round 37 the one plan of src/pages/event-share-leaf.njk and
+# event-share-series.njk: eleventy/event-pages.js eventPagePlan — no more small share pages that forwarded to the card):
+# its address, its tier (a "leaf" carries its Event), where "See all events" goes and its head (eventPageHead: title,
+# description, share picture). The Spring Assembly (at a street address) is a leaf — also with its own page on the Area's
+# site (`elsewhere`), since round 43; every page is indexable.
 SHARE_JS = r"""
 const P = await imp("eleventy/event-pages.js");
 const site = { ...(await imp("src/_data/site.js")).default(), built: new Date().toISOString() };
@@ -616,8 +616,8 @@ const elsewhere = input.items.map((it) => (it.id === "ev:manual:2099-03-19-sprin
 const twice = plan([elsewhere[0], { ...elsewhere[0], id: elsewhere[0].id + "-copy" }]).pages.map((p) => p.path);
 const b = plan(elsewhere);
 out({
-  list: plan(input.items).pages.map((p) => ({ path: p.path, target: p.target, leaf: p.ld, index: p.index })),
-  stubs: b.pages.map((p) => ({ path: p.path, leaf: p.ld, index: p.index })),
+  list: plan(input.items).pages.map((p) => ({ path: p.path, target: p.target, leaf: p.ld })),
+  elsewhere: b.pages.map((p) => ({ path: p.path, leaf: p.ld })),
   heads: Object.fromEntries(b.pages.map((p) => [p.path, p.head])), twice,
 });
 """
@@ -704,19 +704,16 @@ class BuiltPages(unittest.TestCase):
         self.assertEqual(sorted(paths), sorted([f"/events/{a}/" for a in anchors] + [f"/es/events/{a}/" for a in anchors]))
         # (no page for the committee meetings: theirs is /meetings/); every address once
         self.assertEqual(len(paths), len(set(paths)))
-        # the assembly (a place, no page elsewhere) is a leaf — its Event on its page — in both languages; the other
-        # events still to come and not a monthly date have an indexable page too (round 37); the rest noindex
-        self.assertEqual({s["path"] for s in r["list"] if s["leaf"]},
-                         {"/events/2099-03-19-spring-assembly/", "/es/events/2099-03-19-spring-assembly/"})
-        self.assertEqual({s["path"] for s in r["list"] if s["index"]},
-                         {"/events/2099-03-19-spring-assembly/", "/es/events/2099-03-19-spring-assembly/"})
-        self.assertEqual([s["path"] for s in r["stubs"] if s["leaf"]], [], "with its page on the Area's site: no leaf")
-        self.assertIn({"path": "/events/2099-03-19-spring-assembly/", "leaf": False, "index": True}, r["stubs"])
+        # the assembly (at a street address) is a leaf — its Event on its page — in both languages, with its own page on the
+        # Area's site too (round 43); the others have no place, or are over
+        assembly = {"/events/2099-03-19-spring-assembly/", "/es/events/2099-03-19-spring-assembly/"}
+        self.assertEqual({s["path"] for s in r["list"] if s["leaf"]}, assembly)
+        self.assertEqual({s["path"] for s in r["elsewhere"] if s["leaf"]}, assembly)
         # its head: its title with its day, its place in the description, its flyer as the share picture
         head = r["heads"]["/events/2099-03-19-spring-assembly/"]
         self.assertTrue(head["title"].startswith("Spring Assembly, "), head)
         self.assertIn("Tyler Convention Center", head["description"])
-        self.assertEqual(head["ogImage"], {"src": f"https://lh3.googleusercontent.com/d/{DRIVE_ID}=w1200", "alt": "Flyer: Spring Assembly"})
+        self.assertEqual(head["ogImage"], {"src": f"https://lh3.googleusercontent.com/d/{DRIVE_ID}=w1200-rj", "alt": "Flyer: Spring Assembly"})
         self.assertEqual(r["heads"]["/es/events/2099-03-19-spring-assembly/"]["ogImage"]["alt"], "Volante: Spring Assembly")
         # "See all events": a monthly date that has passed has no row any more (the top of the page); a past one-off
         # event keeps its row

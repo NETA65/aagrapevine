@@ -10,9 +10,9 @@
 // Dev helper: COMMITTEE_EMPTY=1 npx @11ty/eleventy …  renders every committee
 // page as if the Drive / events / bulletin data were empty (launch state).
 
-import { monthlyRule, hhmm, ymdText, TZ, siteUrl, shareImage, langPath } from "../../eleventy.config.js";
+import { monthlyRule, hhmm, ymdText, TZ, siteUrl, shareImage, shareCard, langPath } from "../../eleventy.config.js";
 // The site's one Central-time helper (the browser runs the same code: /assets/js/central-time.js)
-import { isZone, zoneParts, zoneInstant, ymdOf, toDate, nthWeekday, overnight, spansDays, ruleDate, timeRange, icsSequence, icsAlarm, offsetMinutes } from "../central-time.js";
+import { isZone, zoneParts, zoneInstant, ymdOf, toDate, nthWeekday, overnight, spansDays, ruleDate, timeRange, icsSequence, icsAlarm, alarmText, offsetMinutes } from "../central-time.js";
 import { iconSvg } from "../icons.js";
 import { buildWarning } from "../build-warnings.js";
 // the kind of an event (an Area assembly …): who holds it, for search engines (eventLd); the colours of /events/'
@@ -232,18 +232,25 @@ export function flyerLinks(view, thumb = "") {
 }
 
 // A Drive file's id in its link ("…/file/d/<id>/view", "…open?id=<id>"): Google's picture of it, 1200 px wide, is
-// an event's share picture (the card's own is 320 px — too small for a preview).
+// an event's share picture (the card's own is 320 px — too small for a preview). As a JPEG (since round 43: "-rj"):
+// WhatsApp shows a preview's picture only under 600 KB, and a flyer saved as a PNG was up to 1.4 MB — the same flyers
+// are 130–340 KB as JPEGs.
 const SHARE_DRIVE_ID = /drive\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=|uc\?(?:[^#]*&)?id=)([\w-]{10,})/;
 
 /** The share picture of an event (its flyer): an address, or "" (none — the committee's card). The link preview of
  *  its own page (eventPageMeta's ogImage; a monthly series' page takes its next date's: seriesPageMeta) and its
  *  picture for search engines (eventLd) — one rule for all. (Until round 37 the preview was a small share page's,
- *  src/pages/event-share.11ty.js, gone.) */
+ *  src/pages/event-share.11ty.js, gone.)
+ *  Since round 43 never the flyer of an event held only ONLINE that people join by a link or a code — the Grapevine
+ *  Meeting, La Viña's monthly workshop, a committee meeting —: such a flyer prints the meeting's address, its code and
+ *  a QR code to scan, and a link preview or a search result's picture is a copy made for machines. The page itself
+ *  shows the flyer to people as before. */
 export function eventSharePicture(ev) {
   const f = ev && ev.flyer;
   if (!f) return "";
+  if ((ev.committee || (ev.isOnline && (ev.online || ev.meetingId))) && !heldAt(ev, ev.location)) return "";
   const id = (String(f.view || "").match(SHARE_DRIVE_ID) || [])[1];
-  return id ? `https://lh3.googleusercontent.com/d/${id}=w1200` : String(f.thumb || "");
+  return id ? `https://lh3.googleusercontent.com/d/${id}=w1200-rj` : String(f.thumb || "");
 }
 
 // A decorative icon, as the global {% icon %} shortcode draws it (eleventy/icons.js: a pointer at the page's
@@ -849,10 +856,11 @@ export function normalizeEvents(items, site, lang = "en", opt = {}) {
  *  site search (library.js tidyTitle: the title and its original), and through cmTidyTitle the Tracker's list of
  *  events, Home's event cards, the /digest/ page (the month's events, an event among what is new; its texts to copy:
  *  community.js monthlyDigestText) and What's New; the district report's coming events and the Area report's events
- *  (report.js) and the RSS feeds (src/pages/feed.11ty.js) call it too; the monthly e-mail has its twin
- *  (scripts/notify/send_digest.py tidy_brackets). */
-export function tidyBrackets(s) {
-  return String(s ?? "").replace(/([(¿¡])\s+/g, "$1").replace(/\s+\)/g, ")");
+ *  (report.js) and the RSS feeds (src/pages/feed.11ty.js) call it too; the monthly e-mail has its twin for the brackets
+ *  (scripts/notify/send_digest.py tidy_brackets). Since round 43 the title gives no way in either (withoutJoinInTitle
+ *  below; `lang`: the language of what a title that was nothing else says in its place). */
+export function tidyBrackets(s, lang = "en") {
+  return withoutJoinInTitle(String(s ?? ""), lang).replace(/([(¿¡])\s+/g, "$1").replace(/\s+\)/g, ")");
 }
 
 /**
@@ -908,7 +916,7 @@ function shapeEvent(it, site, lang, now, descOverride) {
   // event details", never "All day". Only Drive flyers and hand-written events are
   // really "All day".
   const timeNotListed = allDay && it.source === "calendar" && /^https?:\/\//.test(it.url || "");
-  const title = tidyBrackets(it._i18nTitle ? it.title : (H.pickLang(it, "title", lang) || it.title || ""));
+  const title = tidyBrackets(it._i18nTitle ? it.title : (H.pickLang(it, "title", lang) || it.title || ""), lang);
   const summary = it._i18nTitle ? it.summary : (H.pickLang(it, "summary", lang) || "");
   const recurrence = recurring ? (recurrenceText(x.rule, lang) || withZone(String(H.pickLang(it, "recurrence_label", lang) || x.recurrence_label || ""), lang)) : "";
   // The committee wrote this event in both languages (config/site.yml title / title_es, or a
@@ -1266,16 +1274,19 @@ export function seriesFrom(starts, lang = "en", now = new Date()) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Structured data (schema.org) of /events/                           */
+/*  Structured data (schema.org) of the events                         */
 /* ------------------------------------------------------------------ */
-// What /events/ (and /es/events/) tell search engines about its events: one schema.org Event per upcoming event
-// held at a place (events.njk writes them as the first <script type="application/ld+json"> in the page's <body>;
-// the site-wide graph is in its <head>, base.njk). Google lists
-// only events at a physical place with a postal address that the public may attend (its Event rules, updated
-// 2026-09-08), so an online-only event — the committee meeting's monthly dates (members only, on Google Meet), our
-// Grapevine Meeting (Google Meet), La Viña's workshop on Zoom — gets none: it could only count as an error. The
-// page, the .ics files and the events' own pages still show it. A hybrid event (a place AND an online link) is "Mixed",
-// with its place only: Google reads no VirtualLocation, and its link would only have been this page.
+// What an event's own page tells search engines about it: one schema.org Event, when it is still to come and held at a
+// place (event-page.njk writes it as the first <script type="application/ld+json"> in the page's <body>; the site-wide
+// graph is in its <head>, base.njk). Google lists only events at a physical place with a postal address that the public
+// may attend (its Event rules, updated 2026-09-08: "Virtual experiences that have no real-world component aren't
+// supported. Events must take place in a physical location."), so an online-only event — the committee meeting's monthly
+// dates (members only, on Google Meet), our Grapevine Meeting (Google Meet), La Viña's workshop on Zoom — gets none: it
+// could only count as an error. Its page, the .ics files and /events/ still show it. A hybrid event (a place AND an
+// online link) is "Mixed", with its place only: Google reads no VirtualLocation, and its link would only have been this
+// page. /events/ itself, a list, gives the events' pages as an ItemList since round 43 (eleventy/filters/event-links.js
+// eventListLd) — until then every event's Event, half of them with a "#card" as their address: "The event experience on
+// Google only supports pages that focus on a single event".
 // Only facts the data has, and no personal names: no performer (speakers' names — anonymity: a committee meeting's
 // guest speaker never reaches it), no offers (there are no tickets).
 
@@ -1408,6 +1419,29 @@ const MEET_CODE_SENTENCE = /\bmeet\s*code|\b(?:meet|code|c[oó]digo)\b[^.!?]{0,4
 function saysHowToJoin(sentence) {
   return JOIN_DETAILS.test(sentence) || MEET_CODE_SENTENCE.test(sentence);
 }
+// (round 43) How to join an online meeting, out of an event's TITLE (tidyBrackets): a title typed on an outside calendar
+// ("Open meeting Zoom ID 823 4567 8901 Passcode: 12345", "… https://us02web.zoom.us/j/82345678901?pwd=abc") is its page's
+// <title>, its h1, og:title, the search's entry, a notice's and every list's. The rule is the reminders' own
+// (central-time.js alarmText: a link, a meeting ID, a code or a passcode with its word go, the rest of the title stays —
+// "Open meeting Zoom") and any number as long as a meeting ID or a phone number — from a title that had one of these, a
+// password without a digit after its ":" too —; a title that says none of it stays as it is, letter for letter. One that
+// was nothing else says what is known: "Online on Zoom" ("En línea por Zoom"), "Online".
+const TITLE_NUMBER = /(?<![\w-])(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]?\d{3,4}[ .-]?\d{3,4}(?:,+\d+)*#?(?![\w-])/g;
+const TITLE_PASSWORD = /\b(?:pass\s*code|password|contrase[ñn]a|c[oó]digo de acceso)\s*[:#=]\s*\S+/gi;
+const TITLE_REST = /[\s()”,;:|·–—-]+/g;       // what alarmText tidies beside what it takes out
+const TITLE_NOTHING = /(?<!\p{L})(?:zoom|google|meet|microsoft|teams|webex|online|virtual|en l[ií]nea|link|enlace|join|[uú]n(?:ete|irse)|id|and|con|por|the)(?!\p{L})/giu;
+function withoutJoinInTitle(title, lang) {
+  let safe = alarmText(alarmText(title).replace(TITLE_NUMBER, " "));
+  const letters = (x) => x.replace(TITLE_REST, "");
+  if (!letters(title) || letters(safe) === letters(title)) return title;
+  safe = alarmText(safe.replace(TITLE_PASSWORD, " ")).replace(/[\s,;:·|–—-]+(?:and|y|e|with|con)$/i, "");
+  // (alarmText's "NETA 65": nothing was left)
+  if (/\p{L}{3}/u.test(safe.replace(TITLE_NOTHING, " ")) && (safe !== "NETA 65" || title.includes(safe))) return cap(safe);
+  const L = typeof lang === "string" && lang ? lang : "en";
+  const platform = (title.match(/https?:\/\/\S+/g) || []).map(platformOf).find(Boolean)
+    || (/(?<!\p{L})zoom(?!\p{L})/iu.test(title) ? "Zoom" : /(?<!\p{L})meet(?:\.google\.|(?!\p{L}))/iu.test(title) ? "Google Meet" : "");
+  return platform ? t("committee.events.online_on", L, { platform }) : t("committee.events.online", L);
+}
 function plainLine(s, n = 300) {
   const t = String(s ?? "").replace(/<[^>]*>/g, " ").replace(/&(?:nbsp|quot|#39|apos|lt|gt|amp);/g, (e) => PLAIN_ENTITIES[e])
     .replace(/\s+/g, " ").trim()
@@ -1436,7 +1470,7 @@ const INLINE_TAG = /^<\/?(?:a|abbr|b|br|cite|code|em|i|kbd|mark|q|s|small|span|s
 
 /**
  * How to join an online meeting, out of what search engines QUOTE (since round 35): in some HTML people read — an
- * event's description on /events/ and on its own page (events.njk, event-share-leaf.njk: `| cmNoSnippet`) —, each
+ * event's description on /events/ and on its own page (events.njk, event-page.njk: `| cmNoSnippet`) —, each
  * value that says how to join (NOSNIPPET_VALUE) is wrapped in <span data-nosnippet>. Google and Bing then never show
  * it in a result's snippet, an AI Overview, AI Mode or a Copilot answer (Google allows data-nosnippet on a span, div
  * or section — not on li or dd); people see the page as before, and the words around it can still be quoted. Only
@@ -1486,22 +1520,46 @@ export function localIso(ms, tz = TZ) {
 // An event's place for search engines when it is held at a place with a real address → its Place (eventPlace), from
 // `location` (its place in a language: ev.location, or eventLocation's for another language), else null: no place,
 // one "to be announced", an online event from an outside calendar (La Viña's brings in Spanish-language ones from
-// anywhere: its "place" is where to join, "Zoom ID: … Código: …"), or a place without a city, a state or a ZIP code
-// (a text such as "Sala virtual" beside an online link, a venue's name alone — Google: "the venue's detailed street
-// address"). eventLd's rule, and eventLeaf's.
+// anywhere: its "place" is where to join, "Zoom ID: … Código: …"), or a place without a street or without a city, a
+// state or a ZIP code (a text such as "Sala virtual" beside an online link, a venue's name alone, and since round 43 a
+// city alone — "El Paso, Texas", "Maude Cobb . Convenció center LONGVIEW TX 75604" —: Google asks for "the venue's
+// detailed street address", and lists a bare city under "not recommended", as the address and as the place's name).
+// A place with no venue named (its text starts with the house number) has no name: Google — "If you don't know the
+// name of the location, don't use this property". eventLd's rule, and eventLeaf's.
 function heldAt(ev, location) {
   if (!ev || ev.locationTba || !location) return null;
   if (ev.item?.extra?.scope === "online") return null;
   const place = eventPlace(location, ev.item?.extra);
   const a = (place && place.address) || {};
-  return a.addressLocality || a.addressRegion || a.postalCode ? place : null;
+  if (!a.streetAddress || !(a.addressLocality || a.addressRegion || a.postalCode)) return null;
+  return /^\d/.test(place.name) ? { "@type": "Place", address: a } : place;
+}
+
+/** An event's place in words, for what an event's own page says in a sentence and in its description (since round 43):
+ *  its location as its card shows it, "" when it is to be announced or only says how to join online (an outside
+ *  calendar's "Zoom ID: … Código: …"). */
+export function placeWords(ev) {
+  const s = ev && !ev.locationTba ? String(ev.location ?? "").replace(/\s+/g, " ").trim() : "";
+  return saysHowToJoin(s) ? "" : s;
+}
+
+/** A place that is only a city (or a state), no venue and no street: "El Paso, Texas" — so an English sentence says
+ *  "in El Paso, Texas", not "at" (since round 43: the lede of an event's own page, a cancelled event's notice). A text
+ *  the parts of which are not known ("Hilton Tyler") is a venue's name. */
+export function cityAlone(location, extra) {
+  const place = eventPlace(location, extra), a = (place && place.address) || {};
+  if (a.streetAddress || !(a.addressLocality || a.addressRegion)) return false;
+  // (with a venue, the place's name is the venue's: what comes after it is the city; without one, the whole text)
+  const s = String(location).replace(/\s+/g, " ").split(",").map((x) => x.trim()).filter(Boolean).join(", ");
+  const rest = s.startsWith(place.name) ? s.slice(place.name.length).replace(/^,\s*/, "") : s;
+  return !rest || US_COUNTRY.test(rest);
 }
 
 // An event's own page on another site (neta65.org's event page, aalavina.org's …): its link when it is one, else "" —
 // never a flyer on Google Drive / Docs, a site's home page (the CityWide booth's link is CityWide's site, not the
 // booth) or a page of our own site (root: its address), nor — since round 37 — a meeting's room (a `url:` line that
 // is the event's Zoom or Teams link, platformOf: how to join, with its pwd= token, is no page about the event). eventLd's
-// sameAs, and eventLeaf's "a page elsewhere" (and since round 37 an event page's "Official page": eleventy/event-page-model.js).
+// sameAs, and since round 37 an event page's "Official page" (eleventy/event-page-model.js).
 export function ownPageOf(ev, root) {
   const link = ev && ev.linkExternal ? String(ev.link || "") : "";
   try {
@@ -1514,12 +1572,11 @@ export function ownPageOf(ev, root) {
 
 /** The address of an event's own page on this site in a language: "/events/<its card's anchor>/"
  *  ("/es/events/<anchor>/") — the address its card's Share button sends. Since round 37 a full page for every event
- *  but a committee meeting (eleventy/event-pages.js eventPagePlan: src/pages/event-share-leaf.njk while it is to come,
- *  event-share-date.njk for a series' date, an outside calendar's event or one that is over; a cancelled event's
- *  notice, event-share-cancelled.njk, while its day is to come). Until round 37 only a leaf (eventLeaf, since round
- *  35) had a page there; every other event a small page that sent people on to its card (src/pages/
- *  event-share.11ty.js, gone). Where a link to an event goes is eventPageHref's answer (a committee meeting: its
- *  section of /meetings/; a cancelled event that is over: /events/). */
+ *  but a committee meeting (eleventy/event-pages.js eventPagePlan: src/pages/event-share-leaf.njk; a cancelled event's
+ *  notice, event-share-cancelled.njk, while its day is to come), since round 43 every one of them indexable and in the
+ *  sitemap. Until round 37 only a leaf (eventLeaf, since round 35) had a page there; every other event a small page
+ *  that sent people on to its card (src/pages/event-share.11ty.js, gone). Where a link to an event goes is
+ *  eventPageHref's answer (a committee meeting: its section of /meetings/; a cancelled event that is over: /events/). */
 export function eventPagePath(ev, lang) {
   return `${lang && lang !== "en" ? "/" + lang : ""}/events/${ev.anchor}/`;
 }
@@ -1530,31 +1587,22 @@ export const EVENT_PAGE_ANCHOR = /^[a-z0-9][a-z0-9-]*$/;
 /**
  * Since round 35: does an event's own page on this site carry its Event — is it a LEAF? Google's event results take
  * only such pages: "Each event MUST have a unique URL (a leaf page) and markup on that URL" and "The event experience
- * on Google only supports pages that focus on a single event" (its Event rules, 2026-11-19), never a noindex page;
- * and a short page about one event is a far better thing for an AI answer to quote than the whole Events page. Only
- * the events nobody else gives such a page, that search engines may list — an event:
- *   - still to come, not a committee meeting (its page is /meetings/);
- *   - held at a place with a real address in EVERY language of the site (heldAt — the events eventLd gives an Event,
- *     in both languages, so each page has its twin): never online only, never a place "to be announced";
- *   - not a date of a monthly series (config/site.yml `recurring_events:` — ev.recurring —, nor a date the host
- *     moved, ev.seriesOf): the CityWide booth's dates are many near-copies of one event, its card says it all;
- *   - not from Grapevine's or La Viña's own calendar (ev.group "calendar" without ev.host): theirs to describe, on
- *     their own pages;
- *   - with no page of its own elsewhere (ownPageOf: the Area's assemblies' neta65.org pages, which search engines
- *     should find — eventLd names it as sameAs);
- *   - with an anchor fit for an address.
- * One answer everywhere: /events/' structured data (the Event's url: its page — else its card there), the events'
- * page plan (eleventy/event-pages.js eventPageTier: a leaf's page is tier "leaf", the only one with its Event's
- * markup) and so the pages themselves (src/pages/event-share-leaf.njk) and the sitemap. Since round 37 every other
- * event has a full page too (tier "page", indexable without Event markup, or "date", noindex), so "leaf" no longer
- * means "has a page": it means "its page carries its Event". Once the event is over, the next build writes its page
- * with event-share-date.njk (noindex), and it leaves the sitemap (until round 37 its address went back to a small
- * share page, src/pages/event-share.11ty.js, gone). langs: the site's languages.
+ * on Google only supports pages that focus on a single event" (its Event rules, 2026-11-19); and a short page about one
+ * event is a far better thing for an AI answer to quote than the whole Events page. An event:
+ *   - still to come, not a committee meeting (its page is /meetings/), with an anchor fit for an address;
+ *   - held at a place with a real street address in EVERY language of the site (heldAt — so each page has its twin's
+ *     Event too): never online only ("Virtual experiences that have no real-world component aren't supported": the
+ *     Grapevine Meeting, La Viña's workshop), never a place "to be announced" or a city alone.
+ * Since round 43 that is the whole rule: a date of a monthly series (the CityWide booth's Saturdays, each on its own
+ * page), an event with a page of its own elsewhere (the Area's assemblies' neta65.org pages — named as sameAs) and one
+ * from the magazines' own calendars are leaves too when they are held at such a place. Until then they had no Event on
+ * their page, and /events/ told search engines about them in a list — which Google does not read as events.
+ * One answer everywhere: the events' page plan (eleventy/event-pages.js eventPageTier: a leaf's page is tier "leaf", the
+ * only one with its Event's markup) and so the pages themselves (src/pages/event-share-leaf.njk). Once the event is
+ * over, the next build writes its page without it ("This event is over"). langs: the site's languages.
  */
 export function eventLeaf(ev, site, langs = ["en", "es"]) {
-  if (!ev || ev.past || ev.committee || ev.recurring || ev.seriesOf || !EVENT_PAGE_ANCHOR.test(ev.anchor || "")) return false;
-  if (ev.group === "calendar" && !ev.host) return false;
-  if (ownPageOf(ev, siteUrl("/", site || {}))) return false;
+  if (!ev || ev.past || ev.committee || !EVENT_PAGE_ANCHOR.test(ev.anchor || "")) return false;
   const ls = Array.isArray(langs) && langs.length ? langs : ["en", "es"];
   return ls.every((l) => !!heldAt(ev, eventLocation(ev.item, l).location));
 }
@@ -1615,8 +1663,8 @@ export function eventPageHref(x, lang = "en", opt = {}) {
  *   title        its title and its rule, "GV/LV booth at CityWide Dallas — Every second Saturday of the month"
  *                (evkind.series_title): no date in it, so the page's title stays the same month after month. Never
  *                " · " in it (base.njk puts the tail after one);
- *   titleTail    eventsTitleTail: "Events — NETA 65" ("Eventos — NETA 65"), shorter when the title names NETA 65 or
- *                is long;
+ *   titleTail    eventsTitleTail: "AA events — NETA 65" ("Eventos de AA — NETA 65"), shorter when the title names NETA
+ *                65 or is long;
  *   description  its rule with its time ("Every second Saturday of the month · 5:30 – 7:30 PM Central time"), where
  *                (the next date's place in brief, "Lovers Lane United Methodist Church, Dallas", or "Online on Google
  *                Meet" — the platform's name only), its next date (nextText, since round 37's fixer) and its summary
@@ -1624,7 +1672,7 @@ export function eventPageHref(x, lang = "en", opt = {}) {
  *                (withoutJoinValues), one plain line of at most EVENT_PAGE_DESC_MAX characters;
  *   nextText     its next date as a sentence, "Next: Thursday, January 28, 2027." (seriesNextText; "" none) — /llms.txt
  *                adds it even when the description had to be cut;
- *   ogImage      the next date's flyer (eventSharePicture), else null (the committee's card).
+ *   ogImage      the next date's flyer (eventSharePicture: never an online meeting's), else null (the committee's card).
  * hub: a plan's hub ({ series }: its next date may be one the host moved, ev.seriesOf) or seriesNext's answer itself.
  */
 export function seriesPageMeta(hub, site, lang = "en") {
@@ -1632,7 +1680,8 @@ export function seriesPageMeta(hub, site, lang = "en") {
   const next = s.next || {};
   const line = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
   const title = line(s.title || next.title);
-  const place = next.locationTba ? "" : next.location ? placeInBrief(next)
+  // (placeWords: never a place that only says how to join — a date the host moved is its calendar's own listing)
+  const place = next.locationTba ? "" : placeWords(next) ? placeInBrief(next)
     : next.isOnline ? (next.platform ? t("committee.events.online_on", lang, { platform: next.platform }) : t("committee.events.online", lang)) : "";
   const summary = withoutJoinValues(s.summary ?? next.summary, [s.join?.id, s.join?.url, next.meetingId, next.online]);
   const nextText = seriesNextText(next, lang);
@@ -1670,7 +1719,8 @@ const NO_EVENTS = [];
  * next (its first date, or null), rule ("Every third Wednesday of the month · 7:00 – 8:00 PM Central time": the
  * settings' own line, with its zone), platform ("Google Meet"), head: { title ("<its title> — Every third Wednesday of
  * the month", as a series' page's), titleTail, description (its rule, where, its next date and what the page holds:
- * at most EVENT_PAGE_DESC_MAX characters, never how to join), nextText, ogImage (the next date's flyer) } } — with no
+ * at most EVENT_PAGE_DESC_MAX characters, never how to join), nextText, ogImage (the next date's flyer — eventSharePicture:
+ * none for the meeting held online, whose flyer prints how to join) } } — with no
  * date to come (no meeting: in the settings, COMMITTEE_EMPTY) dates is [] and head null: the template writes no page.
  * `now`: the build's moment (site.built).
  */
@@ -1725,19 +1775,28 @@ function seriesNextText(next, lang) {
   return t("evkind.series_next", lang, { next: lang === "es" ? day.charAt(0).toLowerCase() + day.slice(1) : day });
 }
 
-/** The tail of an event page's or a series page's <title>, after base.njk's " · " (since round 37's fixer):
- *  "Events — NETA 65" ("Eventos — NETA 65"); "Events" alone when the title already names NETA 65 ("NETA 65 Spring
- *  Assembly 2027, March 19 – 21 · Events"), and "NETA 65" alone after a long title (over TITLE_LONG characters: a
- *  search result shows about 60) — never the same words twice, the useful part first. */
+/** The tail of an event page's or a series' page's <title>, after base.njk's " · " (since round 37's fixer; since round
+ *  43 it says AA — "Grapevine" is also a city here and "La Viña" a vineyard: nothing else in most titles says what kind
+ *  of event it is): "AA events — NETA 65" ("Eventos de AA — NETA 65"); "AA events" alone when the title already names
+ *  NETA 65 ("NETA 65 Spring Assembly 2027, March 19 – 21 · AA events") or is long (over TITLE_LONG characters: a search
+ *  result shows about 60); "Events" for "AA events" when the title itself says AA ("… A.A. Gathering") — never the same
+ *  words twice, the useful part first. */
 const TITLE_LONG = 60;
 export function eventsTitleTail(title, lang = "en") {
-  const events = t("nav.events", lang);
-  if (/\bNETA\s*65\b/i.test(String(title ?? ""))) return events;
-  return String(title ?? "").length > TITLE_LONG ? "NETA 65" : `${events} — NETA 65`;
+  const s = String(title ?? "");
+  const events = t(/(?<![\p{L}\p{N}])A\.?A(?![\p{L}\p{N}])/u.test(s) ? "nav.events" : "evpage.title_tail", lang);
+  return /\bNETA\s*65\b/i.test(s) || s.length > TITLE_LONG ? events : `${events} — NETA 65`;
+}
+
+// An event's title in the browser tab, in search results and on its share card (since round 43): its page's title ("La
+// Viña Workshop — Fort Worth, December 12, 2026"), and when that is long the month in short ("…, Dec 12, 2026") — its
+// day is what tells two dates apart, and a search result would cut it off. `say`: the title around a day.
+function tabName(pageTitle, ev, lang, say) {
+  return pageTitle.length > TITLE_LONG ? say(eventDay(ev, lang, "short")) : pageTitle;
 }
 
 // A page's description cut to EVENT_PAGE_DESC_MAX characters at a word, with its "…" (eventPageMeta's cut).
-function clipDescription(text, max = EVENT_PAGE_DESC_MAX) {
+export function clipDescription(text, max = EVENT_PAGE_DESC_MAX) {
   return text.length > max ? text.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[\s,;:·—–-]+$/, "") + "…" : text;
 }
 
@@ -1819,18 +1878,24 @@ export function heldInSpanish(ev) {
 
 /**
  * What an event's own page (every tier since round 37 — eleventy/event-pages.js eventPageHead: src/pages/
- * event-share-leaf.njk, event-share-date.njk) gives its layout → { title, titleTail, description, ogImage }:
+ * event-share-leaf.njk) gives its layout → { title, headTitle, titleTail, description, ogImage }:
  *   title        its title and its day(s), "GSR/DCM Orientation 2027 — Central, January 17" (committee.events.
  *                page_title; the year once — eventDay leaves it out when the title gives it): the day is what a
  *                search result needs, and it keeps two events of one name apart (the [seo] check: no two pages of a
- *                language share a <title>). Never " · " in it: base.njk puts the tail after one;
- *   titleTail    eventsTitleTail: "Events — NETA 65" ("Eventos — NETA 65"), "Events" alone when the title names
- *                NETA 65, "NETA 65" alone after a long title;
- *   description  its day and time, its place in brief (the venue and its city, "Grupo Cinco, Garland": placeInBrief —
- *                the page shows the whole address) and its summary, one plain line cut at a word, at most 160
- *                characters with its "…" (what Google and Bing show whole: every page's description keeps to it,
- *                README → Search engines) — without the summary's sentences that say how to join online
- *                (plainLine: the page shows them to people; a search result's snippet is a machine's copy);
+ *                language share a <title>). Since round 43 the page's h1 too. Never " · " in it: base.njk puts the tail
+ *                after one;
+ *   headTitle    the same for the browser tab, the search results and the share card (base.njk headTitle), with the
+ *                month in short when the title is long (since round 43: tabName);
+ *   titleTail    eventsTitleTail: "AA events — NETA 65" ("Eventos de AA — NETA 65"), "AA events" alone when the title
+ *                names NETA 65 or is long;
+ *   description  its day and time, where (its place in brief — the venue and its city, "Grupo Cinco, Garland":
+ *                placeInBrief, the page shows the whole address —; since round 43 an online event's "Online on Google
+ *                Meet": the platform's name only) and its summary, one plain line cut at a word, at most 160 characters
+ *                with its "…" (what Google and Bing show whole: every page's description keeps to it, README → Search
+ *                engines) — without the summary's sentences that say how to join online (plainLine: the page shows
+ *                them to people; a search result's snippet is a machine's copy). Since round 43 an event with no
+ *                summary (one from the magazines' own calendars, a dated flyer) says its name and whose calendar it is
+ *                from in its place: a day and a city alone tell a search result nothing (committee.events.page_desc…);
  *   ogImage      its flyer, the link previews' picture ({ src, alt }: eventSharePicture, when it is a picture the
  *                previews show), else null — the committee's card (base.njk).
  */
@@ -1840,12 +1905,22 @@ export function eventPageMeta(ev, site, lang = "en") {
   const line = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
   const title = line(ev.title);
   const when = line(ev.multiDay ? ev.rangeLabel : ev.shareWhen);
-  const text = [[when, ev.locationTba ? "" : placeInBrief(ev)].filter(Boolean).join(" · "), plainLine(ev.summary, 1000)]
+  const words = placeWords(ev);
+  const where = words ? placeInBrief(ev) : ev.isOnline && !ev.locationTba
+    ? (ev.platform ? t("committee.events.online_on", lang, { platform: line(ev.platform) }) : t("committee.events.online", lang)) : "";
+  // (no summary: whose calendar it is from — the magazines' own for theirs, else the committee's)
+  const outside = ev.group === "calendar" && !ev.host;
+  const bare = () => t(!outside ? "committee.events.page_desc_ours" : ev.category === "gv-calendar" ? "committee.events.page_desc_gv"
+    : "committee.events.page_desc_lv", lang, { title, committee: line((lang !== "en" && site?.[`committee_${lang}`]) || site?.committee) });
+  const text = [[when, where].filter(Boolean).join(" · "), plainLine(ev.summary, 1000) || plainLine(bare(), 1000)]
     .filter(Boolean).join(" — ");
   const picture = shareImage(eventSharePicture(ev), site || {});
-  const pageTitle = t("committee.events.page_title", lang, { title, date: day });
+  const named = (date) => t("committee.events.page_title", lang, { title, date });
+  const pageTitle = named(day);
+  const headTitle = tabName(pageTitle, ev, lang, named);
   return {
     title: pageTitle,
+    headTitle,
     titleTail: eventsTitleTail(pageTitle, lang),
     description: pageDescription(text),
     ogImage: picture ? { src: picture.url, alt: t("committee.events.flyer_alt", lang, { title }) } : null,
@@ -1869,15 +1944,18 @@ function placeInBrief(ev) {
 // cancelledPageMeta).
 // (since round 37's fixer) without its year when the title already gives it and the event is held within that year —
 // "Winter ACM 2027, February 21", "NETA 65 Spring Assembly 2027, March 19 – 21": the year once is enough.
-function eventDay(ev, lang) {
+// `month`: "short" for a long title's tab ("Jan 17, 2027": tabName).
+function eventDay(ev, lang, month = "long") {
   const allDay = !!ev.allDay;
   const year = String(ev.startYmd || "").slice(0, 4);
   const sameYear = /^\d{4}$/.test(year) && String(ev.endYmd || ev.startYmd || "").slice(0, 4) === year;
   const named = sameYear && new RegExp(String.raw`(?<!\d)${year}(?!\d)`).test(String(ev.title ?? ""));
-  const D = { month: "long", day: "numeric", ...(named ? {} : { year: "numeric" }), ...(allDay ? { timeZone: "UTC" } : {}) };
+  const D = { month, day: "numeric", ...(named ? {} : { year: "numeric" }), ...(allDay ? { timeZone: "UTC" } : {}) };
   const a = allDay ? new Date(ev.startYmd + "T12:00:00Z") : new Date(ev.startMs);
   const b = allDay ? new Date(ev.endYmd + "T12:00:00Z") : new Date(ev.endMs - 1);
-  return ev.multiDay ? fmtRange(a, b, lang, D) : fmt(a, lang, D);
+  const day = ev.multiDay ? fmtRange(a, b, lang, D) : fmt(a, lang, D);
+  // (a short month in Spanish takes no "de": "12 dic 2026", "29–31 ene 2027" — Intl writes one in a range)
+  return lang === "es" && month === "short" ? day.replace(/ de /g, " ") : day;
 }
 
 // A page's description as one line cut at a word: at most EVENT_PAGE_DESC_MAX characters with its "…".
@@ -1912,21 +1990,22 @@ function dayRange(ev, lang) {
 /**
  * Since round 37: what the notice page of a CANCELLED event (content/events `cancelled: true` — db.events.cancelled;
  * src/pages/event-share-cancelled.njk, at the address its page had, eventPagePath, while its day is still to come)
- * gives its layout, and its words → { title, titleTail, description, ogImage, h1, was, when, place }:
+ * gives its layout, and its words → { title, headTitle, titleTail, description, ogImage, was, when, place }:
  *   title        "Cancelled: <its title>, <its day(s)>" (evcancel.page_title — the day as eventPageMeta writes it:
- *                every page's <title> its own);
- *   titleTail    eventsTitleTail, as eventPageMeta's ("Events — NETA 65", "Eventos — NETA 65" …);
+ *                every page's <title> its own). Since round 43 the notice's h1 too, as on an event's page: two cancelled
+ *                dates of one series had one h1;
+ *   headTitle    the same for the tab, the search results and the share card (tabName, as eventPageMeta's);
+ *   titleTail    eventsTitleTail, as eventPageMeta's ("AA events — NETA 65", "Eventos de AA — NETA 65" …);
  *   description  "Cancelled. It was planned for <its day and time> · <its place in brief>." (evcancel.desc; over
  *                several days "… planned from <first day> to <last day> · …", evcancel.desc_range; an online event:
  *                "Online on Zoom"; a place to be announced: its day alone), at most 160 characters with its "…" —
  *                never how to join;
  *   ogImage      null: the committee's card (base.njk) — never the flyer of an event that will not take place;
- *   h1           "Cancelled: <its title>" (evcancel.h1);
  *   was          the sentence that says when and where it was to be held: "It was planned for Saturday, November 28,
- *                2026, 7:00 – 9:00 PM CST at <its place, as its card writes it>." (evcancel.was; online:
- *                evcancel.was_online; no place known: evcancel.was_date) — over several days "It was planned from
- *                Friday, March 19 to Sunday, March 21, 2027 at …" (evcancel.was_range, was_range_online,
- *                was_range_date: dayRange — never the cards' short "Fri, Mar 19 – Sun, Mar 21", and in Spanish "del …
+ *                2026, 7:00 – 9:00 PM CST at <its place, as its card writes it>." (evcancel.was; a city alone, "in El
+ *                Paso, Texas": was_city, cityAlone; online: was_online; no place known: was_date) — over several days
+ *                "It was planned from Friday, March 19 to Sunday, March 21, 2027 at …" (evcancel.was_range,
+ *                was_range_city, was_range_online, was_range_date: dayRange — never the cards' short "Fri, Mar 19 – Sun, Mar 21", and in Spanish "del …
  *                al …", never "para el" before a range);
  *   when         its day and time in words, as that sentence writes them (an all-day event: its day; one over several
  *                days: "<first day> – <last day>") — in Spanish with its first letter small ("Estaba previsto para el
@@ -1941,35 +2020,38 @@ export function cancelledPageMeta(ev, site, lang = "en") {
   const when = range ? line(`${range.from} – ${range.to}`) : lang === "es" ? phrase.charAt(0).toLowerCase() + phrase.slice(1) : phrase;
   const v = range ? { from: line(range.from), to: line(range.to) } : { when };
   const K = range
-    ? { place: "evcancel.was_range", online: "evcancel.was_range_online", date: "evcancel.was_range_date", desc: "evcancel.desc_range" }
-    : { place: "evcancel.was", online: "evcancel.was_online", date: "evcancel.was_date", desc: "evcancel.desc" };
-  const place = ev.locationTba ? "" : line(ev.location);
+    ? { place: "evcancel.was_range", city: "evcancel.was_range_city", online: "evcancel.was_range_online", date: "evcancel.was_range_date", desc: "evcancel.desc_range" }
+    : { place: "evcancel.was", city: "evcancel.was_city", online: "evcancel.was_online", date: "evcancel.was_date", desc: "evcancel.desc" };
+  const place = placeWords(ev);
   const online = ev.isOnline ? line(ev.platform ? t("committee.events.online_on", lang, { platform: ev.platform }) : t("committee.events.online", lang)) : "";
   const brief = place ? placeInBrief(ev) : online;
-  const was = place ? t(K.place, lang, { ...v, place }) : online ? t(K.online, lang, v) : t(K.date, lang, v);
-  const pageTitle = t("evcancel.page_title", lang, { title, date: eventDay(ev, lang) });
+  const was = place ? t(cityAlone(place, ev.item?.extra) ? K.city : K.place, lang, { ...v, place }) : online ? t(K.online, lang, v) : t(K.date, lang, v);
+  const named = (date) => t("evcancel.page_title", lang, { title, date });
+  const pageTitle = named(eventDay(ev, lang));
+  const headTitle = tabName(pageTitle, ev, lang, named);
   return {
     title: pageTitle,
+    headTitle,
     titleTail: eventsTitleTail(pageTitle, lang),
     description: pageDescription(brief ? t(K.desc, lang, { ...v, place: brief }) : `${t("evcancel.ics_prefix", lang)}. ${t(K.date, lang, v)}`),
     ogImage: null,
-    h1: t("evcancel.h1", lang, { title }),
     was, when, place,
   };
 }
 
 /**
- * The schema.org Events of /events/ (events.njk: `upcoming | cmEventLd(site, lang, pageAbs)` → its @graph) and of an
- * event's own page when it is a leaf (event-share-leaf.njk: `ev | cmEventPageLd(site, lang, pageAbs)`, its one
- * Event; a cancelled event's notice too, event-share-cancelled.njk): the events still to come that have a place (not
- * one "to be announced"), a monthly series by its next date only, at most `max`. Each one says:
+ * The schema.org Event of an event's own page (event-share-leaf.njk: `ev | cmEventPageLd(site, lang, pageAbs)`, its
+ * one Event; a cancelled event's notice too, event-share-cancelled.njk) — of a list of events, those still to come that
+ * have a place (not one "to be announced"), at most `max`. Each one says:
+ *   - @id — its page's address and "#event" (since round 43): the page's WebPage node names it as its mainEntity
+ *     (base.njk ldEvent), and mainEntityOfPage names that node — one thing, whichever block a reader takes first;
  *   - name, startDate / endDate (since round 35 the time in the site's zone with its offset, "2027-01-17T13:00:00-06:00"
  *     — localIso: the time the page shows, never a UTC time whose date is the next day's for an evening event —; an
  *     all-day event its days, "2027-03-19"; ev.startIso, the UTC time, stays for the calendar files, the pages' data
  *     and their scripts), eventStatus (EventScheduled; since round 37 EventCancelled for a cancelled event — its
- *     notice page's, event-share-cancelled.njk: such an event is never on /events/ — which keeps every other value
- *     but `image`), url — the event's own page when it has one (since round 35: eventLeaf,
- *     "/events/<anchor>/"; `opt.url` gives it for that page itself), else its card on this page (pageAbs#anchor);
+ *     notice page's, event-share-cancelled.njk — which keeps every other value but `image`), url — the event's own
+ *     page ("/events/<anchor>/"; `opt.url` gives it for that page itself), else — an anchor not fit for an address —
+ *     its card (pageAbs#anchor);
  *   - eventAttendanceMode Offline, or Mixed for a hybrid event; location — its Place with a PostalAddress
  *     (eventPlace);
  *   - description — its summary as one plain line (≤ 300 characters); none for an event from Grapevine's or La
@@ -1991,8 +2073,7 @@ export function cancelledPageMeta(ev, site, lang = "en") {
  *   - isAccessibleForFree only for the committee's own events (coming to one costs nothing; of the others' we do not
  *     know); inLanguage "es" only for an event held in Spanish (La Viña's own, a content/events file tagged
  *     la-vina, one from La Viña's calendar) — never the page's language.
- * opt: { url — the address every Event's url gets (an event's own page gives its own address), langs — the site's
- * languages for eventLeaf }.
+ * opt: { url — the address every Event's url gets (an event's own page gives its own address) }.
  */
 export function eventLd(events, site, lang = "en", pageAbs = "", max = 30, opt = {}) {
   const s = site || {};
@@ -2002,8 +2083,7 @@ export function eventLd(events, site, lang = "en", pageAbs = "", max = 30, opt =
   const tz = validZone(s.timezone);
   // (the committee's Organization once: the image and isAccessibleForFree below ask "organizer === committee")
   const committee = committeeOrg(s);
-  // ?v=3: the card shows the site's address (grapevine.neta65.org since round 35) — a new ?v when it changes (base.njk)
-  const card = siteUrl(lang === "es" ? "/assets/img/og-default-es.png?v=3" : "/assets/img/og-default.png?v=3", s);
+  const card = shareCard(s, lang).url;
   const out = [];
   for (const ev of events || []) {
     if (out.length >= max) break;
@@ -2020,8 +2100,11 @@ export function eventLd(events, site, lang = "en", pageAbs = "", max = 30, opt =
     const picture = shareImage(eventSharePicture(ev), s);
     // (a timed event: the site's wall time with its offset; an unreadable one — never — its UTC time as before)
     const when = (ms, iso) => (ev.allDay ? iso : localIso(ms, tz) || iso);
+    // (an anchor not fit for an address, an id written by hand: it has no page)
+    const own = o.url || (EVENT_PAGE_ANCHOR.test(ev.anchor || "") ? siteUrl(eventPagePath(ev, lang), s) : "");
     out.push(compact({
       "@type": "Event",
+      "@id": own ? own + "#event" : "",
       name: ev.title,
       // (since round 37 never its own meeting ID, code or link either, not even bare: withoutJoinValues)
       description: outside ? "" : plainLine(withoutJoinValues(ev.summary, [ev.meetingId, ev.online])),
@@ -2040,7 +2123,8 @@ export function eventLd(events, site, lang = "en", pageAbs = "", max = 30, opt =
       isAccessibleForFree: organizer === committee ? true : null,
       inLanguage: spanish ? "es" : "",
       sameAs: ownPageOf(ev, root),
-      url: o.url || (eventLeaf(ev, s, o.langs) ? siteUrl(eventPagePath(ev, lang), s) : page + "#" + ev.anchor),
+      url: own || page + "#" + ev.anchor,
+      mainEntityOfPage: own ? { "@id": own + "#webpage" } : "",
     }));
   }
   return out;
@@ -3695,8 +3779,6 @@ export default function (eleventyConfig, helpers) {
   if (helpers) H = { ...H, ...helpers };
 
   eleventyConfig.addFilter("cmEvents", (items, site, lang) => normalizeEvents(EMPTY ? [] : items, site, lang));
-  // {{ upcoming | cmEventLd(site, lang, pageAbs) }}: /events/'s structured data — the schema.org Events (eventLd)
-  eleventyConfig.addFilter("cmEventLd", (events, site, lang, pageAbs) => eventLd(events, site, lang, pageAbs));
   // {{ ev | cmEventPageLd(site, lang, pageAbs) }} (since round 35): a leaf's own page's structured data
   // (src/_includes/partials/event-page.njk, only when the plan gives the page `ld`; since round 37 also a cancelled
   // event's notice, event-share-cancelled.njk) — its ONE Event (eventLd), its url the page itself, with its
@@ -3741,9 +3823,9 @@ export default function (eleventyConfig, helpers) {
   // A weekly open meeting's flyer: {% set wf = w | cmWeeklyFlyer(site, db.drive.items) %} → { view, preview, thumb }
   // or null (weeklyFlyer) — for ui.flyerThumb / ui.flyerButton, as an event's ev.flyer
   eleventyConfig.addFilter("cmWeeklyFlyer", (w, site, items) => weeklyFlyer(w, site, EMPTY ? [] : items));
-  // An event's title without the spaces a calendar left inside its brackets (tidyBrackets) — where a page takes
-  // an event's title straight from the data (the Tracker's list of events)
-  eleventyConfig.addFilter("cmTidyTitle", (s) => tidyBrackets(s));
+  // An event's title as /events/ shows it (tidyBrackets) — where a page takes an event's title straight from the data
+  // (the Tracker's list of events): {{ title | cmTidyTitle(lang) }}
+  eleventyConfig.addFilter("cmTidyTitle", (s, lang) => tidyBrackets(s, lang));
   // A weekly open meeting's "Add to calendar": {% set wc = w | cmWeeklyCal(site, lang) %} → { gcal, ics } (weeklyCalendar)
   eleventyConfig.addFilter("cmWeeklyCal", (w, site, lang) => weeklyCalendar(w, site, lang));
   // "7:00 – 8:00 PM CDT" from two instants (an end after midnight: "7:00 PM – 1:00 AM CST") — clockRange
@@ -3941,10 +4023,9 @@ export default function (eleventyConfig, helpers) {
   // accepted and not read: the bar holds the same words and links on every build).
   // Its tabs: Meetings (the top link), then the menu's Committee entries in the menu's order (src/_data/nav.js):
   // Events, Documents (round 41: the Library and the Portfolio in one page), Photos, Bulletin, Games (round 40: the hub
-  // /games/, src/pages/games.njk), Tracker. The bar is
-  // on those seven pages only, in both languages: a game's own page (Bingo and every game under /games/) has none —
-  // it is a tool whose builder starts under its hero, the menu marks Committee › Games there (pageKey "games"),
-  // search engines read Home › Games › <game>, and its tab would mark a page it does not link (aria-current="page").
+  // /games/, src/pages/games.njk), Tracker. The bar alone is on those seven pages, in both languages; a game's own
+  // page (Bingo and every game under /games/) has it too since round 43 (owner: "to jump back to any other page from
+  // committee pages"), with the games' bar under it: {% gamesNav %} below.
   // No counts on the tabs since the UX review of November 2026: "Photos 1160", "Events 17" were noise beside the
   // tab's own name, and counting them — photoAlbums() and documentTabs() over every Drive item, on each of the
   // pages that show the bar — took about 2.5 s of every build. The bar now depends only on the language and the
@@ -3952,10 +4033,12 @@ export default function (eleventyConfig, helpers) {
   // emptied before each build: an `npm start` rebuild after a change of the words gets the new ones).
   const navCache = new Map();
   eleventyConfig.on("eleventy.before", () => navCache.clear());
-  eleventyConfig.addShortcode("committeeNav", function (lang, current) {
-    const L = lang || "en";
-    const key = L + " " + (current || "");
-    if (navCache.has(key)) return navCache.get(key);
+  /** One tab of the bars. on: "page" (the page you are on: its tab says aria-current="page"), "section" (the page you
+   *  are on is under it: the tab stays a link and says aria-current="true" — a game's page is under Games), "" (neither). */
+  const navTab = (href, ic, words, on) =>
+    `<a href="${href}" class="cm-subnav-link${on === "page" ? " is-current" : on ? " is-section" : ""}"${on === "page" ? ' aria-current="page"' : on ? ' aria-current="true"' : ""}>${icon(ic, "size-4")}<span>${esc(words)}</span></a>`;
+  /** The committee tabs, the current one's key marked `on`. */
+  const committeeTabs = (L, current, on) => {
     const pages = [
       { key: "meetings", url: "/meetings/", icon: "calendar-clock" },
       { key: "events", url: "/events/", icon: "calendar-days" },
@@ -3966,17 +4049,39 @@ export default function (eleventyConfig, helpers) {
       { key: "games", url: "/games/", icon: "dices" },
       { key: "tracker", url: "/tracker/", icon: "receipt" },
     ];
-    const links = pages.map((p) => {
-      const on = p.key === current;
-      return `<a href="${localPath(p.url, L)}" class="cm-subnav-link${on ? " is-current" : ""}"${on ? ' aria-current="page"' : ""}>${icon(p.icon, "size-4")}<span>${esc(t("committee.subnav." + p.key, L))}</span></a>`;
-    });
+    return pages.map((p) => navTab(localPath(p.url, L), p.icon, t("committee.subnav." + p.key, L), p.key === current ? on : "")).join("");
+  };
+  eleventyConfig.addShortcode("committeeNav", function (lang, current) {
+    const L = lang || "en";
+    const key = L + " " + (current || "");
+    if (navCache.has(key)) return navCache.get(key);
     // page-overlap (main.css): the pill bar tucks into the hero's faded bottom edge — the
     // shared "page start" for pages whose first block overlaps the hero. The bar (.cm-subnav) keeps
     // its frame; its inside scrolls sideways on a phone, with a fade on the side that has more
     // tabs (app.js, on every page — the Games hub loads no committee.js — marks it .is-overflow / .at-start /
     // .at-end, and brings the current tab to the middle of the bar, with its neighbours in view on both sides).
     // On paper the whole bar is left out (.cm-subnav-bar: committee.css, which main.css imports for every page).
-    const html = `<nav class="cm-subnav-bar container-page page-overlap" aria-label="${esc(t("committee.subnav.aria", L))}"><div class="cm-subnav"><div class="cm-subnav-scroll">${links.join("")}</div></div></nav>`;
+    const html = `<nav class="cm-subnav-bar container-page page-overlap" aria-label="${esc(t("committee.subnav.aria", L))}"><div class="cm-subnav"><div class="cm-subnav-scroll">${committeeTabs(L, current, "page")}</div></div></nav>`;
+    navCache.set(key, html);
+    return html;
+  });
+
+  // The two bars of a game's own page (round 43): {% gamesNav lang, "word-search", games.shown %} right after its hero,
+  // on the six games' pages in both languages — the committee bar above (Games marked as the section you are in: a
+  // game's page is under /games/, so the tab is still a way back to it) and, in the same frame, the games' bar: "All
+  // games" (the hub), then every game the hub shows (games.shown, src/_data/games.js, in the hub's order), each by its
+  // short name — games.list.<key>.name, or its `tab` words when that is too long for a tab —, the page's own with
+  // aria-current="page". Two <nav>s, each with its own name; one component to look at (committee.css .cm-subnav.is-two):
+  // each row scrolls sideways on its own where it does not fit, with the same fades, and app.js (centerSubnav) brings
+  // each one's current tab into view. The hub /games/ keeps the committee bar alone (its cards are the games). Not on
+  // paper (.cm-subnav-bar), and not in a game's presentation view or full screen (they cover the page).
+  eleventyConfig.addShortcode("gamesNav", function (lang, slug, shown) {
+    const L = lang || "en";
+    const key = L + " games " + slug;
+    if (navCache.has(key)) return navCache.get(key);
+    const games = (Array.isArray(shown) ? shown : []).map((g) => navTab(localPath(g.url, L), g.icon, t(g.tab || "games.list." + g.key + ".name", L), g.slug === slug ? "page" : ""));
+    const row = (cls, label, tabs) => `<nav class="cm-subnav-row${cls}" aria-label="${esc(label)}"><div class="cm-subnav-scroll">${tabs}</div></nav>`;
+    const html = `<div class="cm-subnav-bar container-page page-overlap"><div class="cm-subnav is-two">${row("", t("committee.subnav.aria", L), committeeTabs(L, "games", "section"))}${row(" is-games", t("games.subnav.aria", L), navTab(localPath("/games/", L), "dices", t("games.subnav.all", L), "") + games.join(""))}</div></div>`;
     navCache.set(key, html);
     return html;
   });

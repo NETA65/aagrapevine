@@ -242,7 +242,7 @@ pageStyles: ["/assets/css/library.css"]
   lang: lang,
   locale: "es-US" if lang == "es" else "en-US",
   index: "/search-index.json" | lurl(lang),
-  title: ("nav.search" | t(lang)) + " · " + (site | pick(lang, "title")) + " — NETA 65",
+  title: ("nav.search" | headTitleOf(lang)) | tabTitle(site, lang),
   kinds: {
     page: "search.kind_label.page" | t(lang), article: "kind.article" | t(lang), topic: "kind.topic" | t(lang),
     pdf: "kind.pdf" | t(lang), document: "kind.document" | t(lang), slides: "kind.slides" | t(lang), form: "kind.form" | t(lang),

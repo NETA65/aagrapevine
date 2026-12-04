@@ -22,9 +22,9 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
       5. listen & watch: the newest podcast episode (it plays here) beside "More episodes" (three, each a play
          button for the episode card's player), and under them the newest video as one compact strip;
       6. the next three events;
-      7. "More on this site": one row of links to the pages that were sections here before — the Bulletin,
-         Documents (the Library and the Portfolio in one page since round 41), Published writers, Instagram,
-         Photos — and Stay updated.
+      7. "More on this site": eight link tiles — the pages that were sections here before (the Bulletin,
+         Documents — the Library and the Portfolio in one page since round 41 —, Published writers, Photos,
+         Instagram), the committee's Presentations and Games (since round 43), and Stay updated.
     Every section reads synced data through `D` (= db | homeData) and is left out when it has no data — Home
     never shows an empty section. Each opens with ui.sectionHead (eyebrow form, its tone colour, the "all" link
     on the right). Headings: the hero's <h1>, then one <h2> per section, in page order (the meeting cards' titles
@@ -428,7 +428,7 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
     <div class="home-mag-more mt-6 grid grid-cols-1 gap-4{{ ' lg:grid-cols-2' if hBotm.length }}">
       {% if hBotm.length %}
       <a class="shop-teaser card card-link group flex h-full items-center gap-4 p-4 no-underline" href="{{ shopHref }}#botm" data-shop-offer{% if hSoon %} data-ends="{{ hSoon.ends }}"{% endif %}>
-        <span class="shop-teaser-covers" aria-hidden="true">{% for b in hBotm %}{% if b.image %}<img src="{{ b.image | cmListThumb }}" alt="" width="389" height="600" loading="lazy" decoding="async">{% endif %}{% endfor %}</span>
+        <span class="shop-teaser-covers" aria-hidden="true">{% for b in hBotm %}{% if b.image %}<img src="{{ b.image | cmListThumb }}" alt="{{ 'shop.cover_alt' | t(L, { title: b.title }) }}" width="389" height="600" loading="lazy" decoding="async" onerror="this.alt=''">{% endif %}{% endfor %}</span>
         <span class="min-w-0 flex-1">
           <span class="eyebrow flex items-center gap-1.5 text-lv">{% icon "badge-percent", "size-4 shrink-0" %} {{ "shop.botm_title" | t(L) }}</span>
           <span class="mt-1 block font-display text-lg font-semibold leading-snug text-balance text-ink group-hover:text-lv">{% if hPct %}<span data-shop-live>{{ "home.botm_title" | t(L, { pct: hPct }) }}</span><span data-shop-ended hidden>{{ "shop.botm_title" | t(L) }}</span>{% else %}{{ "home.botm_title_plain" | t(L) }}{% endif %}</span>
@@ -699,7 +699,7 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
       {%- set href = e | evHref(L, D, site) -%}
       {#- its title as /events/ shows it (cmTidyTitle); etRaw, the title before that, says whether it is the original's -#}
       {%- set etRaw = e | tx("title", L) -%}
-      {%- set et = etRaw | cmTidyTitle -%}
+      {%- set et = etRaw | cmTidyTitle(L) -%}
       {#- the card hides itself once the event is over (GV.expire); the calendar card below is not an event -#}
       {%- set evEndAt = e | homeEventEnd -%}
       <li data-gv-expire-item{% if evEndAt %} data-gv-expire="{{ evEndAt }}"{% endif %}>
@@ -761,32 +761,42 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
 {% endif %}
 
 {#- =====================================================================
-    7. MORE ON THIS SITE — the pages that had sections of their own here until November 2026, one link each (the
+    7. MORE ON THIS SITE — one link tile each. Five of them had sections of their own here until November 2026 (the
        menus have them too): the committee's Bulletin, Documents (every official Grapevine, La Viña and AA document
        and the committee's own files — since round 41 ONE tile: the Library and the Portfolio became that one page,
-       /documents/), Published writers (the writers from our Area and Texas the magazines published), Instagram,
-       Photos — and Stay updated (the e-mail digest, the calendars, RSS, the app). Six tiles: two columns on a phone
-       (three rows; the names only: each page's line from 640px), three from 1024px (two even rows — four columns
-       left a row of two since the two tiles became one).
+       /documents/), Published writers (the writers from our Area and Texas the magazines published), Photos and
+       Instagram. Since round 43 two of the things the committee made sit right after Documents: Presentations — no
+       page of its own but a section of GVR / RLV 101 (orientation.njk #presentations: every ready-made deck, a card
+       each), which its link lands on, by the name that page's own buttons have for it — and Games (/games/: the hub).
+       Stay updated (the e-mail digest, the calendars, RSS, the app) stays the last one. Eight tiles: two columns on
+       a phone (four rows; the names only: each page's line from 640px), four from 1024px (two even rows) — fewer
+       where larger text leaves the longest name no room (home.css 8). One, two or four columns, never three: eight
+       fill each of them, so a tile more or less means looking at the columns again. (Without any deck file —
+       src/_data/presentations.js — GVR / RLV 101 has no #presentations: the tile is that page's own then, so there
+       are still eight.)
     ===================================================================== -#}
+{%- set hasDecks = presentations and presentations.decks and presentations.decks.length -%}
 {%- set moreLinks = [
   { url: "/bulletin/", icon: "megaphone", key: "nav.bulletin", desc: "nav.bulletin_desc" },
   { url: "/documents/", icon: "folder-open", key: "nav.documents", desc: "nav.documents_desc" },
+  { url: "/orientation/#presentations" if hasDecks else "/orientation/", icon: "presentation" if hasDecks else "sprout",
+    key: "orientation.nav_pres" if hasDecks else "nav.orientation", desc: "home.pres_sub" if hasDecks else "nav.orientation_desc" },
+  { url: "/games/", icon: "dices", key: "nav.games", desc: "nav.games_desc" },
   { url: "/published/", icon: "award", key: "nav.published", desc: "nav.published_desc" },
-  { url: "/instagram/", icon: "instagram", key: "nav.instagram", desc: "home.ig_sub" },
   { url: "/photos/", icon: "images", key: "nav.photos", desc: "nav.photos_desc" },
+  { url: "/instagram/", icon: "instagram", key: "nav.instagram", desc: "home.ig_sub" },
   { url: "/stay-updated/", icon: "bell-ring", key: "nav.stay_updated", desc: "stay.short_desc" }
 ] -%}
 <section class="section pt-0" aria-labelledby="more-title">
-  <div class="container-page">
+  <div class="container-page home-more-box">
     <h2 id="more-title" class="h-section">{{ "home.more_title" | t(L) }}</h2>
-    <ul class="home-more mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3" role="list">
+    <ul class="home-more mt-5" role="list">
       {% for m in moreLinks %}
       <li>
         <a href="{{ m.url | lurl(L) }}" class="home-more-link card card-link group flex h-full items-center gap-3 p-3 no-underline sm:items-start sm:p-4">
           <span class="home-more-icon grid size-10 shrink-0 place-items-center rounded-xl bg-gv-soft text-gv" aria-hidden="true">{% icon m.icon, "size-5" %}</span>
           <span class="min-w-0 flex-1">
-            <span class="block font-semibold leading-snug text-ink group-hover:text-gv">{{ m.key | t(L) }}</span>
+            <span class="home-more-name block font-semibold leading-snug text-ink group-hover:text-gv">{{ m.key | t(L) }}</span>
             <span class="mt-0.5 block text-sm leading-snug text-muted max-sm:hidden">{{ m.desc | t(L) }}</span>
           </span>
         </a>

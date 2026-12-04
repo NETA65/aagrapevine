@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <script>
   /* ================================================================
-     THE NEW SITE'S ADDRESS — change it here if the new site moves
-     (for example to a custom domain). Keep the slash at the end.
+     THE NEW SITE'S ADDRESS — change it here if the new site moves.
+     Keep the slash at the end. (Its own address, never one that only
+     forwards there: search engines want one step, not two.)
      ================================================================ */
-  var NEW_SITE = "https://neta65.github.io/aagrapevine/";
+  var NEW_SITE = "https://grapevine.neta65.org/";
 
   /* ----------------------------------------------------------------
      REDIRECT PAGE for the OLD site (https://neta65.github.io/Grapevine/)
@@ -16,8 +17,9 @@
           and upload THIS file as index.html — and a second copy named
           404.html (so old deep links redirect too).
        2. If the new site lives somewhere else, change NEW_SITE above AND
-          the same address in the 3 places further down marked
-          "NO-JAVASCRIPT FALLBACK" (Find & Replace in any editor does all).
+          the same address everywhere further down — the 3 places marked
+          "NO-JAVASCRIPT FALLBACK" and the link preview's three lines
+          (Find & Replace in any editor does all).
      What it does: old links like …/Grapevine/#events open the matching
      page of the new site (…/events/), in Spanish if the visitor had chosen
      Spanish on the old site. Anything else lands on the new home page,
@@ -50,12 +52,30 @@
   })();
 </script>
 <!-- NO-JAVASCRIPT FALLBACK (1 of 3): go to the new home page right away. -->
-<noscript><meta http-equiv="refresh" content="0; url=https://neta65.github.io/aagrapevine/"></noscript>
+<noscript><meta http-equiv="refresh" content="0; url=https://grapevine.neta65.org/"></noscript>
 <!-- NO-JAVASCRIPT FALLBACK (2 of 3): tell search engines where the site lives now. -->
-<link rel="canonical" href="https://neta65.github.io/aagrapevine/">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://grapevine.neta65.org/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grapevine / La Viña — we've moved · nos mudamos</title>
+<title>Grapevine / La Viña — AA committee, Northeast Texas Area 65</title>
+<meta name="description" content="The NETA 65 Grapevine &amp; La Viña Committee of Alcoholics Anonymous has a new website, in English and Spanish: stories, podcasts, videos, events and service tools.">
+<!-- LINK PREVIEW (WhatsApp, Facebook …): an old link that is shared shows the new site's card. The address three times. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grapevine / La Viña — NETA 65">
+<meta property="og:title" content="Grapevine / La Viña — AA committee, Northeast Texas Area 65">
+<meta property="og:description" content="The NETA 65 Grapevine &amp; La Viña Committee of Alcoholics Anonymous has a new website, in English and Spanish: stories, podcasts, videos, events and service tools.">
+<meta property="og:url" content="https://grapevine.neta65.org/">
+<meta property="og:image" content="https://grapevine.neta65.org/assets/img/og-default.png?v=3">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grapevine / La Viña — NETA 65 Grapevine &amp; La Viña Committee">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grapevine / La Viña — AA committee, Northeast Texas Area 65">
+<meta name="twitter:description" content="The NETA 65 Grapevine &amp; La Viña Committee of Alcoholics Anonymous has a new website, in English and Spanish: stories, podcasts, videos, events and service tools.">
+<meta name="twitter:image" content="https://grapevine.neta65.org/assets/img/og-default.png?v=3">
+<meta name="twitter:image:alt" content="Grapevine / La Viña — NETA 65 Grapevine &amp; La Viña Committee">
 <style>
   :root { color-scheme: light dark;
           --paper: #fbf8f2; --ink: #1d1a26; --muted: #57526a; --heading: #07457c;
@@ -70,7 +90,7 @@
          font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
          background: var(--paper); color: var(--ink); }
   main { width: 100%; max-width: 34rem; text-align: center; overflow-wrap: anywhere; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.9rem; margin: 0 0 .25rem; color: var(--heading); }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.9rem; margin: 0 0 .25rem; color: var(--heading); }
   p { margin: .5rem 0; color: var(--muted); }
   a.btn { display: inline-block; margin-top: 1rem; padding: .75rem 1.25rem; border-radius: .6rem;
           background: var(--btn); color: var(--btn-ink); text-decoration: none; font-weight: 600; }
@@ -83,10 +103,10 @@
   <h1>We've moved!</h1>
   <p>The NETA 65 Grapevine / La Viña Committee has a new website that updates itself every day, in English and Spanish.</p>
   <hr>
-  <h1 lang="es">¡Nos mudamos!</h1>
+  <h2 lang="es">¡Nos mudamos!</h2>
   <p lang="es">El Comité de Grapevine / La Viña de NETA 65 tiene un nuevo sitio web que se actualiza solo cada día, en inglés y español.</p>
   <!-- NO-JAVASCRIPT FALLBACK (3 of 3): the button's address. -->
-  <a class="btn" id="go" href="https://neta65.github.io/aagrapevine/">Go to the new site · Ir al nuevo sitio →</a>
+  <a class="btn" id="go" href="https://grapevine.neta65.org/">Go to the new site · Ir al nuevo sitio →</a>
 </main>
 <script>
   // If the browser blocked the automatic jump, the button goes to the same matching page.

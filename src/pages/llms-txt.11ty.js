@@ -1,8 +1,8 @@
 // /llms.txt (English) and /es/llms.txt (Spanish) — since round 35: a short plain-text guide to the site for AI tools,
 // in the llms.txt layout (llmstxt.org): "# <the site's name>", a "> " summary of who runs the site, the committee's
 // monthly meetings as rules, then "## " lists of the main pages (src/_data/nav.js), each with that page's own meta
-// description, then (since round 37) "## Upcoming events" — the monthly series' pages and the events still to come
-// that have a page search engines may list —, and last the other language's file.
+// description, then (since round 37) "## Upcoming events" — the monthly series' pages and the one-off events still to
+// come —, and last the other language's file.
 //
 // Honest about what it is worth: Google says Google Search does not use llms.txt — it "will neither harm nor help"
 // (Search Central, June 2026) — and no major AI platform (OpenAI, Anthropic, Perplexity, Google, Meta) has said it
@@ -23,9 +23,9 @@
 // every one of its addresses), each line "- [<the page's title>](<its address>): <its meta description>": the series'
 // pages first — the committee meeting's dates page (since round 38b: committee.js committeeDatesPage,
 // /events/series/committee-meeting/; its card comes first on /events/' "Every month" too), then config/site.yml's
-// series in its order —, then the one-off events still to come whose page may be indexed (never a
-// series' date, an event from the magazines' own calendars, one that is over or cancelled — a cancelled one's notice
-// is no event to come), soonest first; at most UPCOMING_MAX of them, and none once the file would pass
+// series in its order —, then the one-off events still to come (short on purpose: never a series' date — its series'
+// page has them all —, an event from the magazines' own calendars — theirs to announce —, one that is over or
+// cancelled: a cancelled one's notice is no event to come), soonest first; at most UPCOMING_MAX of them, and none once the file would pass
 // UPCOMING_BYTES (14 KB: the file stays well under 16 KB). Only pages this build writes (in its collections — a page
 // left out of the build is left out here). The heads never give a meeting's link, ID or code (committee.js
 // withoutJoinValues, plainLine), and each line is checked once more against its event's own (withoutJoinValues).
@@ -108,7 +108,7 @@ export function render(data) {
   };
   const item = (label, url) => {
     const p = built.get(url);
-    if (!p || p.data?.noindex || p.data?.sitemap === false) return null;
+    if (!p || p.data?.sitemap === false) return null;
     return `- [${oneLine(label)}](${abs(url)}): ${descOf(p)}`;
   };
   const md = (label, href) => `[${label}](${href})`;
@@ -190,15 +190,16 @@ export function render(data) {
 
 /** The "## Upcoming events" lines of a language, in order (see the top of this file): its series' pages — the
  *  committee meeting's dates page (`dates`: committeeDatesPage — not one of plan.hubs, which are config/site.yml's
- *  series; none while it has no date to come: no head) and plan.hubs —, then its pages of events still to come that
- *  may be indexed (plan.pages: index, not over — the plan has no ordinary page for a cancelled event) — each one
- *  this build writes (`built`: the collections' addresses) —, each "- [title](address): description" from its head
+ *  series; none while it has no date to come: no head) and plan.hubs —, then its pages of one-off events still to come
+ *  (plan.pages: not over, no series' date, not from the magazines' own calendars — the plan has no ordinary page for a
+ *  cancelled event) — each one this build writes (`built`: the collections' addresses) —, each "- [title](address): description" from its head
  *  (eventPageHead / seriesPageMeta / committeeDatesPage's), without a sentence that gives its meeting's own link, ID
  *  or code (withoutJoinValues: the event's — the committee meeting's next date's —, the series'). */
 function upcomingLines(plan, lang, built, abs, dates) {
   const committee = dates && dates.head && dates.next ? [{ path: dates.path, head: dates.head, next: dates.next }] : [];
   const hubs = (plan.hubs || []).filter((h) => h.lang === lang);
-  const pages = (plan.pages || []).filter((p) => p.lang === lang && p.index && p.ev && !p.ev.past && !p.ev.cancelled);
+  const pages = (plan.pages || []).filter((p) => p.lang === lang && p.ev && !p.ev.past && !p.ev.cancelled
+    && !p.ev.recurring && !p.ev.seriesOf && !p.kind.outside);
   const lines = [];
   for (const p of [...committee, ...hubs, ...pages]) {
     if (!p.head || !built.has(p.path)) continue;

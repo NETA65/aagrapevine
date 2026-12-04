@@ -72,8 +72,8 @@ The page has four groups of settings; the preview follows every change.
   in the two languages (*Spiritual Awakenings* / *Despertares espirituales*): a sheet never shows both, because a
   player who reads both languages could match either title to either cover (section [6](#6-where-the-books-come-from--and-fixing-a-title-or-a-cover)
   says how the game knows).
-- **Language of the sheet:** the sheet's own words — its title, the instructions, the small print — in English or
-  Spanish, whatever the page's language. The books' titles never change language.
+- **Language of the sheet:** the sheet's own words — its title, the instructions, Meetings & contact, the small print —
+  in English or Spanish, whatever the page's language. The books' titles never change language.
 
 ### 3.2 The game
 
@@ -106,15 +106,28 @@ The page has four groups of settings; the preview follows every change.
 
 - **Title:** the sheet's title (empty: "Missing Titles" / "Títulos escondidos"). The line under it says whose covers
   they are ("AA Grapevine book covers", "Portadas de libros de La Viña y Grapevine" …).
+- **Instructions:** your own words instead of the game's usual ones (the box shows them in grey) — type as much as you
+  like, **two lines print** (a little smaller when that helps, 8 points at least); the line under the box says when some
+  words are left out. They print under the title of a sheet, at the top of each page of memory cards, and over the titles
+  to choose from of the show cards — on Hard, which has no such page, over each show card.
 - **A line for a name** (Sheet): on or off.
-- **Ink:** *Color*, or *Black & white (ink saver)*: the covers print in grey and nothing in colour.
+- **Meetings & contact:** the strip every game's sheets have — our meetings, how to write to us, the QR code to our site
+  ([Games, section 4](games.md#4-printing-and-saving-as-pdf)) —, on at first. It goes where it costs the covers least:
+  across the page over the small print, or at the right of the list of titles; on landscape paper, with the list beside the
+  covers, under that list — or across the page under both, where the covers stay as big. **Memory cards:** outside the cut
+  lines — at the right on A4 landscape paper, else under the cards on the pages that have an empty row (the line under the
+  switch says when some pages have none — a screen reader hears it with the switch); when every page of the set is full
+  of cards (12 or 24), on each of them, with the cards a little smaller (still over 2 inches). **Show cards:** under the
+  cover, or at its right under the number and the question. Never on an answer key.
 - **Paper:** Letter or A4 — the paper in the printer. **Orientation:** portrait or landscape. The covers' grid and the
   list rearrange themselves for the paper; nothing on paper is smaller than 7 points.
+- **Ink:** *Color*, or *Black & white (ink saver)*: the covers print in grey and nothing in colour.
 
-Every sheet ends with the same small print: **All these books: grapevine.neta65.org/shop/#books** (the Spanish
-sheet: `/es/shop/#books`) on the left, the sheet's number and code on the right — as every game's sheet has it —, and
-under them the credit for the covers in the site's
-own words: *Book covers: Copyright © The AA Grapevine, Inc. Reprinted with permission. All rights reserved.*
+Every sheet ends with the same small print: the sheet's number and code on the left, **All these books:
+grapevine.neta65.org/shop/** (the Spanish sheet: `/es/shop/`), **© 2026 grapevine.neta65.org** on the right — our site,
+with the year the sheet is made or printed, as on every game's sheets —, and under them the credit for the covers in the
+site's own words: *Book covers: Copyright © The AA Grapevine, Inc. Reprinted with permission. All rights reserved.* The first © is
+our page's; the covers stay AA Grapevine's.
 
 ### 3.5 Print or save as PDF
 
@@ -136,9 +149,9 @@ also stay in your own browser (nothing is sent anywhere); **Start over** forgets
 
 | Format | What prints | Pages | The answer key |
 |---|---|---|---|
-| **Sheet** | ONE page a sheet: the head (title, whose covers, the instructions, a name line), the covers' grid with a box on each (Hard: lines under each cover instead), the numbered list of titles under it (not on Hard), the small print | 1 a sheet | the same sheet with each box's number filled in (Hard: each title where its lines were) — one a sheet, after them, "Answers · Puzzle 1" |
+| **Sheet** | ONE page a sheet: the head (title, whose covers, the instructions, a name line), the covers' grid with a box on each (Hard: lines under each cover instead), the numbered list of titles under it — on landscape paper beside it, when that makes the covers bigger — (not on Hard), Meetings & contact, the small print | 1 a sheet | the same sheet — the covers in the same places — with each box's number filled in (Hard: each title where its lines were) — one a sheet, after them, "Answers · Puzzle 1" |
 | **Memory cards** | cards a little over 2 inches square, 12 a page, with dashed cut lines: first the cover cards, then the title cards (Medium: a few extra title cards that match no cover; Hard: no title cards — cover cards with lines to write on) | as many as the cards need: 12 covers and 12 titles = 2 pages a set | each cover small with its title, then the extra titles marked "no cover" — "Answers · Set 1", as its cards say "Set 1 of 1" |
-| **Show cards** | one big cover a page, numbered, "Which book is this?" (or two a page); on Easy and Medium a page "Choose from these titles" first, in big print, alphabetical (Medium: with the extra titles) | 1 a cover (or 1 for two), + the titles' page | the cards' numbers and their titles, one page, "Answers · Set 1" |
+| **Show cards** | one big cover a page, numbered, "Which book is this?" over it or at its right (or two a page); on Easy and Medium a page "Choose from these titles" first, in big print, alphabetical (Medium: with the extra titles) | 1 a cover (or 1 for two), + the titles' page | the cards' numbers and their titles, one page, "Answers · Set 1" |
 
 The preview's line says how many pages print ("14 pages on Letter paper"). Print memory cards on card stock if you
 can; cut along the dashed lines.
@@ -238,7 +251,7 @@ data/site/shop.json books (scripts/sync/shop.py: the stores' books, their covers
 | File | What it does |
 |---|---|
 | [src/assets/js/missing-titles-core.js](../src/assets/js/missing-titles-core.js) | `window.GVTitles` — the pure logic, documented in its header: the books' families (one book a family), the settings and the link, the seeded draw (Medium's extra titles), every page measured in inches (also run by the build for the sample) |
-| [src/assets/js/missing-titles.js](../src/assets/js/missing-titles.js) | the builder: the settings form, the preview and its pager, the fit (a page that still sticks out gets a little smaller), printing, the link, memory |
+| [src/assets/js/missing-titles.js](../src/assets/js/missing-titles.js) | the builder: the settings form, the preview and its pager, the fit (the instructions on two lines, the strip in its box, a page that still sticks out a little smaller), printing, the link, memory |
 | [eleventy/filters/missing-titles.js](../eleventy/filters/missing-titles.js) | `titlesBooks` (the books from `db.shop`: id, store, language, title, art, group, the art's size, the other names — `akaOf`: the subtitle and the title in the other language) and `titlesSample` |
 | [src/pages/games-missing-titles.njk](../src/pages/games-missing-titles.njk) | the page: the builder's markup, the no-JS sample sheet, ways to play, next steps |
 | [src/assets/css/areas/missing-titles.css](../src/assets/css/areas/missing-titles.css) | the sheets, cards and keys on paper (classes `mtl-`) |
@@ -247,9 +260,9 @@ data/site/shop.json books (scripts/sync/shop.py: the stores' books, their covers
 **Tests to run** after a change:
 
 ```text
-python -m unittest tests.test_r40_missing_titles -v
+python -m unittest tests.test_r40_missing_titles tests.test_r43_titles -v
 # in a real browser, on a build as GitHub Pages gets it (tests/browser/__init__.py says how):
-GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r40_missing_titles.py" -v
+GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r4*_*titles.py" -v
 ```
 
 - `tests/test_r40_missing_titles.py`: the core in Node on books of the tests' own (one book a family, the sheet
@@ -262,6 +275,9 @@ GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "
 - `tests/browser/test_r40_missing_titles.py`: the builder in both languages, printing (every cover decoded before
   the print window; the PDF's pages; nothing under 7 pt or past its page), the link, a 320 px phone at 150 % text,
   the sample without JavaScript.
+- `tests/test_r43_titles.py` and `tests/browser/test_r43_titles.py`: the Meetings & contact strip, the © line and the
+  typed instructions on every kind of page — where the strip is, that it touches nothing, how big the covers and the
+  cards stay, the answer key like its sheet, two lines of instructions, the year.
 
 ---
 

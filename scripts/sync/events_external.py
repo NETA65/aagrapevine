@@ -797,8 +797,19 @@ def parse_event(html: str, url: str, notes: list[str] | None = None) -> dict:
         src = urljoin(url, img["src"])
         if not GENERIC_IMAGE_RE.search(src):
             ev["image"] = src
-    ev["lang"] = detect_lang(f"{title} {ev['summary']}", prior="es" if "aalavina.org" in url else "en")
-    return decide(ev)
+    ev = decide(ev)
+    ev["lang"] = event_lang(url, ev)
+    return ev
+
+
+def event_lang(url: str, ev: dict) -> str:
+    """The language of an event's words (its title and summary), its own city aside: a name is no language — the "El" of
+    "65th El Paso Jamboree" made it Spanish ("Originally in Spanish" on its page) until round 43. Words that do not tell
+    are in the language of the magazine whose calendar lists it. Worked out at every run, as decide()'s fields are."""
+    words = f"{ev.get('title') or ''} {ev.get('summary') or ''}"
+    if ev.get("city"):
+        words = re.sub(rf"(?<!\w){re.escape(ev['city'])}(?!\w)", " ", words, flags=re.I)
+    return detect_lang(words, prior="es" if site_of(url) == "lavina" else "en")
 
 
 def decide(ev: dict) -> dict:
@@ -1146,6 +1157,7 @@ def _run(args, prev: dict, cache: dict, sm_state: dict) -> None:
         if not ev:
             continue
         ev = decide(ev)
+        ev["lang"] = event_lang(u, ev)
         if not not_past(ev, today) or not relevant(u, ev):
             continue
         try:

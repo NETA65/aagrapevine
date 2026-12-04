@@ -71,16 +71,7 @@
     "en": "Bigger letters on paper. The grid is 15 × 15 at most, with fewer words.",
     "es": "Letras más grandes en el papel. La cuadrícula es de 15 × 15 como máximo, con menos palabras."
   },
-  "wordsearch.f_intro": { "en": "Instructions", "es": "Instrucciones" },
-  "wordsearch.f_intro_help": {
-    "en": "Leave it empty for the instructions that go with the difficulty.",
-    "es": "Déjalo vacío para usar las instrucciones de la dificultad."
-  },
   "wordsearch.f_art": { "en": "The grapes drawing", "es": "El dibujo de las uvas" },
-  "wordsearch.f_link": {
-    "en": "The line “Find more at aagrapevine.org and aalavina.org”",
-    "es": "La línea «Encuentra más en aalavina.org y aagrapevine.org»"
-  },
   "wordsearch.key_page": { "en": "One a page", "es": "Una por página" },
   "wordsearch.key_help": {
     "en": "At the end: the answers after the puzzles, up to 4 small ones a page. One a page: big enough to post on a wall.",
@@ -185,6 +176,10 @@
   "wordsearch.ui.room_one": {
     "en": "1 word left out on this sheet ({words}): no room for its line in the list — choose fewer words, a shorter list or a smaller grid.",
     "es": "1 palabra se dejó fuera en esta hoja ({words}): no cabe su línea en la lista; elige menos palabras, una lista más corta o una cuadrícula más pequeña."
+  },
+  "wordsearch.ui.room_info": {
+    "en": "Or turn off “Meetings & contact”.",
+    "es": "O desactiva «Reuniones y contacto»."
   },
   "wordsearch.ui.room_many": {
     "en": "{n} words left out on this sheet ({words}): no room for their lines in the list — choose fewer words, a shorter list or a smaller grid.",

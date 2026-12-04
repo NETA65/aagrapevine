@@ -4,7 +4,7 @@ permalink: "{{ '/' if lang == 'en' else '/es/' }}watch/index.html"
 layout: layouts/base.njk
 pageKey: watch
 titleKey: nav.watch
-ldType: CollectionPage
+ldType: VideoGallery
 descKey: media.watch_meta
 pageScripts: ["/assets/vendor/lite-yt-embed.js", "/assets/js/media.js"]
 pageStyles: ["/assets/vendor/lite-yt-embed.css"]
@@ -15,8 +15,9 @@ eleventyComputed:
 {#- WATCH — YouTube videos from the AA Grapevine & La Viña channel (db.videos).
     Featured latest video (lite-youtube, privacy-enhanced, nothing loads until
     play) + filterable grid. The server renders the newest 24 cards of the default
-    view; media.js loads every video from /videos-index.json when a filter or
-    "Load more" needs them. Cards are real YouTube links (no-JS, middle-click) that
+    view (of which the grid shows as many as fill its rows: 20 where it has five
+    columns — the note at the grid); media.js loads every video from
+    /videos-index.json when a filter or "Load more" needs them. Cards are real YouTube links (no-JS, middle-click) that
     open an accessible <dialog> player instead; each card's Share button sends the
     official YouTube link.
     Round 41 (the owner: weekly open meetings and podcast episodes "can be filtered out by default, and so user can
@@ -65,7 +66,8 @@ eleventyComputed:
 {%- set woWhen = (db.weekly_open.items | mediaWeeklyDays(lang)) if db.weekly_open else "" -%}
 
 {#- One video card. srv=true: static (the default view's first 24) bound to vidAt(i) — while the full list
-    downloads under another filter, only the ones media.js keep() keeps stay; srv=false: x-for `v`. -#}
+    downloads under another filter, only the ones media.js keep() keeps stay; the ones past what fills the grid's
+    rows (media.js limit) are hidden (:hidden, beside x-show: both can hide a card); srv=false: x-for `v`. -#}
 {% macro vCard(item, lang, i, srv) %}
 {%- if srv -%}
   {%- set vid = item.extra.video_id or (item.id | replace("yt:", "")) -%}
@@ -80,11 +82,11 @@ eleventyComputed:
 {#- The picture over the text; on phones (< 640px) it is 40% of the card wide (areas/media.css .vid-card), at the two
     largest text sizes the card's width again (areas/access.css), as from 640px. -#}
 <article class="vid-card card card-link group relative flex flex-col overflow-hidden"
-         {% if srv %}x-data="{ v: vidAt({{ i }}) }" x-show="keep(v)"{% endif %}>
+         {% if srv %}x-data="{ v: vidAt({{ i }}) }" x-show="keep(v)" :hidden="{{ i }} >= limit"{% endif %}>
   <div class="vid-thumb card-media">
     {#- broken thumbnail (deleted/private video) → just the tinted box + play icon -#}
-    {% if srv %}<img src="{{ thumb }}" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
-    {% else %}<img :src="thumb(v)" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer" @error="$el.style.visibility = 'hidden'">{% endif %}
+    {% if srv %}<img src="{{ thumb }}" alt="{{ title }}" aria-hidden="true" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+    {% else %}<img :src="thumb(v)" :alt="v.t" aria-hidden="true" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer" @error="$el.style.visibility = 'hidden'">{% endif %}
     <span class="absolute inset-0 grid place-items-center" aria-hidden="true"><span class="vid-play">{% micon "play", "size-5 translate-x-px" %}</span></span>
     {% if srv %}
       {% if item.extra.duration_sec %}<span class="vid-dur">{{ item.extra.duration_sec | duration }}</span>{% endif %}
@@ -397,24 +399,43 @@ eleventyComputed:
     </div>
     <noscript><p class="mb-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-muted">{{ "media.noscript_videos" | t(lang) }} <a class="link" href="{{ channelUrl }}" target="_blank" rel="noopener">{{ "media.watch_on_yt" | t(lang) }} · {{ ch.handle or "@AAGrapevine" }}</a></p></noscript>
 
+    {#- The grid is always full (round 43, the owner: "when a monitor is wide it leaves a empty box … calculated
+        dynamically from anywhere between 15 to 24, that way whatever grid the page displays is always full"). The
+        server writes 24 cards: full rows in 1, 2, 3 or 4 columns, but in 5 four cards and a hole. So where the grid
+        has five columns it shows 20 (the last four of the 24 hidden), while the list has more than the 24:
+          · before JavaScript, and without it: areas/media.css hides them ([data-watch-fill]) exactly where five columns
+            fit — a question of the list's own width, not only the screen's: larger "Aa" text has fewer columns —,
+            and the status line says 20 (.watch-n: the number a wide grid shows is its data-n);
+          · then media.js: it reads the columns the browser really drew (data-watch-ruler: an empty grid like the
+            list's, of no height, always on the page whichever of the two grids is shown) and shows the most
+            full rows 24 cards can fill, "Load more" adds as many, and a list that goes on always ends in a full row —
+            after a window is resized or turned, or the text made larger, too (videoPage cols, page, limit, fitGrid).
+        A default view of 24 videos or fewer is shown whole: its last row is the list's end. -#}
+    {%- set cardGrid = "grid-cards watch-cards [--cards-min:15rem] xl:[--cards-max:4] min-[112.5rem]:[--cards-max:5] max-sm:[--cards-gap:0.75rem]" -%}
+    {%- set ssrMore = defVids.length > ssr.length -%}
+    {%- set ssrFive = ssr.length - (ssr.length % 5) -%}
+    {%- set ssrCount = '<span class="watch-n" data-n="' + ssrFive + '"><span>' + ssr.length + '</span></span>' if ssrMore else ssr.length -%}
+    <div class="watch-list">
     {#- the status: "Showing 24 of N" (of the default view on the server; of what the filters show once they
         change — empty while the full list is on its way: "Loading…" alone, no " · " before it), and "Reset
         filters" whenever the filters are not the default; the reset hands the keyboard to this line (media.js reset) -#}
     <div class="mb-3 flex min-h-6 flex-wrap items-center justify-between gap-2 text-sm text-muted">
-      <p aria-live="polite" aria-atomic="true" x-ref="status" tabindex="-1"><span x-text="statusText">{{ "media.showing" | t(lang, { n: ssr.length, total: defVids.length }) }}</span><span x-show="loading && statusText" x-cloak> · </span><span x-show="loading" x-cloak>{{ "common.loading" | t(lang) }}</span></p>
+      <p aria-live="polite" aria-atomic="true" x-ref="status" tabindex="-1"><span x-text="statusText">{{ "media.showing" | t(lang, { n: ssrCount, total: defVids.length }) | safe }}</span><span x-show="loading && statusText" x-cloak> · </span><span x-show="loading" x-cloak>{{ "common.loading" | t(lang) }}</span></p>
       <button type="button" class="-my-1.5 inline-flex min-h-11 items-center gap-1 font-semibold text-gv hover:underline" x-show="filtering" x-cloak @click="reset()">{% icon "rotate-ccw", "size-4" %}{{ "media.reset_filters" | t(lang) }}</button>
     </div>
     <p class="mb-3 rounded-xl bg-lv-soft px-4 py-2 text-sm text-lv-strong" x-show="failed" x-cloak role="status">{{ "media.index_error" | t(lang) }} <button type="button" class="font-semibold underline" @click="retryIndex()">{{ "media.retry" | t(lang) }}</button></p>
 
-    {#- 1 column on phones · 2 from 640px · 3 from 1024px · 4 from 1280px · 5 from 1800px.
+    {#- At 100 % text 1 column on phones · 2 from a window about 530px wide · 3 from about 820px (a large phone held sideways) ·
+        4 from 1280px · 5 from 1800px; later, or fewer, at larger text: a card is never narrower than 15rem.
         The server's grid (data-watch-ssr) and the browser's change places in ONE frame: :hidden is set as the
         browser's grid is drawn (x-show would hide the server's a frame later — a frame with both, and the page
         jumped). While the full list loads under a filter the server's grid keeps its height (media.js holdGrid). -#}
-    <div class="grid-cards watch-cards [--cards-min:15rem] xl:[--cards-max:4] min-[112.5rem]:[--cards-max:5] max-sm:[--cards-gap:0.75rem]" data-watch-ssr :hidden="client">
+    <div class="{{ cardGrid }}" data-watch-ruler aria-hidden="true"><span></span></div>
+    <div class="{{ cardGrid }}" data-watch-ssr{% if ssrMore %} data-watch-fill{% endif %} :hidden="client">
       {% for v in ssr %}{{ vCard(v, lang, loop.index0, true) }}{% endfor %}
     </div>
     <template x-if="client">
-      <div class="grid-cards watch-cards [--cards-min:15rem] xl:[--cards-max:4] min-[112.5rem]:[--cards-max:5] max-sm:[--cards-gap:0.75rem]" x-ref="cards" x-show="visible.length">
+      <div class="{{ cardGrid }}" x-ref="cards" x-show="visible.length">
         <template x-for="v in visible" :key="v.id">{{ vCard(null, lang, 0, false) }}</template>
       </div>
     </template>
@@ -425,11 +446,12 @@ eleventyComputed:
       <div x-show="onlyLatest" x-cloak>{{ ui.emptyState("circle-play", "media.only_latest" | t(lang), "media.only_latest_help" | t(lang), "#featured-video-title", "media.latest_video" | t(lang)) }}</div>
       <p class="mt-3 text-center"><button type="button" class="btn-secondary btn-sm" @click="reset()">{{ "media.reset_filters" | t(lang) }}</button></p>
     </div>
+    </div>
 
     <div class="mt-8 flex flex-col items-center gap-3" x-ref="more">
       {#- "Load more": the default view has more than its 24 cards — or another filter may (any kind on): there,
           media.js shows it while the list has more (hasMore). It needs JavaScript (data-js-only). While the full
-          list loads under a filter (held) it keeps its place unseen: under the held grid it would add 24 cards to
+          list loads under a filter (held) it keeps its place unseen: under the held grid it would add cards to
           a list not yet known. -#}
       {% if gridVids.length > ssr.length %}
       <button type="button" class="btn-secondary" x-show="hasMore"{% if defVids.length <= ssr.length %} x-cloak{% endif %} data-js-only @click="more()" :aria-busy="loading.toString()" :class="held && 'invisible'">
@@ -437,6 +459,9 @@ eleventyComputed:
         <span x-show="!loading">{% icon "arrow-down", "size-4" %}</span>
         {{ "media.load_more" | t(lang) }}
       </button>
+      {#- the full list could not load: the button stays, to try once more (media.js more), and says so here — the message
+          above the grid (the one a screen reader is told) is rows away -#}
+      <p class="max-w-prose text-center text-sm text-balance text-lv-strong" x-show="failed && !filtering" x-cloak>{{ "media.index_error" | t(lang) }}</p>
       {% endif %}
       <a class="link inline-flex min-h-11 items-center text-sm" href="{{ channelUrl }}" target="_blank" rel="noopener">{{ "media.watch_on_yt" | t(lang) }} · {{ ch.handle or "@AAGrapevine" }}</a>
       {#- one-line pointer: the story lines live on /contribute/#record -#}

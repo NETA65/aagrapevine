@@ -48,7 +48,7 @@
         <h2 class="eyebrow mb-2 font-sans sm:mb-3">{{ item.key | t(L) }}</h2>
         <ul class="grid gap-y-0 sm:gap-y-2">
           {%- for c in item.children %}
-          <li class="flex"><a class="inline-flex min-h-11 items-center hover:text-gv sm:min-h-0" href="{{ c.url | lurl(L) }}"{% if pageKey == c.page %} aria-current="page"{% endif %}>{{ (c.menuKey or c.key) | t(L) }}</a></li>
+          <li class="flex"><a class="inline-flex min-h-11 items-center hover:text-gv sm:min-h-0" href="{{ c.url | lurl(L) }}"{% if pageKey == c.page %} aria-current="{{ 'page' if page.url == (c.url | lurl(L)).split('#')[0] else 'true' }}"{% endif %}>{{ (c.menuKey or c.key) | t(L) }}</a></li>
           {%- endfor %}
         </ul>
       </div>

@@ -17,7 +17,8 @@ pageStyles: ["/assets/css/bingo.css"]
     A GVR or RLV makes cards for wherever they are going — a home group, a district meeting, an assembly, a workshop,
     our table, an online meeting —, prints them or saves them as a PDF, and hands them out: squares to meet people, to
     read and talk about Grapevine and La Viña, to find out when and where we meet.
-    Flow (docs: ui.njk): hero → the builder (#builder: the settings on the left, the live preview on the right and
+    Flow (docs: ui.njk): hero → the committee bar and the games bar under it (gamesNav, round 43) → the builder
+    (#builder: the settings on the left, the live preview on the right and
     sticky from 1024px; one column on phones and at larger text, with links down to the preview, #bgo-preview: the
     jump macro) → tips (#tips) → next steps (the Games hub first, then the GVR / RLV corner). No page nav (three
     sections).
@@ -26,10 +27,11 @@ pageStyles: ["/assets/css/bingo.css"]
     (window.GVBingo: the pool, the seeded draw, the link, the sheet plan); the builder: src/assets/js/bingo.js (Alpine
     `bingoBuilder`: the form, the preview, the text fitting, printing); the words: src/_i18n/bingo.json (bingo.*: the
     page's; bingo.ui.*: the builder's; bingo.card.*: the CARD's — both languages, a card's language is chosen apart from
-    the page's); the look: src/assets/css/areas/bingo.css (classes bgo-*; the card is paper — white with dark ink in
+    the page's), the Meetings & contact switch's every game's (games.ui.info, info_help); the look: src/assets/css/areas/bingo.css (classes bgo-*; the card is paper — white with dark ink in
     both themes —, drawn in inches and points).
     #bingo-data hands the script the squares (bingo.items), the facts the cards print (bingo.info), the categories and
-    occasions, the card words of both languages and the builder's words (eleventy/script-json.js through jsonScript).
+    occasions, the card words of both languages and the builder's words — `intro`: the two lines every game says under
+    its instructions (games.ui.intro_fits / intro_cut: one set of words) — (eleventy/script-json.js through jsonScript).
     The QR codes (the site's home in each language) are drawn once at build, as SVG symbols in svg.bgo-qr-defs beside
     #bgo-print — the print-only container at the end of the page that the script fills with the sheets when printing
     (html[data-print="bingo"]: only the cards go on paper; the browser's own Print fills it too, on beforeprint).
@@ -109,7 +111,8 @@ pageStyles: ["/assets/css/bingo.css"]
           <p class="bgo-h">{{ (cw + "info_h") | t(L) }}</p>
           {%- if info.gvMeeting %}<p class="bgo-li"><b>{{ (cw + "gv_meeting") | t(L) }}:</b> {{ info.gvMeeting[L] | escape | bingoBreaks | safe }}</p>{% endif %}
           {%- if info.committeeMeeting %}<p class="bgo-li"><b>{{ (cw + "committee_meeting") | t(L) }}:</b> {{ info.committeeMeeting[L] | escape | bingoBreaks | safe }}</p>{% endif %}
-          <p class="bgo-li"><b>{{ (cw + "write_us") | t(L) }}:</b> {{ info.email | escape | bingoBreaks | safe }}{% if info.site %} · {{ info.site | escape | bingoBreaks | safe }}{% endif %}</p>
+          {#- (each address whole while its line has room for it: bingo.js infoLine) #}
+          <p class="bgo-li"><b>{{ (cw + "write_us") | t(L) }}:</b> <span class="bgo-ad">{{ info.email | escape | bingoBreaks | safe }}{% if info.site %} ·</span> <span class="bgo-ad">{{ info.site | escape | bingoBreaks | safe }}{% endif %}</span></p>
         </div>
         {%- if info.home and info.home[L] %}
         <figure class="bgo-qr"><svg class="bgo-qr-svg" aria-hidden="true" focusable="false"><use href="#bgo-qr-{{ L }}"></use></svg><figcaption>{{ (cw + "qr") | t(L) }}</figcaption></figure>
@@ -119,7 +122,9 @@ pageStyles: ["/assets/css/bingo.css"]
     </div>
     {%- endif %}
   </div>
-  <footer class="bgo-foot"><p class="bgo-anon">{{ (cw + "anon") | t(L) }}</p><p class="bgo-meta">{{ (cw + "foot") | t(L, { n: 1, total: 1, code: st.code }) }}{% if info.site %} · {{ info.site }}{% endif %}</p></footer>
+  {#- ("© 2026 grapevine.neta65.org": games.copyright, the BUILD's year — data-lastmod="skip", as the date above; the
+      builder's cards have the current one: bingo.js copyright) #}
+  <footer class="bgo-foot"><p class="bgo-anon">{{ (cw + "anon") | t(L) }}</p><p class="bgo-meta">{{ (cw + "foot") | t(L, { n: 1, total: 1, code: st.code }) }}{% if games.copyright %} · <span class="bgo-nb" data-lastmod="skip">{{ games.copyright }}</span>{% endif %}</p></footer>
 </article>
 {% endmacro %}
 
@@ -138,6 +143,8 @@ pageStyles: ["/assets/css/bingo.css"]
   </div>
 {% endcall %}
 
+{% gamesNav lang, "bingo", games.shown %}
+
 {#- ================= The builder =================
     One Alpine component (bingoBuilder, src/assets/js/bingo.js): the settings (GVBingo's, normalized on every change,
     kept in this browser and in the address's #hash once a link is made), the preview card (the real card, drawn in
@@ -145,7 +152,7 @@ pageStyles: ["/assets/css/bingo.css"]
     a chip that is on says so (aria-pressed; Custom, which opens the rows and columns, says aria-expanded instead).
     The groups follow the spec: 1 Your game · 2 Grid · 3 Where · 4 Squares · 5 Cards · 6 On each card; the actions
     and the preview beside them. -#}
-<section id="builder" class="section container-page page-start" aria-labelledby="builder-title">
+<section id="builder" class="section container-page pt-10 sm:pt-12" aria-labelledby="builder-title">
   {{ ui.sectionHead("bingo.builder_title" | t(lang), "bingo.builder_sub" | t(lang), "", "", "grid-3x3", { eyebrow: "bingo.builder_eyebrow" | t(lang), tone: "text-grape", id: "builder-title", lang: lang }) }}
 
   {#- without JavaScript: the sample card, which prints as it is -#}
@@ -379,9 +386,31 @@ pageStyles: ["/assets/css/bingo.css"]
           </div>
         </fieldset>
 
-        {#- 5. Cards -#}
+        {#- 5. On each card (the order of every game: the instructions, the name lines, Meetings & contact, then the paper) -#}
         <fieldset class="card bgo-group">
-          <legend class="bgo-legend"><span class="step-num" aria-hidden="true">5</span><span>{{ "bingo.g_cards" | t(lang) }}</span></legend>
+          <legend class="bgo-legend"><span class="step-num" aria-hidden="true">5</span><span>{{ "bingo.g_on" | t(lang) }}</span></legend>
+          <div class="bgo-fields">
+            <label class="bgo-switch-row"><input type="checkbox" class="cm-switch" :checked="s.showRules" @change="set('showRules', $event.target.checked)"><span>{{ "bingo.f_rules" | t(lang) }}</span></label>
+            <div class="bgo-field-row bgo-indent" x-show="s.showRules">
+              <label class="bgo-label" for="bgo-rules">{{ "bingo.f_rules_text" | t(lang) }}</label>
+              {#- (no maxlength: the card decides, as on every game's sheet — two lines at most, the line under the box says
+                  what is left out, live; the box keeps every word as typed: bingo.js fitOwn, ownNote, keepRules) #}
+              <textarea id="bgo-rules" class="input bgo-textarea" rows="4" aria-describedby="bgo-rules-help bgo-rules-note" :lang="s.lang" :placeholder="defaultRules(compactNow())" x-effect="keepRules($el)" @input="set('rules', $event.target.value)"></textarea>
+              <p id="bgo-rules-help" class="bgo-help">{{ "bingo.f_rules_help" | t(lang) }}</p>
+              <p id="bgo-rules-note" class="bgo-help bgo-own-note" :class="ownCut() ? 'is-err' : 'is-ok'" x-effect="showNote($el, ownNote())"></p>
+            </div>
+            <label class="bgo-switch-row"><input type="checkbox" class="cm-switch" :checked="s.showName" @change="set('showName', $event.target.checked)"><span>{{ "bingo.f_names" | t(lang) }}</span></label>
+            <div class="bgo-field-row">
+              <label class="bgo-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="bgo-strip-help" :checked="s.showInfo" @change="set('showInfo', $event.target.checked)"><span>{{ "games.ui.info" | t(lang) }}</span></label>
+              <p id="bgo-strip-help" class="bgo-help bgo-indent">{{ "games.ui.info_help" | t(lang) }}</p>
+            </div>
+            <p class="bgo-anon-note">{% icon "shield-check", "size-4 shrink-0 text-vine" %}<span>{{ "bingo.f_anon" | t(lang) }} <q :lang="s.lang" x-text="cw().anon">{{ "bingo.card.anon" | t(lang) }}</q></span></p>
+          </div>
+        </fieldset>
+
+        {#- 6. Cards -#}
+        <fieldset class="card bgo-group">
+          <legend class="bgo-legend"><span class="step-num" aria-hidden="true">6</span><span>{{ "bingo.g_cards" | t(lang) }}</span></legend>
           <div class="bgo-fields">
             <div class="bgo-field-row">
               <label class="bgo-label" for="bgo-count">{{ "bingo.f_count" | t(lang) }}</label>
@@ -435,22 +464,6 @@ pageStyles: ["/assets/css/bingo.css"]
                 <button type="button" class="chip" :aria-pressed="String(!s.color)" @click="set('color', false)">{% icon "droplet", "size-4" %}{{ "bingo.ink_bw" | t(lang) }}</button>
               </div>
             </div>
-          </div>
-        </fieldset>
-
-        {#- 6. On each card -#}
-        <fieldset class="card bgo-group">
-          <legend class="bgo-legend"><span class="step-num" aria-hidden="true">6</span><span>{{ "bingo.g_on" | t(lang) }}</span></legend>
-          <div class="bgo-fields">
-            <label class="bgo-switch-row"><input type="checkbox" class="cm-switch" :checked="s.showName" @change="set('showName', $event.target.checked)"><span>{{ "bingo.f_names" | t(lang) }}</span></label>
-            <label class="bgo-switch-row"><input type="checkbox" class="cm-switch" :checked="s.showRules" @change="set('showRules', $event.target.checked)"><span>{{ "bingo.f_rules" | t(lang) }}</span></label>
-            <div class="bgo-field-row bgo-indent" x-show="s.showRules">
-              <label class="bgo-label" for="bgo-rules">{{ "bingo.f_rules_text" | t(lang) }}</label>
-              <textarea id="bgo-rules" class="input bgo-textarea" rows="4" maxlength="320" aria-describedby="bgo-rules-help" :lang="s.lang" :placeholder="defaultRules(compactNow())" :value="s.rules" @input="set('rules', $event.target.value)"></textarea>
-              <p id="bgo-rules-help" class="bgo-help" x-show="rulesCut()" x-cloak>{{ "bingo.f_rules_long" | t(lang) }}</p>
-            </div>
-            <label class="bgo-switch-row"><input type="checkbox" class="cm-switch" :checked="s.showInfo" @change="set('showInfo', $event.target.checked)"><span>{{ "bingo.f_strip" | t(lang) }}</span></label>
-            <p class="bgo-anon-note">{% icon "shield-check", "size-4 shrink-0 text-vine" %}<span>{{ "bingo.f_anon" | t(lang) }} <q :lang="s.lang" x-text="cw().anon">{{ "bingo.card.anon" | t(lang) }}</q></span></p>
           </div>
         </fieldset>
       </div>
@@ -549,7 +562,8 @@ pageStyles: ["/assets/css/bingo.css"]
   wheres: bingo.wheres or [],
   catNames: "bingo.cat." | tGroup(lang),
   card: { en: "bingo.card." | tGroup("en"), es: "bingo.card." | tGroup("es") },
-  ui: "bingo.ui." | tGroup(lang)
+  ui: "bingo.ui." | tGroup(lang),
+  intro: { fits: "games.ui.intro_fits" | t(lang), cut: "games.ui.intro_cut" | t(lang) }
 } | jsonScript | safe }}</script>
 <template id="bgo-icons">
   <span data-i="grapes">{% icon "grapes", "bgo-logo-svg" %}</span>

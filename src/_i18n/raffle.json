@@ -86,6 +86,10 @@
   "raffle.col_prize": { "en": "Prize", "es": "Premio" },
   "raffle.col_time": { "en": "Time", "es": "Hora" },
   "raffle.col_status": { "en": "Status", "es": "Estado" },
+  "raffle.info_help": {
+    "en": "At the foot of the list when you print it with your browser: when and where we meet, how to write to us, and the QR code to our site.",
+    "es": "Al pie de la lista cuando la imprimes con tu navegador: cuándo y dónde nos reunimos, cómo escribirnos y el código QR de nuestro sitio."
+  },
   "raffle.saved_note": {
     "en": "The drawing stays in this browser only — a reload or a closed tab loses nothing, and nothing you type is sent anywhere.",
     "es": "El sorteo se queda solo en este navegador: si recargas o cierras la pestaña no se pierde nada, y nada de lo que escribes se envía a ningún lado."

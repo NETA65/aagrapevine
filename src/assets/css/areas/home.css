@@ -528,8 +528,10 @@ lite-youtube.home-yt > .lyt-playbtn:focus-visible { outline: 3px solid #fff; out
 /* A date RANGE (an event over several days: "MAR · 19–21 · Fri–Sun"): smaller figures so it fits. */
 .home-datetile.is-range .home-datetile-day { font-size: 1.25rem; white-space: nowrap; letter-spacing: -0.01em; }
 .home-datetile.is-range .home-datetile-month, .home-datetile.is-range .home-datetile-wd { white-space: nowrap; letter-spacing: 0.04em; }
+/* (in a row from 640px; its three parts go on a second line where the card is narrower than them — two columns at 150 %
+   text with relaxed spacing: a range scrolled the page sideways up to 688px) */
 @media (width >= 40rem) {
-  .home-datetile { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 0.5rem; width: auto; align-self: flex-start; padding: 0.5rem 0.8rem; }
+  .home-datetile { flex-flow: row wrap; align-items: baseline; justify-content: flex-start; gap: 0.15rem 0.5rem; width: auto; max-width: 100%; align-self: flex-start; padding: 0.5rem 0.8rem; }
   .home-datetile-day { margin-top: 0; font-size: 1.6rem; }
   .home-datetile-wd { margin-top: 0; }
   .home-datetile.is-range .home-datetile-day { font-size: 1.4rem; }
@@ -544,29 +546,64 @@ lite-youtube.home-yt > .lyt-playbtn:focus-visible { outline: 3px solid #fff; out
 }
 
 /* ---------- 8. "More on this site": one link card per page (index.njk .home-more) ---------- */
+/* Eight tiles (round 43: Presentations and Games joined six) in two columns, four from 1024px, one only where two
+   would break a word: full rows at each, and all of one height (the row with the longest words sets it: a name or a
+   line that takes one line more made its own row taller than the others).
+   The room a tile has is measured here, not the screen (container queries, in em: the text size — the "Aa" panel's or
+   the browser's own — counts by itself, so there is no list of widths per text size any more): every name keeps whole
+   words at every width, text size and spacing (tests/browser/test_r43_home.py). The longest one decides: "Presentaciones",
+   7.5em in the name's type, 9.2em with relaxed spacing (its letters stand 0.12em apart); then "Presentations" (6.7em,
+   8.2em), "Documentos" (6.1em). The limits below are that word and about a quarter of an em to spare (another system draws the
+   letters a hair wider) + what stands beside it + the card's sides and its 2px of border; the columns' limits are the
+   narrowest tile — four in a row: the tile with its icon — as many times as there are columns and the 0.75rem between
+   them. A longer name means new limits.
+     a tile from 13.2em (relaxed 14.9em)  as drawn: the icon's tile 2.5rem, 0.75rem, the words; sides 0.75rem, 1rem from 640px
+     below that                           the icon's tile 1.75rem, 0.5rem from the words, sides 0.5rem (so a 400px phone
+                                          keeps its icons: a tile of 178px)
+     below 11.1em (relaxed 12.85em)       no icon: the name has the card
+     below 9.4em (relaxed 11.1em)         …whose sides are 0.5rem and the name a touch smaller (a 320px phone)
+     two columns where they have 17.55em (relaxed 20.75em), else one: every phone from 313px at 100 %, a 360px phone at 115 %;
+     four from 1024px where they have 55.1em (relaxed 61.9em), else two: at 100 % always, at 115 % from about 1090px,
+     at 130 % from about 1235px, at 150 % from about 1425px (relaxed 1065, 1225, 1385 and 1600px; a scrollbar that
+     takes room of its own adds its width).
+   (A browser without container queries draws two columns with the icons everywhere: names may break on a phone.) */
+.home-more-box { container: home-more / inline-size; }
+.home-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; }
+.home-more > li { container: home-more-tile / inline-size; }
 .home-more-link { min-height: 3.5rem; }
 @media (width >= 40rem) { .home-more-link { min-height: 4.5rem; } }
-/* (round 38) Two columns on a phone leave the name ~60px beside its icon tile on a 320px phone (~45px at 115 %):
-   "Publish / ed", "Instagr / am", "Bibliote / ca" broke in two. Where it would be squeezed the tile steps aside and
-   the name gets the card's width (~114px) — still two columns, as compact as before: below 384px, and below 480px at
-   115 % (at 416–431px "publicados" still broke in two beside the tile; at 130–150 % and with relaxed spacing the
-   grid is one column there already: main.css). The descriptions (from 640px) at the larger settings: at 150 % with
-   relaxed spacing one column below 768px ("presentaciones" was wider than its column at 672–719px), at 115 % with
-   relaxed spacing two columns below 1152px (four from 1024px broke "publicaciones", "presentaciones"). (Round 41)
-   "Documentos" — one word, wider than the "Biblioteca" and "Portafolio" it replaced — broke at 384–399px beside the
-   tile (92–95px for 98px): the tile steps aside below 400px now, and from 400 to 415px it sits closer to the name
-   (0.5rem: 104px of room at 400px; at 414px the tiles stay, as round 38 wants); at 115 % below 360px, where the name
-   had 105px for 113px, the card's sides are 0.5rem and the name a touch smaller (113px of room for 106px;
-   tests/browser/test_r38_large_text.py HomeSmall). */
-@media (width < 25rem) { .home-more-icon { display: none; } }
-@media (25rem <= width < 26rem) { .home-more-link { gap: 0.5rem; } }
-@media (width < 30rem) { :root:where(.gv-prefs)[data-text="115"] .home-more-icon { display: none; } }
-@media (width < 22.5rem) {
-  :root:where(.gv-prefs)[data-text="115"] .home-more-link { padding-inline: 0.5rem; }
-  :root:where(.gv-prefs)[data-text="115"] .home-more-link .font-semibold { font-size: 0.9375rem; }
+@container home-more (width < 17.55em) { .home-more { grid-template-columns: minmax(0, 1fr); } }
+@container home-more (width < 20.75em) { :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more { grid-template-columns: minmax(0, 1fr); } }
+@media (width >= 64rem) {
+  @container home-more (width >= 55.1em) { .home-more { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @container home-more (width < 61.9em) { :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 }
-@media (40rem <= width < 48rem) { :root:where(.gv-prefs)[data-text="150"][data-spacing="relaxed"] .home-more { grid-template-columns: minmax(0, 1fr); } }
-@media (64rem <= width < 72rem) { :root:where(.gv-prefs)[data-text="115"][data-spacing="relaxed"] .home-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container home-more-tile (width < 13.2em) {
+  .home-more-link { gap: 0.5rem; padding: 0.5rem; }
+  .home-more-icon { width: 1.75rem; height: 1.75rem; }
+}
+@container home-more-tile (width < 11.1em) {
+  .home-more-link { padding: 0.75rem; }
+  .home-more-icon { display: none; }
+}
+@container home-more-tile (width < 9.4em) {
+  .home-more-link { padding-inline: 0.5rem; }
+  .home-more-name { font-size: 0.9375rem; }
+}
+@container home-more-tile (width < 14.9em) {
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-link { gap: 0.5rem; padding: 0.5rem; }
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-icon { width: 1.75rem; height: 1.75rem; }
+}
+@container home-more-tile (width < 12.85em) {
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-link { padding: 0.75rem; }
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-icon { display: none; }
+}
+@container home-more-tile (width < 11.1em) {
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-link { padding-inline: 0.5rem; }
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-name { font-size: 0.9375rem; }
+}
+/* on paper a card is never cut in two by the end of the sheet */
+@media print { .home-more > li { break-inside: avoid; } }
 
 @media (prefers-reduced-motion: reduce) {
   .home-live-pill::before { animation: none; }

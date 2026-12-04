@@ -99,7 +99,7 @@
           <div class="drive-box" data-gv-media-box>
             <div class="drive-facade" data-gv-media-facade>
               {%- if m.poster %}
-              <img class="drive-poster" src="{{ m.poster }}" alt="" width="{{ m.width or 1280 }}" height="{{ m.height or 720 }}" loading="lazy" decoding="async">
+              <img class="drive-poster" src="{{ m.poster }}" alt="{{ m.title }}" aria-hidden="true" width="{{ m.width or 1280 }}" height="{{ m.height or 720 }}" loading="lazy" decoding="async" onerror="this.alt=''">
               {%- endif %}
               <p class="drive-title" aria-hidden="true">{{ m.title }}</p>
               <button type="button" class="drive-play" data-js-only data-gv-media-play data-gv-embed="{{ m.embed }}?autoplay=1"

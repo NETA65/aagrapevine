@@ -471,7 +471,7 @@ class LlmsTxt(unittest.TestCase):
                     got.append(path)
                     page = p[path]
                     self.assertIn(f"<loc>{url}</loc>", sitemap, "a page search engines may list")
-                    self.assertNotIn('content="noindex"', page)
+                    self.assertNotIn("noindex", page.split("</head>")[0])
                     # (its words — in one line, every space a plain one: llms-txt.11ty.js oneLine; the committee
                     # meeting's dates page writes "7:00 – 8:00 PM" with thin spaces)
                     self.assertEqual(desc, " ".join(html.unescape(re.search(r'<meta name="description" content="([^"]*)"', page).group(1)).split()))

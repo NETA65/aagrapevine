@@ -15,7 +15,7 @@
 2. [Quick start: cards for this weekend](#2-quick-start-cards-for-this-weekend)
 3. [Make your cards, step by step](#3-make-your-cards-step-by-step) —
    [your game](#31-your-game) · [grid](#32-grid) · [where are you taking it?](#33-where-are-you-taking-it) ·
-   [squares](#34-squares) · [cards and paper](#35-cards-and-paper) · [on each card](#36-on-each-card) ·
+   [squares](#34-squares) · [on each card](#35-on-each-card) · [cards and paper](#36-cards-and-paper) ·
    [print or save as PDF](#37-print-or-save-as-pdf) ·
    [the link that makes the same cards](#38-the-link-that-makes-the-same-cards)
 4. [Which grid for which occasion](#4-which-grid-for-which-occasion)
@@ -149,35 +149,26 @@ squares for this grid** and what to do: choose a smaller grid, more kinds of squ
 **Anywhere**. Printing waits until it fits; the browser's own Print (Ctrl+P) prints only that note.
 
 On a small card (3×3, 4×4), three information squares take a big share of it. Set **Meetings & contact squares
-on each card** to 1, or to 0: the **Meetings & contact** strip at the bottom of the card ([3.6](#36-on-each-card))
+on each card** to 1, or to 0: the **Meetings & contact** strip at the bottom of the card ([3.5](#35-on-each-card))
 already gives both meetings and the e-mail address.
 
-### 3.5 Cards and paper
+### 3.5 On each card
 
-| Setting | What it does |
-|---|---|
-| **How many cards** | 1 to 60 (10 to start with). The − and + buttons, or type the number |
-| **Every card different** / **All cards the same** | Different (the start): each card gets its own squares, in its own order. The same: every card is card 1 |
-| **Game code** | 4 to 6 letters or numbers (no I, O, 0 or 1), chosen at random the first time. It is printed on every card ("Game K7Q2"). The same code and the same settings make the same cards, on any device. **Shuffle again** draws a new code, and new cards |
-| **Cards on each sheet** | 1; 2 on a sheet for grids up to 5×5; 4 on a sheet up to 4×4. Two or four small cards save paper; dashed lines show where to cut |
-| **Paper** | **Letter** (the start) or **A4**. Pick the paper that is in the printer |
-| **Orientation** | **Portrait** or **Landscape** |
-| **Ink** | **Color**, or **Black & white (ink saver)**: no tints, for a black-and-white printer or to save ink |
-
-Above the preview, under the print help, the builder says how many sheets it makes: "10 cards on 10 sheets of
-Letter paper".
-
-### 3.6 On each card
-
-- **Name & group lines at the top (to draw a winner):** a "First name" and a "Home group" line at the top of the
-  card, on to start with.
 - **How to play:** a short box with the rules, on to start with. Our words: find people and do what the squares
   say; cross a square off, or write a first name or an answer in it; a full row across, down or corner to corner is
   BINGO (on a rectangular card, a whole row or a whole column); show your card to the GVR or RLV who gave it to
   you — words that fit a home group, an assembly or our table alike. **Your own words (leave empty to use ours)**
-  lets you write your own (up to 320 characters). Small cards (2 or 4 on a sheet) print shorter rules; a text of
-  your own longer than 140 characters prints as those short rules there, and the builder says so under the box.
-- **Meetings & contact, with a QR code:** a strip with our Grapevine Meeting and our committee meeting, the
+  lets you write your own, as much as you like in the box (since round 43: no limit of characters): they print on
+  **two lines at most**, across the card, under the squares — a little smaller when that makes them fit (8 points at
+  least; 7 on a small card), and what still does not fit is left out after a whole word, with "…". The line under the
+  box says which words are left out, as on the other games; one line break of your own is kept. A shorter text prints
+  in the place of ours instead (beside the strip, or beside the squares) when all of it fits on two lines there and
+  that keeps the squares bigger; so does a longer one, cut after two lines there, where two lines across the card would
+  put a square's words under 6 points (a 4×4 four on a sheet, some 10×10 landscape cards). Small cards (2 or 4 on a
+  sheet) print shorter rules of ours.
+- **Name & group lines at the top (to draw a winner):** a "First name" and a "Home group" line at the top of the
+  card, on to start with.
+- **Meetings & contact:** a strip with our Grapevine Meeting and our committee meeting, the
   committee's e-mail address, the site's address and a QR code to the site, on to start with. A whole card gives
   each meeting in full: "1st Wednesday of the month, 7 – 8 PM Central, Google Meet". On a smaller card the builder
   measures what fits, and takes "1st Wed · 7 PM · Google Meet" (also when the full lines would make the squares
@@ -194,8 +185,25 @@ Letter paper".
   for one line in the smallest squares).
 - Every card also says, in small print, **"First names only — and only with their OK."** This line cannot be
   switched off.
-- At the very bottom: "Card 3 of 10 · Game K7Q2" and the site's address.
+- At the very bottom: "Card 3 of 10 · Game K7Q2 · © 2026 grapevine.neta65.org" — the site's address with the ©
+  and the year (since round 43), the year the card is drawn or printed, Central time: nobody has to change it in
+  January. On one line or two, the same on every card of a run.
 - Nothing on a card prints smaller than 6 points: the squares' words, the labels, the headings and the small print.
+
+### 3.6 Cards and paper
+
+| Setting | What it does |
+|---|---|
+| **How many cards** | 1 to 60 (10 to start with). The − and + buttons, or type the number |
+| **Every card different** / **All cards the same** | Different (the start): each card gets its own squares, in its own order. The same: every card is card 1 |
+| **Game code** | 4 to 6 letters or numbers (no I, O, 0 or 1), chosen at random the first time. It is printed on every card ("Game K7Q2"). The same code and the same settings make the same cards, on any device. **Shuffle again** draws a new code, and new cards |
+| **Cards on each sheet** | 1; 2 on a sheet for grids up to 5×5; 4 on a sheet up to 4×4. Two or four small cards save paper; dashed lines show where to cut |
+| **Paper** | **Letter** (the start) or **A4**. Pick the paper that is in the printer |
+| **Orientation** | **Portrait** or **Landscape** |
+| **Ink** | **Color**, or **Black & white (ink saver)**: no tints, for a black-and-white printer or to save ink |
+
+Above the preview, under the print help, the builder says how many sheets it makes: "10 cards on 10 sheets of
+Letter paper".
 
 ### 3.7 Print or save as PDF
 
@@ -345,7 +353,7 @@ The squares show only on bingo cards: never on the booth display or any other pa
 | The page's address or the date prints at the top or bottom | In the print window, untick **Headers and footers** (Chrome and Edge have no room for them on the builder's sheets; another browser may) |
 | "Small squares leave little room to write" under the grid | The squares are under about 1.15 inches. For names and phone numbers, choose 5×5 or smaller, one card on a sheet |
 | "Your title or event is long for this card" under the Event box | On small cards (2 or 4 on a sheet, or a big grid), a long title or event prints in smaller letters, with a short date or none, so the squares stay at 6 points. Shorten it, or print fewer cards on a sheet (one a sheet: a smaller grid), to print it bigger |
-| Your own **How to play** does not print on the small cards | Small cards (2 or 4 on a sheet) print the short rules when yours is longer than 140 characters (the line under the box says so). Shorten it, or print one card on a sheet |
+| Your own **How to play** ends in "…" | It prints on two lines at most; the line under the box says which words are left out. Shorten it, or print fewer cards on a sheet |
 | The tinted squares print white | **Ink** is set to **Black & white (ink saver)**; or, in the print window, tick **Background graphics** |
 | A link from another GVR makes other cards than theirs | The committee changed the squares since the link was copied. One of you prints all the cards, or sends the other the PDF |
 | A meeting's day or time on the cards is wrong | It comes from the settings: [Settings §3.2](settings.md#32-meeting--the-committee-meeting) and [§3.3](settings.md#our-grapevine-meeting-grapevine-meeting). After the change, reload the page |
@@ -383,9 +391,10 @@ content/bingo/bingo.csv ── eleventy/filters/bingo.js (loadBingo: read, check
 
 ```text
 python tests/test_bingo_csv.py content/bingo/bingo.csv        # the CSV alone: its problem lines, if any
-python -m unittest tests.test_bingo_csv tests.test_r34_bingo -v
+python -m unittest tests.test_bingo_csv tests.test_r34_bingo tests.test_r43_bingo -v
 # in a real browser, on a build as GitHub Pages gets it (tests/browser/__init__.py says how; about a minute):
 GV_BROWSER_SITE=_site GV_BROWSER_CHANNEL=msedge python -m unittest discover -s tests/browser -t tests -p "test_r34_bingo.py" -v
+GV_BROWSER_SITE=_site GV_BROWSER_CHANNEL=msedge python -m unittest discover -s tests/browser -t tests -p "test_r43_bingo.py" -v
 ```
 
 - `tests/test_bingo_csv.py` (25 tests): the real file (no problem, enough squares, the meeting lines in the words
@@ -400,6 +409,10 @@ GV_BROWSER_SITE=_site GV_BROWSER_CHANNEL=msedge python -m unittest discover -s t
   file. Only its `RealContent` tests build from `content/bingo/bingo.csv` (enough squares, the e-mail, both
   meetings' lines, the three pinned squares, the sample card at 6 points or more), and they too are left to the Code
   check (`CONTENT_TESTS`).
+- `tests/test_r43_bingo.py` and `tests/browser/test_r43_bingo.py` (round 43): "© <year> …" in every card's small print
+  (the build's year in the sample, today's by Central time in the builder and on paper), "How to play" in your own words
+  (no limit in the box, two lines on the card, the line under the box, links and settings from before, every grid's
+  squares still at 6 points), and the strip's addresses kept whole, as on the other games' strip.
 - `tests/browser/test_r34_bingo.py` (16 tests): the builder in a real browser: every grid, the PDFs (portrait and
   landscape, 1, 2 and 4 on a sheet: their page counts, nothing under 6 points, nothing running over, no meeting time
   on two lines), a long typed event or title on four small cards a sheet (a pasted link too), a card of hand-picked

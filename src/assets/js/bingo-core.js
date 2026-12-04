@@ -43,8 +43,9 @@
      2–9; lowercase is read as uppercase; "" until the page draws one: newCode) · perSheet (1 | 2 | 4 cards on a
      sheet, kept as set: 2 only when rows and cols are ≤ 5, 4 only when ≤ 4 — perSheetOf(s) is the number used) ·
      paper (letter | a4) · orient (portrait | landscape) · color (false = black and white, the ink saver) · showName
-     (Name & group lines at the top) · showRules ("How to play") · rules (its words; "" = the page's own; ≤ 320,
-     line breaks kept) · showInfo (the "Meetings & contact" strip).
+     (Name & group lines at the top) · showRules ("How to play") · rules (its words, as typed; "" = the page's own: the
+     box has no limit — ≤ 1000 here, only so that a link stays a link —, the CARD prints at most two lines of them:
+     rulesLines, bingo.js fitOwn) · showInfo (the "Meetings & contact" strip).
    The same code and settings give the same cards, on any device: what "Copy a link to these settings" relies on.
 
    THE POOL — pool(items, s) → { pool, pinned, info, rest, cells, need, have, infoTake, free, ok }: the squares a
@@ -116,12 +117,13 @@
    "side": on a wide card — landscape, two on a portrait sheet — the grid the whole height on the left, the head,
    the name lines, how to play and the meetings strip in a column of side.w on its right, the small print under
    both; chosen when its squares come out 5 % bigger and the column fits), w, h, scale (the parts' size against a
-   whole Letter card, 0.6–1), header, names, rules, info, qr, foot, gap, side: { w, h } (the side column; 0 × 0 in
-   "stack"), grid: { w, h }, cell } (inches; names / rules / info are 0 when they are off) — the page measures and
-   fits the real thing (bingo.js chooseLayout, which also has "top": the head across the top, for a column too
-   crowded); the no-JS sample card, which cannot measure, uses these, and denseOf. The estimate is close (within
-   about 5 %) for one card on a sheet; for 2 or 4 on a sheet it can be 15 % off (the meetings strip's longer lines
-   are not in it), and only the page, which measures, decides those cards' layout and short words.
+   whole Letter card, 0.6–1), header, names, rules, own, info, qr, foot, gap, side: { w, h } (the side column; 0 × 0 in
+   "stack"), grid: { w, h }, cell } (inches; names / rules / info are 0 when they are off; own: a typed "How to
+   play", two lines across the card under the grid — rules is 0 then —, 0 with none) — the page measures and fits the
+   real thing (bingo.js chooseLayout, which also has "top": the head across the top, for a column too crowded); the
+   no-JS sample card, which cannot measure, uses these, and denseOf. The estimate is close (within about 5 %) for one
+   card on a sheet; for 2 or 4 on a sheet it can be 15 % off (the meetings strip's longer lines are not in it), and
+   only the page, which measures, decides those cards' layout and short words.
    layout(s) → { sheet, card }. SIDE: the side column's narrowest (inches, × the scale).
    fontGuess(text, cellInches, mark) → a starting font size in pt (MIN_PT–MAX_PT, in steps of 0.5) for a square's
    words to fit its square above its mark (mark: one of MARKS' values; true = "line", false = "tick"): a word wrap
@@ -135,6 +137,10 @@
    "-" or "_" and between a small letter and a capital — bingo.js puts a <wbr> there (headIn), so a long piece breaks
    there rather than widen the head's column past the 6 pt floor (chooseLayout); a piece with none breaks anywhere
    (bingo.css overflow-wrap) rather than stick out.
+
+   rulesLines(text) → a typed "How to play" as a card may print it: the first line break typed kept (any other is a
+   space), runs of spaces one space, "" when there is nothing — as GVGames.introLines does for the other games
+   (games-core.js, which this page does not load).
 
    THE REST — rng(seed) → mulberry32, a function giving numbers in [0, 1) (seed: a number, or a word through
    seedOf, FNV-1a) · newCode(rand, length) → a new game code (length 4–6, default 4; rand: a function like
@@ -161,7 +167,7 @@
   var PER_SHEET = [1, 2, 4];
   // every number of the settings: [lowest, highest]
   var LIMITS = { rows: [3, 10], cols: [3, 10], count: [1, 60], infoMax: [0, 4] };
-  var TEXT_MAX = { title: 60, event: 60, freeText: 16, rules: 320 };
+  var TEXT_MAX = { title: 60, event: 60, freeText: 16, rules: 1000 };
   // a grid this big on either side takes the squares' short words — and so does a card whose squares come out
   // smaller than SMALL_CELL inches on paper (two or four on a sheet, a 6×6: the page measures them, THE CARD)
   var DENSE = 7, SMALL_CELL = 1.2;
@@ -722,11 +728,12 @@
   }
   // one card's parts at full size (a card the size of a Letter page's area, 7.7 × 10.2 in), in inches, as bingo.css
   // draws them (measured in Chrome): the head, the name lines, how to play and the meetings strip (side by side under
-  // the grid — the strip, with its QR code, the taller), the small print, the gap between parts, the card's padding
-  // (pad, its 1pt border on top: BORDER) and the narrowest column beside the grid on a wide card (side). LINES: the
-  // grid's lines and the room around them (bingo.css .bgo-grid --c). SIDE_TALL: how much taller each part is in
-  // that column than across the card (narrower: more lines; the two name lines one above the other).
-  var PART = { header: 0.66, names: 0.24, rules: 0.6, info: 1.28, qr: 0.82, foot: 0.2, gap: 0.1, pad: 0.2, side: 2.2 };
+  // the grid — the strip, with its QR code, the taller), the small print, a typed "How to play" (own: two lines across
+  // the card), the gap between parts, the card's padding (pad, its 1pt border on top: BORDER) and the narrowest column
+  // beside the grid on a wide card (side). LINES: the grid's lines and the room around them (bingo.css .bgo-grid --c).
+  // SIDE_TALL: how much taller each part is in that column than across the card (narrower: more lines; the two name
+  // lines one above the other).
+  var PART = { header: 0.66, names: 0.24, rules: 0.6, own: 0.44, info: 1.28, qr: 0.82, foot: 0.2, gap: 0.1, pad: 0.2, side: 2.2 };
   var SIDE_TALL = { header: 1.65, names: 2.15, rules: 1.8, info: 1.95 };
   var BORDER = 1 / 72, LINES = 3.75 / 72;
   var FULL = { w: 7.7, h: 10.2 };
@@ -737,21 +744,22 @@
     var n = normalize(s);
     var sl = isMap(slot) && isNum(slot.w) && isNum(slot.h) && slot.w > 0 && slot.h > 0 ? slot : sheetPlan(n).slots[0];
     var k = clamp(Math.sqrt((sl.w * sl.h) / (FULL.w * FULL.h)), 0.6, 1);
-    var parts = { header: PART.header * k, names: n.showName ? PART.names * k : 0, rules: n.showRules ? PART.rules * k : 0,
-                  info: n.showInfo ? PART.info * k : 0, foot: PART.foot * k };
-    var gap = PART.gap * k, edge = 2 * (PART.pad * k + BORDER);
+    var typed = n.showRules && !!rulesLines(n.rules);
+    var parts = { header: PART.header * k, names: n.showName ? PART.names * k : 0, rules: n.showRules && !typed ? PART.rules * k : 0,
+                  own: typed ? PART.own * k : 0, info: n.showInfo ? PART.info * k : 0, foot: PART.foot * k };
+    var gap = PART.gap * k, own = parts.own ? parts.own + gap : 0, edge = 2 * (PART.pad * k + BORDER);
     var w = sl.w - edge, h = sl.h - edge;
     // stack: head, [names], the body (the grid, then how to play beside the strip), the small print — a gap between
     // each two of them, and one in the body
     var under = Math.max(parts.rules, parts.info);
-    var used = parts.header + (parts.names ? parts.names + gap : 0) + (under ? under + gap : 0) + parts.foot + 2 * gap;
+    var used = parts.header + (parts.names ? parts.names + gap : 0) + (under ? under + gap : 0) + own + parts.foot + 2 * gap;
     var stack = floorCell(Math.min((w - LINES) / n.cols, (h - used - LINES) / n.rows));
     var cell = stack, side = { w: 0, h: 0 };
     // side: the grid the whole height but the small print's; the column gets what the grid cannot use (the
     // squares as tall as the height lets them be), at least side × the scale — and, when its parts are taller than
     // the grid at that width, wider in steps (its words then take fewer lines), at most 55 % of the card: as
     // bingo.js chooseLayout does it, measuring
-    var colGap = gap * 1.6, gridH = h - parts.foot - gap, tall = (gridH - LINES) / n.rows, least = PART.side * k;
+    var colGap = gap * 1.6, gridH = h - parts.foot - gap - own, tall = (gridH - LINES) / n.rows, least = PART.side * k;
     for (var sw = clamp(w - colGap - LINES - n.cols * tall, least, w * 0.55); sw <= w * 0.55 + 1e-9; sw += Math.max(0.09, w * 0.05)) {
       var f = least / sw;
       var sh = parts.header * SIDE_TALL.header * f + gap + parts.names * SIDE_TALL.names + gap +
@@ -766,7 +774,7 @@
     }
     return {
       layout: side.w ? "side" : "stack", w: r3(sl.w), h: r3(sl.h), scale: r3(k), header: r3(parts.header),
-      names: r3(parts.names), rules: r3(parts.rules), info: r3(parts.info), qr: n.showInfo ? r3(PART.qr * k) : 0,
+      names: r3(parts.names), rules: r3(parts.rules), own: r3(parts.own), info: r3(parts.info), qr: n.showInfo ? r3(PART.qr * k) : 0,
       foot: r3(parts.foot), gap: r3(gap), side: side, grid: { w: r3(cell * n.cols), h: r3(cell * n.rows) }, cell: cell,
     };
   }
@@ -847,6 +855,11 @@
     }
     return MIN_PT;
   }
+  /** A typed "How to play" as a card may print it (see the top): one line break at most. */
+  function rulesLines(v) {
+    var rows = line(str(v), TEXT_MAX.rules, true).split("\n").map(function (x) { return x.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    return rows.length > 1 ? rows[0] + "\n" + rows.slice(1).join(" ") : rows[0] || "";
+  }
   // a typed title or event in the card's head: a long piece of it (a pasted link, an e-mail, a hashtag — HEAD_PIECE
   // characters or more with no space) may go on two lines after a "/", ".", "@", "-" or "_" inside it (a run of them:
   // "https://" stays whole), and between a small letter and a capital ("#NETA65Grapevine" / "LaVina"). Shorter pieces
@@ -891,7 +904,8 @@
     wordsFor: wordsFor, fillEvent: fillEvent, denseOf: denseOf, card: card, cards: cards, poolCells: poolCells,
     // the link
     encode: encode, decode: decode, fromHash: fromHash,
-    // the sheet, text size, the head
+    // the sheet, text size, the head, a typed "How to play"
     sheetPlan: sheetPlan, cardPlan: cardPlan, layout: layout, fontGuess: fontGuess, headPieces: headPieces,
+    rulesLines: rulesLines,
   };
 })(typeof window !== "undefined" ? window : globalThis);

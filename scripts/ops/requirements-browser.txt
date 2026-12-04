@@ -11,3 +11,5 @@ Pillow>=10.4,<13
 # the browser checks read the settings (config/site.yml) and share helpers with the offline tests, which read YAML
 # (the same range as requirements.txt; tests/test_automation.py → BrowserChecksPackages checks every import is here)
 PyYAML>=6.0,<7
+# the browser checks read the words of a page printed to a PDF (the raffle's list: the same range as requirements.txt)
+pypdfium2>=4.30,<6

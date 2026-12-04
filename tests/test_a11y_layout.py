@@ -445,7 +445,9 @@ class Smaller(unittest.TestCase):
     def test_instagram_alt_text_does_not_repeat_the_caption(self):
         ig = read("src", "pages", "instagram.njk")
         img = re.search(r'<img src="\{\{ img \}\}" alt="([^"]*)" width="480"', ig).group(1)
-        self.assertEqual(img, "{{ '' if cap else fromLabel }}")
+        # (round 43) whose post it is and its day — with "View on Instagram" the link's name —, never the caption
+        self.assertEqual(img, "{{ fromDated }}")
+        self.assertIn('{%- set fromDated = (fromLabel + ", " + (p.date | fmtDate(lang, "medium"))) if p.date else fromLabel -%}', ig)
         self.assertIn('{% if img and cap %}<p class="line-clamp-3', ig)       # the caption is printed under the picture
         self.assertIn('<span class="sr-only">{{ "media.ig_view" | t(lang) }} ({{ "common.external" | t(lang) }})</span>', ig)
 

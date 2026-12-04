@@ -10,9 +10,11 @@ eleventyComputed:
   lang: "{{ op.lang }}"
   # `| safe`: the layout escapes the title and description once (no "&amp;#39;" in the tab / share preview)
   title: "{{ ((orientation.lessons | o101Lesson(op.id)).title | o101Text(op.lang)) | safe }}"
-  # the tab title: "<session> · GVR / RLV 101 — NETA 65" (base.njk: the course's name instead of the site's, so it
-  # fits in a search result); the session's own name alone is its last step in the breadcrumb search engines read
-  titleTail: "{{ (('nav.orientation' | t(op.lang)) + ' — NETA 65') | safe }}"
+  # the tab title: "GVR / RLV 101: <session> · NETA 65" (base.njk headTitle, titleTail: the course's name and not the
+  # site's, so it fits in a search result; since round 43 before the session's name, so a shared link says it too); the
+  # session's own name alone is its last step in the breadcrumb search engines read
+  headTitle: "{{ (('nav.orientation' | t(op.lang)) + ': ' + ((orientation.lessons | o101Lesson(op.id)).title | o101Text(op.lang))) | safe }}"
+  titleTail: "NETA 65"
   description: "{{ ((orientation.lessons | o101Lesson(op.id)).summary | o101Text(op.lang)) | safe }}"
 ---
 {#- ONE session of "GVR / RLV 101" (/orientation/<id>/ × en/es; the hub is orientation.njk, the content

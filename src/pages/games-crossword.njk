@@ -15,7 +15,8 @@ pageStyles: ["/assets/css/crossword.css"]
     engines read is Home › Games › Grapevine & La Viña Crossword (base.njk). A GVR, an RLV or a group makes a crossword
     about Grapevine, La Viña, the books and our history for a home group, a district, an assembly, a workshop or our
     table, prints it or saves it as a PDF: one sheet or up to 100, the same or each different, with the answer keys.
-    Flow (docs: ui.njk): hero → the builder (#builder: the settings on the left, the live preview on the right and
+    Flow (docs: ui.njk): hero → the committee bar and the games bar under it (gamesNav, round 43) → the builder
+    (#builder: the settings on the left, the live preview on the right and
     sticky from 1024px; one column on phones and at larger text, with links down to the preview, #xw-preview) → tips
     (#tips) → next steps (the Games hub first). No page nav (three sections).
     The clues: content/games/crossword.csv (content/games/README.md "Crossword", the owner's guide), read and checked at
@@ -28,39 +29,48 @@ pageStyles: ["/assets/css/crossword.css"]
     games.json (games.ui.*: the builder words every game shares; games.sheet.*: the sheet words they share — the layout
     hands both to games-ui.js: gamesWords); the look: src/assets/css/areas/games.css (gm-*: the builder frame, the
     paper, printing) and areas/crossword.css (xw-*: the grid, the clues, the word bank) through /assets/css/crossword.css.
+    On each puzzle (round 43, as on every game's sheet): the Meetings & contact strip (the setting info, its switch
+    gm.infoSwitch; macros/games.njk, games-ui.js contactStrip, areas/games.css .gm-sheet-info; its facts config/site.yml's,
+    as Bingo's cards have them) in the place that leaves the grid and the clues biggest (crossword-core.js fit,
+    areas/crossword.css data-strip), and the instructions on two lines (gm.instructions; the setting intro).
     #xw-data hands the script the clues (crossword.items), the themes, their names, the builder's words and the sheet
-    words of both languages, and the site's address for the small print (eleventy/script-json.js jsonScript).
+    words of both languages (eleventy/script-json.js jsonScript; the site's address for the small print's "© 2026 …":
+    #gm-info, base.njk).
     #xw-print, the print-only container at the end of the page (a child of <main>), is filled with the sheets when
     printing (html[data-print="crossword"]: only the sheets go on paper; the browser's own Print fills it too, on
     beforeprint). If crossword.js itself does not arrive, the notice before the component (.xw-alert-load) says so; the
     one inside it (.gm-alert) covers the rest (the clues or a core missing).
     Without JavaScript: the builder says it needs it and shows a SAMPLE sheet the build made with the very same core
-    (eleventy/filters/crossword.js crosswordSample: Easy, the page's language, game code GV65 — no date on it, so
-    nothing on the page moves with the build's day), which prints as it is (areas/games.css). Every word from the CSV
+    (eleventy/filters/crossword.js crosswordSample: Easy, the page's language, game code GV65 — no date on it but the
+    year of its "© 2026 …", data-lastmod="skip"), which prints as it is (areas/games.css). Every word from the CSV
     and the builder goes in as text (autoescape here, textContent / x-text in the script), never as HTML. -#}
 {% import "macros/ui.njk" as ui with context %}
+{% import "macros/games.njk" as gm with context %}
 {%- set otherLang = "en" if lang == "es" else "es" -%}
 {%- set SW = { title: "crossword.sheet.title" | t(lang), intro: "crossword.sheet.intro" | t(lang),
   intro_bank: "crossword.sheet.intro_bank" | t(lang), across: "crossword.sheet.across" | t(lang),
   down: "crossword.sheet.down" | t(lang), bank: "crossword.sheet.bank" | t(lang), name: "games.sheet.name" | t(lang),
   puzzle_of: "games.sheet.puzzle_of" | t(lang), answers_for: "games.sheet.answers_for" | t(lang),
-  answer_key: "games.sheet.answer_key" | t(lang), more: "games.sheet.more" | t(lang), site: games.site } -%}
+  answer_key: "games.sheet.answer_key" | t(lang), copy: games.copyright } -%}
 {%- set sample = crossword | crosswordSample(lang, { words: SW }) -%}
 
 {#- ======== A puzzle sheet, as the build draws it (the no-JS sample): the same markup the script builds (crossword.js
     sheetEl), the same stylesheet, the core's sizes (crossword-core.js fit: the cell, the clue size, the clue columns,
-    "below" or "beside"). Empty squares are left out (blank paper, not black blocks: it saves ink); each letter square
-    is placed on the grid by its row and column. ======== -#}
+    "below" or "beside", the Meetings & contact strip's place and box — its words the longest that should fit that box).
+    Empty squares are left out (blank paper, not black blocks: it saves ink); each letter square is placed on the grid by
+    its row and column. ======== -#}
 {% macro sheetHtml(sm, L) %}
 {%- set sh = sm.sheet -%}
 {%- set p = sh.plan -%}
 {%- set W = sm.words -%}
-<article class="gm-sheet xw-sheet" lang="{{ L }}" data-kind="puzzle" data-mode="{{ p.mode }}" data-large="{{ '1' if sh.large else '0' }}" style="--pw:{{ p.box.page.w }}in;--ph:{{ p.box.page.h }}in;--m:{{ p.box.margin }}in;--cell:{{ p.cell }}in;--clue:{{ p.cluePt }}pt;--num:{{ p.numPt }}pt;--letter:{{ p.letterPt }}pt;--title:{{ p.titlePt }}pt;--sub:{{ p.subPt }}pt;--rows:{{ sh.rows }};--cols:{{ sh.cols }};--ccols:{{ p.cols }}">
+{%- set st = p.strip if sm.settings.info else null -%}
+{%- set strip = gm.contactStrip(bingo.info, L, st.box.w, { large: st.box.large, compact: st.box.compact, lang: st.box.lang }) if st else "" -%}
+<article class="gm-sheet xw-sheet" lang="{{ L }}" data-kind="puzzle" data-mode="{{ p.mode }}" data-large="{{ '1' if sh.large else '0' }}"{% if st %} data-strip="{{ st.place }}"{% if st.place == "corner" %} data-corner="{{ st.v }}-{{ st.h }}"{% endif %}{% endif %} style="--pw:{{ p.box.page.w }}in;--ph:{{ p.box.page.h }}in;--m:{{ p.box.margin }}in;--cell:{{ p.cell }}in;--clue:{{ p.cluePt }}pt;--num:{{ p.numPt }}pt;--letter:{{ p.letterPt }}pt;--title:{{ p.titlePt }}pt;--sub:{{ p.subPt }}pt;--rows:{{ sh.rows }};--cols:{{ sh.cols }};--ccols:{{ p.cols }}{% if st %};--strip:{{ st.box.w }}in{% endif %}">
   <header class="gm-sheet-head">
     <span class="gm-sheet-logo" aria-hidden="true">{% icon "grapes", "xw-logo-svg" %}</span>
     <div class="gm-sheet-titles">
       <p class="gm-sheet-title xw-title">{{ W.title }}</p>
-      <p class="gm-sheet-sub xw-sub">{{ W.intro_bank if sh.bank.length else W.intro }}</p>
+      <p class="gm-sheet-sub xw-sub">{{ sm.intro }}</p>
     </div>
   </header>
   {%- if sm.settings.name %}
@@ -74,6 +84,7 @@ pageStyles: ["/assets/css/crossword.css"]
       {%- if sh.bank.length %}
       <div class="xw-bank"><p class="xw-h">{{ W.bank }}</p><p class="xw-bank-words">{% for b in sh.bank %}{% if not loop.first %} {% endif %}<span class="xw-bw">{{ b }}</span>{% endfor %}</p></div>
       {%- endif %}
+      {%- if st and (st.place == "left" or st.place == "corner") %}{{ strip }}{% endif %}
     </div>
     <div class="xw-clues">
       {%- for part in [["across", sh.across], ["down", sh.down]] %}{% if part[1].length %}
@@ -81,9 +92,13 @@ pageStyles: ["/assets/css/crossword.css"]
         {%- for e in part[1] %}<li class="xw-clue"><b>{{ e.n }}</b><span>{{ e.clue }}{% if sh.lengths and e.enumeration %} <span class="xw-enum">({{ e.enumeration }})</span>{% endif %}</span></li>{% endfor -%}
       </ol></div>
       {%- endif %}{% endfor %}
+      {%- if st and st.place == "flow" %}{{ strip }}{% endif %}
     </div>
+    {%- if st and st.place == "right" %}{{ strip }}{% endif %}
   </div>
-  <footer class="gm-sheet-foot"><p>{{ W.more }}</p><p class="gm-sheet-meta">{{ "games.sheet.puzzle_of" | t(L, { n: 1, total: 1, code: sh.code }) }}{% if W.site %} · {{ W.site }}{% endif %}</p></footer>
+  {%- if st and st.place == "full" %}{{ strip }}{% endif %}
+  {#- (data-lastmod="skip": the © line's year is the build's, eleventy/lastmod.js) #}
+  <footer class="gm-sheet-foot"><p class="gm-sheet-meta">{{ "games.sheet.puzzle_of" | t(L, { n: 1, total: 1, code: sh.code }) }}</p>{% if W.copy %}<p class="gm-sheet-copy" data-lastmod="skip">{{ W.copy }}</p>{% endif %}</footer>
 </article>
 {% endmacro %}
 
@@ -99,13 +114,15 @@ pageStyles: ["/assets/css/crossword.css"]
   </div>
 {% endcall %}
 
+{% gamesNav lang, "crossword", games.shown %}
+
 {#- ================= The builder =================
     One Alpine component (crosswordBuilder, src/assets/js/crossword.js): the settings (GVCrossword's, normalized on every
     change, kept in this browser and in the address's #hash once a link is made), the preview (the real sheet, drawn
     in inches and scaled to its column) and the actions. Every control is a real button, input or textarea with its
     label; a chip or a segment that is on says so (aria-pressed). The groups: 1 Your puzzle · 2 Difficulty · 3 Clues
     · 4 Sheets and paper; the actions and the preview beside them. -#}
-<section id="builder" class="section container-page page-start gm-builder" aria-labelledby="builder-title">
+<section id="builder" class="section container-page pt-10 sm:pt-12 gm-builder" aria-labelledby="builder-title">
   {{ ui.sectionHead("crossword.builder_title" | t(lang), "crossword.builder_sub" | t(lang), "", "", "square-pen", { eyebrow: "crossword.builder_eyebrow" | t(lang), tone: "text-grape", id: "builder-title", lang: lang }) }}
 
   {#- without JavaScript: the sample sheet, which prints as it is -#}
@@ -162,7 +179,9 @@ pageStyles: ["/assets/css/crossword.css"]
               <label class="gm-label" for="xw-title">{{ "games.ui.title" | t(lang) }}</label>
               <input id="xw-title" class="input" type="text" maxlength="60" autocomplete="off" :lang="s.lang" :value="s.title" :placeholder="sw().title" @input="set('title', $event.target.value)">
             </div>
+            {{ gm.instructions("xw-intro", lang, "defaultIntro()") }}
             <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.name" @change="set('name', $event.target.checked)"><span>{{ "games.ui.name_line" | t(lang) }}</span></label>
+            {{ gm.infoSwitch(lang) }}
           </div>
         </fieldset>
 
@@ -389,8 +408,7 @@ pageStyles: ["/assets/css/crossword.css"]
   items: crossword.items or [],
   themes: crossword.themes or [],
   ui: "crossword.ui." | tGroup(lang),
-  sheet: { en: "crossword.sheet." | tGroup("en"), es: "crossword.sheet." | tGroup("es") },
-  site: games.site
+  sheet: { en: "crossword.sheet." | tGroup("en"), es: "crossword.sheet." | tGroup("es") }
 } | jsonScript | safe }}</script>
 <template id="xw-icons"><span data-i="grapes">{% icon "grapes", "xw-logo-svg" %}</span></template>
 <div id="xw-print" class="gm-print" aria-hidden="true"></div>

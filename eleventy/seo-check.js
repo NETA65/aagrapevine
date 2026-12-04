@@ -1,17 +1,22 @@
 // The [seo] check: once the pages are written (eleventy.config.js, "eleventy.after"), the build reads what search
 // engines read — /sitemap.xml and the head of every page — and makes each problem a build warning
 // (eleventy/build-warnings.js: the Code check's strict build fails on it; Website update only lists it):
-//   * every page the sitemap lists is built, is its own canonical (<link rel="canonical"> = its <loc>), may be
-//     indexed (no robots "noindex") and has a <title> and a meta description;
-//   * no two pages the sitemap lists IN ONE LANGUAGE share a <title> (an English page and its Spanish twin may:
-//     /instagram/ and /es/instagram/ are both "Instagram");
-//   * every page that names itself as its canonical and may be indexed is in the sitemap (a new page whose
-//     front matter left it out by mistake) — a page meant to stay out says `noindex: true` (as the events' noindex
-//     pages do, src/pages/event-share-date.njk) or is a redirect with a canonical elsewhere; and (since round 39) a
-//     page outside the sitemap with neither a canonical nor noindex is a problem too (a stand-alone page that forgot
-//     both), but a redirect stub (a meta refresh) and Google's verification file (/google<hex>.html);
-//   * (since round 39) the hreflang links of every page the sitemap lists lead to pages of the build that may be
-//     indexed, and each one in another language links back (x-default: only the first two);
+//   * (since round 43) NO page of the build carries a robots "noindex" (or "none") — the sitemap's pages, the redirect
+//     stubs, the 404 page, every one (the owner: "remove all noindex"; Search Console listed more than 200 pages as
+//     "Excluded by 'noindex' tag"): a page that should not be found is not written, or is a redirect;
+//   * every page the sitemap lists is built, is its own canonical (<link rel="canonical"> = its <loc>) and has a <title>
+//     and a meta description;
+//   * no two pages the sitemap lists IN ONE LANGUAGE share a <title>, nor (since round 43) a meta description (an English
+//     page and its Spanish twin may: /instagram/ and /es/instagram/ are both "Instagram");
+//   * every page that names itself as its canonical is in the sitemap (a new page whose front matter left it out by
+//     mistake), or it is a redirect with a canonical elsewhere; and (since round 39) a page outside the sitemap without
+//     a canonical is a problem too (a stand-alone page that forgot it), but a redirect stub (a meta refresh), the 404
+//     page in both languages (NO_CANONICAL: it stands at every missing address) and Google's verification file
+//     (/google<hex>.html);
+//   * (since round 43) a redirect stub (a meta refresh) has a canonical to a page the sitemap lists — the one it sends
+//     to, so an old address counts as the page it became — and its Open Graph tags (og:title, og:image);
+//   * (since round 39) the hreflang links of every page the sitemap lists lead to pages of the build, and each one in
+//     another language links back (x-default: only the first);
 //   * (since round 39) a tag's attributes are read in any order (`<link href=… rel="canonical">` too: tagAttrs);
 //   * (since round 35) no page the sitemap lists is over 1.8 MB of HTML (PAGE_LIMIT, counted in UTF-8 bytes as the
 //     file is sent, uncompressed): Googlebot reads only the first 2 MB of a page — "any bytes that exist after that
@@ -23,8 +28,8 @@
 //     check measures where the page's LAST block ends, so it speaks when any one block drifts down the page;
 //   * (since round 35) config/site.yml search_engines.ai_training is "allow" or "disallow" (src/robots.njk): any
 //     other value counts as "allow", and this says so (aiTrainingProblem);
-//   * (since round 37, "[search]" warnings) the site's own search finds every page the sitemap lists, its links lead
-//     to pages and #anchors that exist, and each language's index stays under its 4 MB limit (searchProblems); from
+//   * (since round 37, "[search]" warnings) the site's own search finds every page the sitemap lists (a monthly series'
+//     dates by its series' page, since round 43), its links lead to pages and #anchors that exist, and each language's index stays under its 4 MB limit (searchProblems); from
 //     80 % of that limit (3.2 MB) a plain "[search] note:" heads-up — never a warning — names both indexes' sizes
 //     (searchSizeNotes; on GitHub Actions a ::notice, and Website update's "Check the build" lists the sizes).
 // Never the lengths of titles and descriptions: what fits in a result changes with the engine and the screen, and
@@ -68,8 +73,8 @@ export function tagAttrs(tag) {
 const relHas = (a, word) => String(a.rel || "").toLowerCase().split(/\s+/).includes(word);
 
 /** What search engines read in a page's head: { title, description, canonical, noindex, alternates (its hreflang
-    links: [{ hreflang, href }]), refresh (a <meta http-equiv="refresh">: a page that sends the visitor on) } — "" /
-    false / [] when missing. Each <meta> and <link> is read whole, its attributes in any order (tagAttrs); the first
+    links: [{ hreflang, href }]), refresh (a <meta http-equiv="refresh">: a page that sends the visitor on), og (its
+    og:title and og:image are there) } — "" / false / [] when missing. Each <meta> and <link> is read whole, its attributes in any order (tagAttrs); the first
     description and the first canonical count. */
 export function pageFacts(html) {
   const text = String(html ?? "");
@@ -93,11 +98,15 @@ export function pageFacts(html) {
     alternates: links.filter((a) => relHas(a, "alternate") && a.hreflang && a.href)
       .map((a) => ({ hreflang: String(a.hreflang).trim(), href: String(a.href).trim() })),
     refresh: metas.some((a) => String(a["http-equiv"] || "").toLowerCase() === "refresh"),
+    og: ["og:title", "og:image"].every((k) => metas.some((a) => String(a.property || "").toLowerCase() === k && String(a.content || "").trim())),
   };
 }
 
 /** Google's site-verification file (/google<hex>.html: one line of text, no head) — no page, and no problem. */
 const VERIFICATION = /^\/google[0-9a-f]+\.html$/;
+
+/** The pages with no canonical of their own: "Page not found", served at every missing address (base.njk). */
+const NO_CANONICAL = /^\/(?:es\/)?404\.html$/;
 
 /** The <loc> addresses of a sitemap, in order (plain text). */
 export const sitemapLocs = (xml) => [...String(xml ?? "").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => unescapeHtml(m[1]).trim());
@@ -173,6 +182,7 @@ export function seoProblems(results, base) {
   const problems = [];
   const listed = new Set();
   const titles = new Map(); // "en\u0000title" → the first page with it
+  const descriptions = new Map(); // "en\u0000description" → the first page with it
   const factCache = new Map();
   const facts = (p) => {
     if (!factCache.has(p)) factCache.set(p, pageFacts(pages.get(p).content));
@@ -188,7 +198,6 @@ export function seoProblems(results, base) {
     locOf.set(p, loc);
     const f = facts(p);
     if (f.canonical !== loc) problems.push(`${p}: its canonical is ${f.canonical ? `"${f.canonical}"` : "missing"} — the sitemap lists "${loc}"`);
-    if (f.noindex) problems.push(`${p}: in the sitemap but marked noindex`);
     if (!f.title) problems.push(`${p}: no <title>`);
     if (!f.description) problems.push(`${p}: no meta description`);
     for (const s of sizeProblems(page.content)) problems.push(p + s);
@@ -197,9 +206,14 @@ export function seoProblems(results, base) {
       if (titles.has(key)) problems.push(`${p}: the same <title> as ${titles.get(key)} ("${f.title}")`);
       else titles.set(key, p);
     }
+    if (f.description) {
+      const key = langOf(p) + "\u0000" + unescapeHtml(f.description);
+      if (descriptions.has(key)) problems.push(`${p}: the same meta description as ${descriptions.get(key)} ("${f.description}")`);
+      else descriptions.set(key, p);
+    }
   }
-  // (since round 39) the language pairs of the pages the sitemap lists: each hreflang link leads to a page of the build
-  // that may be indexed, and a page in another language links back to this one (Google ignores a pair that is not
+  // (since round 39) the language pairs of the pages the sitemap lists: each hreflang link leads to a page of the build,
+  // and a page in another language links back to this one (Google ignores a pair that is not
   // mutual); x-default only needs to lead to such a page
   for (const [p, loc] of locOf) {
     for (const { hreflang, href } of facts(p).alternates) {
@@ -207,22 +221,26 @@ export function seoProblems(results, base) {
       const say = `${p}: its hreflang "${hreflang}" links ${href}`;
       if (q === null) { problems.push(`${say}, which is not under the site's address ${base}/`); continue; }
       if (!pages.has(q)) { problems.push(`${say}, a page the build has not written`); continue; }
-      if (facts(q).noindex) { problems.push(`${say}, which is marked noindex`); continue; }
       if (q !== p && hreflang.toLowerCase() !== "x-default" && !facts(q).alternates.some((a) => a.href === loc)) {
         problems.push(`${say}, which does not link back to ${loc} (no hreflang to it)`);
       }
     }
   }
   for (const [p] of pages) {
-    if (listed.has(p)) continue;
     const f = facts(p);
-    if (!f.noindex && f.canonical && f.canonical === base + p) {
-      problems.push(`${p}: may be indexed (its own canonical, no noindex) but is not in the sitemap — list it, or give it noindex: true`);
-    } else if (!f.noindex && !f.canonical && !f.refresh && !VERIFICATION.test(p)) {
-      // (since round 39) a page with neither: search engines may index it under any address it is reached by, outside
-      // the sitemap — a stand-alone page (layout: false) that forgot both. A redirect stub (a meta refresh) and
-      // Google's verification file are no pages to index.
-      problems.push(`${p}: has neither a canonical nor noindex, and is not in the sitemap — give it noindex: true (or a canonical, and list it)`);
+    // (since round 43) whatever the page: in the sitemap or not, a redirect, the 404 page
+    if (f.noindex) problems.push(`${p}: marked noindex — no page of the site may be: take the robots "noindex" out (a page not to be found is not written, or is a redirect)`);
+    if (listed.has(p)) continue;
+    if (f.refresh) {
+      const to = f.canonical ? pathOf(f.canonical, base) : null;
+      if (to === null || !listed.has(to)) problems.push(`${p}: a redirect whose canonical is ${f.canonical ? `"${f.canonical}", not a page the sitemap lists` : "missing"} — it names the page it sends to (partials/redirect-head.njk)`);
+      if (!f.og) problems.push(`${p}: a redirect without Open Graph tags (og:title, og:image) — an old link shared somewhere shows no card (partials/redirect-head.njk)`);
+    } else if (f.canonical && f.canonical === base + p) {
+      problems.push(`${p}: its own canonical, but not in the sitemap — list it, or make it a redirect`);
+    } else if (!f.canonical && !VERIFICATION.test(p) && !NO_CANONICAL.test(p)) {
+      // (since round 39) a page without one: search engines may index it under any address it is reached by, outside the
+      // sitemap — a stand-alone page (layout: false) that forgot it. Google's verification file is no page to index.
+      problems.push(`${p}: has no canonical, and is not in the sitemap — give it one and list it, or make it a redirect`);
     }
   }
   return problems;
@@ -289,13 +307,18 @@ export function searchSizeSummary(sizes) {
   return { line, notes };
 }
 
+/** The page of a date of a monthly series: "/events/ev-recurring-<its key>-<its day>/" (committee.js eventAnchor). */
+const SERIES_DATE = /^(?:\/es)?\/events\/ev-recurring-([a-z0-9-]+)-(\d{4}-\d{2}-\d{2})\/$/;
+
 /**
  * Since round 37, the [search] problems of a built site: what the site search (/search/: /search-index.json and
  * /es/search-index.json, eleventy/filters/library.js searchIndex) can reach — `results` and `base` as seoProblems' →
  * ["…", …] in the order found (none: []):
  *   * every page the sitemap lists is FOUND: an entry of its language's index links it — its `u` once ?… and #… are
  *     taken off (the paths of both are the site's own, without its address or path prefix: an entry's /es/… path is
- *     the Spanish index's, a <loc> under `base` is read as seoProblems reads it);
+ *     the Spanish index's, a <loc> under `base` is read as seoProblems reads it) —; a date of a monthly series
+ *     (SERIES_DATE; none was in the sitemap until round 43) when an entry links its series' page, or another date of a
+ *     series that has none — and one that is over is not looked for;
  *   * every link of an entry to one of our pages (`u`, `u2`: a path ending in "/") is a page of the build, and its
  *     #anchor an id on that page (a section renamed or removed: eleventy/search-sections.js) — a file's path (no page,
  *     a passthrough copy the results do not list) is not looked at;
@@ -346,8 +369,17 @@ export function searchProblems(results, base) {
         if (hash && !idsOf(path).has(id)) problems.push(`${idx.url}: "${e.t}" (${e.id}) links ${link}, but ${path} has no id="${id}"`);
       }
     }
+    // (since round 43) a date of a monthly series is found by its series' page — one result for the series, which lists
+    // all its dates, never 25 look-alikes —, or by another date of it (a series without a page of its own); one that is
+    // over is not looked for at all (the search leaves a series' past dates out: library.js)
+    const dated = new Set([...found].map((p) => (SERIES_DATE.exec(p) || [])[1]).filter(Boolean));
+    const today = new Date().toISOString().slice(0, 10);
+    const bySeries = (p) => {
+      const [, key, day] = SERIES_DATE.exec(p) || [];
+      return !!key && (day <= today || found.has(p.replace(/\/events\/.*$/, `/events/series/${key}/`)) || dated.has(key));
+    };
     for (const p of locs) {
-      if (langOf(p) === lang && !found.has(p)) problems.push(`${p}: in the sitemap, but no entry of ${idx.url} links it — the site search cannot find it`);
+      if (langOf(p) === lang && !found.has(p) && !bySeries(p)) problems.push(`${p}: in the sitemap, but no entry of ${idx.url} links it — the site search cannot find it`);
     }
   }
   return problems;

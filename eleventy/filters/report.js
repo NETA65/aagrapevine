@@ -456,7 +456,7 @@ function sectionsFor(L, ctx) {
         if (ev._recurring) bits.push(T("e_monthly"));
         if (ev._tentative) bits.push(T("e_tbc"));
         // (its title as /events/ shows it: committee.js tidyBrackets, no spaces a calendar left inside its brackets)
-        const title = tidyBrackets(clean(H.pickLang(ev, "title", L)) || clean(ev.title));
+        const title = tidyBrackets(clean(H.pickLang(ev, "title", L)) || clean(ev.title), L);
         out.push(`• ${bits.join(" · ")} — ${title}${where ? ` (${where})` : ""}`);
         out.push(`  ${base}${eventLink(ev, L, links)}`);
       }
@@ -766,7 +766,7 @@ export function areaModel(db = {}, site = {}, now = nowDate()) {
       const ours = areaOurs(e);
       if (ours !== pass) continue;
       // (each title as /events/ shows it: tidyBrackets)
-      const titles = LANGS.map((L) => tidyBrackets(clean(H.pickLang(e, "title", L)) || clean(e.title)));
+      const titles = LANGS.map((L) => tidyBrackets(clean(H.pickLang(e, "title", L)) || clean(e.title), L));
       const asm = ASSEMBLY.test(titles.join(" ")) || ASSEMBLY.test(clean(e.title));
       if (!ours && !asm) continue;
       const d = areaDays(e);

@@ -15,7 +15,8 @@ says how to run these; the site server, the browser and the helpers are test_sit
   * WholeWords   — (round 38) at 115 % text, relaxed spacing and both, on tablets and laptops (640-1440px), English
                    and Spanish: no word breaks in two in the start buttons, the Book of the Month card and "More on
                    this site" — where four in a row (or two) left a word wider than its column ("representante",
-                   "publicaciones"), the buttons and cards take fewer columns there (areas/home.css 1d, 8). The two
+                   "publicaciones"; since round 43 "presentaciones", tests/browser/test_r43_home.py), the buttons and cards take
+                   fewer columns there (areas/home.css 1d, 8). The two
                    meeting cards under the hero at 130 % with relaxed spacing and 150 % (320-1000px): whole words, and
                    nothing of the Grapevine Meeting's date or time cut off (areas/home.css 1, --page). (round 38b) "Write
                    for the magazines" keeps whole words beside its links at relaxed spacing and larger text (462-479px,

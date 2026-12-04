@@ -283,7 +283,7 @@ pageScripts: ["/assets/js/community.js"]
                 </p>
               </div>
               {% if issue and issue.cover %}
-              <span class="cm-thumb aspect-[7/10] w-14 sm:w-16"><img src="{{ issue.cover | cmListThumb }}" alt="" loading="lazy" decoding="async" onerror="var b=this.parentNode;(b.getBoundingClientRect().top<innerHeight?this:b).remove()"></span>
+              <span class="cm-thumb aspect-[7/10] w-14 sm:w-16"><img src="{{ issue.cover | cmListThumb }}" alt="{{ 'read.cover_alt' | t(lang, { pub: 'La Viña' if it.extra.publication == 'lv' else 'Grapevine', issue: issueLabel | cmIssueInSentence(lang) }) }}" aria-hidden="true" loading="lazy" decoding="async" onerror="var b=this.parentNode;(b.getBoundingClientRect().top<innerHeight?this:b).remove()"></span>
               {% endif %}
             </li>
             {% else %}
@@ -292,7 +292,7 @@ pageScripts: ["/assets/js/community.js"]
             {%- set isMedia = it.kind == "episode" or it.kind == "video" -%}
             {%- set rawTitle = it | tx("title", lang) -%}
             {#- (an event's title as /events/ shows it: cmTidyTitle, no spaces a calendar left inside its brackets) -#}
-            {%- set title = (it | mediaTitle(lang)) if isMedia else ((rawTitle | cmTidyTitle) if it.kind == "event" else rawTitle) -%}
+            {%- set title = (it | mediaTitle(lang)) if isMedia else ((rawTitle | cmTidyTitle(lang)) if it.kind == "event" else rawTitle) -%}
             {%- set se = (it | mediaSE(lang)) if isMedia else "" -%}
             {%- set summary = it | tx("summary", lang) | cmTeaser(rawTitle) -%}
             {#- A podcast episode opens in the site's own player (/listen/?ep=<id>: loaded, its row shown); its page at
@@ -368,14 +368,14 @@ pageScripts: ["/assets/js/community.js"]
               </div>
               {% if thumb == "group" and ex.thumbs and ex.thumbs | length %}
               <span class="cm-thumb cm-wn-mosaic aspect-square w-16 sm:w-20" data-n="{{ 4 if (ex.thumbs | length) > 4 else (ex.thumbs | length) }}">
-                {%- for src in ex.thumbs | limit(4) %}<img src="{{ src | cmListThumb }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endfor -%}
+                {%- for src in ex.thumbs | limit(4) %}<img src="{{ src | cmListThumb }}" alt="{{ title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endfor -%}
               </span>
               {% elif thumb and thumb != "group" %}
               {#- (a document's first page and a magazine cover are portrait). A picture that does not load gives its room to
                   the words only while its entry is still below the screen; on the screen or above it the empty box stays:
                   taken out, the entry got shorter and what is read below it moved up, under the filter bar -#}
               <span class="cm-thumb {{ 'aspect-video w-24 sm:w-32' if it._group == 'video' or it._group == 'article' or it._twin else ('aspect-[3/4] w-12 sm:w-14' if it.kind == 'pdf' or ex.covers else 'aspect-square w-16 sm:w-20') }}">
-                <img src="{{ thumb | cmListThumb }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var b=this.parentNode;(b.getBoundingClientRect().top<innerHeight?this:b).remove()">
+                <img src="{{ thumb | cmListThumb }}" alt="{{ title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var b=this.parentNode;(b.getBoundingClientRect().top<innerHeight?this:b).remove()">
               </span>
               {% endif %}
             </li>

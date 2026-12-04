@@ -767,9 +767,10 @@ function slug(s, max = 60) {
     .replace(/^-+|-+$/g, "").slice(0, max).replace(/-+$/, "") || "item";
 }
 // An event's title as /events/ shows it: without the spaces a calendar left inside its brackets (committee.js
-// tidyBrackets: "… ( A.A. Un camino a la vida )" → "… (A.A. Un camino a la vida)"), its original's too
-function tidyTitle(s) {
-  if (typeof committee.tidyBrackets === "function") { try { return committee.tidyBrackets(s); } catch { /* fall back */ } }
+// tidyBrackets: "… ( A.A. Un camino a la vida )" → "… (A.A. Un camino a la vida)") and — since round 43 — without how to
+// join, its original's too
+function tidyTitle(s, lang) {
+  if (typeof committee.tidyBrackets === "function") { try { return committee.tidyBrackets(s, lang); } catch { /* fall back */ } }
   return String(s ?? "").replace(/([(¿¡])\s+/g, "$1").replace(/\s+\)/g, ")");
 }
 
@@ -1471,6 +1472,8 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
     if (typeof committee.withoutJoinDetails === "function") s = committee.withoutJoinDetails(s);
     return s;
   };
+  /** A place as the index may keep it: "" for one that only says how to join (committee.js placeWords). */
+  const placeSaid = (place) => (place && typeof committee.placeWords === "function" ? committee.placeWords({ location: place }) : place || "");
   safely("events", () => {
     const ctx = eventsNow();
     const now = ctx ? ctx.now.getTime() : Date.now();
@@ -1485,9 +1488,9 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
         };
       });
     }
-    // Same selection as events.njk: `all | where("past", true) | whereNot("committee", true) |
-    // whereNot("recurring", true) | reverse | limit(40)` (normalizeEvents sorts soonest first, so the
-    // newest past events are the last ones).
+    // Same selection as events.njk's one-off events: `all | where("past", true) | whereNot("committee", true) |
+    // evPastRows(db, site) | reverse | limit(40)` (normalizeEvents sorts soonest first, so the newest past events are
+    // the last ones; a series' past dates, which that list has when the series has no page, are not looked for).
     const pastRows = new Set(anchored ? evs.filter((e) => e.past === true && e.committee !== true && e.recurring !== true).slice(-PAST_EVENTS_SHOWN).map((e) => e.id) : []);
     const series = new Set(); // recurring events already indexed (by their next date)
     for (const ev of evs) {
@@ -1529,7 +1532,8 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       const when = ev.multiDay && ev.rangeLabel ? ev.rangeLabel : helpers.fmtDate(start, lang, "medium");
       const online = ev.isOnline || !!ex.online_url;
       const platform = ev.platform || ex.platform || "";
-      const where = ev.location || P(it, "location") || ex.location || [ex.city, ex.state].filter(Boolean).join(", ")
+      // (a place that only says how to join — an outside calendar's "Zoom ID: … Código: …" — is none: placeWords)
+      const where = placeSaid(ev.location || P(it, "location") || ex.location) || [ex.city, ex.state].filter(Boolean).join(", ")
         || (online ? (platform ? T("committee.events.online_on", { platform }) : T("committee.events.online")) : "");
       const tentative = ev.tentative === true || ex.tentative === true;
       // whose event it is: the GV / LV calendars are theirs, and so is an event La Viña or Grapevine holds
@@ -1543,7 +1547,7 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       // meetings list (the AA groups that read Grapevine: committee.gvm.search_kw), which it is not part of
       const ownOnline = recurring && !host && online && !(ev.location || ex.location);
       push({
-        id: it.id, k: "event", t: tidyTitle(P(it, "title") || ev.title), o: tidyTitle(it.title), ol: it.lang,
+        id: it.id, k: "event", t: tidyTitle(P(it, "title") || ev.title, lang), o: tidyTitle(it.title, lang), ol: it.lang,
         s: [recurring ? (ev.recurrence || P(it, "recurrence_label")) : when, where].filter(Boolean).join(" · "),
         // A series' next date left the line shown above (for a phone's sake), but it must still find the series —
         // "october", "oct 22", "22 octubre" find a one-off event by the date in its line. The meta line's `d` is
@@ -1569,8 +1573,8 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       if (hub.lang !== lang || linked.has(hub.path) || hubOf(hub.key, ctx) !== hub.path) continue;
       const s = hub.series || {}, next = hub.next || {};
       push({
-        id: "series:" + hub.key, k: "event", t: tidyTitle(s.title || next.title || hub.key), tl: lang,
-        s: [s.recurrence, next.location || (next.isOnline ? (next.platform ? T("committee.events.online_on", { platform: next.platform }) : T("committee.events.online")) : "")]
+        id: "series:" + hub.key, k: "event", t: tidyTitle(s.title || next.title || hub.key, lang), tl: lang,
+        s: [s.recurrence, placeSaid(next.location) || (next.isOnline ? (next.platform ? T("committee.events.online_on", { platform: next.platform }) : T("committee.events.online")) : "")]
           .filter(Boolean).join(" · "),
         x: uniq([snippet(safeSummary(next, s.summary || next.summary), 120), next.dateLabel, both("search.kw.recurring"), weekdays(next),
           kindWords(next, ctx), both("search.kw.event"), both("search.kw.upcoming")].map(squish), " "),
@@ -1594,7 +1598,7 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       const own = typeof committee.ownLangs === "function" ? committee.ownLangs(it).includes(lang) : false;
       push({
         id: "cancelled:" + it.id, k: "event", t: c.meta.title, tl: lang, s: c.meta.description,
-        x: uniq([tidyTitle(it.title), tidyTitle(P(it, "title")), both("evcancel.ics_prefix"), weekdays(ev), cityOf(ev), organizerOf(ev),
+        x: uniq([tidyTitle(it.title, lang), tidyTitle(P(it, "title"), lang), both("evcancel.ics_prefix"), weekdays(ev), cityOf(ev), organizerOf(ev),
           kindWords(ev, ctx), fullDays(ev), both("search.kw.event")].map(squish), " "),
         u: neutral(c.path), d: ymd(helpers, ex.start || it.date), l: own ? lang : it.lang,
         src: ex.host === "lv" || ex.host === "gv" ? ex.host : "neta", z: 1,
@@ -1700,7 +1704,7 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       push({
         id: "flyer:" + it.id, k: "flyer", t: P(it, "title"), o: it.title,
         s: ev ? uniq([tidyTitle(ev.title), when]) : squish(ex.panel_label || ""),
-        x: uniq([both("search.kw.flyer"), it.i18n?.title?.en, it.i18n?.title?.es, ev ? tidyTitle(ev.item?.title) : ""].map(squish), " "),
+        x: uniq([both("search.kw.flyer"), it.i18n?.title?.en, it.i18n?.title?.es, ev ? tidyTitle(ev.item?.title, lang) : ""].map(squish), " "),
         // (its event's day — a flyer of none: the day it was put on the Drive)
         u: tg ? tg.u : "/documents/?cat=flyer", d: ymd(helpers, ev ? ev.item?.extra?.start || ev.item?.date : it.date), l: it.lang, src: "neta",
         im: ex.thumb_url || it.image || "", m: mach(it), n: it.is_new, z: !!(ev && ev.past),

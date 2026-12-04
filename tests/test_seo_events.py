@@ -1,11 +1,14 @@
-"""Structured data on /events/ and /es/events/: what search engines are told about the events — eventLd and
-eventPlace in eleventy/filters/committee.js (the `cmEventLd` filter), written by src/pages/events.njk as the page's
-first <script type="application/ld+json"> in its <body> (since round 35 the site-wide graph comes before it, in <head>).
+"""Structured data of the events: what search engines are told about each one, on its own page — eventLd and eventPlace
+in eleventy/filters/committee.js (the `cmEventPageLd` filter), written by src/_includes/partials/event-page.njk as the
+page's first <script type="application/ld+json"> in its <body> (since round 35 the site-wide graph comes before it, in
+<head>) — and /events/' own block since round 43, the ItemList of those pages (eleventy/filters/event-links.js
+eventListLd, the `evListLd` filter): "The event experience on Google only supports pages that focus on a single event".
 
   * Only events held at a place: Google lists only events at a physical place with a postal address that the public
     may attend (its Event rules, 2026-09-08). An online-only event — the committee meeting's monthly dates, La
-    Viña's workshop on Zoom, an event with only an online link — gets no Event, nor does a place "to be announced";
-    a hybrid one is "Mixed", at its Place; a monthly series gives its next date only.
+    Viña's workshop on Zoom, an event with only an online link — gets no Event, nor does a place "to be announced" or
+    (round 43) one without a street ("El Paso, Texas": Google asks for "the venue's detailed street address"); a hybrid
+    one is "Mixed", at its Place, which has a name only when a venue is named.
   * The place → a schema.org Place with a PostalAddress: "<venue>, <street>, <city>, <ST> <zip>", the data's own
     city and state first, a country at the end, a place written without commas (La Viña's calendar: "… center
     LONGVIEW TX 75604"), a text that cannot be split (the street address as a whole) — and every place in
@@ -23,12 +26,13 @@ first <script type="application/ld+json"> in its <body> (since round 35 the site
   * Times (since round 35): a timed event's startDate / endDate in Central wall time with its offset
     ("2026-10-24T14:00:00-05:00" in daylight time, "…-06:00" in standard time — localIso, right on the nights the
     clocks change), never a UTC time whose date is the next day's for an evening event; an all-day event its days.
-  * url (since round 35): the event's own page when it has one (committee.js eventLeaf: "/events/<anchor>/" — still
-    to come, held at a place in both languages, not a monthly series' date, not from the magazines' calendars, no
-    page of its own elsewhere), else its card (pageAbs#anchor); an event's own page gives its own address (opt.url,
-    the cmEventPageLd filter: its one Event, with its @context).
-  * The page: its first ld+json block is exactly what the filter gives for its events (both languages), at the start
-    of the page (since round 35: before the hero, far ahead of Googlebot's 2 MB).
+  * url: the event's own page ("/events/<anchor>/"), where it is (round 43: every event has one; its @id is that address
+    and "#event", mainEntityOfPage the page's own node), else — an anchor not fit for an address — its card; an event's
+    own page gives its own address (opt.url, the cmEventPageLd filter: its one Event, with its @context). Which pages
+    carry it: eventLeaf — still to come, held at such a place in both languages —, since round 43 a monthly series' date,
+    an event with a page of its own elsewhere and one from the magazines' calendars too.
+  * The page: /events/' first ld+json block (both languages), at the start of the page (since round 35: before the hero,
+    far ahead of Googlebot's 2 MB), is the ItemList of the events' and the series' pages, each once, soonest first.
 
 Runs the JavaScript with Node.js (tests/nodejs.py); skipped without Node.js / the npm packages.
 
@@ -62,7 +66,7 @@ ROOT_URL = SITE["url"] + "/"
 DRIVE_ID = "1AbCdEfGhIjKlMnOpQ"
 LONG = ("<p>An <b>afternoon</b> workshop&nbsp;on writing &amp; recording your story.</p>\n"
         + " ".join(["Bring a notebook and a friend."] * 15))
-EVENT_KEYS = {"@type", "name", "description", "startDate", "endDate", "eventStatus", "eventAttendanceMode", "location",
+EVENT_KEYS = {"@type", "@id", "mainEntityOfPage", "name", "description", "startDate", "endDate", "eventStatus", "eventAttendanceMode", "location",
               "image", "organizer", "isAccessibleForFree", "inLanguage", "sameAs", "url"}
 MODE = "https://schema.org/{}EventAttendanceMode".format
 
@@ -171,10 +175,13 @@ ITEMS = [
 # (an outside calendar's page names someone as its organizer — extra.organizer, words read from their page: never said)
 next(i for i in ITEMS if i["id"] == "ev:lv-calendar:zz-lvcal")["extra"]["organizer"] = "Comité Organizador Zona Norte"
 
-# The events that have a page of their own (eventLeaf) at NOW: still to come, at a place in both languages, not a
-# monthly series' date, not from the magazines' calendars, no page of their own elsewhere (zz-workshop has neta65.org's)
+# The events whose page carries their Event (eventLeaf) at NOW: still to come, at a real street address in both languages —
+# since round 43 a monthly series' date (both), one with a page of its own elsewhere (zz-workshop) and one from
+# Grapevine's calendar too; never online only, a place to be announced, a venue's name alone or a place without a street
+# (La Viña's calendar's "Maude Cobb . Convenció center LONGVIEW TX 75604")
 LEAVES = {"zz-hybrid", "zz-gv-own", "zz-assembly", f"ev-flyer-{DRIVE_ID.lower()}", "zz-doc-link", "zz-own-link",
-          "zz-hybrid-codes", "zz-acm", "zz-district", "zz-district-http"}
+          "zz-hybrid-codes", "zz-acm", "zz-district", "zz-district-http", "zz-workshop", "ev-gv-calendar-zz-gvcal",
+          "ev-recurring-zz-booth-2026-10-10", "ev-recurring-zz-booth-2026-11-14"}
 
 
 def anchor_of(url: str, page: str) -> str:
@@ -189,7 +196,7 @@ LD_JS = r"""
 const C = await imp("eleventy/filters/committee.js");
 const res = {};
 for (const lang of ["en", "es"]) {
-  const evs = filters.cmCollapseRecurring(filters.cmEvents(input.items, input.site, lang)).filter((e) => !e.past);
+  const evs = filters.cmEvents(input.items, input.site, lang).filter((e) => !e.past);
   const page = input.site.url + (lang === "es" ? "/es" : "") + "/events/";
   // an event's own page: its one Event (cmEventPageLd), its url that page; and what eventPageMeta gives its layout
   const own = {};
@@ -199,7 +206,7 @@ for (const lang of ["en", "es"]) {
     own[e.anchor] = { at, ld: filters.cmEventPageLd(e, input.site, lang, at), meta: C.eventPageMeta(e, input.site, lang) };
   }
   res[lang] = {
-    ld: filters.cmEventLd(evs, input.site, lang, page),
+    ld: C.eventLd(evs, input.site, lang, page),
     cards: evs.map((e) => e.anchor),
     leaves: evs.filter((e) => C.eventLeaf(e, input.site)).map((e) => e.anchor),
     own,
@@ -208,8 +215,8 @@ for (const lang of ["en", "es"]) {
     // every url one address (opt.url)
     given: [...new Set(C.eventLd(evs, input.site, lang, page, 30, { url: "https://x.test/one/" }).map((e) => e.url))],
     // (since round 37) the same events, cancelled (extra.cancelled) — the Event a cancelled event's notice page gives
-    off: filters.cmEventLd(filters.cmCollapseRecurring(filters.cmEvents(input.items.map((it) => ({ ...it, extra: { ...(it.extra || {}), cancelled: true } })),
-      input.site, lang)).filter((e) => !e.past), input.site, lang, page),
+    off: C.eventLd(filters.cmEvents(input.items.map((it) => ({ ...it, extra: { ...(it.extra || {}), cancelled: true } })),
+      input.site, lang).filter((e) => !e.past), input.site, lang, page),
   };
 }
 out(res);
@@ -223,7 +230,7 @@ out(input.cases.map(([text, extra]) => eventPlace(text, extra)));
 # The real data: every place in data/site/events.json (each language's text), and the Events the page would give at
 # the moment the data was written (its own clock), with what the page knows of each event.
 REAL_JS = r"""
-const { eventPlace, eventLeaf } = await imp("eleventy/filters/committee.js");
+const { eventPlace, eventLeaf, eventLd } = await imp("eleventy/filters/committee.js");
 const site = (await imp("src/_data/site.js")).default();
 const data = JSON.parse(fs.readFileSync("data/site/events.json", "utf8"));
 const items = (data.items || []).filter((it) => it && it.kind === "event" && it.status !== "gone");
@@ -236,11 +243,11 @@ for (const it of items) {
 const res = { places, site: { url: site.url, committee: site.committee, committee_es: site.committee_es, area: site.area,
   area_es: site.area_es, area_website: site.area_website, lv_home: site.links.lv_home, gv_home: site.links.gv_home }, langs: {} };
 for (const lang of ["en", "es"]) {
-  const evs = filters.cmCollapseRecurring(filters.cmEvents(items, site, lang)).filter((e) => !e.past);
+  const evs = filters.cmEvents(items, site, lang).filter((e) => !e.past);
   const page = site.url + (lang === "es" ? "/es" : "") + "/events/";
   res.langs[lang] = {
     page,
-    ld: filters.cmEventLd(evs, site, lang, page),
+    ld: eventLd(evs, site, lang, page, 1000),
     evs: evs.map((e) => ({ anchor: e.anchor, committee: e.committee, later: !!e.later, location: e.location,
       tba: e.locationTba, online: e.isOnline, group: e.group, host: e.host, category: e.category, allDay: e.allDay, hasEnd: e.hasEnd,
       tags: (e.item && e.item.tags) || [], tone: filters.eventTone(e), city: (e.item && e.item.extra && e.item.extra.city) || "",
@@ -254,12 +261,11 @@ for (const lang of ["en", "es"]) {
 // (round 37) every event's own page: its Event only on a leaf's (eleventy/event-pages.js eventPagePlan)
 const plan = (await imp("eleventy/event-pages.js")).eventPagePlan(items, site, ["en", "es"], { cancelled: data.cancelled || [] });
 res.plan = Object.fromEntries(["en", "es"].map((l) => [l, Object.fromEntries(plan.pages.filter((p) => p.lang === l)
-  .map((p) => [p.anchor, { ld: p.ld, index: p.index }]))]));
+  .map((p) => [p.anchor, { ld: p.ld }]))]));
 out(res);
 """
 
-# src/pages/events.njk as the build renders it (only that page), with these events in place of the synced ones; and
-# what the filter gives for the same events — the page's first ld+json block must be exactly that.
+# src/pages/events.njk as the build renders it (only that page), with these events in place of the synced ones.
 PAGE_JS = r"""
 process.env.ONLY = "events.njk";
 const os = await import("node:os");
@@ -279,8 +285,7 @@ try {
   const res = {};
   for (const p of pages) {
     const lang = p.url.includes("/es/") ? "es" : "en";
-    const evs = filters.cmCollapseRecurring(filters.cmEvents(input.items, site, lang)).filter((e) => !e.past);
-    res[lang] = { html: p.content, want: filters.cmEventLd(evs, site, lang, site.url + p.url), site: site.url };
+    res[lang] = { html: p.content, site: site.url };
   }
   out(res);
 } finally {
@@ -318,12 +323,13 @@ class EventsOnly(unittest.TestCase):
                 self.assertTrue({"zz-online", "ev-recurring-zz-lv-zoom-2026-10-22", "zz-tba", "zz-room", "zz-venue-only"}
                                 <= set(cards), cards)
                 self.assertTrue([a for a in cards if a.startswith("ev-committee-")], cards)
-                # … but only those held at a place are Events: in the order of the page, the booth by its next date
+                # … but only those held at a place are Events, each date of the booth its own: soonest first (never La Viña's
+                # calendar's gathering, whose place has no street)
                 self.assertEqual(list(by), [
                     "ev-recurring-zz-booth-2026-10-10", "zz-workshop", "zz-hybrid", "zz-gv-own",
                     f"ev-flyer-{DRIVE_ID.lower()}", "zz-doc-link", "zz-own-link", "ev-gv-calendar-zz-gvcal",
-                    "zz-hybrid-codes", "zz-acm", "zz-assembly", "zz-district", "zz-district-http",
-                    "ev-lv-calendar-zz-lvcal"])
+                    "zz-hybrid-codes", "zz-acm", "ev-recurring-zz-booth-2026-11-14", "zz-assembly", "zz-district", "zz-district-http"])
+                self.assertEqual(set(by), LEAVES)
                 text = json.dumps(EventsOnly.res[lang]["ld"], ensure_ascii=False)
                 for word in ("VirtualLocation", "OnlineEventAttendanceMode", "zoom.us", "meet.google.com", "performer",
                              "Person", "<", "&amp;", "&nbsp;", "Zoom ID", "Virtual (", "Sala virtual", "123 456",
@@ -336,9 +342,10 @@ class EventsOnly(unittest.TestCase):
                     # (a cancelled event is never among /events/' events — db.events.cancelled: below, and
                     # tests/test_r37_cancelled.py)
                     self.assertEqual(e["eventStatus"], "https://schema.org/EventScheduled")
-                    # its own page (round 35: eventLeaf), else its card on this page
+                    # its own page, and the two nodes of it (round 43: every event has one)
                     page = SITE["url"] + ("/es" if lang == "es" else "") + "/events/"
-                    self.assertEqual(e["url"], page + anchor + "/" if anchor in LEAVES else page + "#" + anchor)
+                    self.assertEqual(e["url"], page + anchor + "/")
+                    self.assertEqual((e["@id"], e["mainEntityOfPage"]), (e["url"] + "#event", {"@id": e["url"] + "#webpage"}))
                     self.assertEqual(e["location"]["@type"], "Place")
                     self.assertEqual(e["location"]["address"]["@type"], "PostalAddress")
                     self.assertEqual(e["location"]["address"]["addressCountry"], "US")
@@ -390,11 +397,19 @@ class EventsOnly(unittest.TestCase):
         # hybrid: its place only (Mixed)
         self.assertEqual(by["zz-hybrid"]["location"]["name"], "Primary Purpose Group – Arlington")
         self.assertEqual(by["zz-hybrid"]["location"]["address"]["streetAddress"], "1802 West Division Street")
-        # La Viña's calendar, no commas: ZIP code, state and the city written in capitals, from its end
-        self.assertEqual(by["ev-lv-calendar-zz-lvcal"]["location"], {
-            "@type": "Place", "name": "Maude Cobb . Convenció center",
-            "address": {"@type": "PostalAddress", "addressLocality": "Longview", "addressRegion": "TX",
-                        "postalCode": "75604", "addressCountry": "US"}})
+        # La Viña's calendar, no commas and no street: no Event (its place as it would be read: Places, below)
+        self.assertNotIn("ev-lv-calendar-zz-lvcal", by)
+        # (round 43) a place with no venue named has no name: its street is its address, never its name
+        r = run_js(self, r"""
+            const C = await imp("eleventy/filters/committee.js");
+            const ev = (location, more = {}) => ({ location, title: "T", anchor: "t", startMs: 0, endMs: 1, item: { extra: {} }, ...more });
+            const of = (e) => C.eventLd([e], { url: "https://x.test" }, "en")[0]?.location ?? null;
+            out([of(ev("123 Main St, Tyler, TX 75702")), of(ev("El Paso, Texas")), of(ev("Tyler Convention Center, Tyler, Texas")),
+                 of(ev("1802 West Division Street")), of(ev("Hall Uno, 1 Elm St, Plano, TX 75074", { locationTba: true })),
+                 of(ev("Hall Uno, 1 Elm St, Plano, TX 75074"))?.name]);""")
+        self.assertEqual(r, [{"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "123 Main St",
+                              "addressLocality": "Tyler", "addressRegion": "TX", "postalCode": "75702", "addressCountry": "US"}},
+                             None, None, None, None, "Hall Uno"])
 
     def test_who_holds_it(self):
         for lang, area in (("en", "Test Area 65"), ("es", "Área de prueba 65")):
@@ -422,37 +437,35 @@ class EventsOnly(unittest.TestCase):
                                  {"@type": "Organization", "name": "District 98 La Viña Committee"})
                 # the GV / LV calendars' events: nobody (leaving it out beats guessing) — not even the organizer their own
                 # page names (extra.organizer: their words)
-                for anchor in ("zz-gv-own", "zz-assembly", "zz-acm", "zz-district", "zz-district-http",
-                               "ev-lv-calendar-zz-lvcal", "ev-gv-calendar-zz-gvcal"):
+                for anchor in ("zz-gv-own", "zz-assembly", "zz-acm", "zz-district", "zz-district-http", "ev-gv-calendar-zz-gvcal"):
                     self.assertNotIn("isAccessibleForFree", by[anchor], anchor)
-                for anchor in ("ev-lv-calendar-zz-lvcal", "ev-gv-calendar-zz-gvcal"):
-                    self.assertNotIn("organizer", by[anchor], anchor)
+                self.assertNotIn("organizer", by["ev-gv-calendar-zz-gvcal"])
 
     def test_the_language_of_the_event(self):
         for lang in ("en", "es"):
             by = self.ld(lang)
-            # held in Spanish: a La Viña workshop (tag la-vina), La Viña's calendar; else not said (not the page's)
+            # held in Spanish: a La Viña workshop (tag la-vina); else not said (not the page's)
             self.assertEqual({a: e.get("inLanguage") for a, e in by.items() if "inLanguage" in e},
-                             {"zz-workshop": "es", "zz-district": "es", "zz-district-http": "es", "ev-lv-calendar-zz-lvcal": "es"},
+                             {"zz-workshop": "es", "zz-district": "es", "zz-district-http": "es"},
                              lang)
 
-    def test_the_events_with_a_page_of_their_own(self):
-        """Since round 35 (eventLeaf): an event still to come, held at a place in both languages, not a monthly series'
-        date, not from the magazines' calendars, with no page of its own elsewhere — never one online only, a place to
-        be announced, a venue's name alone, the booth's dates or the Tyler workshop (neta65.org's page)."""
+    def test_the_events_whose_page_carries_their_event(self):
+        """eventLeaf: an event still to come, held at a real street address in both languages — since round 43 a monthly
+        series' date, one from the magazines' calendars and one with a page of its own elsewhere too; never one online
+        only, a place to be announced, a venue's name alone or a place without a street."""
         for lang in ("en", "es"):
             with self.subTest(lang=lang):
                 self.ld(lang)
                 r = EventsOnly.res[lang]
                 self.assertEqual(set(r["leaves"]), LEAVES)
                 self.assertEqual(set(r["own"]), LEAVES)
-                for word in ("zz-online", "zz-room", "zz-venue-only", "zz-tba", "zz-workshop", "ev-recurring-zz-booth-2026-10-10",
-                             "ev-lv-calendar-zz-lvcal", "ev-gv-calendar-zz-gvcal", "ev-recurring-zz-lv-zoom-2026-10-22"):
+                for word in ("zz-online", "zz-room", "zz-venue-only", "zz-tba", "ev-lv-calendar-zz-lvcal",
+                             "ev-recurring-zz-lv-zoom-2026-10-22"):
                     self.assertNotIn(word, r["leaves"])
 
     def test_an_events_own_page_tells_its_one_event(self):
-        """cmEventPageLd: the page's ONE Event, exactly the Event /events/ gives (its url the same page), with its
-        @context — never how to join online."""
+        """cmEventPageLd: the page's ONE Event, exactly eventLd's (its url the page), with its @context — never how to
+        join online."""
         for lang in ("en", "es"):
             by = self.ld(lang)
             for anchor, own in EventsOnly.res[lang]["own"].items():
@@ -467,7 +480,7 @@ class EventsOnly(unittest.TestCase):
                 self.assertNotIn(word, text, word)
 
     def test_an_events_own_page_title_and_description(self):
-        """eventPageMeta: the title with its day (never " · "), the tail "Events — NETA 65", a description of its day,
+        """eventPageMeta: the title with its day (never " · "), the tail "AA events — NETA 65", a description of its day,
         its place in brief (the venue and its city) and its summary cut at a word (≤ 160 with its "…", as every page's
         description), without how to join online; the flyer as the share picture."""
         self.ld("en")
@@ -477,7 +490,12 @@ class EventsOnly(unittest.TestCase):
         # (several days: the range as the card writes its dates — Intl's, thin spaces around the dash in English)
         self.assertEqual(en["zz-assembly"]["meta"]["title"].replace(" ", ""), "Test Area Spring Assembly, November 20–22, 2026")
         self.assertEqual(es["zz-assembly"]["meta"]["title"].replace(" ", ""), "Test Area Spring Assembly, 20–22 de noviembre de 2026")
-        self.assertEqual((en["zz-acm"]["meta"]["titleTail"], es["zz-acm"]["meta"]["titleTail"]), ("Events — NETA 65", "Eventos — NETA 65"))
+        self.assertEqual((en["zz-acm"]["meta"]["titleTail"], es["zz-acm"]["meta"]["titleTail"]), ("AA events — NETA 65", "Eventos de AA — NETA 65"))
+        # (round 43) a long title's tab has its month in short: the day is what tells two dates apart in a search result
+        self.assertEqual(en["zz-district"]["meta"]["headTitle"], "La Viña Writing Workshop (in Spanish) — Garland, Nov 28, 2026")
+        self.assertEqual(es["zz-district"]["meta"]["headTitle"], "La Viña Writing Workshop (in Spanish) — Garland, 28 nov 2026")
+        self.assertEqual((en["zz-district"]["meta"]["titleTail"], es["zz-district"]["meta"]["titleTail"]), ("AA events", "Eventos de AA"))
+        self.assertEqual(en["zz-acm"]["meta"]["headTitle"], en["zz-acm"]["meta"]["title"])
         for own in (*en.values(), *es.values()):
             m = own["meta"]
             self.assertNotIn(" · ", m["title"])
@@ -492,17 +510,20 @@ class EventsOnly(unittest.TestCase):
                          "Share your story with us. Coffee at 1 PM.")
         # (a venue that names its city: the venue alone)
         self.assertIn(" · Primary Purpose Group – Arlington — Come in person or join on Zoom.", en["zz-hybrid"]["meta"]["description"])
-        # no summary: its day and place; a long one cut at a word, "…" (the HTML and its entities read)
+        # no summary (round 43): its name and whose calendar it is from — the committee's, the magazines' own for theirs;
+        # a long one cut at a word, "…" (the HTML and its entities read)
         self.assertEqual(en["zz-own-link"]["meta"]["description"],
-                         "Monday, November 2, 2026 · 1:00 – 3:00 PM CST · Grupo Cuatro, Tyler")
+                         "Monday, November 2, 2026 · 1:00 – 3:00 PM CST · Grupo Cuatro, Tyler — Workshop With Our Page, on the "
+                         "events calendar of the Test Committee of Alcoholics…")
+        self.assertIn(" — Workshop With Our Page, en el calendario de eventos del Comité de prueba de", es["zz-own-link"]["meta"]["description"])
         cut = en["zz-doc-link"]["meta"]["description"]
         head = "Sunday, November 1, 2026 · 1:00 – 3:00 PM CST · Grupo Tres, Tyler — An afternoon workshop on "
         self.assertTrue(cut.startswith(head) and cut.endswith("…") and len(cut) <= 160, cut)
         self.assertTrue((head + "writing & recording your story. " + " ".join(["Bring a notebook and a friend."] * 15))
                         .startswith(cut[:-1] + " "), cut)
-        # the flyer (Google's 1200-px picture of the Drive file) as the share picture, its words; else none (the card)
+        # the flyer (Google's 1200-px picture of the Drive file, as a JPEG: round 43) as the share picture, its words; else none (the card)
         flyer = en[f"ev-flyer-{DRIVE_ID.lower()}"]["meta"]["ogImage"]
-        self.assertEqual(flyer, {"src": f"https://lh3.googleusercontent.com/d/{DRIVE_ID}=w1200", "alt": "Flyer: Committee Visit"})
+        self.assertEqual(flyer, {"src": f"https://lh3.googleusercontent.com/d/{DRIVE_ID}=w1200-rj", "alt": "Flyer: Committee Visit"})
         self.assertEqual(es[f"ev-flyer-{DRIVE_ID.lower()}"]["meta"]["ogImage"]["alt"], "Volante: Committee Visit")
         self.assertIsNone(en["zz-district"]["meta"]["ogImage"])
 
@@ -523,22 +544,20 @@ class EventsOnly(unittest.TestCase):
                 # how to join online (meeting ID, passcode, the Zoom link) never goes into the search engines' copy
                 self.assertEqual(by["zz-hybrid-codes"]["description"], "Share your story with us. Coffee at 1 PM.")
                 # an outside calendar's words are theirs (their page tells search engines about it); no summary: none
-                self.assertNotIn("description", by["ev-lv-calendar-zz-lvcal"])
                 self.assertNotIn("description", by["ev-gv-calendar-zz-gvcal"])
                 self.assertNotIn("description", by[f"ev-flyer-{DRIVE_ID.lower()}"])
                 # the flyer (Google's 1200-px picture of the Drive file), else — the committee's own events only — the
                 # committee's card in this language (the card names the committee: never someone else's event)
-                flyer = f"https://lh3.googleusercontent.com/d/{DRIVE_ID}=w1200"
+                flyer = f"https://lh3.googleusercontent.com/d/{DRIVE_ID}=w1200-rj"
                 self.assertEqual(by["zz-workshop"]["image"], flyer)
                 self.assertEqual(by[f"ev-flyer-{DRIVE_ID.lower()}"]["image"], flyer)
                 for anchor in ("zz-hybrid", "ev-recurring-zz-booth-2026-10-10", "zz-doc-link"):
                     self.assertEqual(by[anchor]["image"], SITE["url"] + "/assets/img/" + card, anchor)
-                for anchor in ("zz-assembly", "zz-gv-own", "zz-district", "ev-lv-calendar-zz-lvcal", "ev-gv-calendar-zz-gvcal"):
+                for anchor in ("zz-assembly", "zz-gv-own", "zz-district", "ev-gv-calendar-zz-gvcal"):
                     self.assertNotIn("image", by[anchor], anchor)
                 # its own page on another site; never a flyer on Drive / Docs, a home page, our own site, its own card
                 self.assertEqual({a: e["sameAs"] for a, e in by.items() if "sameAs" in e}, {
                     "zz-workshop": "https://neta65.org/event/zz-workshop/",
-                    "ev-lv-calendar-zz-lvcal": "https://www.aalavina.org/get-involved/events/2027-01-29/zz",
                     "ev-gv-calendar-zz-gvcal": "https://www.aagrapevine.org/events/zz-roundup"})
 
 
@@ -694,15 +713,16 @@ class RealData(unittest.TestCase):
             by = {}
             for e in L["ld"]:
                 anchor = anchor_of(e["url"], L["page"])
-                # its own page when it has one (eventLeaf), else its card (round 35)
-                self.assertEqual(e["url"], L["page"] + anchor + "/" if evs[anchor]["leaf"] else L["page"] + "#" + anchor)
+                # its own page (round 43: every event has one)
+                self.assertEqual(e["url"], L["page"] + anchor + "/")
+                self.assertTrue(evs[anchor]["leaf"], anchor)
                 by[anchor] = e
-            # exactly the events held at a known place (a monthly series by its next date), at most 30: not an outside
-            # calendar's online event, and only with a real address (a city, a state or a ZIP code)
-            real = lambda a: any(a.get(k) for k in ("addressLocality", "addressRegion", "postalCode"))
-            placed = [a for a, e in evs.items() if not e["committee"] and not e["later"] and e["location"] and not e["tba"]
+            # exactly the events held at a known place: not an outside calendar's online event, and only with a real street
+            # address (round 43: a street, and a city, a state or a ZIP code)
+            real = lambda a: a.get("streetAddress") and any(a.get(k) for k in ("addressLocality", "addressRegion", "postalCode"))
+            placed = [a for a, e in evs.items() if not e["committee"] and e["location"] and not e["tba"]
                       and e["scope"] != "online" and real(e["address"])]
-            self.assertEqual(list(by), placed[:30], lang)
+            self.assertEqual(list(by), placed, lang)
             text = json.dumps(L["ld"], ensure_ascii=False)
             for word in ("VirtualLocation", "OnlineEventAttendanceMode", "performer", '"Person"'):
                 self.assertNotIn(word, text)
@@ -746,29 +766,26 @@ class RealData(unittest.TestCase):
                         self.assertRegex(e["sameAs"], r"^https?://[^/]+/.")
                         self.assertNotRegex(e["sameAs"], r"^https?://(?:drive|docs)\.google\.com/")
                         self.assertFalse(e["sameAs"].startswith(root), e["sameAs"])
-                        self.assertFalse(ev["leaf"], "an event with a page elsewhere has none here")
                     # its times: the Central wall time with its offset, or an all-day event's days (round 35); since
                     # round 39 no endDate for a timed event whose data gives no end (never the made-up hour after it)
                     for k in ("startDate", "endDate"):
                         if k == "startDate" or ev["allDay"] or ev["hasEnd"]:
                             self.assertRegex(e[k], r"^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}-0[56]:00)?$")
-            # an event's own page: only one still to come, held at a place, never a monthly series' date or one of the
-            # magazines' calendars (every leaf is among the Events above); since round 37 every event but a committee
-            # meeting has a page (the plan), with its Event exactly when it is a leaf
+            # since round 37 every event but a committee meeting has a page (the plan), with its Event exactly when it is a
+            # leaf — and every leaf is among the Events above
             plan = self.res["plan"][lang]
             self.assertEqual({a for a, p in plan.items() if p["ld"]}, {a for a, e in evs.items() if e["leaf"]}, lang)
             for anchor, ev in evs.items():
                 self.assertEqual(anchor in plan, not ev["committee"], anchor)
                 if ev["leaf"]:
                     self.assertIn(anchor, by, lang)
-                    self.assertFalse(ev["committee"] or ev["later"] or ev["category"] == "recurring"
-                                     or (ev["group"] == "calendar" and not ev["host"]), anchor)
+                    self.assertFalse(ev["committee"], anchor)
 
 
 class ThePage(unittest.TestCase):
-    """/events/ and /es/events/ rendered by Eleventy: the first ld+json block is the filter's Events, exactly."""
+    """/events/ and /es/events/ rendered by Eleventy: the first ld+json block is the list of the events' pages (round 43)."""
 
-    def test_the_first_block_is_the_events(self):
+    def test_the_first_block_is_the_list_of_the_events_pages(self):
         day = (datetime.now(CHI) + timedelta(days=10)).replace(hour=14, minute=0, second=0, microsecond=0)
 
         def iso(days: int, hours: int = 0) -> str:
@@ -788,10 +805,19 @@ class ThePage(unittest.TestCase):
                 blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', p["html"][body:], re.S)
                 self.assertTrue(blocks)
                 first = json.loads(blocks[0])
-                self.assertEqual(first, {"@context": "https://schema.org", "@graph": p["want"]})
-                # (the place's event has a page of its own: its url, round 35)
                 page = p["site"] + ("/es" if lang == "es" else "") + "/events/"
-                self.assertEqual([e["url"] for e in first["@graph"]], [page + "zz-page-place/"])
+                items = first["itemListElement"]
+                self.assertEqual((first["@context"], first["@type"], first["@id"], first["numberOfItems"], first["mainEntityOfPage"]),
+                                 ("https://schema.org", "ItemList", page + "#event-list", len(items), {"@id": page + "#webpage"}))
+                self.assertEqual([i["position"] for i in items], list(range(1, len(items) + 1)))
+                self.assertEqual({i["@type"] for i in items}, {"ListItem"})
+                urls = [i["url"] for i in items]
+                self.assertEqual(len(urls), len(set(urls)), "each page once")
+                # (an online event is in it too — it has a page —; every entry's is a page of its own, never a "#card")
+                self.assertEqual([u for u in urls if "zz-page" in u], [page + "zz-page-place/", page + "zz-page-online/"])
+                self.assertEqual(next(i["name"] for i in items if i["url"] == page + "zz-page-place/"), "Writing Workshop")
+                self.assertFalse([u for u in urls if "#" in u or "ev-recurring-" in u])
+                self.assertNotIn('"@type":"Event"', p["html"].replace(" ", ""), "each event's facts are on its own page alone")
                 self.assertIn('id="zz-page-online"', p["html"])                  # its card stays
                 # its card's title is a link to that page (search engines find it)
                 self.assertIn(f'<a href="{"/es" if lang == "es" else ""}/events/zz-page-place/" class="-my-3 inline-block py-3 '

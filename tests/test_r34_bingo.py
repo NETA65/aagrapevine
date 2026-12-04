@@ -411,8 +411,8 @@ class Built(unittest.TestCase):
             soup = self.b["soup"][url]
             with self.subTest(lang=L):
                 self.assertEqual(soup.html.get("lang"), L)
-                site_title = (site["title_es"] or site["title"]) if L == "es" else site["title"]
-                self.assertEqual(soup.title.string, f"{self.s['bingo.title'][L]} · {site_title} — NETA 65")
+                # (round 43: its name in full, src/_i18n/headtitle.json — it says both magazines, so only "NETA 65" follows)
+                self.assertEqual(soup.title.string, f"{self.s['headtitle.bingo.title'][L]} · NETA 65")
                 self.assertEqual(soup.select_one('meta[name="description"]')["content"], self.s["bingo.meta_desc"][L])
                 self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], base + url)
                 self.assertEqual(soup.select_one('meta[property="og:url"]')["content"], base + url)
@@ -432,7 +432,8 @@ class Built(unittest.TestCase):
                                   (2, self.s["nav.games"][L], base + GAMES[L]),
                                   (3, self.s["bingo.title"][L], None)])
                 # pageKey games (round 40): the menu shows Committee › Games as the page you are on (and nothing else)
-                self.assertEqual({a["href"] for a in soup.select('a[aria-current="page"]')}, {GAMES[L]})
+                # (the menu's; the page's own tab, in the games' bar, is tests/test_r43_games.py Bars)
+                self.assertEqual({a["href"] for a in soup.select('a[aria-current="true"]:not(.cm-subnav-link)')}, {GAMES[L]})
                 # the eyebrow over the title says where it is
                 self.assertEqual(soup.select_one(".gv-hero-eyebrow").get_text(" ", strip=True), self.s["bingo.eyebrow"][L])
                 self.assertEqual(self.s["bingo.eyebrow"][L], {"en": "Games · Bingo", "es": "Juegos · Bingo"}[L])
@@ -468,7 +469,7 @@ class Built(unittest.TestCase):
                 for sid, (text, label) in MARKUP.items():
                     self.assertEqual((squares[sid]["text"], squares[sid]["label"]),
                                      ({"en": text, "es": text}, {"en": label, "es": label}), sid)
-                self.assertEqual(sorted(d), ["card", "catNames", "cats", "info", "items", "ui", "wheres"])
+                self.assertEqual(sorted(d), ["card", "catNames", "cats", "info", "intro", "items", "ui", "wheres"])
                 # every square of the build, as the build has it (not a count: the committee edits the file — RealContent
                 # judges how many there are)
                 self.assertTrue(d["items"])
@@ -638,7 +639,7 @@ class Sample(unittest.TestCase):
                     self.assertEqual(b["soup"][BINGO[L]].select_one(f"#bgo-qr-{q}").name, "symbol")
                 self.assertEqual(card.select_one(".bgo-anon").get_text(strip=True), cw["anon"])
                 foot = cw["foot"].replace("{n}", "1").replace("{total}", "1").replace("{code}", SAMPLE_CODE)
-                self.assertEqual(card.select_one(".bgo-meta").get_text(strip=True), foot + (f" · {info['site']}" if info["site"] else ""))
+                self.assertEqual(card.select_one(".bgo-meta").get_text(), foot + (f" · © {DAY[:4]} {info['site']}" if info["site"] else ""))
 
 
 class Teaser(unittest.TestCase):
@@ -750,7 +751,7 @@ DEFAULTS = {"title": "", "event": "", "date": "", "lang": "en", "pub": "both", "
             "freeText": "", "where": "any", "cats": {}, "infoMax": 3, "pick": {}, "pin": {}, "count": 10, "same": False,
             "code": "", "perSheet": 1, "paper": "letter", "orient": "portrait", "color": True, "showName": True,
             "showRules": True, "rules": "", "showInfo": True}
-TEXT_MAX = {"title": 60, "event": 60, "freeText": 16, "rules": 320}
+TEXT_MAX = {"title": 60, "event": 60, "freeText": 16, "rules": 1000}
 
 
 def settings_problems(n: dict) -> list[str]:
@@ -1458,7 +1459,7 @@ class Module(unittest.TestCase):
            "DENSE", "SMALL_CELL", "ALPHABET", "MARGIN", "GAP", "SIDE", "MIN_PT", "MAX_PT", "WORDS", "DEFAULTS", "normalize",
            "cleanCode", "newCode", "freeOn", "needOf", "perSheetOf", "perSheetChoices", "rng", "seedOf", "why", "offered",
            "isPinned", "pool", "catCounts", "setPick", "setPin", "pickRows", "wordsFor", "fillEvent", "denseOf", "card", "cards",
-           "poolCells", "encode", "decode", "fromHash", "sheetPlan", "cardPlan", "layout", "fontGuess", "headPieces"]
+           "poolCells", "encode", "decode", "fromHash", "sheetPlan", "cardPlan", "layout", "fontGuess", "headPieces", "rulesLines"]
 
     def test_the_module_and_its_plain_script(self):
         r = core(self, r"""

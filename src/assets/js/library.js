@@ -576,7 +576,7 @@
       '<div class="lib-media"><div class="lib-tile" data-tone="' + esc(d.s) + '" aria-hidden="true"><span class="lib-sheet"><span class="lib-sheet-icon">' +
       icon(CFG.catIcons[d.c] || "file-text", "size-6") + '</span><span class="lib-sheet-lines"></span>' + (ft !== "pdf" ? '<span class="lib-sheet-ft">' + esc(CFG.ft[ft] || ft) + "</span>" : "") + "</span></div>" +
       (th && d.tf ? '<img class="lib-th-blur" src="' + th + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
-      (th ? "<img" + (d.tf ? ' class="lib-th-fit"' : "") + ' src="' + th + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
+      (th ? "<img" + (d.tf ? ' class="lib-th-fit"' : "") + ' src="' + th + '" alt="' + esc(t) + '" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
       (d.n && !d.or ? '<span class="badge-new lib-new">' + esc(S.isNew) + "</span>" : "") + "</div>" +
       '<div class="lib-body"><div class="lib-badges">' + srcBadge(d.s) + '<span class="badge-muted">' + esc(cats[d.c] || d.c) + "</span>" +
       (d.l && d.l !== LANG ? '<span class="badge-muted uppercase" title="' + esc(CFG.langTitle[d.l] || "") + '">' + esc(d.l) + "</span>" : "") +

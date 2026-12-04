@@ -803,8 +803,10 @@ class Page(unittest.TestCase):
             self.assertNotIn("cm-more", sec)
             # the pictures: 400 px in the grid, 300 px in the collection cards' mosaics (the same shape: 600 × 857)
             self.assertEqual({re.sub(r".*=", "=", u) for u in re.findall(r'<img src="([^"]+)" alt="[^"]+" loading="lazy"', sec)}, {"=w400"})
-            mosaic = re.findall(r'<img src="([^"]+)" alt="" loading="lazy" decoding="async" width="600" height="857"', h)
-            self.assertTrue(mosaic and all(u.endswith("=w300") for u in mosaic), mosaic)
+            mosaic = re.findall(r'cm-mosaic-ph".*?</svg><img src="([^"]+)" alt="([^"]+)" loading="lazy" decoding="async" width="600" height="857"', h)
+            self.assertTrue(mosaic and all(u.endswith("=w300") for u, _alt in mosaic), mosaic)
+            # (round 43: each with its cover's words; the mosaic is aria-hidden, the card's heading names it)
+            self.assertTrue(all(re.search(r"Grapevine|La Viña", html.unescape(alt)) for _u, alt in mosaic), mosaic)
             # a block's head: Full screen and Share only with JavaScript; ↑ back to the filter
             back = "Back to the covers filter" if lang == "en" else "Volver al filtro de portadas"
             self.assertEqual(len(re.findall(r'<a class="btn-ghost btn-sm" href="#covers" @click="up\(\$event\)" aria-label="' + back + '">', sec)), 7)

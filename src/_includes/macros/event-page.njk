@@ -1,12 +1,12 @@
 {#- Round 37 · the parts of an event's own page and a monthly series' page (src/_includes/partials/event-page.njk —
-    src/pages/event-share-leaf.njk, event-share-date.njk, event-share-series.njk). Each part draws a piece of the page's
+    src/pages/event-share-leaf.njk, event-share-series.njk). Each part draws a piece of the page's
     model (eleventy/event-page-model.js: `share.m`), translating its keys (src/_i18n/evpage.json, evkind.json).
     Imported WITH CONTEXT ({% import "macros/event-page.njk" as evp with context %}): they read the page's `lang`.
     The styles: areas/committee.css, "Round 37 · an event's own page" (.evp-*). -#}
 {% import "macros/ui.njk" as ui with context %}
 
-{#- The visible breadcrumb: Home › Events › [its series ›] the page — the same path as the site's graph (base.njk's
-    BreadcrumbList: Home → Events → the page). The page itself last, not a link (aria-current). -#}
+{#- The visible breadcrumb: Home › Events › [its series ›] the page — the same steps as the site's graph's (base.njk's
+    BreadcrumbList, from the same list: ldTrail). The page itself last, not a link (aria-current). -#}
 {% macro crumbs(list, here) %}
 <nav class="evp-crumbs" aria-label="{{ 'evpage.crumb' | t(lang) }}">
   <ol role="list">
@@ -18,7 +18,8 @@
 </nav>
 {% endmacro %}
 
-{#- The one-sentence summary at the top (the lede, then whether it is held in Spanish and who organizes it): what a
+{#- The one-sentence summary at the top (the lede, then whether it is held in Spanish and who organizes it — or whose
+    calendar it is from): what a
     person, a search engine and an AI answer read first — written in the page, never a script's. Never a meeting
     link, ID or code (the model gives the platform's name only). -#}
 {% macro lede(l, title, phrase) %}
@@ -26,7 +27,8 @@
 <p class="evp-lede">{{ l.key | t(lang, vars) }}
   {%- if l.hybrid %} {{ "evpage.lede.hybrid" | t(lang, { platform: l.hybrid }) }}{% endif %}
   {%- if l.held %} {{ l.held | t(lang) }}{% endif %}
-  {%- if l.org %} {{ l.orgKey | t(lang, { org: l.org }) }}{% endif %}</p>
+  {%- if l.org %} {{ l.orgKey | t(lang, { org: l.org }) }}{% endif %}
+  {%- if l.cal %} {{ l.cal | t(lang) }}{% endif %}</p>
 {% endmacro %}
 
 {#- Quick facts: a definition list (what, when, where — with a map for an event still to come at a real address —,
@@ -99,7 +101,7 @@
         {% if r.tentative %}<span class="mt-1.5 block">{{ ui.tentativeBadge(lang) }}</span>{% endif %}
         {% if r.current %}<span class="badge-muted mt-1.5 inline-flex">{{ "evpage.sec.this_date" | t(lang) }}</span>{% endif %}
       </span>
-      {% if thumbs and r.thumb %}<img class="evp-mini-thumb" src="{{ r.thumb }}" alt="" width="72" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}
+      {% if thumbs and r.thumb %}<img class="evp-mini-thumb" src="{{ r.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: r.title }) }}" aria-hidden="true" width="72" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.alt=''">{% endif %}
     </a>
   </li>
   {%- endfor %}
@@ -169,7 +171,8 @@
 {%- endif %}
 {% endmacro %}
 
-{#- Flyers (the series' own, or of similar events): a tile each — the flyer's picture, its title —, opened in the site's
+{#- Flyers (the series' own, or of similar events): a tile each — the flyer's picture (its words, "Flyer: <title>", for
+    image searches: the title is heard once; a picture that does not load shows none of them), its title —, opened in the site's
     viewer (data-cm-preview: committee.js CM.preview, the page's {% cmPreviewDialog %}), without JavaScript in a new
     tab. -#}
 {% macro flyerTiles(list) %}
@@ -177,7 +180,7 @@
   {%- for f in list %}
   <li>
     <a class="evp-flyer" href="{{ f.view }}" target="_blank" rel="noopener" data-cm-preview="{{ f.preview }}" data-cm-title="{{ f.title }}" data-cm-open="{{ f.view }}">
-      <span class="evp-flyer-pic">{% if f.thumb %}<img src="{{ f.thumb }}" alt="" width="240" height="320" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}<span class="evp-flyer-fallback" aria-hidden="true">{% icon "file-image", "size-8" %}</span></span>
+      <span class="evp-flyer-pic">{% if f.thumb %}<img src="{{ f.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: f.title }) }}" aria-hidden="true" width="240" height="320" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.alt=''">{% endif %}<span class="evp-flyer-fallback" aria-hidden="true">{% icon "file-image", "size-8" %}</span></span>
       <span class="evp-flyer-title"{% if f.titleLang %} lang="{{ f.titleLang }}"{% endif %}>{{ f.title }}</span>
     </a>
   </li>
@@ -190,7 +193,7 @@
 {% macro issue(x, pub, eyebrow="") %}
 {%- set mag = "Grapevine" if pub == "gv" else "La Viña" -%}
 <article class="card evp-issue cm-tone-{{ pub }}">
-  <span class="evp-issue-cover">{% if x.cover %}<img src="{{ x.cover }}" alt="" width="96" height="137" loading="lazy" decoding="async">{% else %}<span class="evp-issue-blank" aria-hidden="true">{% icon "book-open", "size-7" %}</span>{% endif %}</span>
+  <span class="evp-issue-cover">{% if x.cover %}<img src="{{ x.cover }}" alt="{{ 'committee.photos.cover_alt' | t(lang, { mag: mag, issue: x.label }) if x.label else mag }}" aria-hidden="true" width="96" height="137" loading="lazy" decoding="async" onerror="this.alt=''">{% else %}<span class="evp-issue-blank" aria-hidden="true">{% icon "book-open", "size-7" %}</span>{% endif %}</span>
   <div class="min-w-0">
     <p class="eyebrow">{{ (eyebrow + " · " + mag) if eyebrow else mag }}</p>
     <h3 class="h-card mt-1">{{ (x.label.charAt(0) | upper) + x.label.slice(1) if x.label else mag }}</h3>

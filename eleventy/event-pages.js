@@ -27,7 +27,7 @@
 //   EVENT_KIND_KEYS                   the kinds' names (= Python EVENT_TYPES: content/events `type:`)
 //   SERIES_KIND                       { "citywide-dallas": "booth", "grapevine-meeting": "online-meeting",
 //                                     "lv-monthly-workshop": "magazine-workshop" }
-//   EVENT_TIERS                       { leaf, page, date, cancelled, none } → { index, ld }
+//   EVENT_TIERS                       { leaf, page, past, cancelled, none } → { ld }
 //
 //   eventKind(ev, site?)              → { kind, family, mag ("lv" | "gv" | "both"), spanish, outside, series (its
 //                                     series' key or ""), source (which rule decided: "type" | "series-type" |
@@ -36,7 +36,7 @@
 //                                     Spanish deck for an event held in Spanish: "" none or not held in Spanish), deckClose,
 //                                     where, flyers (resolved: a pattern or ""), resources, resourceFallback,
 //                                     resourceAnchors }. ev: a /events/ event (normalizeEvents) or a data item.
-//   eventPageTier(ev, site, langs)    → "leaf" | "page" | "date" | "cancelled" | "none" — in ONE language (the plan
+//   eventPageTier(ev, site, langs)    → "leaf" | "page" | "past" | "cancelled" | "none" — in ONE language (the plan
 //                                     pairs the languages).
 //   bingoHref(ev, kind?, lang)        → "/[es/]games/bingo/#lang=…&mag=…&where=…&event=…&date=…", or "" for an event
 //                                     that is over or cancelled. ev: a /events/ event (a plan page's ev) — a data
@@ -46,19 +46,23 @@
 //                                     memoized (the same items array, site.built, site.url, languages and cancelled
 //                                     list: one plan for every template of a build).
 //     pages[]  { lang, anchor, path ("/[es/]events/<anchor>/"), ev (shaped in that language), tier ("leaf" | "page"
-//              | "date", the same in every language), index (indexable, in the sitemap), ld (the page carries its
-//              Event's structured data: cmEventPageLd), kind (eventKind), hubKey / hubPath (its series' page, "" when
-//              the series has none), target (where "See all events" goes: "/events/#<anchor>", or "/events/" for a
-//              series date that is over), titleSuffix ("" — or the words that keep two titles apart), head ({ title,
+//              | "past", the same in every language), ld (the page carries its Event's structured data:
+//              cmEventPageLd), kind (eventKind), hubKey / hubPath (its series' page, "" when the series has none),
+//              target (where "See all events" goes: "/events/#<anchor>", or "/events/" for a series date that is
+//              over), titleSuffix ("" — or the words that keep two titles apart), head ({ title, headTitle,
 //              titleTail, description, ogImage }: eventPageHead) }
 //              — every event /events/ lists but the committee meetings, an anchor unfit for an address, an anchor
-//              met twice and a cancelled event; in each language's date order (normalizeEvents).
+//              met twice, a cancelled event and (since round 43) one that some language's list lacks; in each
+//              language's date order (normalizeEvents). Since round 43 ALL of them are indexable and in the sitemap
+//              (until then a series' dates, the magazines' calendars' events and those that are over were noindex).
 //     hubs[]   { lang, key, path ("/[es/]events/series/<key>/"), kind, series (seriesNext's answer, with these next
 //              and dates), next (its next date: a shaped event), dates (its next 6 dates in date order: the rule's
 //              and those the host moved — ev.seriesOf, a month the rule skips —, never a cancelled one), datePages
 //              (each date's page in `pages`, or null), allDates / allPages (EVERY date of it still to come that the data
 //              lists — through events_until's month —, a cancelled one never, and each one's page: its page's "All
-//              dates", #evp-all-dates), target ("/events/"), index (true), titleSuffix, head (seriesPageMeta) }
+//              dates", #evp-all-dates), pastDates / pastPages (since round 43: its dates that are over and still have
+//              a page, newest first — its page's "Past dates", so no page of a date is ever out of reach),
+//              target ("/events/"), titleSuffix, head (seriesPageMeta) }
 //              — one per enabled config/site.yml recurring_events entry whose key is fit for an address and that
 //              has a date still to come in the data, in every language. A series date's page lists its series'
 //              next dates from its hub (plan.byPath[page.hubPath].dates), not from seriesNext: a moved date is
@@ -67,9 +71,11 @@
 //     byAnchor { [anchor]: { [lang]: page } }        byPath { [path]: page | hub }
 //     cancelledAnchors  the anchors kept out (cancelled events: opt.cancelled — db.events.cancelled — and any item
 //              that says cancelled itself): their notice pages are src/pages/event-share-cancelled.njk's
-//   eventPageHead(pageOrHub, site)    → { title, titleTail, description (≤ 160), ogImage }: committee.js
+//   eventPageHead(pageOrHub, site)    → { title, headTitle, titleTail, description (≤ 160), ogImage }: committee.js
 //                                     eventPageMeta for an event, seriesPageMeta for a hub, the title with its
 //                                     titleSuffix.
+//   uniqueHeads(list, headOf)         → [{ head, suffix }]: the heads of one language's pages, no two with one title or
+//                                     one description (the plan's, and the cancelled events' notices': cancelled-pages.js)
 //   relatedEvents(planOrList, page, { sameKind, n, past, site, lang })
 //                                     → [pages]: the next `n` (3) upcoming events — of the page's kind (sameKind),
 //                                     or of any kind —, or (past) the last `n` that are over, newest first. Never the
@@ -85,11 +91,11 @@
 // heldInSpanish(ev), eventCancelled(x), withoutJoinValues(text, values) (a text without the sentences that give a
 // meeting's own ID, code or link — for any other copy made for machines: /llms.txt, the search).
 //
-// Use (a pagination template's front matter — every template of one tier, so the sitemap reads it whole):
+// Use (a pagination template's front matter):
 //   const plan = (full) => eventPagePlan(full.db.events.items, full.site, full.languages,
 //     { cancelled: full.db.events.cancelled });
-//   pagination: { data: "db.events.items", size: 1, alias: "share", before: (items, full) => plan(full).pages
-//     .filter((p) => p.index) }                    (the noindex template: !p.index; the series' pages: .hubs)
+//   pagination: { data: "db.events.items", size: 1, alias: "share", before: (items, full) => plan(full).pages }
+//                                                  (the series' pages: .hubs)
 //   eleventyComputed: { title: (d) => d.share.head.title, description: (d) => d.share.head.description, … }
 // Pass full.db.events.items, not the `items` the pagination hands `before`: Eleventy gives each template its own
 // copy of those (checked with Eleventy 3.1), while full.db.events.items is one array for every template — the memo
@@ -97,24 +103,29 @@
 // ==========================================================================================================
 //
 // Which page (the judge's spec §3; `now` is site.built, one moment for every template of the build):
-//   leaf       an upcoming one-off event that eventLeaf takes (a place with a real address in every language, no
-//              page elsewhere …): indexable, with its Event's structured data — a tentative one too (content/events
-//              `tentative: true`), as before round 37: EventScheduled (schema.org has no "to be confirmed" status;
-//              its page says "Details to be confirmed");
-//   page       any other upcoming one-off event (a place to be announced, online only, its own page on neta65.org,
-//              an address in one language only …): indexable, no Event markup;
-//   date       a date of a monthly series (ev.recurring, or a date the host moved: ev.seriesOf), an event from
-//              Grapevine's or La Viña's own calendar, and any event that is over (while events.json keeps it): a
-//              page all the same, noindex and out of the sitemap — many near-copies, or theirs to describe;
-//   cancelled  a cancelled event still to come: its notice page (indexable; U1's template) — never in `pages`;
+//   leaf       still to come and held at a place with a real street address in every language (eventLeaf): its page
+//              carries its Event's structured data — a tentative one too (content/events `tentative: true`), as before
+//              round 37: EventScheduled (schema.org has no "to be confirmed" status; its page says "Details to be
+//              confirmed") —, a date of a monthly series too since round 43 (each CityWide Saturday on its own page);
+//   page       any other event still to come (a place to be announced, online only, a city with no street, an address
+//              in one language only …): no Event markup — Google's event results take no event without a place;
+//   past       an event that is over (while events.json keeps it): "This event is over", no Event;
+//   cancelled  a cancelled event still to come: its notice page (U1's template) — never in `pages`;
 //   none       a committee meeting (its page is /meetings/#committee-meeting), an anchor unfit for an address, a
 //              cancelled event that is over: no page.
-// A page is indexable, or has its Event, only when it is so in EVERY language (its twin by hreflang): an anchor that
-// one language's list lacks is a "date" page in the others.
+// Every one of these pages is indexable (since round 43; the owner: "remove all noindex" — Search Console listed
+// them as "Excluded by 'noindex' tag"): its own canonical, its twin in the other language (hreflang), the sitemap, the
+// site's graph with its breadcrumb. Until round 43 a tier "date" — a date of a monthly series, an event from
+// Grapevine's or La Viña's own calendar, one that is over — was noindex and out of the sitemap ("many near-copies, or
+// theirs to describe"): each date's page now has its day in its title, its h1 and its description, and lists the dates
+// around its own.
+// A page is written, and has its Event, only when it is so in EVERY language (its twin by hreflang): an event that one
+// language's list lacks has no page (its links go to its card).
 
 import {
   normalizeEvents, eventLeaf, eventPagePath, eventPageMeta, eventAnchor, eventHost, eventPlace, seriesNext,
-  seriesPagePath, seriesPageMeta, eventsTitleTail, heldInSpanish, eventCancelled, tidyBrackets, withoutJoinValues, EVENT_PAGE_ANCHOR,
+  seriesPagePath, seriesPageMeta, eventsTitleTail, heldInSpanish, eventCancelled, tidyBrackets, withoutJoinValues, clipDescription,
+  EVENT_PAGE_ANCHOR,
 } from "./filters/committee.js";
 import { eventTone, titlesOf, areaOrientation } from "./filters/event-tone.js";
 
@@ -388,14 +399,14 @@ export function eventKind(ev, site) {
 /* ------------------------------------------------------------------ */
 /*  Tiers                                                              */
 /* ------------------------------------------------------------------ */
-/** What each tier's page is (see the top of this file): indexable (in the sitemap) and with its Event markup. */
+/** What each tier's page is (see the top of this file): with its Event markup or not — all of them indexable. */
 export const EVENT_TIERS = Object.freeze({
-  leaf: Object.freeze({ index: true, ld: true }),
-  page: Object.freeze({ index: true, ld: false }),
-  date: Object.freeze({ index: false, ld: false }),
+  leaf: Object.freeze({ ld: true }),
+  page: Object.freeze({ ld: false }),
+  past: Object.freeze({ ld: false }),
   // (its notice page: EventCancelled when it was to be held at a place — U1's template decides its markup)
-  cancelled: Object.freeze({ index: true, ld: false }),
-  none: Object.freeze({ index: false, ld: false }),
+  cancelled: Object.freeze({ ld: false }),
+  none: Object.freeze({ ld: false }),
 });
 
 /** The tier of a /events/ event's page in ONE language (eventPagePlan pairs the languages): see the top of this
@@ -404,7 +415,7 @@ export function eventPageTier(ev, site, langs = ["en", "es"]) {
   if (!ev || typeof ev !== "object" || ev.committee) return "none";
   if (typeof ev.anchor !== "string" || !EVENT_PAGE_ANCHOR.test(ev.anchor)) return "none";
   if (eventCancelled(ev)) return ev.past ? "none" : "cancelled";
-  if (ev.past || ev.recurring || ev.seriesOf || (ev.group === "calendar" && !ev.host)) return "date";
+  if (ev.past) return "past";
   return eventLeaf(ev, site, langs) ? "leaf" : "page";
 }
 
@@ -432,7 +443,7 @@ function titleIn(ev, L, pageLang) {
   if (L === pageLang && ev.title) return ev.title;
   const rec = recordOf(ev);
   const tr = rec.i18n && rec.i18n.title && rec.i18n.title[L];
-  return tidyBrackets(tr || (rec.lang === L ? rec.title : "") || ev.title || rec.title || "");
+  return tidyBrackets(tr || (rec.lang === L ? rec.title : "") || ev.title || rec.title || "", L);
 }
 
 /**
@@ -465,18 +476,26 @@ const eventsPath = (lang) => (lang && lang !== "en" ? `/${lang}/events/` : "/eve
 const plans = new WeakMap();          // items → [{ key, cancelled, plan }]
 const NO_ITEMS = [];
 
-/** The head of an event's page or a series' page (a plan's page / hub) → { title, titleTail, description, ogImage }:
+/** The head of an event's page or a series' page (a plan's page / hub) → { title, headTitle (an event's only), titleTail,
+ *  description, ogImage }:
  *  committee.js eventPageMeta (an event's title with its day) or seriesPageMeta (a series' title with its rule), and
- *  the title with its titleSuffix (" — Tyler": eventPagePlan's, when two pages of a language would share a title).
+ *  the title (and the tab's) with its titleSuffix (" — Tyler": eventPagePlan's, when two pages of a language would
+ *  share a title).
  *  An event's description never gives its own meeting ID, code or link, not even bare (committee.js
  *  withoutJoinValues: its summary without those sentences, before eventPageMeta's plainLine). */
 export function eventPageHead(page, site) {
   if (!page || typeof page !== "object") return null;
   const hub = !!(page.key && page.series);
-  const head = hub ? seriesPageMeta(page, site, page.lang) : eventPageMeta(withoutOwnJoin(page.ev), site, page.lang);
-  if (!page.titleSuffix) return head;
-  const title = `${head.title} — ${page.titleSuffix}`;
-  return { ...head, title, titleTail: eventsTitleTail(title, page.lang) };
+  return withSuffix(hub ? seriesPageMeta(page, site, page.lang) : eventPageMeta(withoutOwnJoin(page.ev), site, page.lang),
+    page.titleSuffix, page.lang);
+}
+
+// A head whose title ends with the words that keep it apart from another page's (" — Tyler"; "": the head as it is).
+function withSuffix(head, suffix, lang) {
+  if (!suffix) return head;
+  const more = (title) => `${title} — ${suffix}`;
+  const title = more(head.title);
+  return { ...head, title, ...(head.headTitle ? { headTitle: more(head.headTitle) } : {}), titleTail: eventsTitleTail(title, lang) };
 }
 
 // A /events/ event whose summary gives none of its own ways in (withoutJoinValues: its meeting ID or code, its online
@@ -496,16 +515,30 @@ function cityOf(ev) {
 }
 
 /** Titles unique in each language (the [seo] check: no two pages of a language share a <title>): the hubs first,
- *  then the indexable pages, then the others, each in date order. The first page of a title keeps it as it is; a
- *  later one gets " — <its city>" when no earlier page of that title is in that city, else " — <its time>" (no
- *  earlier one at that time), else both, else " — 2", " — 3" … — always a title not taken yet. */
+ *  then the events still to come, then those that are over, each in date order (uniqueHeads). */
 function setHeads(list, site) {
+  uniqueHeads(list, (p) => eventPageHead(p, site)).forEach(({ head, suffix }, i) => {
+    list[i].head = head;
+    list[i].titleSuffix = suffix;
+  });
+}
+
+/** The heads of one language's pages, no two with one title or (since round 43) one description, whatever the data
+ *  says — the events' and the series' pages (setHeads) and the cancelled events' notices (cancelled-pages.js) alike →
+ *  [{ head, suffix }], one per page, in the list's order.
+ *    list    the pages ({ lang, ev } or a hub: { lang, next }); headOf(page) → its head, with no suffix
+ *  A title: the first page of it keeps it as it is; a later one gets " — <its city>" when no earlier page of that title
+ *  is in that city, else " — <its time>" (no earlier one at that time), else both, else " — 2", " — 3" … — always a title
+ *  not taken yet. A description: a later page of one starts it with its own title — or, when the title is so long that
+ *  the cut (160 characters) leaves nothing of its own, with the words that keep the title apart, or a number. */
+export function uniqueHeads(list, headOf) {
   const taken = new Set();
+  const said = new Set();             // the descriptions given
   const earlier = new Map();          // a title → the [city, time] of the pages that had it before
-  for (const p of list) {
-    p.titleSuffix = "";
-    p.head = eventPageHead(p, site);
-    const base = p.head.title;
+  return list.map((p) => {
+    let head = headOf(p);
+    let suffix = "";
+    const base = head.title;
     const ev = p.ev || p.next || {};
     const facts = [cityOf(ev), ev.multiDay ? "" : String(ev.timeLabel || "").trim()];
     if (taken.has(base)) {
@@ -513,19 +546,26 @@ function setHeads(list, site) {
       const differs = (i) => facts[i] && before.every((f) => f[i] !== facts[i]);
       const tries = [differs(0) ? facts[0] : "", differs(1) ? facts[1] : "",
         facts[0] && facts[1] && before.every((f) => f[0] !== facts[0] || f[1] !== facts[1]) ? `${facts[0]}, ${facts[1]}` : ""];
-      let suffix = tries.find((s) => s && !taken.has(`${base} — ${s}`)) || "";
+      suffix = tries.find((s) => s && !taken.has(`${base} — ${s}`)) || "";
       for (let n = 2; !suffix; n++) if (!taken.has(`${base} — ${n}`)) suffix = String(n);
-      p.titleSuffix = suffix;
-      p.head = eventPageHead(p, site);
+      head = withSuffix(head, suffix, p.lang);
     }
     earlier.set(base, [...(earlier.get(base) || []), facts]);
-    taken.add(p.head.title);
-  }
+    taken.add(head.title);
+    if (said.has(head.description)) {
+      const after = (words) => clipDescription(`${words}. ${head.description}`);
+      let own = [head.title, suffix].filter(Boolean).map(after).find((d) => !said.has(d)) || "";
+      for (let n = 2; !own; n++) if (!said.has(after(n))) own = after(n);
+      head = { ...head, description: own };
+    }
+    said.add(head.description);
+    return { head, suffix };
+  });
 }
 
 /**
  * Every event's own page and every monthly series' page, in every language (INTERFACE) — the one answer the page
- * templates paginate over (each its tier: `pages.filter((p) => p.index)` …), the links to them read
+ * templates paginate over, the links to them read
  * (committee.js eventPageHref with { plan }), /llms.txt lists from and the search points at.
  *   items     db.events.items (the events.json records)
  *   site      the `site` global: site.built is the moment every page is decided at (one build, one moment — the
@@ -554,7 +594,7 @@ function buildPlan(items, site, langs, cancelled) {
   const now = Number.isFinite(built) ? new Date(built) : new Date();
   const cancelledAnchors = new Set([...cancelled, ...items.filter(eventCancelled)].filter(Boolean).map(eventAnchor));
   // 1) each language's events, as /events/ lists them, and each one's tier in that language
-  const rows = [];
+  const every = [];
   const byLang = {};
   for (const lang of langs) {
     const seen = new Set();
@@ -566,19 +606,23 @@ function buildPlan(items, site, langs, cancelled) {
       const tier = eventPageTier(ev, site, langs);
       if (tier === "none" || tier === "cancelled") continue;
       const row = { lang, anchor: ev.anchor, ev, tier };
-      rows.push(row);
+      every.push(row);
       byLang[lang].set(ev.anchor, row);
     }
   }
-  // 2) one tier for every language: indexable only with its twin in each language (hreflang), its Event only when it
-  //    is a leaf in each
-  const anchors = new Set(rows.map((r) => r.anchor));
+  // 2) a page only with its twin in each language (hreflang, the language switch: an address that one language lacks
+  //    would be a link to nothing), and one tier for them all: its Event only when it is a leaf in each
+  const anchors = new Set(every.map((r) => r.anchor));
   for (const a of anchors) {
     const twins = langs.map((l) => byLang[l].get(a));
-    const tier = twins.every(Boolean) && twins.every((r) => r.tier === "leaf") ? "leaf"
-      : twins.every(Boolean) && twins.every((r) => r.tier === "leaf" || r.tier === "page") ? "page" : "date";
-    for (const r of twins) if (r) r.tier = tier;
+    if (!twins.every(Boolean)) {
+      for (const l of langs) byLang[l].delete(a);
+      continue;
+    }
+    const tier = twins.every((r) => r.tier === "leaf") ? "leaf" : twins.some((r) => r.tier === "past") ? "past" : "page";
+    for (const r of twins) r.tier = tier;
   }
+  const rows = every.filter((r) => byLang[r.lang].get(r.anchor) === r);
   // 3) the series' pages: an enabled config/site.yml entry, a key fit for an address, a date still to come in the
   //    data (not cancelled) — in every language
   const raw = site.recurring_events;
@@ -616,8 +660,11 @@ function buildPlan(items, site, langs, cancelled) {
         && (r.ev.recurring ? r.ev.series === k : r.ev.seriesOf === k)).map((r) => r.ev)]
         .filter((d) => !cancelledAnchors.has(d.anchor) && !eventCancelled(d))
         .sort((a, b) => a.startMs - b.startMs || String(a.anchor).localeCompare(String(b.anchor)));
+      // …and its dates that are over and still have a page (events.json keeps them 90 days), newest first
+      const pastDates = rows.filter((r) => r.lang === lang && r.ev.past && (r.ev.recurring ? r.ev.series === k : r.ev.seriesOf === k))
+        .map((r) => r.ev).sort((a, b) => b.startMs - a.startMs || String(a.anchor).localeCompare(String(b.anchor)));
       hubs.push({ lang, key: k, path: seriesPagePath(k, lang), kind: eventKind(dates[0], site), series: hubSeries,
-        next: dates[0], dates, datePages: [], allDates, allPages: [], target: eventsPath(lang), index: true,
+        next: dates[0], dates, datePages: [], allDates, allPages: [], pastDates, pastPages: [], target: eventsPath(lang),
         titleSuffix: "", head: null });
     });
   }
@@ -628,10 +675,8 @@ function buildPlan(items, site, langs, cancelled) {
   const pages = rows.map((r) => {
     const kind = eventKind(r.ev, site);
     const hubKey = kind.series && twinned.includes(kind.series) ? kind.series : "";
-    const tier = EVENT_TIERS[r.tier];
     return {
-      lang: r.lang, anchor: r.anchor, path: eventPagePath(r.ev, r.lang), ev: r.ev, tier: r.tier, index: tier.index,
-      ld: tier.ld, kind, hubKey, hubPath: hubKey ? seriesPagePath(hubKey, r.lang) : "",
+      lang: r.lang, anchor: r.anchor, path: eventPagePath(r.ev, r.lang), ev: r.ev, tier: r.tier, ld: EVENT_TIERS[r.tier].ld, kind, hubKey, hubPath: hubKey ? seriesPagePath(hubKey, r.lang) : "",
       target: eventsPath(r.lang) + (r.ev.past && r.ev.recurring ? "" : "#" + r.anchor), titleSuffix: "", head: null,
     };
   });
@@ -644,12 +689,13 @@ function buildPlan(items, site, langs, cancelled) {
   for (const h of keptHubs) {
     h.datePages = h.dates.map((d) => byAnchor[d.anchor]?.[h.lang] || null);
     h.allPages = h.allDates.map((d) => byAnchor[d.anchor]?.[h.lang] || null);
+    h.pastPages = h.pastDates.map((d) => byAnchor[d.anchor]?.[h.lang] || null);
     byPath[h.path] = h;
   }
   // 5) the heads, titles unique in each language
   for (const lang of langs) {
-    setHeads([...keptHubs.filter((h) => h.lang === lang), ...pages.filter((p) => p.lang === lang && p.index),
-      ...pages.filter((p) => p.lang === lang && !p.index)], site);
+    const own = pages.filter((p) => p.lang === lang);
+    setHeads([...keptHubs.filter((h) => h.lang === lang), ...own.filter((p) => !p.ev.past), ...own.filter((p) => p.ev.past)], site);
   }
   return { pages, hubs: keptHubs, hubKeys: twinned, byAnchor, byPath, cancelledAnchors: [...cancelledAnchors].sort(),
     langs, now: now.toISOString() };

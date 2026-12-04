@@ -3,9 +3,10 @@
 //   [icon] / [community] / [media] / [read] / [published]  an icon that does not exist (or is not in its page's sprite);
 //   [sitemap]  a page the sitemap must list is missing (renamed, or left out by mistake);
 //   [seo]      what search engines read is inconsistent (eleventy/seo-check.js, once the pages are written): a page
-//              the sitemap lists is not built, is not its own canonical, is noindex, or has no title or description;
-//              two pages of one language share a title; a page that may be indexed is not in the sitemap; (round
-//              35) a page over 1.8 MB of HTML or with structured data that ends past 1.5 MB (Googlebot reads
+//              marked noindex (round 43: none may be); one the sitemap lists that is not built, is not its own
+//              canonical, or has no title or description; two pages of one language that share a title or a
+//              description; a page with its own canonical that is not in the sitemap; a redirect that does not name its
+//              target; (round 35) a page over 1.8 MB of HTML or with structured data that ends past 1.5 MB (Googlebot reads
 //              only the first 2 MB); config/site.yml search_engines.ai_training neither "allow" nor "disallow";
 //   [search]   (round 37, eleventy/seo-check.js searchProblems) the site search misses a page the sitemap lists,
 //              links a page or #anchor the build does not have, or its index is at or over its 4 MB limit (from

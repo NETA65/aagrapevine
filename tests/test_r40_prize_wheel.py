@@ -539,7 +539,7 @@ class Settings(unittest.TestCase):
           out({ res, polluted: polluted(), keys: Object.keys(W.normalize({}, {})) });""", data={"hostile": HOSTILE, "presets": PRESETS})
         ids = {p["id"] for p in PRESETS}
         self.assertEqual(r["polluted"], 0)
-        self.assertEqual(r["keys"], ["v", "lang", "n", "slots", "title", "ink", "sound", "fmt", "paper", "orient"])
+        self.assertEqual(r["keys"], ["v", "lang", "n", "slots", "title", "ink", "sound", "fmt", "info", "paper", "orient"])
         for s in r["res"]:
             with self.subTest(settings=str(s)[:120]):
                 self.assertIn(s["n"], (2, 4, 8))
@@ -593,7 +593,7 @@ class Settings(unittest.TestCase):
           for (let k = 0; k < 300; k++) {
             const raw = { lang: pick(["en", "es"]), n: pick([2, 4, 8]), title: pick(["", "Spin it, friend!", "¿Qué tal? 50/50 & more"]),
                           ink: pick(["color", "bw"]), fmt: pick(["wheel", "pointer", "sign"]), paper: pick(["letter", "a4"]),
-                          orient: pick(["portrait", "landscape"]), sound: pick([true, false]), slots: [] };
+                          orient: pick(["portrait", "landscape"]), sound: pick([true, false]), info: pick([true, false]), slots: [] };
             for (let i = 0; i < 8; i++) { const p = pick(ids); raw.slots.push(p ? { p, t: "" } : { p: "", t: pick(words) }); }
             const s = W.normalize(raw, { presets: P, lang: "en" });
             const back = W.decode(W.encode(s), { presets: P, lang: pick(["en", "es"]) });
@@ -729,7 +729,9 @@ class Plan(unittest.TestCase):
                 for pg in p["pages"]:
                     if pg["kind"] == "wheel":
                         cut = pg["d"] * (R + 22 + 16) / C
-                        self.assertLessEqual(cut, min(area["w"], area["h"] - 0.95 - 0.55 - 0.3) + 0.01)
+                        # (prize-wheel-core.js HEAD_IN, GAP_IN, FOOT_IN; upright the line of instructions and the Meetings
+                        # & contact strip are under the wheel, on its side beside it: tests/test_r43_wheel.py)
+                        self.assertLessEqual(cut, min(area["w"], area["h"] - 0.86 - 0.12 - 0.3) + 0.01)
                         self.assertGreater(cut, 5.0)
                         self.assertAlmostEqual(pg["minFont"] * pg["d"] * 72 / 1000, 9, delta=0.01, msg="9 pt on paper")
                     elif pg["kind"] == "pointer":
@@ -751,7 +753,7 @@ class Plan(unittest.TestCase):
                         self.assertGreaterEqual(pg["pt"], 9)
                         self.assertLessEqual(pg["pt"], 60)
                         self.assertLessEqual(x["widest"] * pg["pt"] / 72, area["w"] - 0.9 + 0.01, "every prize on one line")
-                        self.assertLessEqual(x["n"] * pg["pt"] * 1.75 / 72, area["h"] - 0.95 - 0.55 - 0.3 + 0.01)
+                        self.assertLessEqual(x["n"] * pg["pt"] * 1.75 / 72, area["h"] - 1.06 - 0.12 - 0.3 + 0.01)
 
 
 # ------------------------------------------------------------------------------------------------ the build
@@ -814,7 +816,7 @@ class Built(unittest.TestCase):
             with self.subTest(lang=L):
                 self.assertEqual(soup.html.get("lang"), L)
                 site_title = (site["title_es"] or site["title"]) if L == "es" else site["title"]
-                self.assertEqual(soup.title.string, f"{self.s['wheel.title'][L]} · {site_title} — NETA 65")
+                self.assertEqual(soup.title.string, f"{self.s['headtitle.wheel.title'][L]} · {site_title} — NETA 65")
                 self.assertEqual(soup.select_one('meta[name="description"]')["content"], self.s["wheel.meta_desc"][L])
                 self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], base + url)
                 alt = {a["hreflang"]: a["href"] for a in soup.select('link[rel="alternate"][hreflang]')}
@@ -824,7 +826,8 @@ class Built(unittest.TestCase):
                 self.assertEqual([(i["position"], i["name"], i.get("item")) for i in crumbs["itemListElement"]],
                                  [(1, self.s["nav.home"][L], base + ("/es/" if L == "es" else "/")),
                                   (2, self.s["nav.games"][L], base + GAMES[L]), (3, self.s["wheel.title"][L], None)])
-                self.assertEqual({a["href"] for a in soup.select('a[aria-current="page"]')}, {GAMES[L]})
+                # (the menu's; the page's own tab, in the games' bar, is tests/test_r43_games.py Bars)
+                self.assertEqual({a["href"] for a in soup.select('a[aria-current="true"]:not(.cm-subnav-link)')}, {GAMES[L]})
                 self.assertEqual(soup.select_one(".gv-hero-eyebrow").get_text(" ", strip=True), self.s["wheel.eyebrow"][L])
 
     def test_the_scripts_the_stylesheet_and_the_words(self):
@@ -857,7 +860,8 @@ class Built(unittest.TestCase):
                 self.assertEqual(d["ui"]["spinning"], self.s["wheel.ui.spinning"][L])
                 self.assertEqual(d["sheet"]["es"]["title"], "¡Gira la rueda!")
                 self.assertEqual(d["sheet"]["en"]["title"], "Spin the wheel!")
-                self.assertTrue(d["site"])
+                # (the site's address for the small print's "© 2026 …": the layout's #gm-info)
+                self.assertNotIn("site", d)
                 # the markup prize: words everywhere — in the JSON as escapes, in the options as text
                 block = re.search(r'<script type="application/json" id="wheel-data">(.*?)</script>', html, re.S).group(1)
                 self.assertNotIn("<", block)
@@ -877,7 +881,7 @@ class Built(unittest.TestCase):
                 sheet = nojs.select_one(".gm-sample > .gm-sample-stage > article.gm-sheet.whl-sheet")
                 self.assertIsNotNone(sheet)
                 self.assertEqual((sheet["data-kind"], sheet["data-ink"], sheet["lang"]), ("wheel", "color", L))
-                self.assertEqual(sheet["style"], "--pw:8.5in;--ph:11in;--m:0.5in")
+                self.assertEqual(sheet["style"], "--pw:8.5in;--ph:11in;--m:0.4in")
                 self.assertEqual(sheet.select_one(".gm-sheet-title").get_text(), self.s["wheel.sheet.title"][L])
                 svg = sheet.select_one("svg.whl-sheet-svg")
                 core_svg = core(self, r"""
@@ -890,7 +894,7 @@ class Built(unittest.TestCase):
                   const build = W.layout(s, labels, { minFont: Math.max(page.minFont, 34) });
                   const first = W.normalize({}, { presets: input.presets, lang: input.L });
                   out({ svg: plain(W.svg(lay, { hub: "mark", cut: true })), build: plain(W.svg(build, { hub: "mark", cut: true })),
-                        same: JSON.stringify(plain(first)) === JSON.stringify(plain(s)), labels, d: page.d, floor: page.minFont });""",
+                        same: JSON.stringify(plain(first)) === JSON.stringify(plain(s)), labels, d: page.d, trim: page.trim, floor: page.minFont });""",
                                 data={"L": L, "presets": self.b["data"][L]["presets"],
                                       "words": {"prize": self.s["wheel.sheet.prize"][L], "title": self.s["wheel.sheet.title"][L]}})
                 self.assertTrue(core_svg["same"], "the sample's settings are a first visit's")
@@ -898,7 +902,8 @@ class Built(unittest.TestCase):
                 self.assertEqual(flat(core_svg["build"]["nodes"]), flat(core_svg["svg"]["nodes"]),
                                  "the build's floor (34) and the page's give the same wheel (WHL review R4)")
                 self.assertEqual(svg.get("viewbox") or svg.get("viewBox"), core_svg["svg"]["viewBox"])
-                self.assertEqual(svg["style"], f"width:{core_svg['d']}in;height:{core_svg['d']}in")
+                # (its blank edge outside the cut circle taken off around it: the plan's trim)
+                self.assertEqual(svg["style"], f"width:{core_svg['d']}in;height:{core_svg['d']}in;margin:-{core_svg['trim']}in")
                 self.assertEqual(svg["aria-label"], self.s["wheel.sheet.wheel_alt"][L].replace("{list}", ", ".join(core_svg["labels"])))
                 got = [(el.name, dict(el.attrs), el.get_text() if el.name == "tspan" else "")
                        for el in svg.find_all(True) if el.name in ("circle", "g", "path", "text", "tspan")]

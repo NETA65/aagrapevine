@@ -3,6 +3,7 @@
 // (every file there is loaded as a plugin) and not in the template's front matter (whose top-level names all become
 // page data, merged deep into every page).
 import { normalizeEvents, eventLd, eventPagePath, cancelledPageMeta, withoutJoinDetails, EVENT_PAGE_ANCHOR } from "./filters/committee.js";
+import { uniqueHeads } from "./event-pages.js";
 import { eventTone } from "./filters/event-tone.js";
 
 const RELATED_MAX = 3;
@@ -20,7 +21,8 @@ const tagsOf = (ev) => new Set((Array.isArray(ev.item?.tags) ? ev.item.tags : []
  *   target   where "See all events" goes: /events/ (the event has no card there any more);
  *   ld       its Event, EventCancelled (committee.js eventLd) — only when it was to be held at a place with a real
  *            address in every language, as for every event page;
- *   meta     its title, description and words (committee.js cancelledPageMeta);
+ *   meta     its title, description and words (committee.js cancelledPageMeta) — no two notices of a language with one
+ *            title or description (since round 43; event-pages.js uniqueHeads: " — <its city>" …, as the events' pages);
  *   note     its summary without how to join (withoutJoinDetails);
  *   related  up to RELATED_MAX events still to come of the same kind — the same colour (eventTone) and a tag in
  *            common (a La Viña workshop: the next La Viña workshops and events) —, a monthly series by its next date
@@ -65,9 +67,14 @@ export function cancelledPages(cancelled, items, site, langs) {
   // in every language alike: a page only when every language has one; its Event only when every language has it
   const all = new Map();
   for (const s of out) all.set(s.ev.anchor, [...(all.get(s.ev.anchor) || []), s]);
-  return out.filter((s) => {
+  const kept = out.filter((s) => {
     const list = all.get(s.ev.anchor);
     s.ld = list.every((x) => x.ld);
     return list.length === ls.length;
   });
+  for (const lang of ls) {
+    const own = kept.filter((s) => s.lang === lang);
+    uniqueHeads(own, (s) => s.meta).forEach(({ head }, i) => { own[i].meta = head; });
+  }
+  return kept;
 }

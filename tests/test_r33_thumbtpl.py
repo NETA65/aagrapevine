@@ -90,7 +90,7 @@ class Source(unittest.TestCase):
         self.assertIn('<img src="{{ ci.cover | cmListThumb }}" width="480" height="686"', t)
         # bigger than 128 px (or loaded large further down the page): the 480 px file
         self.assertIn('<img class="shop-book-cover read-cover-frame" src="{{ b.image }}"', t)
-        self.assertIn('<img src="{{ sp.image }}" alt="" width="480" height="480"', t)
+        self.assertIn('<img src="{{ sp.image }}" alt="{{ sp.title }}" width="480" height="480"', t)
         self.assertIn('teaser.push({ src: sp.image,', t)
         self.assertEqual(t.count("| cmListThumb"), 1)
 

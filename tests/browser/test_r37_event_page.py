@@ -1,5 +1,5 @@
 """Round 37 · the event pages on the built site, in a real browser at a phone's width (390 px): an indexable event's
-own page (with its Event), a monthly series' date (noindex), the series' own page (/events/series/<key>/) and — when
+own page (with its Event), a monthly series' date, the series' own page (/events/series/<key>/) and — when
 the build has one — a cancelled event's notice (tests/browser/__init__.py says how to run these; they share
 test_site_in_browser.py's site server and browser). The build and its markup on their own: tests/test_r37_event_pages.py.
 
@@ -41,12 +41,14 @@ def pick() -> dict:
                 out["date"] = re.sub(r"^/(?:[^/]+/)*?(events/)", r"\1", dates.group(1).split("#")[0]).lstrip("/")
         elif "data-ev-cancelled" in body:
             out.setdefault("notice", path)
+        elif "/ev-recurring-" in "/" + path:
+            continue                          # (since round 43 every date of a series is in the sitemap: "date", above)
         elif "application/ld+json" in body and "data-evp-bingo" in body:
             out.setdefault("leaf", path)
             # (the last one in the sitemap's order with a flyer: the event furthest down /events/)
             if "cm-flyer-thumb" in body:
                 out.setdefault("flyer", path)
-        if not path.startswith("events/series/") and "data-ev-cancelled" not in body and "evp-crumbs" in body:
+        if not path.startswith("events/series/") and "data-ev-cancelled" not in body and "evp-crumbs" in body                 and "evp-banner is-past" not in body:
             out["far"] = path
     return out
 

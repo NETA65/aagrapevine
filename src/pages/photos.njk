@@ -4,7 +4,7 @@ permalink: "{{ '/' if lang == 'en' else '/es/' }}photos/index.html"
 layout: layouts/base.njk
 pageKey: photos
 titleKey: nav.photos
-ldType: CollectionPage
+ldType: ImageGallery
 descKey: committee.photos.meta_desc
 pageScripts: ["/assets/vendor/glightbox.min.js", "/assets/js/committee.js"]
 pageStyles: ["/assets/vendor/glightbox.min.css"]
@@ -98,7 +98,7 @@ eleventyComputed:
     <li>
       <a href="#{{ a.slug }}" class="card card-link group block overflow-hidden no-underline">
         <div class="cm-mosaic cm-mosaic-{{ a.cover | length }}" aria-hidden="true">
-          {% for c in a.cover %}<span>{% icon "image", "size-7 cm-mosaic-ph" %}<img src="{{ c.thumb }}" alt="" loading="lazy" decoding="async" width="600" height="600" referrerpolicy="no-referrer" onerror="this.remove()"></span>{% else %}<span class="grid place-items-center text-faint">{% icon "images", "size-10" %}</span>{% endfor %}
+          {% for c in a.cover %}<span>{% icon "image", "size-7 cm-mosaic-ph" %}<img src="{{ c.thumb }}" alt="{{ a.title }}" loading="lazy" decoding="async" width="600" height="600" referrerpolicy="no-referrer" onerror="this.remove()"></span>{% else %}<span class="grid place-items-center text-faint">{% icon "images", "size-10" %}</span>{% endfor %}
         </div>
         <div class="flex items-start justify-between gap-3 p-5">
           <div class="min-w-0">
@@ -122,7 +122,7 @@ eleventyComputed:
     <li>
       <a href="#{{ m.id }}" class="card card-link group block overflow-hidden no-underline">
         <div class="cm-mosaic cm-mosaic-covers is-{{ m.pub }} cm-mosaic-covers-{{ m.cover | length }}" aria-hidden="true">
-          {% for c in m.cover %}<span>{% icon "image", "size-6 cm-mosaic-ph" %}<img src="{{ c.thumb }}" alt="" loading="lazy" decoding="async" width="600" height="857" referrerpolicy="no-referrer" onerror="this.remove()"></span>{% endfor %}
+          {% for c in m.cover %}<span>{% icon "image", "size-6 cm-mosaic-ph" %}<img src="{{ c.thumb }}" alt="{{ c.alt }}" loading="lazy" decoding="async" width="600" height="857" referrerpolicy="no-referrer" onerror="this.remove()"></span>{% endfor %}
         </div>
         <div class="flex items-start justify-between gap-3 p-5">
           <div class="min-w-0">

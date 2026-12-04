@@ -26,8 +26,8 @@ shared core under it (GVGames) has tests/test_r40_games_core.py.
                   decoy left reads as Easy (never "some titles have no cover" over a list without one).
   * Pages       — every format × difficulty × count of sheets, the same or not, with or without the answer key: the
                   page count (worked out here on its own) and the pages' order; each page's sizes inside its paper,
-                  nothing under 7 pt; a cover's alt text "Cover n" / "Portada n", never its title; the footer (the
-                  books' address on the Shop, the round-14 credit line); no covers → error "none", too few → "short".
+                  nothing under 7 pt; a cover's alt text "Cover n" / "Portada n", never its title; the footer (our
+                  site with its © and year, where the books are on it, the round-14 credit line); no covers → error "none", too few → "short".
                   Each page is its set's draw (the covers in order, the list, the title cards), and each answer key
                   answers it: the boxes' numbers, a Hard sheet's titles on their lines, the show cards' numbers and
                   titles, the memory cards' covers with their titles and the extra titles; its footer names what its
@@ -42,7 +42,7 @@ shared core under it (GVGames) has tests/test_r40_games_core.py.
                   breadcrumb Home › Games › Missing Titles, the menu marking Committee › Games, the scripts and the
                   ONE stylesheet; #mtl-data holds only what the game needs (no price, no link, no set or journal; a
                   missing art file → no art); the no-JS sample is the very sheet the core draws (Easy, 9 covers of the
-                  page language's store, code GV65), with "Cover n" alt texts, the credit and the Shop's address;
+                  page language's store, code GV65), with "Cover n" alt texts, the credit and where the books are;
                   the site search and the sitemap have the page. Without books: the page says the covers are not
                   here yet, and there is no builder, no sample and no data.
   * Strings     — every titles.* key the page and the builder use, in English AND Spanish; the script's placeholders;
@@ -236,7 +236,8 @@ def core(case: unittest.TestCase, js: str, data: dict | None = None, books: list
 
 
 DEFAULTS = {"pubs": "gv", "lang": "en", "level": "easy", "format": "sheet", "count": 12, "per": 1, "sheets": 1, "same": False,
-            "code": "", "key": True, "paper": "letter", "orient": "portrait", "title": "", "name": True, "ink": "color"}
+            "code": "", "key": True, "paper": "letter", "orient": "portrait", "title": "", "intro": "", "info": True, "name": True,
+            "ink": "color"}
 ALLOWED = {"pubs": ["gv", "lv", "both"], "lang": ["en", "es"], "level": ["easy", "medium", "hard"],
            "format": ["sheet", "memory", "show"], "paper": ["letter", "a4"], "orient": ["portrait", "landscape"],
            "ink": ["color", "bw"]}
@@ -255,7 +256,7 @@ def random_settings(r: random.Random) -> dict:
             s[k] = r.choice(ALLOWED[k])
         elif roll < 0.75 and k in ("count", "sheets", "per"):
             s[k] = r.randint(-3, 70)
-        elif roll < 0.75 and k in ("same", "key", "name"):
+        elif roll < 0.75 and k in ("same", "key", "info", "name"):
             s[k] = r.choice([True, False])
         elif roll < 0.75 and k == "code":
             s[k] = r.choice(["K7Q2", "GV65", "ABCD", "ZZ99XY", "bad code", ""])
@@ -278,13 +279,15 @@ def settings_problems(n: dict) -> list[str]:
     for k, lo, hi in (("count", 6, 60), ("per", 1, 2), ("sheets", 1, 100)):
         if not (isinstance(n.get(k), int) and lo <= n[k] <= hi):
             bad.append(f"{k}={n.get(k)!r}")
-    for k in ("same", "key", "name"):
+    for k in ("same", "key", "info", "name"):
         if not isinstance(n.get(k), bool):
             bad.append(f"{k}={n.get(k)!r}")
     if n.get("code") and not CODE.fullmatch(n["code"]):
         bad.append(f"code={n['code']!r}")
     if not isinstance(n.get("title"), str) or len(n["title"]) > 60 or re.search(r"[\x00-\x1f\x7f]", n["title"]):
         bad.append(f"title={n.get('title')!r}")
+    if not isinstance(n.get("intro"), str) or len(n["intro"]) > 1000 or re.search(r"[\x00-\x09\x0b-\x1f\x7f]", n["intro"]):
+        bad.append(f"intro={n.get('intro')!r}")
     return bad
 
 
@@ -292,7 +295,7 @@ def settings_problems(n: dict) -> list[str]:
 class Module(unittest.TestCase):
     API = ["VERSION", "LEVELS", "FORMATS", "PUBS", "PRESETS", "MIN_COVERS", "COUNT_MAX", "SHEETS_MAX", "TITLE_MAX", "MIN_PT",
            "DEFAULTS", "KEYS", "books", "families", "pool", "available", "titleKey", "normalize", "encode", "fromHash",
-           "draw", "decoyCount", "decoys", "plan", "page", "pages", "estIn", "wrap"]
+           "draw", "decoyCount", "decoys", "maker", "plan", "page", "pages", "estIn", "wrap"]
 
     def test_the_module_and_its_plain_script(self):
         r = core(self, r"""out({ keys: Object.keys(T), defaults: T.DEFAULTS, levels: T.LEVELS, formats: T.FORMATS, pubs: T.PUBS,
@@ -541,21 +544,23 @@ def expected_total(s: dict, k: int, decoys: int, key_per: int, have: int) -> int
     return sets * (math.ceil(k / per) + (0 if s["level"] == "hard" else 1)) + (distinct if s["key"] else 0)
 
 
+COPY = "\u00a9\u00a02026 grapevine.neta65.org"
 PAGES_JS = r"""
+const COPY = "\u00a9\u00a02026 grapevine.neta65.org";
 const res = [];
 for (const c of input.cases) {
   const s = T.normalize(c, { lang: c.lang });
   s.code = s.code || "K7Q2";
   const w = WORDS[s.lang];
-  const info = plain(T.plan(B, s, w, { site: "grapevine.neta65.org" }));
-  const pages = plain(T.pages(B, s, w, { site: "grapevine.neta65.org" }));
+  const info = plain(T.plan(B, s, w, { copy: COPY, site: "grapevine.neta65.org" }));
+  const pages = plain(T.pages(B, s, w, { copy: COPY, site: "grapevine.neta65.org" }));
   const draws = [];
   for (let n = 1; n <= s.sheets; n++) {
     const d = T.draw(B, s, n);
     draws.push({ covers: d.covers.map((b) => ({ short: b.short, lang: b.lang, art: b.art })), answer: d.answer,
                  list: d.list.map((e) => ({ num: e.num, short: e.book.short, decoy: e.decoy })) });
   }
-  res.push({ s: plain(s), info, pages, draws, one: plain(T.page(B, s, w, info.total - 1, { site: "grapevine.neta65.org" })) });
+  res.push({ s: plain(s), info, pages, draws, one: plain(T.page(B, s, w, info.total - 1, { copy: COPY, site: "grapevine.neta65.org" })) });
 }
 out(res);
 """
@@ -658,30 +663,52 @@ class Pages(unittest.TestCase):
                     g = p.get("grid") or {}
                     if p["kind"] in ("sheet",) or (p["kind"] == "key" and p["sub"] == "sheet"):
                         self.assertGreater(g["cell"], 0.5, "covers big enough to see")
-                        self.assertLessEqual(g["cols"] * g["cell"] + (g["cols"] - 1) * g["gap"], W + 1e-6)
+                        beside = p["layout"] == "side"
+                        self.assertIn(p["layout"], ("under", "row") if portrait else ("under", "row", "side"), "a column beside the covers: landscape only")
+                        self.assertLessEqual(g["cols"] * g["cell"] + (g["cols"] - 1) * g["gap"], W - (p["side"] + 0.25 if beside else 0) + 1e-6)
                         rows = math.ceil(len(p["covers"]) / g["cols"])
                         grid_h = rows * (g["cell"] + g["below"]) + (rows - 1) * g["gap"]
-                        list_h = (p["list"]["h"] + 0.38) if p["list"] else 0
-                        self.assertLess(grid_h + list_h, H - 1.2, "the covers and the list under the head and above the footer")
+                        list_h = (p["list"]["h"] + (0.22 if beside else 0.38)) if p["list"] else 0
+                        strip = p["strip"]
+                        strip_h = strip["box"]["room"] if strip else 0
+                        if p["layout"] == "row":
+                            low = max(list_h, strip["box"]["h"] + 0.16 if strip else 0)
+                            self.assertLess(grid_h + low, H - 1.2, "the covers, then the list and the strip side by side")
+                            self.assertGreaterEqual(W - p["side"] - 0.25, 1.7 * p["list"]["colsN"] + 0.22 * (p["list"]["colsN"] - 1) - 1e-6)
+                        elif beside:
+                            self.assertLess(grid_h, H - 1.2, "the covers under the head and above the footer")
+                            self.assertLess(list_h + strip_h, H - 1.2, "the list and the strip in their column")
+                        else:
+                            self.assertLess(grid_h + list_h + strip_h, H - 1.2, "the covers, the list and the strip")
                         self.assertEqual(rows, g["rows"])
                     elif p["kind"] == "memory":
                         self.assertLessEqual(g["cols"] * g["card"], W + 1e-6)
-                        self.assertLessEqual(g["rows"] * g["card"] + g["head"], H - 0.4, "the cards above the footer")
+                        under = p["strip"]["box"]["room"] if p["strip"] and p["strip"]["at"] == "foot" else 0
+                        side = p["strip"]["box"]["w"] + 0.14 if p["strip"] and p["strip"]["at"] == "side" else 0
+                        self.assertLessEqual(g["cols"] * g["card"] + side, W + 1e-6, "the strip outside the cut lines")
+                        self.assertLessEqual(g["used"] * g["card"] + g["head"] + under, H - 0.4, "the cards (and the strip) above the footer")
+                        self.assertLessEqual(g["rows"] * g["card"] + g["head"], H - 0.4)
                         self.assertLessEqual(len(p["cards"]), g["cols"] * g["rows"])
                     elif p["kind"] == "show":
                         self.assertLessEqual(p["cover"], min(W, H))
                         n = len(p["cards"])
                         self.assertLessEqual(n, s["per"])
-                        if s["per"] == 2 and not p["side"]:
-                            self.assertLessEqual(2 * (p["cover"] + p["headH"]) + 0.3, H)
+                        under = p["strip"]["box"]["room"] if p["strip"] and p["strip"]["at"] == "foot" else 0
+                        if s["per"] == 2 and not p["two"]:
+                            self.assertLessEqual(2 * (p["cover"] + p["headH"]) + 0.3 + under, H)
+                        else:
+                            self.assertLessEqual(p["cover"] + p["headH"] + under, H)
+                        if p["layout"] == "side":
+                            self.assertLessEqual(p["cover"] + 0.25 + p["side"], W + 1e-6, "the column at the cover's right")
                     if p.get("covers") or p.get("cards") or p.get("thumbs"):
                         for x in p.get("covers", []) + [y for y in p.get("cards", []) if y.get("type") != "title"] + \
                                 [y for y in p.get("thumbs", []) if not y.get("decoy")]:
                             self.assertRegex(x["alt"], r"^(Cover|Portada) \d+$", "the alt text never gives the title away")
                             self.assertTrue(x["art"].startswith("/assets/img/fixture-"))
                     foot = p["foot"]
-                    self.assertEqual(foot["books"], ("Todos estos libros: grapevine.neta65.org/es/shop/#books" if s["lang"] == "es"
-                                                     else "All these books: grapevine.neta65.org/shop/#books"))
+                    self.assertEqual(foot["copy"], COPY, "our site, with its © and year")
+                    self.assertEqual(foot["books"], "Todos estos libros: grapevine.neta65.org/es/shop/" if s["lang"] == "es"
+                                     else "All these books: grapevine.neta65.org/shop/")
                     self.assertIn(CREDIT_GV[s["lang"]], foot["credit"])
                     self.assertRegex(foot["meta"], r"(Code|Código) K7Q2")
 
@@ -930,7 +957,7 @@ try {
   const games = (await imp("src/_data/games.js")).default();
   const want = new Set(input.urls);
   out({ pages: Object.fromEntries(pages.filter((p) => want.has(p.url)).map((p) => [p.url, p.content])),
-        site: { url: site.url, title: site.title, title_es: site.title_es || "" }, host: games.site });
+        site: { url: site.url, title: site.title, title_es: site.title_es || "" }, host: games.site, copy: games.copyright });
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
 }
@@ -967,8 +994,8 @@ class Built(unittest.TestCase):
             soup = self.b["soup"][url]
             with self.subTest(lang=L):
                 self.assertEqual(soup.html.get("lang"), L)
-                site_title = (self.b["site"]["title_es"] or self.b["site"]["title"]) if L == "es" else self.b["site"]["title"]
-                self.assertEqual(soup.title.string, f"{self.s['titles.title'][L]} · {site_title} — NETA 65")
+                # (round 43: its name in full, src/_i18n/headtitle.json — it says both magazines, so only "NETA 65" follows)
+                self.assertEqual(soup.title.string, f"{self.s['headtitle.titles.title'][L]} · NETA 65")
                 self.assertEqual(soup.select_one('meta[name="description"]')["content"], self.s["titles.meta_desc"][L])
                 self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], base + url)
                 alt = {a["hreflang"]: a["href"] for a in soup.select('link[rel="alternate"][hreflang]')}
@@ -977,7 +1004,8 @@ class Built(unittest.TestCase):
                 self.assertEqual([(i["name"], i.get("item")) for i in crumbs["itemListElement"]],
                                  [(self.s["nav.home"][L], base + ("/es/" if L == "es" else "/")),
                                   (self.s["nav.games"][L], base + HUB[L]), (self.s["titles.title"][L], None)])
-                self.assertEqual({a["href"] for a in soup.select('a[aria-current="page"]')}, {HUB[L]})
+                # (the menu's; the page's own tab, in the games' bar, is tests/test_r43_games.py Bars)
+                self.assertEqual({a["href"] for a in soup.select('a[aria-current="true"]:not(.cm-subnav-link)')}, {HUB[L]})
                 sheets = [re.sub(r"\?.*$", "", h["href"]) for h in soup.select('link[rel="stylesheet"]')]
                 self.assertEqual(sheets, ["/assets/css/main.css", "/assets/css/missing-titles.css"], "ONE page-area stylesheet")
                 scripts = [re.sub(r"\?.*$", "", s["src"]) for s in soup.select("script[src]")]
@@ -1009,8 +1037,7 @@ class Built(unittest.TestCase):
         for L, url in URLS.items():
             d = json.loads(self.b["soup"][url].select_one("script#mtl-data").string)
             with self.subTest(lang=L):
-                self.assertEqual(sorted(d), ["books", "sheet", "site", "ui"])
-                self.assertEqual(d["site"], self.b["host"])
+                self.assertEqual(sorted(d), ["books", "sheet", "ui"])
                 self.assertEqual([{k: v for k, v in b.items() if k not in ("w", "h")} for b in d["books"]], want,
                                  "books only (no set, no agenda, no box of several books), in the stores' order; a missing "
                                  "art file: no art; the other names from the store's title and its translation")
@@ -1028,10 +1055,10 @@ class Built(unittest.TestCase):
           for (const L of ["en", "es"]) {
             const s = T.normalize({ lang: L, pubs: L === "es" ? "lv" : "gv", level: "easy", format: "sheet", count: 9, sheets: 1,
                                     code: "GV65", key: false, name: true }, { lang: L });
-            res[L] = plain(T.page(input.data[L].books, s, WORDS[L], 0, { site: input.data[L].site }));
+            res[L] = plain(T.page(input.data[L].books, s, WORDS[L], 0, { copy: input.copy }));
             res[L].pubs = T.draw(input.data[L].books, s, 1).covers.map((b) => b.pub);
           }
-          out(res);""", data={"data": d})
+          out(res);""", data={"data": d, "copy": self.b["copy"]})
         for L, url in URLS.items():
             soup = self.b["soup"][url]
             m = want[L]
@@ -1064,8 +1091,10 @@ class Built(unittest.TestCase):
                 self.assertEqual(sheet.select_one(".gm-sheet-field").get_text(), self.s["games.sheet.name"][L])
                 self.assertEqual(sheet.select_one(".gm-sheet-meta").get_text(), m["foot"]["meta"])
                 self.assertIn("GV65", m["foot"]["meta"])
-                self.assertEqual(sheet.select_one(".mtl-books").get_text(),
-                                 f"{'Todos estos libros' if L == 'es' else 'All these books'}: {self.b['host']}/{'es/' if L == 'es' else ''}shop/#books")
+                self.assertRegex(self.b["copy"], rf"^©\u00a0\d{{4}} {re.escape(self.b['host'])}$")
+                self.assertEqual(sheet.select_one(".mtl-books").get_text(), self.s["titles.sheet.books"][L].replace("{site}", self.b["host"]))
+                self.assertEqual(sheet.select_one(".gm-sheet-copy").get_text(), self.b["copy"])
+                self.assertEqual(sheet.select_one(".gm-sheet-foot").get_text().count(self.b["host"]), 2, "our site with its ©, and the Shop's whole address")
                 self.assertIn(CREDIT_GV[L], sheet.select_one(".mtl-credit").get_text())
 
     def test_found_by_the_site_search_and_in_the_sitemap(self):
@@ -1251,7 +1280,7 @@ class RealPool(unittest.TestCase):
         doc = json.loads((ROOT / "data" / "site" / "shop.json").read_text(encoding="utf-8"))
         r = run_js(self, r"""
           const { titlesBooks, titlesCore } = await imp("eleventy/filters/missing-titles.js");
-          const T = titlesCore(), books = titlesBooks(input.shop), W = input.words;
+          const T = titlesCore(), books = titlesBooks(input.shop), W = input.words, COPY = "\u00a9\u00a02026 grapevine.neta65.org";
           const lineIn = (pt) => pt * 1.25 / 72;
           const bad = [], seen = new Set();
           const say = (what) => { if (!seen.has(what) && bad.length < 40) { seen.add(what); bad.push(what); } };
@@ -1261,7 +1290,7 @@ class RealPool(unittest.TestCase):
           for (const [paper, orient] of [["letter", "portrait"], ["a4", "landscape"]]) for (const code of ["GV65", "K7Q2", "HJKM"]) {
             const s = T.normalize({ pubs, lang, level, count, format, paper, orient, code, sheets: 2, key: true, per: count % 2 ? 1 : 2 }, { lang });
             const at = [pubs, lang, level, count, format, paper, orient, code].join("/");
-            const info = T.plan(books, s, W[lang], { site: "grapevine.neta65.org" });
+            const info = T.plan(books, s, W[lang], { copy: COPY, site: "grapevine.neta65.org" });
             if (!info.ok) { say(at + ": " + info.error); continue; }
             const P = T.pool(books, s);
             for (let n = 1; n <= 2; n++) {
@@ -1271,7 +1300,7 @@ class RealPool(unittest.TestCase):
               for (const e of d.list) if (e.decoy && fams.indexOf(e.book.family) >= 0) say(at + ": a decoy of a shown family: " + e.book.short);
               if (d.list.length - d.covers.length !== info.decoys) say(at + ": decoys " + (d.list.length - d.covers.length) + " != " + info.decoys);
             }
-            for (const p of T.pages(books, s, W[lang], { site: "grapevine.neta65.org" })) {
+            for (const p of T.pages(books, s, W[lang], { copy: COPY, site: "grapevine.neta65.org" })) {
               pages++;
               const where = at + " " + p.kind + "-" + p.sub;
               if (p.list && p.list.pt < 7) say(where + ": list under 7 pt");

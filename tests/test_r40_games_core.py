@@ -64,9 +64,10 @@ def core(case: unittest.TestCase, js: str, data=None):
 
 
 class Module(unittest.TestCase):
-    API = ["VERSION", "LANGS", "ALPHABET", "PAPERS", "ORIENTS", "MARGIN", "MIN_PT", "HASH_MAX", "HASH_KEYS", "LIST_MAX",
+    API = ["VERSION", "LANGS", "ALPHABET", "PAPERS", "ORIENTS", "MARGIN", "MIN_PT", "INTRO_MAX", "INFO", "HASH_MAX", "HASH_KEYS", "LIST_MAX",
            "TRIES", "seedOf", "rng", "subSeed", "shuffle", "sample", "randInt", "newCode", "cleanCode", "unbiasedIndex",
-           "uint32From", "letters", "fmt", "text", "sheetBox", "encodeHash", "decodeHash", "list", "clamp", "str", "num",
+           "uint32From", "letters", "fmt", "text", "copyright", "introText", "introLines", "sheetBox", "infoBox", "infoForms",
+           "infoPieces", "infoGuess", "encodeHash", "decodeHash", "list", "clamp", "str", "num",
            "int", "bool", "oneOf", "isMap"]
 
     def test_the_module_and_its_plain_script(self):
@@ -81,7 +82,7 @@ class Module(unittest.TestCase):
         self.assertEqual(r["alphabet"], ALPHABET)
         self.assertEqual(r["papers"], {"letter": {"w": 8.5, "h": 11}, "a4": {"w": 8.27, "h": 11.69}})
         self.assertEqual(r["orients"], ["portrait", "landscape"])
-        self.assertEqual((r["margin"], r["minPt"]), (0.5, 7))
+        self.assertEqual((r["margin"], r["minPt"]), (0.4, 7), "the margin is Bingo's cards' (round 43)")
         self.assertRegex(r["version"], r"^\d+\.\d+\.\d+$")
         src = (ROOT / CORE).read_text(encoding="utf-8")
         code = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
@@ -450,9 +451,9 @@ class PaperAndValues(unittest.TestCase):
                                G.sheetBox("a4", "portrait", 0.25), G.sheetBox("letter", "landscape", 9), G.sheetBox("letter", "portrait", -1),
                                G.sheetBox("letter", "portrait", "0.75"), G.sheetBox("__proto__", "landscape")]);""")
         self.assertEqual(r[0], {"paper": "letter", "orient": "portrait", "size": "letter portrait", "page": {"w": 8.5, "h": 11},
-                                "margin": 0.5, "area": {"w": 7.5, "h": 10}})
+                                "margin": 0.4, "area": {"w": 7.7, "h": 10.2}})
         self.assertEqual(r[1], {"paper": "a4", "orient": "landscape", "size": "A4 landscape", "page": {"w": 11.69, "h": 8.27},
-                                "margin": 0.5, "area": {"w": 10.69, "h": 7.27}})
+                                "margin": 0.4, "area": {"w": 10.89, "h": 7.47}})
         self.assertEqual((r[2]["paper"], r[2]["orient"], r[2]["size"]), ("letter", "portrait", "letter portrait"))
         self.assertEqual((r[3]["margin"], r[3]["area"]), (0.25, {"w": 7.77, "h": 11.19}))
         self.assertEqual(r[4]["margin"], 1.5)

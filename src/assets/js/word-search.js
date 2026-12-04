@@ -10,11 +10,17 @@
      · the preview: the real sheet (the same DOM that prints), in inches and points, scaled to its column (beside the
        settings from 1024px, no taller than the column leaves it: scale) — "Puzzle 3 of 10" with previous / next, and
        "Show the answers" (the same sheet with its answer capsules);
-     · the fitting (fitSheet): the list under the grid in columns or beside it in one column, at the biggest size
+     · the fitting (fitSheet): the instructions on two lines at most (GVGamesUI.twoLines: smaller, then cut — said under
+       their box), then the list under the grid in columns or beside it in one column — the Meetings & contact strip
+       across the page over the small print, or, beside the list in landscape, under the grid or under the list —, at
+       the biggest size
        (SIZES, from 11 pt down to 8 — Large print 16 to 12) that still lets the grid's letters print at WANT pt or
-       more, else the layout and size that give the grid the most room — nothing overflowing the page; the grid's
-       squares at most MAX_CELL inches. A grid whose letters still come out under CROWDED pt: the builder says the
-       page is crowded (fewer words, a shorter list, a smaller grid);
+       more — or a size or two (REACH) smaller, where that lets the list beside the grid or the strip under the list
+       and so gives the grid ROOMIER times the room —, else the layout and size that give the grid the most room —
+       nothing overflowing the page; the grid's squares at most MAX_CELL inches. A grid whose letters would come out
+       under the core's floor (GVWordSearch.ROOM: a list its estimate kept a line too long) has the list smaller
+       still (LAST). A grid whose letters still come out under CROWDED pt: the builder says the page is crowded
+       (fewer words, a shorter list, a smaller grid);
      · the notes above the preview's sheet (a live region, role="status": a screen reader hears them): words that did
        not fit on the sheet shown ("2 words did not fit — make the grid larger or choose fewer words"), words whose
        list lines left the grid too little room on the page (the core's ROOM), a word of yours inside another one, a
@@ -38,9 +44,10 @@
        starting settings and a new code.
    window.GVWordSearchBuilder = true says this file ran: the page's notice outside the component shows when it did not.
    The words (#wds-data: wordsearch.items, checked at build by eleventy/filters/word-search.js), the themes, the
-   builder's words (wordsearch.ui.*, the page's language), the sheet's words of BOTH languages (wordsearch.sheet.*) and
-   the site's short address come from the page; the shared sheet words (games.sheet.*: Name, "Puzzle 1 of 10 · Code
-   X", Answer key …) through GVGamesUI.sheetWord; the grapes from <template id="wds-icons"> (copied). Never innerHTML:
+   builder's words (wordsearch.ui.*, the page's language) and the sheet's words of BOTH languages (wordsearch.sheet.*)
+   come from the page; the shared sheet words (games.sheet.*: Name, "Puzzle 1 of 10 · Code
+   X", Answer key …) through GVGamesUI.sheetWord, the Meetings & contact strip and "© 2026 grapevine.neta65.org" (the
+   year worked out when a sheet is drawn) through GVGamesUI.contactStrip and .copyright; the grapes from <template id="wds-icons"> (copied). Never innerHTML:
    every word the CSV or the visitor wrote goes in with textContent. */
 (function () {
   "use strict";
@@ -54,8 +61,17 @@
   // GVWordSearch.LIMITS — 40 words, clues of 60 characters, Large print 30 words and a 15 × 15 grid)
   var SIZES = [11, 10.5, 10, 9.5, 9, 8.5, 8], SIZES_LARGE = [16, 15, 14, 13, 12];
   var WANT = 10, WANT_LARGE = 16;
+  // a list REACH sizes smaller at most (1 pt; Large print 2) when a roomier layout then gives the grid ROOMIER times the
+  // room: a list a size smaller is hardly seen, a grid a fifth bigger is (a Large print Medium sheet in landscape: the
+  // strip under a 15 pt list, the grid 6 in, instead of under the grid beside a 16 pt one, 4.4 in)
+  var REACH = 2, ROOMIER = 1.2;
+  // the list's last sizes, only for a grid that would print under the core's floor (ROOM.floor, floorLarge): the core
+  // keeps words while its estimate of their lines leaves the grid room, and a Spanish clue list may take a line more
+  // than that — then no layout but "below" fits at 8 pt (Large print 12), and the grid's letters came out at 6 pt
+  var LAST = [7.5, 7], LAST_LARGE = [11, 10];
   var CROWDED = 8, CROWDED_LARGE = 12;
   var MAX_CELL = 0.62, MAX_CELL_LARGE = 0.85;     // inches: the grid's square at most
+  var INTRO_MIN = 8, INTRO_MIN_LARGE = 11;         // pt: the instructions no smaller than this on their two lines
   var CAP_H = 0.78;                                // the answer capsule's height, in squares
   var CHUNK = 5;                                   // sheets made at a time for "Print or save as PDF"
   var TYPED = { title: 1, intro: 1, mine: 1 }, TYPE_WAIT = 250;
@@ -129,6 +145,7 @@
   }
   /** The paper: its size and margin (GVGames.sheetBox) as the sheet's custom properties (areas/games.css .gm-sheet). */
   function paperCss(box) { return "--pw:" + box.page.w + "in;--ph:" + box.page.h + "in;--m:" + box.margin + "in"; }
+  /** (sub: the instructions — their words go in when the sheet is fitted, on two lines: fitSheet — or a key's line) */
   function head(a, v, title, sub) {
     var h = el("header", "gm-sheet-head");
     if (v.s.art) {
@@ -144,10 +161,11 @@
     h.appendChild(ts);
     a.appendChild(h);
   }
-  function foot(a, left, meta) {
+  /** The small print: which sheet it is, and "© 2026 grapevine.neta65.org". */
+  function foot(a, meta, copy) {
     var f = el("footer", "gm-sheet-foot");
-    if (left) f.appendChild(el("p", "", left));
     f.appendChild(el("p", "gm-sheet-meta", meta));
+    if (copy) f.appendChild(el("p", "gm-sheet-copy", copy));
     a.appendChild(f);
   }
   function sheetEl(v, cls) {
@@ -161,15 +179,18 @@
   /**
    * One puzzle → <article class="gm-sheet wds-sheet">. sh: GVWordSearch.sheet()'s; v: the run's view — { W, U, s (the
    * settings), p (the plan), L (the sheet's language), sw (its wordsearch.sheet.* words), title, box (the paper),
-   * letter (the letters' size in squares), site }; caps: the answers drawn on it ("Show the answers"). Its grid's
-   * letters go in once it is fitted (fitSheet adds them).
+   * letter (the letters' size in squares), copy ("© 2026 grapevine.neta65.org") }; caps:
+   * the answers drawn on it ("Show the answers"). Its grid's letters go in once it is fitted (fitSheet adds them), as do
+   * its instructions' words on their two lines. The Meetings & contact strip (settings.info) is made here: across the
+   * page (.is-full, over the small print) and, in landscape, under the grid (.is-left) and under the list (.is-side):
+   * the layout chosen shows one of them (areas/word-search.css).
    */
   function buildSheet(sh, v, caps) {
     var W = v.W, U = v.U, s = v.s, L = v.L;
     var a = sheetEl(v);
     a.setAttribute("data-list", sh.list);
-    a.setAttribute("data-layout", "below");
     head(a, v, v.title, W.howTo(s, v.sw, sh));
+    a._wdsHow = W.howTo(s, v.sw, sh);
     if (s.name) {
       var nm = el("div", "gm-sheet-name");
       nm.appendChild(el("p", "gm-sheet-field", U.sheetWord(L, "name")));
@@ -179,61 +200,106 @@
     var gb = el("div", "wds-gridbox");
     gb.appendChild(buildGrid(W, sh, { letter: v.letter, caps: caps, later: true, label: fmt(v.sw.grid_label, { rows: sh.rows, cols: sh.cols }) }));
     body.appendChild(gb);
+    var texts = sh.words.map(function (w) { return W.listEntry(w, sh.list, sh.lang).text; });
+    var strip = W.stripPlan(s, sh.list, sh.strip, sh, texts), col = null;
+    var info = function (box, cls) {
+      var x = box ? U.contactStrip(L, box) : null;
+      if (x) x.classList.add(cls);
+      return x;
+    };
+    // (the layout that is tried first: fitSheet)
+    a.setAttribute("data-layout", strip.side && sh.list !== "hidden" ? "side" : "below");
+    if (strip.side) a.style.setProperty("--side-w", strip.side.w + "in");
+    var side = info(strip.side, "is-side"), left = info(strip.left, "is-left"), full = info(strip.full, "is-full");
+    if (left) body.appendChild(left);
+    if (sh.list !== "hidden" || side) col = el("div", "wds-side");
     if (sh.list !== "hidden") {
       var ls = el("div", "wds-list");
       ls.appendChild(el("p", "wds-list-h", sh.list === "clues" ? v.sw.list_clues : sh.list === "lengths" ? v.sw.list_lengths : v.sw.list_words));
       var ul = el("ul", "wds-words");
       ul.setAttribute("role", "list");
-      sh.words.forEach(function (w) { ul.appendChild(el("li", "", W.listEntry(w, sh.list, sh.lang).text)); });
+      texts.forEach(function (t) { ul.appendChild(el("li", "", t)); });
       ls.appendChild(ul);
-      body.appendChild(ls);
+      col.appendChild(ls);
     }
+    if (side) col.appendChild(side);
+    if (col) body.appendChild(col);
     a.appendChild(body);
-    foot(a, s.link ? U.sheetWord(L, "more") : "", U.sheetWord(L, "puzzle_of", { n: sh.index + 1, total: s.sheets, code: sh.code }) + (v.site ? " · " + v.site : ""));
+    if (full) a.appendChild(full);
+    foot(a, U.sheetWord(L, "puzzle_of", { n: sh.index + 1, total: s.sheets, code: sh.code }), v.copy);
     return a;
   }
   /**
-   * A puzzle's list and grid fitted to its page (see FITTING at the top): data-layout, --list-pt and the grid's size
-   * set on the sheet, then its letters added → { pt (the grid's letters, points), size (the list's), layout, i (the
-   * size's place in SIZES) }. from: the last sheet's result — a run's sheets are alike, so the search starts at its
-   * size (the list's sizes are tried from the biggest down; a smaller list leaves the grid more room, so starting
-   * there finds the same size). The sheet must be laid out (the preview, or #wds-print while it is measured).
+   * A puzzle's instructions, strip, list and grid fitted to its page (see the fitting at the top): data-layout ("below":
+   * the list under the grid; "beside": beside it; in landscape "left": beside it, the strip under the grid, "side": the
+   * strip under the list), --list-pt and the grid's size set on the sheet, then its letters added → { pt (the grid's
+   * letters, points), size (the list's), layout, i (the size's place in SIZES, then LAST), intro (GVGamesUI.twoLines'
+   * answer) }. from: the last sheet's result — a run's sheets are alike, so the search starts at its size (one of SIZES)
+   * and finds what the preview's, which starts at the biggest, does: a smaller list never leaves the grid less room —
+   * and where it leaves it no more (in landscape with the strip under the grid), the bigger one is taken. The steps
+   * after it (a roomier layout REACH sizes down; LAST under the floor) start from what it found, so they do the same in
+   * both. The sheet must be laid out (the preview, or #wds-print while it is measured).
    */
   function fitSheet(a, v, sh, from) {
     var body = a.querySelector(".wds-body"), gb = a.querySelector(".wds-gridbox"), list = a.querySelector(".wds-list");
     var svg = gb ? gb.querySelector("svg") : null;
-    if (!body || !gb || !svg) return { pt: 0, size: 0, layout: "below", i: 0 };
+    var how = v.U.twoLines(a.querySelector(".wds-how"), a._wdsHow, { minPt: v.s.large ? INTRO_MIN_LARGE : INTRO_MIN });
+    if (!body || !gb || !svg) return { pt: 0, size: 0, layout: "below", i: 0, intro: how };
+    var has = function (cls) { return !!a.querySelector(".gm-sheet-info." + cls); };
+    var layouts = ["below"].concat(has("is-left") ? ["left"] : ["beside"], has("is-side") ? ["side"] : []);
     var rows = v.p.rows, cols = v.p.cols, large = v.s.large;
-    var sizes = large ? SIZES_LARGE : SIZES, want = large ? WANT_LARGE : WANT;
+    // (sizes: SIZES, then LAST — the search goes through the first n; LAST only under the floor)
+    var n = (large ? SIZES_LARGE : SIZES).length, sizes = (large ? SIZES_LARGE : SIZES).concat(large ? LAST_LARGE : LAST);
+    var want = large ? WANT_LARGE : WANT, floor = large ? v.W.ROOM.floorLarge : v.W.ROOM.floor;
     var measure = function () {
       var cell = Math.min(gb.clientWidth / cols, gb.clientHeight / rows) / PX_IN;
       var fits = body.scrollHeight <= body.clientHeight + 1 && body.scrollWidth <= body.clientWidth + 1 && a.scrollHeight <= a.clientHeight + 1;
       return { fits: fits, cell: cell, pt: cell * 72 * v.letter };
     };
-    // one size of the list, under the grid and beside it: the one that leaves the grid bigger (null: neither fits)
-    var tryAt = function (i) {
-      var at = null;
-      ["below", "beside"].forEach(function (lay) {
-        a.style.setProperty("--list-pt", sizes[i] + "pt");
-        a.setAttribute("data-layout", lay);
+    // one size of the list, under the grid and beside it (lays: only these layouts): the layout that leaves the grid
+    // bigger, the first of them when two leave it the same (null: none fits). The last first: with the strip under the
+    // list the grid may be as tall as the page — the biggest there is, and the others need no look
+    var tryAt = function (i, lays) {
+      var at = null, ls = lays || layouts;
+      a.style.setProperty("--list-pt", sizes[i] + "pt");
+      for (var k = ls.length - 1; k >= 0; k--) {
+        a.setAttribute("data-layout", ls[k]);
         var m = measure();
-        if (!m.fits || !(m.cell > 0)) return;
+        if (!m.fits || !(m.cell > 0)) continue;
         m.size = sizes[i];
-        m.layout = lay;
+        m.layout = ls[k];
         m.i = i;
-        if (!at || m.pt > at.pt) at = m;
-      });
+        if (!at || m.pt >= at.pt) at = m;
+        if (m.layout === "side" && gb.clientHeight / rows <= gb.clientWidth / cols) break;
+      }
       return at;
+    };
+    // the size found, or a list up to REACH sizes smaller in one of the layouts after its own (more room for the grid:
+    // the list beside it, the strip under the list) when that gives the grid ROOMIER times its room — the squares as
+    // they print (MAX_CELL): a grid already at its biggest gains nothing
+    var cellOf = function (m) { return Math.min(m.cell, large ? MAX_CELL_LARGE : MAX_CELL); };
+    var roomier = function (p0) {
+      var more = layouts.slice(layouts.indexOf(p0.layout) + 1);
+      for (var j = p0.i + 1; more.length && j < n && j <= p0.i + REACH; j++) {
+        var m = tryAt(j, more);
+        if (m && cellOf(m) >= cellOf(p0) * ROOMIER) return m;
+      }
+      return p0;
     };
     var pick = null;
     if (!list) {
-      a.setAttribute("data-layout", "below");
-      pick = measure();
-      pick.size = 0;
-      pick.layout = "below";
-      pick.i = 0;
+      // (no list: the strip across the page, or beside the grid — whichever leaves the grid bigger)
+      (has("is-side") ? ["below", "side"] : ["below"]).forEach(function (lay) {
+        a.setAttribute("data-layout", lay);
+        var m = measure();
+        m.size = 0;
+        m.layout = lay;
+        m.i = 0;
+        if (!pick || (m.fits && m.pt > pick.pt)) pick = m;
+      });
+      a.setAttribute("data-layout", pick.layout);
     } else {
-      var i0 = from && from.i > 0 && from.i < sizes.length ? from.i : 0;
+      var i0 = from && from.i > 0 && from.i < n ? from.i : 0;
       var at0 = tryAt(i0), best = at0;
       if (at0 && at0.pt >= want) {
         // (a bigger list may still leave the grid big enough)
@@ -243,13 +309,24 @@
           if (up && up.pt >= want) pick = up; else break;
         }
       } else {
-        for (var j = i0 + 1; j < sizes.length && !pick; j++) {
+        for (var j = i0 + 1; j < n && !pick; j++) {
           var dn = tryAt(j);
           if (dn && (!best || dn.pt > best.pt)) best = dn;
           if (dn && dn.pt >= want) pick = dn;
         }
+        // (none of them: the grid as big as it gets — with the biggest list that leaves it so)
+        for (var b = i0 - 1; b >= 0 && best && !pick; b--) {
+          var bigger = tryAt(b);
+          if (bigger && bigger.pt >= best.pt) best = bigger; else break;
+        }
       }
-      pick = pick || best || { size: sizes[sizes.length - 1], layout: "below", cell: 0, pt: 0, i: sizes.length - 1 };
+      if (pick) pick = roomier(pick);
+      pick = pick || best || { size: sizes[n - 1], layout: "below", cell: 0, pt: 0, i: n - 1 };
+      // (under the floor: the list's LAST sizes, the first that brings the grid over it — else the biggest grid of them)
+      for (var x = n; x < sizes.length && pick.pt < floor; x++) {
+        var less = tryAt(x);
+        if (less && less.pt > pick.pt) pick = less;
+      }
       a.style.setProperty("--list-pt", pick.size + "pt");
       a.setAttribute("data-layout", pick.layout);
       if (!pick.cell) { var m2 = measure(); pick.cell = m2.cell; }
@@ -260,9 +337,10 @@
     // (fitted: the grid's box hugs the grid, and the grid and its list sit together in the middle of what the page
     // leaves them — areas/word-search.css — instead of a small grid floating far from its list)
     a.setAttribute("data-fitted", "1");
+    v.U.fitInfo(a);
     var g = svg.querySelector(".wds-letters");
     if (g && sh && !g.firstChild) addLetters(v.W, g, sh, v.letter);
-    return { pt: r3(cell * 72 * v.letter), size: pick.size, layout: pick.layout, i: pick.i || 0 };
+    return { pt: r3(cell * 72 * v.letter), size: pick.size, layout: pick.layout, i: pick.i || 0, intro: how };
   }
   /** The answer keys of these sheets, on pages of keyPlan(s).per → [<article class="gm-sheet wds-sheet wds-keys">]. */
   function buildKeys(list, v) {
@@ -282,7 +360,7 @@
         body.appendChild(fig);
       });
       a.appendChild(body);
-      foot(a, "", U.sheetWord(L, "page_of", { n: p + 1, total: pages }) + (v.site ? " · " + v.site : ""));
+      foot(a, U.sheetWord(L, "page_of", { n: p + 1, total: pages }), v.copy);
       out.push(a);
     }
     return out;
@@ -313,7 +391,7 @@
         codeDraft: "",
         codeErr: false,
         // what the preview found on its sheet: the words left out, the words the pool lacked, the grid's letters (pt)
-        last: { dropped: [], short: 0, pt: 0 },
+        last: { dropped: [], short: 0, pt: 0, intro: null },
         // the run's check: the puzzles (numbers from 1) that come out with fewer words — null until it is done
         runShort: null,
 
@@ -371,9 +449,7 @@
             window.addEventListener("resize", resized);
           }
           // the fonts: the sheet fitted again once they are in
-          try {
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self.draw(); });
-          } catch (e) { /* no font loading API: the first drawing stays */ }
+          U.onFonts(function () { self.queueDraw(); });
         },
 
         /* ================= the settings ================= */
@@ -425,6 +501,9 @@
           raw.intro = "";
           return W.howTo(W.normalize(raw, base), this.sw());
         },
+        // the line under the Instructions box: what fits on the sheet's two lines (macros/games.njk instructions)
+        introNote: function () { return U ? U.introNote(this.last.intro, this.s.intro) : ""; },
+        introCut: function () { return !!(this.last.intro && this.last.intro.cut); },
         // the difficulty: Custom starts from the preset it comes from; Expert keeps a list it can show
         setLevel: function (lv) {
           var raw = clone(this.s);
@@ -553,7 +632,10 @@
             else fit.push(d.word);
           });
           if (fit.length) out.push(this.ui(fit.length === 1 ? "fit_one" : "fit_many", { n: fit.length, words: fit.join(", ") }));
-          if (room.length) out.push(this.ui(room.length === 1 ? "room_one" : "room_many", { n: room.length, words: room.join(", ") }));
+          if (room.length) {
+            out.push(this.ui(room.length === 1 ? "room_one" : "room_many", { n: room.length, words: room.join(", ") }) +
+              (this.s.info ? " " + this.ui("room_info") : ""));
+          }
           if (last.short > 0) {
             var need = this.s.only ? this.mineCount() : W.plan(this.s).words;
             out.push(this.ui("short_sheet", { have: Math.max(0, need - last.short), need: need }));
@@ -587,7 +669,8 @@
           var s = this.s, sw = (D.sheet && D.sheet[s.lang]) || {};
           return {
             W: W, U: U, s: s, p: W.plan(s), L: s.lang, sw: sw, title: String(s.title || "").replace(/\s+/g, " ").trim() || sw.title,
-            box: G.sheetBox(s.paper, s.orient), letter: s.large ? W.LETTER_LARGE : W.LETTER, site: D.site || "",
+            box: G.sheetBox(s.paper, s.orient), letter: s.large ? W.LETTER_LARGE : W.LETTER,
+            copy: U.copyright(),
           };
         },
         /** Sheet i of these settings (kept until they change; "All the same": sheet 1's, numbered i). */
@@ -615,7 +698,7 @@
           if (!this.ready || !stage) return;
           if (this.empty()) {                  // (no words: the panel instead of a sheet)
             stage.textContent = "";
-            this.last = { dropped: [], short: 0, pt: 0 };
+            this.last = { dropped: [], short: 0, pt: 0, intro: null };
             return;
           }
           T.hidden = !stage.offsetWidth;
@@ -626,7 +709,7 @@
             stage.textContent = "";
             stage.appendChild(a);
             var f = fitSheet(a, v, sh);
-            this.last = { dropped: sh.dropped, short: sh.short || 0, pt: f.pt };
+            this.last = { dropped: sh.dropped, short: sh.short || 0, pt: f.pt, intro: f.intro };
             this.scale();
             this.startCheck();
           } catch (e) {

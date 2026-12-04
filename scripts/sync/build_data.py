@@ -2407,13 +2407,28 @@ _OWN_ADDRESS = ("manual", "recurring", "committee")
 _CALENDARS = ("gv-calendar", "lv-calendar")
 # (round 38) little words a title cut at READABLE_SLUG_TITLE_MAX does not end on ("…-un-camino-a-la" → "…-un-camino")
 _SLUG_TAIL_WORDS = frozenset("a an and at de del el en for in la las los of on or the to un una y".split())
+# (round 43) how to join an online meeting in a title ("Open meeting Zoom ID 823 4567 8901 Passcode: 12345", "… https://
+# us02web.zoom.us/j/…?pwd=…"): an address, a passcode after its word, a Google Meet code after "Meet" or "code", a number
+# as long as a meeting ID or a phone number — and, from a title that had one of these, a short code after its word
+_SLUG_JOIN_RE = re.compile(
+    r"https?://\S+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}/\S*"
+    r"|\b(?:pass\s*code|password|pwd|contrase[ñn]a|c[oó]digo de acceso)\b\s*(?:(?:is|es)\s+)?(?:[:#=]\s*\S+|\S*\d\S*)"
+    r"|\b(?:meet|code|c[oó]digo)\b[\s:#(-]*[a-z]{3}-[a-z]{4}-[a-z]{3}\b"
+    r"|(?<!\w)(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}(?!\d)", re.I)
+_SLUG_JOIN_TOO_RE = re.compile(r"\b(?:ids?|code|c[oó]digo|clave|pin)\b\s*(?:[:#=]\s*)?(?=\S*\d)\S{3,}", re.I)
 
 
 def readable_slug(day: str, title: str) -> str:
     """An event's readable slug: its day ("YYYY-MM-DD") and its title in a few words — cut at a word, at most
     READABLE_SLUG_TITLE_MAX characters, never ending on a little word such as "a", "la", "de", "the"
-    ("2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino")."""
-    words = slugify(clean_text(title) or "event", 200)
+    ("2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino"). Since round 43 never a meeting ID, a passcode, a
+    code or a link a title gives: the address is the most public copy of it (the page's own title leaves them out too:
+    eleventy/filters/committee.js tidyBrackets)."""
+    text = clean_text(title)
+    said = _SLUG_JOIN_RE.sub(" ", text)
+    if said != text:
+        text = clean_text(_SLUG_JOIN_TOO_RE.sub(" ", said))
+    words = slugify(text or "event", 200)
     if len(words) > READABLE_SLUG_TITLE_MAX:
         cut = words[:READABLE_SLUG_TITLE_MAX + 1]
         words = cut.rsplit("-", 1)[0] if "-" in cut else words[:READABLE_SLUG_TITLE_MAX]

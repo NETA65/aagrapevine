@@ -46,6 +46,7 @@ pageScripts: ["/assets/js/media.js"]
 {%- set embed = p | mediaIgEmbed -%}
 {%- set mt = p.extra.media_type -%}
 {%- set fromLabel = "media.ig_post_from" | t(lang, { u: acc.username }) -%}
+{%- set fromDated = (fromLabel + ", " + (p.date | fmtDate(lang, "medium"))) if p.date else fromLabel -%}
 <article class="card flex flex-col overflow-hidden" x-data="{ embed: false }" :class="embed && 'col-span-2'"
          {% if idx >= 12 %}x-show="shown.{{ acc.key }} > {{ idx }}"{% endif %}>
   {% if embed %}
@@ -57,11 +58,13 @@ pageScripts: ["/assets/js/media.js"]
   </template>
   {% endif %}
   {% if img %}
-  {#- The picture's alt text: empty when the caption is printed right under it (as the alt it was read twice),
-      else "A post from @…"; the link is named by "View on Instagram" (and the post's type) -#}
+  {#- The picture's alt text: whose post it is and its day ("Post from @alcoholicsanonymous_gv, December 1, 2026") —
+      never the caption, which is printed right under it and would be read twice. With "View on Instagram" (and the
+      post's type) it names the link, so no two of the page's links to different posts are called the same but for posts
+      of one day (since round 43; it was empty, and 256 links all said "View on Instagram"). -#}
   <a x-show="!embed" href="{{ href }}" target="_blank" rel="noopener" class="ig-photo">
     <img src="{{ img }}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="ig-photo-bg" onerror="this.style.display='none'">
-    <img src="{{ img }}" alt="{{ '' if cap else fromLabel }}" width="480" height="600" loading="lazy" decoding="async" class="ig-photo-img" onerror="this.style.visibility='hidden'">
+    <img src="{{ img }}" alt="{{ fromDated }}" width="480" height="600" loading="lazy" decoding="async" class="ig-photo-img" onerror="this.style.visibility='hidden'">
     {% if mt == "video" %}<span class="ig-type">{% micon "clapperboard", "size-4", "media.ig_type_video" | t(lang) %}</span>
     {% elif mt == "carousel" %}<span class="ig-type">{% micon "gallery-horizontal-end", "size-4", "media.ig_type_carousel" | t(lang) %}</span>{% endif %}
     <span class="sr-only">{{ "media.ig_view" | t(lang) }} ({{ "common.external" | t(lang) }})</span>

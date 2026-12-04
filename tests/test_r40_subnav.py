@@ -10,14 +10,14 @@ tests/browser/test_r40_subnav.py measures the bar in a real browser (320–1280p
                  menu's) and its words (Games / Juegos, the menu's nav.games); exactly one current tab (is-current with
                  aria-current="page"), the key's — none for a key that is not a tab.
   * Templates  — each of the seven pages calls it once with its own key, right after its hero; nothing else does (a
-                 game's own page — Bingo and every games-<slug>.njk — has no bar: it is a tool, and the menu marks
-                 Committee › Games there); the hub's first section after the bar is no second "page start"; the bar's
+                 game's own page — Bingo and every games-<slug>.njk — has it with the games' bar under it since round 43:
+                 {% gamesNav %}, tests/test_r43_games.py Bars); the hub's first section after the bar is no second "page start"; the bar's
                  script is app.js's (committee.js has none of it any more, and committee.css's notes say so).
   * Docs       — no how-to, README (content/'s too) or docs page gives a tab a count ("Photos N"): none since
                  November 2026.
   * BuiltHub   — /games/ and /es/games/ as built (tests/test_r40_games_hub.py's build, shared): the bar right after
-                 the hero, Games its current tab in the page's language, the only page-overlap block; Bingo's page
-                 has no bar.
+                 the hero, Games its current tab in the page's language, the only page-overlap block, and no games' bar
+                 (its cards are the games: that one is on the games' own pages).
 
     python -m unittest tests.test_r40_subnav -v        (or: python -m unittest discover -s tests)
 """
@@ -31,7 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nodejs import ROOT, run_js  # noqa: E402
-from test_r40_games_hub import BINGO, HUB, built  # noqa: E402  (the hub's build, made once for both modules)
+from test_r40_games_hub import HUB, built  # noqa: E402  (the hub's build, made once for both modules)
 
 # (round 41) "documents": the Library and the Portfolio in one page (src/pages/documents.njk), in the Portfolio's place
 KEYS = ["meetings", "events", "documents", "photos", "bulletin", "games", "tracker"]
@@ -123,7 +123,7 @@ class Templates(unittest.TestCase):
         games = sorted(f.name for f in pages.glob("games-*.njk"))
         self.assertIn("games-bingo.njk", games)
         for f in games:
-            self.assertNotIn("committeeNav", read("src", "pages", f), f"{f}: a game's own page has no bar")
+            self.assertNotIn("committeeNav", read("src", "pages", f), f"{f}: a game's own page has gamesNav's two rows")
 
     def test_the_hub_starts_under_the_bar(self):
         hub = read("src", "pages", "games.njk")
@@ -133,10 +133,11 @@ class Templates(unittest.TestCase):
 
     def test_the_bars_script_is_app_js(self):
         app, com = read("src", "assets", "js", "app.js"), read("src", "assets", "js", "committee.js")
-        self.assertIn("function centerSubnav()", app)
+        self.assertIn("function centerSubnavs()", app)
+        self.assertIn("function centerSubnav(nav)", app)
         self.assertIn("function subnavEdges(nav)", app)
         enhance = app[app.index("function enhance()"):]
-        self.assertIn("centerSubnav();", enhance[:enhance.index("\n  }\n")])
+        self.assertIn("centerSubnavs();", enhance[:enhance.index("\n  }\n")])
         self.assertNotIn("centerSubnav", com)
         self.assertNotIn("subnavEdges", com)
         self.assertNotIn("is-overflow", com)
@@ -177,7 +178,7 @@ class BuiltHub(unittest.TestCase):
         self.b = built(self)
         self.s = words()
 
-    def test_the_bar_on_the_hub_and_not_on_bingo(self):
+    def test_the_bar_on_the_hub(self):
         for L, url in HUB.items():
             soup = self.b["soup"][url]
             with self.subTest(lang=L):
@@ -199,9 +200,7 @@ class BuiltHub(unittest.TestCase):
                 self.assertEqual(soup.select("main .page-start"), [])
                 self.assertEqual(kids[2].name, "section")
                 self.assertNotIn("committee.js", " ".join(s.get("src", "") for s in soup.select("script[src]")))
-        for L, url in BINGO.items():
-            with self.subTest(page=url):
-                self.assertIsNone(self.b["soup"][url].select_one(".cm-subnav, .cm-subnav-bar"), "a game's own page has no bar")
+                self.assertIsNone(soup.select_one(".cm-subnav-row"), "the hub keeps the committee bar alone")
 
 
 if __name__ == "__main__":

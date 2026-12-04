@@ -214,7 +214,7 @@ def random_value(r: random.Random, depth: int = 0):
 
 
 KEYS = ["lang", "level", "off", "rows", "cols", "words", "dirs", "list", "filler", "cross", "levels", "mine", "only", "title",
-        "intro", "name", "art", "link", "sheets", "same", "code", "key", "paper", "orient", "ink", "large"]
+        "intro", "name", "art", "info", "sheets", "same", "code", "key", "paper", "orient", "ink", "large"]
 
 
 # ================================================================================================== Module
@@ -222,7 +222,7 @@ class Module(unittest.TestCase):
     API = ["VERSION", "LANGS", "THEMES", "LEVELS", "DIRS", "STEP", "ARROWS", "LISTS", "FILLERS", "CROSSES", "KEYS", "INKS",
            "LIMITS", "MIN_LEN", "MAX_LEN", "PRESETS", "DEFAULTS", "TRIES", "FILL_TRIES", "FREQ", "BLOCKED", "LETTER",
            "LETTER_LARGE", "DROP", "normalize", "plan", "fitLen", "letters", "inside", "pool", "themeCounts", "mineWords",
-           "ownWords", "supply", "sheet", "sheets", "find", "capsules", "howTo", "listEntry", "lengthsOf", "keyPlan", "pagesOf", "roomCell", "LIST_MIN",
+           "ownWords", "supply", "sheet", "sheets", "find", "capsules", "howTo", "listEntry", "lengthsOf", "keyPlan", "pagesOf", "roomCell", "stripPlan", "LIST_MIN",
            "LIST_MIN_LARGE", "LIST_COL", "LIST_COL_LARGE", "LIST_W", "LIST_W_LARGE", "ROOM", "WIDTH", "encode", "decode", "fromHash"]
 
     def test_the_module_its_plain_script_and_the_builds_loader(self):
@@ -300,10 +300,11 @@ class Settings(unittest.TestCase):
                 self.assertTrue(s["levels"] and set(s["levels"]) <= {1, 2, 3})
                 self.assertIn(s["list"], ["words", "clues", "lengths", "hidden"])
                 self.assertTrue(all(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", t) for t in s["off"]))
-                for k in ("only", "name", "art", "link", "same", "large"):
+                for k in ("only", "name", "art", "info", "same", "large"):
                     self.assertIsInstance(s[k], bool, k)
                 self.assertLessEqual(len(s["title"]), 60)
-                self.assertLessEqual(len(s["intro"]), 160)
+                # (round 43: no limit of characters but the link's own — the sheet prints two lines)
+                self.assertLessEqual(len(s["intro"]), 1000)
                 self.assertLessEqual(len(s["mine"]), 4000)
                 self.assertTrue(s["code"] == "" or re.fullmatch(r"[A-HJKMNP-Z2-9]{4,6}", s["code"]))
                 self.assertTrue(3 <= p["maxLen"] <= 20 and p["rows"] <= 25 and p["words"] <= 40)
@@ -530,10 +531,10 @@ class Room(unittest.TestCase):
                                                          mine: input.mine, code: "K7Q2" }, raw));
           const r = {};
           for (const [k, raw] of [["portrait", {}], ["landscape", { orient: "landscape" }], ["large", { large: true }],
-                                  ["largeLand", { large: true, orient: "landscape" }], ["words", { list: "words" }]]) {
+                                  ["largeLand", { large: true, orient: "landscape" }], ["words", { list: "words" }], ["noInfo", { info: false }]]) {
             const s = big(raw), p = W.plan(s), sh = plain(W.sheet(items, s, 0));
             const texts = sh.words.map((w) => W.listEntry(w, sh.list, s.lang).text);
-            r[k] = { sh, again: plain(W.sheet(items, s, 0)), cell: W.roomCell(s, p, texts),
+            r[k] = { sh, again: plain(W.sheet(items, s, 0)), cell: W.roomCell(s, p, texts, sh.strip),
                      floor: (s.large ? W.ROOM.floorLarge : W.ROOM.floor) / 72 / (s.large ? W.LETTER_LARGE : W.LETTER) };
           }
           out({ r, blocked: W.BLOCKED });""", {"mine": mine})
@@ -549,7 +550,11 @@ class Room(unittest.TestCase):
                     self.assertGreater(len(room), 0, "too many long clues for one page: some left out")
                     typed = [f"word{chr(97 + i % 26)}{chr(97 + i // 26)}x" for i in range(40)]
                     self.assertEqual([d["word"] for d in room], typed[::-1][:len(room)], "the last of your words go first")
-        self.assertEqual([d for d in res["r"]["portrait"]["sh"]["dropped"] if d["why"] == "room"], [], "40 such clues fit a portrait Letter page")
+        # (round 43: the Meetings & contact strip takes its compact size before a word is left out; without it all fit)
+        self.assertEqual({k: v["sh"]["strip"] for k, v in res["r"].items()},
+                         {"portrait": "compact", "landscape": "compact", "large": "compact", "largeLand": "compact", "words": "normal", "noInfo": "normal"})
+        self.assertLessEqual(len([d for d in res["r"]["portrait"]["sh"]["dropped"] if d["why"] == "room"]), 6)
+        self.assertEqual([d for d in res["r"]["noInfo"]["sh"]["dropped"] if d["why"] == "room"], [], "40 such clues fit a portrait Letter page")
         self.assertEqual([d for d in res["r"]["words"]["sh"]["dropped"] if d["why"] == "room"], [], "40 words fit any page")
 
     def test_the_lists_widths_are_the_stylesheets(self):
@@ -720,7 +725,7 @@ class PagesAndLink(unittest.TestCase):
           const r = {};
           for (const L of ["en", "es"]) r[L] = [H({ level: "easy" }, L), H({ level: "medium" }, L), H({ level: "hard" }, L),
             H({ level: "expert" }, L), H({ level: "expert", list: "lengths" }, L), H({ level: "custom", list: "hidden", dirs: ["E", "W"] }, L),
-            H({ intro: "  My   own  words " }, L)];
+            H({ intro: "  My   own  words " }, L), H({ intro: "First line\n\n and the\nrest" }, L)];
           const w = { word: "Language of the Heart", letters: "LANGUAGEOFTHEHEART", clue: "Bill W.'s writings", len: 18 };
           const n = { word: "recién llegado", letters: "RECIENLLEGADO", clue: "", len: 13 };
           out({ how: r, entries: [W.listEntry(w, "words", "en"), W.listEntry(w, "clues", "en"), W.listEntry(w, "lengths", "en"),
@@ -734,6 +739,7 @@ class PagesAndLink(unittest.TestCase):
         self.assertEqual(en[5], "Find the 3 words hidden in the grid. They go → ←.")
         self.assertEqual(es[5], "Encuentra las 3 palabras escondidas en la cuadrícula. Van así: → ←.")
         self.assertEqual((en[6], es[6]), ("My own words", "My own words"))
+        self.assertEqual(en[7], "First line\nand the rest", "a typed line break kept, at most one")
         # (a word's blanks joined by no-break spaces, a phrase's words by an em space: a line breaks only between words)
         blanks = lambda *ns: " ".join(" ".join("_" * n) for n in ns)  # noqa: E731
         self.assertEqual([e["text"] for e in res["entries"]],
@@ -755,7 +761,7 @@ class Built(unittest.TestCase):
             with self.subTest(lang=L):
                 soup = b["soup"][PAGE[L]]
                 self.assertEqual(soup.html["lang"], L)
-                self.assertTrue(soup.title.string.startswith(self.w("wordsearch.title", L) + " · "))
+                self.assertEqual(soup.title.string, self.w("headtitle.wordsearch.title", L) + " · NETA 65")
                 self.assertEqual(soup.select_one('meta[name="description"]')["content"], self.w("wordsearch.meta_desc", L))
                 canon = soup.select_one('link[rel="canonical"]')["href"]
                 self.assertTrue(canon.endswith(PAGE[L]), canon)
@@ -768,7 +774,7 @@ class Built(unittest.TestCase):
                         if node.get("@type") == "BreadcrumbList":
                             crumbs = [i["name"] for i in node["itemListElement"]]
                 self.assertEqual(crumbs, [self.w("nav.home", L), self.w("nav.games", L), self.w("wordsearch.title", L)])
-                cur = [a.get("href") for a in soup.select('header a[aria-current="page"]')]
+                cur = [a.get("href") for a in soup.select('header a[aria-current="true"]')]
                 self.assertTrue(cur and all(h.endswith(HUB[L]) for h in cur), cur)
                 scripts = [re.sub(r"\?.*$", "", s["src"]) for s in soup.select("script[src]") if "/assets/js/" in s["src"]]
                 mine = [s for s in scripts if s.rsplit("/", 1)[1] in ("games-core.js", "games-ui.js", "word-search-core.js", "word-search.js")]
@@ -793,7 +799,10 @@ class Built(unittest.TestCase):
                 for SL in LANGS:
                     self.assertEqual(d["sheet"][SL], {k[len("wordsearch.sheet."):]: v[SL] for k, v in self.strings.items()
                                                       if k.startswith("wordsearch.sheet.")})
-                self.assertEqual(d["site"], b["games"]["site"])
+                # (the site's address for the small print's "© 2026 …" is the layout's, with the strip's facts: #gm-info)
+                self.assertNotIn("site", d)
+                gm = json.loads(b["soup"][PAGE[L]].select_one("script#gm-info").string)
+                self.assertEqual(gm["site"], b["games"]["site"])
                 mk = next(i for i in d["items"] if i["id"] == "fn-markup")
                 self.assertEqual((mk["en"], mk["hint"]["en"]), ("<b>Bold</b> & Co", "</script><script>__h1=1</script>"))
                 page = b["pages"][PAGE[L]]
@@ -832,8 +841,15 @@ class Built(unittest.TestCase):
                 self.assertEqual(sample.select_one(".wds-list-h").get_text(), self.w("wordsearch.sheet.list_words", L))
                 self.assertEqual(sample.select_one(".gm-sheet-field").get_text(), self.w("games.sheet.name", L))
                 meta = sample.select_one(".gm-sheet-meta").get_text()
-                self.assertTrue(meta.startswith(self.w("games.sheet.puzzle_of", L).replace("{n}", "1").replace("{total}", "1")
-                                                .replace("{code}", SAMPLE_CODE)), meta)
+                self.assertEqual(meta, self.w("games.sheet.puzzle_of", L).replace("{n}", "1").replace("{total}", "1")
+                                                .replace("{code}", SAMPLE_CODE))
+                # (round 43) "© <the build's year> <our site>" — and no "Find more at …" any more
+                copy = sample.select_one(".gm-sheet-copy")
+                self.assertEqual((copy.get_text(), copy["data-lastmod"]), ("©\xa02026 " + b["games"]["site"], "skip"))
+                self.assertNotIn("aalavina.org", sample.get_text())
+                # (round 43) the Meetings & contact strip between the body and the small print: tests/test_r43_games.py
+                self.assertEqual([k["class"][0] for k in sample.find_all(recursive=False)],
+                                 ["gm-sheet-head", "gm-sheet-name", "gm-sheet-body", "gm-sheet-info", "gm-sheet-foot"])
                 self.assertTrue(svg.get("aria-label", "").startswith(self.w("wordsearch.sheet.grid_label", L).split("{")[0]))
                 # every listed word is in the sample's grid exactly once
                 for w in want["sh"]["words"]:

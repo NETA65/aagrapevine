@@ -255,8 +255,8 @@
     "es": "Todo el día"
   },
   "home.ig_sub": {
-    "en": "The latest posts from AA Grapevine and La Viña.",
-    "es": "Las publicaciones más recientes de La Viña y AA Grapevine."
+    "en": "The latest posts from AA Grapevine and La Viña",
+    "es": "Las publicaciones más recientes de La Viña y AA Grapevine"
   },
   "home.opens_new_tab": {
     "en": "(opens a new tab)",
@@ -409,5 +409,9 @@
   "home.more_title": {
     "en": "More on this site",
     "es": "Más en este sitio"
+  },
+  "home.pres_sub": {
+    "en": "Workshops and meetings ready to present, with speaker notes",
+    "es": "Talleres y reuniones listos para presentar, con notas para quien presenta"
   }
 }

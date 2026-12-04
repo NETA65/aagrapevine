@@ -43,7 +43,7 @@
           <div id="{{ menuId }}" x-show="open" x-cloak x-transition.origin.top
                class="absolute right-0 top-full mt-2 w-[22rem] rounded-2xl border border-line bg-surface p-2 text-ink shadow-[var(--shadow-lift)]">
             {%- for c in item.children %}
-            <a href="{{ c.url | lurl(L) }}" class="flex items-start gap-3 rounded-xl p-3 no-underline transition hover:bg-surface-2 {{ 'bg-gv-soft' if pageKey == c.page }}"{% if pageKey == c.page %} aria-current="page"{% endif %}>
+            <a href="{{ c.url | lurl(L) }}" class="flex items-start gap-3 rounded-xl p-3 no-underline transition hover:bg-surface-2 {{ 'bg-gv-soft' if pageKey == c.page }}"{% if pageKey == c.page %} aria-current="{{ 'page' if page.url == (c.url | lurl(L)).split('#')[0] else 'true' }}"{% endif %}>
               <span class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-gv-soft text-gv">{% icon c.icon, "size-[1.1rem]" %}</span>
               <span><span class="block text-sm font-semibold">{{ (c.menuKey or c.key) | t(L) }}</span><span class="block text-xs text-muted">{{ c.descKey | t(L) }}</span></span>
             </a>
@@ -153,7 +153,7 @@
           </summary>
           <div class="ml-5 border-l border-line pl-2">
             {%- for c in g.links %}
-            <a href="{{ c.url | lurl(L) }}" class="flex min-h-11 items-center gap-3 rounded-xl px-3 font-medium no-underline hover:bg-surface-2 {{ 'bg-gv-soft text-gv' if pageKey == c.page }}"{% if pageKey == c.page %} aria-current="page"{% endif %}>{% if c.icon %}{% icon c.icon, "size-5 text-muted" %}{% endif %} {{ (c.menuKey or c.key) | t(L) }}</a>
+            <a href="{{ c.url | lurl(L) }}" class="flex min-h-11 items-center gap-3 rounded-xl px-3 font-medium no-underline hover:bg-surface-2 {{ 'bg-gv-soft text-gv' if pageKey == c.page }}"{% if pageKey == c.page %} aria-current="{{ 'page' if page.url == (c.url | lurl(L)).split('#')[0] else 'true' }}"{% endif %}>{% if c.icon %}{% icon c.icon, "size-5 text-muted" %}{% endif %} {{ (c.menuKey or c.key) | t(L) }}</a>
             {%- endfor %}
           </div>
         </details>

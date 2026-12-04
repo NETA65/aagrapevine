@@ -861,7 +861,10 @@ class BooksSection(unittest.TestCase):
         lv_buy = self.section("/es/shop/").select_one("#book-lv-sgv14 a.shop-bk-btn .sr-only")
         self.assertIsNone(lv_buy.select_one("[lang]"), "a Spanish title on the Spanish page: no lang")
         img = card.select_one("img")
-        self.assertEqual((img.get("alt"), img.get("loading"), img.get("width"), img.get("height")), ("", "lazy", "400", "600"))
+        # (round 43: the cover's words are for image searches — its tile is aria-hidden: the title is heard once)
+        self.assertEqual((img.get("alt"), img.get("loading"), img.get("width"), img.get("height")),
+                         ("Cover of Into Action: Stories from AA Grapevine", "lazy", "400", "600"))
+        self.assertEqual(img.parent.get("aria-hidden"), "true")
         none = sec.select_one("#book-lv-sgv05")
         self.assertEqual(none.select_one(".shop-bk-price").get_text(strip=True), "Price at the store")
         self.assertNotRegex(none.get_text(" "), r"\$\d", "no price when the store gave none")

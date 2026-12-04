@@ -1711,6 +1711,7 @@ calendar, the weekly open meetings, the story lines), a change there shows up af
 | "Reset all N to the original" (N: the number of decks) | under the cards, only after a change on that device | same | — |
 | "How presenting works" | `/orientation/#presenting` | `/es/orientation/#presenting` | keys, presenter view, versions, details, privacy, saving, offline, reset |
 | The hero | the "Committee presentations" button and the "N presentations" figure | "Presentaciones del comité" | — |
+| Home (`/`), "More on this site" | the **Presentations** card, since round 43 (its words: the key `orientation.nav_pres` — the same as this page's own button — and `home.pres_sub`) | `/es/`, **Presentaciones** | a link to `/orientation/#presentations` (a build without any deck file: a **GVR / RLV 101** card, to that page) |
 | "A longer workshop?" | `/orientation/#facilitators` | `/es/orientation/#facilitators` | a card that names the orientation workshop's length (90 minutes, or 60) and links to its card |
 | Documents | `/documents/?cat=slides`, the PowerPoint copy's card (none while the decks' `drive_title:` lines are comments) | `/es/documents/?cat=slides` | "Present on the web" → `/orientation/?present=<id>`, with "A fixed copy: the web version stays current and can be customized." |
 | The data file | `/orientation/presentations/<id>.json` | the same file | [3.21](#321-the-json-file) |

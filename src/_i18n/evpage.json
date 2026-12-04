@@ -1,10 +1,22 @@
 {
+  "evpage.title_tail": {
+    "en": "AA events",
+    "es": "Eventos de AA"
+  },
   "evpage.lede.place": {
     "en": "{title} is {phrase} on {when}, at {place}.",
     "es": "{title} es {phrase} el {when}, en {place}."
   },
   "evpage.lede.place_range": {
     "en": "{title} is {phrase} from {from} to {to}, at {place}.",
+    "es": "{title} es {phrase} del {from} al {to}, en {place}."
+  },
+  "evpage.lede.city": {
+    "en": "{title} is {phrase} on {when}, in {place}.",
+    "es": "{title} es {phrase} el {when}, en {place}."
+  },
+  "evpage.lede.city_range": {
+    "en": "{title} is {phrase} from {from} to {to}, in {place}.",
     "es": "{title} es {phrase} del {from} al {to}, en {place}."
   },
   "evpage.lede.online": {
@@ -70,6 +82,14 @@
   "evpage.lede.es_past": {
     "en": "It was held in Spanish.",
     "es": "Fue en español."
+  },
+  "evpage.lede.cal_gv": {
+    "en": "It comes from AA Grapevine's own events calendar.",
+    "es": "Viene del calendario de eventos de AA Grapevine."
+  },
+  "evpage.lede.cal_lv": {
+    "en": "It comes from La Viña's own events calendar.",
+    "es": "Viene del calendario de eventos de La Viña."
   },
   "evpage.lede.org": {
     "en": "It is organized by {org}.",
@@ -247,6 +267,10 @@
     "en": "Our next committee meeting: {when}",
     "es": "Nuestra próxima reunión del comité: {when}"
   },
+  "evpage.sec.month_meeting": {
+    "en": "Our committee meeting that month: {when}",
+    "es": "Nuestra reunión del comité de ese mes: {when}"
+  },
   "evpage.sec.past_same": {
     "en": "Past events like this",
     "es": "Eventos parecidos que ya pasaron"
@@ -298,6 +322,22 @@
   "evpage.sec.dates": {
     "en": "Next dates",
     "es": "Próximas fechas"
+  },
+  "evpage.sec.around": {
+    "en": "Around this date",
+    "es": "Por esas fechas"
+  },
+  "evpage.sec.dates_near": {
+    "en": "Dates around this one",
+    "es": "Fechas cercanas a esta"
+  },
+  "evpage.sec.past_dates": {
+    "en": "Past dates",
+    "es": "Fechas pasadas"
+  },
+  "evpage.sec.newest_h": {
+    "en": "The newest {mag} issue",
+    "es": "La edición más reciente de {mag}"
   },
   "evpage.sec.all_dates": {
     "en": "All dates",

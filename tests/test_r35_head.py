@@ -14,9 +14,10 @@ search engines and major AI platforms"; the head of every page, the share card, 
                   is an [seo] problem (Googlebot reads the first 2 MB only), and so is a page whose structured data
                   — any block of it: the head's graph or a block in the <body> — ends past 1.5 MB; a smaller page,
                   or one whose structured data all comes early, is not. Since round 39 also the head's tags read
-                  with their attributes in any order, a page outside the sitemap with neither a canonical nor
-                  noindex (not a redirect stub, not Google's verification file), and the hreflang pairs of the
-                  sitemap's pages (built, indexable, under the site's address, linking back).
+                  with their attributes in any order, a page outside the sitemap without a canonical (not a redirect
+                  stub, the 404 page or Google's verification file), and the hreflang pairs of the sitemap's pages
+                  (built, under the site's address, linking back). Since round 43 a robots "noindex" on ANY page is a
+                  problem.
   * LcpImage    — the built pages: only /listen/ and /watch/ (both languages) ask for their largest picture early —
                   the YouTube poster the page shows (its very address) —, from the first head script, inside the Data
                   saver guard (run in Node: with Data saver on, no picture is asked for); an lcpImage that is not an
@@ -99,7 +100,8 @@ class SiteName(unittest.TestCase):
     def test_one_name_for_the_site(self):
         base = read("src", "_includes", "layouts", "base.njk")
         self.assertIn('{%- set ldSiteName = site.title + " — NETA 65" -%}', base)
-        self.assertIn('<meta property="og:site_name" content="{{ siteTitle }} — NETA 65">', base)
+        self.assertIn("""<meta property="og:site_name" content="{{ site | pick(L, 'title') }} — NETA 65">""", read("src", "_includes", "partials", "share-tags.njk"))
+        self.assertIn('{% include "partials/share-tags.njk" %}', base)
         # (the installed app's name says the same: tests/test_pwa.py pins it)
 
 
@@ -118,9 +120,12 @@ class ShareCard(unittest.TestCase):
                 self.assertEqual((data[24], data[25]), (8, 2), "bit depth 8, colour type 2 (RGB)")
 
     def test_a_new_address_for_the_new_cards(self):
-        base = read("src", "_includes", "layouts", "base.njk")
-        self.assertIn("'/assets/img/og-default-es.png?v=3' if L == 'es' else '/assets/img/og-default.png?v=3'", base)
-        self.assertNotRegex(base, r"og-default(?:-es)?\.png\?v=[0-24-9]")
+        # (round 43) its address is written in ONE place: eleventy.config.js shareCard
+        config = read("eleventy.config.js")
+        self.assertIn('lang === "es" ? "/assets/img/og-default-es.png?v=3" : "/assets/img/og-default.png?v=3"', config)
+        self.assertNotRegex(config, r"og-default(?:-es)?\.png\?v=[0-24-9]")
+        for path in (*(ROOT / "src").rglob("*.njk"), *(ROOT / "eleventy").rglob("*.js")):
+            self.assertNotIn("og-default", path.read_text(encoding="utf-8"), path.name)
 
 
 # ------------------------------------------------------------------------------------------------ page weight
@@ -129,7 +134,7 @@ BASE = "https://x.test/site"
 
 def page(body: str = "<p>x</p>", head_extra: str = "", path: str = "/") -> str:
     return (f'<!doctype html><html><head><meta charset="utf-8"><title>T{path}</title>'
-            f'<meta name="description" content="D"><link rel="canonical" href="{BASE}{path}">{head_extra}</head>'
+            f'<meta name="description" content="D{path}"><link rel="canonical" href="{BASE}{path}">{head_extra}</head>'
             f"<body><main>{body}</main></body></html>")
 
 
@@ -180,8 +185,9 @@ class PageWeight(unittest.TestCase):
 
     def test_tags_in_any_order_and_pages_outside_the_sitemap(self):
         # (round 39, N6-8) A tag's attributes are read in any order — before, `<link href=… rel="canonical">` read as no
-        # canonical, and `<meta content="noindex" name="robots">` as indexable — and a page outside the sitemap with
-        # neither a canonical nor noindex is a problem: a stand-alone page (layout: false) that forgot both.
+        # canonical, and `<meta content="noindex" name="robots">` as indexable — and a page outside the sitemap without a
+        # canonical is a problem: a stand-alone page (layout: false) that forgot it. (Round 43: noindex on any page, and
+        # a redirect that does not name the page it sends to, or has no card for a link shared before.)
         r = run_js(self, r"""
           const C = await imp("eleventy/seo-check.js");
           out(Object.fromEntries(Object.entries(input).map(([k, h]) => [k, C.pageFacts(h)])));""", data={
@@ -200,8 +206,8 @@ class PageWeight(unittest.TestCase):
         })
         self.assertEqual({k: r["reversed"][k] for k in ("canonical", "description", "noindex", "refresh")},
                          {"canonical": f"{BASE}/x/", "description": "D & E", "noindex": True, "refresh": False})
-        self.assertEqual({k: r["quotes"][k] for k in ("canonical", "noindex", "refresh")},
-                         {"canonical": f"{BASE}/y/", "noindex": True, "refresh": True})
+        self.assertEqual({k: r["quotes"][k] for k in ("canonical", "noindex", "refresh", "og")},
+                         {"canonical": f"{BASE}/y/", "noindex": True, "refresh": True, "og": False})
         self.assertEqual(r["tokens"]["canonical"], f"{BASE}/w/")
         self.assertEqual(r["tokens"]["alternates"], [{"hreflang": "es", "href": f"{BASE}/es/w/"}], "only the hreflang links")
         self.assertEqual(r["tokens"]["description"], "a > b", "the head's, and a '>' inside a value")
@@ -220,24 +226,40 @@ class PageWeight(unittest.TestCase):
                    {"url": "/lost/", "outputPath": "_site/lost/index.html", "content": bare},
                    {"url": "/old/", "outputPath": "_site/old/index.html",
                     "content": '<html><head><meta http-equiv="refresh" content="0; url=/"><title>Moved</title></head></html>'},
+                   {"url": "/moved/", "outputPath": "_site/moved/index.html",
+                    "content": f'<html><head><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="{BASE}/">'
+                               '<meta property="og:title" content="T"><meta content="https://x.test/a.png" property="og:image"></head></html>'},
+                   {"url": "/moved-away/", "outputPath": "_site/moved-away/index.html",
+                    "content": f'<html><head><meta http-equiv="refresh" content="0; url=/gone/"><link rel="canonical" href="{BASE}/gone/">'
+                               '<meta property="og:title" content="T"><meta content="https://x.test/a.png" property="og:image"></head></html>'},
+                   {"url": "/404.html", "outputPath": "_site/404.html", "content": bare},
+                   {"url": "/es/404.html", "outputPath": "_site/es/404.html", "content": bare},
                    {"url": "/googleabc123.html", "outputPath": "_site/googleabc123.html",
                     "content": "google-site-verification: googleabc123.html"},
                    {"url": "/hidden/", "outputPath": "_site/hidden/index.html",
-                    "content": '<html><head><meta content="noindex" name="robots"><title>H</title></head></html>'},
+                    "content": f'<html><head><meta content="noindex" name="robots"><link rel="canonical" href="{BASE}/hidden/"><title>H</title></head></html>'},
                    {"url": "/own/", "outputPath": "_site/own/index.html",
                     "content": f'<html><head><link href="{BASE}/own/" rel="canonical"><title>O</title></head></html>'}]
         probs = run_js(self, r"""
           const C = await imp("eleventy/seo-check.js");
           out(C.seoProblems(input.results, input.base));""", data={"results": results, "base": BASE})
+        no_cards = "a redirect without Open Graph tags (og:title, og:image) — an old link shared somewhere shows no card (partials/redirect-head.njk)"
+        own = "its own canonical, but not in the sitemap — list it, or make it a redirect"
         self.assertEqual(probs, [
-            "/lost/: has neither a canonical nor noindex, and is not in the sitemap — give it noindex: true (or a canonical, "
-            "and list it)",
-            "/own/: may be indexed (its own canonical, no noindex) but is not in the sitemap — list it, or give it noindex: true",
+            "/lost/: has no canonical, and is not in the sitemap — give it one and list it, or make it a redirect",
+            "/old/: a redirect whose canonical is missing — it names the page it sends to (partials/redirect-head.njk)",
+            f"/old/: {no_cards}",
+            f'/moved-away/: a redirect whose canonical is "{BASE}/gone/", not a page the sitemap lists — it names the page it '
+            "sends to (partials/redirect-head.njk)",
+            '/hidden/: marked noindex — no page of the site may be: take the robots "noindex" out (a page not to be found is not '
+            "written, or is a redirect)",
+            f"/hidden/: {own}",
+            f"/own/: {own}",
         ])
 
     def test_the_language_pairs(self):
-        # (round 39, N6-8) every hreflang link of a page the sitemap lists leads to a page of the build that may be
-        # indexed, and the page in the other language links back (x-default: the first two only)
+        # (round 39, N6-8) every hreflang link of a page the sitemap lists leads to a page of the build, and the page in the
+        # other language links back (x-default: the first only)
         def pair(path: str, *alts: tuple[str, str], extra: str = "") -> str:
             links = "".join(f'<link rel="alternate" hreflang="{h}" href="{p if p.startswith("http") else BASE + p}">'
                             for h, p in alts)
@@ -246,7 +268,7 @@ class PageWeight(unittest.TestCase):
             "/a/": pair("/a/", ("en", "/a/"), ("es", "/es/a/"), ("x-default", "/a/")),
             "/es/a/": pair("/es/a/", ("es", "/es/a/"), ("en", "/a/"), ("x-default", "/a/")),
             "/b/": pair("/b/", ("en", "/b/"), ("es", "/es/b/"), ("x-default", "/b/")),        # its twin is not built
-            "/c/": pair("/c/", ("en", "/c/"), ("es", "/es/c/"), ("x-default", "/c/")),        # its twin is noindex
+            "/c/": pair("/c/", ("en", "/c/"), ("es", "/es/c/"), ("x-default", "/c/")),        # its twin is marked noindex
             "/d/": pair("/d/", ("en", "/d/"), ("es", "/es/d/")),                              # its twin does not link back
             "/e/": pair("/e/", ("en", "/e/"), ("es", "https://elsewhere.test/e/")),
         }
@@ -254,7 +276,8 @@ class PageWeight(unittest.TestCase):
         results = [{"url": "/sitemap.xml", "outputPath": "_site/sitemap.xml", "content": sm}]
         results += [{"url": u, "outputPath": f"_site{u}index.html", "content": h} for u, h in pages.items()]
         results += [{"url": "/es/c/", "outputPath": "_site/es/c/index.html",
-                     "content": page(head_extra='<meta name="robots" content="noindex">', path="/es/c/")},
+                     "content": page(head_extra='<meta name="robots" content="noindex">'
+                                     f'<link rel="alternate" hreflang="en" href="{BASE}/c/">', path="/es/c/")},
                     {"url": "/es/d/", "outputPath": "_site/es/d/index.html",
                      "content": page(head_extra=f'<meta name="robots" content="noindex, nofollow">', path="/es/d/")
                      .replace('content="noindex, nofollow"', 'content="index"')}]
@@ -263,11 +286,13 @@ class PageWeight(unittest.TestCase):
           out(C.seoProblems(input.results, input.base));""", data={"results": results, "base": BASE})
         self.assertEqual(probs, [
             f'/b/: its hreflang "es" links {BASE}/es/b/, a page the build has not written',
-            f'/c/: its hreflang "es" links {BASE}/es/c/, which is marked noindex',
             f'/d/: its hreflang "es" links {BASE}/es/d/, which does not link back to {BASE}/d/ (no hreflang to it)',
             f'/e/: its hreflang "es" links https://elsewhere.test/e/, which is not under the site\'s address {BASE}/',
-            # (the unlisted /es/d/ has its canonical and no noindex: the sitemap rule speaks too)
-            "/es/d/: may be indexed (its own canonical, no noindex) but is not in the sitemap — list it, or give it noindex: true",
+            # (the twins are in the build, not in the sitemap)
+            '/es/c/: marked noindex — no page of the site may be: take the robots "noindex" out (a page not to be found is not '
+            "written, or is a redirect)",
+            "/es/c/: its own canonical, but not in the sitemap — list it, or make it a redirect",
+            "/es/d/: its own canonical, but not in the sitemap — list it, or make it a redirect",
         ])
 
     def test_the_real_site_puts_its_structured_data_first(self):
@@ -501,14 +526,16 @@ class LlmsTxt(unittest.TestCase):
                     if path.endswith("/"):
                         desc = re.search(r'<meta name="description" content="([^"]*)">', pages[path]).group(1)
                         self.assertEqual(line, f"- [{label}]({url}): {html.unescape(desc)}")
-                        self.assertNotIn('content="noindex"', pages[path])
-                # the menu's pages, the home page first; never a page kept out of search (the Update status page)
+                        self.assertNotIn("noindex", pages[path].split("</head>")[0])
+                # the menu's pages, the home page first; since round 43 the Update status page too (the footer's: it is a
+                # page to find like the others), never an old address
                 paths = [u[len(SITE_URL):] for _l, u, _ln in links]
                 home = "/es/" if lang == "es" else "/"
                 self.assertEqual(paths[0], home)
-                for p in ("whats-new/", "listen/", "watch/", "gvr/", "meetings/", "events/", "about/"):
+                for p in ("whats-new/", "listen/", "watch/", "gvr/", "meetings/", "events/", "about/", "status/"):
                     self.assertIn(home + p, paths)
-                self.assertNotIn(home + "status/", paths)
+                # (round 43: every date of a series is in the sitemap, but this guide stays short: their series' pages)
+                self.assertFalse([p for p in paths if "/ev-recurring-" in p])
                 self.assertEqual(len(paths), len(set(paths)))
 
     def test_the_monthly_meetings_are_rules_only(self):

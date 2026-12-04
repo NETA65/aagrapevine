@@ -26,7 +26,7 @@ Firefox / in-app user agents, the installed app, the offline stand-in, keyboard 
                 the address while the page loads (Chrome would jump to it before putting the visitor back
                 where they were); pwa.js tells standing in the same way.
   * Redirect  — the old install page's address (src/pages/app-redirect.njk) forwards to /offline/ with
-                the ?query and the #guide, #steps without one; noindex, canonical, out of the sitemap.
+                the ?query and the #guide, #steps without one; canonical to /offline/, out of the sitemap.
   * Manifest  — both manifests name each other as related_applications (getInstalledRelatedApps),
                 prefer_related_applications stays false, id / scope / start_url / display unchanged
                 (Node.js, as the build renders them).
@@ -265,8 +265,8 @@ class Page(unittest.TestCase):
         self.assertNotIn("eleventyExcludeFromCollections", fm)
         base = read("src", "_includes", "layouts", "base.njk")
         self.assertNotIn('pageKey == "offline"', base)
-        self.assertIn('{%- if pageKey == "404" %}', base)
-        self.assertIn("so it is indexed with its canonical and hreflang links", base)   # (and the comment says why)
+        self.assertIn('{%- if pageKey != "404" %}', base)
+        self.assertIn("The offline page, /offline/, is a page like the others", base)   # (and the comment says why)
         # the page it replaces is gone: its address is a forwarding stub (Redirect)
         self.assertFalse(ROOT.joinpath("src", "pages", "app.njk").exists())
 
@@ -593,9 +593,13 @@ class Redirect(unittest.TestCase):
             self.assertRegex(fm, r"(?m)^" + re.escape(bit) + "$")
         b = self.stub[len(fm):]
         self.assertIn('{%- set target = "/offline/" | lurl(lang) -%}', b)
-        self.assertIn('<meta http-equiv="refresh" content="0; url={{ target }}#steps">', b)   # without JavaScript: the steps
-        self.assertIn('<meta name="robots" content="noindex">', b)
-        self.assertIn('<link rel="canonical" href="{{ target | siteUrl(site) }}">', b)
+        self.assertIn('{%- set refresh = target + "#steps" -%}', b)   # without JavaScript: the steps
+        self.assertIn('{% include "partials/redirect-head.njk" %}', b)
+        head = read("src", "_includes", "partials", "redirect-head.njk")
+        self.assertIn('<meta http-equiv="refresh" content="0; url={{ refresh or target }}">', head)
+        self.assertIn('{%- set shareUrl = target | siteUrl(site) -%}', head)
+        self.assertIn('<link rel="canonical" href="{{ shareUrl }}">', head)
+        self.assertNotIn('content="noindex', b + head)
         self.assertIn('{{ "read.subs.moved_title" | t(lang) }}', b)
         self.assertIn('{{ "pwa.app.moved_text" | t(lang) }}', b)
         self.assertIn('<a id="go" href="{{ target }}#steps">{{ "nav.offline" | t(lang) }} →</a>', b)
@@ -799,7 +803,7 @@ OFFERS = [
     [{"views": 9}, {"canInstall": False}, False, "a browser that can't install (iOS 16.3 Chrome)"],
     [{"views": 9}, {"busy": True}, False, "a banner, the player, a panel or a field is in use"],
     [{"views": 9}, {"page": "offline"}, False, "on the offline page (the steps are there)"],
-    [{"views": 9}, {"page": "noindex"}, False, "on a noindex page"],
+    [{"views": 9}, {"page": "quiet"}, False, "on a page that takes no notice (data-no-install)"],
     [{"views": 9}, {"phone": False}, False, "a computer"],
     [{"views": 9}, {"online": False}, False, "offline"],
     [{"views": 9}, {"installed": True}, False, "running as the app"],
@@ -1049,9 +1053,15 @@ class Wiring(unittest.TestCase):
         copy = p[p.index("function offlinePageCopy()"):p.index("function readCache(")]
         self.assertIn("if (!box || isFallback) return;", copy)
         self.assertIn('box.getAttribute(state.online ? "data-sub-online" : "data-sub-offline")', copy)
-        # the notice never shows on the page with the steps (nor on a noindex page)
-        self.assertIn('page: isOfflinePage ? "offline" : isNoindex ? "noindex" : "",', p)
-        self.assertIn("if (!canOffer() || isOfflinePage || isNoindex) return;", p)
+        # the notice never shows on the page with the steps (nor on a page that says so: data-no-install, base.njk
+        # noInstall — round 43; until then the robots "noindex" said it, which no page carries any more)
+        self.assertIn('var isQuiet = document.documentElement.hasAttribute("data-no-install");', p)
+        self.assertIn('page: isOfflinePage ? "offline" : isQuiet ? "quiet" : "",', p)
+        self.assertIn("if (!canOffer() || isOfflinePage || isQuiet) return;", p)
+        self.assertNotIn("noindex", p)
+        self.assertIn('{% if noInstall %} data-no-install{% endif %}>', read("src", "_includes", "layouts", "base.njk"))
+        for page in ("status.njk", "404.njk"):
+            self.assertRegex(read("src", "pages", page), r"(?m)^noInstall: true$")
 
     def test_a_guide_asked_for_stays_on_screen(self):
         # /offline/#android (Show me how, a link someone sent): the saved list fills in above the steps after the
@@ -1092,7 +1102,7 @@ class Wiring(unittest.TestCase):
         p = self.pwa
         rec = p[p.index("  if (GI) {\n    rec = loadRec();"):p.index('window.addEventListener("beforeinstallprompt"')]
         self.assertNotIn("GI.guided", rec)
-        self.assertIn("else if (!isFallback && !isNoindex) rec = saveRec(GI.view(rec));", rec)
+        self.assertIn("else if (!isFallback && !isQuiet) rec = saveRec(GI.view(rec));", rec)
         read_ = p[p.index("function readSteps()"):p.index("function inSteps(id)")]
         self.assertIn("if (stepsRead || !GI || state.installed || isFallback) return;", read_)
         self.assertIn("rec = saveRec(GI.guided(loadRec(), Date.now()));", read_)

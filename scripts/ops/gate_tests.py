@@ -366,6 +366,9 @@ CONTENT_TESTS: dict[str, str] = {
         "workflow and its cron lines as the workflow files have them",
     "test_seo_robots.UserSite.":
         "docs/user-site (documentation): the robots.txt and index.html for NETA65/neta65.github.io, against site.url",
+    "test_r43_seo.OldSite.":
+        "docs/redirect-old-site (documentation): the page for the committee's first site — straight to the live address, "
+        "its canonical, description, share tags and headings",
     # the committee sub-nav's Games tab (round 40)
     "test_r40_subnav.Docs.":
         "README.md, docs/, how-to/ and the READMEs in content/ (documentation): no tab of the committee sub-nav "
@@ -374,7 +377,8 @@ CONTENT_TESTS: dict[str, str] = {
     "test_r41_documents.Guides.":
         "README.md, how-to/ and docs/ (documentation): no guide puts the committee's Drive files on Home (no \"home "
         "tiles\" since November 2026), and the README's More on this site and every list of the committee tabs name "
-        "what index.njk's moreLinks and committeeNav make (Documents since round 41)",
+        "what index.njk's moreLinks (Presentations and Games among them since round 43) and committeeNav make "
+        "(Documents since round 41)",
 }
 
 # test id prefix → what it checks (these lists; slow: .github/workflows/gate-lists.yml runs them — on every pull

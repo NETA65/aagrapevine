@@ -115,7 +115,7 @@ class Module(unittest.TestCase):
     API = ["VERSION", "LANGS", "LEVELS", "THEMES", "PRESETS", "LIMITS", "LARGE_SHARE", "LARGE_COUNT", "POOL_MIN", "ATTEMPTS", "MAX_SIDE",
            "ASPECT", "CELL", "PT", "LARGE", "MARGIN", "MIN_PT", "WORDS", "DEFAULTS", "normalize", "rules", "encode",
            "decode", "fromHash", "enumOf", "parseMine", "wordsFor", "cmpLetters", "formsOf", "pool", "themeCounts", "layout",
-           "number", "verify", "gridBox", "fit", "linesOf", "sheet", "sheets"]
+           "number", "verify", "gridBox", "fit", "introOf", "linesOf", "columnsHeight", "sheet", "sheets"]
 
     def test_the_module_and_its_plain_script(self):
         r = core(self, "out({ keys: Object.keys(X), minPt: X.MIN_PT, defaults: X.DEFAULTS, levels: X.LEVELS, version: X.VERSION });")
@@ -159,8 +159,8 @@ class Settings(unittest.TestCase):
                 long: X.normalize({ title: "t".repeat(100), mine: "m".repeat(9000) }), polluted: polluted() });""")
         d = r["d"]
         self.assertEqual(d, {"lang": "en", "level": "easy", "off": [], "count": 12, "levels": [1, 2], "bank": False, "lengths": True,
-                             "first": False, "reveal": 0, "mine": "", "only": False, "title": "", "name": True, "sheets": 1,
-                             "same": False, "code": "", "key": "end", "paper": "letter", "orient": "portrait", "large": False})
+                             "first": False, "reveal": 0, "mine": "", "only": False, "title": "", "intro": "", "name": True, "info": True,
+                             "sheets": 1, "same": False, "code": "", "key": "end", "paper": "letter", "orient": "portrait", "large": False})
         self.assertEqual(r["es"]["lang"], "es")
         j = r["junk"]
         self.assertEqual((j["lang"], j["level"], j["off"], j["count"], j["levels"]), ("en", "easy", ["books"], 30, [1, 2, 3]))
@@ -230,6 +230,7 @@ class Link(unittest.TestCase):
                 "lengths": rnd.random() < .5, "first": rnd.random() < .5, "reveal": rnd.randint(0, 20),
                 "mine": rnd.choice(["", "SPONSOR | Someone who helps\nTEAM, WORK | a, b & c = d #1 %20 + ¿ñ?", "Ñandú | ave"]),
                 "only": rnd.random() < .3, "title": rnd.choice(["", "Taller 50/50 & más #2", "A, B, C"]), "name": rnd.random() < .5,
+                "intro": rnd.choice(["", "Fill it in, then pass it on.", "¿Listos?\nUna letra por casilla & ya"]), "info": rnd.random() < .5,
                 "sheets": rnd.randint(1, 100), "same": rnd.random() < .5, "code": rnd.choice(["GV65", "K7Q2", "ABCDEF"]),
                 "key": rnd.choice(["end", "none"]), "paper": rnd.choice(["letter", "a4"]),
                 "orient": rnd.choice(["portrait", "landscape"]), "large": rnd.random() < .5})
@@ -249,7 +250,7 @@ class Link(unittest.TestCase):
         self.assertEqual(r["d"], "#lang=en&level=easy&code=GV65", "the defaults: the language, the level and the code")
         self.assertEqual(r["es"], "#lang=es&level=easy&code=GV65")
         self.assertTrue(set(r["keys"]) <= set(Module.API) | {"lang", "level", "off", "count", "levels", "bank", "lengths", "first",
-                                                             "reveal", "mine", "only", "title", "name", "sheets", "same", "code",
+                                                             "reveal", "mine", "only", "title", "intro", "name", "info", "sheets", "same", "code",
                                                              "key", "paper", "orient", "large"})
         self.assertIsNone(r["none"])
         self.assertIsNone(r["empty"])
@@ -299,7 +300,7 @@ class Words(unittest.TestCase):
             for k in ("title", "intro", "intro_bank", "across", "down", "bank"):
                 self.assertEqual(r[L][k] if L == "en" or k not in ("title", "across") else s[f"crossword.sheet.{k}"][L],
                                  s[f"crossword.sheet.{k}"][L], f"WORDS.{L}.{k} = src/_i18n/crossword.json")
-            for k in ("name", "puzzle_of", "answers_for", "answer_key", "more"):
+            for k in ("name", "puzzle_of", "answers_for", "answer_key"):
                 if L == "en":
                     self.assertEqual(r[L][k], s[f"games.sheet.{k}"][L], f"WORDS.{L}.{k} = games.json")
 
@@ -618,7 +619,7 @@ for (const c of input.cases) {
   const s = X.normalize(c), sh = X.sheet(items, s, 0, null), p = sh.plan, R = X.rules(s);
   const box = G.sheetBox(s.paper, s.orient, X.MARGIN);
   res.push({ c, placed: sh.placed, want: Math.min(R.count, sh.pool), cut: sh.cut, ok: p.ok, mode: p.mode, cols: p.cols, cell: p.cell,
-    pt: p.cluePt, num: p.numPt, letter: p.letterPt, h: p.heights, body: p.body, area: box.area, gridW: sh.cols * p.cell,
+    pt: p.cluePt, num: p.numPt, letter: p.letterPt, h: p.heights, body: p.body, area: box.area, gridW: sh.cols * p.cell, strip: p.strip,
     minPt: p.minPt, minCell: p.minCell, problems: X.verify(sh) });
 }
 out(res);
@@ -627,19 +628,23 @@ out(res);
 
 class Fit(unittest.TestCase):
     def check_plan(self, x):
-        h = x["h"]
+        h, st = x["h"], x["strip"]
+        # (the Meetings & contact strip's room where it is across the page, under the grid or under the clues; its other
+        # places take none of the body's — tests/test_r43_xword.py)
+        under = lambda place: st["box"]["h"] + (0.108 if place == "left" else 0.1) if st and st["place"] == place else 0  # noqa: E731
         self.assertGreaterEqual(x["pt"], x["minPt"])
         self.assertGreaterEqual(x["num"], x["minPt"] if x["minPt"] == 7 else 9)
         self.assertGreaterEqual(x["cell"], x["minCell"] - 1e-9)
         self.assertGreaterEqual(x["minPt"], 7)
-        self.assertAlmostEqual(h["head"] + h["name"] + h["foot"] + 0.12 + x["body"], x["area"]["h"], delta=0.005)
+        self.assertAlmostEqual(h["head"] + h["name"] + h["foot"] + 0.12 + h["strip"] + x["body"], x["area"]["h"], delta=0.005)
+        self.assertEqual(h["strip"], st["box"]["room"] if st and st["place"] == "full" else 0)
         self.assertLessEqual(x["gridW"], x["area"]["w"] + 1e-6)
         if x["mode"] == "below":
             gap = 0.18 + (h["bank"] + 0.108 if h["bank"] else 0)
             self.assertLessEqual(h["grid"] + h["clues"] + gap, x["body"] + 0.01)
         else:
-            self.assertLessEqual(h["clues"], x["body"] + 1e-6)
-            self.assertLessEqual(h["grid"] + (h["bank"] + 0.108 if h["bank"] else 0), x["body"] + 0.01)
+            self.assertLessEqual(h["clues"] + under("right"), x["body"] + 1e-6)
+            self.assertLessEqual(h["grid"] + (h["bank"] + 0.108 if h["bank"] else 0) + under("left"), x["body"] + 0.01)
 
     def test_every_plan_fits_its_page_at_7_pt_or_more(self):
         cases = []
@@ -800,8 +805,8 @@ class Page(unittest.TestCase):
             soup = self.b["soup"][url]
             with self.subTest(lang=L):
                 self.assertEqual(soup.html.get("lang"), L)
-                site_title = (site["title_es"] or site["title"]) if L == "es" else site["title"]
-                self.assertEqual(soup.title.string, f"{self.s['crossword.title'][L]} · {site_title} — NETA 65")
+                # (round 43: its name in full, src/_i18n/headtitle.json — it says both magazines, so only "NETA 65" follows)
+                self.assertEqual(soup.title.string, f"{self.s['headtitle.crossword.title'][L]} · NETA 65")
                 self.assertEqual(soup.select_one('meta[name="description"]')["content"], self.s["crossword.meta_desc"][L])
                 self.assertEqual(soup.select_one('link[rel="canonical"]')["href"], base + url)
                 alt = {a["hreflang"]: a["href"] for a in soup.select('link[rel="alternate"][hreflang]')}
@@ -810,7 +815,8 @@ class Page(unittest.TestCase):
                 self.assertEqual([(i["name"], i.get("item")) for i in crumbs["itemListElement"]],
                                  [(self.s["nav.home"][L], base + ("/es/" if L == "es" else "/")),
                                   (self.s["nav.games"][L], base + HUB[L]), (self.s["crossword.title"][L], None)])
-                self.assertEqual({a["href"] for a in soup.select('a[aria-current="page"]')}, {HUB[L]}, "Committee › Games")
+                # (the menu's; the page's own tab, in the games' bar, is tests/test_r43_games.py Bars)
+                self.assertEqual({a["href"] for a in soup.select('a[aria-current="true"]:not(.cm-subnav-link)')}, {HUB[L]}, "Committee › Games")
                 sheets = [re.sub(r"\?.*$", "", h["href"]) for h in soup.select('link[rel="stylesheet"]')]
                 self.assertEqual(sheets, ["/assets/css/main.css", "/assets/css/crossword.css"], "one area stylesheet (it carries games.css)")
                 scripts = [re.sub(r"\?.*$", "", s["src"]) for s in soup.select("script[src]")]
@@ -836,7 +842,8 @@ class Page(unittest.TestCase):
                 self.assertEqual({k: v for k, v in d["ui"].items()}, {k[len("crossword.ui."):]: v[L] for k, v in self.s.items() if k.startswith("crossword.ui.")})
                 for SL in LANGS:
                     self.assertEqual(d["sheet"][SL], {k[len("crossword.sheet."):]: v[SL] for k, v in self.s.items() if k.startswith("crossword.sheet.")})
-                self.assertEqual(d["site"], self.b["games"]["site"])
+                # (the site's address for the small print's "© 2026 …": the layout's #gm-info)
+                self.assertNotIn("site", d)
                 chips = self.b["soup"][url].select(".gm-group .chip [x-text^='themeN']")
                 self.assertEqual(len(chips), len(d["themes"]), "a chip for each theme the clues use")
 
@@ -844,8 +851,8 @@ class Page(unittest.TestCase):
         words = {}
         for L in LANGS:
             w = {k: self.s[f"crossword.sheet.{k}"][L] for k in ("title", "intro", "intro_bank", "across", "down", "bank")}
-            w.update({k: self.s[f"games.sheet.{k}"][L] for k in ("name", "puzzle_of", "answers_for", "answer_key", "more")})
-            w["site"] = self.b["games"]["site"]
+            w.update({k: self.s[f"games.sheet.{k}"][L] for k in ("name", "puzzle_of", "answers_for", "answer_key")})
+            w["copy"] = self.b["games"]["copyright"]
             words[L] = w
         want = run_js(self, SAMPLE_JS, data={"items": ITEMS, "words": words}, needs_modules=False)
         for L, url in PAGE.items():
@@ -858,11 +865,16 @@ class Page(unittest.TestCase):
                 art = nojs.select_one(".gm-sample > .gm-sample-stage > article.gm-sheet.xw-sheet")
                 self.assertIsNotNone(art)
                 self.assertEqual((art["lang"], art["data-kind"], art["data-mode"], art["data-large"]), (L, "puzzle", p["mode"], "0"))
+                # (the Meetings & contact strip: its place and width; the strip itself, tests/test_r43_xword.py)
+                st = p["strip"]
+                self.assertEqual(art.get("data-strip"), st["place"])
+                self.assertEqual(art.get("data-corner"), f"{st['v']}-{st['h']}" if st["place"] == "corner" else None)
                 style = dict(x.split(":", 1) for x in art["style"].split(";") if x)
                 self.assertEqual(style, {"--pw": f"{p['box']['page']['w']}in", "--ph": f"{p['box']['page']['h']}in", "--m": f"{p['box']['margin']}in",
                                          "--cell": f"{p['cell']}in", "--clue": f"{p['cluePt']}pt", "--num": f"{p['numPt']}pt",
                                          "--letter": f"{p['letterPt']}pt", "--title": f"{p['titlePt']}pt", "--sub": f"{p['subPt']}pt",
-                                         "--rows": str(sh["rows"]), "--cols": str(sh["cols"]), "--ccols": str(p["cols"])})
+                                         "--rows": str(sh["rows"]), "--cols": str(sh["cols"]), "--ccols": str(p["cols"]),
+                                         "--strip": f"{st['box']['w']}in"})
                 self.assertGreaterEqual(p["cluePt"], 7)
                 cells = [(c["style"], (c.select_one(".xw-n").string if c.select_one(".xw-n") else ""), "is-shown" in c["class"])
                          for c in art.select(".xw-grid > .xw-c")]
@@ -880,12 +892,12 @@ class Page(unittest.TestCase):
                 self.assertEqual(art.select_one(".xw-title").string, words[L]["title"])
                 self.assertEqual(art.select_one(".xw-sub").string, words[L]["intro_bank"])
                 self.assertEqual(art.select_one(".gm-sheet-name span").string, words[L]["name"])
-                # (as every game's sheet: "Find more at …" on the left; the puzzle, its code and the site on the right)
+                # (as every game's sheet: the puzzle and its code on the left, "© 2026 <our site>" on the right — no "Find
+                # more at …" since round 43)
                 self.assertEqual(art.select_one(".gm-sheet-meta").string,
-                                 words[L]["puzzle_of"].replace("{n}", "1").replace("{total}", "1").replace("{code}", "GV65")
-                                 + (f" · {words[L]['site']}" if words[L]["site"] else ""))
-                self.assertEqual(art.select(".gm-sheet-foot p")[0].string, words[L]["more"])
-                self.assertEqual(art.select(".gm-sheet-foot p")[1], art.select_one(".gm-sheet-meta"))
+                                 words[L]["puzzle_of"].replace("{n}", "1").replace("{total}", "1").replace("{code}", "GV65"))
+                self.assertRegex(words[L]["copy"], r"^©\xa0\d{4} \S+$")
+                self.assertEqual([(p["class"], p.string) for p in art.select(".gm-sheet-foot p")][1:], [(["gm-sheet-copy"], words[L]["copy"])])
                 self.assertIsNotNone(art.select_one(".gm-sheet-logo svg use"), "the grapes")
 
     def test_the_sample_and_the_builder_draw_the_same_markup(self):

@@ -15,9 +15,10 @@ pageStyles: ["/assets/css/raffle.css"]
     badges' numbers ("1-150, 201-260, 300"), the numbers not handed out and the prizes, then draw at the event, on a
     phone, a laptop or a TV. Nothing is sold and no ticket is bought or printed (the Seventh Tradition): the page says
     so (the tips). ONLINE ONLY — no Print button; the browser's own Print gives the results list plainly
-    (areas/raffle.css, @media print). pageKey "games": the menu marks Committee › Games, the breadcrumb search
+    (areas/raffle.css, @media print: 0.4 in margins, as every game's sheets), with the games' Meetings & contact strip
+    (round 43; the switch under the list, on at first) and "© 2026 grapevine.neta65.org" at the foot of each page. pageKey "games": the menu marks Committee › Games, the breadcrumb search
     engines read is Home › Games › Raffle number picker (base.njk).
-    Flow (docs: ui.njk): hero → the drawing (#raffle: the setup on the left — 1 the numbers on the badges, 2 how they
+    Flow (docs: ui.njk): hero → the committee bar and the games bar under it (gamesNav, round 43) → the drawing (#raffle: the setup on the left — 1 the numbers on the badges, 2 how they
     look, 3 the prizes —, the drawing and its history on the right, sticky from 1024px; one column on phones and at
     larger text, the drawing first once a number is drawn) → how it works (#tips) → next steps. No page nav.
     The logic: src/assets/js/raffle-core.js (window.GVRaffle: the badges' numbers read and checked, the pool, the fair
@@ -41,6 +42,8 @@ pageStyles: ["/assets/css/raffle.css"]
   </div>
 {% endcall %}
 
+{% gamesNav lang, "raffle", games.shown %}
+
 {#- ================= The drawing =================
     One Alpine component (raffleApp, src/assets/js/raffle.js). Every control is a real button, input or select with its
     label; a one-of choice says which is on (aria-pressed); the setup's fieldsets are disabled while a drawing is under
@@ -50,7 +53,7 @@ pageStyles: ["/assets/css/raffle.css"]
     disabled button would drop; `disabled` is for what cannot be done at all (no number left, a setup with mistakes).
     The boxes hold one character more than the core reads (20,000): a longer paste is said ("long"), never cut short in
     silence. -#}
-<section id="raffle" class="section container-page page-start" aria-labelledby="raffle-title">
+<section id="raffle" class="section container-page pt-10 sm:pt-12" aria-labelledby="raffle-title">
   {{ ui.sectionHead("raffle.app_title" | t(lang), "raffle.app_sub" | t(lang), "", "", "ticket", { eyebrow: "raffle.app_eyebrow" | t(lang), tone: "text-grape", id: "raffle-title", lang: lang }) }}
 
   {#- without JavaScript: what it is, and that it needs JavaScript (no sample: it is a screen, not a sheet) -#}
@@ -230,6 +233,8 @@ pageStyles: ["/assets/css/raffle.css"]
           <p class="rfl-all" role="status" x-show="st.allGiven" x-cloak><span>{% icon "party-popper", "size-4 shrink-0" %}</span><span x-text="allGivenLine()"></span></p>
           <p class="rfl-empty" x-show="st.ready && !st.left" x-cloak x-text="ui('empty')"></p>
           <p class="gm-help is-err" x-show="noCrypto" x-cloak x-text="ui('no_crypto')"></p>
+          {#- "© 2026 grapevine.neta65.org", small -#}
+          <p class="rfl-site" x-text="copyright()"></p>
         </div>
 
         <div class="card rfl-history">
@@ -261,6 +266,15 @@ pageStyles: ["/assets/css/raffle.css"]
                   </tr>
                 </template>
               </tbody>
+              {#- (on paper only, at the foot of each page the list takes: the Meetings & contact strip — raffle.js
+                  fillInfo: games-ui.js contactStrip, measured — and the small print. A .gm-sheet: the games' paper, its
+                  colours and type, whatever the screen's theme) -#}
+              <tfoot class="rfl-print-foot" aria-hidden="true"><tr><td colspan="5">
+                <div class="gm-sheet rfl-paper">
+                  <div class="rfl-paper-info" x-ref="printInfo"></div>
+                  <div class="gm-sheet-foot"><p class="gm-sheet-meta" x-text="printHead"></p><p class="gm-sheet-copy" x-text="printCopy"></p></div>
+                </div>
+              </td></tr></tfoot>
             </table>
           </div>
           <p class="gm-help rfl-hist-more" x-show="st.drawn > rowsView.length" x-cloak x-text="ui('history_more', { n: rowsView.length })"></p>
@@ -280,6 +294,11 @@ pageStyles: ["/assets/css/raffle.css"]
               <button type="button" class="btn-ghost btn-sm text-danger rfl-over-all" @click="clearAll()">{% icon "trash-2", "size-4" %} {{ "raffle.over_all" | t(lang) }}</button>
               <button type="button" class="btn-secondary btn-sm rfl-over-no" x-ref="overNo" @click="keepIt()">{{ "raffle.over_no" | t(lang) }}</button>
             </div>
+          </div>
+          {#- the printed list's one choice (there is no Print button: the line says which print it means) -#}
+          <div class="rfl-print-opt">
+            <label class="gm-switch-row"><input type="checkbox" class="cm-switch gm-info-switch" aria-describedby="rfl-info-help" :checked="info" @change="setInfo($event.target.checked)"><span>{{ "games.ui.info" | t(lang) }}</span></label>
+            <p id="rfl-info-help" class="gm-help gm-indent">{{ "raffle.info_help" | t(lang) }}</p>
           </div>
           <div class="gm-notes">
             <p class="gm-saved" x-show="kept">{% icon "lock", "size-3 inline -mt-0.5" %} {{ "raffle.saved_note" | t(lang) }}</p>
@@ -311,7 +330,11 @@ pageStyles: ["/assets/css/raffle.css"]
         <button type="button" class="rfl-pbtn" x-ref="pAbsent" x-show="pendingNow()" :aria-disabled="busy ? 'true' : null" @click="notHereNow()">{% icon "user-x", "size-5" %} {{ "raffle.not_here" | t(lang) }}</button>
         <button type="button" class="rfl-pbtn" x-ref="pUndo" :disabled="!st.drawn" :aria-disabled="busy ? 'true' : null" @click="undoNow()">{% icon "undo-2", "size-5" %} {{ "raffle.undo" | t(lang) }}</button>
       </div>
-      <p class="rfl-present-keys">{% icon "keyboard", "size-4 shrink-0" %}<span>{{ "raffle.present_keys" | t(lang) }}</span></p>
+      {#- the last row: the keys, and "© 2026 grapevine.neta65.org", small -#}
+      <div class="rfl-present-foot">
+        <p class="rfl-present-keys">{% icon "keyboard", "size-4 shrink-0" %}<span>{{ "raffle.present_keys" | t(lang) }}</span></p>
+        <p class="rfl-present-copy" x-text="copyright()"></p>
+      </div>
       {#- (what is said in presentation mode: the site's live region is outside the full-screen view — and the dialog —,
           so screen readers would not hear it here; raffle.js say()) -#}
       <p class="sr-only" role="status" aria-live="polite" x-ref="pLive"></p>

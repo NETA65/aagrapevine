@@ -27,8 +27,7 @@
      chip only until it is inside the row, under the fade or out of sight behind it (0 of 131px of "Committee" on
      /events/ at 853px). Only the row's own scroll position changes, to a place its snapping keeps: a chip row puts
      the chip's start where its left fade ends (its scroll-padding, main.css), the sub-nav puts the tab in its
-     middle (as centerSubnav, below, centres the current one). A chip wider than the row's clear middle starts there,
-     and (round 41) so does a sub-nav tab wider than the clear middle between its two fades.
+     middle (as centerSubnav, below, centres the current one). A chip wider than the row's clear middle starts there.
      (The Tracker's tabs: the same place as expenses.js revealTab.)
      Only focus reached with the keyboard (:focus-visible): a click or a tap focuses the chip as the button goes
      down, so a row moved then would take the click itself — the chip would not toggle, the link would not open.
@@ -49,49 +48,41 @@
     while (item.parentElement !== row) item = item.parentElement;
     var nav = row.classList.contains("cm-subnav-scroll");
     // the fades: a chip row's as wide as its padding-right (2rem; 1rem at 150 % text below 360px), the left one
-    // once scrolled (.is-scrolled); the sub-nav's 2.5rem, except at its ends (subnavEdges, below: .at-start / .at-end)
-    var fade = nav ? 2.5 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) : parseFloat(cs.paddingRight) || 0;
-    var lead = parseFloat(cs.scrollPaddingLeft);
+    // once scrolled (.is-scrolled); the sub-nav's 2.5rem, at most a tenth of the row and never wider than what is hidden
+    // on that side (committee.css --fade; subnavEdges, below)
     var r = row.getBoundingClientRect(), c = item.getBoundingClientRect(), w = row.clientWidth;
+    var fade = nav ? Math.min(2.5 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), w / 10) : parseFloat(cs.paddingRight) || 0;
+    var lead = parseFloat(cs.scrollPaddingLeft);
     var from = c.left - r.left - row.clientLeft, to = c.right - r.left - row.clientLeft;
     var x = row.scrollLeft, max = row.scrollWidth - w;
-    var fadeL = (nav ? x > 1 : x > 4) ? fade : 0, fadeR = !nav || x < max - 1 ? fade : 0;
+    var fadeL = nav ? Math.min(fade, x) : x > 4 ? fade : 0, fadeR = nav ? Math.min(fade, max - x) : fade;
     if (from >= fadeL - 1 && to <= w - fadeR + 1) return;            // clear of both fades already
-    // (round 41) A sub-nav tab wider than the clear middle between the two fades — "Documents" at 150 % text on a
-    // 320px phone, 164px for 150px — starts where the left fade ends, as a wide chip does: centred, its start (its
-    // icon and first letters) lay under the left fade. That place is no snap point: the bar's snapping stays off
-    // until the focus leaves the tab (turned back on at once, Chrome snapped the tab to the middle again; the next
-    // tab the focus reaches is put in the middle, a snap point, by this same rule).
-    var wide = nav && to - from > w - 2 * fade;
-    x += nav && !wide ? (from + to - w) / 2 : from - (nav ? fade : lead >= 0 ? lead : fade);
+    // (a sub-nav tab a little wider than the clear middle — "Títulos escondidos" at 150 % text on a 320px phone — has
+    // its padding under the two narrow fades, its words between them: the middle again, a snap point. Round 41 started
+    // such a tab at the left fade, when the fades were 2.5rem wide everywhere: its end lay under the other one)
+    x += nav ? (from + to - w) / 2 : from - (lead >= 0 ? lead : fade);
     x = Math.round(Math.max(0, Math.min(x, max)));
-    if (wide && !row.hasAttribute("data-snap-off")) {
-      var snap = row.style.scrollSnapType;
-      row.setAttribute("data-snap-off", "");
-      row.style.scrollSnapType = "none";
-      item.addEventListener("focusout", function back() {
-        item.removeEventListener("focusout", back);
-        row.removeAttribute("data-snap-off");
-        row.style.scrollSnapType = snap;
-      });
-    }
     if (row.scrollTo) row.scrollTo({ left: x, behavior: "instant" }); else row.scrollLeft = x;
   });
 
   /* ---------------- the committee sub-nav: show "you are here" ----------------
      The pill bar under the hero (eleventy/filters/committee.js committeeNav: Meetings · Events · Documents · Photos ·
      Bulletin · Games · Tracker) is on the six committee pages and the Games hub (/games/, which loads no committee.js:
-     its part is here since round 40, run by enhance() on a page that has the bar). On phones it scrolls sideways and
-     the current tab can start off-screen. Center it inside the bar, so a neighbour shows on each side (the first and
+     its part is here since round 40, run by enhance() on a page that has the bar) — and, since round 43, on every
+     game's own page with the games' bar under it (gamesNav: two rows, each its own scroller — this runs for each). On
+     phones a row scrolls sideways and the current tab (on a game's page, the committee row's Games: the section) can
+     start off-screen. Center it inside the bar, so a neighbour shows on each side (the first and
      last tabs: the bar's own start / end). Only the bar's own scroll position changes (scrollIntoView would also move
      the page), at once ("instant": never the page's smooth scrolling) and with the bar's snapping off while it moves
      (a snap could carry it to the edge again). The tabs' widths change when the web font arrives and when the window
      turns, so it is done again then — and when the page comes back from the browser's back/forward cache — until the
      visitor scrolls the bar themselves. */
-  function centerSubnav() {
-    var nav = document.querySelector(".cm-subnav-scroll");
-    var cur = nav && nav.querySelector(".is-current");
-    if (!nav) return;
+  function centerSubnavs() {
+    var rows = document.querySelectorAll(".cm-subnav-scroll");
+    for (var i = 0; i < rows.length; i++) centerSubnav(rows[i]);
+  }
+  function centerSubnav(nav) {
+    var cur = nav.querySelector(".is-current, .is-section");
     var touched = false;
     function center() {
       if (touched || !cur || nav.scrollWidth <= nav.clientWidth + 1) return;
@@ -112,13 +103,16 @@
     window.addEventListener("pageshow", center);
     subnavEdges(nav);
   }
-  /* The bar fades out on the side(s) that still have tabs to scroll to (committee.css .cm-subnav-scroll) */
+  /* The bar fades out on the side(s) that still have tabs to scroll to (committee.css .cm-subnav-scroll), over no more
+     than what is hidden there (--off-l, --off-r): a bar that misses one line by a few pixels keeps its last tab clear */
   function subnavEdges(nav) {
     function mark() {
-      var over = nav.scrollWidth > nav.clientWidth + 1;
-      nav.classList.toggle("is-overflow", over);
-      nav.classList.toggle("at-start", nav.scrollLeft <= 1);
-      nav.classList.toggle("at-end", nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 1);
+      var off = Math.max(0, nav.scrollLeft), rest = Math.max(0, nav.scrollWidth - nav.clientWidth - off);
+      nav.classList.toggle("is-overflow", nav.scrollWidth > nav.clientWidth + 1);
+      nav.classList.toggle("at-start", off <= 1);
+      nav.classList.toggle("at-end", rest <= 1);
+      nav.style.setProperty("--off-l", off + "px");
+      nav.style.setProperty("--off-r", rest + "px");
     }
     mark();
     nav.addEventListener("scroll", mark, { passive: true });
@@ -1360,8 +1354,9 @@
     GV.glossary();
     // The status live region exists from page load, so its first message is announced.
     liveRegion();
-    // The committee sub-nav (the six committee pages and the Games hub): the current tab in view, the fades
-    centerSubnav();
+    // The committee sub-nav (the committee pages, the Games hub and every game's page: there the games' row too): the
+    // current tab in view, the fades
+    centerSubnavs();
     // Show build/update times in the visitor's local time
     document.querySelectorAll("time[data-local-time]").forEach(function (el) {
       var d = el.getAttribute("datetime"); if (!d) return;

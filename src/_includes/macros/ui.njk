@@ -104,13 +104,14 @@
             in a call body: {{ ui.heroAsideLink({ href, label, icon, tone }, lang) }}.
         ui.heroAsideMedia(title, items, lang, opts)             picture(s) + title + link
             {{ ui.heroAsideMedia("From Instagram", [
-                 { src: post.image, href: post.url, title: "Grapevine", alt: "" },
-                 { src: post2.image, href: post2.url, title: "La Viña", alt: "" } ], lang,
+                 { src: post.image, href: post.url, title: "Grapevine" },
+                 { src: post2.image, href: post2.url, title: "La Viña" } ], lang,
                  { icon: "instagram", href: "/instagram/" | lurl(lang), linkLabel: "See all posts" }) }}
             items: src (as stored: "/assets/cache/ig/….webp" or an https address — NOT | url, the
-            build adds the site prefix itself), href, title, text (optional), alt (default "" — the
-            title names the link), titleLang (e.g. "en" on a Spanish page). 1 item → a row (picture
-            left, title + text right) · 2 → two tiles side by side · 3–4 → compact rows (a small
+            build adds the site prefix itself), href, title, text (optional), alt (default: the title, for
+            image searches only — it names the link already, so the picture is aria-hidden; `quiet: true`:
+            an alt of its own, aria-hidden too), titleLang (e.g. "en" on a Spanish page). 1 item → a row
+            (picture left, title + text right) · 2 → two tiles side by side · 3–4 → compact rows (a small
             picture, the title and one line each). opts.ratio "square" (default) |
             "portrait" (3:4, covers and documents) | "video" (16:9). Pictures are loading="lazy"
             (Data saver never fetches them); a picture that fails to load leaves a quiet tile.
@@ -343,7 +344,7 @@
   <ul class="hero-aside-main hero-aside-{{ layout }}" role="list">
     {%- for it in list %}{%- set ext = it.href.startsWith("http") -%}
     <li><a class="hero-aside-item" href="{{ it.href }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>
-      <span class="hero-aside-thumb is-{{ o.ratio or 'square' }}">{% if it.src %}<img src="{{ it.src }}" alt="{{ it.alt or '' }}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
+      <span class="hero-aside-thumb is-{{ o.ratio or 'square' }}">{% if it.src %}<img src="{{ it.src }}" alt="{{ it.alt or it.title }}"{% if it.quiet or not it.alt %} aria-hidden="true"{% endif %} loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
       <span class="hero-aside-item-body">
         <span class="hero-aside-item-title"{% if it.titleLang and it.titleLang != lang %} lang="{{ it.titleLang }}"{% endif %}>{{ it.title }}</span>
         {%- if it.text and layout != "tiles" %}<span class="hero-aside-item-text">{{ it.text }}</span>{% endif -%}
@@ -651,12 +652,14 @@
     card's "View flyer" button is the way to it): the flyer's picture when there is one; else — a flyer only its
     own site can show (neta65.org turns other sites away), or a picture still loading or that fails — the tile's
     own flyer icon and the word "Flyer", never an empty space. The picture covers them once it has loaded
-    (is-loaded: a flyer with transparent parts never shows them through). cls: classes for where the tile sits. -#}
+    (is-loaded: a flyer with transparent parts never shows them through). Its words (alt, since round 43: "Flyer: <the
+    card's title>") are for search engines' picture results — the link's own name is its aria-label, so a screen reader
+    says it once. cls: classes for where the tile sits. -#}
 {% macro flyerThumb(flyer, title, lang, cls="") %}
 {%- if flyer and flyer.view %}
 <a class="cm-flyer-thumb{{ (' ' + cls) if cls }}" href="{{ flyer.view }}" target="_blank" rel="noopener" data-cm-preview="{{ flyer.preview }}" data-cm-title="{{ title }}" data-cm-open="{{ flyer.view }}" aria-label="{{ 'committee.events.view_flyer_of' | t(lang, { title: title }) }}">
   {% if flyer.thumb %}
-  <img src="{{ flyer.thumb }}" alt="" width="240" height="320" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.add('is-broken')">
+  <img src="{{ flyer.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: title }) }}" width="240" height="320" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('is-loaded')" onerror="this.parentNode.classList.add('is-broken')">
   {% endif %}
   <span class="cm-flyer-fallback" aria-hidden="true">{% icon "file-image", "size-9" %}<span class="cm-flyer-word">{{ "committee.events.flyer" | t(lang) }}</span></span>
 </a>

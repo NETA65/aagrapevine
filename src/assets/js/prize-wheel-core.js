@@ -27,6 +27,7 @@
        sound: false              a tick at each peg while it spins (off unless turned on; never in a link)
        fmt: "wheel" | "pointer" | "sign"   what goes on paper: the wheel (one page), the wheel + a pointer and its stand
                                   to cut out (two pages), a sign that lists the prizes (one page)
+       info: true                the Meetings & contact strip on every page (round 43; on at first, in a link only when off)
        paper: "letter" | "a4", orient: "portrait" | "landscape" }
      opts: { presets: [{ id, en, es, default }] — the ready-made prizes (eleventy/filters/prize-wheel.js items, file
              order), lang: the page's language }
@@ -37,8 +38,9 @@
    labels(s, presets, words)   → the n prizes' words, one line each (a ready-made prize's words in s.lang, else in the
                                  other language; an empty one of the visitor's own: words.prize "Prize {n}")
    titleText(s, words)         → the words above the wheel: the title typed (one line), else words.title
-   THE LINK — encode(s) → "#lang=es&n=4&p=candy,sticker,,pen&t=,,Café,&title=…&ink=bw&fmt=sign&paper=a4&orient=…"
-             (only the n slots on the wheel; t only when one of them has words; sound never) · decode(hash, opts) →
+   THE LINK — encode(s) → "#lang=es&n=4&p=candy,sticker,,pen&t=,,Café,&title=…&ink=bw&fmt=sign&info=0&paper=a4&orient=…"
+             (only the n slots on the wheel; t only when one of them has words; info only when it is off — an older
+             link has none: on —; sound never) · decode(hash, opts) →
              the settings (normalize, on the defaults) or null when the hash holds none of them
    THE COLOURS — PALETTE: the site's colours (grape, gold, blue, peach, vine, mint, amber, lilac: a dark one, then a
              light one), each segment's text white or ink, whichever reads better — and at least 4.5:1 (WCAG AA for
@@ -82,11 +84,22 @@
              list keeps); addSpin(list, entry) → [entry, …list] (the last HISTORY_MAX; junk changes nothing);
              counts(h or list) → [{ label, n }] (most first, then the one drawn first); resultText(label, lang) →
              "Candy!" / "¡Dulces!" (a label with its own "!" or "?" as it is).
-   ON PAPER — plan(s, labels) → { box (GVGames.sheetBox), pages: [{ kind: "wheel" | "pointer" | "sign", … }] }: the
-             wheel page (the wheel as big as the page allows under its title and above its small print: d inches,
-             labels at 9 pt or more: minFont, in UNITS), the pointer page (w, h: its drawing's room; arrow { x, y, w, h };
-             stand { dir: "v" | "h", x, y, w, panel, tab }: all in inches), the sign (pt: its words' size, every prize on
-             one line, at 9 pt or more). */
+   ON PAPER — plan(s, labels) → { box (GVGames.sheetBox: the 0.4 in margin), pages: [{ kind, strip, … }] } — all in inches,
+             the words in points. Every page: its head (HEAD_IN: a title of two lines), its body, the Meetings &
+             contact strip (strip: GVGames.infoBox's box, or null with info off) and its small print (FOOT_IN: which
+             page it is, "© 2026 …"):
+               "wheel"   { d (the drawing's square), trim (its blank edge outside the dashed cut circle: taken off
+                         around it, so the cut circle touches the margins), minFont (its labels' floor, 9 pt, in UNITS),
+                         layout, col } — the wheel as big as the page allows, with its line of instructions ("Cut along
+                         the dashed line …"). layout "under" (portrait: the width decides the wheel, so the line under
+                         it and the strip across the page take nothing from it) or "side" (landscape: the height
+                         decides, so both are in a column `col` wide beside it, the strip in Large print's size: the
+                         column has the room — with no strip the line alone, the wheel in the page's middle)
+               "pointer" { w, h (its drawing's room), arrow { x, y, w, h }, stand { dir: "v" | "h", x, y, w, panel, tab } }
+                         — the steps under the drawing, the strip across the page
+               "sign"    { pt (its words' size, every prize on one line, at 9 pt or more), rows, layout, col } — the strip
+                         across the page ("under") or beside the list ("side", landscape; Large print's too),
+                         whichever leaves the words bigger (across when they are the same) */
 (function (root) {
   "use strict";
 
@@ -197,7 +210,7 @@
     return {
       v: 1, lang: lang, n: n, slots: slots, title: typed(r.title, TITLE_MAX),
       ink: oneOf(r.ink, INKS, "color"), sound: bool(r.sound, false), fmt: oneOf(r.fmt, FORMATS, "wheel"),
-      paper: oneOf(r.paper, PAPERS, "letter"), orient: oneOf(r.orient, ORIENTS, "portrait"),
+      info: bool(r.info, true), paper: oneOf(r.paper, PAPERS, "letter"), orient: oneOf(r.orient, ORIENTS, "portrait"),
     };
   }
   function copySettings(s) { return JSON.parse(JSON.stringify(s)); }
@@ -241,8 +254,8 @@
   }
 
   /* ------------------------------------------------------------------ the link */
-  var HASH_KEYS = ["lang", "n", "p", "t", "title", "ink", "fmt", "paper", "orient"];
-  /** The settings as an address #hash (the n slots on the wheel; sound stays on this device). */
+  var HASH_KEYS = ["lang", "n", "p", "t", "title", "ink", "fmt", "info", "paper", "orient"];
+  /** The settings as an address #hash (the n slots on the wheel; info only when off; sound stays on this device). */
   function encode(s) {
     var p = [], t = [], any = false;
     for (var i = 0; i < s.n; i++) {
@@ -255,6 +268,7 @@
     if (s.title) o.title = s.title;
     o.ink = s.ink;
     o.fmt = s.fmt;
+    if (!s.info) o.info = false;
     o.paper = s.paper;
     o.orient = s.orient;
     return G.encodeHash(o);
@@ -266,7 +280,7 @@
     if (!known.length) return null;
     var o = isMap(opts) ? opts : {};
     var raw = {};
-    ["lang", "title", "ink", "fmt", "paper", "orient"].forEach(function (k) { if (has(d, k) && typeof d[k] === "string") raw[k] = d[k]; });
+    ["lang", "title", "ink", "fmt", "info", "paper", "orient"].forEach(function (k) { if (has(d, k) && typeof d[k] === "string") raw[k] = d[k]; });
     if (has(d, "n")) raw.n = d.n;
     var lang = oneOf(raw.lang, LANGS, oneOf(o.lang, LANGS, "en"));
     var dflt = defaultSlots(o.presets, lang);
@@ -639,46 +653,80 @@
   }
 
   /* ------------------------------------------------------------------ on paper */
-  var HEAD_IN = 0.95, FOOT_IN = 0.55, GAP_IN = 0.15, STEPS_IN = 1.0, STAND_W = 1.6, STAND_TAB = 0.5;
+  // the pages' fixed parts (areas/games.css .gm-sheet-head / -foot and areas/prize-wheel.css hold to them): the head —
+  // a title of two lines at 24 pt (prize-wheel.js makes a longer one smaller, then cuts it: GVGamesUI.twoLines), the
+  // sign's with its line under it —, the small print's one line, the room between the head and the body, the wheel's
+  // line of instructions, the pointer page's steps, the stand
+  var HEAD_IN = 0.86, HEAD_SIGN_IN = 1.06, FOOT_IN = 0.3, GAP_IN = 0.12, HOW_IN = 0.22, STEPS_IN = 0.85, STAND_W = 1.6, STAND_TAB = 0.5;
+  // a column beside the wheel (or the sign's list): the room between them, its least and its most width (at the least
+  // the strip still says where we meet: GVGames.INFO)
+  var COL_GAP = 0.25, COL_MIN = 2.4, COL_MAX = 4.6;
+  // …and the strip in it is Large print's: the column is empty above it, so its words are 9 pt or more, its code 0.8 in
+  // (an ordinary one had 7 to 8 pt in Letter's column, and in Spanish the shorter words)
+  var COL_STRIP = { large: true };
+  // the cut circle's share of the drawing's width (the drawing is a little wider: the dashes' own thickness)
+  var CUT = (R + RIM + 16) / C;
+  function r3(n) { return Math.round(n * 1000) / 1000; }
+  function floor2(n) { return Math.floor(n * 100 + 1e-6) / 100; }
+  /** The wheel page (the top). */
+  function wheelPage(s, area) {
+    var bodyH = area.h - HEAD_IN - GAP_IN - FOOT_IN, full = s.info ? G.infoBox(area.w) : null;
+    var under = Math.min(area.w, bodyH - HOW_IN - (full ? full.room : 0));
+    var side = s.orient === "landscape" ? Math.min(bodyH, area.w - COL_GAP - COL_MIN) : 0;
+    var page = { kind: "wheel", layout: side > under ? "side" : "under", col: 0, strip: full };
+    var cut = Math.max(under, side);
+    if (page.layout === "side") {
+      // (with no strip the column is the wheel's own margin: the same on both sides of it)
+      page.col = floor2(s.info ? Math.min(COL_MAX, area.w - cut - COL_GAP) : (area.w - cut) / 2 - COL_GAP / 2);
+      page.strip = s.info ? G.infoBox(page.col, COL_STRIP) : null;
+    }
+    page.d = r3(cut / CUT);
+    page.trim = r3(page.d * (1 - CUT) / 2);
+    page.minFont = r2(MIN_PT / (page.d * 72 / UNITS));
+    return page;
+  }
+  /** The pointer and its stand, in the room over the steps and the strip: the arrow on the left; the stand — three panels
+   *  folded into a triangle and a glue tab — down the right (portrait), or across under the arrow (landscape: the page
+   *  is not tall enough for it). */
+  function pointerPage(s, area) {
+    var strip = s.info ? G.infoBox(area.w) : null;
+    var w = area.w, h = floor2(area.h - HEAD_IN - GAP_IN - STEPS_IN - (strip ? strip.room : 0) - FOOT_IN);
+    var arrow = { x: 0.2, y: 0.15, w: 2.4, h: 3.4 }, stand;
+    if (s.orient === "landscape") {
+      arrow = { x: 0.2, y: 0.05, w: 1.9, h: floor2(Math.min(2.7, h - 0.05 - 0.2 - STAND_W - 0.05)) };
+      stand = { dir: "h", x: 0.2, y: floor2(arrow.y + arrow.h + 0.2), w: STAND_W, panel: floor2(Math.min(2.2, (w - 0.4 - STAND_TAB) / 3)), tab: STAND_TAB };
+    } else {
+      stand = { dir: "v", x: floor2(w - STAND_W - 0.4), y: 0.15, w: STAND_W, panel: floor2(Math.min(2.2, (h - 0.3 - STAND_TAB) / 3)), tab: STAND_TAB };
+    }
+    return { kind: "pointer", w: w, h: h, arrow: arrow, stand: stand, strip: strip };
+  }
+  /** The prize sign: every prize on one line, as big as the page allows (60 pt at most, MIN_PT at least). */
+  function signPage(s, area, words) {
+    var n = Math.max(words.length, 1), widest = 1;
+    words.forEach(function (w) { widest = Math.max(widest, textWidth(w)); });
+    var sizeIn = function (w, h) {
+      // (a line: its words at 1.15 and the gap of 0.45 between two — areas/prize-wheel.css .whl-sign-list — and room)
+      return Math.floor(Math.max(MIN_PT, Math.min(60, h / n * 72 / 1.75, (w - 0.9) * 72 / widest)) * 2) / 2;
+    };
+    var bodyH = area.h - HEAD_SIGN_IN - GAP_IN - FOOT_IN, full = s.info ? G.infoBox(area.w) : null;
+    var page = { kind: "sign", pt: sizeIn(area.w, bodyH - (full ? full.room : 0)), rows: words.length, layout: "under", col: 0, strip: full };
+    if (s.info && s.orient === "landscape") {
+      var pt = sizeIn(area.w - COL_GAP - COL_MIN, bodyH);
+      if (pt > page.pt) {
+        page.pt = pt;
+        page.layout = "side";
+        page.col = floor2(Math.max(COL_MIN, Math.min(COL_MAX, area.w - COL_GAP - 0.9 - widest * pt / 72)));
+        page.strip = G.infoBox(page.col, COL_STRIP);
+      }
+    }
+    return page;
+  }
   /** The pages for s.fmt on s.paper / s.orient (the top). Sizes in inches; fonts in points. */
   function plan(s, words) {
-    var box = G.sheetBox(s.paper, s.orient);
-    var area = box.area;
-    var pages = [];
-    // the wheel: as big as the page allows under the title and above the small print, its cut circle included
-    var d = Math.min(area.w, area.h - HEAD_IN - FOOT_IN - 2 * GAP_IN);
-    var outer = (R + RIM + 16) / C;       // the cut circle's share of the drawing's width
-    var drawIn = d / outer;               // the drawing's square, so its cut circle is d wide
-    var ptPerUnit = drawIn * 72 / UNITS;
-    pages.push({ kind: "wheel", d: Math.round(drawIn * 1000) / 1000, minFont: r2(MIN_PT / ptPerUnit) });
-    if (s.fmt === "pointer") {
-      // the pointer and its stand, in the room under the title and above the steps and the small print: the arrow on
-      // the left; the stand — three panels folded into a triangle and a glue tab — down the right (portrait), or
-      // across under the arrow (landscape: the page is not tall enough for it)
-      var w = area.w, h = Math.round((area.h - HEAD_IN - FOOT_IN - STEPS_IN - 2 * GAP_IN) * 100) / 100;
-      var arrow = { x: 0.2, y: 0.15, w: 2.4, h: 3.4 };
-      var stand;
-      if (s.orient === "landscape") {
-        arrow = { x: 0.2, y: 0.1, w: 1.9, h: Math.min(2.7, h * 0.52) };
-        var across = Math.min(2.2, (w - 0.4 - STAND_TAB) / 3);
-        stand = { dir: "h", x: 0.2, y: Math.round((arrow.y + arrow.h + 0.3) * 100) / 100, w: STAND_W, panel: Math.round(across * 100) / 100, tab: STAND_TAB };
-      } else {
-        var down = Math.min(2.2, (h - 0.3 - STAND_TAB) / 3);
-        stand = { dir: "v", x: Math.round((w - STAND_W - 0.4) * 100) / 100, y: 0.15, w: STAND_W, panel: Math.round(down * 100) / 100, tab: STAND_TAB };
-      }
-      pages.push({ kind: "pointer", w: w, h: h, arrow: arrow, stand: stand });
-    }
-    if (s.fmt === "sign") {
-      // the sign alone: every prize on one line, as big as the page allows (60 pt at most, MIN_PT at least)
-      var n = words.length;
-      var lineIn = (area.h - HEAD_IN - FOOT_IN - 2 * GAP_IN) / Math.max(n, 1);
-      var widest = 0;
-      words.forEach(function (w) { widest = Math.max(widest, textWidth(w)); });
-      // (a line: its words at 1.15 and the gap of 0.45 between two — areas/prize-wheel.css .whl-sign-list — and room)
-      var byH = lineIn * 72 / 1.75, byW = (area.w - 0.9) * 72 / Math.max(widest, 1);
-      var pt = Math.max(MIN_PT, Math.min(60, byH, byW));
-      pages = [{ kind: "sign", pt: Math.floor(pt * 2) / 2, rows: n }];
-    }
+    var box = G.sheetBox(s.paper, s.orient), area = box.area, pages = [];
+    if (s.fmt === "sign") pages.push(signPage(s, area, words));
+    else pages.push(wheelPage(s, area));
+    if (s.fmt === "pointer") pages.push(pointerPage(s, area));
     return { box: box, pages: pages };
   }
 

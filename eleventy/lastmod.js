@@ -29,7 +29,7 @@
 // "ok" | "missing" | "error", "from": "store" | "live", "version_changed": the code fingerprint differs from the
 // last published one's}. "changed" =
 // the pages whose fingerprint changed, the new ones and the ones that left the sitemap (an engine then finds them
-// gone or noindex); on the first run every page; after an unreadable lastmod.json NONE — a passing hiccup never
+// gone); on the first run every page; after an unreadable lastmod.json NONE — a passing hiccup never
 // sends the whole site again.
 //
 // What a fingerprint leaves out, so a page "changes" only when what it says does:

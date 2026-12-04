@@ -7,11 +7,11 @@ spacing, saved before the page loads:
                     and the page never scrolls sideways (320px too); at 100 % the icon and the arrow are there.
   * HomeSmall     — (round 38) the rest of Home on 320–414px phones, at 100 % and larger text and with relaxed spacing,
                     English and Spanish: no word breaks in two in the start buttons (below 360px their icon and arrow
-                    step aside at any size), in "More on this site" (its icon tiles step aside below 384px, and below
-                    480px at 115 %), in Listen & watch's "Weekly open meetings" link or in the Book of the Month card (its
-                    arrow steps aside below 400px at 115 %: "descuento"); (round 38b) nor in the committee meeting's
-                    countdown ("HOUR|S" at 115 % on a 320px phone: its tiles have no side padding there), the episode
-                    card's "Also on" buttons, the "More episodes" heading (its icon steps aside at 150 % with relaxed
+                    step aside at any size), in "More on this site" (its icons step aside where its tiles are narrow:
+                    areas/home.css 8; tests/browser/test_r43_home.py has every width), in Listen & watch's "Weekly open
+                    meetings" link or in the Book of the Month card (its arrow steps aside below 400px at 115 %:
+                    "descuento"); (round 38b) nor in the committee meeting's countdown ("HOUR|S" at 115 % on a 320px
+                    phone: its tiles have no side padding there), the episode card's "Also on" buttons, the "More episodes" heading (its icon steps aside at 150 % with relaxed
                     spacing below 360px: "episodios") or the video strip; the next Grapevine meeting's date, wrapped,
                     keeps its first letter. (At 150 % with relaxed spacing on a 320px phone the start
                     buttons' "representante" is wider than the button itself: hyphenated there, not checked.) And
@@ -549,6 +549,9 @@ FACTS = r"""() => { const rem = parseFloat(getComputedStyle(document.documentEle
 MOVED_NOTE = r"""(label) => {
   const pills = [...document.querySelectorAll('.ev-series-dates .ev-series-date')].filter((p) => p.getClientRects().length);
   const before = Math.round(Math.max(0, ...pills.map((p) => p.getBoundingClientRect().height)));
+  // (round 43: the rest of a pill's words for who hears only those, sr-only — one pixel in the pill's corner, out of the
+  // layout; a range's box would count its clipped text)
+  for (const s of document.querySelectorAll('.ev-series-date > .sr-only')) s.style.display = 'none';
   for (const p of pills) {
     if (p.querySelector('.ev-series-moved')) continue;
     const s = document.createElement('span'), at = [...p.children].find((c) => c.id && !c.className) || null;

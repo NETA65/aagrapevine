@@ -48,13 +48,66 @@
      fmt(tpl, vars)            → "{n} of {total}" filled in; a {name} without a value stays as it is
      text(v, max, lines)       → typed words made safe to keep and show: control characters become a space (line
                                  breaks too, unless lines), cut at max characters, never half of an emoji
+     copyright(site, year)     → "© 2026 grapevine.neta65.org": what a sheet's small print says wherever it gives the
+                                 site's address (round 43; the © and the year never on two lines: a no-break space
+                                 between them). site: games.site (no https://); "" → "". year: the CURRENT year — in
+                                 the browser GVGamesUI.year() (GVGamesUI.copyright() does both), worked out when the
+                                 sheet is drawn; in the build's no-JS sample the build's (games.copyright,
+                                 src/_data/games.js). A year that is none → "© grapevine.neta65.org"
+   A SHEET'S INSTRUCTIONS (round 43: two lines, never so many characters) — a game's line under the title when the
+   visitor types their own (settings.intro)
+     introText(v)              → what the settings and the link keep: the words as typed (line breaks too), control
+                                 characters out, at most INTRO_MAX (1000) characters — only so that a link stays a
+                                 link: the box has no maxlength, the SHEET decides how much prints
+     introLines(v)             → what a sheet may print: the typed line break kept (the first one; any other is a
+                                 space), runs of spaces one space — "" when there is nothing. The browser then prints
+                                 at most TWO lines of it (GVGamesUI.twoLines: measured, at the same size on paper as
+                                 in the preview); a pure core plans two lines at most for it
    PAPER (inches)
      PAPERS                    { letter: { w: 8.5, h: 11 }, a4: { w: 8.27, h: 11.69 } }
      sheetBox(paper, orient, margin) → { paper, orient, size ("letter portrait" | "A4 landscape" …: the @page
                                  size games-ui.js prints with), page: { w, h } (turned for landscape), margin,
                                  area: { w, h } (inside the margins) } — an unknown paper is Letter, an unknown
-                                 orientation portrait, the margin MARGIN (0.5 in) unless given (0–1.5)
+                                 orientation portrait, the margin MARGIN (0.4 in, as Bingo's cards: round 43)
+                                 unless given (0–1.5)
      MIN_PT                    7: no words on paper under 7 pt (the spec's floor for every printed game)
+   MEETINGS & CONTACT (round 43) — the strip every game's sheet can print, with Bingo's words: "Meetings & contact" ·
+   our Grapevine Meeting · the committee meeting · "Write to us: e-mail · site" · the QR code of our home page with
+   "Our site" under it. The facts are bingo.info (eleventy/filters/bingo.js bingoInfo: config/site.yml), the words
+   bingo.card.* — never a second copy —, handed over by the build (#gm-info: eleventy/filters/games.js gamesInfo).
+     infoBox(w, opts)          → the strip's box on paper, in inches, for a place w wide: { w, h, gap (the room above
+                                 it), room (h + gap: what a game's layout takes off its body for a strip under it), dir
+                                 ("row": the words, the QR code at their right; "col": the QR code under the words — a
+                                 column narrower than INFO.col — Large print INFO.colLarge —), qr (the code's side, its own white edge included), cap
+                                 (the code's caption: "under" it, or at its "side"), pt (the words' size at most), min
+                                 (at least: 7 pt, Large print 9), large, compact, lang ("": either) }.
+                                 A FIXED height for a width: a pure core can reserve it before anything is measured,
+                                 and the strip then draws the longest words that fit inside (GVGamesUI.contactStrip +
+                                 fitInfo; the sample: infoGuess) — it never sticks out. It has room for the owner's whole
+                                 lines ("long") in both languages at every width; opts.lang "en" / "es": in that
+                                 language alone (English needs less of it in a narrow column; the box keeps it: lang).
+                                 opts.large: Large print (bigger words and code); opts.compact: the least
+                                 room a legible strip needs (the meetings' middle lines, 7 pt; a full-width one has its
+                                 QR code's caption beside the code) — for a sheet with little to spare. w under INFO.minW
+                                 (1.6): null, no room for one
+     infoForms(info, words, lang) → the strip's words in that language, the longest first: [{ id, h (the heading), qr
+                                 (the code's caption), lines: [{ label, text }] }] — id "long" ("1st Wednesday of the
+                                 month, 7 – 8 PM Central, Google Meet, from Jan 6"), "mid" ("1st Wed · 7 PM · Google
+                                 Meet, from Jan 6"), then, only while our Grapevine Meeting's first date is ahead,
+                                 "dated" (its short line with that date) and "plain" (its middle one without it), then
+                                 "short" ("1st Wed · 7 PM"), last "least" (the short lines, the site's address left
+                                 out: the QR code leads there) — as Bingo's strip tries them (bingo.js stripForms,
+                                 meetingText). info: bingo.info; words: bingo.card.* of that language (info_h,
+                                 gv_meeting, gv_meeting_short, committee_meeting, committee_short, write_us, qr). A
+                                 meeting the settings do not have is left out; [] when there is nothing to say
+     infoPieces(text)          → a line in pieces: [{ t, kind, parts }] — kind "time": a time range kept whole ("7 – 8
+                                 PM"); "address": an e-mail or a site's address, kept whole too while a line has room
+                                 for it, else broken between its parts only (an e-mail after its "@", an address after
+                                 a "/" and before a "." — never in the middle of a word, as Bingo's lines); "" the rest.
+                                 The same words — but a no-break space before each "·", which never starts a line
+     infoGuess(box, forms)     → { form, pt } — the longest form that should fit the box and its size, by the letters'
+                                 widths (the build has no browser to measure in: the no-JS sample's strip; a little
+                                 on the safe side)
    THE LINK — "Copy a link" puts a game's settings in the address's #hash
      encodeHash(obj)           → "#lang=es&level=hard&themes=books,steps&count=10" — each key of obj in its own
                                  order (keys: a letter, then letters, digits, "_" or "-", 32 at most); a list is
@@ -75,15 +128,30 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var LANGS = ["en", "es"];
   // the game code's characters: A–Z and 2–9 without I, L, O, 0 and 1
   var ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   var CODE = /^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{4,6}$/;
   var PAPERS = { letter: { w: 8.5, h: 11 }, a4: { w: 8.27, h: 11.69 } };
   var ORIENTS = ["portrait", "landscape"];
-  var MARGIN = 0.5, MARGIN_MAX = 1.5;
+  var MARGIN = 0.4, MARGIN_MAX = 1.5;
   var MIN_PT = 7;
+  var INTRO_MAX = 1000;
+  // MEETINGS & CONTACT — the strip's box (inches): for a place at least `from` wide, its height — measured in Chrome so
+  // that both languages say the owner's whole lines ("long") at every width, or [from, height, English's own] where
+  // English needs less; compact: the "mid" lines, the meeting place always said from 2.2 in
+  // (tests/browser/test_r43_games.py Strip holds every width to it, with the site's longer github.io address too) —; the
+  // QR code 0.6 in (Large print 0.8) with its own white edge, so a phone reads it
+  var INFO = {
+    gap: 0.1, minW: 1.6, col: 2.2, colLarge: 3, capSide: 5.2,
+    normal: { qr: 0.6, pt: 9, min: 7, rows: [[7.2, 0.86], [5, 1.02], [4, 1.16], [3.6, 1.26, 1.16], [3.1, 1.26], [2.9, 1.5, 1.26], [2.6, 1.62],
+      [2.4, 2, 1.62], [2.3, 2.1, 1.62], [2.2, 2.34, 1.86], [2, 2.36, 2.2], [1.9, 2.46, 2.24], [1.8, 2.72, 2.36], [1.6, 2.96, 2.48]] },
+    compact: { qr: 0.6, pt: 7.5, min: 7, rows: [[5.2, 0.72], [3.6, 0.96], [2.9, 1.1], [2.2, 1.6], [1.6, 2.2]] },
+    large: { qr: 0.8, pt: 11, min: 9, rows: [[7.2, 1.26], [5, 1.56, 1.5], [3.8, 1.8], [3.6, 1.9, 1.8], [3.3, 2.1], [3.2, 2.2, 2.1], [3, 2.52, 2.1], [2.4, 2.98, 2.9],
+      [2.3, 3.28, 2.98], [2.2, 3.44, 3.12], [2, 3.74, 3.12], [1.7, 4.34, 3.6], [1.6, 4.5, 4.02]] },
+    largeCompact: { qr: 0.7, pt: 9, min: 9, rows: [[7.2, 1.0], [5, 1.15], [3.6, 1.4], [3, 1.7], [2.2, 2.6], [1.6, 3]] },
+  };
   // a link: its keys, its length, a list's items (a game's settings are a few dozen keys; a custom word list a few
   // hundred words)
   var HASH_KEY = /^[A-Za-z][A-Za-z0-9_-]{0,31}$/;
@@ -155,6 +223,18 @@
               : s.replace(/[\u0000-\u001f\u007f]+/g, " ");
     if (isNum(max) && max >= 0 && s.length > max) s = s.slice(0, Math.floor(max));
     return wellFormed(s);
+  }
+  /** A sheet's small print: "© 2026 grapevine.neta65.org" (see the top). */
+  function copyright(site, year) {
+    var host = str(site).trim(), y = /^\d{4}$/.test(str(year)) ? str(year) : "";
+    return host ? "\u00a9" + (y ? "\u00a0" + y : "") + " " + host : "";
+  }
+  /** Instructions typed by the visitor, as the settings and the link keep them (see the top). */
+  function introText(v) { return text(v, INTRO_MAX, true); }
+  /** …and as a sheet may print them: one line break at most (see the top). */
+  function introLines(v) {
+    var rows = introText(v).split("\n").map(function (x) { return x.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    return rows.length > 1 ? rows[0] + "\n" + rows.slice(1).join(" ") : rows[0] || "";
   }
   /** "{n} of {total}" filled in from vars; a {name} without a value stays. */
   function fmt(tpl, vars) {
@@ -297,6 +377,125 @@
     };
   }
 
+  /* ------------------------------------------------------------------ meetings & contact */
+  /** The strip's box for a place w inches wide — null under INFO.minW (see the top). */
+  function infoBox(w, opts) {
+    var o = isMap(opts) ? opts : {}, width = num(w);
+    if (!(width >= INFO.minW)) return null;
+    var large = !!o.large, compact = !!o.compact;
+    var k = large ? (compact ? INFO.largeCompact : INFO.large) : compact ? INFO.compact : INFO.normal;
+    var h = 0, lang = oneOf(o.lang, LANGS, "");
+    for (var i = 0; i < k.rows.length && !h; i++) if (width >= k.rows[i][0]) h = (lang === "en" && k.rows[i][2]) || k.rows[i][1];
+    return {
+      w: r3(width), h: h, gap: INFO.gap, room: r3(h + INFO.gap), dir: width < (large ? INFO.colLarge : INFO.col) ? "col" : "row",
+      qr: k.qr, cap: compact && !large && width >= INFO.capSide ? "side" : "under", pt: k.pt, min: k.min, large: large, compact: compact,
+      lang: lang,
+    };
+  }
+  // a meeting's line in a form, or the next shorter one there is (as bingo.js meetingText): { text, long } or null
+  var INFO_ORDER = {
+    long: ["", "Mid", "ShortFrom", "MidPlain", "Short"], mid: ["Mid", "ShortFrom", "MidPlain", "Short"],
+    dated: ["ShortFrom", "Mid", "Short"], plain: ["MidPlain", "Mid", "Short"], "short": ["Short", "Mid", ""],
+  };
+  function infoLine(info, key, form, lang) {
+    var order = INFO_ORDER[form];
+    for (var i = 0; i < order.length; i++) {
+      var v = info[key + order[i]];
+      if (isMap(v) && str(v[lang])) return { text: str(v[lang]), long: order[i] === "" };
+    }
+    return null;
+  }
+  /** The strip's words in a language, the longest first (see the top). */
+  function infoForms(info, words, lang) {
+    if (!isMap(info)) return [];
+    var w = isMap(words) ? words : {}, ids = [], out = [];
+    [["", "long"], ["Mid", "mid"], ["ShortFrom", "dated"], ["MidPlain", "plain"], ["Short", "short"]].forEach(function (f) {
+      if (info["gvMeeting" + f[0]] || info["committeeMeeting" + f[0]]) ids.push(f[1]);
+    });
+    // (no meeting in the settings: how to write to us, alone)
+    if (!ids.length) ids.push("long");
+    ids.concat("least").forEach(function (id) {
+      var lines = [];
+      [["gvMeeting", w.gv_meeting, w.gv_meeting_short], ["committeeMeeting", w.committee_meeting, w.committee_short]].forEach(function (m) {
+        var t = infoLine(info, m[0], id === "least" ? "short" : id, lang);
+        if (t) lines.push({ label: str(t.long ? m[1] : m[2]), text: t.text });
+      });
+      var us = [str(info.email), id === "least" ? "" : str(info.site)].filter(Boolean).join(" \u00b7 ");
+      if (us) lines.push({ label: str(w.write_us), text: us });
+      if (lines.length) out.push({ id: id, h: str(w.info_h), qr: str(w.qr), lines: lines });
+    });
+    return out;
+  }
+  // an address, and where it may break; a time range (as bingo.js ADDRESS / breakable / RANGE)
+  var ADDRESS = /\S*@\S+|\S+\.(?:org|com|net|io|edu|gov|us)(?:\/\S*)?/gi;
+  var TIMES = /\d{1,2}(?::\d\d)?\s?\u2013\s?\d{1,2}(?::\d\d)?(?:\s?[AP]M|\s?[ap]\.\s?m\.)?/g;
+  /** A line in pieces: its time ranges, its addresses, the words between (see the top). */
+  function infoPieces(v) {
+    var s = str(v), out = [], found = [], at = 0;
+    var look = function (re, kind) {
+      var m;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) found.push({ i: m.index, t: m[0], kind: kind });
+    };
+    look(TIMES, "time");
+    look(ADDRESS, "address");
+    found.sort(function (a, b) { return a.i - b.i; });
+    var add = function (t, kind) {
+      if (!t) return;
+      // (a "·" never starts a line: a no-break space before it, and after an address it goes with the address)
+      var last = out[out.length - 1];
+      if (last && last.kind === "address" && t.slice(0, 2) === " ·") {
+        last.parts[last.parts.length - 1] += "\u00a0·";
+        last.t += "\u00a0·";
+        t = t.slice(2);
+        if (!t) return;
+      }
+      if (!kind) t = t.replace(/ ·/g, "\u00a0·");
+      var cut = kind !== "address" ? t : t.indexOf("@") >= 0 ? t.replace(/@(?=\S)/g, "@\u200b")
+        : t.replace(/\/(?=\S)/g, "/\u200b").replace(/(\S)\.(?=\S)/g, "$1\u200b.");
+      out.push({ t: t, kind: kind, parts: cut.split("\u200b") });
+    };
+    found.forEach(function (f) {
+      if (f.i < at) return;
+      add(s.slice(at, f.i), "");
+      add(f.t, f.kind);
+      at = f.i + f.t.length;
+    });
+    add(s.slice(at), "");
+    return out;
+  }
+  // a line's width in ems (Inter, a little generous: the build's estimate only), and the strip's own measures (pt,
+  // inches: areas/games.css .gm-sheet-info*)
+  var EM = { space: 0.29, lower: 0.53, upper: 0.68, digit: 0.62, other: 0.36 };
+  var INFO_CSS = { padX: 0.1, padY: 0.05, border: 1.5, between: 0.1, lh: 1.24, head: 1.15, headGap: 1.5 };
+  function emsOf(t, bold) {
+    var n = 0;
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charAt(i);
+      n += /\s/.test(c) ? EM.space : /[a-z\u00e0-\u00ff@]/.test(c) ? EM.lower : /[A-Z\u00c0-\u00de]/.test(c) ? EM.upper : /[0-9]/.test(c) ? EM.digit : EM.other;
+    }
+    return n * (bold ? 1.07 : 1);
+  }
+  /** The form and size that should fit (see the top): the last form at the least size when none does. */
+  function infoGuess(box, forms) {
+    var f = Array.isArray(forms) ? forms : [];
+    if (!box || !f.length) return null;
+    var C = INFO_CSS, inner = box.w - 2 * C.padX - C.border / 72;
+    var tw = (box.dir === "row" ? inner - box.qr - C.between - (box.cap === "side" ? 0.5 : 0) : inner) * 72;
+    var th = (box.h - 2 * C.padY) * 72 - C.border - (box.dir === "row" ? 0 : (box.qr + C.between) * 72);
+    for (var i = 0; i < f.length; i++) {
+      for (var pt = box.pt; pt >= box.min - 1e-9; pt -= 0.25) {
+        var need = Math.max(box.min, pt * 0.9) * C.head + C.headGap;
+        for (var j = 0; j < f[i].lines.length; j++) {
+          var ems = emsOf(f[i].lines[j].label + ": ", true) + emsOf(f[i].lines[j].text, false), room = tw / pt;
+          need += pt * C.lh * (ems <= room ? 1 : Math.ceil(ems * 1.1 / room));
+        }
+        if (need <= th) return { form: f[i], pt: pt };
+      }
+    }
+    return { form: f[f.length - 1], pt: box.min };
+  }
+
   /* ------------------------------------------------------------------ the link */
   // (a key that is a name of Object.prototype would reach the object's prototype — "__proto__" — or shadow one of
   // its methods: never a setting)
@@ -368,14 +567,16 @@
   /* ------------------------------------------------------------------ the module */
   root.GVGames = {
     VERSION: VERSION, LANGS: LANGS.slice(), ALPHABET: ALPHABET, PAPERS: copy(PAPERS), ORIENTS: ORIENTS.slice(),
-    MARGIN: MARGIN, MIN_PT: MIN_PT, HASH_MAX: HASH_MAX, HASH_KEYS: HASH_KEYS, LIST_MAX: LIST_MAX, TRIES: TRIES,
+    MARGIN: MARGIN, MIN_PT: MIN_PT, INTRO_MAX: INTRO_MAX, INFO: copy(INFO), HASH_MAX: HASH_MAX, HASH_KEYS: HASH_KEYS, LIST_MAX: LIST_MAX, TRIES: TRIES,
     // chance (seeded) and the game code
     seedOf: seedOf, rng: rng, subSeed: subSeed, shuffle: shuffle, sample: sample, randInt: randInt,
     newCode: newCode, cleanCode: cleanCode,
     // a fair draw
     unbiasedIndex: unbiasedIndex, uint32From: uint32From,
     // words, paper
-    letters: letters, fmt: fmt, text: text, sheetBox: sheetBox,
+    letters: letters, fmt: fmt, text: text, copyright: copyright, introText: introText, introLines: introLines, sheetBox: sheetBox,
+    // the Meetings & contact strip
+    infoBox: infoBox, infoForms: infoForms, infoPieces: infoPieces, infoGuess: infoGuess,
     // the link
     encodeHash: encodeHash, decodeHash: decodeHash, list: list,
     // values

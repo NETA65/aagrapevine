@@ -63,6 +63,11 @@
      key      true | false                    the answer key, at the end
      paper    "letter" | "a4"   orient "portrait" | "landscape"
      title    typed (TITLE_MAX characters; "" = the sheet language's "Missing Titles")
+     intro    typed instructions (GVGames.introText: "" = the game's own line for the format and the level) — TWO
+              lines at most on the sheet, however many are typed (GVGamesUI.twoLines; every layout here counts two at
+              most): under a sheet's title, in the memory cards' head, over the show cards' titles to choose from —
+              at Hard, which has no such page, over each show card
+     info     true | false                    Meetings & contact, the strip of every game's sheets (GVGames.infoBox)
      name     true | false                    a line for a name (Sheet)
      ink      "color" | "bw"                  the ink saver: the covers in grey, no colour on the sheet
    encode(s) → the "#…" link of the settings (GVGames.encodeHash) · fromHash(hash, base) → its settings (normalized),
@@ -77,33 +82,58 @@
 
    THE PAGES — plan(books, s, words, opts) → { ok, error ("none": no covers at all, "short": fewer than MIN_COVERS),
    have, need, k (covers a sheet), decoys, sets, distinct (1 when all the same), total (pages), pages: [{ kind, sub,
-   set, page, of }] } and page(books, s, words, i, opts) / pages(books, s, words, opts) → the page models the builder
-   (and the build's sample) draw, everything measured in INCHES on the paper of sheetBox(s.paper, s.orient) and every
-   word in points, never under MIN_PT (7) — the layout made to fit by estimated text widths (estIn: a little wider
-   than the site's fonts, so the sheet fits; the builder measures again and only ever shrinks):
+   set, page, of, how (the page prints the instructions) }], intro (the game's own instructions for these settings), bare
+   (Meetings & contact is on, and some pages of memory cards are too full for it: the builder says so) } and
+   page(books, s, words, i, opts) / pages(books, s, words, opts) / maker(books, s, words, opts) → { info (plan's),
+   page(i) } → the page models the builder (and the build's sample) draw, everything measured in INCHES on the paper of
+   sheetBox(s.paper, s.orient) and every word in points, never under MIN_PT (7) — the layout made to fit by estimated
+   text widths (estIn: a little wider than the site's fonts, so the sheet fits; the builder measures again and only ever
+   shrinks):
      sheet    the puzzle: head (title, subtitle, instructions), the name line, the grid { cols, rows, cell, gap, box
               (the number box), below / lines (Hard: the room and lines to write in) } of covers [{ n, art, w, h, alt
               "Cover n" — never the title: the alt text must not give the answer away }], the list { cols: [[{ num,
-              title, lang }]], pt } (Easy, Medium), the footer (meta "Puzzle n of N · Code X", the books' address, the
-              credit line)
-     key      the answers: sub "sheet" (the sheet with each box's number or each line's title), "show" (the cards'
-              numbers and titles) or "cards" (the memory cards: each cover small with its title, the decoys after);
-              its footer names what the game's pages name ("Answers · Puzzle n" for sheets, "Answers · Set n" for
-              cards)
+              title, lang }]], pt } (Easy, Medium), layout ("under": the list under the covers; "row": the same, the strip
+              at the list's right; "side", landscape only: the list beside the covers — whichever gives the bigger covers;
+              side: the width of the strip's place at the list's right, of the column beside the covers), the footer (meta
+              "Puzzle n of N · Code X", where all these books are on our site, its © line, the covers' credit)
+     key      the answers: sub "sheet" (the sheet with each box's number or each line's title — the covers in the very
+              rows and columns of its sheet, as big as they can be without the sheet's strip and name line), "show"
+              (the cards' numbers and titles) or "cards" (the memory cards: each cover small with its title, the
+              decoys after); its footer names what the game's pages name ("Answers · Puzzle n" for sheets, "Answers ·
+              Set n" for cards)
      memory   one page of cut-apart cards: sub "covers" (the art; Hard: a line under it) or "titles" (each title
               centred, its size fitted), grid { cols, rows, card, pad, head — the head's height: the title and what
               the page holds on as many lines as they take } and the dashed cut lines
-     show     one or two big covers, numbered, "Which book is this?"
+     show     one or two big covers, numbered, "Which book is this?" — over each cover (layout "under") or at its right
+              ("side"), whichever gives the bigger covers
      list     the titles to choose from for the show cards (Easy, Medium), alphabetical, in big print
-   opts: { site — the site's address for the footer ("grapevine.neta65.org") }. words: the sheet's words in its language
-   (titles.sheet.* and games.sheet.* without their prefixes; a word missing is "").
+   opts: { copy — the © line of the footer ("© 2026 grapevine.neta65.org": GVGames.copyright), site — our site's address
+   ("grapevine.neta65.org") for its line about the books ("All these books: …/shop/": none without it) }. words: the sheet's words
+   in its language (titles.sheet.* and games.sheet.* without their prefixes; a word missing is "").
+
+   MEETINGS & CONTACT — page.strip: { box (GVGames.infoBox: its fixed size), at: "foot" (across the page, over the small
+   print) or "side" (a column at the right) } or null (settings.info off; every answer key). Its room is taken off the
+   page here, so that it costs the covers as little as it can:
+     sheet    "foot", or "side" at the right of the list under the covers (layout "row") when that leaves them more than
+              STRIP.slack bigger — in landscape, with the list beside the covers (layout "side"), "foot" under them both where
+              that leaves the covers as big, else "side", under the list; Hard in landscape
+              beside the covers when that makes them bigger —, in its compact size where its own leaves the covers under
+              CELL_GOOD and the compact one leaves them bigger
+     memory   outside the cut lines, the cards as big as they can be: a column at the right where it costs them nothing
+              (A4 landscape); else "foot" on the pages that have an empty row of cards for it; when no page of a set has
+              one, a column at the right that makes them no more than STRIP.slack smaller (Letter landscape: 2.09 in
+              instead of 2.21), else "foot" on every page with all the cards a little smaller (on paper held upright:
+              2.08 in instead of 2.28 on Letter, 2.25 instead of 2.46 on A4)
+     show     "foot"; or, where the covers are bigger with their numbers and questions in a column at their right
+              (layout "side": one landscape card, two on a page held upright), at that column's foot
+     list     "foot"
 
    ESTIMATES — estIn(text, pt, bold) the width in inches of a line of text; wrap(text, pt, width, bold) its lines. */
 (function (root) {
   "use strict";
 
   var G = root.GVGames;
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var LEVELS = ["easy", "medium", "hard"];
   var FORMATS = ["sheet", "memory", "show"];
   var PUBS = ["gv", "lv", "both"];
@@ -113,10 +143,10 @@
   var MIN_PT = 7;
   var DEFAULTS = {
     pubs: "gv", lang: "en", level: "easy", format: "sheet", count: 12, per: 1, sheets: 1, same: false, code: "",
-    key: true, paper: "letter", orient: "portrait", title: "", name: true, ink: "color",
+    key: true, paper: "letter", orient: "portrait", title: "", intro: "", info: true, name: true, ink: "color",
   };
   var KEYS = ["pubs", "lang", "level", "format", "count", "per", "sheets", "same", "code", "key", "paper", "orient", "title",
-    "name", "ink"];
+    "intro", "info", "name", "ink"];
   // (the store of a language: a Spanish sheet shows La Viña's book of a group first)
   var STORE_OF = { en: "gv", es: "lv" };
 
@@ -126,7 +156,16 @@
   var HEAD = { logo: 0.56, titlePt: 20, subPt: 10, base: 0.14, introPt: 10.5, introTop: 0.08 };
   var NAME_H = 0.34, BODY_TOP = 0.12, FOOT_PT = 7.5, FOOT_TOP = 0.15;
   var GAP = 0.14;           // between the covers of a sheet
-  var LIST_GAP = 0.16, LIST_H = 0.22, LIST_PTS = [11, 10.5, 10, 9.5, 9, 8.5, 8, 7.5, 7], COL_GAP = 0.22;
+  var LIST_GAP = 0.16, LIST_H = 0.22, LIST_PTS = [11, 10.5, 10, 9.5, 9, 8.5, 8, 7.5, 7], LIST_GOOD = 9, COL_GAP = 0.22;
+  // a column at the covers' right: the list beside them (tenths of an inch: from – to by step; landscape only), the gap
+  // before it (the strip at the list's right, under the covers: the same widths and gap)
+  var SIDE = { from: 22, to: 50, step: 2, gap: 0.25 };
+  // the Meetings & contact strip in a column: the room over it (or between it and the memory cards), its least width
+  // (the meeting place always said from 2.2 in: GVGames.infoBox) — beside memory cards, with little to spare: narrow, the
+  // least that still says it in both languages —, how much smaller it may make the cards or the covers before another
+  // place is looked for, how much smaller for a wider strip (more of its words) at the list's right, and the widest one
+  // there (all its words in both languages: the rest is the list's)
+  var STRIP = { gap: 0.14, col: 2.2, narrow: 1.7, wide: 3.4, slack: 0.06, near: 0.02, right: 4.4 };
   var CELL_MAX = 2.6, CELL_GOOD = 1.3;
   var WRITE_LINE = 0.3;     // a line to write a title on (Hard)
   var MEMORY = { pad: 0.14, headPt: 12, introPt: 8, max: 2.6, write: 0.56, titleMax: 18 };
@@ -195,6 +234,12 @@
     return lines;
   }
   function lineIn(pt) { return pt * LH / 72; }
+  /** The lines a sheet's instructions take: two at most, whatever is typed (GVGamesUI.twoLines prints them so). */
+  function introRows(intro, pt, width) {
+    var n = 0;
+    str(intro).split("\n").forEach(function (row) { n += wrap(row, pt, width, false); });
+    return Math.min(2, n);
+  }
 
   /* ------------------------------------------------------------------ the books */
   var ART = /^\/[A-Za-z0-9_\-./]+$/;
@@ -305,6 +350,9 @@
     s.paper = G.oneOf(r.paper, ["letter", "a4"], DEFAULTS.paper);
     s.orient = G.oneOf(r.orient, G.ORIENTS, DEFAULTS.orient);
     s.title = G.text(r.title, TITLE_MAX);
+    // (a link's value with a "," as it is comes decoded as a list)
+    s.intro = G.introText(Array.isArray(r.intro) ? r.intro.join(",") : r.intro);
+    s.info = G.bool(r.info, DEFAULTS.info);
     s.name = G.bool(r.name, DEFAULTS.name);
     s.ink = G.oneOf(r.ink, ["color", "bw"], DEFAULTS.ink);
     return s;
@@ -435,6 +483,7 @@
     var FOOT = FOOT_TOP + 2 * lineIn(FOOT_PT) + 0.03;
 
     /* ---- the words every page shares */
+    var typed = G.introLines(s.intro);
     function title() { return s.title.replace(/\s+/g, " ").trim() || word(words, "title"); }
     function sub() { return word(words, "sub_" + s.pubs); }
     /** The head's height: the grapes and the title (its lines), the subtitle, the line under them; the
@@ -442,9 +491,20 @@
     function headIn(intro) {
       var lines = wrap(title(), HEAD.titlePt, W - HEAD.logo, true);
       var h = HEAD.base + lines * HEAD.titlePt * 1.3 / 72 + HEAD.subPt * 1.3 / 72;
-      if (intro) h += HEAD.introTop + wrap(intro, HEAD.introPt, W, false) * HEAD.introPt * 1.35 / 72;
+      if (intro) h += HEAD.introTop + introRows(intro, HEAD.introPt, W) * HEAD.introPt * 1.35 / 72;
       return h;
     }
+    /** The game's own instructions for this format and level ("": a page of show cards without its list has none). */
+    function ownIntro() {
+      if (s.format === "memory") return word(words, lv === "hard" ? "memory_hard" : (lv === "medium" ? "memory_medium" : "memory_intro"));
+      if (s.format === "sheet") return word(words, "intro_" + lv);
+      return lv === "hard" ? "" : word(words, lv === "medium" ? "show_list_medium" : "show_list_intro");
+    }
+    var intro = typed || ownIntro();
+    /** The Meetings & contact strip's box for a place w inches wide — null when it is off (or there is no room). */
+    function infoBox(w, compact) { return s.info ? G.infoBox(w, { compact: !!compact, lang: s.lang }) : null; }
+    function strip(box, at) { return box ? { box: box, at: at } : null; }
+    function roomOf(box) { return box ? box.room : 0; }
     function meta(p) {
       if (p.kind === "key") {
         // (a key names what its game's pages name: "Puzzle 2" for a sheet, "Set 2" for cards — "Set 2 of 3" on them)
@@ -464,7 +524,7 @@
       return {
         kind: p.kind, sub: p.sub, set: p.set, page: p.page, of: p.of, lang: s.lang, ink: s.ink,
         paper: { w: box.page.w, h: box.page.h, m: box.margin, size: box.size, area: { w: W, h: H } },
-        foot: { meta: meta(p), books: fmt(word(words, "books"), { site: str(o.site) }), credit: word(words, "credit") },
+        foot: { meta: meta(p), copy: str(o.copy), books: o.site ? fmt(word(words, "books"), { site: str(o.site) }) : "", credit: word(words, "credit") }, strip: null,
       };
     }
     /** The biggest size from max down to MIN_PT at which text fits a box w × h (MIN_PT when none does). */
@@ -475,16 +535,48 @@
 
     // ---- memory cards: the grid every page of cards shares (a small head: the title and what the page holds — on one
     // line, or on as many as a long typed title takes: the cards get smaller, never cut off at the bottom —, the
-    // instructions under it)
-    var memIntro = word(words, lv === "hard" ? "memory_hard" : (lv === "medium" ? "memory_medium" : "memory_intro"));
+    // instructions under it), and where the Meetings & contact strip goes, outside the cut lines (the top of the file):
+    // at "side" (every page), "free" (the pages with an empty row of cards: the cards as they are) or "foot" (every page,
+    // the cards smaller)
+    var coverPages = 0, titlePages = 0;
     var mem = (function () {
-      var cols = s.orient === "landscape" ? 4 : 3, rows = s.orient === "landscape" ? 3 : 4;
+      var cols = s.orient === "landscape" ? 4 : 3, rows = s.orient === "landscape" ? 3 : 4, per = cols * rows;
+      coverPages = Math.ceil(k / per);
+      titlePages = s.level === "hard" ? 0 : Math.ceil(nTitles / per);
       var headLines = Math.max(wrap(title() + " · " + word(words, "memory_covers"), MEMORY.headPt, W, true),
         wrap(title() + " · " + word(words, "memory_titles"), MEMORY.headPt, W, true));
-      var head = headLines * MEMORY.headPt * 1.2 / 72 + 0.03 + wrap(memIntro, MEMORY.introPt, W, false) * lineIn(MEMORY.introPt) + 0.08 + BODY_TOP;
-      var card = Math.min(MEMORY.max, W / cols, (H - head - FOOT - SAFE) / rows);
-      return { cols: cols, rows: rows, per: cols * rows, card: r3(card), pad: MEMORY.pad, head: r3(head) };
+      var head = headLines * MEMORY.headPt * 1.2 / 72 + 0.03 + introRows(intro, MEMORY.introPt, W) * lineIn(MEMORY.introPt) + 0.08 + BODY_TOP;
+      var room = H - head - FOOT - SAFE;
+      var cardIn = function (w, h) { return Math.min(MEMORY.max, w / cols, h / rows); };
+      var card = cardIn(W, room), at = "", side = null;
+      if (s.info) {
+        var last = [k % per, titlePages ? nTitles % per : 0];      // (a set's last page of covers, of titles; 0: full)
+        var free = last.some(function (n) { return n > 0 && (rows - Math.ceil(n / cols)) * card >= roomOf(infoBox(W, true)); });
+        [STRIP.col, STRIP.narrow].forEach(function (w) {
+          var c = cardIn(W - w - STRIP.gap, room);
+          if (at || c < card * (1 - (free ? 0 : STRIP.slack)) - 1e-6) return;
+          side = infoBox(Math.min(STRIP.wide, Math.floor((W - STRIP.gap - cols * c) * 100 + 1e-6) / 100));
+          if (side && side.h <= room) { at = "side"; card = c; }
+        });
+        if (!at && free) at = "free";
+        if (!at) { at = "foot"; card = cardIn(W, room - roomOf(infoBox(W, true))); }
+      }
+      return { cols: cols, rows: rows, per: per, card: r3(Math.floor(card * 1000) / 1000), pad: MEMORY.pad, head: r3(head), room: room, at: at, side: side };
     })();
+    /** The rows of cards on page p (seq's) of a set of memory cards. */
+    function memRows(p) {
+      var left = p.sub === "covers" ? k - (p.page - 1) * mem.per : nTitles - (p.page - 1 - coverPages) * mem.per;
+      return Math.ceil(Math.min(mem.per, left) / mem.cols);
+    }
+    /** The strip of a page of memory cards with `used` rows of them. */
+    function memStrip(used) {
+      if (mem.at === "side") return strip(mem.side, "side");
+      if (mem.at === "foot") return strip(infoBox(W, true), "foot");
+      if (mem.at !== "free") return null;
+      var left = mem.room - used * mem.card, box = infoBox(W);
+      if (roomOf(box) > left) box = infoBox(W, true);
+      return roomOf(box) > left ? null : strip(box, "foot");
+    }
     // ---- the memory cards' answer key: small covers with their titles under them
     var mkey = (function () {
       var cols = s.orient === "landscape" ? 7 : 5;
@@ -503,8 +595,6 @@
         for (set = 1; set <= sets; set++) seq.push({ kind: "sheet", sub: "", set: set, page: 1, of: 1 });
         if (s.key) for (set = 1; set <= distinct; set++) seq.push({ kind: "key", sub: "sheet", set: set, page: 1, of: 1 });
       } else if (s.format === "memory") {
-        var coverPages = Math.ceil(k / mem.per);
-        var titlePages = s.level === "hard" ? 0 : Math.ceil(nTitles / mem.per);
         for (set = 1; set <= sets; set++) {
           n = coverPages + titlePages;
           for (j = 0; j < coverPages; j++) seq.push({ kind: "memory", sub: "covers", set: set, page: j + 1, of: n });
@@ -527,54 +617,149 @@
     }
 
     /* ---- the sheet (and its key: the same sheet, the numbers in the boxes or the titles on the lines) */
+    function sheetRoom(name) { return H - headIn(intro) - (name ? NAME_H : 0) - BODY_TOP - FOOT - SAFE; }
+    /** Easy, Medium: the list, the covers and the strip on the sheet, the strip in its size or its compact one. The list
+     *  as big as it can be while the covers stay CELL_GOOD or bigger — or, when no size of the list leaves them that big
+     *  (many covers, many titles), within a tenth of the biggest covers any size gives (a list a little bigger beats
+     *  covers a little bigger; its words at 7 pt at the least) — within a fifth, for a list of LIST_GOOD points instead
+     *  of one smaller. At each size, the place and the columns that give the biggest covers: under them (1–4 columns), in
+     *  landscape beside them too (the narrowest column the list fits in — the strip across the page, or under the list —,
+     *  then as wide as the covers leave it) — or under them with the strip at the list's right (listRow), when that leaves them more than
+     *  STRIP.slack bigger. */
+    function listLayout(entries, compact) {
+      var room = sheetRoom(s.name), full = infoBox(W, compact), sizes = [], biggest = 0;
+      LIST_PTS.forEach(function (pt) {
+        var here = null;
+        var take = function (x) { if (!here || x.grid.cell > here.grid.cell + 1e-6) here = x; };
+        for (var c = 1; c <= 4; c++) {
+          var colW = (W - (c - 1) * COL_GAP) / c;
+          if (c > 1 && colW < 1.7) break;
+          var L = columns(entries, c, pt, colW, true);
+          take({ layout: "under", pt: pt, n: c, cols: L.cols, h: L.h, numW: L.numW, side: 0, strip: strip(full, "foot"),
+            grid: bestGrid(k, W, room - roomOf(full) - LIST_GAP - LIST_H - L.h, 0, GAP, CELL_MAX) });
+        }
+        var beside = function (M, c, pt, cw, strip, h) {
+          take({ layout: "side", pt: pt, n: c, cols: M.cols, h: M.h, numW: M.numW, side: cw, strip: strip,
+            grid: bestGrid(k, W - cw - SIDE.gap, h, 0, GAP, CELL_MAX) });
+        };
+        for (c = 1; c <= 2 && s.orient === "landscape"; c++) {
+          var foot = false;
+          for (var t = SIDE.from; t <= SIDE.to; t += SIDE.step) {
+            var cw = t / 10, one = (cw - (c - 1) * COL_GAP) / c, box = infoBox(cw, compact);
+            var left = room - LIST_H - (box ? box.h + STRIP.gap : 0), low = room - roomOf(full) - LIST_H;
+            if ((c > 1 && one < 1.7) || Math.ceil(entries.length / c) * lineIn(pt) > Math.max(left, low)) continue;
+            var M = columns(entries, c, pt, one, true);
+            // (the strip across the page under them both, where that leaves the covers as big — they are as wide as they
+            // can be, with room under them —; else under the list)
+            if (full && !foot && M.h <= low) { foot = true; beside(M, c, pt, cw, strip(full, "foot"), room - roomOf(full)); }
+            if (M.h > left) continue;
+            beside(M, c, pt, cw, strip(box, "side"), room);
+            break;
+          }
+        }
+        here = (full && listRow(entries, pt, compact, room, here.grid.cell / (1 - STRIP.slack))) || here;
+        sizes.push(here);
+        biggest = Math.max(biggest, here.grid.cell);
+      });
+      var enough = function (x, share) { return x.grid.cell >= Math.min(CELL_GOOD, share * biggest) - 1e-6; };
+      var pick = sizes.filter(function (x) { return enough(x, 0.9); })[0], good = null;
+      if (pick.pt < LIST_GOOD) {
+        sizes.forEach(function (x) { if (x.pt >= LIST_GOOD && enough(x, 0.8) && (!good || x.grid.cell > good.grid.cell + 1e-6)) good = x; });
+        pick = good || pick;
+      }
+      var wide = pick.layout === "side" ? besideWidth(pick.grid, SIDE.to / 10) : 0;
+      if (wide > pick.side) {
+        var N = columns(entries, pick.n, pick.pt, (wide - (pick.n - 1) * COL_GAP) / pick.n, true);
+        pick.cols = N.cols;
+        pick.h = N.h;
+        pick.side = wide;
+        if (pick.strip && pick.strip.at === "side") pick.strip = strip(infoBox(wide, compact), "side");
+      }
+      return pick;
+    }
+    /** The list in 1–3 columns under the covers with the strip at its right — when that leaves the covers more than `least`
+     *  inches big (else null): of the strip's widths (those of SIDE, up to STRIP.right) the widest that leaves them as
+     *  big as any does, but for STRIP.near. */
+    function listRow(entries, pt, compact, room, least) {
+      var found = [], most = least, x = null;
+      var gridOver = function (h, box) { return bestGrid(k, W, room - LIST_GAP - Math.max(LIST_H + h, box.h), 0, GAP, CELL_MAX); };
+      for (var t = SIDE.from; t / 10 <= Math.min(STRIP.right, W / 2); t += SIDE.step) {
+        var box = infoBox(t / 10, compact), here = null;
+        for (var c = 1; c <= 3; c++) {
+          var colW = (W - t / 10 - SIDE.gap - (c - 1) * COL_GAP) / c;
+          // (not measured at all when even a list without a title on two lines leaves them smaller)
+          if (colW < 1.7) break;
+          if (gridOver(Math.ceil(entries.length / c) * lineIn(pt), box).cell <= most * (1 - STRIP.near)) continue;
+          var L = columns(entries, c, pt, colW, true), g = gridOver(L.h, box);
+          if (g.cell > least && (!here || g.cell > here.grid.cell + 1e-6)) {
+            here = { layout: "row", pt: pt, n: c, cols: L.cols, h: L.h, numW: L.numW, side: t / 10, strip: strip(box, "side"), grid: g };
+          }
+        }
+        if (here) { found.push(here); most = Math.max(most, here.grid.cell); }
+      }
+      found.forEach(function (f) { if (f.grid.cell >= most * (1 - STRIP.near)) x = f; });
+      return x;
+    }
+    /** The width a column beside this grid of covers can have: all that is left (at most max inches). */
+    function besideWidth(g, max) {
+      return Math.min(max, Math.floor((W - SIDE.gap - g.cols * g.cell - (g.cols - 1) * GAP) * 100 + 1e-6) / 100);
+    }
+    /** Hard: a line under each cover to write its title on — two while the covers are small. */
+    function lineGrid(w, h) {
+      var one = bestGrid(k, w, h, WRITE_LINE + 0.06, GAP, CELL_MAX), lines = one.cell >= 1.7 ? 1 : 2;
+      var g = lines === 1 ? one : bestGrid(k, w, h, 2 * WRITE_LINE + 0.06, GAP, CELL_MAX);
+      g.lines = lines;
+      return g;
+    }
+    function hardLayout(compact) {
+      var room = sheetRoom(s.name), full = infoBox(W, compact), side = s.orient === "landscape" ? infoBox(STRIP.col) : null;
+      var under = { layout: "under", side: 0, strip: strip(full, "foot"), grid: lineGrid(W, room - roomOf(full)) };
+      if (!side) return under;
+      var beside = { layout: "side", side: side.w, strip: strip(side, "side"), grid: lineGrid(W - side.w - SIDE.gap, room) };
+      if (beside.grid.cell * (1 - STRIP.slack) <= under.grid.cell) return under;
+      beside.side = Math.max(beside.side, besideWidth(beside.grid, STRIP.wide));
+      beside.strip = strip(infoBox(beside.side), "side");
+      return beside;
+    }
+    /** Sheet n's layout (its key has the very same rows, columns and list): the strip in its own size, or compact when
+     *  that leaves the covers bigger while they are under CELL_GOOD. */
+    var layouts = {};
+    function sheetLayout(n) {
+      var key = s.same ? 1 : n;
+      if (has(layouts, key)) return layouts[key];
+      var entries = drawOf(n).list.map(function (e) { return { num: e.num, title: e.book.short, lang: e.book.lang }; });
+      var make = function (compact) { return s.level === "hard" ? hardLayout(compact) : listLayout(entries, compact); };
+      var x = make(false);
+      if (s.info && x.grid.cell < CELL_GOOD) {
+        var y = make(true);
+        if (y.grid.cell > x.grid.cell + 1e-6) x = y;
+      }
+      layouts[key] = x;
+      return x;
+    }
     function sheetPage(p, key) {
-      var d = drawOf(p.set);
+      var d = drawOf(p.set), x = sheetLayout(p.set), hard = s.level === "hard";
       var m = base(p);
-      var intro = word(words, "intro_" + lv);
-      var nameH = s.name && !key ? NAME_H : 0;
-      var room = H - headIn(intro) - nameH - BODY_TOP - FOOT - SAFE;
       m.head = { title: title(), sub: sub(), intro: intro };
-      m.name = nameH > 0;
+      m.name = s.name && !key;
       m.nameWord = word(words, "name");
       m.key = !!key;
       m.keyWord = key ? word(words, "answer_key") : "";
-      var hard = s.level === "hard";
-      m.list = null;
-      if (!hard) {
-        var entries = d.list.map(function (e) { return { num: e.num, title: e.book.short, lang: e.book.lang }; });
-        // the list as big as it can be while the covers stay CELL_GOOD or bigger — or, when no size of the list
-        // leaves them that big (many covers, many titles), within a tenth of the biggest covers any size gives (a
-        // list a little bigger beats covers a little bigger; its words at 7 pt at the least). At each size, the
-        // columns that give the biggest covers.
-        var sizes = [], biggest = 0;
-        for (var i = 0; i < LIST_PTS.length; i++) {
-          var here = null;
-          for (var c = 1; c <= 4; c++) {
-            var colW = (W - (c - 1) * COL_GAP) / c;
-            if (c > 1 && colW < 1.7) break;
-            var L = columns(entries, c, LIST_PTS[i], colW, true);
-            var g = bestGrid(k, W, room - LIST_GAP - LIST_H - L.h, 0, GAP, CELL_MAX);
-            if (!here || g.cell > here.grid.cell + 1e-6) here = { pt: LIST_PTS[i], n: c, cols: L.cols, h: L.h, numW: L.numW, grid: g };
-          }
-          sizes.push(here);
-          biggest = Math.max(biggest, here.grid.cell);
-        }
-        var enough = Math.min(CELL_GOOD, 0.9 * biggest), best = sizes[sizes.length - 1];
-        for (i = 0; i < sizes.length; i++) if (sizes[i].grid.cell >= enough - 1e-6) { best = sizes[i]; break; }
-        m.list = { pt: best.pt, colsN: best.n, cols: best.cols, numW: r3(best.numW), h: r3(best.h), heading: word(words, "list_h") };
-        m.grid = best.grid;
-        m.grid.lines = 0;
-        m.grid.below = 0;
-      } else {
-        // Hard: a line under each cover to write its title on — two while the covers are small
-        var one = bestGrid(k, W, room, WRITE_LINE + 0.06, GAP, CELL_MAX);
-        var lines = one.cell >= 1.7 ? 1 : 2;
-        m.grid = lines === 1 ? one : bestGrid(k, W, room, 2 * WRITE_LINE + 0.06, GAP, CELL_MAX);
-        m.grid.lines = lines;
-        m.grid.below = r3(lines * WRITE_LINE + 0.06);
+      m.layout = x.layout;
+      m.side = r3(x.side);
+      m.strip = key ? null : x.strip;
+      m.list = hard ? null
+        : { pt: x.pt, colsN: x.n, cols: x.cols, numW: r3(x.numW), h: r3(x.h), heading: word(words, "list_h") };
+      var below = hard ? x.grid.lines * WRITE_LINE + 0.06 : 0, cell = x.grid.cell;
+      if (key) {
+        // (the sheet's rows and columns; without its name line and strip there is room for bigger covers)
+        var room = sheetRoom(false) - (m.list && x.layout !== "side" ? LIST_GAP + LIST_H + x.h : 0);
+        cell = Math.max(cell, Math.min(CELL_MAX, (W - (x.layout === "side" ? x.side + SIDE.gap : 0) - (x.grid.cols - 1) * GAP) / x.grid.cols,
+          (room - (x.grid.rows - 1) * GAP) / x.grid.rows - below));
+        cell = Math.floor(cell * 1000) / 1000;
       }
-      m.grid.gap = GAP;
-      m.grid.box = r3(Math.max(0.26, Math.min(0.42, m.grid.cell * 0.24)));
+      m.grid = { cols: x.grid.cols, rows: x.grid.rows, cell: cell, lines: hard ? x.grid.lines : 0, below: r3(below), gap: GAP,
+        box: r3(Math.max(0.26, Math.min(0.42, cell * 0.24))) };
       m.covers = d.covers.map(function (b, i) {
         var c = art(b, i + 1);
         if (key && hard) {
@@ -593,7 +778,7 @@
     function memoryPage(p) {
       var d = drawOf(p.set);
       var m = base(p);
-      m.head = { title: title(), sub: word(words, p.sub === "covers" ? "memory_covers" : "memory_titles"), intro: memIntro };
+      m.head = { title: title(), sub: word(words, p.sub === "covers" ? "memory_covers" : "memory_titles"), intro: intro };
       m.grid = { cols: mem.cols, rows: mem.rows, card: mem.card, pad: mem.pad, head: mem.head };
       var inner = mem.card - 2 * mem.pad;
       var cards = [];
@@ -608,42 +793,69 @@
         });
       } else {
         // (the title cards come after the cover pages)
-        var ts = (p.page - 1 - Math.ceil(d.covers.length / mem.per)) * mem.per;
+        var ts = (p.page - 1 - coverPages) * mem.per;
         d.list.slice(ts, ts + mem.per).forEach(function (e) {
           cards.push({ type: "title", title: e.book.short, lang: e.book.lang,
             pt: fitPt(e.book.short, inner - 0.08, inner - 0.36, MEMORY.titleMax, true) });
         });
       }
       m.cards = cards;
-      m.grid.used = Math.ceil(cards.length / mem.cols);
+      m.grid.used = memRows(p);
+      m.strip = memStrip(m.grid.used);
       return m;
     }
 
     /* ---- show cards: one or two big covers a page, numbered */
+    /** The covers' side on a page h inches tall of show cards: the number and the question over each cover (two covers
+     *  side by side, or one over the other), or in a column at its right. */
+    function coverOver(per, two, h) {
+      var headH = per === 1 ? SHOW.head1 : SHOW.head2;
+      if (per === 1) return Math.min(SHOW.max, W, h - headH);
+      return two ? Math.min(SHOW.max, (W - SHOW.gap) / 2, h - headH) : Math.min(SHOW.max, W, (h - SHOW.gap) / 2 - headH);
+    }
+    function coverBeside(per, h) { return Math.min(SHOW.max, W - STRIP.col - SIDE.gap, per === 1 ? h : (h - SHOW.gap) / 2); }
+    /** The typed instructions over each show card, at Hard (no page of titles has them). */
+    var showIntro = s.format === "show" && s.level === "hard" ? typed : "";
+    var show = (function () {
+      var per = s.per === 2 ? 2 : 1, two = s.orient === "landscape" && per === 2;
+      var h = H - BODY_TOP - FOOT - SAFE - (showIntro ? introRows(showIntro, HEAD.introPt, W) * HEAD.introPt * 1.35 / 72 : 0);
+      // the number and the question over the cover and the strip across the page — in its compact size when its own makes
+      // the cover much smaller —, or both in a column at the cover's right, when that gives a bigger one
+      var box = infoBox(W), cover = coverOver(per, two, h - roomOf(box));
+      if (box && cover < coverOver(per, two, h) * (1 - STRIP.slack)) {
+        box = infoBox(W, true);
+        cover = coverOver(per, two, h - roomOf(box));
+      }
+      var out = { per: per, two: two, layout: "under", cover: cover, side: 0, strip: strip(box, "foot"), headH: per === 1 ? SHOW.head1 : SHOW.head2 };
+      var beside = two ? 0 : coverBeside(per, h);
+      if (beside * (1 - STRIP.slack) <= cover) return out;
+      out.layout = "side";
+      out.cover = beside;
+      out.headH = 0;
+      out.side = Math.floor((W - SIDE.gap - beside) * 100 + 1e-6) / 100;
+      out.strip = strip(infoBox(out.side), "side");
+      return out;
+    })();
     function showPage(p) {
       var d = drawOf(p.set);
       var m = base(p);
-      var per = s.per === 2 ? 2 : 1;
       var lists = s.level === "hard" ? 0 : 1;
-      var start = (p.page - 1 - lists) * per;
-      var side = s.orient === "landscape" && per === 2;
-      var headH = per === 1 ? SHOW.head1 : SHOW.head2;
-      var avail = H - BODY_TOP - FOOT - SAFE;
-      var cover;
-      if (per === 1) cover = Math.min(SHOW.max, W, avail - headH);
-      else if (side) cover = Math.min(SHOW.max, (W - SHOW.gap) / 2, avail - headH);
-      else cover = Math.min(SHOW.max, W, (avail - SHOW.gap) / 2 - headH);
-      m.per = per;
-      m.side = side;
+      var start = (p.page - 1 - lists) * show.per;
+      m.head = { title: "", sub: "", intro: showIntro };
+      m.per = show.per;
+      m.two = show.two;
       m.q = word(words, "show_q");
-      m.cover = r3(cover);
-      m.headH = headH;
-      m.cards = d.covers.slice(start, start + per).map(function (b, i) { return art(b, start + i + 1); });
+      m.cover = r3(Math.floor(show.cover * 1000) / 1000);
+      m.headH = show.headH;
+      m.layout = show.layout;
+      m.side = r3(show.side);
+      m.strip = show.strip;
+      m.cards = d.covers.slice(start, start + show.per).map(function (b, i) { return art(b, start + i + 1); });
       return m;
     }
     /** A page's list in big print: the biggest size (and columns) that fits under the head and a heading. */
-    function bigList(heading, intro, entries, numbered) {
-      var avail = H - headIn(intro) - BODY_TOP - KEY.heading - FOOT - SAFE;
+    function bigList(heading, intro, entries, numbered, box) {
+      var avail = H - headIn(intro) - BODY_TOP - KEY.heading - FOOT - SAFE - roomOf(box);
       var L = fitList(entries, W, avail, BIG_PTS, 3, numbered, 2.2);
       return { heading: heading, pt: L.pt, colsN: L.n, cols: L.cols, numW: r3(L.numW) };
     }
@@ -651,12 +863,13 @@
     function listPage(p) {
       var d = drawOf(p.set);
       var m = base(p);
-      var intro = word(words, lv === "medium" ? "show_list_medium" : "show_list_intro");
+      var box = infoBox(W);
       var entries = d.list.map(function (e) { return { title: e.book.short, lang: e.book.lang, key: sortKey(e.book.short) }; })
         .sort(function (a, b) { return a.key < b.key ? -1 : a.key > b.key ? 1 : 0; })
         .map(function (e) { return { title: e.title, lang: e.lang }; });
       m.head = { title: title(), sub: sub(), intro: intro };
-      m.list = bigList(word(words, "show_list_h"), intro, entries, false);
+      m.list = bigList(word(words, "show_list_h"), intro, entries, false, box);
+      m.strip = strip(box, "foot");
       return m;
     }
     function showKey(p) {
@@ -664,7 +877,7 @@
       var m = base(p);
       m.head = { title: title(), sub: sub(), intro: "" };
       var entries = d.covers.map(function (b, i) { return { num: i + 1, title: b.short, lang: b.lang }; });
-      m.list = bigList(word(words, "answer_key"), "", entries, true);
+      m.list = bigList(word(words, "answer_key"), "", entries, true, null);
       return m;
     }
     /** The memory cards' key: each cover small with its title, then the decoys' titles ("no cover"). */
@@ -682,6 +895,11 @@
       return m;
     }
 
+    /** The page prints the instructions (typed or the game's own). */
+    function hasHow(p) {
+      return p.kind === "sheet" || p.kind === "memory" || p.kind === "list" || (p.kind === "key" && p.sub === "sheet") ||
+        (p.kind === "show" && !!showIntro);
+    }
     function pageAt(i) {
       var p = seq[i];
       if (!p) return null;
@@ -696,14 +914,17 @@
     return {
       info: {
         ok: ok, error: have === 0 ? "none" : (ok ? "" : "short"), have: have, need: MIN_COVERS, k: ok ? k : 0, decoys: decoys,
-        sets: sets, distinct: distinct, total: seq.length,
+        sets: sets, distinct: distinct, total: seq.length, intro: ownIntro(),
+        bare: s.info && seq.some(function (p) { return p.kind === "memory" && !memStrip(memRows(p)); }),
         perPage: s.format === "memory" ? mem.per : (s.format === "show" ? (s.per === 2 ? 2 : 1) : 1),
-        pages: seq.map(function (p) { return { kind: p.kind, sub: p.sub, set: p.set, page: p.page, of: p.of }; }),
+        pages: seq.map(function (p) { return { kind: p.kind, sub: p.sub, set: p.set, page: p.page, of: p.of, how: hasHow(p) }; }),
       },
       page: pageAt,
     };
   }
 
+  /** { info (plan's), page(i) } — the pages of one game, one at a time (the print's: a slice of them between two frames). */
+  function maker(list, s, words, opts) { return Planner(list, s, words, opts); }
   function plan(list, s, words, opts) { return Planner(list, s, words, opts).info; }
   function page(list, s, words, i, opts) { return Planner(list, s, words, opts).page(Math.floor(G.num(i)) || 0); }
   function pages(list, s, words, opts) {
@@ -721,7 +942,7 @@
     // the settings and the link
     normalize: normalize, encode: encode, fromHash: fromHash,
     // the draw and the pages
-    draw: draw, decoyCount: decoyCount, decoys: decoys, plan: plan, page: page, pages: pages,
+    draw: draw, decoyCount: decoyCount, decoys: decoys, maker: maker, plan: plan, page: page, pages: pages,
     // estimates
     estIn: estIn, wrap: wrap,
   };

@@ -35,7 +35,8 @@ ticket is bought or printed: everyone with a badge is in. You type the badges' n
 number drawn.
 
 It is **for the screen only** — a phone, a tablet, a laptop, or a TV through presentation mode. There is no Print
-button (the browser's own Print gives a plain list of the numbers drawn, if you ever need one on paper).
+button (the browser's own Print gives a plain list of the numbers drawn, when you need one on paper: section
+[7](#7-the-results-copy-them-or-download-a-csv-file)).
 
 Every number is drawn **fairly**: each number still in the drawing is exactly as likely as any other, drawn with the
 browser's secure random numbers (never a "pretend" random), and a number never comes up twice.
@@ -174,6 +175,7 @@ purple screen — full screen where the browser allows it, else the page's own f
   keyboard focus goes back to the **Presentation mode** button.
 - Screen readers hear the number, its prize, *claimed* and *undone* in presentation mode too.
 - The screen **stays on** while it is open (where the browser allows it).
+- Its last line says "© 2026 grapevine.neta65.org", small, with the current year (on the page, under the drawing, too).
 - Connect the laptop to the TV or projector first, then open presentation mode on that screen.
 
 ---
@@ -189,7 +191,12 @@ purple screen — full screen where the browser allows it, else the page's own f
   Google Sheets or LibreOffice with accents and ñ intact (UTF-8 with a BOM). A prize named like a formula
   (`=…`, `+…`, `-…`, `@…`) gets a `'` in front so a spreadsheet never runs it. (Excel shows `007` as `7`; the badge
   number is the same.)
-- The browser's **Print** prints the list of numbers drawn, plainly, under the title and the drawing's date.
+- The browser's **Print** (Ctrl+P, or the menu) prints the list of numbers drawn, plainly, under the title and the
+  drawing's date, with 0.4-inch margins. At the foot of each page (since round 43): the games' **Meetings & contact** strip
+  — our meetings, how to write to us and the QR code to our site ([games.md](games.md)) — and "© 2026
+  grapevine.neta65.org" with the year it is printed. The switch **Meetings & contact** under the list takes the strip off;
+  that browser remembers it (**Clear everything** puts it back on). It is no part of the setup: it can change at any
+  time, also while the setup is locked.
 
 ---
 
@@ -198,7 +205,8 @@ purple screen — full screen where the browser allows it, else the page's own f
 - **Open the page once with a connection** on the device you will use: the site keeps it, and it works at the table
   **without Wi-Fi** (the site's **Saved pages & app**, `/offline/`, says more about offline use).
 - **The setup and the drawing stay in that browser** (`localStorage` under `gv-games:raffle`): a reload, a closed tab,
-  even a restart lose nothing — open the page again and *Your drawing is back*. Nothing you type is sent anywhere.
+  even a restart lose nothing — open the page again and *Your drawing is back*. Nothing you type is sent anywhere. (The
+  printed list's switch, when it is off: `gv-games:raffle:print`.)
 - **Two tabs** of the page in the same browser follow each other. If both draw at the very same moment, the last
   change wins (a change made during the other tab's roll is taken up when the roll ends) — draw from one tab.
 - In a **private window** (or with storage blocked) the page works but keeps nothing: it says so — keep that tab open
@@ -251,7 +259,7 @@ purple screen — full screen where the browser allows it, else the page's own f
 | The words | `src/_i18n/raffle.json` (`raffle.*`; `raffle.ui.*` are the script's) — both languages, always ([Translations](translations.md)) |
 | The look | `src/assets/css/areas/raffle.css` (classes `rfl-`), linked through `src/assets/css/raffle.css` with the games' shared frame `areas/games.css` |
 | The site search entry | `eleventy/filters/library.js` (`page:games-raffle`, words `search.kw.raffle`) |
-| Tests | `tests/test_r40_raffle.py` (the core in Node: the parser, hostile input, the mapping against a brute-force set, no repeats, uniformity, the steps, keeping it, the CSV, speed with a 100,000-number pool; the built pages), `tests/browser/test_r40_raffle.py` (in a real browser: setup → draw → claimed / not here / undo, a reload, Start over, a double click drawing one number, presentation mode and Space — the focus coming back, screen readers hearing it, relaxed spacing on a phone and a TV —, the CSV download and the printed list, a full storage, two tabs, offline after one visit, a 320px phone at 150 % text), `tests/browser/test_r40_late_frames.py` (the focus moves with every animation frame late, as on a phone: Claimed → Draw, Start over → Keep it, presentation mode's Draw) |
+| Tests | `tests/test_r40_raffle.py` (the core in Node: the parser, hostile input, the mapping against a brute-force set, no repeats, uniformity, the steps, keeping it, the CSV, speed with a 100,000-number pool; the built pages), `tests/browser/test_r40_raffle.py` (in a real browser: setup → draw → claimed / not here / undo, a reload, Start over, a double click drawing one number, presentation mode and Space — the focus coming back, screen readers hearing it, relaxed spacing on a phone and a TV —, the CSV download and the printed list, a full storage, two tabs, offline after one visit, a 320px phone at 150 % text), `tests/browser/test_r40_late_frames.py` (the focus moves with every animation frame late, as on a phone: Claimed → Draw, Start over → Keep it, presentation mode's Draw); the printed list's strip, its switch, "© …" and presentation mode's: `tests/test_r43_wheel.py`, `tests/browser/test_r43_wheel.py` |
 
 The raffle has **no file in `content/`**: everything is typed on the page at the event
 ([content/games/README.md](../content/games/README.md)).

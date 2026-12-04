@@ -270,7 +270,7 @@ the document search and translation use all their time; "Full update (started by
 | run the site on my own computer | [Pages and code §3](pages-and-code.md#3-run-the-site-on-your-own-computer) |
 | make the site search find a section of a page, or see what the search holds | [Pages and code §12.11](pages-and-code.md#1211-make-the-site-search-find-a-section-of-a-page) and [§5.4](pages-and-code.md#54-files-that-are-not-pages) (`/search-index.json`) |
 | change the favicon or the app icons (the grape icon) | [Pages and code §12.9](pages-and-code.md#129-change-the-share-picture-the-app-icons-or-the-favicon) |
-| see what search engines are told, or keep a page out of search results | [Pages and code §6.6](pages-and-code.md#66-what-search-engines-read) (`noindex: true`: [§6.1](pages-and-code.md#61-the-page-frame-src_includeslayoutsbasenjk)) |
+| see what search engines are told (every page may be listed: none is `noindex` since round 43) | [Pages and code §6.6](pages-and-code.md#66-what-search-engines-read) |
 | get the site into Google and Bing (the sitemap, Bing, the root robots.txt) | [README → Search engines](../README.md#12b-search-engines-google-bing) |
 
 ### Runs, checks and problems
@@ -424,7 +424,7 @@ Each guide ends with the principles for its own files. These apply to all of the
 | **Texas writers archive** | the list "Texas writers through the years" on `/published/#archive`, made from the two archive files in `content/archive/` and the stories the site captures ([Writers archive](writers-archive.md)) |
 | **the robot** | GitHub Actions' own account, `github-actions[bot]`, which commits the `data/` files |
 | **run summary** | the report on a run's page: files to fix, sources with problems, what was published |
-| **Code check** | the workflow that tests every change (*Code check (tests and test build)* in the Actions list; about 20–30 minutes). A red ✗ means that change broke something; the live site keeps working. A change of the code is not published until the tests pass (*tests before publishing*, above); a slip in a settings or content file is published without the part that could not be read, so fix it soon |
+| **Code check** | the workflow that tests every change (*Code check (tests and test build)* in the Actions list; about 45–60 minutes). A red ✗ means that change broke something; the live site keeps working. A change of the code is not published until the tests pass (*tests before publishing*, above); a slip in a settings or content file is published without the part that could not be read, so fix it soon |
 | **Status page** | `/status/` on the website: when the site was last published and how each source is doing |
 | **YAML** | the plain-text format of the settings files: `key: value`, indented with spaces |
 | **secret** | a password or key kept in the repository's Settings, never in a file. Only NETA65 can see the Secrets page |

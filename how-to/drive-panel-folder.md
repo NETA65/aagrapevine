@@ -928,7 +928,7 @@ and [§4.2](automation-and-troubleshooting.md#42-website-update-and-its-three-mo
 | Monthly digest | `/digest/` · `/es/digest/`, and the e-mail when it is switched on | "Committee uploads" of the month, one row per album, the month's bulletin posts and events |
 | About → Booth display | `/about/#booth` · `/es/about/#booth` | the booth folder's files ([§3.6](#36-the-booth-folder-new)), and a day's share of the pictures of `photos/` — every album but "To Organize", and the magazine covers — as slides, one every 8 slides, each magazine slide with its publishers' copyright line, online only ([Photos §4.7, Elsewhere](photos-slides-reports.md#elsewhere)) |
 | Status | `/status/` · `/es/status/` | the row "Google Drive (committee uploads)": state, number of files (booth files included), last good check |
-| Committee sub-nav (the bar under the hero of the committee pages and the Games hub) | — | nothing: no counts on its tabs since November 2026 |
+| Committee sub-nav (the bar under the hero of the committee pages, the Games hub and every game's page) | — | nothing: no counts on its tabs since November 2026 |
 
 Every page has its Spanish twin, with the titles in Spanish: a title written in English is machine-translated
 (marked "Auto-translated") until someone writes its Spanish in `data/translations/overrides.yml`, and the other way

@@ -207,7 +207,7 @@ class MediaSlides(unittest.TestCase):
             page.keyboard.press("Space")
             page.keyboard.press("PageDown")
             page.keyboard.press("ArrowRight")
-            page.wait_for_timeout(400)
+            fake.wait_for_function("() => window.keys.length >= 3", timeout=10_000)
             self.assertEqual(fake.evaluate("() => window.keys"), [" ", "PageDown", "ArrowRight"], "the keys reach Drive's page")
             self.assertEqual(page.evaluate(f"() => [document.querySelector('{STAGE} section.gvp-slide').dataset.slide, document.querySelectorAll('{FRAME}').length]"),
                              ["watch-together", 1], "no page turn while Drive's player has the keyboard")
@@ -249,9 +249,10 @@ class MediaSlides(unittest.TestCase):
             # the focus back on the slides (a click outside the player), then K again: no second player, and the
             # keyboard goes back into Drive's page
             page.evaluate("() => document.querySelector('[data-gvp]').focus()")
-            self.assertFalse(fake.evaluate("() => document.hasFocus()"))
+            # (Drive's page is another process: it hears of the focus a moment later)
+            fake.wait_for_function("() => !document.hasFocus()", timeout=10_000)
             page.keyboard.press("k")
-            page.wait_for_timeout(300)
+            fake.wait_for_function("() => document.hasFocus()", timeout=10_000)
             self.assertEqual(page.evaluate("() => document.querySelectorAll('iframe').length"), 1)
             self.assertTrue(fake.evaluate("() => document.hasFocus()"), "K again: the keyboard in Drive's page again")
             # the black screen: the room sees nothing — and hears nothing: Drive's player goes, the poster is back (the

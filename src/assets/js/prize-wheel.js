@@ -29,25 +29,30 @@
        where the browser has none for an element (an iPhone), the page's own full view (.whl-play.is-own); the screen
        stays on (GVGamesUI.wakeLock) while it lasts; Esc (or "Leave presentation mode") leaves. Its layout
        (areas/prize-wheel.css): the wheel takes the room the title, the result and the buttons leave (one column), or
-       the left of a short landscape screen (a phone on its side) with the rest beside it.
+       the left of a short landscape screen (a phone on its side) with the rest beside it. At its foot, small and in
+       a place of its own, "© 2026 grapevine.neta65.org" (the year worked out each time the mode opens).
      · THE SETTINGS — GVWheel.normalize on every change (a wrong value never gets in): the prizes (2, 4 or 8; each a
        ready-made prize or the visitor's own words, 28 characters at most; "Fill from presets", "Shuffle order" — a
-       fair shuffle), the title, the wheel's language, the colours or the ink saver, what to print, the paper and
-       its orientation. Kept in this browser (localStorage "gv-games:prize-wheel": { v, page, s }; the wheel's
+       fair shuffle), the title, the wheel's language, the colours or the ink saver, what to print, "Meetings & contact"
+       (info), the paper and its orientation. Kept in this browser (localStorage "gv-games:prize-wheel": { v, page, s }; the wheel's
        language comes back only on the page language it was chosen on) and, once "Copy a link" is used, in the
        address's #hash (GVWheel.encode: a page opened with one draws that very wheel; while the address holds a link
        it follows every change). "Start over" asks first, in the page.
      · PRINTING — "Print or save as PDF" (and the browser's own Print, on beforeprint: GVGamesUI.watchPrint) fills
        #whl-print with the pages of the chosen format (GVWheel.plan: the wheel; the wheel and the pointer with its
        stand; the prize sign), in inches and points, on the chosen paper (GVGamesUI.print: html[data-print=
-       "prize-wheel"], one @page rule, the fonts in first). The preview beside the settings is the page that prints,
-       scaled to its column (GVGamesUI.fitPaper) — beside the settings, no taller than the sticky column leaves it.
+       "prize-wheel"], one @page rule, the fonts in first). Every page has the Meetings & contact strip where its plan
+       says (GVGamesUI.contactStrip, fitInfo: across the page, or — landscape — in a column beside the wheel or the
+       list; none with info off) and, in its small print, which page it is and "© 2026 grapevine.neta65.org" (the year
+       when it is drawn). The preview beside the settings is the page that prints, scaled to its column
+       (GVGamesUI.fitPaper) — beside the settings, no taller than the sticky column leaves it.
    window.GVWheelReady = true says this file ran: the page's notice outside the component shows when it did not. The
    component's element comes with x-ignore (Alpine leaves it alone); this file takes it away on alpine:init — so a
    page whose script never arrived (offline, a first visit cut short) shows that notice, not a burst of errors.
    The ready-made prizes (#wheel-data: prizeWheel.items, checked at build by eleventy/filters/prize-wheel.js), the
-   script's words (wheel.ui.*, the page's language) and the wheel's own (wheel.sheet.*, BOTH languages: the wheel's
-   language is chosen apart from the page's) come from the page; the grapes from <template id="whl-icons"> (copied).
+   script's words (wheel.ui.*, the page's language) and the wheel's own (wheel.sheet.* and the game's name, BOTH
+   languages: the wheel's language is chosen apart from the page's) come from the page; the strip's facts and QR codes
+   too (#gm-info, #gm-qr-en / -es: base.njk); the grapes from <template id="whl-icons"> (copied).
    Every word the CSV or the visitor wrote goes in with textContent / x-text. */
 (function () {
   "use strict";
@@ -59,6 +64,7 @@
   var LATE_MS = 400;          // the timer that ends a spin whose frames stopped (a hidden tab), after its time
   var TICK_GAP_MS = 28;       // ticks closer than this are one (a fast wheel)
   var PREVIEW_LEAST = 260;    // the preview's sheet beside the settings never shorter than this (px)
+  var TITLE_MIN = 14;         // a page's title (24 pt) that takes more than two lines: smaller, never under this (pt)
 
   window.GVWheelReady = true;
   // (before Alpine walks the page: the component's x-ignore off — the page's own, src/pages/games-prize-wheel.njk)
@@ -277,7 +283,9 @@
           } else {
             window.addEventListener("resize", resized);
           }
-          try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self.draw(); self.preview(); }); } catch (e) { /* the first drawing stays */ }
+          // (fonts that arrive change every width: measured again — in the middle of a spin too, whose next frame turns the
+          // wheel on from where it was)
+          U.onFonts(function () { self.draw(); self.preview(); });
           // presentation mode: Esc leaves full screen (the browser's own), and the page's own view; Space / Enter spin
           U.onFullscreenChange(function (on) { if (!on && self.presenting && !self.ownView) self.present(false); });
           window.addEventListener("keydown", function (e) { self.key(e); });
@@ -299,6 +307,8 @@
           return this.ui("prizes_sr", { n: this.s.n, list: this.labelsNow().join(", ") });
         },
         presentWord: function () { return U ? U.ui("present") : ""; },
+        /** The small line under the wheel (worked out again when presentation mode opens or closes: the year of then). */
+        copyright: function () { return this.presenting !== undefined && U ? U.copyright() : ""; },
         bannerText: function () {
           if (this.spinning) return this.ui("spinning");
           if (this.result === null) return this.ui("ready");
@@ -442,12 +452,14 @@
           if (more) this.unfit = unfit;
         },
         /** A printed page's words measured the same way (the preview's sheet, or the pages being printed: laid out,
-         *  even out of sight): the wheel's, never under the paper's floor (9 pt: its plan's minFont) — one still too
-         *  wide there cut short with "…" (cutLabel); the sign's lines (each prize on one line), never under
-         *  GVWheel.MIN_PT. */
+         *  even out of sight): its title (two lines at most), its Meetings & contact strip, the wheel's labels — never
+         *  under the paper's floor (9 pt: its plan's minFont); one still too wide there cut short with "…" (cutLabel) —,
+         *  the sign's lines (each prize on one line), never under GVWheel.MIN_PT. */
         fitSheet: function (art) {
           var job = art && art._whl;
           if (!job) return;
+          U.twoLines(art.querySelector(".whl-sheet-title"), job.title, { minPt: TITLE_MIN });
+          U.fitInfo(art);
           if (job.lay) {
             var texts = Array.prototype.slice.call(art.querySelectorAll(".whl-sheet-svg text.whl-label"));
             // (words still too wide at 9 pt: cut short with "…" — on paper nothing runs into the hub)
@@ -656,6 +668,9 @@
           art.style.setProperty("--ph", box.page.h + "in");
           art.style.setProperty("--m", box.margin + "in");
           var title = page.kind === "pointer" ? this.sheetWord("pointer_title") : page.kind === "sign" ? (s.title.trim() ? W.titleText(s, this.words()) : this.sheetWord("sign_title")) : W.titleText(s, this.words());
+          var job = art._whl = { title: title };
+          if (page.layout) art.setAttribute("data-layout", page.layout);
+          if (page.col) art.style.setProperty("--col", page.col + "in");
           var head = htmlEl("header", "gm-sheet-head whl-sheet-head");
           var logo = htmlEl("span", "gm-sheet-logo");
           logo.setAttribute("aria-hidden", "true");
@@ -667,27 +682,34 @@
           if (page.kind === "sign") titles.appendChild(htmlEl("p", "gm-sheet-sub", this.sheetWord("sign_sub")));
           head.appendChild(titles);
           art.appendChild(head);
+          // (the Meetings & contact strip: across the page under the body, or in the column beside it; null: none)
+          var strip = page.strip ? U.contactStrip(L2, page.strip) : null, col = null;
           var body = htmlEl("div", "whl-sheet-body");
           var foot = htmlEl("footer", "gm-sheet-foot");
+          // (bare as the plan says it, not as drawn: settings with nothing to say make no strip in a column planned for one)
+          if (page.layout === "side") col = htmlEl("div", "whl-sheet-col" + (page.strip ? "" : " is-bare"));
           if (page.kind === "wheel") {
             var lay = W.layout(s, labels, { minFont: page.minFont });
             var spec = W.svg(lay, { pointer: false, hub: "mark", cut: true });
-            art._whl = { lay: lay, minFont: page.minFont };
+            job.lay = lay;
+            job.minFont = page.minFont;
             var svg = svgEl("svg", { "class": "whl-sheet-svg", viewBox: spec.viewBox, role: "img",
               "aria-label": this.sheetWord("wheel_alt", { list: labels.join(", ") }) });
             svg.style.width = page.d + "in";
             svg.style.height = page.d + "in";
+            svg.style.margin = "-" + page.trim + "in";
             spec.nodes.forEach(function (nd) { svg.appendChild(build(nd)); });
             body.appendChild(svg);
-            foot.appendChild(htmlEl("p", "whl-sheet-how", this.sheetWord("cut")));
+            (col || body).appendChild(htmlEl("p", "whl-sheet-how", this.sheetWord("cut")));
           } else if (page.kind === "pointer") {
             body.appendChild(this.pointerArt(page));
-            body.appendChild(htmlEl("p", "whl-steps", this.sheetWord("pointer_steps")));
+            // (each step on a line of its own: STEPS_IN has room for the four)
+            body.appendChild(htmlEl("p", "whl-steps", this.sheetWord("pointer_steps").replace(/ (?=\d\. )/g, "\n")));
           } else {
             var cols = W.colors(s.n, s.ink);
             var ol = htmlEl("ol", "whl-sign-list");
             ol.style.setProperty("--pt", page.pt + "pt");
-            art._whl = { pt: page.pt };
+            job.pt = page.pt;
             labels.forEach(function (w, i) {
               var li = htmlEl("li", "whl-sign-item");
               var sw = htmlEl("span", "whl-sign-sw", String(i + 1));
@@ -699,13 +721,19 @@
               ol.appendChild(li);
             });
             body.appendChild(ol);
-            foot.appendChild(htmlEl("p", "whl-sheet-how", U.sheetWord(L2, "more")));
           }
+          if (col) body.appendChild(col);
           art.appendChild(body);
-          var meta = htmlEl("p", "gm-sheet-meta", (total > 1 ? U.sheetWord(L2, "page_of", { n: n + 1, total: total }) + " · " : "") + (D.site || ""));
-          foot.appendChild(meta);
+          if (strip) (col || art).appendChild(strip);
+          foot.appendChild(htmlEl("p", "gm-sheet-meta", this.footLine(L2, n + 1, total)));
+          foot.appendChild(htmlEl("p", "gm-sheet-copy", U.copyright()));
           art.appendChild(foot);
           return art;
+        },
+        /** The small print's left: the game, and which page of how many ("Prize Wheel · Page 1 of 2"). */
+        footLine: function (L2, n, total) {
+          var name = (D.name || {})[L2] || "";
+          return total > 1 ? [name, U.sheetWord(L2, "page_of", { n: n, total: total })].filter(Boolean).join(" · ") : name;
         },
         /** The pointer page's drawing (inches, in hundredths: the core's plan gives the sizes): the arrow to cut out,
          *  the stand strip with its fold lines and its glue tab. */

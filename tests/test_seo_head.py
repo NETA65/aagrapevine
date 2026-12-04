@@ -1,15 +1,19 @@
 """What search engines read in every page's <head> (src/_includes/layouts/base.njk), and the files around it — as the
 build renders them:
 
-  * robots      — a page search engines may show says "max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-                  (never "noindex", never "index, follow": the default); a page with `noindex: true` in its front
-                  matter (the Update status page) says "noindex", keeps its canonical, has no hreflang links, no
-                  structured data, and is not in the sitemap; the 404 page stays as it was;
-  * previews    — twitter:title / twitter:description are og:title / og:description (the tab title and the meta
+  * robots      — every page says "max-image-preview:large, max-snippet:-1, max-video-preview:-1" (never "noindex" —
+                  since round 43 no page of the site does, the Update status page included, which is in the sitemap
+                  with its pair like the others —, never "index, follow": the default); the 404 page has no robots meta,
+                  no canonical and no structured data, its og:url the home page, and its language switch goes to the
+                  other language's home page (it would lead to a "Page not found" that answers 200);
+  * previews    — the whole set on every page, the 404 page too: og:title, og:description, og:type, og:url, og:image (with
+                  its words), og:site_name, og:locale, twitter:card; twitter:title / twitter:description are og:title /
+                  og:description (the page's name in its tab title — the home page's whole title — and the meta
                   description); og:image:type when the picture's file name says it (the committee's card: PNG,
                   ?v=3 since round 35: the card shows grapevine.neta65.org) — the shareImage filter;
-  * titles      — a GVR / RLV 101 session: "<session> · GVR / RLV 101 — NETA 65" (its `titleTail`); every other
-                  page keeps "<page> · <site title> — NETA 65";
+  * titles      — a GVR / RLV 101 session: "GVR / RLV 101: <session> · NETA 65" (its `headTitle` and `titleTail`); every
+                  other page its name in full ("headtitle.<its titleKey>", src/_i18n/headtitle.json), " · " and
+                  "<site title> — NETA 65" ("NETA 65" alone after a name that says both magazines);
   * verification — the Bing / Yandex codes of config/site.yml site.search_engines are on the home page (both
                   languages) only, and only when filled in;
   * OpenSearch  — /opensearch.xml and /es/opensearch.xml (src/pages/opensearch.11ty.js) are valid descriptions whose
@@ -157,39 +161,60 @@ class Robots(Built):
                 self.assertEqual(m["robots"], [MAX_ROBOTS])
                 self.assertEqual(len(re.findall(r'<link rel="alternate" hreflang=', page)), 3)
                 self.assertIn(f'<link rel="canonical" href="{SITE_URL}{url}">', page)
-        self.assertNotIn("noindex", MAX_ROBOTS)                    # (pwa.js reads any robots "noindex")
 
-    def test_the_status_page_is_kept_out_of_search(self):
+    def test_no_page_is_kept_out_of_search(self):
+        """Round 43 (the owner: "remove all noindex")."""
+        for url, page in self.html_pages().items():
+            self.assertNotIn("noindex", head(page), url)
+        base = read("src", "_includes", "layouts", "base.njk")
+        self.assertNotRegex(base, r'name="robots" content="[^"]*\b(?:no)?index\b')         # indexing is the default
+        for path in (ROOT / "src" / "pages").glob("*"):
+            self.assertNotRegex(path.read_text(encoding="utf-8"), r"(?m)^(?:const )?noindex\b|content=\"noindex", path.name)
+
+    def test_the_status_page_is_a_page_like_the_others(self):
         pages, listed = self.html_pages(), self.sitemap_paths()
         for url in ("/status/", "/es/status/"):
             with self.subTest(url=url):
+                self.assertIn(url, listed)
                 page = pages[url]
-                self.assertEqual(metas(page)["robots"], ["noindex"])
-                self.assertIn(f'<link rel="canonical" href="{SITE_URL}{url}">', page)     # its own address
-                self.assertNotIn('<link rel="alternate" hreflang=', page)
-                self.assertEqual(ld_blocks(page), [])
-                self.assertNotIn(url, listed)
-                self.assertEqual(metas(page)["og:url"], [SITE_URL + url])                # still shared as itself
-        self.assertIn("/about/", listed)
-        fm = re.match(r"---\n(.*?)\n---\n", read("src", "pages", "status.njk"), re.S).group(1)
-        data = yaml.safe_load(fm)
-        self.assertIs(data.get("noindex"), True)
-        self.assertIs(data.get("sitemap"), False)
+                self.assertEqual(metas(page)["og:url"], [SITE_URL + url])
+                self.assertEqual(site_graph(page)["page"]["url"], SITE_URL + url)
+                # …but it takes no "Install this site as an app" notice (pwa.js reads the mark): base.njk noInstall
+                self.assertIn(" data-no-install>", page[:page.index("<head>")])
+        self.assertNotIn("data-no-install", pages["/about/"][:pages["/about/"].index("<head>")])
 
-    def test_the_404_page_is_as_it_was(self):
-        for url in ("/404.html", "/es/404.html"):
+    def test_the_status_pages_date_does_not_move_with_the_updates(self):
+        """What comes from the run — the build's time, each source's time and counts — is out of its sitemap fingerprint
+        (data-lastmod="skip"): two builds of the same site at different hours, with other figures, date it the same."""
+        r = run_js(self, r"""
+            const L = await imp("eleventy/lastmod.js");
+            const other = (h) => h.replace(/<time datetime="[^"]*"([^>]*)>[^<]*<\/time>/g, '<time datetime="2031-01-02T03:04:05Z"$1>Jan 2, 2031</time>')
+              .replace(/tabular-nums[^>]*>[^<]*</g, (m) => m.replace(/>[^<]*</, ">987654<"));
+            out(Object.fromEntries(Object.entries(input).map(([u, h]) => [u, [L.fingerprint(h), L.fingerprint(other(h)),
+              other(h) !== h, L.fingerprint(h.replace(/<\/main>/, "<p>Something new</p></main>"))]])));
+        """, data={u: self.html_pages()[u] for u in ("/status/", "/es/status/")})
+        for url, (one, two, differs, new) in r.items():
+            with self.subTest(url=url):
+                self.assertTrue(differs)
+                self.assertEqual(one, two)
+                self.assertNotEqual(one, new)
+
+    def test_the_404_page(self):
+        for url, home, twin in (("/404.html", "/", "/es/"), ("/es/404.html", "/es/", "/")):
             page = self.html_pages()[url]
-            self.assertEqual(metas(page)["robots"], ["noindex"])
+            m = metas(head(page))
+            self.assertNotIn("robots", m)
             self.assertNotIn('rel="canonical"', page)
-            self.assertNotIn("og:url", page)
+            self.assertNotIn("hreflang=", head(page))
+            self.assertEqual(m["og:url"], [SITE_URL + home])
             self.assertEqual(ld_blocks(page), [])
-
-    def test_the_template_keeps_the_404_block_and_writes_the_flag_on_its_own(self):
-        base = read("src", "_includes", "layouts", "base.njk")
-        self.assertIn('{%- if pageKey == "404" %}', base)
-        self.assertNotRegex(base, r'pageKey == "404" or noindex|noindex or pageKey == "404"')
-        self.assertIn('{% if noindex %}', base)
-        self.assertNotRegex(base, r'name="robots" content="[^"]*\bindex\b')         # indexing is the default
+            self.assertNotIn(url, self.sitemap_paths())
+            # its language switches (header, phone menu, banner) go to the other language's home page: nothing links a
+            # "Page not found" that answers 200
+            self.assertNotIn("404.html", re.sub(r"<script\b.*?</script>", "", page, flags=re.S))
+            switches = re.findall(r'<a href="([^"]+)"[^>]*data-lang-switch', page, re.S)
+            self.assertGreaterEqual(len(switches), 2)
+            self.assertEqual(set(switches), {twin})
 
 
 # ------------------------------------------------------------------------------------------- link previews, titles
@@ -198,12 +223,22 @@ class Previews(Built):
         for url, page in self.html_pages().items():
             with self.subTest(url=url):
                 m = metas(head(page))
+                # (round 43) og:title is the page's name alone (og:site_name says the site), the home page's its whole title
                 title = re.search(r"<title>(.*?)</title>", page, re.S).group(1)
-                self.assertEqual(m["twitter:title"], [title])
-                self.assertEqual(m["og:title"], [title])
+                self.assertEqual(m["og:title"], [title if url in ("/", "/es/") else title.split(" · ")[0]])
+                self.assertEqual(m["twitter:title"], m["og:title"])
                 self.assertEqual(m["twitter:description"], m["og:description"])
                 self.assertEqual(m["twitter:description"], m["description"])
                 self.assertEqual(len(m["og:image"]), 1)
+                # (round 43) the whole set, each once and filled in
+                for key in ("og:title", "og:description", "og:type", "og:url", "og:image", "og:image:alt", "og:site_name", "og:locale",
+                            "og:locale:alternate", "twitter:card", "twitter:title", "twitter:description", "twitter:image"):
+                    if key == "og:image:alt" and url.startswith("/og-"):
+                        continue                                  # (the test pages' own pictures: no words given)
+                    self.assertEqual(len(m[key]), 1, key)
+                    self.assertTrue(m[key][0].strip(), key)
+                self.assertEqual(m["twitter:image"], m["og:image"])
+                self.assertEqual(m["twitter:card"], ["summary_large_image"])
 
     def test_the_picture_type_when_its_file_name_says_it(self):
         p = self.html_pages()
@@ -215,15 +250,16 @@ class Previews(Built):
         self.assertEqual((m["og:image"], m["og:image:type"]), ([SITE_URL + "/assets/img/poster.JPG?v=3"], ["image/jpeg"]))
         m = metas(p["/og-drive/"])
         self.assertEqual(m["og:image"], ["https://lh3.googleusercontent.com/d/abc123def456=w1200"])
-        self.assertNotIn("og:image:type", m)                          # a Drive picture's address says no type
+        self.assertNotIn("og:image:type", m)                          # a Drive picture's address says no type (but "…-rj")
 
     def test_the_filter_knows_the_types(self):
         r = run_js(self, """
             const S = (src) => filters.shareImage(src, { url: "https://example.org/gv" });
             out(["/a.png", "/a.png?v=2", "/a.JPG", "/a.jpeg", "/a.gif", "https://x.org/a.WebP#top",
-                 "https://lh3.googleusercontent.com/d/abc=w1200", "https://i.ytimg.com/vi/xyz/hqdefault.jpg"].map((u) => S(u).type));
+                 "https://lh3.googleusercontent.com/d/abc=w1200", "https://i.ytimg.com/vi/xyz/hqdefault.jpg",
+                 "https://lh3.googleusercontent.com/d/abc=w1200-rj"].map((u) => S(u).type));
         """)
-        self.assertEqual(r, ["image/png", "image/png", "image/jpeg", "image/jpeg", "image/gif", "image/webp", "", "image/jpeg"])
+        self.assertEqual(r, ["image/png", "image/png", "image/jpeg", "image/jpeg", "image/gif", "image/webp", "", "image/jpeg", "image/jpeg"])
 
     def test_session_titles_name_the_course_not_the_site(self):
         pages = self.indexable()
@@ -233,13 +269,19 @@ class Previews(Built):
             lang = "es" if url.startswith("/es/") else "en"
             title = html.unescape(re.search(r"<title>(.*?)</title>", page).group(1))
             with self.subTest(url=url):
-                self.assertRegex(title, r"^.+ · " + re.escape(t("nav.orientation", lang)) + " — NETA 65$")
+                self.assertRegex(title, "^" + re.escape(t("nav.orientation", lang)) + r": .+ · NETA 65$")
                 self.assertNotIn(SITE["title"], title)
-        # every other page keeps the site's name after its own
-        for url, key, lang in (("/about/", "nav.about", "en"), ("/es/about/", "nav.about", "es"), ("/orientation/", "nav.orientation", "en")):
+        # every other page: its name in full, and the site's name after it — once
+        for url, key, lang in (("/about/", "nav.about", "en"), ("/es/about/", "nav.about", "es"), ("/orientation/", "nav.orientation", "en"),
+                               ("/monthly/", "monthly.title", "en"), ("/es/search/", "nav.search", "es"), ("/status/", "nav.status", "en")):
             title = html.unescape(re.search(r"<title>(.*?)</title>", pages[url]).group(1))
             site_title = (SITE.get("title_es") or SITE["title"]) if lang == "es" else SITE["title"]
-            self.assertEqual(title, f"{t(key, lang)} · {site_title} — NETA 65")
+            name = t(f"headtitle.{key}", lang) if f"headtitle.{key}" in I18N else t(key, lang)
+            both = "grapevine" in name.lower() and "la viña" in name.lower()
+            self.assertEqual(title, f"{name} · NETA 65" if both else f"{name} · {site_title} — NETA 65")
+            # the menu's words stay the heading's and the breadcrumb's
+            self.assertEqual(site_graph(pages[url])["BreadcrumbList"]["itemListElement"][-1]["name"], t(key, lang))
+            self.assertEqual(site_graph(pages[url])["page"]["name"], name)
 
 
 # ------------------------------------------------------------------------------------------- ownership checks
@@ -325,7 +367,7 @@ class StructuredData(Built):
         body = events[events.index("<body"):]
         if ld_blocks(body):
             self.assertNotIn("#website", ld_blocks(body)[0])
-            self.assertIn('"@type":"Event"', ld_blocks(body)[0].replace(" ", ""))
+            self.assertIn('"@type":"ItemList"', ld_blocks(body)[0].replace(" ", ""))
         # the home page's old block is gone: one Organization on it
         self.assertEqual(len(ld_blocks(self.indexable()["/"])), 1)
         self.assertNotIn("application/ld+json", read("src", "pages", "index.njk"))
@@ -392,15 +434,17 @@ class StructuredData(Built):
                     self.assertEqual(node["@type"], kinds[en])
                 self.assertEqual("mainEntity" in node, node["@type"] == "AboutPage")
                 if url not in ("/", "/es/"):
-                    title = html.unescape(re.search(r"<title>(.*?)</title>", page).group(1))
-                    self.assertEqual(node["name"], title.split(" · ")[0])
+                    # its name in the tab (a session's without the course's name: its heading)
+                    title = html.unescape(re.search(r"<title>(.*?)</title>", page).group(1)).split(" · ")[0]
+                    course = t("nav.orientation", lang) + ": " if re.fullmatch(r"/orientation/[^/]+/", en) else ""
+                    self.assertEqual(node["name"], title.removeprefix(course))
         self.assertEqual(site_graph(pages["/about/"])["page"]["mainEntity"], {"@id": ROOT_URL + "#committee"})
         self.assertEqual(site_graph(pages["/"])["page"]["name"], SITE["title"])
         # the template: every type it is given is one of these
         for f in (ROOT / "src" / "pages").glob("*.njk"):
             m = re.search(r"(?m)^ldType: (\w+)$", read("src", "pages", f.name))
             if m:
-                self.assertIn(m.group(1), {"AboutPage", "CollectionPage", "SearchResultsPage"}, f.name)
+                self.assertIn(m.group(1), {"AboutPage", "CollectionPage", "ImageGallery", "SearchResultsPage", "VideoGallery"}, f.name)
 
     def crumbs(self, url: str) -> list[tuple]:
         g = site_graph(self.indexable()[url])
@@ -427,10 +471,10 @@ class StructuredData(Built):
             sessions = [u for u in pages if re.fullmatch(re.escape(prefix) + r"/orientation/[^/]+/", u)]
             self.assertTrue(sessions)
             for url in sessions:
-                title = html.unescape(re.search(r"<title>(.*?)</title>", pages[url]).group(1))
+                title = html.unescape(re.search(r"<title>(.*?)</title>", pages[url]).group(1)).split(" · ")[0]
                 with self.subTest(url=url):
                     self.assertEqual(self.crumbs(url), [home, (t("nav.orientation", lang), f"{SITE_URL}{prefix}/orientation/"),
-                                                        (title.split(" · ")[0], None)])
+                                                        (title.removeprefix(t("nav.orientation", lang) + ": "), None)])
             # a month of the toolkit: Home → Monthly toolkit → the month
             months = [u for u in pages if re.fullmatch(re.escape(prefix) + r"/monthly/\d{4}-\d{2}/", u)]
             self.assertTrue(months)

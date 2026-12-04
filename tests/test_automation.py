@@ -1008,7 +1008,8 @@ class BrowserChecksPackages(unittest.TestCase):
     package a tests/browser file imports — or a test module or helper it imports from tests/ or scripts/ — is listed
     there, or the job fails at once with "No module named …" (round 12: a browser check that read config/site.yml).
     And (round 38b) its browser step has room for about 260 checks: 40 minutes, inside the job's 50 (45 until the
-    offline checks of the build joined it, round 39: BuiltChecks below) — since round 40 (384 checks) 50, inside 60."""
+    offline checks of the build joined it, round 39: BuiltChecks below) — since round 40 (384 checks) 50, inside 60, since
+    round 43 (526 checks) 85, inside 95."""
     LOCAL = {"browser", "nodejs", "scripts", "eleventy", "tests"}
     PACKAGE = {"yaml": "pyyaml", "PIL": "pillow", "playwright": "playwright"}
 
@@ -1068,11 +1069,13 @@ class BrowserChecksPackages(unittest.TestCase):
         # (round 40) 384 checks: 1,468 s on GitHub's runner for the 317 before them (November 29, 2026), 1,366 s for all
         # on a quiet PC where the 317 took about 1,233 — about 1,630 s on the runner, past 65 % of 40 minutes: 50
         # (about 46 % room), the job 60
+        # (round 43) 526 checks: 2,442 s on GitHub's runner for the 446 before them (December 3, 2026), 2,069 s for all on a
+        # quiet PC where the 446 took about 1,650 — about 3,060 s on the runner, more than 50 minutes: 85, the job 95
         job = yaml.safe_load((WF / "check.yml").read_text(encoding="utf-8"))["jobs"]["build"]
         browser = step(job, "Browser checks (focus ring, sticky bar, large text, offline update, script errors)")
-        self.assertEqual((browser["timeout-minutes"], job["timeout-minutes"]), (50, 60))
+        self.assertEqual((browser["timeout-minutes"], job["timeout-minutes"]), (85, 95))
         self.assertGreaterEqual(job["timeout-minutes"], browser["timeout-minutes"] + 5)
-        self.assertGreaterEqual(browser["timeout-minutes"] * 60, 1630 / 0.6, "40 % room for round 40's estimate")
+        self.assertGreaterEqual(browser["timeout-minutes"] * 60, 3060 / 0.6, "40 % room for round 43's estimate")
 
 
 class BuiltChecks(unittest.TestCase):
@@ -1081,10 +1084,10 @@ class BuiltChecks(unittest.TestCase):
     GV_BUILT_SITE=_site and GV_BUILT_REQUIRED=1 (a missing or stale build fails them instead of skipping them), and
     only the packages they import, at requirements.txt's versions. Every offline test that reads a build does it
     through tests/built_site.py and is in that step."""
-    STEP = "Offline checks of this build (Shop, booth display, a Spanish deck)"
+    STEP = "Offline checks of this build (Shop, booth display, a Spanish deck, what search engines read)"
     INSTALL = "Install the Python packages the checks of the build read with"
     TARGETS = ["tests.test_shop.BuiltSpecialtySection", "tests.test_shop.BuiltHomeTeaser", "tests.test_booth_page.Built",
-               "tests.test_presentations_spanish.SpanishEvents.test_the_built_pages"]
+               "tests.test_presentations_spanish.SpanishEvents.test_the_built_pages", "tests.test_r43_seo.Built"]
 
     def setUp(self):
         self.job = yaml.safe_load((WF / "check.yml").read_text(encoding="utf-8"))["jobs"]["build"]
@@ -1112,9 +1115,9 @@ class BuiltChecks(unittest.TestCase):
         picked = {re.split(r"[<>=!~ ]", ln, maxsplit=1)[0].lower() for ln in req if re.search(pat, ln, re.I)}
         self.assertEqual(picked, {"requests", "beautifulsoup4", "lxml", "protego", "pyyaml"})
         self.assertIn('python -m pip install -r "$RUNNER_TEMP/built-requirements.txt"', run)
-        # what importing the three modules brings in, beside the standard library and the repository's own modules
+        # what importing the four modules brings in, beside the standard library and the repository's own modules
         code = ("import sys, importlib; sys.path[:0] = [sys.argv[1], sys.argv[1] + '/tests']; before = set(sys.modules)\n"
-                "for m in ('test_shop', 'test_booth_page', 'test_presentations_spanish'): importlib.import_module(m)\n"
+                "for m in ('test_shop', 'test_booth_page', 'test_presentations_spanish', 'test_r43_seo'): importlib.import_module(m)\n"
                 "import bs4; bs4.BeautifulSoup('<p></p>', 'lxml')\n"
                 "print(' '.join(sorted({n.split('.')[0] for n in set(sys.modules) - before})))")
         r = subprocess.run([sys.executable, "-c", code, str(ROOT)], capture_output=True, text=True, timeout=120)

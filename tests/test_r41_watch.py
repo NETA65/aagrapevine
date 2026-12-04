@@ -501,11 +501,11 @@ function watchPage(sv, lang, query, opts) {
   const answer = () => (opts.fail ? { ok: false, status: 503, json: async () => ({}) }
                                   : { ok: true, json: async () => JSON.parse(JSON.stringify(opts.index || sv.index)) });
   const fetch = (u) => { fetched.push(String(u)); return gate ? gate.then(answer) : Promise.resolve(answer()); };
-  const p = page({ url: PAGE_AT[lang] + query, globals: { fetch, GV: { lang } },
+  const p = page({ url: PAGE_AT[lang] + query, globals: { fetch, GV: { lang }, ...(opts.globals || {}) },
                    html: json("media-initial", opts.initial || sv.initial) + json("media-i18n", sv.T) +
                          '<div id="root" data-index="/videos-index.json" data-total="' + sv.total + '" data-skip="' + sv.featured + '">' +
                          '<p id="status" tabindex="-1">status</p>' +
-                         (opts.more ? '<button type="button" class="watch-more-toggle">More filters</button>' : "") + "</div>",
+                         (opts.more ? '<button type="button" class="watch-more-toggle">More filters</button>' : "") + (opts.html || "") + "</div>",
                    scripts: ["src/assets/js/media.js"] });
   const made = {}, stores = {}, watchers = {};
   p.win.Alpine = { data: (n, f) => { made[n] = f; }, store: (n, v) => (v ? (stores[n] = v) : stores[n]) };
@@ -1841,14 +1841,15 @@ class BuiltPage(unittest.TestCase):
         for url, lang in (("/watch/", "en"), ("/es/watch/", "es")):
             with self.subTest(url=url):
                 html = self.b["fixture"][url]
-                cards = re.findall(r'<article class="vid-card[^"]*"\s+x-data="\{ v: vidAt\((\d+)\) \}" x-show="keep\(v\)">(.*?)</article>', html, re.S)
+                cards = re.findall(r'<article class="vid-card[^"]*"\s+x-data="\{ v: vidAt\((\d+)\) \}" x-show="keep\(v\)" :hidden="\1 >= limit">(.*?)</article>', html, re.S)
                 self.assertEqual([int(i) for i, _ in cards], list(range(24)))
                 ids = [YT_ID.search(re.search(r'data-share="([^"]+)"', c).group(1)).group(1) for _, c in cards]
                 self.assertEqual(ids, DEFAULT_VIEW[:24], "the newest 24 videos and Shorts, the featured one left out")
                 self.assertEqual([v["id"] for v in media_initial(html)["items"]], ids, "#media-initial: the same, in order")
                 self.assertEqual(media_initial(html)["featured"]["id"], FEATURED, "…and the featured one, for a search")
                 self.assertEqual(root_attr(html, "data-total"), "30")
-                self.assertEqual(unescape(re.search(r'<span x-text="statusText">([^<]*)</span>', html).group(1)),
+                # (round 43: the number in a span of its own, test_r43_watch — its words are the same)
+                self.assertEqual(unescape(re.sub(r"<[^>]+>", "", re.search(r'<span x-text="statusText">(.*?)</span><span x-show="loading', html).group(1))),
                                  word("media.showing", lang, n=24, total=30))
                 stats = re.findall(r'<div class="hero-stat"><dt>(.*?)</dt><dd>(.*?)</dd></div>', html)
                 self.assertEqual([v for _, v in stats], ["30", "3", "3"], "videos and Shorts, weekly recordings, podcast episodes")
@@ -1949,7 +1950,7 @@ class BuiltPage(unittest.TestCase):
                 for k in ("media.all_videos_sub", "media.all_videos_sub_filters", "media.all_videos_sub_play"):
                     self.assertEqual(html.count(word(k, lang)), 1, f"{k}: once on the page")
                 # the server's grid and the browser's change places in one frame (not x-show, a frame later)
-                self.assertRegex(html, r'<div class="grid-cards watch-cards[^"]*" data-watch-ssr :hidden="client">')
+                self.assertRegex(html, r'<div class="grid-cards watch-cards[^"]*" data-watch-ssr data-watch-fill :hidden="client">')
                 self.assertNotIn('x-show="!client"', html)
                 self.assertIn('x-ref="cards" x-show="visible.length"', html)
                 # "Loading…" alone while the status waits — never a lone " · " before it

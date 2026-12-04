@@ -114,6 +114,9 @@
   "games.ask_btn": { "en": "Write to us", "es": "Escríbenos" },
   "games.more": { "en": "More games", "es": "Más juegos" },
   "games.more_cta": { "en": "See all the games", "es": "Ver todos los juegos" },
+  "games.subnav.aria": { "en": "Games", "es": "Juegos" },
+  "games.subnav.all": { "en": "All games", "es": "Todos" },
+  "games.subnav.raffle": { "en": "Raffle", "es": "Sorteo" },
   "games.and": { "en": "and", "es": "y" },
   "games.moved_text": {
     "en": "The bingo cards are now part of our Games:",
@@ -173,6 +176,21 @@
   "games.ui.lang_en": { "en": "English", "es": "English" },
   "games.ui.lang_es": { "en": "Español", "es": "Español" },
   "games.ui.title": { "en": "Title", "es": "Título" },
+  "games.ui.intro": { "en": "Instructions", "es": "Instrucciones" },
+  "games.ui.intro_help": {
+    "en": "Printed under the title, on two lines at most. Leave it empty for the usual words.",
+    "es": "Salen debajo del título, en dos líneas como máximo. Déjalo vacío para las palabras de siempre."
+  },
+  "games.ui.intro_fits": { "en": "Two lines on the sheet — it all fits.", "es": "Dos líneas en la hoja: cabe todo." },
+  "games.ui.intro_cut": {
+    "en": "Only two lines fit: “{words}” is left out.",
+    "es": "Solo caben dos líneas: queda fuera «{words}»."
+  },
+  "games.ui.info": { "en": "Meetings & contact", "es": "Reuniones y contacto" },
+  "games.ui.info_help": {
+    "en": "When and where we meet, how to write to us, and the QR code to our site.",
+    "es": "Cuándo y dónde nos reunimos, cómo escribirnos y el código QR de nuestro sitio."
+  },
   "games.ui.name_line": { "en": "A line for a name", "es": "Una línea para el nombre" },
   "games.ui.large": { "en": "Large print", "es": "Letra grande" },
   "games.ui.level": { "en": "Difficulty", "es": "Dificultad" },
@@ -234,9 +252,5 @@
   "games.sheet.page_of": { "en": "Page {n} of {total}", "es": "Página {n} de {total}" },
   "games.sheet.answer_key": { "en": "Answer key", "es": "Respuestas" },
   "games.sheet.answers_for": { "en": "Answers · Puzzle {n} · Code {code}", "es": "Respuestas · Juego {n} · Código {code}" },
-  "games.sheet.more": {
-    "en": "Find more at aagrapevine.org and aalavina.org",
-    "es": "Encuentra más en aalavina.org y aagrapevine.org"
-  },
   "games.sheet.anon": { "en": "First names only — and only with their OK.", "es": "Solo nombres de pila, y solo si la persona está de acuerdo." }
 }

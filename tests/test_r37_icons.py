@@ -263,9 +263,13 @@ class Templates(unittest.TestCase):
         for f in alone:
             with self.subTest(page=f.name):
                 text = f.read_text(encoding="utf-8")
-                self.assertEqual(text.count(include), 1)
-                self.assertLess(text.index(include), text.index("</head>"))
+                # (round 43: through the head they share)
+                shared = '{% include "partials/redirect-head.njk" %}'
+                self.assertEqual(text.count(shared), 1)
+                self.assertNotIn(include, text)
+                self.assertLess(text.index(shared), text.index("</head>"))
                 self.assertEqual(icon_links(text), [])
+        self.assertEqual(read("src", "_includes", "partials", "redirect-head.njk").count(include), 1)
 
     def test_the_partial(self):
         links = icon_links(read("src", "_includes", "partials", "icon-links.njk"))

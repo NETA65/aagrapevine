@@ -81,11 +81,7 @@ function run(c) {
   }
   if (c.input) p.fire(target, c.input, c.input === "keydown" ? { key: "Tab" } : {});   // (what moved the focus)
   target.focus();
-  // (the bar's snapping while the tab has the focus, and once the focus has left it: round 41's wide tab)
-  const snap = row.style.scrollSnapType || "";
-  let after = null;
-  if (c.thenOut) { p.$("#x").focus(); after = row.style.scrollSnapType || ""; }
-  return { left, snap, after, errors: p.errors.map(String) };
+  return { left, snap: row.style.scrollSnapType || "", errors: p.errors.map(String) };
 }
 const R = {};
 for (const [k, c] of Object.entries(input)) R[k] = run(c);
@@ -109,11 +105,14 @@ CASES = {
     "large-text": {"cls": "chip-row", "w": 358, "sw": 1112, "chips": TEN, "focus": 3, "rem": 24, "pad": 1, "lead": "24px"},
     # the committee sub-nav: the tab in the middle — tab 5 (x 436–536, middle 486) in a 358px bar → 486 − 179 = 307
     "sub-nav": {"cls": "cm-subnav-scroll", "w": 358, "sw": 1112, "chips": TEN, "focus": 4, "scrollLeft": 0},
-    # (round 41) a sub-nav tab wider than the clear middle between the 2.5rem fades — "Documents" at 150 % text on a
-    # 320px phone: 164px in a 230px bar (150px clear) — starts where the left fade ends: 436 − 40 = 396 (centred, 403,
-    # its start lay 7px under the fade)
-    "sub-nav-wide": {"cls": "cm-subnav-scroll", "w": 230, "sw": 1112, "chips": [*TEN[:4], [436, 164], *TEN[5:]], "focus": 4,
-                     "thenOut": True},
+    # (round 43) its fades are 2.5rem, at most a tenth of the bar: at 150 % text in a 270px bar 27px (not 60) — a tab wider
+    # than the clear middle ("Títulos escondidos", 241px for 216px) is in the middle too, its padding under the fades:
+    # 436 + 120.5 − 135 = 421.5 (round 41 started it where a 60px fade ended: its end was cut off)
+    "sub-nav-wide": {"cls": "cm-subnav-scroll", "w": 270, "sw": 1300, "chips": [*TEN[:4], [436, 241], *TEN[5:]], "focus": 4, "rem": 24},
+    # …and never wider than what is hidden: a bar that misses one line by 20px, its last tab (x 250–338) clear of the 20px
+    # fade at the right: nothing moves; the same tab 5px further is brought in (as far as the bar goes: 20)
+    "sub-nav-near": {"cls": "cm-subnav-scroll", "w": 358, "sw": 378, "chips": [[4, 100], [112, 130], [250, 88]], "focus": 2},
+    "sub-nav-near-under": {"cls": "cm-subnav-scroll", "w": 358, "sw": 378, "chips": [[4, 100], [112, 130], [255, 88]], "focus": 2},
     # a chip row that wraps (from 1024px: overflow visible) or that does not scroll: left alone
     "wraps": {"cls": "chip-row", "w": 358, "sw": 1112, "chips": TEN, "focus": 3, "overflow": "visible"},
     "fits": {"cls": "chip-row", "w": 358, "sw": 358, "chips": TEN[:3], "focus": 2},
@@ -154,10 +153,9 @@ class ChipRowFocus(unittest.TestCase):
         self.assertEqual(r["last"]["left"], 754)
         self.assertEqual(r["large-text"]["left"], 304)
         self.assertEqual(r["sub-nav"]["left"], 307)
-        self.assertEqual(r["sub-nav-wide"]["left"], 396)
-        # …its snapping off while the tab has the focus (a snap would centre it again), back on once the focus left
-        self.assertEqual((r["sub-nav-wide"]["snap"], r["sub-nav-wide"]["after"]), ("none", ""))
-        self.assertEqual(r["sub-nav"]["snap"], "", "a tab in the middle: a snap point, the snapping stays on")
+        self.assertEqual(r["sub-nav-wide"]["left"], 422)
+        self.assertEqual((r["sub-nav"]["snap"], r["sub-nav-wide"]["snap"]), ("", ""), "a tab in the middle: a snap point, the snapping stays on")
+        self.assertEqual((r["sub-nav-near"]["left"], r["sub-nav-near-under"]["left"]), (0, 20))
         self.assertEqual(r["wraps"]["left"], 0)
         self.assertEqual(r["fits"]["left"], 0)
         self.assertEqual(r["outside"]["left"], 40)

@@ -287,6 +287,28 @@ class CityAndState(unittest.TestCase):
         self.assertEqual(E.build_item(LONGVIEW, got)["extra"]["city"], "Longview")
 
 
+class WordsLanguage(unittest.TestCase):
+    """(round 43) event_lang: the event's own city is no word of a language ("65th El Paso Jamboree" was Spanish by its "El")."""
+
+    def lang(self, url: str, title: str, location: str, summary: str = "") -> str:
+        return E.event_lang(url, E.decide({"title": title, "location_raw": location, "summary": summary, "lang": "es"}))
+
+    def test_a_citys_name(self):
+        self.assertEqual(self.lang(GV + "2027-02-12/65th-el-paso-jamboree", "65th El Paso Jamboree", "El Paso, Texas"), "en")
+        self.assertEqual(self.lang(LV + "2027-02-12/x", "El Paso", "El Paso, Texas"), "es", "nothing left: its magazine's")
+        self.assertEqual(self.lang(GV + "2027-02-12/x", "Del Rio Roundup", "Del Rio, TX"), "en")
+
+    def test_words_of_a_language(self):
+        self.assertEqual(self.lang(GV + "2027-02-12/x", "Convención de El Paso", "El Paso, Texas"), "es")
+        self.assertEqual(self.lang(GV + "2027-02-12/x", "65th El Paso Jamboree", "El Paso, Texas", "Reunión de los grupos del área, con taller."), "es")
+        self.assertEqual(self.lang(LV + "2027-02-12/x", "The Meeting of the Groups in El Paso", "El Paso, Texas"), "en")
+        self.assertEqual(self.lang(LONGVIEW, "XLII REUNIÓN DE A.A. ZONA NORTE DE TEXAS", "Maude Cobb, Longview, TX 75604"), "es")
+
+    def test_a_cached_event_gets_it_on_the_next_sync(self):
+        src = (ROOT / "scripts" / "sync" / "events_external.py").read_text(encoding="utf-8")
+        self.assertEqual(src.count('["lang"] = event_lang('), 2, "where a page is read, and at every run for the ones in the cache")
+
+
 # --------------------------------------------------------------------------- P3-11: dates
 def page(start: str, end: str | None, when: str, location: str = "Dallas, TX") -> str:
     ld = {"@type": "Event", "name": "Roundup", "startDate": start, "location": {"name": location}}

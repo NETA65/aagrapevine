@@ -66,6 +66,8 @@ Everything here changes the wheel above at once.
   page's language (a Spanish wheel from the English page is fine).
 - **Ink:** the site's colours (every word checked to read at a contrast of 4.5:1 or more), or the **ink saver** —
   white segments and black lines — for printing.
+- **Meetings & contact** (under **Print**, on at first): the strip with our meetings, how to write to us and the QR code
+  to our site on every printed page (section [5](#5-a-wheel-on-paper)).
 - **Copy a link to these settings** puts the wheel in the page's address: open that link on another device and the
   very same wheel is there (the tick sound is not in the link — each device chooses its own).
 - **Start over** (it asks first) brings the ready-made wheel back.
@@ -80,6 +82,7 @@ Nothing you type leaves the browser.
   phone on its side: the wheel on the left, the result and the button beside it); the screen stays on while it lasts
   (where the device allows it). **Esc** (or **Leave presentation mode**) leaves. In presentation mode **Space** or
   **Enter** spins from anywhere. On an iPhone, which has no full screen for a page, the page fills the screen itself.
+  Its last line says "© 2026 grapevine.neta65.org", small, with the current year (on the page, under the wheel, too).
 - **Tick sound:** off unless you turn it on — a soft click each time a peg passes the pointer. Made by the browser
   (no sound files, nothing to download).
 - **Less motion:** with the device's (or the site's **Aa** panel's) *reduce motion*, the wheel does not turn: the
@@ -93,17 +96,26 @@ Nothing you type leaves the browser.
 
 ## 5. A wheel on paper
 
-Under **Print** choose what to print, the paper (Letter or A4) and the orientation, then **Print or save as PDF** (or
+Under **Print** choose what to print, **Meetings & contact** on or off, the paper (Letter or A4) and the orientation, then **Print or save as PDF** (or
 the browser's own Print — the same pages). The preview beside the settings is the page that prints.
 
 | What to print | Pages | What is on them |
 |---|---|---|
-| **Wheel** | 1 | the wheel as big as the paper allows, its title, a dashed line to cut along and a mark in the middle for a brass fastener |
+| **Wheel** | 1 | the wheel as big as the paper allows, its title, a dashed line to cut along and a mark in the middle for a brass fastener, with a line that says how |
 | **Wheel + pointer** | 2 | the wheel, then a pointer and a stand to cut out and fold (the steps are printed on the page) |
 | **Prize sign** | 1 | a big list of the wheel's prizes, numbered in their segments' colours ("Spin for a prize! It's free — one spin each.") |
 
 Card stock works best for the wheel and the pointer: glue the printed wheel to card stock (or a piece of cardboard),
 push a brass fastener through the mark in the middle, and spin it by hand. The words on paper are 9 points or more.
+
+Every page has the games' **Meetings & contact** strip (since round 43; the switch under **Print** takes it off —
+[games.md](games.md) says what it holds and where its facts come from) and, in its small print, the game, which page of
+how many, and "© 2026 grapevine.neta65.org" with the year it is printed. The margins are 0.4 in. Upright, the strip goes
+across the page under the wheel, which keeps its size — the paper's width decides it: 7.7 in across on Letter. On its
+side the page's height decides the wheel, so the strip and the cutting line go in a column beside it and the wheel is as
+big as without them; the prize sign's strip goes beside the list when that leaves the words bigger. In a column the strip
+is in Large print's size (9 points or more, the QR code 0.8 in): the column has the room. A long title takes two lines at
+most (smaller when it must).
 
 ## 6. The AA way
 
@@ -157,10 +169,11 @@ are in [content/games/README.md](../content/games/README.md#prize-wheel--prize-w
 | The ready-made prizes: read and checked at build | `content/games/prize-wheel.csv` → `eleventy/filters/prize-wheel.js` → `src/_data/prizeWheel.js` |
 | The words | `src/_i18n/prize-wheel.json` (`wheel.*`), `src/_i18n/games.json` (`games.ui.*`, `games.sheet.*`) |
 | The look | `src/assets/css/areas/prize-wheel.css` (`whl-*`), with the games' frame `areas/games.css` |
-| Tests | `tests/test_r40_prize_wheel.py` (the logic and the built page), `tests/test_prize_wheel_csv.py` (the prizes' file), `tests/browser/test_r40_prize_wheel.py` (spinning, presentation mode, offline, printing, a small phone) |
+| Tests | `tests/test_r40_prize_wheel.py` (the logic and the built page), `tests/test_prize_wheel_csv.py` (the prizes' file), `tests/browser/test_r40_prize_wheel.py` (spinning, presentation mode, offline, printing, a small phone); the strip, the switch and "© …" on the printed pages and in presentation mode: `tests/test_r43_wheel.py`, `tests/browser/test_r43_wheel.py` |
 
 ```
-python -m unittest tests.test_r40_prize_wheel tests.test_prize_wheel_csv -v
+python -m unittest tests.test_r40_prize_wheel tests.test_prize_wheel_csv tests.test_r43_wheel -v
 # in a real browser, on a build as GitHub Pages gets it (tests/browser/__init__.py says how):
 GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r40_prize_wheel.py" -v
+GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r43_wheel.py" -v
 ```

@@ -9,6 +9,10 @@
 //   games.site      the site's address for a sheet's small print, as Bingo's cards print it: no https://, no www.
 //                   ("grapevine.neta65.org" on the live site — GitHub's SITE_URL —; config/site.yml's site.url
 //                   elsewhere, "neta65.github.io/aagrapevine")
+//   games.copyright "© 2026 grapevine.neta65.org" (round 43: GVGames.copyright) with the BUILD's year in Central time —
+//                   for the no-JavaScript sample sheets only (mark its line data-lastmod="skip": the year moves with the
+//                   clock, not with the page); the browser works out the year whenever it draws a sheet
+//                   (GVGamesUI.copyright)
 // One entry a game:
 //   slug    its address under /games/ (/games/<slug>/, /es/games/<slug>/) and its page file games-<slug>.njk
 //   key     its words' key in src/_i18n/games.json: games.list.<key>.name (the card's name), .text (what it is, one
@@ -17,6 +21,8 @@
 //   kinds   what it is for: "print" (a sheet to print or save as a PDF) and / or "screen" (played on a screen) — the
 //           card's "Print" / "On screen" chips
 //   group   "print" (the hub's "Printable games") or "event" ("At the event")
+//   tab     (optional) the words' key of its tab in the games bar, when its card's name is too long for a tab
+//           (eleventy/filters/committee.js gamesNav; else games.list.<key>.name)
 // A game shows on the hub ONLY when its page template exists, so a game's page file is all it takes to add it (and
 // a game whose page is not there yet is simply not listed — no link to a page that is not built). To add a game:
 // how-to/games.md "Adding a game". Every game page has pageKey "games" (the menu marks Committee › Games; the
@@ -24,6 +30,9 @@
 // (Only the default export here: with a named one, Eleventy would hand the pages the module object instead.)
 import fs from "node:fs";
 import siteData from "./site.js";
+import { gamesCore } from "../../eleventy/game-cores.js";
+import { nowDate } from "../../eleventy/filters/monthly.js";
+import { ymdOf } from "../../eleventy/central-time.js";
 
 const GAMES = [
   { slug: "bingo", key: "bingo", icon: "grid-3x3", kinds: ["print"], group: "print" },
@@ -31,7 +40,7 @@ const GAMES = [
   { slug: "crossword", key: "crossword", icon: "square-pen", kinds: ["print"], group: "print" },
   { slug: "missing-titles", key: "missing_titles", icon: "book-image", kinds: ["print"], group: "print" },
   { slug: "prize-wheel", key: "prize_wheel", icon: "loader-pinwheel", kinds: ["screen", "print"], group: "event" },
-  { slug: "raffle", key: "raffle", icon: "ticket", kinds: ["screen"], group: "event" },
+  { slug: "raffle", key: "raffle", icon: "ticket", kinds: ["screen"], group: "event", tab: "games.subnav.raffle" },
 ];
 
 /** The site's address without https:// and www. ("grapevine.neta65.org"), as eleventy/filters/bingo.js bingoInfo
@@ -46,12 +55,14 @@ export default function () {
     return { ...g, order: i + 1, url: `/games/${g.slug}/`, page, shown: fs.existsSync(new URL(`../pages/games-${g.slug}.njk`, import.meta.url)) };
   });
   const shown = all.filter((g) => g.shown);
+  const site = hostOf(siteData().url);
   return {
     all,
     shown,
     slugs: shown.map((g) => g.slug),
     print: shown.filter((g) => g.group === "print"),
     event: shown.filter((g) => g.group === "event"),
-    site: hostOf(siteData().url),
+    site,
+    copyright: gamesCore().copyright(site, ymdOf(nowDate().getTime()).slice(0, 4)),
   };
 }

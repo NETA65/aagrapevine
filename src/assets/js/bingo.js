@@ -15,6 +15,13 @@
      · the text fitting: every square's words are MEASURED and shrunk until they fit their box (no overflow, no
        clipping: any grid 3×3–10×10, rectangular too, both languages, Letter and A4, 1, 2 or 4 on a sheet) — see
        fitCards;
+     · "How to play" in the visitor's own words (round 43: the rule of every game's instructions — no limit of
+       characters in the box, TWO lines on the sheet): across the whole card, smaller, then cut after a whole word
+       where they take more (fitOwn) — on two lines in the place of ours instead (beside the strip, in the side
+       column) when all of them fit there and the squares come out bigger so, or when a square would print under 6 pt
+       for them; the line under the box says which words are left out (ownNote);
+     · the small print: which card of which game, and "© 2026 grapevine.neta65.org" with the current year (Central
+       time), worked out whenever a card is drawn (copyright);
      · printing: "Print or save as PDF" (and the browser's own Print, on beforeprint) fills #bgo-print with the
        sheets, fits them, puts the paper's size in an @page rule of its own (a <style> added while printing — the
        stylesheets have no unnamed @page; its margin is 0 and each sheet carries the margin as its own padding, so
@@ -37,7 +44,10 @@
    cards print (bingo.info), the card words of BOTH languages (src/_i18n/bingo.json bingo.card.*) and the builder's
    own (bingo.ui.*, the page's language) come from the page; the icons from <template id="bgo-icons"> (copied); the
    QR codes are SVG symbols the build drew (#bgo-qr-en / #bgo-qr-es). Never innerHTML: every word the CSV or the
-   visitor wrote goes in with textContent / x-text.
+   visitor wrote goes in with textContent / x-text. This page loads neither games-core.js nor games-ui.js (the other
+   games' shared code, 23 KB minified for the few small pieces Bingo needs of it): focusShown, copyright, fitOwn,
+   ownNote, showNote and keepRules are games-ui.js's focusShown, copyright, twoLines, introNote, showNote and keepBox,
+   written here; the note's words are the very same (games.ui.intro_fits / intro_cut, in #bingo-data).
 
    FITTING — a square: .bgo-cell (a flex column: its words' box .bgo-txt, then its mark .bgo-mk) and the words
    themselves, .bgo-w, a block inside the box. A size fits when the words are no taller than their box (1px to
@@ -71,11 +81,16 @@
    long typed title or event never pushes the squares' words under 6 pt while a smaller head can keep them there
    (the builder says so under the Event box: headCut) — a pasted link breaks after its "/" and "." instead
    (GVBingo.headPieces, headIn), a word with no place to break breaks anywhere. A small card (2 or 4 on a sheet:
-   under COMPACT_IN) prints the short "How to play" when the typed one is longer than RULES_COMPACT_MAX (the builder
-   says so under its box). The floor's counts are kept for the run (M.keep: the pager and a redraw measure nothing
-   again) until the settings or the fonts change, and what it measured of each square for as long as the fonts, the
-   card's language and the page's look stay the same (M.floor: a change of the title or the event measures again
-   only the squares it changed, and only where what was measured before does not tell already). */
+   under COMPACT_IN) prints the short "How to play" of ours; a typed one is fitted before the rest (fitOwn: its two
+   lines are as wide as the card in every layout), and the grid gets what they leave. They are also laid out where ours
+   go (ownBox: two lines at most in the box beside the strip, or in the side column) and stay there when fewer squares
+   miss the floor so (the smallest cards, a 10×10 on a wide sheet), or — no more of them missing it — when all the words
+   fit on those two lines and the squares come out bigger (OWN_GAIN: a short line of words then costs the grid nothing).
+   The small print takes one line or two on every card of the run alike (footTwo: as its longest, the last card's). The
+   floor's counts are kept for the run (M.keep: the pager and a redraw measure nothing again) until the settings or the
+   fonts change, and what it measured of each square for as long as the fonts, the card's language and the page's look
+   stay the same (M.floor: a change of the title or the event measures again only the squares it changed, and only where
+   what was measured before does not tell already). */
 (function () {
   "use strict";
 
@@ -92,9 +107,12 @@
                           //  (placeCard keeps every square at MIN_PT or more whenever a layout can: only a CSV row
                           //  too long for squares this small whatever the layout gets here)
   var HY_AT = 8;          // pt: at this size and below, words may break (hyphens)
-  var COMPACT_IN = 5.2;   // a card narrower or shorter than this (2 or 4 on a sheet): the short "How to play"
-  var RULES_COMPACT_MAX = 140;   // characters of a typed "How to play" a small card still prints (the default
-                                 //  short ones are about 125)
+  var COMPACT_IN = 5.2;   // a card narrower or shorter than this (2 or 4 on a sheet): the short "How to play" of ours
+  // a typed "How to play" (fitOwn): smaller by OWN_STEP pt down to OWN_MIN × the card's scale (OWN_LEAST at least: the
+  // games' floor for words); at most OWN_LEFT characters of the words left out in the line under its box
+  var OWN_STEP = 0.5, OWN_MIN = 8, OWN_LEAST = 7, OWN_LEFT = 80, OWN_KEEP = 200;
+  var SAY_WAIT = 1500, noteTimer = 0, noteSaid = "";   // (showNote: that line is said when the typing has rested for this long, ms)
+  var OWN_GAIN = 1.005;   // its words go where ours do (all on two lines there) when the squares are this much bigger so
   var HARMONY = 1.35;
   var SIDE_IN = CORE.SIDE || 2.2;   // the side column of a wide card at its narrowest (× the card's scale)
   var SMALL_CELL = CORE.SMALL_CELL || 1.2, DENSE = CORE.DENSE || 7;
@@ -162,6 +180,9 @@
     var d = new Date();
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
+  /** "© 2026 grapevine.neta65.org" (the © and the year kept together): the current year, by Central time, when a card
+   *  is drawn — a page left open over New Year's Eve prints the new one. "" without an address. */
+  function copyright(site) { return site ? "\u00a9\u00a0" + todayCentral().slice(0, 4) + " " + site : ""; }
   // (a date's year never alone on a line under the title: a no-break space before it)
   function yearKept(s) { return s.replace(/ (\d{4})$/, "\u00a0$1"); }
   /** "Tuesday, November 17, 2026" / "Martes, 17 de noviembre de 2026" — the build's fmtDate(…, "long"). */
@@ -296,13 +317,27 @@
     if (mk) d.appendChild(mk);
     return d;
   }
-  /** "Label: value" in the meetings strip (an address in it breaks where a square's does, a time range stays whole:
-   *  breakable, textIn). */
+  /** "Label: value" in the meetings strip: a time range stays whole (textIn), and so does an address while its line
+   *  has room for it (.bgo-ad, as on the other games' strip: "grapevine.neta65" / ".org" was cut with a line to spare)
+   *  — else it breaks where a square's does (breakable). A " ·" after it stays on its line (.bgo-nb with its end): no
+   *  line starts with one. The same text as written. */
   function infoLine(parent, label, value) {
     if (!value) return;
-    var p = el("p", "bgo-li");
+    var p = el("p", "bgo-li"), s = " " + value, at = 0, m;
     p.appendChild(el("b", "", label + ":"));
-    textIn(p, " " + breakable(value));
+    ADDRESS.lastIndex = 0;
+    while ((m = ADDRESS.exec(s))) {
+      textIn(p, s.slice(at, m.index));
+      at = m.index + m[0].length;
+      var dot = s.slice(at, at + 2) === " \u00b7" ? " \u00b7" : "", ad = el("span", "bgo-ad");
+      at += dot.length;
+      var parts = breakable(m[0]).split("\u200b"), end = parts.pop();
+      if (parts.length) ad.appendChild(document.createTextNode(parts.join("\u200b") + "\u200b"));
+      ad.appendChild(el("span", "bgo-nb", end + dot));
+      p.appendChild(ad);
+      ADDRESS.lastIndex = at;             // (breakable looks with the same expression: on from here)
+    }
+    textIn(p, s.slice(at));
     parent.appendChild(p);
   }
   /** The forms of the meeting lines bingo.info has, the last choice first (placeCard tries them from the end):
@@ -343,13 +378,29 @@
     });
     infoLine(it, cw.write_us, [info.email, v.compact ? "" : info.site].filter(Boolean).join(" · "));
   }
+  /** "Card 3 of 10 · Game K7Q2 · ": the small print of card n, before the © (copyright). */
+  function footWords(n, v) {
+    return fmt(v.cw.foot, { n: n, total: v.s.count, code: v.s.code }) + (v.info.site ? " · " : "");
+  }
+  /** Whether the small print of the run takes two lines: the last card's (the longest number), tried on this one — so
+   *  "Card 9 of 10" never has a line of squares' room more than "Card 10 of 10". */
+  function footTwo(a, v) {
+    var f = a.querySelector(".bgo-foot"), m = f.querySelector(".bgo-meta"), t = m.firstChild, was = t.data;
+    t.data = footWords(v.s.count, v);
+    var two = m.offsetTop > f.firstChild.offsetTop;
+    t.data = was;
+    if (two) a.setAttribute("data-foot", "2");
+    return two;
+  }
   /**
    * One card → <article class="bgo-card">. card: GVBingo.card()'s; v: the run's view —
    *   { s (the settings), cw (the card words of the card's language), info, dims ({ w, h, k, side }), layout,
    *     sidePx (the side column's width, measured), form (the strip's meeting lines: long | mid | dated | plain |
    *     short), head ({ title, sub }: their sizes in pt when measured smaller, placeCard), compact (a small card — 2
-   *     or 4 on a sheet: the short "How to play"), typedHead (a title or an event typed), title, ev (the event), date,
-   *     dateShort, sub (the event · the date, as placeCard chose it: subOf), rules (the "How to play" words) }.
+   *     or 4 on a sheet: the short "How to play" of ours), typedHead (a title or an event typed), title, ev (the event),
+   *     date, dateShort, sub (the event · the date, as placeCard chose it: subOf), rules (our "How to play"), own (the
+   *     visitor's instead of ours, GVBingo.rulesLines: "" = none), ownBox (true: they print where ours do), footTwo
+   *     (the small print on two lines: footTwo) }.
    */
   function buildCard(card, v) {
     var s = v.s, L = card.lang, cw = v.cw, info = v.info;
@@ -359,6 +410,10 @@
     a.setAttribute("data-ink", s.color ? "color" : "bw");
     a.setAttribute("data-dense", card.dense ? "1" : "0");
     a.setAttribute("data-compact", v.compact ? "1" : "0");
+    var own = s.showRules ? v.own : "";
+    var across = own && !v.ownBox;
+    a.setAttribute("data-own", across ? "1" : "0");
+    if (v.footTwo) a.setAttribute("data-foot", "2");
     a.style.cssText = "--w:" + v.dims.w + "in;--h:" + v.dims.h + "in;--k:" + v.dims.k + ";--rows:" + card.rows +
       ";--cols:" + card.cols + ";--side:" + (v.sidePx ? v.sidePx + "px" : v.dims.side + "in");
     // the head: the grapes, the title, the event and its date
@@ -388,7 +443,8 @@
       });
       a.appendChild(names);
     }
-    // the grid, then (beside it or under it) how to play and the meetings strip
+    // the grid, then (beside it or under it) how to play and the meetings strip; a typed "How to play" across the
+    // card under the grid (its words: fitOwn)
     var body = el("div", "bgo-body");
     var gb = el("div", "bgo-gridbox");
     var grid = el("div", "bgo-grid");
@@ -396,12 +452,20 @@
     for (var i = 0; i < card.cells.length; i++) grid.appendChild(cellEl(card.cells[i], info));
     gb.appendChild(grid);
     body.appendChild(gb);
-    if (s.showRules || s.showInfo) {
+    if (across) {
+      var ob = el("div", "bgo-rules bgo-own"), op = el("p", "bgo-own-txt");
+      op.appendChild(el("span", "bgo-h", cw.rules_h));
+      op.appendChild(document.createTextNode(" "));
+      op.appendChild(el("span", "bgo-rules-txt", own));
+      ob.appendChild(op);
+      body.appendChild(ob);
+    }
+    if ((s.showRules && !across) || s.showInfo) {
       var side = el("div", "bgo-side");
-      if (s.showRules) {
-        var r = el("div", "bgo-rules");
+      if (s.showRules && !across) {
+        var r = el("div", "bgo-rules" + (own ? " bgo-own-box" : ""));
         r.appendChild(el("p", "bgo-h", cw.rules_h));
-        r.appendChild(el("p", "bgo-rules-txt", v.rules));
+        r.appendChild(el("p", "bgo-rules-txt", own || v.rules));
         side.appendChild(r);
       }
       if (s.showInfo) {
@@ -429,9 +493,64 @@
     a.appendChild(body);
     var foot = el("footer", "bgo-foot");
     foot.appendChild(el("p", "bgo-anon", cw.anon));
-    foot.appendChild(el("p", "bgo-meta", fmt(cw.foot, { n: card.index + 1, total: s.count, code: card.code }) + (info.site ? " · " + info.site : "")));
+    var meta = el("p", "bgo-meta", footWords(card.index + 1, v));
+    if (info.site) meta.appendChild(el("span", "bgo-nb", copyright(info.site)));
+    foot.appendChild(meta);
     a.appendChild(foot);
     return a;
+  }
+
+  // what fitOwn measured: one answer for the words, the card's width and size, as long as the fonts stay
+  var ownKept = {}, ownN = 0;
+  function ownForget() { ownKept = {}; ownN = 0; }
+  /** The lines a block's words take as laid out. */
+  function linesOf(e) {
+    var lh = parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.3;
+    return Math.round(e.clientHeight / lh);
+  }
+  /** A card's typed "How to play" (laid out) on at most TWO lines — across the card with its heading (.bgo-own-txt), or
+   *  where ours go (.bgo-own-box) —: at the stylesheet's size, else smaller by half points (never under OWN_MIN × the
+   *  card's scale, nor OWN_LEAST), else cut after the last whole word that fits with "…" (games-ui.js twoLines' rule) →
+   *  { show (what prints), cut (what is left out, "" when it all fits) } — null: none typed, or not laid out. Every card
+   *  of a run has the same width: measured once. */
+  function fitOwn(a, words, k) {
+    var w = a.querySelector(".bgo-own-txt > .bgo-rules-txt, .bgo-own-box > .bgo-rules-txt"), e = w && w.closest(".bgo-own-txt") || w;
+    if (!w || !words || !e.clientWidth) return null;
+    e.style.fontSize = "";
+    w.textContent = words;
+    var base = Math.round(parseFloat(getComputedStyle(e).fontSize) * 75) / 100, min = Math.max(OWN_LEAST, OWN_MIN * k);
+    var key = [e.className, e.clientWidth, base, r3(k), a.lang, pageLook(), words].join("\u0001"), got = ownKept[key];
+    if (!got) {
+      var fits = function () { return linesOf(e) <= 2 && e.scrollWidth <= e.clientWidth + 1; };
+      var pt = base, show = words, cut = "";
+      while (!fits() && pt - OWN_STEP >= min - 1e-9) {
+        pt -= OWN_STEP;
+        e.style.fontSize = pt + "pt";
+      }
+      if (!fits()) {
+        // the most whole words that fit with "…" after them (a first word too long on its own: the most of its letters)
+        var bits = words.match(/\S+\s*/g) || [words];
+        var tail = function (n) { return bits.slice(0, n).join("").replace(/[\s,;:.\u2013\u2014-]+$/, "") + "\u2026"; };
+        var most = function () {
+          var lo = 0, hi = bits.length - 1;
+          while (lo < hi) {
+            var mid = Math.ceil((lo + hi) / 2);
+            w.textContent = tail(mid);
+            if (fits()) lo = mid; else hi = mid - 1;
+          }
+          return lo;
+        };
+        var n = most();
+        if (!n) { bits = words.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || [words]; n = Math.max(1, most()); }
+        show = tail(n);
+        cut = bits.slice(n).join("").replace(/\s+/g, " ").trim();
+      }
+      if (++ownN > OWN_KEEP) ownForget();
+      got = ownKept[key] = { size: pt < base ? pt + "pt" : "", res: { show: show, cut: cut } };
+    }
+    e.style.fontSize = got.size;
+    w.textContent = got.res.show;
+    return got.res;
   }
 
   /** The dashed cut lines between the n cards of a sheet (inside its margin, --m): only between two cards — a part-full
@@ -941,6 +1060,9 @@
         head: null,
         dense: false,
         cellIn: 0,
+        own: null,        // the typed "How to play" on the card (fitOwn: { show, cut })
+        ownBox: false,    // … in the place of ours (LAYOUT)
+        footTwo: false,   // the run's small print on two lines (footTwo)
 
         /* ================= start-up ================= */
         init: function () {
@@ -1012,8 +1134,8 @@
           }
           // the fonts: measured again once they are in (until then the fallback's sizes; the floor's counts too)
           try {
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { T.fonts++; self.draw(); });
-            if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { T.fonts++; self.queueDraw(); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { T.fonts++; ownForget(); self.draw(); });
+            if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { T.fonts++; ownForget(); self.queueDraw(); });
           } catch (e) { /* no font loading API: the first drawing stays */ }
         },
 
@@ -1073,9 +1195,33 @@
           var cw = this.cw(), sq = this.s.rows === this.s.cols;
           return fmt(compact ? (sq ? cw.rules_square_short : cw.rules_rect_short) : (sq ? cw.rules_square : cw.rules_rect), { n: this.s.rows });
         },
-        /** A typed "How to play" too long for these small cards: they print the short one (the help line says so). */
-        rulesCut: function () {
-          return String(this.s.rules || "").trim().length > RULES_COMPACT_MAX && this.compactNow();
+        /** The line under the "How to play" box (games-ui.js introNote's): two lines on the card and it all fits, or
+         *  the words left out — as the card in the preview has it; "" when nothing is typed (or nothing is drawn). */
+        ownNote: function () {
+          var res = this.own, N = (D && D.intro) || {};
+          if (!res || !G || !G.rulesLines(this.s.rules)) return "";
+          var cut = res.cut;
+          if (!cut) return String(N.fits || "");
+          if (cut.length > OWN_LEFT) cut = cut.slice(0, OWN_LEFT).replace(/[\uD800-\uDBFF]$/, "").replace(/\s+\S*$/, "").replace(/[\s,;:.\u2013\u2014-]+$/, "") + "\u2026";
+          return fmt(N.cut, { words: cut });
+        },
+        /** The line shows those words, and a screen reader hears them SAY_WAIT after the last key: the words left out change
+         *  as one types (games-ui.js showNote). */
+        showNote: function (el, text) {
+          var msg = text ? String(text) : "";
+          if (!el) return;
+          if (el.textContent !== msg) el.textContent = msg;
+          clearTimeout(noteTimer);
+          if (!msg) noteSaid = "";
+          if (msg === noteSaid) return;
+          noteTimer = setTimeout(function () { noteSaid = msg; if (window.GV && window.GV.announce) window.GV.announce(msg); }, SAY_WAIT);
+        },
+        ownCut: function () { return !!(this.own && this.own.cut && this.ownNote()); },
+        /** The box shows the settings' words — unless what it holds already IS them as the settings keep them: the
+         *  visitor's own typing is never changed under them (games-ui.js keepBox). */
+        keepRules: function (box) {
+          var v = String(this.s.rules || "");
+          if (!G || G.normalize({ rules: box.value }).rules !== v) box.value = v;
         },
         /** The preview's squares leave little room to write (the help line under the grid says what to choose). */
         smallSquares: function () { return this.cellIn > 0 && this.cellIn < SMALL_WRITE; },
@@ -1246,25 +1392,24 @@
           var k = G.cardPlan(this.s, { w: w, h: h }).scale;
           return { sheet: sh, w: w, h: h, k: k, side: r3(SIDE_IN * k), sw: sw, sh: shh };
         },
-        /** A small card (2 or 4 on a sheet): the short "How to play" (and its own floor for the strips' size). */
+        /** A small card (2 or 4 on a sheet): the short "How to play" of ours (and its own floor for the strips' size). */
         compactNow: function () {
           if (!G || !this.s.rows) return false;
           var d = this.dims();
           return d.w < COMPACT_IN || d.h < COMPACT_IN;
         },
         /** The run's view for buildCard (its header says what is in it): with the strip's shortest lines and the head as
-         *  typed — or as `lay` says (placeCard's: { layout, side, form, head, sub }). */
+         *  typed — or as `lay` says (placeCard's: { layout, side, form, head, sub }, and ownBox, footTwo). */
         view: function (dims, lay) {
           var s = this.s, cw = this.cw(), info = D.info || {};
           var title = String(s.title || "").replace(/\s+/g, " ").trim();
           var ev = String(s.event || "").replace(/\s+/g, " ").trim();
           var compact = dims.w < COMPACT_IN || dims.h < COMPACT_IN;
-          var typed = String(s.rules || "").trim();
           var v = {
             s: s, cw: cw, info: info, dims: dims, layout: "stack", sidePx: 0, form: stripForms(info)[0] || "", head: null,
             compact: compact, typedHead: !!(title || ev), title: title || cw.title, ev: ev,
             date: longDate(s.date, s.lang), dateShort: shortDate(s.date, s.lang),
-            rules: typed && !(compact && typed.length > RULES_COMPACT_MAX) ? s.rules : this.defaultRules(compact),
+            rules: this.defaultRules(compact), own: G.rulesLines(s.rules), ownBox: false, footTwo: false,
           };
           v.sub = subOf(v, "long");
           if (lay) {
@@ -1273,6 +1418,8 @@
             v.form = lay.form;
             v.head = lay.head;
             v.sub = lay.sub;
+            v.ownBox = !!lay.ownBox;
+            v.footTwo = !!lay.footTwo;
           }
           return v;
         },
@@ -1304,7 +1451,7 @@
           if (!this.ready || !stage) return;
           var p = this.P();
           // (no card: nothing measured — no help line about its squares or its head)
-          if (!p.ok) { stage.textContent = ""; stage.style.height = ""; this.cellIn = 0; this.headStep = 0; return; }
+          if (!p.ok) { stage.textContent = ""; stage.style.height = ""; this.cellIn = 0; this.headStep = 0; this.own = null; return; }
           // not laid out (the page printing, the preview hidden): nothing to measure — drawn when it shows again
           T.hidden = !stage.offsetWidth;
           if (T.hidden) return;
@@ -1319,6 +1466,8 @@
             paper.appendChild(a);
             stage.textContent = "";
             stage.appendChild(paper);
+            this.own = fitOwn(a, v.own, dims.k);
+            v.footTwo = footTwo(a, v);
             // (what the floor measured of each square, kept while the fonts, the card's language and the page's look
             // stay the same — FLOOR_KEEP squares at most —, and its counts for the run, kept until the settings change
             // too: LAYOUT)
@@ -1332,15 +1481,36 @@
             var key = this.rev + ":" + look;
             if (M.keepKey !== key) { M.keepKey = key; M.keep = {}; }
             var keep = M.keep, store = M.floor;
-            var lay = placeCard(a, card, dims, v, function (c, dense, px, bar) {
+            var missesOf = function (c, dense, px, bar) {
               return floorMisses(c, self.runCells(dense), info, dense, px, keep, bar, store);
-            });
+            };
+            var lay = placeCard(a, card, dims, v, missesOf);
+            // (a typed "How to play": where ours goes instead of across the card, when fewer squares miss the floor so —
+            // or when it is whole on two lines there too, and the squares are bigger)
+            var missed = this.own && missesOf(a, lay.dense, lay.px, 0) ? missesOf(a, lay.dense, lay.px) : 0;
+            if (this.own && (missed || !this.own.cut)) {
+              var bv = this.view(dims, { ownBox: true, form: v.form, sub: v.sub, footTwo: v.footTwo }), box = buildCard(card, bv);
+              paper.replaceChild(box, a);
+              var bl = placeCard(box, card, dims, bv, missesOf);
+              var there = fitOwn(box, v.own, dims.k), bigger = bl.px > lay.px * OWN_GAIN && !there.cut;
+              var bm = bl.fits && (missed || bigger) ? missesOf(box, bl.dense, bl.px, missed) : 1 / 0;
+              if (bm < missed || (bigger && bm === missed)) {
+                this.own = there;
+                a = box;
+                lay = bl;
+                lay.ownBox = true;
+              } else {
+                paper.replaceChild(a, box);
+              }
+            }
+            lay.footTwo = v.footTwo;
             // the short words when the squares, as drawn, are small (denseAt)
             if (lay.dense !== card.dense) {
               card = G.card(D.items, this.s, this.idx, words, { dense: lay.dense });
               var b = buildCard(card, this.view(dims, lay));
               paper.replaceChild(b, a);
               a = b;
+              fitOwn(a, v.own, dims.k);
             }
             this.layout = lay.layout;
             this.sidePx = lay.side;
@@ -1348,6 +1518,8 @@
             this.headStep = lay.step;
             this.sub = lay.sub;
             this.head = lay.head;
+            this.ownBox = !!lay.ownBox;
+            this.footTwo = lay.footTwo;
             this.dense = lay.dense;
             this.cellIn = lay.cellIn;
             fitCards([a]);
@@ -1456,7 +1628,7 @@
           var cards = G.cards(D.items, this.s, coreWords(this.cw()), { dense: this.dense });
           if (!cards || cards.error || !cards.length) return null;
           var dims = this.dims();
-          var v = this.view(dims, { layout: this.layout, side: this.sidePx, form: this.form, head: this.head, sub: this.sub });
+          var v = this.view(dims, { layout: this.layout, side: this.sidePx, form: this.form, head: this.head, sub: this.sub, ownBox: this.ownBox, footTwo: this.footTwo });
           root.textContent = "";
           root.classList.add("is-measuring");
           T.job = { root: root, cards: cards, dims: dims, v: v, at: 0, rev: this.rev, els: [] };
@@ -1479,6 +1651,7 @@
             cutLines(sheet, dims, k);
             job.root.appendChild(sheet);
           }
+          made.forEach(function (a) { fitOwn(a, job.v.own, dims.k); });
           fitCards(made);
           job.els = job.els.concat(made);
           job.at = end;

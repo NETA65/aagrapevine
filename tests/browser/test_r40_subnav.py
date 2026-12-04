@@ -9,7 +9,8 @@ committee.js: the bar's script (the current tab brought to the bar's middle, the
 
   * Present      — the built pages (the site this module serves): the seven pages in both languages each have the
                    bar's seven tabs in that order, the Games tab among them (to the hub of the page's language), and
-                   exactly one current tab, the page's own (Games on /games/ and /es/games/); Bingo's page has none.
+                   exactly one current tab, the page's own (Games on /games/ and /es/games/). (A game's own page has the
+                   bar with the games' row under it since round 43: tests/browser/test_r43_games.py Bars.)
   * Fits         — /games/ and /es/games/ at 320, 390, 768, 1024 and 1280px, at 100 % and 150 % text: the page never
                    scrolls sideways, the bar stays inside the window, the Games tab is in view at load — clear of the
                    faded edges —, the fade classes say what the bar shows (it overflows, it is at its start / end),
@@ -40,8 +41,8 @@ def pre(lang: str) -> str:
     return "es/" if lang == "es" else ""
 
 
-# The bar at load: its box, the current tab's, the clear middle between the fades (2.5rem each, none at an end:
-# committee.css .cm-subnav-scroll.is-overflow), and the classes app.js set.
+# The bar at load: its box, the current tab's, the clear middle between the fades (2.5rem each at most — a tenth of the bar
+# on a phone since round 43 —, none at an end: committee.css .cm-subnav-scroll.is-overflow), and the classes app.js set.
 BAR = r"""async () => {
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   const row = document.querySelector('.cm-subnav-scroll'), cur = row && row.querySelector('.is-current');
@@ -79,9 +80,6 @@ class Present(unittest.TestCase):
                     self.assertEqual(current, [h for h, on, aria in tabs if on and aria], "is-current and aria-current together")
                     self.assertEqual(len(current), 1)
                     self.assertTrue(current[0].endswith(f"/{pre(lang)}{key}/"), current)
-            with self.subTest(lang=lang, page="games/bingo"):
-                bingo = (site / pre(lang) / "games" / "bingo" / "index.html").read_text(encoding="utf-8")
-                self.assertNotIn("cm-subnav", bingo, "a game's own page has no bar")
 
 
 class Fits(unittest.TestCase):

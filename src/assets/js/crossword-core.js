@@ -26,9 +26,11 @@
      bank (Custom: the word bank) · lengths (Custom: "(8)" or "(4,2,3)" after each clue) · first (Custom: the first
      letter of every answer printed in its square) · reveal (Custom: that many more letters printed, 0–20, at random)
      · mine ("Your own clues": the typed lines, ≤ LIMITS.mine characters) · only (only my clues) · title ("" = the
-     sheet words' title; ≤ 60) · name (a Name line) · sheets (1–100) · same (every sheet sheet 1) · code (the game
-     code: GVGames.cleanCode — "" until the page draws one) · key (end | none: answer key pages after the puzzles) ·
-     paper (letter | a4) · orient (portrait | landscape) · large (Large print: fewer words, bigger squares and clues).
+     sheet words' title; ≤ 60) · intro (the instructions as typed, GVGames.introText — the sheet prints TWO lines of
+     them at most: GVGamesUI.twoLines; "" = the sheet words' own) · name (a Name line) · info (the Meetings & contact
+     strip, on at first) · sheets (1–100) · same (every sheet sheet 1) · code (the game code: GVGames.cleanCode — ""
+     until the page draws one) · key (end | none: answer key pages after the puzzles) · paper (letter | a4) · orient
+     (portrait | landscape) · large (Large print: fewer words, bigger squares and clues).
    rules(s) → what the level means: { count, min, levels, bank, lengths, first, reveal, large } — the preset's (Easy 10
    words, at least 8, level 1, word bank, lengths · Medium 15, at least 12, levels 1–2, lengths · Hard 22, at least 16,
    every level, nothing more), Custom's from the settings; Large print takes fewer words: LARGE_COUNT (Easy 6,
@@ -87,14 +89,30 @@
    fit(puzzle, s, words, squeeze) → { mode ("below": the clues under the grid, in 2 or 3 columns | "beside": the clues
    right of it, in 1 or 2), cols, cell (inches), cluePt, numPt, letterPt, titlePt, subPt, box (GVGames.sheetBox), body
    (the room under the head, inches), room (what the parts are fitted into: the body less SLACK and the squeeze),
-   heights: { head, name, foot, grid, bank, clues, left (the grid and its bank) }, ok } — every candidate (mode ×
-   columns × clue size from the top down in 0.5 pt steps) with the biggest squares it leaves room for; the best by
-   squares and clue size against their good sizes; never a clue under the floor (MIN_PT, LARGE.pt.min in Large
-   print) nor a square under the smallest (CELL.min). The heights are estimates made the way areas/crossword.css draws
-   the sheet (Inter's letter widths at its boldest, a little wider: the guess stays on the safe side — the page then
-   measures and only ever makes things smaller, crossword.js settle). ok false: it cannot fit; sheet() then tries a
-   tighter grid (TIGHTER), then takes words off (cut: one, two, three fewer — CUT_WALK —, else the most that fit)
-   and lays the grid out again, down to POOL_MIN words.
+   strip (Meetings & contact, below: { place, box, v, h } or null), heights: { head, name, foot, strip (what one across
+   the page takes), grid, bank, clues, left (the grid and its bank) }, ok } — every candidate (mode × columns × the
+   strip's place and size × clue size in 0.5 pt steps) with the biggest squares it leaves room for; the best by
+   squares and clue size against their good sizes (over those a little still counts: OVER); never a clue under the
+   floor (MIN_PT, LARGE.pt.min in Large print) nor a square under the smallest (CELL.min). The heights are estimates
+   made the way areas/crossword.css draws the sheet (Inter's letter widths, a little wider: the guess stays on the safe
+   side; the clues' columns balanced as a browser balances them: columnsHeight — the page then measures and only ever
+   makes things smaller, crossword.js settle). ok false: it cannot fit; sheet() then tries a tighter grid (TIGHTER), then takes words off (cut: one, two,
+   three fewer — CUT_WALK —, else the most that fit) and lays the grid out again, down to POOL_MIN words.
+   MEETINGS & CONTACT (s.info) — the strip of every game's sheet (GVGames.infoBox: a fixed box for its width; the words:
+   GVGamesUI.contactStrip), once on each puzzle, never on a key. Its place is the one that leaves the squares and the
+   clues biggest (plan.strip.place; areas/crossword.css draws each):
+     full     across the page, over the small print — the one taken when no other place is better by more than STRIP
+     corner   where the grid's place has no squares: beside a grid narrower than the page, with the empty squares of its
+              corner on that side (v: top | bottom, h: left | right) — the newspaper's way, and mostly it costs nothing
+              at all; not on a sheet made again with less room (squeeze: smaller squares could come under it)
+     left     under the grid and its bank, beside the clues
+     right    under the clues, beside the grid
+     flow     after the last clue, at the end of the clues' last column
+   each in the normal box or, when that is worth it, the compact one (box.compact); from STRIP.min wide (Large print
+   minLarge). Words are taken off for it only when a sheet is full with it everywhere (Custom with many words, many long
+   clues of your own: the builder's note then offers to switch it off) — the ready-made difficulties never lose one.
+   introOf(s, words, bank) → a puzzle's line under its title: the typed instructions (two lines planned at most), else
+   the sheet words' intro (with a word bank: intro_bank).
    sheets(items, s, words) → { list (s.sheets puzzles), keys (the answer keys: one a distinct puzzle, [] when key is
    "none"), pages } — pages = the puzzles + the keys, what goes on paper.
 
@@ -113,7 +131,7 @@
   "use strict";
 
   var G = root.GVGames;
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var LANGS = ["en", "es"];
   var LEVELS = ["easy", "medium", "hard", "custom"];
   // the themes in the builder's order (the CSV's `theme`); a new one the CSV adds works here as it is (its name:
@@ -160,9 +178,9 @@
   var TITLE_PT = 20, SUB_PT = 10, TITLE_PT_LARGE = 24, SUB_PT_LARGE = 12, TITLE_LH = 1.1, SUB_LH = 1.3;
   // a square's number and its answer letter: a share of the square (pt), between the floor and a top size
   var NUM_SHARE = 0.26, NUM_MAX = 10, NUM_MIN_LARGE = 9, LETTER_SHARE = 0.56;
-  // the page's parts (inches; areas/games.css and areas/crossword.css): the margin, the logo, the head's line, the
+  // the page's parts (inches; areas/games.css and areas/crossword.css): the margin (every game's), the logo, the head's line, the
   // Name line, the body's top, the footer's line, the gap after the grid, the column gap, the clues' line height
-  var MARGIN = 0.5, LOGO = 0.44, HEAD_PAD = 0.07 + 2.25 / 72, NAME_H = 0.1 + 0.26, BODY_TOP = 0.12;
+  var MARGIN = G.MARGIN, GRID_MARGIN = 0.5, LOGO = 0.44, HEAD_PAD = 0.07 + 2.25 / 72, NAME_H = 0.1 + 0.26, BODY_TOP = 0.12;
   var FOOT_PT = 7.5, FOOT_TOP = 0.1 + 0.04 + 0.5 / 72, FOOT_GAP = 1 / 72, GAP = 0.18, COL_GAP = 0.25, LH = 1.25, ITEM_GAP = 2.5 / 72;
   // the word bank's box: its padding and border (both sides), and the dot after each word with its margins (ems)
   var BANK_PAD = 0.16 + 1.5 / 72, BANK_DOT = 0.42 + 0.32;
@@ -171,6 +189,23 @@
   // and a sheet that still sticks out at the smallest sizes on some device is made again with SQUEEZE less room
   // (sheet's opts.squeeze: crossword.js)
   var SLACK = 0.04, SQUEEZE = 0.15;
+  // a clue's words (weight 400) beside the table's (600): this much of their width — measured in Chrome over all the
+  // committee's clues: the estimate stays 1.4 to 5 % wider than they are drawn
+  var CLUE_EM = 0.96;
+  // a clue column beside the grid: at least this wide (inches), its clues' lines at least this many ems (a few words)
+  var COL_MIN = 1.1, COL_EMS = 8.5;
+  // what a square or a clue is bigger than its good size counts for, in the fit's score: this share of what it counts up
+  // to there — too little to take half a point from clues under their good size, enough that a strip's place is not
+  // paid with it (Easy, whose sizes are over the good ones, lost a fifth of them to a strip across the page while there
+  // was room for it under the clues)
+  var OVER = 0.2;
+  // the fit's search: the steps of its squares (inches; each is then found between two of them: finer)
+  var CELL_STEP = 0.005;
+  // the Meetings & contact strip: its least width (inches; Large print's: it says the meeting place in both languages
+  // from there on); what a place other than across the page, a narrow box (the QR code under the words) and the compact
+  // one (shorter words, in Spanish mostly) must win to be taken, in the fit's score (where half a point of the clues is
+  // 0.05). In a corner of the grid's place: the room between it and the squares, and its width at most (inches)
+  var STRIP = { min: 1.7, minLarge: 1.85, other: 0.01, narrow: 0.02, compact: 0.12 }, CORNER = { gap: 0.1, max: 4 };
 
   /* The words a sheet itself prints, in both languages (a sheet's language is chosen apart from the page's). The
      page passes its own — src/_i18n/crossword.json crossword.sheet.* and games.json games.sheet.* — to sheet() /
@@ -182,7 +217,7 @@
       intro_bank: "Write the answer to each clue in the squares, one letter a square. Every answer is in the word bank.",
       across: "Across", down: "Down", bank: "Word bank", name: "Name",
       puzzle_of: "Puzzle {n} of {total} · Code {code}", answers_for: "Answers · Puzzle {n} · Code {code}",
-      answer_key: "Answer key", more: "Find more at aagrapevine.org and aalavina.org", site: "",
+      answer_key: "Answer key", copy: "",
     },
     es: {
       title: "Crucigrama de La Viña y Grapevine",
@@ -190,13 +225,13 @@
       intro_bank: "Escribe la respuesta de cada pista en las casillas, una letra por casilla. Todas las respuestas están en el banco de palabras.",
       across: "Horizontales", down: "Verticales", bank: "Banco de palabras", name: "Nombre",
       puzzle_of: "Juego {n} de {total} · Código {code}", answers_for: "Respuestas · Juego {n} · Código {code}",
-      answer_key: "Respuestas", more: "Encuentra más en aalavina.org y aagrapevine.org", site: "",
+      answer_key: "Respuestas", copy: "",
     },
   };
 
   var DEF = {
     lang: "en", level: "easy", off: [], count: 12, levels: [1, 2], bank: false, lengths: true, first: false, reveal: 0,
-    mine: "", only: false, title: "", name: true, sheets: 1, same: false, code: "", key: "end", paper: "letter",
+    mine: "", only: false, title: "", intro: "", name: true, info: true, sheets: 1, same: false, code: "", key: "end", paper: "letter",
     orient: "portrait", large: false,
   };
   var KEYS = Object.keys(DEF);
@@ -248,7 +283,10 @@
     s.mine = has(r, "mine") && typeof r.mine === "string" ? G.text(r.mine, LIMITS.mine, true) : b.mine;
     s.only = G.bool(r.only, b.only);
     s.title = has(r, "title") && typeof r.title === "string" ? G.text(r.title, LIMITS.title) : b.title;
+    // (a link's value with a "," as it is comes decoded as a list)
+    s.intro = has(r, "intro") ? G.introText(Array.isArray(r.intro) ? r.intro.join(",") : r.intro) : b.intro;
     s.name = G.bool(r.name, b.name);
+    s.info = G.bool(r.info, b.info);
     s.sheets = G.int(r.sheets, LIMITS.sheets[0], LIMITS.sheets[1], b.sheets);
     s.same = G.bool(r.same, b.same);
     s.code = has(r, "code") ? (G.cleanCode(str(r.code)) || b.code) : b.code;
@@ -790,23 +828,38 @@
   function clueText(e, lengths) { return e.clue + (lengths && e.enumeration ? " (" + e.enumeration + ")" : ""); }
   // the number's column before a clue: 1.6 em and a 4 pt gap (areas/crossword.css .xw-clue > b)
   function numCol(pt) { return (1.6 * pt + 4) / 72; }
-  /** The clue lists' height in a box of `cols` columns of colW inches at pt (one block: Across then Down, flowing);
-   *  ems: { across, down } — each clue's words as their widths (emsOf of clueText). */
-  function cluesHeight(ems, pt, colW, cols) {
-    var lh = pt * LH / 72, head = (pt + 1) * LH / 72 + 3 / 72, between = 6 / 72;
-    var textW = colW - numCol(pt), total = 0, tallest = 0;
-    if (textW <= 0.3) return Infinity;
-    [ems.across, ems.down].forEach(function (list, li) {
-      if (!list.length) return;
-      total += head + (li && ems.across.length ? between : 0);
-      list.forEach(function (e) {
-        var h = linesOfEms(e, pt, textW) * lh + ITEM_GAP;
-        total += h;
-        if (h > tallest) tallest = h;
+  /** The clue lists as blocks a column break never parts (inches), in a column colW wide at pt: each clue — the first of
+   *  a list with its heading —, its gap above it; null when the column is too narrow. ems: { across, down } — each clue's
+   *  words as their widths (emsOf of clueText). */
+  function clueBlocks(ems, pt, colW) {
+    var lh = pt * LH / 72, head = (pt + 1) * LH / 72 + 3 / 72, between = 6 / 72, out = [];
+    var textW = colW - numCol(pt);
+    if (textW <= 0.3) return null;
+    [ems.across, ems.down].forEach(function (list) {
+      list.forEach(function (e, i) {
+        out.push(linesOfEms(e, pt, textW) * lh + (i ? ITEM_GAP : head + (out.length ? between : 0)));
       });
     });
-    // (the columns never break inside a clue: one more clue's height a column, and a heading's, to be safe)
-    return cols > 1 ? total / cols + tallest + head : total;
+    return out;
+  }
+  /** The least height of `cols` columns that hold these blocks in their order (a browser balances its columns so). */
+  function columnsHeight(blocks, cols) {
+    var total = 0, h = 0, i;
+    for (i = 0; i < blocks.length; i++) { total += blocks[i]; if (blocks[i] > h) h = blocks[i]; }
+    if (cols < 2) return total;
+    h = Math.max(h, total / cols);
+    for (;;) {
+      // filled to h: the columns it takes, and the least a column is short of for the block after it
+      var n = 1, x = 0, next = Infinity;
+      for (i = 0; i < blocks.length; i++) {
+        if (x + blocks[i] <= h + 1e-9) { x += blocks[i]; continue; }
+        next = Math.min(next, x + blocks[i]);
+        n++;
+        x = blocks[i];
+      }
+      if (n <= cols) return h;
+      h = next;
+    }
   }
   /** The word bank's height in a box w inches wide at pt: its heading, then the words, each but the last with its
    *  " · " after it (areas/crossword.css .xw-bw::after: the dot and its margins, BANK_DOT ems; a word and its dot never
@@ -823,13 +876,21 @@
     });
     return (pt + 1) * LH / 72 + 3 / 72 + lines * pt * 1.4 / 72 + BANK_PAD;
   }
+  /** A puzzle's line under its title: the visitor's own instructions (GVGames.introLines), else the sheet words' (with a
+   *  word bank, the longer one). The page prints two lines of it at most (GVGamesUI.twoLines). */
+  function introOf(s, words, bank) {
+    var W = wordsFor(s && s.lang, words);
+    return G.introLines(s && s.intro) || (bank ? W.intro_bank : W.intro);
+  }
   /** The head's height: the logo beside the title (its lines at its size: line height TITLE_LH, as
-   *  areas/crossword.css sets it on .xw-title) and the line under it (SUB_LH), then its rule. */
+   *  areas/crossword.css sets it on .xw-title) and the line under it (SUB_LH; two lines at most, a typed line break
+   *  kept), then its rule. */
   function headHeight(title, sub, w, large) {
     var tp = large ? TITLE_PT_LARGE : TITLE_PT, sp = large ? SUB_PT_LARGE : SUB_PT;
     var tw = w - LOGO - 0.12;
     var th = Math.ceil(linesOf(title, tp, tw / DISPLAY)) * tp * TITLE_LH / 72;
-    var sh = sub ? linesOf(sub, sp, tw) * sp * SUB_LH / 72 + 2 / 72 : 0;
+    var sl = sub.indexOf("\n") >= 0 ? 2 : Math.min(2, linesOf(sub, sp, tw));
+    var sh = sub ? sl * sp * SUB_LH / 72 + 2 / 72 : 0;
     return Math.max(LOGO, th + sh) + HEAD_PAD;
   }
   // the small print: its rule's top margin, padding and hairline, then its lines (the two parts wrap as one text,
@@ -839,84 +900,199 @@
     return FOOT_TOP + lines * FOOT_PT * 1.25 / 72 + (lines - 1) * FOOT_GAP;
   }
   function sizesFor(large) { return large ? LARGE : { cell: CELL, pt: PT }; }
+  /** The grid's empty corner, in squares: for each count c of columns from the left (or the right: h), how many whole
+   *  rows from the top (or the bottom: v) have their c outer squares empty → [rows (c = 0: all of them), n1 … ncols]. */
+  function cornerRows(p, v, h) {
+    var free = [], out = [p.rows], r, c;
+    for (r = 0; r < p.rows; r++) free.push(p.cols);
+    p.cells.forEach(function (x) { free[x.r] = Math.min(free[x.r], h === "left" ? x.c : p.cols - 1 - x.c); });
+    if (v === "bottom") free.reverse();
+    for (c = 1; c <= p.cols; c++) {
+      for (r = 0; r < p.rows && free[r] >= c;) r++;
+      out.push(r);
+    }
+    return out;
+  }
   /** The one-page fit of a numbered puzzle on these settings' paper (see the top); squeeze (0 …): that many times
    *  SQUEEZE inches less room (a sheet made again: crossword.js). */
   function fit(p, s, words, squeeze) {
     var n = normalize(s), R = rules(n), W = wordsFor(n.lang, words), Z = sizesFor(n.large);
     var box = G.sheetBox(n.paper, n.orient, MARGIN);
-    var aw = box.area.w, ah = box.area.h;
+    var aw = box.area.w, ah = box.area.h, sq = clamp(Math.floor(G.num(squeeze)) || 0, 0, 4);
     var title = trim(n.title) || W.title;
-    var sub = R.bank && p.bank.length ? W.intro_bank : W.intro;
-    var head = headHeight(title, sub, aw, n.large);
+    var head = headHeight(title, introOf(n, words, p.bank.length), aw, n.large);
     var name = n.name ? NAME_H : 0;
-    var foot = footHeight(G.fmt(W.puzzle_of, { n: 100, total: 100, code: "WWWWWW" }) + "  " + W.site + "  " + W.more, aw);
+    var foot = footHeight(G.fmt(W.puzzle_of, { n: 100, total: 100, code: "WWWWWW" }) + "  " + W.copy, aw);
     var real = ah - head - name - foot - BODY_TOP;
     // (the room the parts are fitted into: SLACK, and the squeeze, less than the body)
-    var body = real - SLACK - clamp(Math.floor(G.num(squeeze)) || 0, 0, 4) * SQUEEZE;
-    var ems = { across: p.across.map(function (e) { return emsOf(clueText(e, R.lengths)); }),
-                down: p.down.map(function (e) { return emsOf(clueText(e, R.lengths)); }) };
+    var body = real - SLACK - sq * SQUEEZE;
+    var clueEms = function (e) { return emsOf(clueText(e, R.lengths)).map(function (x) { return x * CLUE_EM; }); };
+    var ems = { across: p.across.map(clueEms), down: p.down.map(clueEms) };
     var bankEms = p.bank.map(function (b) { return wordEm(b); });
-    var best = null;
+    var sizes = n.info ? [false, true] : [], best = null;
+    // what the parts and the strip take is worked out once for a size and a width (the search asks for it again and again)
+    var blockMemo = {}, infoMemo = {}, corners = null;
+    var blocksAt = function (pt, w) {
+      var k = pt + ":" + Math.round(w * 1e4);
+      if (!has(blockMemo, k)) blockMemo[k] = clueBlocks(ems, pt, w);
+      return blockMemo[k];
+    };
+    var infoAt = function (w, compact) {
+      var k = Math.floor(w * 1000 + 1e-6);
+      if (w < (n.large ? STRIP.minLarge : STRIP.min)) return null;
+      var mk = k + ":" + compact;                 // (a number + true would be the next width's key)
+      if (!has(infoMemo, mk)) infoMemo[mk] = G.infoBox(k / 1000, { large: n.large, compact: compact, lang: n.lang });
+      return infoMemo[mk];
+    };
+    // how good the sizes are (squares and clues against their good sizes: OVER), and whether they could beat the best so far
+    var part = function (v, good) { return (Math.min(v, good) + OVER * Math.max(0, v - good)) / good; };
+    var value = function (cell, pt) { return part(cell, Z.cell.good) + part(pt, Z.pt.good) + cell / 100; };
+    var hope = function (cell, pt) { return !best || value(cell, pt) > best.score + 1e-9; };
     var consider = function (c) {
-      c.score = Math.min(c.cell, Z.cell.good) / Z.cell.good + Math.min(c.pt, Z.pt.good) / Z.pt.good + c.cell / 100;
+      var st = c.strip, b = st && st.box;
+      c.score = value(c.cell, c.pt) - (!st ? 0 : (st.place === "full" ? 0 : STRIP.other) + (b.dir === "col" ? STRIP.narrow : 0) + (b.compact ? STRIP.compact : 0));
       if (!best || c.score > best.score + 1e-9) best = c;
     };
-    for (var pt = Z.pt.max; pt >= Z.pt.min - 1e-9; pt -= 0.5) {
-      // below: the grid (and the bank) above, the clues in 2 or 3 columns the page's whole width
-      [2, 3].forEach(function (cols) {
-        var colW = (aw - (cols - 1) * COL_GAP) / cols;
-        var ch = cluesHeight(ems, pt, colW, cols);
-        var bh = bankHeight(bankEms, pt, aw);
-        var room = body - ch - GAP - (bh ? bh + GAP * 0.6 : 0);
-        var cell = Math.min(Z.cell.max, aw / p.cols, room / p.rows);
-        if (cell >= Z.cell.min) consider({ mode: "below", cols: cols, pt: pt, cell: cell, clues: ch, bank: bh });
-      });
-      // beside: the grid (and the bank under it) on the left, the clues on the right in 1 or 2 columns
-      [1, 2].forEach(function (cols) {
-        var lo = Z.cell.min, hi = Z.cell.max, got = 0, gotCh = 0, gotBh = 0;
-        for (var i = 0; i < 16; i++) {
-          var cell = i === 0 ? hi : (lo + hi) / 2;
-          var gw = p.cols * cell, colW = (aw - gw - COL_GAP - (cols - 1) * COL_GAP) / cols;
-          var ok = false, ch = 0, bh = 0;
-          if (colW > 1.1) {
-            ch = cluesHeight(ems, pt, colW, cols);
-            bh = bankHeight(bankEms, pt, gw);
-            ok = ch <= body && p.rows * cell + (bh ? GAP * 0.6 + bh : 0) <= body;
-          }
-          if (ok) { got = cell; gotCh = ch; gotBh = bh; if (i === 0) break; lo = cell; } else hi = cell;
+    // the biggest square, hi at most, in steps of CELL_STEP, for which ok(cell) gives an arrangement — that, or null
+    var most = function (hi, ok) {
+      var a = Math.ceil(Z.cell.min / CELL_STEP - 1e-6) - 1, b = Math.floor(Math.min(Z.cell.max, hi) / CELL_STEP + 1e-6), got = null;
+      var look = function (k) {
+        var r = ok(k * CELL_STEP);
+        if (r) { got = r; r.cell = k * CELL_STEP; r.hi = hi; r.ok = ok; }
+        return !!r;
+      };
+      if (b <= a || look(b)) return got;
+      while (b - a > 1) { var m = Math.floor((a + b) / 2); if (look(m)) a = m; else b = m; }
+      return got;
+    };
+    // …then its square between two of those steps (so that no place wins or loses by the steps' rounding: half a step is
+    // as much as a place must win by, STRIP.other) — null when it cannot beat the best so far
+    var finer = function (c, pt) {
+      if (!c || !hope(Math.min(c.hi, c.cell + CELL_STEP), pt)) return null;
+      for (var lo = c.cell, hi = Math.min(c.hi, lo + CELL_STEP), i = 0; i < 7 && hi > lo; i++) {
+        // (the upper end first: a place that can have the very squares of the others has them, not a hair less)
+        var mid = i ? (lo + hi) / 2 : hi, r = c.ok(mid);
+        if (!r) { hi = mid; continue; }
+        lo = c.cell = mid;
+        Object.keys(r).forEach(function (k) { c[k] = r[k]; });
+      }
+      return c;
+    };
+    // the strip in an empty corner of the grid's place — the squares there are none, and `free` inches beside the grid
+    // are —: the widest there is, or null
+    var cornerAt = function (cell, free, compact) {
+      if (sq) return null;                       // (a sheet made again: no strip close to the squares)
+      if (!corners) {
+        corners = [["bottom", "right"], ["top", "right"], ["bottom", "left"], ["top", "left"]].map(function (c) {
+          return { v: c[0], h: c[1], rows: cornerRows(p, c[0], c[1]) };
+        });
+      }
+      var out = null;
+      corners.forEach(function (k) {
+        for (var c = k.rows.length - 1; c >= 0; c--) {
+          var w = Math.min(free + c * cell - CORNER.gap, CORNER.max), b = k.rows[c] ? infoAt(w, compact) : null;
+          if (!b || b.h + (c ? CORNER.gap : 0) > k.rows[c] * cell) continue;
+          if (!out || b.w > out.box.w + 1e-6) out = { place: "corner", v: k.v, h: k.h, box: b };
+          break;
         }
-        if (got >= Z.cell.min) consider({ mode: "beside", cols: cols, pt: pt, cell: got, clues: gotCh, bank: gotBh });
       });
-    }
-    var out = { box: box, body: r3(real), room: r3(body), heights: { head: r3(head), name: r3(name), foot: r3(foot) }, ok: !!best };
-    var minNum = n.large ? NUM_MIN_LARGE : G.MIN_PT;
-    if (!best) {
-      // (no room: the smallest sizes, for a page that shows it anyway)
-      best = { mode: "below", cols: 2, pt: Z.pt.min, cell: Z.cell.min, clues: 0, bank: 0 };
-    }
+      return out;
+    };
+    // below: the grid (and the bank) above, the clues in 2 or 3 columns the page's whole width
+    var below = function (pt, cols) {
+      var colW = (aw - (cols - 1) * COL_GAP) / cols, blocks = blocksAt(pt, colW), bh = bankHeight(bankEms, pt, aw);
+      if (!blocks) return;
+      var ch = columnsHeight(blocks, cols);
+      var cellFor = function (clues, strip) {
+        return Math.min(Z.cell.max, aw / p.cols, (body - strip - clues - GAP - (bh ? bh + GAP * 0.6 : 0)) / p.rows);
+      };
+      var add = function (cell, clues, strip) {
+        if (cell >= Z.cell.min) consider({ mode: "below", cols: cols, pt: pt, cell: cell, clues: clues, bank: bh, strip: strip });
+      };
+      var c0 = cellFor(ch, 0);
+      if (c0 < Z.cell.min || !hope(c0, pt)) return;
+      if (!n.info) add(c0, ch, null);
+      sizes.forEach(function (compact) {
+        if (!hope(c0, pt)) return;
+        var across = infoAt(aw, compact), col = infoAt(colW, compact);
+        add(cellFor(ch, across.room), ch, { place: "full", box: across });
+        // (after the last clue, at the end of the last column)
+        if (col) {
+          var withIt = columnsHeight(blocks.concat([col.room]), cols);
+          add(cellFor(withIt, 0), withIt, { place: "flow", box: col });
+        }
+        // (beside the grid, or in its empty corner: at its biggest square, else a little smaller)
+        var atCell = function (cell) { var k = cornerAt(cell, aw - p.cols * cell, compact); return k ? { strip: k } : null; };
+        var k = atCell(c0), m = k ? null : finer(most(c0, atCell), pt);
+        if (k) add(c0, ch, k.strip);
+        else if (m) add(m.cell, ch, m.strip);
+      });
+    };
+    // beside: the grid (and the bank under it) on the left, the clues on the right in 1 or 2 columns
+    var beside = function (pt, cols) {
+      var at = function (cell, place, compact) {
+        var gw = p.cols * cell, rw = aw - gw - COL_GAP, colW = (rw - (cols - 1) * COL_GAP) / cols;
+        if (colW < Math.max(COL_MIN, COL_EMS * pt / 72 + numCol(pt))) return null;
+        var strip = !place ? null : place === "corner" ? cornerAt(cell, 0, compact)
+          : { place: place, box: infoAt(place === "full" ? aw : place === "left" ? gw : place === "right" ? rw : colW, compact) };
+        if (place && !(strip && strip.box)) return null;
+        var room = body - (place === "full" ? strip.box.room : 0), bh = bankHeight(bankEms, pt, gw);
+        if (p.rows * cell + (bh ? GAP * 0.6 + bh : 0) + (place === "left" ? GAP * 0.6 + strip.box.h : 0) > room) return null;
+        var blocks = blocksAt(pt, colW);
+        if (!blocks) return null;
+        var ch = columnsHeight(place === "flow" ? blocks.concat([strip.box.room]) : blocks, cols);
+        if (ch + (place === "right" ? strip.box.room : 0) > room) return null;
+        return { clues: ch, bank: bh, strip: strip };
+      };
+      var add = function (g) {
+        if (g) { g.mode = "beside"; g.cols = cols; g.pt = pt; consider(g); }
+      };
+      var bare = finer(most(Z.cell.max, function (cell) { return at(cell, "", false); }), pt);
+      if (!bare) return;
+      if (!n.info) add(bare);
+      sizes.forEach(function (compact) {
+        if (!hope(bare.cell, pt)) return;
+        ["full", "left", "right"].concat(cols > 1 ? ["flow"] : []).forEach(function (place) {
+          add(finer(most(bare.cell, function (cell) { return at(cell, place, compact); }), pt));
+        });
+        // (in a corner of the grid, at its biggest square only: smaller squares leave it less room there)
+        var k = at(bare.cell, "corner", compact);
+        if (k) { k.cell = bare.cell; add(k); }
+      });
+    };
+    var atSize = function (pt) {
+      if (!hope(Math.min(Z.cell.max, aw / p.cols), pt)) return;
+      below(pt, 2);
+      below(pt, 3);
+      beside(pt, 1);
+      beside(pt, 2);
+    };
+    // (the smallest clues first: a puzzle they leave no room needs no more looking)
+    atSize(Z.pt.min);
+    for (var pt = Z.pt.max; best && pt > Z.pt.min + 1e-9; pt -= 0.5) atSize(pt);
+    var ok = !!best, minNum = n.large ? NUM_MIN_LARGE : G.MIN_PT;
+    // (no room: the smallest sizes, for a page that shows it anyway — without the strip, which the builder then says)
+    if (!best) best = { mode: "below", cols: 2, pt: Z.pt.min, cell: Z.cell.min, clues: 0, bank: 0, strip: null };
+    var strip = best.strip, under = strip && strip.place === "full" ? strip.box.room : 0;
     var cell = Math.floor(best.cell * 1000) / 1000;
-    out.mode = best.mode;
-    out.cols = best.cols;
-    out.cell = cell;
-    out.cluePt = best.pt;
-    out.numPt = clamp(half(cell * 72 * NUM_SHARE), minNum, NUM_MAX);
-    out.letterPt = clamp(half(cell * 72 * LETTER_SHARE), 9, 30);
-    out.titlePt = n.large ? TITLE_PT_LARGE : TITLE_PT;
-    out.subPt = n.large ? SUB_PT_LARGE : SUB_PT;
-    out.heights.grid = r3(p.rows * cell);
-    out.heights.clues = r3(best.clues);
-    out.heights.bank = r3(best.bank);
-    // (the grid with its bank under it: what crossword.js settle weighs against the clues when the two are stacked)
-    out.heights.left = r3(p.rows * cell + (best.bank ? GAP * 0.6 + best.bank : 0));
-    out.minPt = Z.pt.min;
-    out.minCell = Z.cell.min;
-    return out;
+    return {
+      box: box, body: r3(real - under), room: r3(body - under), ok: ok, mode: best.mode, cols: best.cols, cell: cell, cluePt: best.pt,
+      numPt: clamp(half(cell * 72 * NUM_SHARE), minNum, NUM_MAX), letterPt: clamp(half(cell * 72 * LETTER_SHARE), 9, 30),
+      titlePt: n.large ? TITLE_PT_LARGE : TITLE_PT, subPt: n.large ? SUB_PT_LARGE : SUB_PT, minPt: Z.pt.min, minCell: Z.cell.min,
+      strip: strip ? copy(strip) : null,
+      // (left: the grid with its bank under it — what crossword.js settle weighs against the clues when they are stacked)
+      heights: { head: r3(head), name: r3(name), foot: r3(foot), strip: r3(under), grid: r3(p.rows * cell), clues: r3(best.clues),
+                 bank: r3(best.bank), left: r3(p.rows * cell + (best.bank ? GAP * 0.6 + best.bank : 0)) },
+    };
   }
 
   /* ------------------------------------------------------------------ the sheet */
-  /** The grid's room on these settings' paper: its longest sides in squares at the smallest square, and its shape. */
+  /** The grid's room on these settings' paper: its longest sides in squares at the smallest square, and its shape —
+   *  counted inside GRID_MARGIN, the sheets' margin before round 43 made it smaller: a game code (and a link) from then
+   *  draws the same puzzle wherever that one fits both pages alike (Easy and Medium in normal print: how-to/crossword.md),
+   *  and no grid is so tall that its clues have to be tiny. */
   function gridBox(s) {
-    var n = normalize(s), Z = sizesFor(n.large), box = G.sheetBox(n.paper, n.orient, MARGIN);
+    var n = normalize(s), Z = sizesFor(n.large), box = G.sheetBox(n.paper, n.orient, GRID_MARGIN);
     return {
       maxCols: clamp(Math.floor(box.area.w / Z.cell.min), 5, MAX_SIDE),
       maxRows: clamp(Math.floor((box.area.h - 2.2) / Z.cell.min), 5, MAX_SIDE),
@@ -1072,6 +1248,6 @@
     // the layout
     layout: layout, number: number, verify: verify, gridBox: gridBox,
     // the sheet
-    fit: fit, linesOf: linesOf, sheet: sheet, sheets: sheets,
+    fit: fit, introOf: introOf, linesOf: linesOf, columnsHeight: columnsHeight, sheet: sheet, sheets: sheets,
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -16,7 +16,7 @@ pageStyles: ["/assets/css/prize-wheel.css"]
     a tablet or a laptop (offline once the page was opened: the service worker keeps it), or printed and spun by hand
     with a brass fastener. Nothing is sold, nobody pays to spin: AA's Seventh Tradition (the tips say so).
     Flow (docs: ui.njk): hero (two buttons: down to the wheel, down to "Make it yours"; without JavaScript one, down to
-    the sample wheel) → #play (the wheel, the Spin button, the result, presentation mode and the tick sound, the spins
+    the sample wheel) → the committee bar and the games bar under it (gamesNav, round 43) → #play (the wheel, the Spin button, the result, presentation mode and the tick sound, the spins
     so far) → #setup (the settings on the left, what prints on the right and sticky from 1024px: the games' builder
     frame, areas/games.css gm-*) → tips (#tips) → next steps. No page nav.
     The ready-made prizes: content/games/prize-wheel.csv (content/games/README.md "Prize Wheel"), read and checked at
@@ -28,7 +28,7 @@ pageStyles: ["/assets/css/prize-wheel.css"]
     own words in both languages — the wheel's language is chosen apart from the page's) and games.json (games.ui.*,
     games.sheet.*: the words every game shares, handed over by base.njk: gamesWords); the look:
     src/assets/css/areas/prize-wheel.css (whl-*), linked through /assets/css/prize-wheel.css with the games' frame.
-    #wheel-data hands the script the ready-made prizes and the site's address for the small print; #whl-icons the
+    #wheel-data hands the script the ready-made prizes and the words; #whl-icons the
     grapes the sheets print (copied, never written as HTML); #whl-print is the print-only container the script fills
     with the pages when printing (html[data-print="prize-wheel"]: only the pages go on paper; the browser's own Print
     fills it too, on beforeprint).
@@ -37,6 +37,7 @@ pageStyles: ["/assets/css/prize-wheel.css"]
     language, Letter, colour), which prints as it is. Every word from the CSV or typed goes in as text (autoescape
     here, textContent / x-text in the script), never as HTML. -#}
 {% import "macros/ui.njk" as ui with context %}
+{% import "macros/games.njk" as gm with context %}
 {%- set otherLang = "en" if lang == "es" else "es" -%}
 {%- set sample = prizeWheel | wheelSample(lang, { words: { prize: "wheel.sheet.prize" | t(lang), title: "wheel.sheet.title" | t(lang) } }) -%}
 {%- set presets = prizeWheel.items or [] -%}
@@ -46,22 +47,25 @@ pageStyles: ["/assets/css/prize-wheel.css"]
     escaped. -#}
 {% macro svgNode(nd) %}<{{ nd.tag }}{% for k, v in nd.a %} {{ k }}="{{ v }}"{% endfor %}>{% if nd.text is defined %}{{ nd.text }}{% endif %}{% for kid in nd.kids or [] %}{{ svgNode(kid) }}{% endfor %}</{{ nd.tag }}>{% endmacro %}
 
-{#- The "Wheel" page as the build draws it (the no-JS sample): the same markup prize-wheel.js sheetWheel builds, the same
+{#- The "Wheel" page as the build draws it (the no-JS sample): the same markup prize-wheel.js sheet() builds, the same
     stylesheet — the head (the grapes and the title), the wheel at its plan's size with its cut circle and the
-    fastener's mark, the small print. -#}
+    fastener's mark, its line of instructions, the Meetings & contact strip (round 43: macros/games.njk), the small
+    print (data-lastmod="skip": the © line's year is the build's, eleventy/lastmod.js). -#}
 {% macro wheelSheet(sm, L) %}
 {%- set box = sm.plan.box -%}
-<article class="gm-sheet whl-sheet" data-kind="wheel" data-ink="{{ sm.settings.ink }}" lang="{{ L }}" style="--pw:{{ box.page.w }}in;--ph:{{ box.page.h }}in;--m:{{ box.margin }}in">
+<article class="gm-sheet whl-sheet" data-kind="wheel" data-ink="{{ sm.settings.ink }}" data-layout="{{ sm.page.layout }}" lang="{{ L }}" style="--pw:{{ box.page.w }}in;--ph:{{ box.page.h }}in;--m:{{ box.margin }}in">
   <header class="gm-sheet-head whl-sheet-head">
     <span class="gm-sheet-logo" aria-hidden="true">{% icon "grapes", "whl-logo-svg" %}</span>
     <div class="gm-sheet-titles"><p class="gm-sheet-title whl-sheet-title">{{ sm.title }}</p></div>
   </header>
   <div class="whl-sheet-body">
-    <svg class="whl-sheet-svg" viewBox="{{ sm.svg.viewBox }}" style="width:{{ sm.page.d }}in;height:{{ sm.page.d }}in" role="img" aria-label="{{ 'wheel.sheet.wheel_alt' | t(L, { list: sm.labels | join(', ') }) }}">
+    <svg class="whl-sheet-svg" viewBox="{{ sm.svg.viewBox }}" style="width:{{ sm.page.d }}in;height:{{ sm.page.d }}in;margin:-{{ sm.page.trim }}in" role="img" aria-label="{{ 'wheel.sheet.wheel_alt' | t(L, { list: sm.labels | join(', ') }) }}">
       {%- for nd in sm.svg.nodes %}{{ svgNode(nd) }}{% endfor -%}
     </svg>
+    <p class="whl-sheet-how">{{ "wheel.sheet.cut" | t(L) }}</p>
   </div>
-  <footer class="gm-sheet-foot"><p class="whl-sheet-how">{{ "wheel.sheet.cut" | t(L) }}</p><p class="gm-sheet-meta">{{ games.site }}</p></footer>
+  {% if sm.page.strip %}{{ gm.contactStrip(bingo.info, L, sm.page.strip.w) }}{% endif %}
+  <footer class="gm-sheet-foot"><p class="gm-sheet-meta">{{ "wheel.title" | t(L) }}</p>{% if games.copyright %}<p class="gm-sheet-copy" data-lastmod="skip">{{ games.copyright }}</p>{% endif %}</footer>
 </article>
 {% endmacro %}
 
@@ -77,9 +81,11 @@ pageStyles: ["/assets/css/prize-wheel.css"]
   </div>
 {% endcall %}
 
+{% gamesNav lang, "prize-wheel", games.shown %}
+
 <div class="gm-builder whl-builder">
   {#- without JavaScript: the note and the sample wheel, which prints as it is -#}
-  <div class="gm-nojs whl-nojs section container-page page-start" data-nojs-only>
+  <div class="gm-nojs whl-nojs section container-page pt-10 sm:pt-12" data-nojs-only>
     <div class="panel-muted gm-nojs-note">
       <p class="card-h"><span>{% icon "info", "size-5" %}</span>{{ "games.ui.nojs_title" | t(lang) }}</p>
       <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "wheel.nojs_text" | t(lang) }}</p>
@@ -93,7 +99,7 @@ pageStyles: ["/assets/css/prize-wheel.css"]
 
   {#- (outside the component: shown when prize-wheel.js did not run, so there is no component to show the one below —
       the component comes with x-ignore, which prize-wheel.js takes away on alpine:init: without the script, Alpine
-      leaves it alone, and areas/prize-wheel.css keeps it out of sight) -#}
+      leaves it alone, and areas/prize-wheel.css takes it away) -#}
   <div class="container-page whl-alert-wrap" data-js-only>
     <div class="card card-pad gm-alert whl-alert-load" x-data x-show="!window.GVWheelReady" x-cloak role="alert">
       <div>
@@ -122,7 +128,7 @@ pageStyles: ["/assets/css/prize-wheel.css"]
         live region; "Spin again" comes with a result (not in presentation mode: the big Spin button is right under
         it there). While it turns the Spin button says aria-disabled — never disabled, which would drop the keyboard's
         focus to the page. -#}
-    <section id="play" class="section container-page page-start whl-play-sec" aria-labelledby="play-title" x-show="!broken">
+    <section id="play" class="section container-page pt-10 sm:pt-12 whl-play-sec" aria-labelledby="play-title" x-show="!broken">
       {{ ui.sectionHead("wheel.play_title" | t(lang), "wheel.play_sub" | t(lang), "", "", "loader-pinwheel", { eyebrow: "wheel.play_eyebrow" | t(lang), tone: "text-grape", id: "play-title", lang: lang }) }}
       <div class="whl-play-grid">
         <div class="whl-play" x-ref="play" :class="{ 'is-presenting': presenting, 'is-own': ownView }" :role="presenting ? 'dialog' : null" :aria-modal="ownView ? 'true' : null" :aria-label="presenting ? presentWord() : null">
@@ -142,6 +148,8 @@ pageStyles: ["/assets/css/prize-wheel.css"]
             <button type="button" class="btn-primary whl-spin-btn" x-ref="spinBtn" :aria-disabled="spinning ? 'true' : null" @click="spin()">{% icon "loader-pinwheel", "size-5" %} {{ "wheel.spin" | t(lang) }}</button>
             <button type="button" class="btn-ghost btn-sm whl-leave" x-show="presenting" x-cloak @click="present(false)">{% icon "minimize-2", "size-4" %} {{ "games.ui.present_exit" | t(lang) }}</button>
           </div>
+          {#- "© 2026 grapevine.neta65.org", small (in presentation mode in a place of its own: areas/prize-wheel.css) #}
+          <p class="whl-copy" x-text="copyright()"></p>
         </div>
 
         <div class="whl-side">
@@ -287,6 +295,7 @@ pageStyles: ["/assets/css/prize-wheel.css"]
                     {%- for f in ["wheel", "pointer", "sign"] %}<span x-show="s.fmt === '{{ f }}'"{% if f != "wheel" %} x-cloak{% endif %}>{{ ("wheel.fmt_" + f + "_help") | t(lang) }}</span>{% endfor -%}
                   </p>
                 </div>
+                {{ gm.infoSwitch(lang) }}
                 <div class="gm-field-row">
                   <p class="gm-label" id="whl-paper-l">{{ "games.ui.paper" | t(lang) }}</p>
                   <div class="gm-chips" role="group" aria-labelledby="whl-paper-l">
@@ -380,13 +389,13 @@ pageStyles: ["/assets/css/prize-wheel.css"]
 </section>
 
 {#- ================= For the script =================
-    The ready-made prizes and the site's address (#wheel-data); the grapes the pages print (#whl-icons: copied by the
+    The ready-made prizes and the words (#wheel-data); the grapes the pages print (#whl-icons: copied by the
     script, never written as HTML); the print-only container (#whl-print: a child of <main>, so the print rules can
     leave out everything else). -#}
 <script type="application/json" id="wheel-data">{{ {
   presets: presets,
-  site: games.site,
   ui: "wheel.ui." | tGroup(lang),
+  name: { en: "wheel.title" | t("en"), es: "wheel.title" | t("es") },
   sheet: { en: "wheel.sheet." | tGroup("en"), es: "wheel.sheet." | tGroup("es") }
 } | jsonScript | safe }}</script>
 <template id="whl-icons">

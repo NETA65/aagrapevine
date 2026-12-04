@@ -7,9 +7,9 @@ build and its markup on their own: tests/test_r35_ev_pages.py.
                    notice when the build has one (since round 37); its "Add to calendar" menu opens whole on the
                    screen and every choice can be clicked.
   * NoErrors     — every event page of the build (the sitemap's /events/<anchor>/, and since round 37 the monthly
-                   series' pages /events/series/<key>/) runs without a script error, and stays where it is (no
-                   redirect: since round 37 no event page forwards to /events/ — tests/browser/test_r37_event_page.py
-                   checks the noindex date pages too).
+                   series' pages /events/series/<key>/ — since round 43 the sitemap lists each date of a series too: the
+                   first and the last of each) runs without a script error, and stays where it is (no redirect: since
+                   round 37 no event page forwards to /events/).
   * TheCard      — /events/' card title of such an event goes to its page; the page's "See all events" goes back to
                    the card (its anchor), and Share offers the page's own address.
 
@@ -27,16 +27,25 @@ THEMES = (("light", "normal"), ("dark", "normal"), ("light", "high"), ("dark", "
 
 def event_pages(cards_only: bool = False) -> list[str]:
     """The built site's event pages ("events/<anchor>/", "es/events/<anchor>/"), from its sitemap — and, but with
-    cards_only, the monthly series' pages ("events/series/<key>/", since round 37). cards_only: only an event's own
-    page, with its card — not a cancelled event's notice (since round 37: src/pages/event-share-cancelled.njk,
-    data-ev-cancelled — no calendar menu, and no card on /events/ to come from), nor a series' page."""
+    cards_only, the monthly series' pages ("events/series/<key>/", since round 37). Of the dates of a monthly series (since
+    round 43 all of them are in the sitemap, 25 of each) the first and the last only. cards_only: only the page of a
+    one-off event still to come, with its card on /events/ — not a series' date, an event that is over, a cancelled
+    event's notice (since round 37: src/pages/event-share-cancelled.njk, data-ev-cancelled — no calendar menu, and no
+    card on /events/ to come from), nor a series' page."""
     sm = (S["site"] / "sitemap.xml").read_text(encoding="utf-8")
-    found = []
+    found, dates = [], {}
     for loc in re.findall(r"<loc>([^<]*)</loc>", sm):
         m = re.search(r"/((?:es/)?events/[a-z0-9][a-z0-9-]*/)$", loc) or (
             None if cards_only else re.search(r"/((?:es/)?events/series/[a-z0-9][a-z0-9-]*/)$", loc))
-        if m and not (cards_only and "data-ev-cancelled" in (S["site"] / m.group(1) / "index.html").read_text(encoding="utf-8")):
+        if not m:
+            continue
+        series = re.search(r"^(.*events/ev-recurring-.*)-\d{4}-\d{2}-\d{2}/$", m.group(1))
+        if series:
+            dates.setdefault(series.group(1), []).append(m.group(1))
+        elif not cards_only or 'class="cm-menu"' in (S["site"] / m.group(1) / "index.html").read_text(encoding="utf-8"):
             found.append(m.group(1))
+    if not cards_only:
+        found += [p for ps in dates.values() for p in dict.fromkeys((ps[0], ps[-1]))]
     return found
 
 

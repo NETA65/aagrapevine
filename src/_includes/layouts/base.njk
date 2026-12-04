@@ -1,19 +1,28 @@
 {#- Base layout. Every page sets in front matter:
       lang (via pagination alias), pageKey, titleKey (i18n key) or title, descKey/description,
+      optional, since round 43: headTitle (the page's name in its tab title and on its share card, when it is not its
+      title: a session's "GVR / RLV 101: The Traditions in practice", an event whose long title gets its date in short —
+      an ordinary page's is the string "headtitle.<its titleKey>", src/_i18n/headtitle.json, so none sets it by hand),
       optional: pageScripts [..], pageStyles [..], bodyClass, noHero,
       ogImage (the page's own share picture: an address, or { src, width, height, alt } — see below),
       calendarFeed (the address of a calendar file the page offers: "/events.ics"),
       titleTail (what follows the page's own name and " · " in the tab title, instead of the site's name:
-        a GVR / RLV 101 session's "GVR / RLV 101 — NETA 65"),
-      noindex: true (kept out of search results — see below; give it sitemap: false too),
-      ldType (the page's kind for search engines: AboutPage, CollectionPage, SearchResultsPage — WebPage when
-        unset), ldFaq ({ prefix, count }: the page shows that many questions and answers, i18n prefix + n + "_q"
+        an event's "AA events — NETA 65", a GVR / RLV 101 session's "NETA 65"),
+      noInstall: true (since round 43: the "Install this site as an app" notice never shows on this page, and it counts
+        as no page view for it — data-no-install on <html>, pwa.js: the Update status and 404 pages),
+      ldTrail (since round 43: the page's own steps between Home and itself for the graph's breadcrumb, [{ key | label,
+        href }] with Home first — an event's page: the same list its visible breadcrumb shows; unset, the menu's),
+      ldEvent: true (since round 43: the page is about the Event in its <body>, "<its address>#event"),
+      ldType (the page's kind for search engines: AboutPage, CollectionPage — and its kinds, since round 43: ImageGallery
+        (/photos/), VideoGallery (/watch/) —, SearchResultsPage — WebPage when unset),
+      ldFaq ({ prefix, count }: the page shows that many questions and answers, i18n prefix + n + "_q"
         / "_a" — /contribute/), both read by the structured data at the end of the <head>,
       lcpImage (since round 35: the address of the picture a phone draws largest first, when it is a YouTube poster
         the browser would find late — /listen/'s Short, /watch/'s latest video: an https://i.ytimg.com/ address,
         through eleventyComputed when it comes from data; the first head script asks for it early — see there),
       gamesWords: true (since round 40: a game page of Committee › Games — the words its builder shares with the
-        other games, for src/assets/js/games-ui.js; see the end of the <body>)
+        other games, for src/assets/js/games-ui.js, and since round 43 the Meetings & contact strip's facts and QR
+        codes; see the end of the <body>)
     Every page starts with the shared hero, ui.pageHero (macros/ui.njk): the header is
     transparent over it and turns solid on scroll. hero-canvas.js (the animated grapevine art
     in that hero) is loaded here for every page — pages don't list it in pageScripts. -#}
@@ -24,19 +33,28 @@
     Grapevine & La Viña twice). Since round 35 it says AA and where: Grapevine is also a city in the same part of
     Texas, and "La Viña" means "the vineyard" — the home page's title is where search engines and AI tools first
     learn what the site is (plain words, never AA Grapevine's own name for its site).
-    A page's `titleTail` replaces the site's name after the " · " (a session: "The GVR / RLV service position
-    · GVR / RLV 101 — NETA 65", short enough for a search result). The " · " stays in every title: the offline
-    page's stand-in (offline.njk) keeps what follows it. -#}
-{%- set fullTitle = (pageTitle + " · " + (titleTail or (siteTitle + " — NETA 65"))) if (pageTitle and pageKey != "home") else (siteTitle + " — " + ("site.home_title_tail" | t(L))) -%}
+    Any other page: its name in full (headName, since round 43: "Watch AA Grapevine & La Viña videos" — the menu's and
+    the heading's "Watch" alone says nothing in a list of results), " · " and the site's name — "NETA 65" alone after a
+    name that says both magazines (eleventy.config.js headTitleOf, tabTitle).
+    A page's `titleTail` replaces the site's name after the " · " (a session: "GVR / RLV 101: The GVR / RLV service
+    position · NETA 65", short enough for a search result). The " · " stays in every title: the offline page's
+    stand-in (offline.njk) keeps what follows it. -#}
+{%- set headName = headTitle or ((titleKey | headTitleOf(L)) if titleKey else pageTitle) -%}
+{%- set fullTitle = (headName | tabTitle(site, L, titleTail)) if (pageTitle and pageKey != "home") else (siteTitle + " — " + ("site.home_title_tail" | t(L))) -%}
 {#- (a description may name where the committee meets: {platform}, config/site.yml meeting.platform) -#}
 {%- set desc = (descKey | t(L, { platform: site.meeting.platform or "Zoom" })) if descKey else (description or ("site.description" | t(L))) -%}
 {%- set alt = page.url | altLangUrl(L) -%}
+{#- the page's share picture: its own — `ogImage` in its data, an address or { src, width, height, alt }, used when it
+    is a picture the previews show (PNG, JPEG, GIF, WebP: shareImage in eleventy.config.js), with its size and words when
+    the page gives them — else the committee's card in the page language (1200 × 630: shareCard there). Written by
+    partials/share-tags.njk below, and the graph's primaryImageOfPage. -#}
+{%- set shareImg = (ogImage | shareImage(site)) or (site | shareCard(L)) -%}
 {#- lcpImage, checked: only a YouTube poster's address (https://i.ytimg.com/…, letters, digits and . _ / - only) is
     ever written into the head script below — anything else is left out, so no other address (and no quote) can
     reach it. -#}
 {%- set lcpOk = lcpImage and r/^https:\/\/i\.ytimg\.com\/[\w.\/-]+$/.test(lcpImage) -%}
 <!doctype html>
-<html lang="{{ L }}" data-theme="light" class="scroll-smooth">
+<html lang="{{ L }}" data-theme="light" class="scroll-smooth"{% if noInstall %} data-no-install{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -94,31 +112,22 @@
   </script>
   <title>{{ fullTitle }}</title>
   <meta name="description" content="{{ desc }}">
-  {%- if pageKey == "404" %}
-  {#- "Page not found" is served for every missing address; fetched directly as /404.html it
-      answers 200, so keep it out of search results and don't claim a canonical URL for it.
-      (The offline page, /offline/, is a page like the others — "Saved pages & app", with the
-      steps to install the site —, so it is indexed with its canonical and hreflang links: the
-      service worker's stand-in copy of it, shown for a page not saved yet, only ever exists on a
-      visitor's device, where no search engine reads it.) #}
-  <meta name="robots" content="noindex">
-  {%- else %}
+  {#- Every page may be indexed (since round 43; the owner: "remove all noindex" — Search Console listed the events'
+      dates as "Excluded by 'noindex' tag"): no page of the site carries a robots "noindex" any more, and the build says
+      so when one does (eleventy/seo-check.js). Indexing is the default (no "index, follow"); the robots meta only lets
+      search results show the page's share picture large (1200 px wide, Google Discover too) and its text and videos
+      without a length limit.
+      "Page not found" (pageKey 404) is served for every missing address, with the status 404, which search engines
+      never index; it claims no canonical address and no language twin (nothing links /404.html, which itself answers
+      200: altLangUrl, the language switch, goes to the other language's home page). -#}
+  {%- if pageKey != "404" %}
   <link rel="canonical" href="{{ page.url | siteUrl(site) }}">
-  {#- A page with `noindex: true` (the Update status page: the build's own figures, new on every update) stays
-      out of search results — and out of the sitemap with its `sitemap: false`. It keeps its canonical (its own
-      address, so the ?query copies of it count as the same page) but has no hreflang links: they pair pages
-      for search results, and this one is in none (the events' noindex pages, src/pages/event-share-date.njk, are
-      such pages too: a series' date, an outside calendar's event, one that is over). Nothing else changes for
-      visitors; pwa.js only skips its install notice on such a page. #}
-  {% if noindex %}
-  <meta name="robots" content="noindex">
-  {% else %}
+  {#- (The offline page, /offline/, is a page like the others — "Saved pages & app", with the steps to install the
+      site —: the service worker's stand-in copy of it, shown for a page not saved yet, only ever exists on a visitor's
+      device, where no search engine reads it.) -#}
   <link rel="alternate" hreflang="{{ L }}" href="{{ page.url | siteUrl(site) }}">
   <link rel="alternate" hreflang="{{ L | otherLang }}" href="{{ alt | siteUrl(site) }}">
   <link rel="alternate" hreflang="x-default" href="{{ (alt if L == 'es' else page.url) | siteUrl(site) }}">
-  {#- Indexing is the default (no "index, follow"); this only lets search results show the page's share
-      picture large (1200 px wide, Google Discover too) and its text and videos without a length limit. Never
-      "noindex" here: pwa.js reads any robots "noindex" as a page kept out of search. #}
   <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   {#- Search engines' ownership checks by meta tag, on the home page (both languages) while the setting is
       filled in: config/site.yml site.search_engines (Bing Webmaster Tools, Yandex Webmaster). Google's is a
@@ -129,7 +138,6 @@
   {% endif %}
   {% if site.search_engines.yandex_verification %}
   <meta name="yandex-verification" content="{{ site.search_engines.yandex_verification }}">
-  {% endif %}
   {% endif %}
   {% endif %}
   {%- endif %}
@@ -154,50 +162,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="GV/LV 65">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="{{ siteTitle }} — NETA 65">
-  <meta property="og:title" content="{{ fullTitle }}">
-  <meta property="og:description" content="{{ desc }}">
-  {%- if pageKey != "404" %}
-  <meta property="og:url" content="{{ page.url | siteUrl(site) }}">
-  {%- endif %}
-  {#- the share picture: the page's own — `ogImage` in its data, an address or { src, width, height, alt }, used
-      when it is a picture the previews show (PNG, JPEG, GIF, WebP: shareImage in eleventy.config.js), with its
-      size and words when the page gives them — else the committee's card in the page language (1200 × 630).
-      ?v=3: the card shows the site's address — a new ?v when it changes makes the apps that keep an
-      old copy of a preview (WhatsApp, Facebook, Slack…) fetch the new one (3 since round 35: the cards say
-      grapevine.neta65.org, the address since November 12, 2026, no longer neta65.github.io/aagrapevine).
-      og:image:type when the file name says it (image/png …; a Drive flyer's or YouTube's address does not) -#}
-  {%- set shareImg = ogImage | shareImage(site) -%}
-  {%- if shareImg %}
-  <meta property="og:image" content="{{ shareImg.url }}">
-  {%- if shareImg.type %}
-  <meta property="og:image:type" content="{{ shareImg.type }}">
-  {%- endif %}
-  {%- if shareImg.width %}
-  <meta property="og:image:width" content="{{ shareImg.width }}">
-  <meta property="og:image:height" content="{{ shareImg.height }}">
-  {%- endif %}
-  {%- if shareImg.alt %}
-  <meta property="og:image:alt" content="{{ shareImg.alt }}">
-  {%- endif %}
-  {%- else %}
-  {%- set shareImg = { url: ('/assets/img/og-default-es.png?v=3' if L == 'es' else '/assets/img/og-default.png?v=3') | siteUrl(site), alt: siteTitle + " — " + ('site.tagline' | t(L)), width: 1200, height: 630, type: "image/png" } -%}
-  <meta property="og:image" content="{{ shareImg.url }}">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ shareImg.alt }}">
-  {%- endif %}
-  <meta property="og:locale" content="{{ 'es_US' if L == 'es' else 'en_US' }}">
-  <meta property="og:locale:alternate" content="{{ 'en_US' if L == 'es' else 'es_US' }}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ fullTitle }}">
-  <meta name="twitter:description" content="{{ desc }}">
-  <meta name="twitter:image" content="{{ shareImg.url }}">
-  {%- if shareImg.alt %}
-  <meta name="twitter:image:alt" content="{{ shareImg.alt }}">
-  {%- endif %}
+  {#- Open Graph and X (Twitter) tags: partials/share-tags.njk, the one place they are written (the redirect pages of old
+      addresses have the same ones, of the page they lead to: partials/redirect-head.njk). The 404 page's address is the
+      home page's: a missing address shared somewhere then leads to a page that is there. -#}
+  {%- set shareUrl = (('/' | lurl(L)) if pageKey == "404" else page.url) | siteUrl(site) -%}
+  {#- (since round 43 the page's name alone, without what follows the " · " in the tab: og:site_name says the site, and a
+      preview shows two short lines — the home page's is its whole title, which is the site's name and what it is) -#}
+  {%- set shareTitle = fullTitle if (pageKey == "home" or not headName) else headName -%}
+  {%- set shareDesc = desc -%}
+  {% include "partials/share-tags.njk" %}
   {#- the grape icon in every size (favicon, Google's search results, bookmarks, the iPhone): partials/icon-links.njk -#}
   {% include "partials/icon-links.njk" %}
   {#- (Its explanations are Nunjucks comments, like the first head script's: never // lines inside the script.)
@@ -258,16 +231,14 @@
   {%- for s in pageStyles %}
   <link rel="stylesheet" href="{{ s }}{{ '&' if '?' in s else '?' }}v={{ build.version }}">
   {%- endfor %}
-  {#- Structured data (schema.org) for search engines and the AI search tools that read it: ONE graph on every page
-      that search engines may show — never on the 404 page or a `noindex` one (the events' noindex pages,
-      event-share-date.njk, included; the forwarding stubs have no layout, so none either). The events' indexable
-      pages, the series' pages and a cancelled event's notice have this layout, so they carry the graph (and their
-      breadcrumb in it). Since round 35 it is the last thing in the <head>: Googlebot reads
-      only the first 2 MB of a page's HTML (Google Search Central, March 2026), and at the end of the <body> it came
-      last of all — at byte 1.5 M on /photos/, which grows with every cover album. Everything it needs is page data
-      or set above (desc, shareImg …), none of it from the page's content. A page's own block (the Events page's
-      events, events.njk) is now the first one in the <body>. (eleventy/seo-check.js warns when a page's HTML passes
-      1.8 MB, or any of its structured data ends past 1.5 MB.)
+  {#- Structured data (schema.org) for search engines and the AI search tools that read it: ONE graph on every page but
+      the 404 page (the forwarding stubs have no layout, so none either). The events' pages, the series' pages and a
+      cancelled event's notice have this layout, so they carry the graph (and their breadcrumb in it). Since round 35 it
+      is the last thing in the <head>: Googlebot reads only the first 2 MB of a page's HTML (Google Search Central, March
+      2026), and at the end of the <body> it came last of all — at byte 1.5 M on /photos/, which grows with every cover
+      album. Everything it needs is page data or set above (desc, shareImg …), none of it from the page's content. A
+      page's own block (an event's own Event, /events/' list of events) is the first one in the <body>.
+      (eleventy/seo-check.js warns when a page's HTML passes 1.8 MB, or any of its structured data ends past 1.5 MB.)
       · Organization …/#committee and WebSite …/#website: the SAME two nodes on every page in both languages, so
         engines see one committee and one site — the English names, the site's root as url, the footer's English
         words as description (one @id never says two different things). sameAs: only the Area's page about this
@@ -279,16 +250,19 @@
         then "GV/LV 65" (the app's short name), most preferred first. The committee keeps its own name; its
         alternateName: the Spanish one, then the site's name (Google: "the same name and alternateName that you're
         using for your site name").
-      · WebPage …<page>#webpage: the page's own kind (`ldType`, WebPage when unset), name, description, language and
-        share picture; the About page's main subject is the committee.
+      · WebPage …<page>#webpage: the page's own kind (`ldType`, WebPage when unset), name (an ordinary page's in full,
+        since round 43: headName; an event's, a session's its heading), description, language and share picture; the
+        About page's main subject is the committee, an event's page's its Event (`ldEvent`, since
+        round 43: "<its address>#event", the block at the start of its <body>).
       · BreadcrumbList (every page but the home page), in the page language: Home → the menu page it sits under
         when it is not that page itself (src/_data/nav.js: a GVR / RLV 101 session → GVR / RLV 101, a month →
-        Monthly toolkit) → the page.
+        Monthly toolkit) → the page — or the page's own steps (`ldTrail`, since round 43: an event's page, Home → Events
+        → [its series →] the event, exactly what its visible breadcrumb says).
       · FAQPage (`ldFaq`: /contribute/): the questions and answers the page shows, from the same strings.
       No dates (the sitemap carries each page's own date, eleventy/lastmod.js; the pages show the build's time), no
       people's names.
       `ldOmit` is never set: a value "… or ldOmit" that is empty leaves its key out (JSON drops what is undefined). -#}
-  {%- if pageKey != "404" and not noindex %}
+  {%- if pageKey != "404" %}
   {%- set ldRoot = '/' | siteUrl(site) -%}
   {%- set ldPage = page.url | siteUrl(site) -%}
   {%- set ldSiteName = site.title + " — NETA 65" -%}
@@ -297,7 +271,10 @@
   {%- set ldNav = [] -%}
   {%- for it in nav.primary.concat(nav.footer) %}{% for n in [it].concat(it.children or []) %}{% if n.page and n.page == pageKey %}{% set _n = ldNav.push(n) %}{% endif %}{% endfor %}{% endfor -%}
   {%- set ldCrumbs = [] -%}
-  {%- if pageKey != "home" %}
+  {%- if ldTrail and ldTrail.length %}
+  {%- for c in ldTrail %}{% set _n = ldCrumbs.push({ "name": (c.key | t(L)) if c.key else c.label, "item": c.href | siteUrl(site) }) %}{% endfor -%}
+  {%- set _n = ldCrumbs.push({ "name": pageTitle or siteTitle }) -%}
+  {%- elif pageKey != "home" %}
   {%- set _n = ldCrumbs.push({ "name": "nav.home" | t(L), "item": ('/' | lurl(L)) | siteUrl(site) }) -%}
   {%- if ldNav.length and (ldNav[0].url | lurl(L)) != page.url %}{% set _n = ldCrumbs.push({ "name": ldNav[0].key | t(L), "item": (ldNav[0].url | lurl(L)) | siteUrl(site) }) %}{% endif -%}
   {%- set _n = ldCrumbs.push({ "name": pageTitle or siteTitle }) -%}
@@ -310,11 +287,11 @@
       "parentOrganization": { "@type": "Organization", "name": site.area, "alternateName": "NETA 65", "url": site.area_website or ldOmit } },
     { "@type": "WebSite", "@id": ldRoot + "#website", "url": ldRoot, "name": ldSiteName, "alternateName": ldSiteAlt, "inLanguage": ["en-US", "es-US"],
       "publisher": { "@id": ldRoot + "#committee" } },
-    { "@type": ldType or "WebPage", "@id": ldPage + "#webpage", "url": ldPage, "name": pageTitle or siteTitle, "description": desc,
+    { "@type": ldType or "WebPage", "@id": ldPage + "#webpage", "url": ldPage, "name": (headName if titleKey else pageTitle) or siteTitle, "description": desc,
       "inLanguage": "es-US" if L == "es" else "en-US", "isPartOf": { "@id": ldRoot + "#website" }, "publisher": { "@id": ldRoot + "#committee" },
       "primaryImageOfPage": { "@type": "ImageObject", "url": shareImg.url, "width": shareImg.width or ldOmit, "height": shareImg.height or ldOmit },
       "breadcrumb": ({ "@id": ldPage + "#breadcrumb" } if ldCrumbs.length else ldOmit),
-      "mainEntity": ({ "@id": ldRoot + "#committee" } if ldType == "AboutPage" else ldOmit) }
+      "mainEntity": ({ "@id": ldRoot + "#committee" } if ldType == "AboutPage" else ({ "@id": ldPage + "#event" } if ldEvent else ldOmit)) }
   ] -%}
   {%- if ldCrumbs.length %}
   {%- set ldItems = [] -%}
@@ -352,6 +329,15 @@
   {%- if gamesWords %}
   <script type="application/json" id="gm-ui">{{ "games.ui." | tGroup(L) | jsonScript | safe }}</script>
   <script type="application/json" id="gm-sheet">{{ { en: "games.sheet." | tGroup("en"), es: "games.sheet." | tGroup("es") } | jsonScript | safe }}</script>
+  {#- (round 43) …and the Meetings & contact strip of the sheets (games-ui.js contactStrip): bingo.info's facts and
+      Bingo's words in both languages (eleventy/filters/games.js gamesInfo: never a second copy), the site's address
+      for "© 2026 …"; and the QR code of each language's home, drawn once a page as an SVG symbol (the preview, the
+      printed sheets and the no-JS sample all point at it, so it stays on paper: areas/games.css .gm-qr-defs). -#}
+  <script type="application/json" id="gm-info">{{ bingo.info | gamesInfo(games.site) | jsonScript | safe }}</script>
+  <svg width="0" height="0" class="gm-qr-defs" aria-hidden="true" focusable="false"><defs>
+    {%- if bingo.info.home and bingo.info.home.en %}{{ bingo.info.home.en | cmQrSymbol("gm-qr-en") | safe }}{% endif -%}
+    {%- if bingo.info.home and bingo.info.home.es %}{{ bingo.info.home.es | cmQrSymbol("gm-qr-es") | safe }}{% endif -%}
+  </defs></svg>
   {%- endif %}
 
   {#- central-time.js: the site's time-zone math (window.GVTime, the same code the build uses:

@@ -29,7 +29,8 @@ committee meeting and Grapevine Meeting, and the build's clock stopped on Thursd
     calendar (the full links), Directions (a map of a real address) —, then "See all events", quieter, last; the
     district in the quick facts; "Organizer's page ↗" for an outside link.
   * Redirects (eleventy/event-redirects.js, src/pages/event-share-redirect.njk): the old address of an event with a
-    readable one sends people on (script, meta refresh, a link), noindex, canonical, never in the sitemap.
+    readable one sends people on (script, meta refresh, a link), canonical to it, its link previews those of the page it
+    sends to (round 43; until then noindex), never in the sitemap.
   * Checks (event-list.js dataChecks, src/pages/status.njk "Events to check"): still tentative 60 days before, a
     venue still to be announced 45 days before, a file with no url:, a flyer event with no summary, an old file —
     each by its title in the page's language (/es/status/: the Spanish one, a file's title_es).
@@ -418,7 +419,12 @@ class Redirects(unittest.TestCase):
                 target = f"{pre}/events/{CAL_SLUG}/"
                 self.assertIn(f"location.replace({json.dumps(target)} + location.search + location.hash)", old)
                 self.assertIn(f'<meta http-equiv="refresh" content="0; url={target}">', old)
-                self.assertIn('<meta name="robots" content="noindex">', old)
+                self.assertNotIn("noindex", old)
+                now = p[target]
+                for tag in (r"<title>.*?</title>", r'<meta name="description" content="[^"]*">', r'<meta property="og:title" content="[^"]*">',
+                            r'<meta property="og:image" content="[^"]*">', r'<meta property="og:url" content="[^"]*">',
+                            r'<meta name="twitter:title" content="[^"]*">'):
+                    self.assertEqual(re.findall(tag, old), re.findall(tag, now.split("</head>")[0]), tag)
                 self.assertIn(f'<link rel="canonical" href="{BASE}{target}">', old)
                 self.assertIn(f'<a href="{target}">', old)
                 self.assertIn(target, p, "the page it sends people to is built")

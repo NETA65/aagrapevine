@@ -6,9 +6,8 @@ pageKey: status
 titleKey: nav.status
 descKey: community.status.meta_desc
 pageScripts: ["/assets/js/community.js"]
-# the build's own figures, new on every update: no page for search results (base.njk noindex) nor the sitemap
-noindex: true
-sitemap: false
+# no "Install this site as an app" notice here (base.njk data-no-install, pwa.js)
+noInstall: true
 ---
 {% import "macros/ui.njk" as ui with context %}
 {#- Transparency dashboard built from db.status (written by build_data.py after every run).
@@ -28,7 +27,11 @@ sitemap: false
     the goal (config site.morning_goal — the Morning check, .github/workflows/morning.yml, puts the new day
     and the quote on the site by then): status.json quote_days → fsQuoteMornings (eleventy/filters/
     freshness.js). "Came in" is when the update first read the quote; times are Central time with the zone
-    name there, and without it in the 7-morning rows (their subtitle says Central time, once). -#}
+    name there, and without it in the 7-morning rows (their subtitle says Central time, once).
+    A page to find like the others since round 43 (until then noindex and out of the sitemap: "the build's own figures,
+    new on every update"). Its sitemap date must not move with every update all the same: what comes from the run — the
+    hero's line and card, the three numbers, the sources and what is beside them, the events to check, the quote's
+    mornings — is marked data-lastmod="skip" (eleventy/lastmod.js); what an update does, and the credits, date it. -#}
 {%- set sv = db.status | cmStatus -%}
 {#- the meeting lists' offices the last update could not read (db.meetings sources[]): their line on the meetings row -#}
 {%- set officesDown = db.meetings | cmOfficesDown(lang) -%}
@@ -169,14 +172,14 @@ sitemap: false
   {%- set gSr = "community.status.pill_ok" | t(lang, { n: sv.okCount, total: total }) -%}
 {%- endif -%}
 {#- the hero's line: "nothing to do unless something shows red" — not while sources are delayed or on hold -#}
-{%- set heroSub -%}<span data-st-sub data-warn="{{ 'community.status.hero_sub_delayed' | t(lang) }}">{{ ("community.status.hero_sub_delayed" if gState == "warn" else "community.status.hero_sub") | t(lang) }}</span>{%- endset -%}
+{%- set heroSub -%}<span data-st-sub data-lastmod="skip" data-warn="{{ 'community.status.hero_sub_delayed' | t(lang) }}">{{ ("community.status.hero_sub_delayed" if gState == "warn" else "community.status.hero_sub") | t(lang) }}</span>{%- endset -%}
 {%- set gNote = (("community.status.pill_feeds_one" if feedsDown == 1 else "community.status.pill_feeds") | t(lang, { n: feedsDown })) if (total and not sv.failedCount and feedsDown) else "" -%}
 {% call(slot) ui.pageHero(lang, "nav.status" | t(lang), heroSub, "activity", "community.status.eyebrow" | t(lang), { side: "below" }) %}
 {%- if slot == "side" %}
   {{ ui.heroAsideStat("community.status.glance" | t(lang), gValue, gLabel, lang, {
        id: "status-glance-title", icon: "radio-tower", state: gState, sr: gSr, note: gNote,
        href: "#src-title" if total else "", linkLabel: "community.status.see_sources" | t(lang),
-       data: { "st-glance": "", "state": gState, "total": total, "stale-days": sv.staleDays,
+       data: { "st-glance": "", "lastmod": "skip", "state": gState, "total": total, "stale-days": sv.staleDays,
                "warn-label": "community.status.stat_delayed" | t(lang), "warn-sr": "community.status.some_delayed" | t(lang) } }) }}
   <template data-st-warn-icon>{% icon "clock", "size-5" %}</template>
 {%- endif %}
@@ -184,7 +187,7 @@ sitemap: false
 
 {#- ============ Three numbers (one card, tucked into the hero's faded edge) ============
     (.cm-st-stats: one under the other below 896px at 130 %+ text — areas/access.css, round 38b) -#}
-<section class="container-page page-overlap" aria-label="{{ 'nav.status' | t(lang) }}">
+<section class="container-page page-overlap" aria-label="{{ 'nav.status' | t(lang) }}" data-lastmod="skip">
   <dl class="cm-st-stats card grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
     <div class="px-5 py-4 sm:px-6 sm:py-5">
       <dt class="text-sm text-muted">{{ "community.status.kpi_build" | t(lang) }}</dt>
@@ -208,7 +211,7 @@ sitemap: false
     cards form a 30rem column next to the sources. -#}
 <section class="section container-page pt-10 sm:pt-12" aria-labelledby="src-title">
   {{ ui.sectionHead("community.status.sources_title" | t(lang), "community.status.sources_sub" | t(lang), "", "", "radio-tower", { eyebrow: "community.status.sources_eyebrow" | t(lang), id: "src-title", lang: lang }) }}
-  <div class="cm-st-layout">
+  <div class="cm-st-layout" data-lastmod="skip">
   <div class="min-w-0">
   {% if total %}
   {#- From 768px: a table. When it is wider than its card (Spanish at 768px, larger text) the card
@@ -440,7 +443,7 @@ sitemap: false
     site, when it has one), in the page's language, and its file (on GitHub). Nothing to check: no section. -#}
 {%- set evc = db | evDataChecks(site, lang) -%}
 {% if evc.n %}
-<section id="event-checks" class="section container-page pt-0" aria-labelledby="evcheck-title">
+<section id="event-checks" class="section container-page pt-0" aria-labelledby="evcheck-title" data-lastmod="skip">
   {{ ui.sectionHead("evlist.check.title" | t(lang), "evlist.check.sub" | t(lang), "", "", "calendar-search", { eyebrow: "evlist.check.eyebrow" | t(lang), id: "evcheck-title", lang: lang }) }}
   <div class="grid gap-5 lg:grid-cols-2">
     {%- for c in evc.checks %}
@@ -493,7 +496,7 @@ sitemap: false
         <a class="btn-secondary shrink-0" href="{{ actionsUrl }}" target="_blank" rel="noopener">{% icon "git-branch", "size-4" %} {{ "community.status.actions_btn" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
       </div>
       {% if qm %}
-      <div class="mt-5">
+      <div class="mt-5" data-lastmod="skip">
         <h3 id="quote-days-title" class="h-card">{{ "freshness.quote_days_title" | t(lang) }}</h3>
         {%- set goalClock = (qm.today.goal_at | fsClock(lang)) or qm.goal %}
         <p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">{{ "freshness.quote_days_sub" | t(lang, { time: goalClock }) }}</p>
