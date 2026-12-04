@@ -1,60 +1,7 @@
 {
- "updated": "2026-12-03T12:11:11Z",
+ "updated": "2026-12-04T06:18:23Z",
  "fixture": false,
  "items": [
-  {
-   "id": "ev:lvcal:1d737d6c0b84",
-   "source": "calendar",
-   "kind": "event",
-   "url": "https://www.aalavina.org/get-involved/events/2026-12-03/reunion-virtual-abierta-de-la-vina",
-   "title": "Reunión Virtual Abierta de La Viña",
-   "summary": "",
-   "lang": "es",
-   "date": "2026-12-03",
-   "first_seen": "2026-11-29T16:33:51Z",
-   "image": null,
-   "tags": [
-    "online"
-   ],
-   "category": "lv-calendar",
-   "status": "ok",
-   "extra": {
-    "start": "2026-12-03",
-    "end": null,
-    "all_day": true,
-    "location": "Zoom",
-    "city": null,
-    "state": null,
-    "country": null,
-    "region": null,
-    "online_url": "https://us02web.zoom.us/j/87120368287?pwd=VYskKcQbHB4KtZiTk0EmDcMuJO95kV.1",
-    "platform": "Zoom",
-    "website": null,
-    "organizer": null,
-    "flyer_url": null,
-    "flyer_thumb": null,
-    "scope": "online",
-    "online": true,
-    "site": "lavina",
-    "date_text": "Diciembre 3, 2026",
-    "past": false,
-    "slug": "2026-12-03-reunion-virtual-abierta-de-la-vina"
-   },
-   "i18n": {
-    "title": {
-     "en": "Open Virtual Meeting of La Viña",
-     "es": "Reunión Virtual Abierta de La Viña"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": true
-  },
   {
    "id": "ev:recurring:citywide-dallas:2026-12-12",
    "source": "committee",
@@ -341,7 +288,7 @@
     }
    },
    "machine": [],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ev:recurring:grapevine-meeting:2027-01-06",
@@ -926,7 +873,7 @@
    "url": "https://www.aagrapevine.org/get-involved/events/2027-02-12/65th-el-paso-jamboree",
    "title": "65th El Paso Jamboree",
    "summary": "",
-   "lang": "es",
+   "lang": "en",
    "date": "2027-02-12",
    "first_seen": "2026-11-29T16:33:51Z",
    "image": null,
@@ -960,14 +907,16 @@
    "i18n": {
     "title": {
      "en": "65th El Paso Jamboree",
-     "es": "65th El Paso Jamboree"
+     "es": "65.º El Paso Jamboree"
     },
     "summary": {
      "en": "",
      "es": ""
     }
    },
-   "machine": [],
+   "machine": [
+    "es"
+   ],
    "is_new": true
   },
   {

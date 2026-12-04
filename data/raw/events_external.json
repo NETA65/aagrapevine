@@ -1,12 +1,12 @@
 {
  "source": "events_external",
- "updated": "2026-12-03T09:18:37Z",
- "attempted": "2026-12-03T09:18:37Z",
+ "updated": "2026-12-04T06:18:05Z",
+ "attempted": "2026-12-04T06:18:05Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 0,
+  "removed": 1,
   "held": 0
  },
  "stats": {
@@ -15,16 +15,16 @@
   "upcoming_urls": 18,
   "kept_from_cache": 0,
   "fetched": 0,
-  "refreshed": 1,
+  "refreshed": 0,
   "failed": 0,
   "pending": 0,
   "missing": 0,
   "cached": 19,
   "texas": 3,
-  "online_es": 2,
-  "items": 5,
+  "online_es": 1,
+  "items": 4,
   "new": 0,
-  "requests": 39
+  "requests": 1
  },
  "items": [
   {
@@ -34,7 +34,7 @@
    "url": "https://www.aagrapevine.org/get-involved/events/2027-02-12/65th-el-paso-jamboree",
    "title": "65th El Paso Jamboree",
    "summary": "",
-   "lang": "es",
+   "lang": "en",
    "date": "2027-02-12",
    "first_seen": "2026-11-29T16:33:51Z",
    "last_seen": "2026-11-29T16:33:51Z",
@@ -177,44 +177,6 @@
     "online": true,
     "site": "lavina",
     "date_text": "Diciembre 16, 2026"
-   }
-  },
-  {
-   "id": "ev:lvcal:1d737d6c0b84",
-   "source": "calendar",
-   "kind": "event",
-   "url": "https://www.aalavina.org/get-involved/events/2026-12-03/reunion-virtual-abierta-de-la-vina",
-   "title": "Reunión Virtual Abierta de La Viña",
-   "summary": "",
-   "lang": "es",
-   "date": "2026-12-03",
-   "first_seen": "2026-11-29T16:33:51Z",
-   "last_seen": "2026-11-29T16:33:51Z",
-   "image": null,
-   "tags": [
-    "online"
-   ],
-   "category": "lv-calendar",
-   "status": "ok",
-   "extra": {
-    "start": "2026-12-03",
-    "end": null,
-    "all_day": true,
-    "location": "Zoom",
-    "city": null,
-    "state": null,
-    "country": null,
-    "region": null,
-    "online_url": "https://us02web.zoom.us/j/87120368287?pwd=VYskKcQbHB4KtZiTk0EmDcMuJO95kV.1",
-    "platform": "Zoom",
-    "website": null,
-    "organizer": null,
-    "flyer_url": null,
-    "flyer_thumb": null,
-    "scope": "online",
-    "online": true,
-    "site": "lavina",
-    "date_text": "Diciembre 3, 2026"
    }
   }
  ],

@@ -1,19 +1,19 @@
 {
  "source": "podcasts",
- "updated": "2026-12-03T20:32:48Z",
- "attempted": "2026-12-03T20:32:48Z",
+ "updated": "2026-12-04T06:18:00Z",
+ "attempted": "2026-12-04T06:18:00Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
  "stats": {
-  "fetched": 319,
-  "new": 0,
-  "total": 319,
-  "active": 319,
+  "fetched": 320,
+  "new": 1,
+  "total": 320,
+  "active": 320,
   "gone": 0,
   "spanish": 4,
   "shows": {
@@ -22,33 +22,72 @@
     "name": "AA Grapevine's Podcast",
     "episodes": 272,
     "latest": "2026-11-30T05:15:00Z",
-    "updated": "2026-12-03T20:32:48Z"
+    "updated": "2026-12-04T06:18:00Z"
    },
    "wo": {
     "ok": true,
     "name": "Grapevine Weekly Open AA Meeting",
-    "episodes": 43,
-    "latest": "2026-11-27T05:15:00Z",
-    "updated": "2026-12-03T20:32:48Z"
+    "episodes": 44,
+    "latest": "2026-12-04T05:15:00Z",
+    "updated": "2026-12-04T06:18:00Z"
    },
    "lvo": {
     "ok": true,
     "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
     "episodes": 4,
     "latest": "2026-11-30T05:15:00Z",
-    "updated": "2026-12-03T20:32:48Z"
+    "updated": "2026-12-04T06:18:00Z"
    }
   },
   "missing_from_feed": 0,
   "gone_checks": 0,
   "discovery_checked": "2026-11-27T17:33:32Z",
   "discovered_feeds": [],
-  "seconds": 3.7,
+  "seconds": 3.2,
   "artwork": 4,
   "artwork_missing": 0,
   "artwork_removed": 0
  },
  "items": [
+  {
+   "id": "pod:wo:0bded302cb47",
+   "source": "podcast",
+   "kind": "episode",
+   "url": "https://player.captivate.fm/episode/9874a56a-b250-4fac-8dec-63b731cee194",
+   "title": "Grapevine Weekly Open AA Meeting, December 2, 2026 [Season 2, Episode 23]",
+   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 2, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Amy and Mark, who share their experience, strength…",
+   "lang": "en",
+   "date": "2026-12-04T05:15:00Z",
+   "first_seen": "2026-12-04T06:18:00Z",
+   "last_seen": "2026-12-04T06:18:00Z",
+   "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
+   "tags": [
+    "season-2"
+   ],
+   "category": "wo",
+   "status": "ok",
+   "extra": {
+    "audio_url": "https://episodes.captivate.fm/episode/9874a56a-b250-4fac-8dec-63b731cee194.mp3",
+    "audio_type": "audio/mpeg",
+    "audio_bytes": 80984312,
+    "duration_sec": 3374,
+    "season": 2,
+    "episode": 23,
+    "episode_type": "full",
+    "show": "wo",
+    "show_name": "Grapevine Weekly Open AA Meeting",
+    "link": "https://www.aagrapevine.org/grapevine-weekly-open",
+    "player_url": "https://player.captivate.fm/episode/9874a56a-b250-4fac-8dec-63b731cee194",
+    "show_web": "https://www.aagrapevine.org/grapevine-weekly-open",
+    "apple": "https://podcasts.apple.com/us/podcast/grapevine-weekly-open-aa-meeting/id1874809908",
+    "spotify": "https://open.spotify.com/show/2jk469TmDC31spPqf8L0SF",
+    "amazon": "https://music.amazon.com/podcasts/8dfb5269-8733-42f3-b075-2d9e596bf4c5/grapevine-weekly-open-aa-meeting",
+    "weekly_open": "grapevine",
+    "meeting_date": "2026-12-02",
+    "generic_title": false,
+    "thumb": "/assets/cache/pod/3e3cd0ac7162b7fe.webp"
+   }
+  },
   {
    "id": "pod:gv:de6bffb5a500",
    "source": "podcast",
@@ -11704,7 +11743,7 @@
    "apple": "https://podcasts.apple.com/us/podcast/grapevine-weekly-open-aa-meeting/id1874809908",
    "spotify": "https://open.spotify.com/show/2jk469TmDC31spPqf8L0SF",
    "amazon": "https://music.amazon.com/podcasts/8dfb5269-8733-42f3-b075-2d9e596bf4c5/grapevine-weekly-open-aa-meeting",
-   "episodes": 43,
+   "episodes": 44,
    "thumb": "/assets/cache/pod/3e3cd0ac7162b7fe.webp"
   },
   {

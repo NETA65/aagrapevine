@@ -1,7 +1,7 @@
 {
  "source": "quote",
- "updated": "2026-12-03T12:11:10Z",
- "attempted": "2026-12-03T12:11:10Z",
+ "updated": "2026-12-04T06:18:21Z",
+ "attempted": "2026-12-04T06:18:21Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -13,7 +13,7 @@
   "fetched": 2,
   "parsed": 2,
   "requests": 2,
-  "today": "2026-12-03",
+  "today": "2026-12-04",
   "new": 0
  },
  "items": [
@@ -245,19 +245,6 @@
     "url": "https://www.aagrapevine.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
     "seen": "2026-11-21T11:26:32Z"
-   },
-   {
-    "pub": "gv",
-    "lang": "en",
-    "date": "2026-11-20",
-    "heading": "Grapevine Daily Quote November 20",
-    "text": "Human beings come and go, but principles go on and on.",
-    "attribution": "“People and Principles,” Jackson, Michigan, October 1971, Best of the Grapevine, Volume 2",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "seen": "2026-11-20T10:14:20Z"
    }
   ],
   "lv": [
@@ -429,19 +416,6 @@
     "url": "https://www.aalavina.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
     "seen": "2026-11-21T11:26:42Z"
-   },
-   {
-    "pub": "lv",
-    "lang": "es",
-    "date": "2026-11-20",
-    "heading": "Cita Diaria con La Viña Noviembre 20",
-    "text": "El que conciba a Dios como una serie de leyes cósmicas inmutables o un anciano de bata y barba blancas, es total y gloriosamente irrelevante. Lo único importante son mis valores y actitudes, y las acciones que desencadenan.",
-    "attribution": "“La fe es acción”. CULVER CITY, CALIFORNIA, MAYO DE 1977",
-    "source": "Spiritual Awakenings",
-    "source_lang": "es",
-    "url": "https://www.aalavina.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "seen": "2026-11-20T10:14:30Z"
    }
   ]
  }
