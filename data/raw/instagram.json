@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-03T20:34:04Z",
- "attempted": "2026-12-03T20:34:04Z",
+ "updated": "2026-12-04T16:06:45Z",
+ "attempted": "2026-12-04T16:06:45Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "held": 0
  },
@@ -27,23 +27,84 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 25,
+   "checked": 30,
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 2,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 285,
+  "new": 2,
+  "total": 287,
   "per_account": {
-   "gv": 143,
-   "lv": 142
+   "gv": 144,
+   "lv": 143
   },
-  "requests": 27,
+  "requests": 32,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DghtSu6jaJR",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DghtSu6jaJR/",
+   "title": "“I am finally leaning really to live one day at a time and to appreciate and be alert to…",
+   "summary": "“I am finally leaning really to live one day at a time and to appreciate and be alert to the beautiful, marvel-filled, albeit sometimes infuriating world around me. This is a startlingly pleasant reward.” “Beyond the Generation Gap,” Saratoga, California, August 1985, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-04T12:30:17Z",
+   "first_seen": "2026-12-04T16:06:45Z",
+   "last_seen": "2026-12-04T16:06:45Z",
+   "image": "/assets/cache/ig/DghtSu6jaJR.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DghtSu6jaJR",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DghtSu6jaJR.webp",
+    "embed_url": "https://www.instagram.com/p/DghtSu6jaJR/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DghtSu6jaJR/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DghtS2xDZhw",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DghtS2xDZhw/",
+   "title": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano…",
+   "summary": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano, continuaré viviendo en un plano de mayor igualdad con los demás”. \"“La necesidad de excavar más profundo” SHREVEPORT, LUISIANA, AGOSTO DE 2012 Del AA Grapevine\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-04T12:30:17Z",
+   "first_seen": "2026-12-04T16:06:45Z",
+   "last_seen": "2026-12-04T16:06:45Z",
+   "image": "/assets/cache/ig/DghtS2xDZhw.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DghtS2xDZhw",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DghtS2xDZhw.webp",
+    "embed_url": "https://www.instagram.com/p/DghtS2xDZhw/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DghtS2xDZhw/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DgfZqg1jQIr",
    "source": "instagram",
@@ -8633,9 +8694,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17137,
-   "posts": 4082,
+   "posts": 4084,
    "owner_id": "48108439509",
-   "checked": "2026-12-03T20:32:49Z",
+   "checked": "2026-12-04T16:05:20Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-11-27T17:34:34Z"
   },
@@ -8645,9 +8706,9 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3111,
+   "posts": 3113,
    "owner_id": "48275839129",
-   "checked": "2026-12-03T20:32:52Z",
+   "checked": "2026-12-04T16:05:22Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-11-27T17:34:34Z"
   }
@@ -8753,7 +8814,7 @@
    "checked": "2026-12-03T20:32:52Z"
   },
   "DeHGu2Yl-6l": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeHMGIfANDj": {
    "checked": "2026-12-03T20:32:52Z"
@@ -8768,25 +8829,25 @@
    "checked": "2026-12-03T20:32:52Z"
   },
   "DeJrhtXF7XV": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeMQUqWjINJ": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeMQUmZjL_1": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeMTwPXjMKc": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeMghbFR3oI": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeMg_x2A8zs": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeMhgvov9lB": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeNAYtXjHk1": {
    "checked": "2026-12-01T01:52:10Z"
@@ -8795,7 +8856,7 @@
    "checked": "2026-12-01T01:52:10Z"
   },
   "DeO1HeJDJa6": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeO1HexjHK2": {
    "checked": "2026-12-01T01:52:10Z"
@@ -8921,43 +8982,43 @@
    "checked": "2026-12-03T20:32:52Z"
   },
   "Derh5HJF8Pr": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "Derh5O8l7Ms": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "Detup7GFy91": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "Detup87FzKQ": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeuGtQiCc4j": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DeuGuAgmrsA": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DewTc02DffK": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DewTcznDckq": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DewhNVqjeSy": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DewhTx7RbH_": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DexN0JlDhyO": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "Dey4PvWjRuh": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "Dey4PwaDdfm": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DezQX9WydDC": {
    "checked": "2026-12-01T01:52:10Z"
@@ -9224,28 +9285,28 @@
    "checked": "2026-12-03T15:02:03Z"
   },
   "DfpUhn-uR2-": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DfromXwDcqw": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DfromhGjVoF": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "Dfsp1MUDaKC": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "Dfsp1OuDapB": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "Dft_KG2AJow": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DfuNZRDDf6q": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DfuNZdJDU2m": {
-   "checked": "2026-11-30T20:23:02Z"
+   "checked": "2026-12-04T16:05:22Z"
   },
   "DfulbWiDW-F": {
    "checked": "2026-12-01T01:52:10Z"

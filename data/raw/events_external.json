@@ -1,12 +1,12 @@
 {
  "source": "events_external",
- "updated": "2026-12-04T06:18:05Z",
- "attempted": "2026-12-04T06:18:05Z",
+ "updated": "2026-12-04T16:11:16Z",
+ "attempted": "2026-12-04T16:11:16Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 1,
+  "removed": 0,
   "held": 0
  },
  "stats": {
@@ -24,7 +24,7 @@
   "online_es": 1,
   "items": 4,
   "new": 0,
-  "requests": 1
+  "requests": 38
  },
  "items": [
   {

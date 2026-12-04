@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-04T13:23:35Z",
+ "updated": "2026-12-04T16:14:35Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DghtS2xDZhw",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DghtS2xDZhw/",
+   "title": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano…",
+   "summary": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano, continuaré viviendo en un plano de mayor igualdad con los demás”. \"“La necesidad de excavar más profundo” SHREVEPORT, LUISIANA, AGOSTO DE 2012 Del AA Grapevine\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-04T12:30:17Z",
+   "first_seen": "2026-12-04T16:06:45Z",
+   "image": "/assets/cache/ig/DghtS2xDZhw.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DghtS2xDZhw",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DghtS2xDZhw.webp",
+    "embed_url": "https://www.instagram.com/p/DghtS2xDZhw/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DghtS2xDZhw/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Insofar as you continue to see the inherent value and dignity of every human being …",
+     "es": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano…"
+    },
+    "summary": {
+     "en": "“Insofar as I continue to see the inherent value and dignity of every human being, I will continue to live on a level of greater equality with others.” \"The need to dig deeper\" shreveport, luisiana, August 2012 From AA Grapevine\" Daily Quote in www.aalavina.org",
+     "es": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano, continuaré viviendo en un plano de mayor igualdad con los demás”. \"“La necesidad de excavar más profundo” SHREVEPORT, LUISIANA, AGOSTO DE 2012 Del AA Grapevine\" Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-04T12:30:17Z"
+  },
+  {
+   "id": "ig:DghtSu6jaJR",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DghtSu6jaJR/",
+   "title": "“I am finally leaning really to live one day at a time and to appreciate and be alert to…",
+   "summary": "“I am finally leaning really to live one day at a time and to appreciate and be alert to the beautiful, marvel-filled, albeit sometimes infuriating world around me. This is a startlingly pleasant reward.” “Beyond the Generation Gap,” Saratoga, California, August 1985, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-04T12:30:17Z",
+   "first_seen": "2026-12-04T16:06:45Z",
+   "image": "/assets/cache/ig/DghtSu6jaJR.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DghtSu6jaJR",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DghtSu6jaJR.webp",
+    "embed_url": "https://www.instagram.com/p/DghtSu6jaJR/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DghtSu6jaJR/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“I am finally leaning really to live one day at a time and to appreciate and be alert to…",
+     "es": "“Finalmente me estoy inclinando realmente a vivir Un día a la vez y a apreciar y estar alerta a …"
+    },
+    "summary": {
+     "en": "“I am finally leaning really to live one day at a time and to appreciate and be alert to the beautiful, marvel-filled, albeit sometimes infuriating world around me. This is a startlingly pleasant reward.” “Beyond the Generation Gap,” Saratoga, California, August 1985, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+     "es": "“Finalmente me estoy inclinando realmente a vivir Un día a la vez y a apreciar y estar alerta ante el hermoso, lleno de maravillas, aunque a veces infureciendo mundo alrededor de mí. Esta es una recompensa sorprendentemente agradable”. “Más allá de la brecha de generación”, Saratoga, California, agosto de 1985, el grupo base: latido cardíaco de AA Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-04T12:30:17Z"
+  },
   {
    "id": "drive:1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
    "source": "drive",
@@ -121,6 +209,54 @@
    ],
    "is_new": true,
    "wn_date": "2026-12-04T12:00:00Z"
+  },
+  {
+   "id": "yt:1g8oHRas6GE",
+   "source": "youtube",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=1g8oHRas6GE",
+   "title": "Grapevine Weekly Open AA Meeting, December 2, 2026 [Season 2, Episode 23]",
+   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 2, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Amy and Mark, who share their experience, strength…",
+   "lang": "en",
+   "date": "2026-12-04T05:23:41Z",
+   "first_seen": "2026-12-04T16:05:18Z",
+   "image": "https://i.ytimg.com/vi/1g8oHRas6GE/hqdefault.jpg",
+   "tags": [
+    "season-2",
+    "weekly-open",
+    "live"
+   ],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "video_id": "1g8oHRas6GE",
+    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
+    "duration_sec": null,
+    "playlists": [
+     "Grapevine Weekly Open AA Meeting"
+    ],
+    "is_short": false,
+    "views": 36,
+    "is_live_recording": true,
+    "date_approx": false,
+    "season": 2,
+    "episode": 23
+   },
+   "i18n": {
+    "title": {
+     "en": "Grapevine Weekly Open AA Meeting, December 2, 2026 [Season 2, Episode 23]",
+     "es": "Grapevine Weekly Open AA Meeting, 2 de diciembre de 2026 [Temporada 2, Episodio 23]"
+    },
+    "summary": {
+     "en": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 2, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Amy and Mark, who share their experience, strength…",
+     "es": "En este AA Grapevine Podcast, usted escuchará una grabación de la reunión abierta AA de Grapevine, celebrada el 2 de diciembre de 2026. Nos reunimos cada miércoles al mediodía (hora del Este) y esperamos que se una a nosotros. El código de Zoom es 871 2036 8287 y la contraseña es 238047. Cada reunión se graba y distribuye como podcast. Esta semana el líder de la reunión Matt da la bienvenida a los oradores Amy y Mark, que comparten su experiencia, fuerza …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-04T05:23:41Z"
   },
   {
    "id": "pod:wo:0bded302cb47",
@@ -1035,7 +1171,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 82,
+    "views": 99,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1081,7 +1217,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 212,
+    "views": 239,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2682,7 +2818,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 207,
+    "views": 222,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3577,7 +3713,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 294,
+    "views": 300,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -3623,7 +3759,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 101,
+    "views": 106,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -4301,7 +4437,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 228,
+    "views": 230,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -5423,7 +5559,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 247,
+    "views": 250,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -5643,7 +5779,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 305,
+    "views": 306,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -5689,7 +5825,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 204,
+    "views": 206,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -7397,240 +7533,6 @@
     "author_location": {
      "en": "Rochester, New York",
      "es": "Rochester, Nueva York"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:my-christmas-day-prayer",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/my-christmas-day-prayer",
-   "title": "My Christmas Day Prayer",
-   "summary": "A newcomer is trapped in a blizzard with a bottle of whiskey and a dying husband. Calling Higher Power",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/GettyImages-2172519888.jpg?itok=WYjhGza7",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Spiritual Awakenings",
-    "author": "Mary B.",
-    "author_location": "Buffalo, New York",
-    "subtitle": "A newcomer is trapped in a blizzard with a bottle of whiskey and a dying husband. Calling Higher Power",
-    "teaser": "We had been hearing the warning all week long that the blizzard was coming. By December 23rd it was here in full force. The winds howled and the snow piled higher and higher.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Buffalo",
-     "county": null,
-     "counties": [],
-     "state": "NY",
-     "country": "US",
-     "label_en": "Buffalo, New York",
-     "label_es": "Buffalo, Nueva York"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "My Christmas Day Prayer",
-     "es": "Mi oración del día de Navidad"
-    },
-    "summary": {
-     "en": "A newcomer is trapped in a blizzard with a bottle of whiskey and a dying husband. Calling Higher Power",
-     "es": "Un recién llegado está atrapado en una ventisca con una botella de whisky y un marido moribundo. Llamando a Poder Superior"
-    },
-    "section": {
-     "en": "Spiritual Awakenings",
-     "es": "Despertares espirituales"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Buffalo, New York",
-     "es": "Buffalo, Nueva York"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:my-friend-ben",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/my-friend-ben",
-   "title": "My Friend Ben",
-   "summary": "She had no idea why he kept sharing about his drinking with her. Years later she did",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/bahia_photo_two_friends_man_and_woman_sitting_on_a_park_bench_t_5750e349-7df0-488c-a61b-144494e2564d.jpg?itok=A-22Vo0c",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Step Twelve",
-    "author": "Abbie B.",
-    "author_location": "Kennesaw, Georgia",
-    "subtitle": "She had no idea why he kept sharing about his drinking with her. Years later she did",
-    "teaser": "I’d had a long history of heavy drinking and drug use, and I always knew I had a problem.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Kennesaw",
-     "county": null,
-     "counties": [],
-     "state": "GA",
-     "country": "US",
-     "label_en": "Kennesaw, Georgia",
-     "label_es": "Kennesaw, Georgia"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "My Friend Ben",
-     "es": "Mi amigo Ben"
-    },
-    "summary": {
-     "en": "She had no idea why he kept sharing about his drinking with her. Years later she did",
-     "es": "No tenía ni idea de por qué seguía compartiendo su bebida con ella. Años más tarde lo hizo"
-    },
-    "section": {
-     "en": "Step Twelve",
-     "es": "Paso Doce"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Kennesaw, Georgia",
-     "es": "Kennesaw, Georgia"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:my-weirdos-my-people",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/my-weirdos-my-people",
-   "title": "My weirdos, My people",
-   "summary": "I didn’t come to AA on a winning streak. I showed up like a raccoon in a 99-cent store parking lot—wild-eyed, greasy and holding onto emotional garbage like it was treasure.",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/GettyImages-957796920.jpg?itok=OBnz40Nr",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Our Personal Stories",
-    "author": "Corie G.",
-    "author_location": "Mount Washington, Kentucky",
-    "subtitle": null,
-    "teaser": "I didn’t come to AA on a winning streak. I showed up like a raccoon in a 99-cent store parking lot—wild-eyed, greasy and holding onto emotional garbage like it was treasure.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Mount Washington",
-     "county": null,
-     "counties": [],
-     "state": "KY",
-     "country": "US",
-     "label_en": "Mount Washington, Kentucky",
-     "label_es": "Mount Washington, Kentucky"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "My weirdos, My people",
-     "es": "Mis raros, mi gente"
-    },
-    "summary": {
-     "en": "I didn’t come to AA on a winning streak. I showed up like a raccoon in a 99-cent store parking lot—wild-eyed, greasy and holding onto emotional garbage like it was treasure.",
-     "es": "No vine a AA en una racha ganadora. Me presenté como un mapache en un estacionamiento de 99 centavos de la tienda, ojos cerrados, grasientos y aferrarme a la basura emocional como si fuera un tesoro."
-    },
-    "section": {
-     "en": "Our Personal Stories",
-     "es": "Nuestras historias personales"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Mount Washington, Kentucky",
-     "es": "Mount Washington, Kentucky"
     }
    },
    "machine": [

@@ -1,7 +1,7 @@
 {
  "source": "articles",
- "updated": "2026-12-03T09:15:43Z",
- "attempted": "2026-12-03T09:15:43Z",
+ "updated": "2026-12-04T16:08:18Z",
+ "attempted": "2026-12-04T16:08:18Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -10894,7 +10894,7 @@
    "key": "2026-12",
    "publication": "gv",
    "hub": "https://www.aagrapevine.org/magazine",
-   "seen": "2026-12-03T09:14:20Z",
+   "seen": "2026-12-04T16:06:50Z",
    "cover": "/assets/cache/articles/870c7bae5aa6922e.webp"
   },
   "gv:2026-11": {
@@ -10918,7 +10918,7 @@
    "key": "2026-11",
    "publication": "lv",
    "hub": "https://www.aalavina.org/la-revista",
-   "seen": "2026-12-03T09:14:30Z",
+   "seen": "2026-12-04T16:07:02Z",
    "cover": "/assets/cache/articles/f516ec1fbfd667f4.webp"
   },
   "gv:2026-10": {
@@ -10974,7 +10974,7 @@
  },
  "archive_state": {
   "gv": {
-   "last_run": "2026-12-03T09:15:09Z",
+   "last_run": "2026-12-04T16:07:44Z",
    "pages_last_run": 7,
    "new_last_run": 0,
    "oldest_seen": "2026-10",
@@ -10982,7 +10982,7 @@
    "backfill_days": 120
   },
   "lv": {
-   "last_run": "2026-12-03T09:15:43Z",
+   "last_run": "2026-12-04T16:08:18Z",
    "pages_last_run": 6,
    "new_last_run": 0,
    "oldest_seen": "2026-07",

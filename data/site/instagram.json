@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:34:04Z",
+ "updated": "2026-12-04T16:06:45Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17137,
-   "posts": 4082,
+   "posts": 4084,
    "owner_id": "48108439509",
-   "checked": "2026-12-03T20:32:49Z",
+   "checked": "2026-12-04T16:05:20Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,99 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3111,
+   "posts": 3113,
    "owner_id": "48275839129",
-   "checked": "2026-12-03T20:32:52Z",
+   "checked": "2026-12-04T16:05:22Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DghtSu6jaJR",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DghtSu6jaJR/",
+   "title": "“I am finally leaning really to live one day at a time and to appreciate and be alert to…",
+   "summary": "“I am finally leaning really to live one day at a time and to appreciate and be alert to the beautiful, marvel-filled, albeit sometimes infuriating world around me. This is a startlingly pleasant reward.” “Beyond the Generation Gap,” Saratoga, California, August 1985, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-04T12:30:17Z",
+   "first_seen": "2026-12-04T16:06:45Z",
+   "image": "/assets/cache/ig/DghtSu6jaJR.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DghtSu6jaJR",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DghtSu6jaJR.webp",
+    "embed_url": "https://www.instagram.com/p/DghtSu6jaJR/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DghtSu6jaJR/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“I am finally leaning really to live one day at a time and to appreciate and be alert to…",
+     "es": "“Finalmente me estoy inclinando realmente a vivir Un día a la vez y a apreciar y estar alerta a …"
+    },
+    "summary": {
+     "en": "“I am finally leaning really to live one day at a time and to appreciate and be alert to the beautiful, marvel-filled, albeit sometimes infuriating world around me. This is a startlingly pleasant reward.” “Beyond the Generation Gap,” Saratoga, California, August 1985, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+     "es": "“Finalmente me estoy inclinando realmente a vivir Un día a la vez y a apreciar y estar alerta ante el hermoso, lleno de maravillas, aunque a veces infureciendo mundo alrededor de mí. Esta es una recompensa sorprendentemente agradable”. “Más allá de la brecha de generación”, Saratoga, California, agosto de 1985, el grupo base: latido cardíaco de AA Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DghtS2xDZhw",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DghtS2xDZhw/",
+   "title": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano…",
+   "summary": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano, continuaré viviendo en un plano de mayor igualdad con los demás”. \"“La necesidad de excavar más profundo” SHREVEPORT, LUISIANA, AGOSTO DE 2012 Del AA Grapevine\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-04T12:30:17Z",
+   "first_seen": "2026-12-04T16:06:45Z",
+   "image": "/assets/cache/ig/DghtS2xDZhw.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DghtS2xDZhw",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DghtS2xDZhw.webp",
+    "embed_url": "https://www.instagram.com/p/DghtS2xDZhw/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DghtS2xDZhw/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Insofar as you continue to see the inherent value and dignity of every human being …",
+     "es": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano…"
+    },
+    "summary": {
+     "en": "“Insofar as I continue to see the inherent value and dignity of every human being, I will continue to live on a level of greater equality with others.” \"The need to dig deeper\" shreveport, luisiana, August 2012 From AA Grapevine\" Daily Quote in www.aalavina.org",
+     "es": "“En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano, continuaré viviendo en un plano de mayor igualdad con los demás”. \"“La necesidad de excavar más profundo” SHREVEPORT, LUISIANA, AGOSTO DE 2012 Del AA Grapevine\" Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DgfZqkJjS1T",
    "source": "instagram",
