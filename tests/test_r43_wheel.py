@@ -265,8 +265,10 @@ class Built(unittest.TestCase):
                 # the line under the wheel, in presentation mode too: its words the script's (the year of the moment)
                 copy = soup.select(".whl-play > .whl-copy")
                 self.assertEqual([(c["x-text"], c.get_text()) for c in copy], [("copyright()", "")])
-                # nothing typed that prints has a limit of characters but the title and a prize (what a segment holds)
-                self.assertEqual(sorted(e.get("maxlength") for e in soup.select(".whl-app [maxlength]")), ["28", "60"])
+                # nothing typed that prints has a limit of characters but the title and a prize (what a segment holds).
+                # Read in the page's text: a prize's box is in an x-for <template>, whose content lxml 6.2 (GitHub's
+                # runner) keeps out of the tree it gives
+                self.assertEqual(sorted(re.findall(r'maxlength="(\d+)"', self.b["pages"][url])), ["28", "60"])
 
     def test_the_raffles_printed_foot(self):
         for L, url in RAFFLE.items():

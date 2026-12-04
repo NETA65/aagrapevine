@@ -249,9 +249,11 @@ class MediaSlides(unittest.TestCase):
             # the focus back on the slides (a click outside the player), then K again: no second player, and the
             # keyboard goes back into Drive's page
             page.evaluate("() => document.querySelector('[data-gvp]').focus()")
-            # (Drive's page is another process: it hears of the focus a moment later)
-            fake.wait_for_function("() => !document.hasFocus()", timeout=10_000)
+            # (asked of the slides' page: Drive's page is another process, and on GitHub's runner its hasFocus() may
+            # never hear that it lost the focus — so the room's window says where the keyboard is)
+            page.wait_for_function("() => document.activeElement === document.querySelector('[data-gvp]')", timeout=10_000)
             page.keyboard.press("k")
+            page.wait_for_function(f"() => document.activeElement === document.querySelector('{FRAME}')", timeout=10_000)
             fake.wait_for_function("() => document.hasFocus()", timeout=10_000)
             self.assertEqual(page.evaluate("() => document.querySelectorAll('iframe').length"), 1)
             self.assertTrue(fake.evaluate("() => document.hasFocus()"), "K again: the keyboard in Drive's page again")
