@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:18:23Z",
+ "updated": "2026-12-04T13:23:35Z",
  "fixture": false,
  "items": [
   {
@@ -465,7 +465,7 @@
    "kind": "event",
    "url": "/events/#2027-01-17-neta65-gsr-dcm-orientation-central",
    "title": "GSR/DCM Orientation 2027 — Central",
-   "summary": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Lewisville Group in Lewisville. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+   "summary": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
    "lang": "en",
    "date": "2027-01-17T19:00:00Z",
    "first_seen": "2026-11-19T09:44:37Z",
@@ -479,28 +479,32 @@
    "status": "ok",
    "extra": {
     "start": "2027-01-17T19:00:00Z",
-    "end": "2027-01-18T00:00:00Z",
+    "end": "2027-01-17T23:30:00Z",
     "all_day": false,
     "location": "Lewisville Group, 1305 S. State Hwy 121, Bldg A Suite 105, Lewisville, TX 75067",
-    "online_url": null,
-    "flyer_url": null,
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
     "flyer_thumb": null,
     "city": "Lewisville",
     "state": "TX",
-    "body_md": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Lewisville Group in Lewisville. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+    "body_md": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
     "slug": "2027-01-17-neta65-gsr-dcm-orientation-central",
     "file": "content/events/2027-01-17-neta65-gsr-dcm-orientation-central.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
     "own_i18n": {
      "title": {
       "es": "Orientación para RSG y MCD 2027 — Central"
      },
      "summary": {
-      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Lewisville Group de Lewisville. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
      },
      "body_md": {
-      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Lewisville Group de Lewisville. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
      }
     },
+    "platform": "Zoom",
     "past": false
    },
    "i18n": {
@@ -509,12 +513,12 @@
      "es": "Orientación para RSG y MCD 2027 — Central"
     },
     "summary": {
-     "en": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Lewisville Group in Lewisville. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Lewisville Group de Lewisville. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+     "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
     },
     "body_md": {
-     "en": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Lewisville Group in Lewisville. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Lewisville Group de Lewisville. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+     "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
     }
    },
    "machine": [],
@@ -581,7 +585,7 @@
    "kind": "event",
    "url": "/events/#2027-01-24-neta65-gsr-dcm-orientation-west",
    "title": "GSR/DCM Orientation 2027 — West",
-   "summary": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Eastland Group in Eastland. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+   "summary": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
    "lang": "en",
    "date": "2027-01-24T19:00:00Z",
    "first_seen": "2026-11-19T09:44:37Z",
@@ -595,28 +599,32 @@
    "status": "ok",
    "extra": {
     "start": "2027-01-24T19:00:00Z",
-    "end": "2027-01-25T00:00:00Z",
+    "end": "2027-01-24T23:30:00Z",
     "all_day": false,
     "location": "Eastland Group, 302 North College Ave, Eastland, TX 76448",
-    "online_url": null,
-    "flyer_url": null,
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
     "flyer_thumb": null,
     "city": "Eastland",
     "state": "TX",
-    "body_md": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Eastland Group in Eastland. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+    "body_md": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
     "slug": "2027-01-24-neta65-gsr-dcm-orientation-west",
     "file": "content/events/2027-01-24-neta65-gsr-dcm-orientation-west.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
     "own_i18n": {
      "title": {
       "es": "Orientación para RSG y MCD 2027 — Oeste"
      },
      "summary": {
-      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Eastland Group de Eastland. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
      },
      "body_md": {
-      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Eastland Group de Eastland. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
      }
     },
+    "platform": "Zoom",
     "past": false
    },
    "i18n": {
@@ -625,12 +633,12 @@
      "es": "Orientación para RSG y MCD 2027 — Oeste"
     },
     "summary": {
-     "en": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Eastland Group in Eastland. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Eastland Group de Eastland. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+     "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
     },
     "body_md": {
-     "en": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Eastland Group in Eastland. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Eastland Group de Eastland. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+     "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
     }
    },
    "machine": [],
@@ -752,7 +760,7 @@
    "kind": "event",
    "url": "/events/#2027-01-31-neta65-gsr-dcm-orientation-east",
    "title": "GSR/DCM Orientation 2027 — East",
-   "summary": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Downtown Suburban Group in Tyler. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+   "summary": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
    "lang": "en",
    "date": "2027-01-31T19:00:00Z",
    "first_seen": "2026-11-19T09:44:37Z",
@@ -766,28 +774,32 @@
    "status": "ok",
    "extra": {
     "start": "2027-01-31T19:00:00Z",
-    "end": "2027-02-01T00:00:00Z",
+    "end": "2027-01-31T23:30:00Z",
     "all_day": false,
     "location": "Downtown Suburban Group, 1700 E Front St., Tyler, TX 75702",
-    "online_url": null,
-    "flyer_url": null,
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
     "flyer_thumb": null,
     "city": "Tyler",
     "state": "TX",
-    "body_md": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Downtown Suburban Group in Tyler. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+    "body_md": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
     "slug": "2027-01-31-neta65-gsr-dcm-orientation-east",
     "file": "content/events/2027-01-31-neta65-gsr-dcm-orientation-east.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
     "own_i18n": {
      "title": {
       "es": "Orientación para RSG y MCD 2027 — Este"
      },
      "summary": {
-      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Downtown Suburban Group de Tyler. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
      },
      "body_md": {
-      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Downtown Suburban Group de Tyler. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
      }
     },
+    "platform": "Zoom",
     "past": false
    },
    "i18n": {
@@ -796,12 +808,12 @@
      "es": "Orientación para RSG y MCD 2027 — Este"
     },
     "summary": {
-     "en": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Downtown Suburban Group in Tyler. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Downtown Suburban Group de Tyler. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+     "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
     },
     "body_md": {
-     "en": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Downtown Suburban Group in Tyler. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Downtown Suburban Group de Tyler. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+     "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
     }
    },
    "machine": [],

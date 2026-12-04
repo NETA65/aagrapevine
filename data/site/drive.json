@@ -1,7 +1,125 @@
 {
- "updated": "2026-12-04T07:06:27Z",
+ "updated": "2026-12-04T13:23:10Z",
  "fixture": false,
  "items": [
+  {
+   "id": "drive:1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/view",
+   "title": "77th GSC Preliminary Agenda",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-04T13:23:10Z",
+   "image": "https://lh3.googleusercontent.com/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+    "mime": "application/pdf",
+    "name": "77th GSC Preliminary Agenda.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/view",
+    "preview_url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "12:32 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "77th GSC Preliminary Agenda",
+     "es": "77.º GSC programa preliminar"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "drive:1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+   "source": "drive",
+   "kind": "photo",
+   "url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+   "title": "GSR DCM Orientations",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-04T13:23:10Z",
+   "image": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w600",
+   "tags": [
+    "panel-77",
+    "png"
+   ],
+   "category": "flyers",
+   "status": "ok",
+   "extra": {
+    "file_id": "1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+    "mime": "image/png",
+    "name": "GSR DCM Orientations.png",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "flyers"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+    "preview_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w600",
+    "image_url": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w1600",
+    "is_image": true,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PNG",
+    "folder_id": "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8",
+    "folder_url": "https://drive.google.com/drive/folders/1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8"
+    ],
+    "modified_text": "12:25 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "GSR DCM Orientations",
+     "es": "Orientaciones para RSG y MCD"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "is_new": true
+  },
   {
    "id": "drive:1RDli4b0QqZjIbJr8iw8XiueEfQE6aKXI",
    "source": "drive",

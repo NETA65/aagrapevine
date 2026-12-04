@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-04T06:17:57Z",
- "attempted": "2026-12-04T06:17:57Z",
+ "updated": "2026-12-04T13:23:10Z",
+ "attempted": "2026-12-04T13:23:10Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "held": 0
  },
@@ -27,25 +27,25 @@
   "loose_skipped": 1,
   "skipped_panels": [],
   "folders": 111,
-  "files": 1233,
-  "fetched": 1233,
-  "new": 0,
+  "files": 1235,
+  "fetched": 1235,
+  "new": 2,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
   "by_category": {
    "photos": 1160,
-   "flyers": 33,
+   "flyers": 34,
    "booth": 19,
    "slides": 13,
    "reports": 4,
-   "notes": 2,
+   "notes": 3,
    "announcements": 1,
    "workshops": 1
   },
   "by_kind": {
-   "photo": 1202,
-   "document": 14,
+   "photo": 1203,
+   "document": 15,
    "slides": 13,
    "video_file": 3,
    "announcement": 1
@@ -120,6 +120,100 @@
   }
  },
  "items": [
+  {
+   "id": "drive:1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+   "source": "drive",
+   "kind": "photo",
+   "url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+   "title": "GSR DCM Orientations",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-04T13:23:10Z",
+   "last_seen": "2026-12-04T13:23:10Z",
+   "image": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w600",
+   "tags": [
+    "panel-77",
+    "png"
+   ],
+   "category": "flyers",
+   "status": "ok",
+   "extra": {
+    "file_id": "1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+    "mime": "image/png",
+    "name": "GSR DCM Orientations.png",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "flyers"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+    "preview_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w600",
+    "image_url": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w1600",
+    "is_image": true,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PNG",
+    "folder_id": "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8",
+    "folder_url": "https://drive.google.com/drive/folders/1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8"
+    ],
+    "modified_text": "12:25 am"
+   }
+  },
+  {
+   "id": "drive:1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/view",
+   "title": "77th GSC Preliminary Agenda",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-04T13:23:10Z",
+   "last_seen": "2026-12-04T13:23:10Z",
+   "image": "https://lh3.googleusercontent.com/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+    "mime": "application/pdf",
+    "name": "77th GSC Preliminary Agenda.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/view",
+    "preview_url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "12:32 am"
+   }
+  },
   {
    "id": "drive:1RDli4b0QqZjIbJr8iw8XiueEfQE6aKXI",
    "source": "drive",

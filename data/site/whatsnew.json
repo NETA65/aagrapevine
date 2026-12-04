@@ -1,7 +1,127 @@
 {
- "updated": "2026-12-04T06:18:23Z",
+ "updated": "2026-12-04T13:23:35Z",
  "fixture": false,
  "items": [
+  {
+   "id": "drive:1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+   "source": "drive",
+   "kind": "photo",
+   "url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+   "title": "GSR DCM Orientations",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-04T13:23:10Z",
+   "image": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w600",
+   "tags": [
+    "panel-77",
+    "png"
+   ],
+   "category": "flyers",
+   "status": "ok",
+   "extra": {
+    "file_id": "1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+    "mime": "image/png",
+    "name": "GSR DCM Orientations.png",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "flyers"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+    "preview_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w600",
+    "image_url": "https://lh3.googleusercontent.com/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh=w1600",
+    "is_image": true,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PNG",
+    "folder_id": "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8",
+    "folder_url": "https://drive.google.com/drive/folders/1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8"
+    ],
+    "modified_text": "12:25 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "GSR DCM Orientations",
+     "es": "Orientaciones para RSG y MCD"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "is_new": true,
+   "wn_date": "2026-12-04T12:00:00Z"
+  },
+  {
+   "id": "drive:1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/view",
+   "title": "77th GSC Preliminary Agenda",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-04T13:23:10Z",
+   "image": "https://lh3.googleusercontent.com/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+    "mime": "application/pdf",
+    "name": "77th GSC Preliminary Agenda.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/view",
+    "preview_url": "https://drive.google.com/file/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1O98jON267jjCMTIBh_yonB3fAXKPz7Ex",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1O98jON267jjCMTIBh_yonB3fAXKPz7Ex=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "12:32 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "77th GSC Preliminary Agenda",
+     "es": "77.º GSC programa preliminar"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-04T12:00:00Z"
+  },
   {
    "id": "pod:wo:0bded302cb47",
    "source": "podcast",
@@ -4064,7 +4184,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-20T12:30:15Z"
   },
   {
@@ -4108,7 +4228,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-20T12:30:15Z"
   },
   {
@@ -4152,7 +4272,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-20T10:33:16Z"
   },
   {
@@ -4550,7 +4670,7 @@
    "kind": "event",
    "url": "/events/#2027-01-17-neta65-gsr-dcm-orientation-central",
    "title": "GSR/DCM Orientation 2027 — Central",
-   "summary": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Lewisville Group in Lewisville. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+   "summary": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
    "lang": "en",
    "date": "2027-01-17T19:00:00Z",
    "first_seen": "2026-11-19T09:44:37Z",
@@ -4564,28 +4684,32 @@
    "status": "ok",
    "extra": {
     "start": "2027-01-17T19:00:00Z",
-    "end": "2027-01-18T00:00:00Z",
+    "end": "2027-01-17T23:30:00Z",
     "all_day": false,
     "location": "Lewisville Group, 1305 S. State Hwy 121, Bldg A Suite 105, Lewisville, TX 75067",
-    "online_url": null,
-    "flyer_url": null,
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
     "flyer_thumb": null,
     "city": "Lewisville",
     "state": "TX",
-    "body_md": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Lewisville Group in Lewisville. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+    "body_md": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
     "slug": "2027-01-17-neta65-gsr-dcm-orientation-central",
     "file": "content/events/2027-01-17-neta65-gsr-dcm-orientation-central.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
     "own_i18n": {
      "title": {
       "es": "Orientación para RSG y MCD 2027 — Central"
      },
      "summary": {
-      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Lewisville Group de Lewisville. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
      },
      "body_md": {
-      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Lewisville Group de Lewisville. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
      }
     },
+    "platform": "Zoom",
     "past": false
    },
    "i18n": {
@@ -4594,12 +4718,12 @@
      "es": "Orientación para RSG y MCD 2027 — Central"
     },
     "summary": {
-     "en": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Lewisville Group in Lewisville. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Lewisville Group de Lewisville. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+     "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
     },
     "body_md": {
-     "en": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Lewisville Group in Lewisville. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Lewisville Group de Lewisville. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+     "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
     }
    },
    "machine": [],
@@ -4612,7 +4736,7 @@
    "kind": "event",
    "url": "/events/#2027-01-24-neta65-gsr-dcm-orientation-west",
    "title": "GSR/DCM Orientation 2027 — West",
-   "summary": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Eastland Group in Eastland. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+   "summary": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
    "lang": "en",
    "date": "2027-01-24T19:00:00Z",
    "first_seen": "2026-11-19T09:44:37Z",
@@ -4626,28 +4750,32 @@
    "status": "ok",
    "extra": {
     "start": "2027-01-24T19:00:00Z",
-    "end": "2027-01-25T00:00:00Z",
+    "end": "2027-01-24T23:30:00Z",
     "all_day": false,
     "location": "Eastland Group, 302 North College Ave, Eastland, TX 76448",
-    "online_url": null,
-    "flyer_url": null,
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
     "flyer_thumb": null,
     "city": "Eastland",
     "state": "TX",
-    "body_md": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Eastland Group in Eastland. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+    "body_md": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
     "slug": "2027-01-24-neta65-gsr-dcm-orientation-west",
     "file": "content/events/2027-01-24-neta65-gsr-dcm-orientation-west.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
     "own_i18n": {
      "title": {
       "es": "Orientación para RSG y MCD 2027 — Oeste"
      },
      "summary": {
-      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Eastland Group de Eastland. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
      },
      "body_md": {
-      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Eastland Group de Eastland. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
      }
     },
+    "platform": "Zoom",
     "past": false
    },
    "i18n": {
@@ -4656,12 +4784,12 @@
      "es": "Orientación para RSG y MCD 2027 — Oeste"
     },
     "summary": {
-     "en": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Eastland Group in Eastland. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Eastland Group de Eastland. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+     "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
     },
     "body_md": {
-     "en": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Eastland Group in Eastland. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Eastland Group de Eastland. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+     "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
     }
    },
    "machine": [],
@@ -4674,7 +4802,7 @@
    "kind": "event",
    "url": "/events/#2027-01-31-neta65-gsr-dcm-orientation-east",
    "title": "GSR/DCM Orientation 2027 — East",
-   "summary": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Downtown Suburban Group in Tyler. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+   "summary": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
    "lang": "en",
    "date": "2027-01-31T19:00:00Z",
    "first_seen": "2026-11-19T09:44:37Z",
@@ -4688,28 +4816,32 @@
    "status": "ok",
    "extra": {
     "start": "2027-01-31T19:00:00Z",
-    "end": "2027-02-01T00:00:00Z",
+    "end": "2027-01-31T23:30:00Z",
     "all_day": false,
     "location": "Downtown Suburban Group, 1700 E Front St., Tyler, TX 75702",
-    "online_url": null,
-    "flyer_url": null,
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
     "flyer_thumb": null,
     "city": "Tyler",
     "state": "TX",
-    "body_md": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Downtown Suburban Group in Tyler. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
+    "body_md": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
     "slug": "2027-01-31-neta65-gsr-dcm-orientation-east",
     "file": "content/events/2027-01-31-neta65-gsr-dcm-orientation-east.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
     "own_i18n": {
      "title": {
       "es": "Orientación para RSG y MCD 2027 — Este"
      },
      "summary": {
-      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Downtown Suburban Group de Tyler. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
      },
      "body_md": {
-      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Downtown Suburban Group de Tyler. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
      }
     },
+    "platform": "Zoom",
     "past": false
    },
    "i18n": {
@@ -4718,12 +4850,12 @@
      "es": "Orientación para RSG y MCD 2027 — Este"
     },
     "summary": {
-     "en": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Downtown Suburban Group in Tyler. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Downtown Suburban Group de Tyler. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+     "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
     },
     "body_md": {
-     "en": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), at the Downtown Suburban Group in Tyler. One of the Area's three GSR/DCM orientations in 2027 (Central, West and East).",
-     "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD), en el Downtown Suburban Group de Tyler. Es una de las tres orientaciones para RSG y MCD del Área en 2027 (Central, Oeste y Este)."
+     "en": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+     "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
     }
    },
    "machine": [],
@@ -7499,164 +7631,6 @@
     "author_location": {
      "en": "Mount Washington, Kentucky",
      "es": "Mount Washington, Kentucky"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:mysterious-circle-chairs",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/mysterious-circle-chairs",
-   "title": "The Mysterious Circle of Chairs",
-   "summary": "What was this place that made Mama happy, while my sisters and I laughed and ate cookies?",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/IMG_4038.jpg?itok=njIHj3g6",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Home Group",
-    "author": "S.N.",
-    "author_location": "Memphis, Tennessee",
-    "subtitle": "What was this place that made Mama happy, while my sisters and I laughed and ate cookies?",
-    "teaser": "I remember running wild in the back of the room while my mom sat quietly in a circle of chairs. People would take turns talking while everyone else nodded.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Memphis",
-     "county": null,
-     "counties": [],
-     "state": "TN",
-     "country": "US",
-     "label_en": "Memphis, Tennessee",
-     "label_es": "Memphis, Tennessee"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "The Mysterious Circle of Chairs",
-     "es": "El misterioso círculo de sillas"
-    },
-    "summary": {
-     "en": "What was this place that made Mama happy, while my sisters and I laughed and ate cookies?",
-     "es": "¿Qué fue este lugar que hizo feliz a mamá, mientras mis hermanas y yo nos reímos y comimos galletas?"
-    },
-    "section": {
-     "en": "Home Group",
-     "es": "Grupo base"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Memphis, Tennessee",
-     "es": "Memphis, Tennessee"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:quiet-service",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/quiet-service",
-   "title": "Quiet Service",
-   "summary": "Why wasn’t everyone praising him for his amazing coffee? Turns out being the big shot isn’t the point",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/image2.jpg?itok=RUV48cBy",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Tradition Twelve",
-    "author": "Anonymous",
-    "author_location": "Galveston, Texas",
-    "subtitle": "Why wasn’t everyone praising him for his amazing coffee? Turns out being the big shot isn’t the point",
-    "teaser": "Anonymity is an AA principle that I need to continue to practice. Remembering anonymity at the level of press, radio, films and the internet is really not a problem for me.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "texas",
-     "city": "Galveston",
-     "county": "Galveston",
-     "counties": [
-      "Galveston"
-     ],
-     "state": "TX",
-     "country": "US",
-     "label_en": "Galveston, Texas",
-     "label_es": "Galveston, Texas"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "Quiet Service",
-     "es": "Servicio silencioso"
-    },
-    "summary": {
-     "en": "Why wasn’t everyone praising him for his amazing coffee? Turns out being the big shot isn’t the point",
-     "es": "¿Por qué no todo el mundo lo alababa por su increíble café? Resulta que ser el gran tiro no es el punto"
-    },
-    "section": {
-     "en": "Tradition Twelve",
-     "es": "Duodécima Tradición"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Galveston, Texas",
-     "es": "Galveston, Texas"
     }
    },
    "machine": [
