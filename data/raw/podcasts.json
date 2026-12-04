@@ -1,7 +1,7 @@
 {
  "source": "podcasts",
- "updated": "2026-12-04T16:04:34Z",
- "attempted": "2026-12-04T16:04:34Z",
+ "updated": "2026-12-04T20:44:53Z",
+ "attempted": "2026-12-04T20:44:53Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -22,28 +22,28 @@
     "name": "AA Grapevine's Podcast",
     "episodes": 272,
     "latest": "2026-11-30T05:15:00Z",
-    "updated": "2026-12-04T16:04:34Z"
+    "updated": "2026-12-04T20:44:53Z"
    },
    "wo": {
     "ok": true,
     "name": "Grapevine Weekly Open AA Meeting",
     "episodes": 44,
     "latest": "2026-12-04T05:15:00Z",
-    "updated": "2026-12-04T16:04:34Z"
+    "updated": "2026-12-04T20:44:53Z"
    },
    "lvo": {
     "ok": true,
     "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
     "episodes": 4,
     "latest": "2026-11-30T05:15:00Z",
-    "updated": "2026-12-04T16:04:34Z"
+    "updated": "2026-12-04T20:44:53Z"
    }
   },
   "missing_from_feed": 0,
   "gone_checks": 0,
   "discovery_checked": "2026-11-27T17:33:32Z",
   "discovered_feeds": [],
-  "seconds": 3.7,
+  "seconds": 3.6,
   "artwork": 4,
   "artwork_missing": 0,
   "artwork_removed": 0
@@ -736,7 +736,7 @@
    "lang": "en",
    "date": "2026-10-16T04:15:00Z",
    "first_seen": "2026-10-16T09:57:00Z",
-   "last_seen": "2026-11-27T17:32:47Z",
+   "last_seen": "2026-12-04T20:44:53Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -811,7 +811,7 @@
    "lang": "en",
    "date": "2026-10-09T04:15:00Z",
    "first_seen": "2026-10-09T07:30:20Z",
-   "last_seen": "2026-11-27T17:32:47Z",
+   "last_seen": "2026-12-04T20:44:53Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -886,7 +886,7 @@
    "lang": "en",
    "date": "2026-10-02T04:15:00Z",
    "first_seen": "2026-10-02T04:55:26Z",
-   "last_seen": "2026-11-27T17:32:47Z",
+   "last_seen": "2026-12-04T20:44:53Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"

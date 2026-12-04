@@ -1,12 +1,12 @@
 {
  "source": "drive",
- "updated": "2026-12-04T16:04:30Z",
- "attempted": "2026-12-04T16:04:30Z",
+ "updated": "2026-12-04T20:44:49Z",
+ "attempted": "2026-12-04T20:44:49Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 0,
+  "removed": 2,
   "held": 0
  },
  "stats": {
@@ -27,14 +27,14 @@
   "loose_skipped": 1,
   "skipped_panels": [],
   "folders": 111,
-  "files": 1235,
-  "fetched": 1235,
+  "files": 1233,
+  "fetched": 1233,
   "new": 0,
   "returned": 0,
-  "removed": 0,
+  "removed": 2,
   "kept_unverified": 0,
   "by_category": {
-   "photos": 1160,
+   "photos": 1158,
    "flyers": 34,
    "booth": 19,
    "slides": 13,
@@ -44,7 +44,7 @@
    "workshops": 1
   },
   "by_kind": {
-   "photo": 1203,
+   "photo": 1201,
    "document": 15,
    "slides": 13,
    "video_file": 3,
@@ -54,7 +54,6 @@
    "2026 Displays": 67,
    "International-Equivalent": 30,
    "Grapevine covers 2026": 12,
-   "Historical Archive": 12,
    "Grapevine covers 2025": 12,
    "Grapevine covers 2024": 12,
    "Grapevine covers 2023": 12,
@@ -90,7 +89,8 @@
    "Grapevine covers 1993": 12,
    "Grapevine covers 1992": 12,
    "Grapevine covers 1991": 12,
-   "Grapevine covers 1990": 12
+   "Grapevine covers 1990": 12,
+   "Grapevine covers 1989": 12
   },
   "covers": 1051,
   "covers_unrecognized": 0,
@@ -452,7 +452,7 @@
    "lang": "en",
    "date": "2026-11-29",
    "first_seen": "2026-10-02T04:55:24Z",
-   "last_seen": "2026-11-27T17:32:43Z",
+   "last_seen": "2026-12-04T20:44:49Z",
    "image": "https://lh3.googleusercontent.com/d/19AFUSD2tNh07ryL4VHoAzyfPSLQQt2L6=w600",
    "tags": [
     "panel-77",
@@ -499,7 +499,7 @@
    "lang": "en",
    "date": "2026-11-29",
    "first_seen": "2026-10-02T04:55:24Z",
-   "last_seen": "2026-11-27T17:32:43Z",
+   "last_seen": "2026-12-04T20:44:49Z",
    "image": "https://lh3.googleusercontent.com/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U=w600",
    "tags": [
     "panel-77",
@@ -593,7 +593,7 @@
    "lang": "en",
    "date": "2026-11-29",
    "first_seen": "2026-10-02T04:55:24Z",
-   "last_seen": "2026-11-27T17:32:43Z",
+   "last_seen": "2026-12-04T20:44:49Z",
    "image": "https://lh3.googleusercontent.com/d/1bH259UXhzbyCSNM50D5IKHETBs0vOx6f=w600",
    "tags": [
     "panel-77",
@@ -687,7 +687,7 @@
    "lang": "en",
    "date": "2026-11-29",
    "first_seen": "2026-10-02T04:55:24Z",
-   "last_seen": "2026-11-27T17:32:43Z",
+   "last_seen": "2026-12-04T20:44:49Z",
    "image": "https://lh3.googleusercontent.com/d/1xCgIeCvXfHlrv0KZFIRCcmnPdCM4pjc3=w600",
    "tags": [
     "panel-77",
@@ -4494,55 +4494,6 @@
     "download_url": "https://drive.google.com/uc?export=download&id=1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe",
     "thumb_url": "https://lh3.googleusercontent.com/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe=w600",
     "image_url": "https://lh3.googleusercontent.com/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe=w1600",
-    "is_image": true,
-    "is_video": false,
-    "is_pdf": false,
-    "file_type": "PNG",
-    "folder_id": "18EzAxQg7nILstDbMTBpJHA_fy6nQAInM",
-    "folder_url": "https://drive.google.com/drive/folders/18EzAxQg7nILstDbMTBpJHA_fy6nQAInM",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1Hj05rGkkk_ajrai2r-w3j0Kqm_o2qcCI",
-     "18EzAxQg7nILstDbMTBpJHA_fy6nQAInM"
-    ],
-    "modified_text": "Nov 14"
-   }
-  },
-  {
-   "id": "drive:1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ",
-   "source": "drive",
-   "kind": "photo",
-   "url": "https://drive.google.com/file/d/1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ/view",
-   "title": "1951-10-Gv-Report-00",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-15T07:57:50Z",
-   "last_seen": "2026-11-29T12:21:58Z",
-   "image": "https://lh3.googleusercontent.com/d/1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ=w600",
-   "tags": [
-    "panel-77",
-    "png"
-   ],
-   "category": "photos",
-   "status": "ok",
-   "extra": {
-    "file_id": "1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ",
-    "mime": "image/png",
-    "name": "1951-10-Gv-Report-00.png",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "photos",
-     "Historical Archive"
-    ],
-    "album": "Historical Archive",
-    "view_url": "https://drive.google.com/file/d/1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ/view",
-    "preview_url": "https://drive.google.com/file/d/1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ=w600",
-    "image_url": "https://lh3.googleusercontent.com/d/1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ=w1600",
     "is_image": true,
     "is_video": false,
     "is_pdf": false,
@@ -8768,7 +8719,7 @@
    "lang": "en",
    "date": "2026-10-01",
    "first_seen": "2026-10-02T04:55:24Z",
-   "last_seen": "2026-11-27T17:32:43Z",
+   "last_seen": "2026-12-04T20:44:49Z",
    "image": "https://lh3.googleusercontent.com/d/1S2PrbkYC4auxUSlgdwpoQKwZW3QeaI-p=w600",
    "tags": [
     "panel-77",
@@ -10394,55 +10345,6 @@
     "download_url": "https://drive.google.com/uc?export=download&id=1pClcCyy-t6kuWp46Eg0knVKDz7FfpXBo",
     "thumb_url": "https://lh3.googleusercontent.com/d/1pClcCyy-t6kuWp46Eg0knVKDz7FfpXBo=w600",
     "image_url": "https://lh3.googleusercontent.com/d/1pClcCyy-t6kuWp46Eg0knVKDz7FfpXBo=w1600",
-    "is_image": true,
-    "is_video": false,
-    "is_pdf": false,
-    "file_type": "JPEG",
-    "folder_id": "18EzAxQg7nILstDbMTBpJHA_fy6nQAInM",
-    "folder_url": "https://drive.google.com/drive/folders/18EzAxQg7nILstDbMTBpJHA_fy6nQAInM",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1Hj05rGkkk_ajrai2r-w3j0Kqm_o2qcCI",
-     "18EzAxQg7nILstDbMTBpJHA_fy6nQAInM"
-    ],
-    "modified_text": "11/17/25"
-   }
-  },
-  {
-   "id": "drive:1otylzwLyo6OO8hW2YmePPjuYxaRagj_G",
-   "source": "drive",
-   "kind": "photo",
-   "url": "https://drive.google.com/file/d/1otylzwLyo6OO8hW2YmePPjuYxaRagj_G/view",
-   "title": "1960-11-Gv-00-Intl-Cover-Full-0",
-   "summary": "",
-   "lang": "en",
-   "date": "2025-11-17",
-   "first_seen": "2026-11-14T17:57:13Z",
-   "last_seen": "2026-11-28T19:57:07Z",
-   "image": "https://lh3.googleusercontent.com/d/1otylzwLyo6OO8hW2YmePPjuYxaRagj_G=w600",
-   "tags": [
-    "panel-77",
-    "jpeg"
-   ],
-   "category": "photos",
-   "status": "ok",
-   "extra": {
-    "file_id": "1otylzwLyo6OO8hW2YmePPjuYxaRagj_G",
-    "mime": "image/jpeg",
-    "name": "1960-11-Gv-00-Intl-Cover-Full-0.jpg",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "photos",
-     "Historical Archive"
-    ],
-    "album": "Historical Archive",
-    "view_url": "https://drive.google.com/file/d/1otylzwLyo6OO8hW2YmePPjuYxaRagj_G/view",
-    "preview_url": "https://drive.google.com/file/d/1otylzwLyo6OO8hW2YmePPjuYxaRagj_G/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1otylzwLyo6OO8hW2YmePPjuYxaRagj_G",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1otylzwLyo6OO8hW2YmePPjuYxaRagj_G=w600",
-    "image_url": "https://lh3.googleusercontent.com/d/1otylzwLyo6OO8hW2YmePPjuYxaRagj_G=w1600",
     "is_image": true,
     "is_video": false,
     "is_pdf": false,
@@ -73668,6 +73570,16 @@
    "first_seen": "2026-10-03T15:05:51Z",
    "date": "2026-10-03",
    "removed": "2026-11-29"
+  },
+  "drive:1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ": {
+   "first_seen": "2026-11-15T07:57:50Z",
+   "date": "2026-11-14",
+   "removed": "2026-12-04"
+  },
+  "drive:1otylzwLyo6OO8hW2YmePPjuYxaRagj_G": {
+   "first_seen": "2026-11-14T17:57:13Z",
+   "date": "2025-11-17",
+   "removed": "2026-12-04"
   }
  }
 }

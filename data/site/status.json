@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T16:14:36Z",
- "updated": "2026-12-04T16:14:36Z",
+ "generated": "2026-12-04T20:46:26Z",
+ "updated": "2026-12-04T20:46:26Z",
  "fixture": false,
  "sources": [
   {
@@ -8,9 +8,9 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-04T16:04:30Z",
-   "attempted": "2026-12-04T16:04:30Z",
-   "count": 1235,
+   "updated": "2026-12-04T20:44:49Z",
+   "attempted": "2026-12-04T20:44:49Z",
+   "count": 1233,
    "new_7d": 15,
    "error": null,
    "stats": {
@@ -31,14 +31,14 @@
     "loose_skipped": 1,
     "skipped_panels": [],
     "folders": 111,
-    "files": 1235,
-    "fetched": 1235,
+    "files": 1233,
+    "fetched": 1233,
     "new": 0,
     "returned": 0,
-    "removed": 0,
+    "removed": 2,
     "kept_unverified": 0,
     "by_category": {
-     "photos": 1160,
+     "photos": 1158,
      "flyers": 34,
      "booth": 19,
      "slides": 13,
@@ -48,7 +48,7 @@
      "workshops": 1
     },
     "by_kind": {
-     "photo": 1203,
+     "photo": 1201,
      "document": 15,
      "slides": 13,
      "video_file": 3,
@@ -58,7 +58,6 @@
      "2026 Displays": 67,
      "International-Equivalent": 30,
      "Grapevine covers 2026": 12,
-     "Historical Archive": 12,
      "Grapevine covers 2025": 12,
      "Grapevine covers 2024": 12,
      "Grapevine covers 2023": 12,
@@ -94,7 +93,8 @@
      "Grapevine covers 1993": 12,
      "Grapevine covers 1992": 12,
      "Grapevine covers 1991": 12,
-     "Grapevine covers 1990": 12
+     "Grapevine covers 1990": 12,
+     "Grapevine covers 1989": 12
     },
     "covers": 1051,
     "covers_unrecognized": 0,
@@ -125,7 +125,7 @@
    },
    "changes": {
     "added": 0,
-    "removed": 0,
+    "removed": 2,
     "held": 0
    },
    "held": null
@@ -135,8 +135,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-04T16:04:30Z",
-   "attempted": "2026-12-04T16:04:30Z",
+   "updated": "2026-12-04T20:44:49Z",
+   "attempted": "2026-12-04T20:44:49Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -159,8 +159,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-04T16:04:30Z",
-   "attempted": "2026-12-04T16:04:30Z",
+   "updated": "2026-12-04T20:44:49Z",
+   "attempted": "2026-12-04T20:44:49Z",
    "count": 21,
    "new_7d": 0,
    "error": null,
@@ -214,8 +214,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-04T16:11:19Z",
-   "attempted": "2026-12-04T16:11:19Z",
+   "updated": "2026-12-04T20:46:09Z",
+   "attempted": "2026-12-04T20:46:09Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -329,7 +329,7 @@
    "updated": "2026-12-04T16:05:18Z",
    "attempted": "2026-12-04T16:05:18Z",
    "count": 557,
-   "new_7d": 4,
+   "new_7d": 3,
    "error": null,
    "stats": {
     "channels": 1,
@@ -370,8 +370,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-04T16:04:34Z",
-   "attempted": "2026-12-04T16:04:34Z",
+   "updated": "2026-12-04T20:44:53Z",
+   "attempted": "2026-12-04T20:44:53Z",
    "count": 320,
    "new_7d": 3,
    "error": null,
@@ -388,28 +388,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 272,
       "latest": "2026-11-30T05:15:00Z",
-      "updated": "2026-12-04T16:04:34Z"
+      "updated": "2026-12-04T20:44:53Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 44,
       "latest": "2026-12-04T05:15:00Z",
-      "updated": "2026-12-04T16:04:34Z"
+      "updated": "2026-12-04T20:44:53Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 4,
       "latest": "2026-11-30T05:15:00Z",
-      "updated": "2026-12-04T16:04:34Z"
+      "updated": "2026-12-04T20:44:53Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-11-27T17:33:32Z",
     "discovered_feeds": [],
-    "seconds": 3.7,
+    "seconds": 3.6,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -426,10 +426,10 @@
    "label": "Instagram posts",
    "label_es": "Publicaciones de Instagram",
    "ok": true,
-   "updated": "2026-12-04T16:06:45Z",
-   "attempted": "2026-12-04T16:06:45Z",
+   "updated": "2026-12-04T20:46:06Z",
+   "attempted": "2026-12-04T20:46:06Z",
    "count": 287,
-   "new_7d": 34,
+   "new_7d": 32,
    "error": null,
    "stats": {
     "strategy": {
@@ -449,25 +449,24 @@
     "fetched": 12,
     "manual": 0,
     "removal": {
-     "checked": 30,
+     "checked": 25,
      "missing": [],
      "removed": []
     },
-    "thumbs_downloaded": 2,
     "pruned": 0,
     "thumbs_deleted": 0,
-    "new": 2,
+    "new": 0,
     "total": 287,
     "per_account": {
      "gv": 144,
      "lv": 143
     },
-    "requests": 32,
+    "requests": 27,
     "anonymous": true,
     "graph_api": false
    },
    "changes": {
-    "added": 2,
+    "added": 0,
     "removed": 0,
     "held": 0
    },
@@ -628,8 +627,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-04T16:11:26Z",
-   "attempted": "2026-12-04T16:11:26Z",
+   "updated": "2026-12-04T20:46:25Z",
+   "attempted": "2026-12-04T20:46:25Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -726,13 +725,13 @@
   "cached": 4406,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 4,
-  "from_cache": 4402,
+  "translated_this_run": 0,
+  "from_cache": 4406,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 1.6,
-  "model_seconds": 1.0,
-  "texts_per_second": 2.6,
+  "seconds": 0.2,
+  "model_seconds": 0.0,
+  "texts_per_second": null,
   "glossary_entries": 269,
   "problems": [],
   "file_notes": [],
@@ -787,7 +786,7 @@
   "instagram": 287,
   "articles": 329,
   "pdfs": 100,
-  "drive": 1215,
+  "drive": 1213,
   "editorial": 49,
   "weekly_open": 2,
   "announcements": 2,

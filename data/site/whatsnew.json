@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:14:35Z",
+ "updated": "2026-12-04T20:46:26Z",
  "fixture": false,
  "items": [
   {
@@ -6424,6 +6424,71 @@
    "wn_date": "2026-11-14T12:30:15Z"
   },
   {
+   "id": "drive:1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe",
+   "source": "drive",
+   "kind": "photo",
+   "url": "https://drive.google.com/file/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe/view",
+   "title": "1948-04-Gv-V04-N11-Subscription",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-11-14",
+   "first_seen": "2026-11-15T07:57:50Z",
+   "image": "https://lh3.googleusercontent.com/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe=w600",
+   "tags": [
+    "panel-77",
+    "png"
+   ],
+   "category": "photos",
+   "status": "ok",
+   "extra": {
+    "file_id": "1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe",
+    "mime": "image/png",
+    "name": "1948-04-Gv-V04-N11-Subscription.png",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "photos",
+     "Historical Archive"
+    ],
+    "album": "Historical Archive",
+    "view_url": "https://drive.google.com/file/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe/view",
+    "preview_url": "https://drive.google.com/file/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe=w600",
+    "image_url": "https://lh3.googleusercontent.com/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe=w1600",
+    "is_image": true,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PNG",
+    "folder_id": "18EzAxQg7nILstDbMTBpJHA_fy6nQAInM",
+    "folder_url": "https://drive.google.com/drive/folders/18EzAxQg7nILstDbMTBpJHA_fy6nQAInM",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1Hj05rGkkk_ajrai2r-w3j0Kqm_o2qcCI",
+     "18EzAxQg7nILstDbMTBpJHA_fy6nQAInM"
+    ],
+    "modified_text": "Nov 14"
+   },
+   "i18n": {
+    "summary": {
+     "en": "",
+     "es": ""
+    },
+    "title": {
+     "en": "1948-04-Gv-V04-N11-Subscription",
+     "es": "1948-04-Gv-V04-N11-Subscription"
+    },
+    "album": {
+     "en": "Historical Archive",
+     "es": "Archivo histórico"
+    }
+   },
+   "machine": [],
+   "is_new": false,
+   "wn_date": "2026-11-14T12:00:00Z"
+  },
+  {
    "id": "drive:album:3e4e10f4a475",
    "source": "drive",
    "kind": "photo",
@@ -6565,56 +6630,6 @@
     "album": {
      "en": "International-Equivalent",
      "es": "Revistas de AA de otros países"
-    }
-   },
-   "machine": [],
-   "is_new": true,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "drive:album:d8e82c881ad7",
-   "source": "drive",
-   "kind": "photo",
-   "url": "/photos/#historical-archive",
-   "title": "2 new photos in Historical Archive",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-15T07:57:50Z",
-   "image": "https://lh3.googleusercontent.com/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe=w600",
-   "tags": [
-    "album"
-   ],
-   "category": "photos",
-   "status": "ok",
-   "extra": {
-    "album": "Historical Archive",
-    "count": 2,
-    "is_group": true,
-    "photo_ids": [
-     "drive:1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe",
-     "drive:1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ"
-    ],
-    "thumbs": [
-     "https://lh3.googleusercontent.com/d/1JW2qLIuvbTI5Sn77ehylxkgs3ZlfG6Oe=w600",
-     "https://lh3.googleusercontent.com/d/1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ=w600"
-    ],
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "album_slug": "historical-archive"
-   },
-   "i18n": {
-    "title": {
-     "en": "2 new photos in Historical Archive",
-     "es": "2 fotos nuevas en Archivo histórico"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    },
-    "album": {
-     "en": "Historical Archive",
-     "es": "Archivo histórico"
     }
    },
    "machine": [],
