@@ -78,6 +78,13 @@
                                            GVGames.infoBox's, whose height the game's layout reserved. Put it in the
                                            sheet (usually right before the small print), then, once the sheet is laid
                                            out, fitInfo. Black & white needs nothing (the sheet's data-ink).
+     infoAlways()                        → (round 44) true while every page a game prints must carry the strip, answer
+                                           keys too: the owner's config/site.yml games.contact_optional is false (the
+                                           build hands it over in #gm-info's `optional`) — and when #gm-info is missing
+                                           or unreadable (the safe side). A game puts it in its core's base (or opts,
+                                           the Prize Wheel's), whose normalize then keeps `info` on whatever a link,
+                                           this browser's memory or the switch says; the switch itself is greyed out by
+                                           the build (macros/games.njk infoSwitch). false: the switch works (round 43)
      fitInfo(root)                       → every strip under root gets the longest words that fit its box, and their
                                            size (GVGames.infoForms: long → mid → … ; box.pt down to box.min by INFO_STEP
                                            pt): nothing ever sticks out. Returns the last one's { form, pt }. Measured
@@ -465,6 +472,7 @@
   }
   function infoData() { var d = group("gm-info"); return d && typeof d === "object" ? d : {}; }
   function copyright(site) { return G ? G.copyright(site === undefined ? infoData().site : site, year()) : ""; }
+  function infoAlways() { return infoData().optional !== true; }
 
   // what was measured: one answer for a strip's box and language, and for a line's words, width and size — as long as
   // the fonts stay (a font that arrives changes every width: measured again)
@@ -673,7 +681,7 @@
     announce: announce, reducedMotion: reducedMotion, wakeLock: wakeLock, fullscreen: fullscreen, isFullscreen: isFullscreen,
     onFullscreenChange: onFullscreenChange, randomUint32: randomUint32, randomIndex: randomIndex,
     focusShown: focusShown, afterShown: afterShown,
-    year: year, copyright: copyright, contactStrip: contactStrip, fitInfo: fitInfo, twoLines: twoLines, onFonts: onFonts,
+    year: year, copyright: copyright, infoAlways: infoAlways, contactStrip: contactStrip, fitInfo: fitInfo, twoLines: twoLines, onFonts: onFonts,
     introNote: introNote, showNote: showNote, keepBox: keepBox,
     fitPaper: fitPaper, ui: ui, sheetWord: sheetWord, readJson: readJson,
   };

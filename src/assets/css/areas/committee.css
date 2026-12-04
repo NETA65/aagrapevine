@@ -444,7 +444,11 @@
      picture, or — no picture the site can show (a flyer on neta65.org), still loading, or failed — its own
      flyer icon and the word "Flyer" on the event's soft colour, like a document without a picture on
      /documents/ (.lib-tile). The card's .ev-tone-<kind> gives the colours (--tone-ink on --tone-soft:
-     ≥ 4.5:1 in every theme); the picture covers them once loaded (.is-loaded). */
+     ≥ 4.5:1 in every theme); the picture covers them once loaded (.is-loaded). (Round 44) The picture is shown
+     WHOLE (object-fit: contain), never cropped: the GSR/DCM orientations' nearly square picture (496 × 522) lost
+     its sides ("anuary Orientations"); a Letter page (0.77) or an A4 one (0.71) still fills the 3:4 tile but for a
+     few pixels. Around a loaded picture the tile is white, the paper of a flyer, in every theme (forced colours:
+     the system's own background). */
   .cm-flyer-thumb {
     position: relative; display: none; flex-shrink: 0; align-self: flex-start; width: 7.5rem; aspect-ratio: 3 / 4;
     overflow: hidden; border-radius: 0.75rem; background: var(--tone-soft, var(--c-surface-2)); border: 1px solid var(--c-line);
@@ -452,7 +456,8 @@
   }
   @media (width >= 40rem) { .cm-flyer-thumb { display: block; } }
   .cm-flyer-thumb:hover { transform: rotate(-1.5deg) scale(1.03); box-shadow: var(--shadow-lift); }
-  .cm-flyer-thumb img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .cm-flyer-thumb img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  .cm-flyer-thumb.is-loaded { background: #fff; }
   .cm-flyer-thumb.is-broken img { display: none; }
   .cm-flyer-thumb.is-loaded .cm-flyer-fallback { visibility: hidden; }
   .cm-flyer-fallback {
@@ -1279,8 +1284,9 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
   .evp-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
   .evp-series-card { border-left-width: 4px; }
   .evp-mini.is-current { outline: 2px solid var(--c-gv); outline-offset: -2px; }
-  /* (a past event's flyer beside its card — on a phone a smaller one, so the card keeps room for its words) */
-  .evp-mini-thumb { display: block; flex-shrink: 0; width: 2.75rem; height: 3.65rem; object-fit: cover; border-radius: 0.4rem;
+  /* (a past event's flyer beside its card — on a phone a smaller one, so the card keeps room for its words; since
+     round 44 the whole flyer, as .cm-flyer-thumb, on its own soft background) */
+  .evp-mini-thumb { display: block; flex-shrink: 0; width: 2.75rem; height: 3.65rem; object-fit: contain; border-radius: 0.4rem;
     border: 1px solid var(--c-line); background: var(--c-surface-2, var(--c-surface)); }
   @media (width >= 40rem) { .evp-mini-thumb { width: 3.5rem; height: 4.6rem; border-radius: 0.5rem; } }
   /* (round 37's fixer) an event's own page shows its flyer on a phone too: under the card's words and buttons (the
@@ -1301,7 +1307,9 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
   .evp-flyer { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--c-ink); }
   .evp-flyer-pic { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0.75rem;
     border: 1px solid var(--c-line); background: var(--c-surface-2, var(--c-surface)); box-shadow: var(--shadow-lift); }
-  .evp-flyer-pic img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+  /* (round 44) the whole flyer, on white once loaded — as .cm-flyer-thumb */
+  .evp-flyer-pic img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+  .evp-flyer-pic.is-loaded { background: #fff; }
   .evp-flyer-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--c-faint); }
   .evp-flyer-title { font-size: 0.875rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .evp-flyer:hover .evp-flyer-title { color: var(--c-gv); text-decoration: underline; text-underline-offset: 2px; }

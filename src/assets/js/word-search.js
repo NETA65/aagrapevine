@@ -342,7 +342,10 @@
     if (g && sh && !g.firstChild) addLetters(v.W, g, sh, v.letter);
     return { pt: r3(cell * 72 * v.letter), size: pick.size, layout: pick.layout, i: pick.i || 0, intro: how };
   }
-  /** The answer keys of these sheets, on pages of keyPlan(s).per → [<article class="gm-sheet wds-sheet wds-keys">]. */
+  /** The answer keys of these sheets, on pages of keyPlan(s).per → [<article class="gm-sheet wds-sheet wds-keys">] —
+   *  each with the Meetings & contact strip across the page, over the small print, while the owner requires it on every
+   *  printed page (settings.infoAlways: keyPlan's strip, its room taken off the keys); its words are fitted once the page
+   *  is laid out (addKeys). */
   function buildKeys(list, v) {
     var W = v.W, U = v.U, L = v.L, kp = W.keyPlan(v.s), out = [];
     var pages = Math.ceil(list.length / kp.per);
@@ -360,6 +363,8 @@
         body.appendChild(fig);
       });
       a.appendChild(body);
+      var strip = kp.strip ? U.contactStrip(L, kp.strip) : null;
+      if (strip) { strip.classList.add("is-full"); a.appendChild(strip); }
       foot(a, U.sheetWord(L, "page_of", { n: p + 1, total: pages }), v.copy);
       out.push(a);
     }
@@ -403,7 +408,8 @@
           U = window.GVGamesUI;
           try { D = JSON.parse(document.getElementById("wds-data").textContent); } catch (e) { D = null; }
           if (!D || !W || !G || !U || typeof W.normalize !== "function" || !Array.isArray(D.items)) { this.broken = true; return; }
-          base = { lang: L };
+          // (infoAlways: the owner's rule — the strip on every printed page, whatever a link or this browser kept)
+          base = { lang: L, infoAlways: U.infoAlways() };
           var s = W.fromHash(location.hash, base), fromLink = !!s;
           if (!s) {
             var saved = U.storage.get(GAME);
@@ -633,8 +639,9 @@
           });
           if (fit.length) out.push(this.ui(fit.length === 1 ? "fit_one" : "fit_many", { n: fit.length, words: fit.join(", ") }));
           if (room.length) {
+            // ("Or turn off Meetings & contact" only where a visitor may: never while the owner requires it)
             out.push(this.ui(room.length === 1 ? "room_one" : "room_many", { n: room.length, words: room.join(", ") }) +
-              (this.s.info ? " " + this.ui("room_info") : ""));
+              (this.s.info && !this.s.infoAlways ? " " + this.ui("room_info") : ""));
           }
           if (last.short > 0) {
             var need = this.s.only ? this.mineCount() : W.plan(this.s).words;
@@ -830,7 +837,8 @@
         /** The answer keys after the puzzles (none; one for all when every sheet is the same). */
         addKeys: function (root, made, v) {
           if (this.s.key === "none" || !made.length) return;
-          buildKeys(this.s.same ? made.slice(0, 1) : made, v).forEach(function (a) { root.appendChild(a); });
+          // (laid out in the measuring container: a key page's strip gets its words fitted there)
+          buildKeys(this.s.same ? made.slice(0, 1) : made, v).forEach(function (a) { root.appendChild(a); U.fitInfo(a); });
         },
         /** Every sheet at once (the browser's own Print: beforeprint cannot wait) → true when there are sheets. */
         prepareAll: function () {

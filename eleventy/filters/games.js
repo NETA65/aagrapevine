@@ -5,9 +5,12 @@
 // second copy. The strip's words, its box and its sizes are games-core.js's (infoForms, infoBox, infoGuess), run here
 // as the browser runs them (eleventy/game-cores.js).
 //
-//   gamesInfo(info, site)        → what a game's page hands its script (base.njk, gamesWords: #gm-info → games-ui.js
-//                                  contactStrip): { site (games.site: the sheets' "© 2026 …"), info (only the facts the
-//                                  strip prints), words: { en, es } (only the strip's words) }
+//   gamesInfo(info, site, optional) → what a game's page hands its script (base.njk, gamesWords: #gm-info → games-ui.js
+//                                  contactStrip, infoAlways): { site (games.site: the sheets' "© 2026 …"), info (only the
+//                                  facts the strip prints), words: { en, es } (only the strip's words), optional
+//                                  (games.contactOptional: true only when the owner lets a visitor leave the strip off) }
+//   contactOptional(value)       → (round 44) config/site.yml games.contact_optional as written → { optional, problem }:
+//                                  src/_data/games.js's games.contactOptional and its build warning
 //   gamesStrip(info, L, w, opts) → the strip as the build draws it on a no-JavaScript sample sheet (macros/games.njk
 //                                  contactStrip): { box (GVGames.infoBox), pt, id, h, qr, lines: [{ label, pieces }] } —
 //                                  the longest words that should fit (infoGuess: the build cannot measure) — or null
@@ -28,8 +31,18 @@ export const STRIP_INFO = ["email", "site", "gvMeeting", "gvMeetingMid", "gvMeet
 const wordsOf = (L) => Object.fromEntries(STRIP_WORDS.map((k) => [k, translateKey("bingo.card." + k, L)]));
 const factsOf = (info) => Object.fromEntries(STRIP_INFO.map((k) => [k, (isMap(info) && info[k]) || null]));
 
-export function gamesInfo(info, site = "") {
-  return { site: String(site || ""), info: factsOf(info), words: { en: wordsOf("en"), es: wordsOf("es") } };
+/** config/site.yml games.contact_optional as written → { optional, problem }: true → optional; false, or the setting
+ *  (or the whole `games:` section) left out → required; anything else → required too (the safe side), with the problem
+ *  in words for the build's warning. */
+export function contactOptional(value) {
+  if (value === true) return { optional: true, problem: "" };
+  if (value === false || value === undefined || value === null) return { optional: false, problem: "" };
+  const shown = typeof value === "string" ? `"${value}"` : JSON.stringify(value);
+  return { optional: false, problem: `config/site.yml games.contact_optional is ${shown} — write true or false (every printed page carries Meetings & contact until then)` };
+}
+
+export function gamesInfo(info, site = "", optional = false) {
+  return { site: String(site || ""), info: factsOf(info), words: { en: wordsOf("en"), es: wordsOf("es") }, optional: optional === true };
 }
 
 export function gamesStrip(info, lang, w, opts = {}) {
@@ -46,8 +59,9 @@ export function gamesStrip(info, lang, w, opts = {}) {
 }
 
 export default function (eleventyConfig) {
-  // {{ bingo.info | gamesInfo(games.site) | jsonScript | safe }} — src/_includes/layouts/base.njk (a game page's #gm-info)
-  eleventyConfig.addFilter("gamesInfo", (info, site) => gamesInfo(info, site));
+  // {{ bingo.info | gamesInfo(games.site, games.contactOptional) | jsonScript | safe }} — src/_includes/layouts/base.njk
+  // (a game page's #gm-info)
+  eleventyConfig.addFilter("gamesInfo", (info, site, optional) => gamesInfo(info, site, optional));
   // {% set strip = info | gamesStrip(L, w, { large: false }) %} — src/_includes/macros/games.njk contactStrip
   eleventyConfig.addFilter("gamesStrip", (info, lang, w, opts) => gamesStrip(info, lang, w, opts));
 }

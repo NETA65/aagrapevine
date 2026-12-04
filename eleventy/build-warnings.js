@@ -14,6 +14,9 @@
 //   [links]    a link value in data/site that had to be repaired or hidden (src/_data/db.js — mostly a link
 //              written by hand in content/events or content/bulletin); a link that only lacked its "https://"
 //              ("www.…", "zoom.us/j/…") works once repaired and is a plain "[links] note:" line, not a warning.
+//   [config]   (round 44) config/site.yml games.contact_optional neither true nor false (src/_data/games.js: it counts
+//              as false — every printed page of the games carries Meetings & contact); and, with CONFIG_LENIENT,
+//              a problem in a committee file the build works around (configProblem below).
 // buildWarning() prints each one, as before, and remembers it; at the end of the build eleventy.config.js
 // ("eleventy.after") sums them up, each once (an icon missing from the page layout is printed for every page:
 // "[icon] missing icon: x (×245)"):

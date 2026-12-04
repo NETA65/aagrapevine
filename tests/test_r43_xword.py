@@ -404,8 +404,13 @@ class Page(unittest.TestCase):
                 self.assertEqual(soup.select_one('label[for="xw-intro"]').string, self.s["games.ui.intro"][L])
                 self.assertEqual(soup.select_one("#xw-intro-note")["x-effect"], "window.GVGamesUI && GVGamesUI.showNote($el, introNote())")
                 switch = soup.select_one("input.gm-info-switch")
-                self.assertEqual(switch[":checked"], "s.info")
-                self.assertIn("""@change="set('info', $event.target.checked)\"""", self.b["pages"][url])
+                # (a visitor may turn it off: round 43's switch; greyed out, on, while the owner requires the strip —
+                # round 44: both ways in tests/test_r44_games.py)
+                if switch.has_attr("disabled"):
+                    self.assertTrue(switch.has_attr("checked") and not switch.has_attr(":checked"))
+                else:
+                    self.assertEqual(switch[":checked"], "s.info")
+                    self.assertIn("""@change="set('info', $event.target.checked)\"""", self.b["pages"][url])
                 group = box.find_parent("fieldset")
                 self.assertIn(self.s["crossword.g_puzzle"][L], group.legend.get_text())
                 self.assertIs(switch.find_parent("fieldset"), group)
@@ -414,9 +419,11 @@ class Page(unittest.TestCase):
                 self.assertIn("{sheet}", ui["note_info"])
 
     def test_a_key_has_neither(self):
+        """A key has no instructions, and no strip — unless the owner requires it on every printed page (round 44:
+        settings.infoAlways; then where its puzzle has it: tests/test_r44_games.py, tests/browser/test_r44_games.py)."""
         js = (Path(__file__).resolve().parents[1] / "src" / "assets" / "js" / "crossword.js").read_text(encoding="utf-8")
-        self.assertIn('strip: kind === "puzzle" && sh.plan.strip ? U.contactStrip(sh.lang, sh.plan.strip.box) : null', js)
-        self.assertIn("strip = !key && o.strip && p.strip ? o.strip : null", js)
+        self.assertIn('strip: (kind === "puzzle" || this.s.infoAlways) && sh.plan.strip ? U.contactStrip(sh.lang, sh.plan.strip.box) : null', js)
+        self.assertIn("strip = o.strip && p.strip ? o.strip : null", js)
         self.assertIn("if (!key) art._xwIntro = o.intro;", js)
         self.assertIn('if (s.info && !sh.plan.strip) out.push(this.ui("note_info", { sheet: n }));', js, "never left out without a word")
 

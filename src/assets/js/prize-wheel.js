@@ -239,7 +239,8 @@
           W = window.GVWheel; G = window.GVGames; U = window.GVGamesUI;
           D = U ? U.readJson("wheel-data") : null;
           if (!W || !G || !U || !D || !Array.isArray(D.presets) || U.randomUint32() === null) { this.broken = true; return; }
-          opts = { presets: D.presets, lang: L };
+          // (infoAlways: the owner's rule — the strip on every printed page, whatever a link or this browser kept)
+          opts = { presets: D.presets, lang: L, infoAlways: U.infoAlways() };
           var s = U.hashSettings(function (h) { return W.decode(h, opts); });
           T.followLink = !!s;
           if (!s) {

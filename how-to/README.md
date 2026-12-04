@@ -232,6 +232,7 @@ the document search and translation use all their time; "Full update (started by
 | add, change or switch off a bingo square | [Bingo cards §6](bingo.md#6-how-the-committee-changes-the-squares) (the columns: [content/bingo/README.md](../content/bingo/README.md)) |
 | make a word search, a crossword or a Missing Titles sheet, or use the Prize Wheel or a free door-prize drawing at our table | [Games](games.md) (the quick start: [§3](games.md#3-quick-start); without Wi-Fi: [§6](games.md#6-at-the-table-the-prize-wheel-and-the-raffle)) |
 | change a game's words, its word list or its ready-made prizes | [Games §8](games.md#8-where-the-words-live) (the lists: [content/games/README.md](../content/games/README.md)) |
+| let visitors print the games without the *Meetings & contact* strip (today every printed page must carry it), or require it again | [Settings §3.14b](settings.md#314b-games--the-printable-games) (`games: contact_optional`) |
 
 ### E-mail and alerts
 

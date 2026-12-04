@@ -469,7 +469,8 @@ class Built(unittest.TestCase):
                 for sid, (text, label) in MARKUP.items():
                     self.assertEqual((squares[sid]["text"], squares[sid]["label"]),
                                      ({"en": text, "es": text}, {"en": label, "es": label}), sid)
-                self.assertEqual(sorted(d), ["card", "catNames", "cats", "info", "intro", "items", "ui", "wheres"])
+                # (infoOptional, round 44: config/site.yml games.contact_optional — tests/test_r44_games.py)
+                self.assertEqual(sorted(d), ["card", "catNames", "cats", "info", "infoOptional", "intro", "items", "ui", "wheres"])
                 # every square of the build, as the build has it (not a count: the committee edits the file — RealContent
                 # judges how many there are)
                 self.assertTrue(d["items"])

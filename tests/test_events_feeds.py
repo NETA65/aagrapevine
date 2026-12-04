@@ -1501,6 +1501,28 @@ class FlyersOnTheEventsPage(TempState):
                     tiles = tile.findall(card)
                     self.assertEqual([t[0] for t in tiles], buttons, anchor)
 
+    def test_the_whole_flyer_shows(self):
+        # (round 44) every flyer picture of the event cards and pages shows the WHOLE flyer, never cropped
+        # (object-fit: contain): the GSR/DCM orientations' nearly square picture lost its sides in the 3:4 tile
+        # ("anuary Orientations"). Around a loaded picture the tiles are white, the paper of a flyer (is-loaded: the
+        # picture's own onload, so the tile's icon and word show while it loads).
+        css = (ROOT / "src" / "assets" / "css" / "areas" / "committee.css").read_text(encoding="utf-8")
+        for sel in (".cm-flyer-thumb img", ".evp-flyer-pic img", ".evp-mini-thumb"):
+            with self.subTest(sel=sel):
+                rule = re.search(r"(?m)^\s*" + re.escape(sel) + r" \{([^}]*)\}", css)
+                self.assertIsNotNone(rule)
+                self.assertIn("object-fit: contain;", rule.group(1))
+                self.assertNotIn("cover", rule.group(1))
+        for tile in (".cm-flyer-thumb", ".evp-flyer-pic"):
+            self.assertRegex(css, r"(?m)^\s*" + re.escape(tile) + r"\.is-loaded \{ background: #fff; \}")
+        macros = ((ROOT / "src" / "_includes" / "macros" / "ui.njk").read_text(encoding="utf-8")
+                  + (ROOT / "src" / "_includes" / "macros" / "event-page.njk").read_text(encoding="utf-8"))
+        tiles = re.findall(r'<span class="evp-flyer-pic">\{% if f\.thumb %\}<img [^>]*>', macros)
+        tiles += re.findall(r'<a class="cm-flyer-thumb[\s\S]*?(<img [^>]*>)', macros)
+        self.assertEqual(len(tiles), 2)
+        for img in tiles:
+            self.assertIn("""onload="this.parentNode.classList.add('is-loaded')\"""", img)
+
 
 # --------------------------------------------------------------------------- online and hybrid events
 class OnlineAndHybridEvents(TempState):

@@ -299,12 +299,17 @@ class Built(unittest.TestCase):
                 switch = soup.select_one("input.gm-info-switch")
                 self.assertEqual(switch.parent.get_text(strip=True), s["games.ui.info"][L])
                 some = soup.select_one("#gm-info-note")
-                self.assertEqual((some.get_text(), some["x-show"]), (s["titles.info_some"][L], "ready && info().bare"),
-                                 "pages too full for the strip: said under its switch")
-                self.assertIs(some.parent, switch.find_parent(class_="gm-field-row"), "in the switch's own row, under its line")
-                self.assertEqual((switch["aria-describedby"], switch[":aria-describedby"]),
-                                 ("gm-info-help", "(ready && info().bare) ? 'gm-info-help gm-info-note' : 'gm-info-help'"),
-                                 "in the switch's description while it shows: a screen reader hears it with the switch")
+                if switch.has_attr("disabled"):
+                    # (round 44: the owner requires the strip — every page has it, so no such line: test_r44_games)
+                    self.assertIsNone(some, "no page is ever too full for it")
+                    self.assertEqual((switch["aria-describedby"], switch.get(":aria-describedby")), ("gm-info-help", None))
+                else:
+                    self.assertEqual((some.get_text(), some["x-show"]), (s["titles.info_some"][L], "ready && info().bare"),
+                                     "pages too full for the strip: said under its switch")
+                    self.assertIs(some.parent, switch.find_parent(class_="gm-field-row"), "in the switch's own row, under its line")
+                    self.assertEqual((switch["aria-describedby"], switch[":aria-describedby"]),
+                                     ("gm-info-help", "(ready && info().bare) ? 'gm-info-help gm-info-note' : 'gm-info-help'"),
+                                     "in the switch's description while it shows: a screen reader hears it with the switch")
                 sheet = soup.select_one(".gm-sample .gm-sheet.mtl-sheet")
                 self.assertIn("--m:0.4in", sheet["style"])
                 self.assertIn(sheet["data-layout"], ("under", "row"))

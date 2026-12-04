@@ -323,6 +323,53 @@ class NoSnippet(unittest.TestCase):
             with self.subTest(src=src):
                 self.assertEqual(have, want)
 
+    def test_a_card_never_cuts_a_join_sentence_in_two(self):
+        """(round 44 review) A card's few lines of a summary on /events/ (events.njk: `ev.summary | cmCardExcerpt(280)
+        | escape | cmNoSnippet`): the `excerpt` filter's cut, except that a sentence that says how to join and does
+        not fit whole is left out, and the card ends after the sentence before it (" …"). The GSR/DCM orientations'
+        card showed "…for fellowship. Meeting ID 858 8611…": half a number, outside any data-nosnippet. A whole join
+        sentence stays (cmNoSnippet marks its values); an ordinary cut, and a summary that is one join sentence only,
+        are cut as `excerpt` cuts them. (Final review) What is tested is the whole sentence the cut lands in: its words
+        may come after the number or after the cut — and a number as long as a meeting ID counts with no words at all."""
+        lead = "An orientation for new GSRs and DCMs. Come in person or join on Zoom, which opens at 12:45 PM."
+        lead_es = "Ven en persona o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo."
+        join = " Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation."
+        join_es = " ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe."
+        n, n_es = len(lead), len(lead_es)
+        cases = [
+            # cut inside the meeting ID, just after it, inside the passcode's words: the sentence is left out
+            ((lead + join, n + 20), lead + " …"),
+            ((lead + join, n + 26), lead + " …"),
+            ((lead_es + join_es, n_es + 40), lead_es + " …"),       # ("p. m." is no sentence's end that matters)
+            # (final review) the WHOLE sentence the cut lands in is tested, not the piece that fits: its words after
+            # the cut ("Zoom 858" of "Zoom 858 8611 9524, passcode …"), after the number, or never in the piece
+            ((lead + " Zoom 858 8611 9524, passcode 748714.", n + 13), lead + " …"),
+            ((lead + " Join on Zoom: 858 8611 9524 (passcode 748714).", n + 22), lead + " …"),
+            ((lead + " Use 858 8611 9524 as the meeting ID and 748714 as the passcode.", n + 16), lead + " …"),
+            ((lead_es + " Usa 858 8611 9524 como ID de reunión.", n_es + 16), lead_es + " …"),
+            # a number as long as a meeting ID counts whatever its words ("ID" alone, none at all; a phone number)
+            ((lead_es + " Únete con el ID 858 8611 9524.", n_es + 20), lead_es + " …"),
+            ((lead + " Join us: 85886119524.", n + 15), lead + " …"),
+            ((lead + " Questions? Call 214-555-0123 any day.", n + 22), lead + " Questions? …"),
+            # a short number is no such number: cut as before
+            ((lead + " Room 105 is on the left of the hall.", n + 20), lead + " Room 105 is on the…"),
+            # a whole join sentence stays; an ordinary sentence is cut as before
+            ((lead + join, n + 50), lead + " Meeting ID 858 8611 9524, passcode 748714.…"),
+            ((lead + " Bilingual, with Spanish interpretation.", n + 20), lead + " Bilingual, with…"),
+            # short enough: whole (no HTML, single spaces); one join sentence only: cut as `excerpt` cuts it
+            ((lead, 280), lead),
+            (("<p>Two  words.</p>", 280), "Two words."),
+            (("Meeting ID 858 8611 9524, passcode 748714, on Zoom.", 20), "Meeting ID 858 8611…"),
+        ]
+        got = run_js(self, "out(input.map(([s, n]) => filters.cmCardExcerpt(s, n)));", data=[c[0] for c in cases])
+        for (src, want), have in zip(cases, got):
+            with self.subTest(src=src):
+                self.assertEqual(have, want)
+        # …and the template uses it for both kinds of card (never `excerpt` on an event's summary there)
+        tpl = (ROOT / "src" / "pages" / "events.njk").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"ev\.summary \| cmCardExcerpt\(\d+\) \| escape \| cmNoSnippet", tpl)), 2)
+        self.assertNotRegex(tpl, r"ev\.summary \| excerpt\(")
+
 
 # --------------------------------------------------------------------------- the page
 PAGE_JS = r"""

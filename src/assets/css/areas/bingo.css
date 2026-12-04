@@ -76,6 +76,7 @@
 .bgo-count { font-size: 0.875rem; font-weight: 600; color: var(--c-ink); }
 .bgo-switch-row { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; font-weight: 500; color: var(--c-ink); line-height: 1.35; }
 .bgo-switch-row:has(input:disabled) { color: var(--c-faint); cursor: not-allowed; }
+@media (forced-colors: active) { .bgo-switch-row:has(input:disabled) { color: GrayText; } }
 .bgo-indent { padding-inline-start: 3.5rem; }
 @media (width < 30rem) { .bgo-indent { padding-inline-start: 0; } }
 .bgo-textarea { min-height: 6.5rem; padding-block: 0.625rem; line-height: 1.45; resize: vertical; text-overflow: clip; }

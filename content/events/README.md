@@ -329,6 +329,21 @@ Google Meet, Microsoft Teams, Webex …); a link from anywhere else says just **
 Once the event is over, the calendar files keep it for 90 days with its place (or **Online on Zoom**), but no
 longer how to join: no link, no meeting ID or code, and none of the description's sentences that give one.
 
+The calendars' description (**Add to calendar** and the calendar feeds) is the text as plain words, cut after its
+first 400 characters; the event's own page always shows the whole text, with its links. In a long text, put how to
+join before what matters less. Plain words keep a link's words but not its address, so while the event is still to
+come the description also gives each link of the text on a line of its own, its words then its address
+(`[Agenda](https://docs.google.com/…)` → "Agenda: https://docs.google.com/…"): web links written as
+`[words](https://…)`, the first three, each once — never the flyer or the event's page again (they have their own
+lines), nor a meeting link beside the event's own `online_url`. Once the event is over, or cancelled, they go with
+the ways to join. The card on `/events/` shows the text's first 280 characters (three lines; a monthly series'
+card: 200, two lines); a sentence with a meeting ID, a code, a passcode or a meeting link that does not fit there
+whole is left out of the card, never cut in half (the card's own line still shows the meeting ID). The Area's three
+GSR/DCM orientations of January 2027 (`2027-01-*-neta65-gsr-dcm-orientation-*.md`: a place and the same Zoom
+meeting for the three) do: what they are and how to come, then the meeting ID and the passcode in a paragraph of
+their own, then the language, who is welcome and a link to the agenda (`[Agenda](https://docs.google.com/…) (a Word
+document).` — in Spanish `[Agenda (programa)](https://docs.google.com/…), en un documento de Word.`).
+
 ## The flyer: `flyer:`
 
 An event's flyer shows on its card: a **View flyer** button, and beside the card (on a computer or a

@@ -174,13 +174,13 @@
 {#- Flyers (the series' own, or of similar events): a tile each — the flyer's picture (its words, "Flyer: <title>", for
     image searches: the title is heard once; a picture that does not load shows none of them), its title —, opened in the site's
     viewer (data-cm-preview: committee.js CM.preview, the page's {% cmPreviewDialog %}), without JavaScript in a new
-    tab. -#}
+    tab. The picture is shown whole on white once loaded (is-loaded: committee.css .evp-flyer-pic, as .cm-flyer-thumb). -#}
 {% macro flyerTiles(list) %}
 <ul class="evp-flyers" role="list">
   {%- for f in list %}
   <li>
     <a class="evp-flyer" href="{{ f.view }}" target="_blank" rel="noopener" data-cm-preview="{{ f.preview }}" data-cm-title="{{ f.title }}" data-cm-open="{{ f.view }}">
-      <span class="evp-flyer-pic">{% if f.thumb %}<img src="{{ f.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: f.title }) }}" aria-hidden="true" width="240" height="320" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.alt=''">{% endif %}<span class="evp-flyer-fallback" aria-hidden="true">{% icon "file-image", "size-8" %}</span></span>
+      <span class="evp-flyer-pic">{% if f.thumb %}<img src="{{ f.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: f.title }) }}" aria-hidden="true" width="240" height="320" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('is-loaded')" onerror="this.alt=''">{% endif %}<span class="evp-flyer-fallback" aria-hidden="true">{% icon "file-image", "size-8" %}</span></span>
       <span class="evp-flyer-title"{% if f.titleLang %} lang="{{ f.titleLang }}"{% endif %}>{{ f.title }}</span>
     </a>
   </li>

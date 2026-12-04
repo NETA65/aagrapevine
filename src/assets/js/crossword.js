@@ -13,11 +13,12 @@
        draws that sheet's answer key instead; the notes under the actions say what the sheet shown could not have as
        asked (fewer clues than words asked for, your own clues that could not join the grid or that are more than
        the level's words — named —, words taken off so it fits on one page, with the ways to more room that apply — a
-       sheet that could not have the Meetings & contact strip would say so too);
+       sheet that could not have the Meetings & contact strip would say so too, where a visitor may turn it off);
      · on each puzzle (settled: measured the same way in the preview and for the paper): the instructions — the
        visitor's own, or the sheet words' — on two lines at most (GVGamesUI.twoLines; the line under their box says what
        is left out), and the Meetings & contact strip (GVGamesUI.contactStrip + fitInfo) where the core's fit puts it
-       (plan.strip); a key has neither;
+       (plan.strip); a key has no instructions, and the strip only while the owner requires it on every printed page
+       (settings.infoAlways — GVGamesUI.infoAlways in the core's base —: in the very place its puzzle has it);
      · the fit, checked: the core sizes each sheet from its estimate (crossword-core.js fit); once drawn, settle()
        measures it (from settled) and, should something stick out of the sheet's body, makes THAT part smaller — the
        squares (never under data-min-cell) when it is the grid and its word bank, the clues (0.5 pt at a time, never
@@ -74,10 +75,11 @@
   /** A puzzle (o.kind "puzzle") or its answer key ("key") as an <article class="gm-sheet xw-sheet">.
    *  o: { kind, name (the Name line), title (typed, "" = the sheet words'), intro (a puzzle's line under it), total
    *  (puzzles in all), logo (an svg to copy), gridLabel (the grid's name for a screen reader, in the page's language:
-   *  labelLang), strip (the Meetings & contact strip's element — a puzzle's, where its plan puts it: plan.strip) }. The
-   *  instructions' two lines and the strip's words are measured once the sheet is laid out (settled). */
+   *  labelLang), strip (the Meetings & contact strip's element where its plan puts it: plan.strip — a puzzle's, and a
+   *  key's while the owner requires it on every page: build) }. The instructions' two lines and the strip's words are
+   *  measured once the sheet is laid out (settled). */
   function sheetEl(sh, W, o, G) {
-    var p = sh.plan, key = o.kind === "key", strip = !key && o.strip && p.strip ? o.strip : null;
+    var p = sh.plan, key = o.kind === "key", strip = o.strip && p.strip ? o.strip : null;
     var art = el("article", "gm-sheet xw-sheet");
     art.setAttribute("lang", sh.lang);
     art.setAttribute("data-kind", key ? "key" : "puzzle");
@@ -295,7 +297,8 @@
           var tpl = document.getElementById("xw-icons");
           var holder = tpl && tpl.content ? tpl.content.querySelector('[data-i="grapes"] svg') : null;
           logo = holder || null;
-          base = { lang: L };
+          // (infoAlways: the owner's rule — the strip on every printed page, whatever a link or this browser kept)
+          base = { lang: L, infoAlways: U.infoAlways() };
           var s = X.fromHash(location.hash, base), fromLink = !!s;
           if (!s) {
             var saved = U.storage.get(GAME);
@@ -523,9 +526,10 @@
         },
         total: function () { return this.s.same ? 1 : this.s.sheets; },
         /** What the sheet shown could not have as asked, in the page's language — each hint only where it applies
-         *  (landscape when it is portrait, Large print off when it is on, Meetings & contact off when the sheet has it,
-         *  Custom's word count). The strip is never left out without a word (note_info: a sheet that could not fit at
-         *  all, shown at the smallest sizes without it). */
+         *  (landscape when it is portrait, Large print off when it is on, Meetings & contact off when the sheet has it
+         *  and a visitor may turn it off, Custom's word count). The strip is never left out without a word (note_info: a
+         *  sheet that could not fit at all, shown at the smallest sizes without it — never while the owner requires it:
+         *  that sheet has it all the same, GVCrossword.fit). */
         notes: function () {
           if (!this.P().ok) return [];
           var sh = this.sheetAt(this.idx);
@@ -540,7 +544,8 @@
             var ways = [this.ui("room_fewer")];
             if (s.orient === "portrait") ways.push(this.ui("room_landscape"));
             if (s.large) ways.push(this.ui("room_large"));
-            if (s.info && sh.plan.strip) ways.push(this.ui("room_info"));
+            // (never while the owner requires the strip: no way to turn it off then)
+            if (s.info && !s.infoAlways && sh.plan.strip) ways.push(this.ui("room_info"));
             out.push(this.ui("note_cut", { sheet: n, n: sh.placed, want: want, pt: sh.plan.minPt }) + " " + this.ui("room", { ways: list(ways) }));
           } else if (sh.placed < want) out.push(this.ui("note_join", { sheet: n, n: sh.placed, want: want }));
           if (sh.missing.length) out.push(this.ui("note_missing", { sheet: n, words: sh.missing.join(", ") }));
@@ -577,7 +582,8 @@
           return sheetEl(sh, W, {
             kind: kind, name: this.s.name, title: trim(this.s.title), intro: X.introOf(this.s, W, sh.bank.length), total: this.total(),
             logo: logo, gridLabel: this.ui("grid_label", { rows: sh.rows, cols: sh.cols }), labelLang: L,
-            strip: kind === "puzzle" && sh.plan.strip ? U.contactStrip(sh.lang, sh.plan.strip.box) : null,
+            // (a key's too while the owner requires it on every printed page)
+            strip: (kind === "puzzle" || this.s.infoAlways) && sh.plan.strip ? U.contactStrip(sh.lang, sh.plan.strip.box) : null,
           }, G);
         },
 

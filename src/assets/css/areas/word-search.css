@@ -18,7 +18,8 @@
        (.is-left) or the list (.is-side), then the small print. data-list: words (UPPERCASE), clues (longer lines), lengths ("_ _ _"), hidden (no list).
        data-large="1": Large print. data-ink="bw" (games.css): every accent in ink, no tint.
        An answer-key page (.wds-keys): its keys in a grid of --across × --down (word-search-core.js keyPlan: 4, 2
-       or 1 a page, their letters at 7 pt or more), each a caption and the grid with its capsules.
+       or 1 a page, their letters at 7 pt or more), each a caption and the grid with its capsules; while the owner
+       requires the strip on every printed page (round 44), the Meetings & contact strip across the page under them.
    Printing and the no-JS sample: areas/games.css (html[data-print="word-search"] shows only #wds-print).
    ===================================================================== */
 

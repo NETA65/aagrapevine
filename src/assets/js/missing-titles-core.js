@@ -68,6 +68,9 @@
               most): under a sheet's title, in the memory cards' head, over the show cards' titles to choose from —
               at Hard, which has no such page, over each show card
      info     true | false                    Meetings & contact, the strip of every game's sheets (GVGames.infoBox)
+     infoAlways true | false                  (round 44; never in a link: GVGames.infoAlways — the page's base says
+                                              it) the owner requires the strip on EVERY page: info stays on, the
+                                              answer keys have it too, and the memory cards give way for it
      name     true | false                    a line for a name (Sheet)
      ink      "color" | "bw"                  the ink saver: the covers in grey, no colour on the sheet
    encode(s) → the "#…" link of the settings (GVGames.encodeHash) · fromHash(hash, base) → its settings (normalized),
@@ -83,7 +86,8 @@
    THE PAGES — plan(books, s, words, opts) → { ok, error ("none": no covers at all, "short": fewer than MIN_COVERS),
    have, need, k (covers a sheet), decoys, sets, distinct (1 when all the same), total (pages), pages: [{ kind, sub,
    set, page, of, how (the page prints the instructions) }], intro (the game's own instructions for these settings), bare
-   (Meetings & contact is on, and some pages of memory cards are too full for it: the builder says so) } and
+   (Meetings & contact is on, and some pages of memory cards are too full for it: the builder says so — never while
+   s.infoAlways) } and
    page(books, s, words, i, opts) / pages(books, s, words, opts) / maker(books, s, words, opts) → { info (plan's),
    page(i) } → the page models the builder (and the build's sample) draw, everything measured in INCHES on the paper of
    sheetBox(s.paper, s.orient) and every word in points, never under MIN_PT (7) — the layout made to fit by estimated
@@ -97,10 +101,12 @@
               side: the width of the strip's place at the list's right, of the column beside the covers), the footer (meta
               "Puzzle n of N · Code X", where all these books are on our site, its © line, the covers' credit)
      key      the answers: sub "sheet" (the sheet with each box's number or each line's title — the covers in the very
-              rows and columns of its sheet, as big as they can be without the sheet's strip and name line), "show"
+              rows and columns of its sheet, as big as they can be without the sheet's name line and strip — with s.infoAlways
+              the strip stays, where the sheet has it), "show"
               (the cards' numbers and titles) or "cards" (the memory cards: each cover small with its title, the
-              decoys after); its footer names what the game's pages name ("Answers · Puzzle n" for sheets, "Answers ·
-              Set n" for cards)
+              decoys after — grid { cols, col (a column's width: its titles'), thumb (a cover's: col, or a little less
+              where the strip would cost a page), capH, gap, pt }); its footer names what the game's pages name
+              ("Answers · Puzzle n" for sheets, "Answers · Set n" for cards)
      memory   one page of cut-apart cards: sub "covers" (the art; Hard: a line under it) or "titles" (each title
               centred, its size fitted), grid { cols, rows, card, pad, head — the head's height: the title and what
               the page holds on as many lines as they take } and the dashed cut lines
@@ -112,15 +118,18 @@
    in its language (titles.sheet.* and games.sheet.* without their prefixes; a word missing is "").
 
    MEETINGS & CONTACT — page.strip: { box (GVGames.infoBox: its fixed size), at: "foot" (across the page, over the small
-   print) or "side" (a column at the right) } or null (settings.info off; every answer key). Its room is taken off the
-   page here, so that it costs the covers as little as it can:
+   print) or "side" (a column at the right) } or null (settings.info off; every answer key — but while the owner requires
+   the strip on every printed page, s.infoAlways, every page has one, keys too: a sheet's key where its sheet has it, the
+   cards' and the show cards' keys "foot" — the cards' key's small covers a little smaller where it would cost a page).
+   Its room is taken off the page here, so that it costs the covers as little as it can:
      sheet    "foot", or "side" at the right of the list under the covers (layout "row") when that leaves them more than
               STRIP.slack bigger — in landscape, with the list beside the covers (layout "side"), "foot" under them both where
               that leaves the covers as big, else "side", under the list; Hard in landscape
               beside the covers when that makes them bigger —, in its compact size where its own leaves the covers under
               CELL_GOOD and the compact one leaves them bigger
      memory   outside the cut lines, the cards as big as they can be: a column at the right where it costs them nothing
-              (A4 landscape); else "foot" on the pages that have an empty row of cards for it; when no page of a set has
+              (A4 landscape); else "foot" on the pages that have an empty row of cards for it (a page full of cards then
+              has none — with s.infoAlways only when EVERY page of the set has that row); when no page of a set has
               one, a column at the right that makes them no more than STRIP.slack smaller (Letter landscape: 2.09 in
               instead of 2.21), else "foot" on every page with all the cards a little smaller (on paper held upright:
               2.08 in instead of 2.28 on Letter, 2.25 instead of 2.46 on A4)
@@ -143,7 +152,7 @@
   var MIN_PT = 7;
   var DEFAULTS = {
     pubs: "gv", lang: "en", level: "easy", format: "sheet", count: 12, per: 1, sheets: 1, same: false, code: "",
-    key: true, paper: "letter", orient: "portrait", title: "", intro: "", info: true, name: true, ink: "color",
+    key: true, paper: "letter", orient: "portrait", title: "", intro: "", info: true, infoAlways: false, name: true, ink: "color",
   };
   var KEYS = ["pubs", "lang", "level", "format", "count", "per", "sheets", "same", "code", "key", "paper", "orient", "title",
     "intro", "info", "name", "ink"];
@@ -170,7 +179,8 @@
   var WRITE_LINE = 0.3;     // a line to write a title on (Hard)
   var MEMORY = { pad: 0.14, headPt: 12, introPt: 8, max: 2.6, write: 0.56, titleMax: 18 };
   var SHOW = { head1: 0.85, head2: 0.5, max: 6.5, gap: 0.3 };
-  var KEY = { heading: 0.4, thumbMax: 1.3, gap: 0.14, capPt: 7.5, capLines: 3 };
+  // (thumbMin: the memory cards' key's covers when the strip would cost them a row — final review of round 44)
+  var KEY = { heading: 0.4, thumbMax: 1.3, thumbMin: 1, gap: 0.14, capPt: 7.5, capLines: 3 };
   var BIG_PTS = [22, 20, 18, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7.5, 7];
   var BIG_WRAP = 14;        // a big list's titles each on one line above this size (a title in two is harder to read)
   var BIG_MB = 0.06;        // inches under each title of a big list
@@ -353,6 +363,9 @@
     // (a link's value with a "," as it is comes decoded as a list)
     s.intro = G.introText(Array.isArray(r.intro) ? r.intro.join(",") : r.intro);
     s.info = G.bool(r.info, DEFAULTS.info);
+    // (the owner's rule, from the page — never from a link: GVGames.infoAlways)
+    s.infoAlways = G.infoAlways(r, base);
+    if (s.infoAlways) s.info = true;
     s.name = G.bool(r.name, DEFAULTS.name);
     s.ink = G.oneOf(r.ink, ["color", "bw"], DEFAULTS.ink);
     return s;
@@ -366,7 +379,10 @@
     var d = G.decodeHash(hash);
     var known = KEYS.filter(function (k) { return has(d, k); });
     if (!known.length) return null;
-    return normalize(d, base);
+    // (only the link's own keys: never infoAlways, the page's own — GVGames.infoAlways)
+    var raw = {};
+    known.forEach(function (k) { raw[k] = d[k]; });
+    return normalize(raw, base);
   }
 
   /* ------------------------------------------------------------------ the draw */
@@ -551,7 +567,11 @@
       var card = cardIn(W, room), at = "", side = null;
       if (s.info) {
         var last = [k % per, titlePages ? nTitles % per : 0];      // (a set's last page of covers, of titles; 0: full)
-        var free = last.some(function (n) { return n > 0 && (rows - Math.ceil(n / cols)) * card >= roomOf(infoBox(W, true)); });
+        var roomy = function (n) { return n > 0 && (rows - Math.ceil(n / cols)) * card >= roomOf(infoBox(W, true)); };
+        var free = last.some(roomy);
+        // (while the owner requires the strip on EVERY page: "free" only when every page of a set has that empty row —
+        // one page of covers, at most one of titles —, else the cards give way for it as when no page has one)
+        if (s.infoAlways) free = coverPages === 1 && titlePages <= 1 && roomy(last[0]) && (!titlePages || roomy(last[1]));
         [STRIP.col, STRIP.narrow].forEach(function (w) {
           var c = cardIn(W - w - STRIP.gap, room);
           if (at || c < card * (1 - (free ? 0 : STRIP.slack)) - 1e-6) return;
@@ -577,14 +597,26 @@
       if (roomOf(box) > left) box = infoBox(W, true);
       return roomOf(box) > left ? null : strip(box, "foot");
     }
-    // ---- the memory cards' answer key: small covers with their titles under them
+    // ---- the memory cards' answer key: small covers with their titles under them, in columns `col` wide (and, while the
+    // owner requires it on every page, the strip across the page under them). Where the strip would cost the key a page
+    // (landscape: 2 rows of 7 a page instead of 3 — final review of round 44), its covers are a little smaller instead,
+    // just enough for the rows its pages need (Letter 1.13 in, A4 1.05 in instead of 1.3 for 3 rows; never under
+    // KEY.thumbMin), their titles as wide as before
     var mkey = (function () {
       var cols = s.orient === "landscape" ? 7 : 5;
-      var thumb = Math.min(KEY.thumbMax, (W - (cols - 1) * KEY.gap) / cols);
+      var col = Math.min(KEY.thumbMax, (W - (cols - 1) * KEY.gap) / cols);
       var capH = KEY.capLines * lineIn(KEY.capPt);
-      var rowH = thumb + 0.06 + capH + KEY.gap;
-      var rows = Math.max(1, Math.floor((H - headIn("") - BODY_TOP - KEY.heading - FOOT - SAFE + KEY.gap) / rowH));
-      return { cols: cols, rows: rows, per: cols * rows, thumb: r3(thumb), capH: r3(capH) };
+      var box = s.infoAlways ? infoBox(W) : null;
+      var room = H - headIn("") - BODY_TOP - KEY.heading - FOOT - SAFE + KEY.gap;
+      var rowsOf = function (thumb, h) { return Math.max(1, Math.floor(h / (thumb + 0.06 + capH + KEY.gap))); };
+      var want = rowsOf(col, room), rows = rowsOf(col, room - roomOf(box)), thumb = col;
+      // (the rows a page needs to print the key on as many pages as without the strip)
+      var need = Math.min(want, Math.ceil(nTitles / (cols * Math.max(1, Math.ceil(nTitles / (cols * want))))));
+      if (rows < need) {
+        var t = Math.floor(((room - roomOf(box)) / need - 0.06 - capH - KEY.gap) * 1000) / 1000;
+        if (t >= KEY.thumbMin) { thumb = t; rows = need; }
+      }
+      return { cols: cols, rows: rows, per: cols * rows, col: r3(col), thumb: r3(thumb), capH: r3(capH), strip: strip(box, "foot") };
     })();
 
     // ---- the pages, in order
@@ -747,13 +779,17 @@
       m.keyWord = key ? word(words, "answer_key") : "";
       m.layout = x.layout;
       m.side = r3(x.side);
-      m.strip = key ? null : x.strip;
+      // (an answer key keeps the sheet's strip, in its place, while the owner requires it on every page; else none)
+      m.strip = key && !s.infoAlways ? null : x.strip;
       m.list = hard ? null
         : { pt: x.pt, colsN: x.n, cols: x.cols, numW: r3(x.numW), h: r3(x.h), heading: word(words, "list_h") };
       var below = hard ? x.grid.lines * WRITE_LINE + 0.06 : 0, cell = x.grid.cell;
       if (key) {
-        // (the sheet's rows and columns; without its name line and strip there is room for bigger covers)
-        var room = sheetRoom(false) - (m.list && x.layout !== "side" ? LIST_GAP + LIST_H + x.h : 0);
+        // (the sheet's rows and columns; without its name line — and without its strip, unless the owner requires it on
+        // every page: then where the sheet has it — there is room for bigger covers)
+        var st = m.strip, listH = 0;
+        if (m.list && x.layout !== "side") listH = LIST_GAP + (st && st.at === "side" ? Math.max(LIST_H + x.h, st.box.h) : LIST_H + x.h);
+        var room = sheetRoom(false) - listH - (st && st.at === "foot" ? roomOf(st.box) : 0);
         cell = Math.max(cell, Math.min(CELL_MAX, (W - (x.layout === "side" ? x.side + SIDE.gap : 0) - (x.grid.cols - 1) * GAP) / x.grid.cols,
           (room - (x.grid.rows - 1) * GAP) / x.grid.rows - below));
         cell = Math.floor(cell * 1000) / 1000;
@@ -877,7 +913,10 @@
       var m = base(p);
       m.head = { title: title(), sub: sub(), intro: "" };
       var entries = d.covers.map(function (b, i) { return { num: i + 1, title: b.short, lang: b.lang }; });
-      m.list = bigList(word(words, "answer_key"), "", entries, true, null);
+      // (the strip across the page while the owner requires it on every page)
+      var box = s.infoAlways ? infoBox(W) : null;
+      m.list = bigList(word(words, "answer_key"), "", entries, true, box);
+      m.strip = strip(box, "foot");
       return m;
     }
     /** The memory cards' key: each cover small with its title, then the decoys' titles ("no cover"). */
@@ -890,8 +929,9 @@
       d.list.forEach(function (e) { if (e.decoy) items.push({ n: 0, art: "", w: 0, h: 0, alt: "", title: e.book.short, lang: e.book.lang, decoy: true }); });
       var start = (p.page - 1) * mkey.per;
       m.thumbs = items.slice(start, start + mkey.per);
-      m.grid = { cols: mkey.cols, thumb: mkey.thumb, capH: mkey.capH, gap: KEY.gap, pt: KEY.capPt };
+      m.grid = { cols: mkey.cols, col: mkey.col, thumb: mkey.thumb, capH: mkey.capH, gap: KEY.gap, pt: KEY.capPt };
       m.noCover = word(words, "no_cover");
+      m.strip = mkey.strip;
       return m;
     }
 

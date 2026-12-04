@@ -97,10 +97,10 @@ All settings files are YAML: `key: value`, with indentation showing what belongs
 
 ## 3. Full reference
 
-`config/site.yml` has 17 sections today, in this order: `site`, `meeting`, `recurring_events`,
-`price_changes`, `store_offers`, `drive`, `booth`, `sources`, `grapevine_weekly_open`, `lavina_weekly_open`,
+`config/site.yml` has 18 sections today, in this order: `site`, `meeting`, `recurring_events`,
+`price_changes`, `store_offers`, `drive`, `booth`, `games`, `sources`, `grapevine_weekly_open`, `lavina_weekly_open`,
 `phone_access`, `meetings`, `spotlight`, `writers_archive`, `links`, `library`, `digest`. Each one is below
-(`store_offers:` is 3.4b; `booth:`, the booth display, is 3.14; `writers_archive:` is with `spotlight:` in 3.10;
+(`store_offers:` is 3.4b; `booth:`, the booth display, is 3.14; `games:` is 3.14b; `writers_archive:` is with `spotlight:` in 3.10;
 `grapevine_weekly_open:` is with `lavina_weekly_open:` in 3.7), then the other files
 (3.15–3.20). Every example says what
 happens and where it shows. Examples marked "checked" were run through the site's own code on the real file
@@ -1222,6 +1222,25 @@ page: Ajustes → Diapositivas) — for example *config/site.yml booth.defaults.
 or alternate: both is used*, or *config/site.yml booth.photos.per_day: "x" is not a number from 4 to 200: 20 is
 used*.
 
+### 3.14b `games:` — the printable games
+
+The games under Committee › Games (`/games/`: Bingo, Word Search, Crossword, Missing Titles, the Prize Wheel and the
+Raffle's printed list — [games.md](games.md)). One key today:
+
+```yaml
+games:
+  contact_optional: false
+```
+
+| Key | Today | What it does |
+|---|---|---|
+| `contact_optional` | `false` | May a visitor print without the **Meetings & contact** strip (our meetings, how to write to us, the QR code to our site)? `false` — the owner's rule since December 4, 2026 ("USERS MUST print with meetings and contact info"): no. Every page any game prints carries it, the answer keys too (a key a little smaller for it, Missing Titles' full pages of memory cards with all the cards a little smaller; the raffle's printed list at the foot of each page — in Safari only at its end, [raffle.md](raffle.md)); each game's *Meetings & contact* switch stays where it was, greyed out and on, with *Always printed: every page carries it.*; a link with `info=0` (Bingo's `strip=0`) or a browser that kept the switch off prints it all the same. `true`: the switch works again, as in round 43 — on at first, a visitor may turn it off, and the answer keys (and a page of memory cards that is full) print without it. |
+
+Leaving it out (or the whole `games:` section) is `false`. Any other value — `yes`, `"true"`, `1` — counts as `false`
+too, and the build says so: *[config] config/site.yml games.contact_optional is "yes" — write true or false (every
+printed page carries Meetings & contact until then)* (a warning in Website update's run summary; the Code check's strict
+build fails on it). Read by the build alone (`src/_data/games.js`, never the sync); live with the push run.
+
 ### 3.15 `config/carry.yml` — "Put this issue to work"
 
 Every text is a pair `{ en: "…", es: "…" }`, and both languages are required.
@@ -1475,6 +1494,7 @@ search (faster). Write access is enough (MKP715).
 | `library:` | Removing a host | A new host's documents |
 | `digest:` | The `/digest/` page | The e-mail: at its next monthly send |
 | `booth:` | Yes (`/about/booth.json`, and the media limits in the same run's download step); a booth that is playing takes it within half an hour | — |
+| `games:` | Yes (every game's page; a page already open takes it when it is opened again) | — |
 | `config/carry.yml`, `expenses.yml`, `history.yml`, `orientation.yml`, `presentations/*.yml` | Yes — and a mistake **stops the deploy** | — |
 | `content/instagram.yml` | Yes (the push run also reads Instagram) | The look-ups of single posts (their pictures and captions) |
 
@@ -1496,7 +1516,7 @@ search (faster). Write access is enough (MKP715).
 | `/contribute/` | `links:` (share a story, guidelines, e-mails, mail; the "If Walls Could Talk" note); `sources: lavina` (themes, record your story: `record_story`), `sources: grapevine: audio_project`; `contact_email` (the story recorder's *Email it to the committee*) |
 | `/gvr/` | `links: gvr_register`, `rlv_register`, `gvr_resources`, `rlv_resources`, `gvr_office_email`, `rlv_office_email` (#pass-it-on); `meeting:` (date, time, platform, chair e-mail); `site: committee` / `committee_es` (the announcement) and `area` / `area_es` (the e-mails to the offices); `site: about_videos` and `media` (the two videos beside *Did you know?*, in Google Drive's own player); the orientation's total minutes |
 | `/games/bingo/` (and the small card of `/gvr/#bingo`) | `meeting:` (the committee meeting's square and the cards' *Meetings & contact* strip; `chair_email`, else `contact_email`: the cards' e-mail); `recurring_events:` → `grapevine-meeting` (our Grapevine Meeting); `lavina_weekly_open:` (La Viña's open meeting); `site: committee` / `committee_es`, `area` / `area_es`, `url` (the site's address and the QR code). The squares themselves: `content/bingo/bingo.csv` ([Bingo cards](bingo.md)) |
-| `/games/` and the games under it (round 40) | `site: url` (the address every game's sheets print in their small print); `/games/missing-titles/`: `sources: grapevine / lavina` → `books`, `book_titles`, `book_art` (through the nightly shop sync: the covers and the titles the game prints) |
+| `/games/` and the games under it (round 40) | `site: url` (the address every game's sheets print in their small print); `games: contact_optional` (round 44: whether a visitor may print without the Meetings & contact strip — every game's switch); `/games/missing-titles/`: `sources: grapevine / lavina` → `books`, `book_titles`, `book_art` (through the nightly shop sync: the covers and the titles the game prints) |
 | `/monthly/`, `/monthly/YYYY-MM/` | `config/carry.yml`; `meeting:` (also the guest speakers; the Area report at #report: `chair_title` / `chair_title_es`, `chair_email`, `online_url`, `meeting_id`, `note` / `note_es`); `recurring_events:` (the Grapevine Meeting too); `price_changes:`; `links: gvr_resources`, `rlv_resources`, editorial e-mails |
 | `/digest/` and the monthly e-mail | `digest:`; `site: title`, `committee`, `contact_email`; `meeting: chair_email` (the page's "Write to the chair") |
 | `/orientation/` and its sessions | `config/orientation.yml`; `meeting:` (`{rule_lc}`, `{time}`); `links:` (`link:` keys); `config/presentations/` |
@@ -1541,6 +1561,10 @@ search (faster). Write access is enough (MKP715).
   [`eleventy/filters/booth.js`](../eleventy/filters/booth.js): a value it cannot read is a problem line, never a
   stopped build) and by [`scripts/build/booth-media.mjs`](../scripts/build/booth-media.mjs) (the two limits,
   through `parseBoothConfig()` in `booth-media-core.mjs`).
+- **`games:`** is read straight from `config/site.yml` too (not through `site.js`, never by the sync): by
+  [`src/_data/games.js`](../src/_data/games.js) → `games.contactOptional` (`contactOptional()` in
+  [`eleventy/filters/games.js`](../eleventy/filters/games.js): a value it cannot read is `false` and a build warning
+  `[config]`), which the games' pages hand their scripts (`#gm-info`'s `optional`, Bingo's `#bingo-data` `infoOptional`).
 - **The daily sync**: `load_config()` in [`scripts/sync/common.py`](../scripts/sync/common.py) reads
   `config/site.yml` once per run, and each module reads its own section: in
   [`scripts/sync/build_data.py`](../scripts/sync/build_data.py) `committee_meetings()`,

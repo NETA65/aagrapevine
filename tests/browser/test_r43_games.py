@@ -22,10 +22,12 @@ own: tests/test_r43_games.py).
                    counts) wherever a game puts it, so relaxed spacing prints the same words at the same size.
   * WordSearch   — the strip on the sheets (the game to copy): in the preview and on paper alike, both languages, Letter
                    and A4, portrait and landscape, every difficulty, Large print, black and white: one strip a puzzle,
-                   none on a key, nothing sticking out, no word lost for it; in landscape the grid gets the room the strip
-                   leaves (Large print's strip under its list, a list a size or two smaller for a roomier layout, smaller
-                   still under the core's floor); a long run's sheets fitted as the preview fits each; the switch, the
-                   link and the saved settings; the no-JavaScript sample's strip fits too.
+                   none on a key (one there too while the owner requires it: round 44), nothing sticking out, no word lost
+                   for it; in landscape the grid gets the room the strip leaves (Large print's strip under its list, a list
+                   a size or two smaller for a roomier layout, smaller still under the core's floor); a long run's sheets
+                   fitted as the preview fits each; the switch, the link and the saved settings; the no-JavaScript
+                   sample's strip fits too. The checks that turn the strip off run on the pages built with
+                   games.contactOptional true (fixture_pages.optional_games: a visitor may, the round-43 way).
   * Paper        — every game's sheet: the same styles on a phone at 150 % text as on a wide screen (no automatic hyphens,
                    which paper does not have); printed, a hair shorter than its page (Letter, A4, either way), the rest
                    where the preview has it, and no room under them for a notice of the screen: no blank page.
@@ -48,6 +50,7 @@ import unittest
 from pathlib import Path
 from urllib.parse import quote
 
+from browser.fixture_pages import optional_games, serving
 from browser.test_r40_word_search import pdf_pages
 from browser.test_site_in_browser import (S, SIDEWAYS, answered, new_context, open_page, setUpModule,  # noqa: F401
                                           tearDownModule, url)
@@ -467,6 +470,10 @@ SHEETS = r"""() => [...document.querySelectorAll('#wds-print > .gm-sheet')].map(
 })"""
 
 
+# how many pages the core says these settings print (the puzzles and their keys)
+PAGES_OF = "() => GVWordSearch.pagesOf(Alpine.$data(document.querySelector(\"[x-data^='wordSearchBuilder']\")).s).total"
+
+
 def printed(page) -> list[dict]:
     """The sheets made by the browser's own Print (beforeprint), as they print; the container emptied again."""
     page.evaluate("() => window.dispatchEvent(new Event('beforeprint'))")
@@ -494,6 +501,8 @@ class WordSearch(unittest.TestCase):
         errors: list[str] = []
         try:
             page = open_ws(ctx, errors=errors)
+            # (a key page: none in round 43; one while the owner requires the strip on every printed page — round 44)
+            on_keys = 1 if page.evaluate("GVGamesUI.infoAlways()") else 0
             for lang, q in cases:
                 page.evaluate("(h) => { location.hash = h; }", f"#ws=1&code=K7Q2&lang={lang}&sheets=2&key=end&{q}")
                 frames(page)
@@ -504,7 +513,7 @@ class WordSearch(unittest.TestCase):
                   return { layout: a.dataset.layout, form: s.map((x) => x.dataset.form), words: s.map((x) => x.querySelector('.gm-sheet-info-txt').textContent) }; }""")
                 for i, s in enumerate(printed(page)):
                     where = f"{lang} {q} sheet {i + 1}"
-                    if s["strips"] != (0 if s["key"] else 1):
+                    if s["strips"] != (on_keys if s["key"] else 1):
                         problems.append(f"{where}: {s['strips']} strips")
                     if s["over"] > 1 or s["stick"] or not s["inside"] or s["small"]:
                         problems.append(f"{where}: over {s['over']}, sticks out {s['stick']}, inside {s['inside']}, small {s['small']}")
@@ -560,6 +569,12 @@ class WordSearch(unittest.TestCase):
         problems = []
         ctx = new_context(1280, 900)
         errors: list[str] = []
+        # (two cases have the strip off: the pages where a visitor may turn it off)
+        with serving(optional_games(self)):
+            self.room_cases(ctx, errors, cases, problems)
+        self.assertEqual(problems, [])
+
+    def room_cases(self, ctx, errors, cases, problems):
         try:
             page = open_ws(ctx, errors=errors)
             for lang, q, layout, least in cases:
@@ -580,7 +595,6 @@ class WordSearch(unittest.TestCase):
             self.assertEqual(errors, [])
         finally:
             ctx.close()
-        self.assertEqual(problems, [])
 
     def test_a_long_run_is_the_preview(self):
         # (a run's search for the list's size starts at the sheet before's: in Large print on a landscape page, where the
@@ -588,6 +602,11 @@ class WordSearch(unittest.TestCase):
         fit = r"""(a) => { const s = [...a.querySelectorAll('.gm-sheet-info')].find((x) => x.offsetWidth);
           return [a.dataset.layout, a.style.getPropertyValue('--list-pt'), a.querySelector('svg.wds-grid').style.width, s ? s.className + ' ' + s.dataset.form : ''].join(' '); }"""
         ctx = new_context(1440, 1000)
+        # (one setup has the strip off: the pages where a visitor may turn it off)
+        with serving(optional_games(self)):
+            self.long_runs(ctx, fit)
+
+    def long_runs(self, ctx, fit):
         try:
             page = open_ws(ctx)
             for s in ({"lang": "es", "level": "expert", "paper": "a4", "orient": "landscape", "large": True},
@@ -615,6 +634,12 @@ class WordSearch(unittest.TestCase):
             ctx.close()
 
     def test_the_switch_the_link_and_the_memory(self):
+        # (where a visitor may turn it off: the pages built with games.contactOptional true — tests/browser/test_r44_games.py
+        # has the switch greyed out, and every way to turn it off ignored, on the site's own pages)
+        with serving(optional_games(self)):
+            self.switch_link_memory()
+
+    def switch_link_memory(self):
         ctx = new_context(1280, 900)
         try:
             page = open_ws(ctx)
@@ -725,13 +750,18 @@ class Paper(unittest.TestCase):
                         self.assertEqual(page.evaluate("getComputedStyle(document.body).paddingBottom"), "0px")
                         page.emulate_media(media="null")
                         page.evaluate("() => window.dispatchEvent(new Event('afterprint'))")
-                        self.assertEqual(len(paper_), 4)
+                        # (3 puzzles and a page of their keys — while the owner requires the strip on every page (round
+                        # 44) a Letter landscape page keeps its 4 keys under the strip's compact form; on A4 landscape
+                        # paper, two pages of keys, 2 a page, to keep their letters at 7 pt)
+                        pages = page.evaluate(PAGES_OF)
+                        self.assertEqual(pages, 5 if (orient, paper) == ("landscape", "a4") and page.evaluate("GVGamesUI.infoAlways()") else 4)
+                        self.assertEqual(len(paper_), pages)
                         long = 11 if paper == "letter" else 297 / 25.4
                         want = 96 * (short[paper] if orient == "landscape" else long)
                         for s in paper_:
                             self.assertTrue(want - 1.6 < s["h"] < want - 0.3, f"{s['h']} of {want:.2f}")
                         self.assertEqual([s["at"] for s in paper_], [s["at"] for s in screen], "all inside where it was measured")
-                        self.assertEqual(len(pdf_pages(page.pdf(prefer_css_page_size=True))), 4)
+                        self.assertEqual(len(pdf_pages(page.pdf(prefer_css_page_size=True))), pages)
         finally:
             ctx.close()
 
@@ -799,7 +829,7 @@ class Instructions(unittest.TestCase):
             # 3,000 characters: the box keeps them all, the settings 1,000 (a link stays a link), another setting changed
             many = (LONG + " ") * 8
             self.typed(page, many)
-            page.locator(".gm-info-switch").uncheck()
+            page.locator(r'input.cm-switch[\:checked="s.name"]').uncheck()
             frames(page)
             self.assertEqual(page.evaluate(HOW)["box"], many, "never changed under the visitor")
             page.locator(".wds-copy-btn").click()

@@ -331,9 +331,10 @@
   <script type="application/json" id="gm-sheet">{{ { en: "games.sheet." | tGroup("en"), es: "games.sheet." | tGroup("es") } | jsonScript | safe }}</script>
   {#- (round 43) …and the Meetings & contact strip of the sheets (games-ui.js contactStrip): bingo.info's facts and
       Bingo's words in both languages (eleventy/filters/games.js gamesInfo: never a second copy), the site's address
-      for "© 2026 …"; and the QR code of each language's home, drawn once a page as an SVG symbol (the preview, the
+      for "© 2026 …", whether a visitor may leave the strip off (round 44: config/site.yml games.contact_optional —
+      false: every printed page carries it, GVGamesUI.infoAlways); and the QR code of each language's home, drawn once a page as an SVG symbol (the preview, the
       printed sheets and the no-JS sample all point at it, so it stays on paper: areas/games.css .gm-qr-defs). -#}
-  <script type="application/json" id="gm-info">{{ bingo.info | gamesInfo(games.site) | jsonScript | safe }}</script>
+  <script type="application/json" id="gm-info">{{ bingo.info | gamesInfo(games.site, games.contactOptional) | jsonScript | safe }}</script>
   <svg width="0" height="0" class="gm-qr-defs" aria-hidden="true" focusable="false"><defs>
     {%- if bingo.info.home and bingo.info.home.en %}{{ bingo.info.home.en | cmQrSymbol("gm-qr-en") | safe }}{% endif -%}
     {%- if bingo.info.home and bingo.info.home.es %}{{ bingo.info.home.es | cmQrSymbol("gm-qr-es") | safe }}{% endif -%}

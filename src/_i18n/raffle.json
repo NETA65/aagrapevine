@@ -86,6 +86,10 @@
   "raffle.col_prize": { "en": "Prize", "es": "Premio" },
   "raffle.col_time": { "en": "Time", "es": "Hora" },
   "raffle.col_status": { "en": "Status", "es": "Estado" },
+  "raffle.info_always": {
+    "en": "Always printed with the list.",
+    "es": "Siempre se imprime con la lista."
+  },
   "raffle.info_help": {
     "en": "At the foot of the list when you print it with your browser: when and where we meet, how to write to us, and the QR code to our site.",
     "es": "Al pie de la lista cuando la imprimes con tu navegador: cuándo y dónde nos reunimos, cómo escribirnos y el código QR de nuestro sitio."

@@ -139,7 +139,9 @@ la mañana** (sección [10 d](#d-the-morning-alarm-todays-quote-on-the-site-by-5
   pantalla, en la mesa: la **Rueda de premios** (también se imprime) y el **Sorteo de números** (un sorteo gratis de
   premios con los números de los gafetes de registro: no se vende nada). Cada hoja puede ser diferente, en español
   o en inglés, y lleva las reuniones y el contacto del comité (con el código QR de nuestro sitio) y «© <el año en curso>
-  grapevine.neta65.org» desde la ronda 43; un código de juego da las mismas hojas en cualquier dispositivo; la rueda y el
+  grapevine.neta65.org» desde la ronda 43 — desde el 4 de diciembre de 2026 en cada página que se imprime, también en las
+  respuestas: el interruptor «Reuniones y contacto» se ve en gris, siempre activado —; un código de juego da las mismas
+  hojas en cualquier dispositivo; la rueda y el
   sorteo funcionan sin conexión una vez abiertos. El Bingo estaba en `/es/gvr/bingo/`: esa dirección sigue funcionando. Detalles:
   [Games](#games-committee--games) y la guía [how-to/games.md](how-to/games.md).
 - **Bingo de La Viña y Grapevine** (`/es/games/bingo/` — en **Juegos** desde la ronda 40 —, y la sección **Bingo**
@@ -3664,9 +3666,10 @@ hub shows too. Since round 40 (November 2026). Each game has its own page under 
 with the same row of tabs and, under it, a row with every game (*All games* · Bingo · Word Search …), so from any game
 one tap goes to another game or to any Committee page —, and the menu marks *Games* on all of them (search engines
 read Home › Games › the game). The games' printed sheets have Bingo's 0.4-inch margins, its **Meetings & contact** strip
-(our meetings, how to write to us, the QR code to our site: the settings' own facts, a switch in each game; no strip on an
-answer key), "© <the current year> grapevine.neta65.org" at the right of the small print, and typed instructions on two
-lines at most:
+(our meetings, how to write to us, the QR code to our site: the settings' own facts — since December 4, 2026 on every
+printed page, answer keys too, each game's switch greyed out and on: `config/site.yml` → `games: contact_optional: false`;
+`true` makes it a switch again, with no strip on an answer key), "© <the current year> grapevine.neta65.org" at the right
+of the small print, and typed instructions on two lines at most:
 
 - **Printable games** — made on the page, then printed or saved as a PDF, every sheet different or all the same, the
   sheet's language chosen apart from the page's, Letter or A4: **Bingo** (`/games/bingo/`, the cards
@@ -3700,7 +3703,8 @@ region, reduced motion, the screen wake lock, full screen, and what every sheet 
 `src/assets/css/areas/games.css` (`gm-`: the hub and the
 builder frame every new game shares), the shortcode `gamesNav` (`eleventy/filters/committee.js`: the two rows of tabs), `src/pages/gvr-bingo-redirect.njk` (the old Bingo address, keeping a link's
 `?query` and `#hash`); tests `tests/test_r40_games_core.py`, `tests/test_r40_games_hub.py`, `tests/test_r43_games.py`,
-`tests/browser/test_r40_games_hub.py`, `tests/browser/test_r43_games.py`, and each game's own.
+`tests/test_r44_games.py` (the strip required: `config/site.yml` `games: contact_optional`), `tests/browser/test_r40_games_hub.py`,
+`tests/browser/test_r43_games.py`, `tests/browser/test_r44_games.py`, and each game's own.
 
 ### Documents (Committee › Documents)
 

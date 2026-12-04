@@ -1074,7 +1074,9 @@
           if (!D || !G || typeof G.normalize !== "function" || !Array.isArray(D.items)) { this.broken = true; return; }
           KNOWN = Object.create(null);
           D.items.forEach(function (it) { if (it && typeof it.id === "string") KNOWN[it.id] = 1; });
-          base = { lang: L };
+          // (infoAlways: the owner's rule — the strip on every printed card, whatever a link or this browser kept; true
+          // unless #bingo-data says a visitor may leave it off: config/site.yml games.contact_optional)
+          base = { lang: L, infoAlways: D.infoOptional !== true };
           var today = todayCentral();
           var s = G.fromHash(location.hash, base), fromLink = !!s;
           if (!s) {

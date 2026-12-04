@@ -56,13 +56,17 @@ The sheet you see in the preview is what prints.
   smaller when that helps; what still does not fit is left out after a whole word, with "…", and the line under the box
   says which words). One line break of yours is kept.
 - **A line for a name:** a "Name" line under the title.
-- **Meetings & contact** (on at first): the strip Bingo's cards have — our meetings, how to write to us, the QR code to
-  our site; the site's own facts, nothing to type ([games.md](games.md#4-printing-and-saving-as-pdf)). Each sheet puts it
-  where the grid and the clues stay biggest: across the page over the small print, in an empty corner of the grid (or
-  beside a grid narrower than the page), under the grid, under the clues, or after the last clue. It is on every puzzle,
-  once, never on an answer key. Easy, Medium and Hard keep all their words with it, Large print too; on a page that is
-  full (a Hard puzzle now and then, Custom with many words, many long clues of your own) it takes a smaller size, and
-  when words must be left out all the same, the note under the buttons says that switching it off gives room.
+- **Meetings & contact** (required since December 4, 2026: the switch is greyed out, on): the strip Bingo's cards have
+  — our meetings, how to write to us, the QR code to our site; the site's own facts, nothing to type
+  ([games.md](games.md#4-printing-and-saving-as-pdf)). Each sheet puts it where the grid and the clues stay biggest:
+  across the page over the small print, in an empty corner of the grid (or beside a grid narrower than the page), under
+  the grid, under the clues, or after the last clue. It is on every puzzle, once, and on its answer key in the same place;
+  a link with `info=0` or a browser that kept it off prints it all the same. Easy, Medium and Hard keep all their words
+  with it, Large print too; on a page that is full (a Hard puzzle now and then, Custom with many words, many long clues of
+  your own) it takes a smaller size, and when that is not enough the sheet has a word or two fewer (the note under the
+  buttons says so) — never a sheet without it. Where the owner lets visitors turn it off (`config/site.yml` → `games:
+  contact_optional: true`), it is on at first, the note also offers switching it off for room, and the answer keys have
+  none.
 
 **2 · Difficulty** — Easy, Medium, Hard or Custom ([§4](#4-what-each-difficulty-means)). Custom opens its own
 settings: how many words (5–30), which levels of clues, the word bank, the number of letters after each clue, the
@@ -82,7 +86,7 @@ of an answer).
   printed before round 43 (December 2026: smaller margins, the strip) comes back with its code as it was when it is
   Easy or Medium, or Custom with up to about 15 words, in normal print. A Hard one held upright is another one time in
   five, Custom with more words and a Large print one may be others: for those, use the answer key you printed with them.
-  In Large print the Meetings & contact switch may change a Hard puzzle too.)
+  In Large print the Meetings & contact switch, where visitors may turn it off, may change a Hard puzzle too.)
 - **Answer key:** none, or at the end (one key a different puzzle; one key for "All the same").
 - **Paper** (Letter or A4), **Orientation** (portrait or landscape), **Large print** (fewer words, bigger squares
   and clues).
@@ -142,7 +146,8 @@ HOME GROUP | Where we belong
   squares, or the clues — never under 7 pt, 11 pt in Large print); if it still does, the sheet is made again with a
   word fewer, and the note under the buttons says so.
 - The margins are 0.4 in, as on every game's sheets; the small print says "Puzzle 1 of 10 · Code K7Q2" at the left and
-  "© 2026 grapevine.neta65.org" at the right (the current year). An answer key has no Meetings & contact strip.
+  "© 2026 grapevine.neta65.org" at the right (the current year). An answer key has the Meetings & contact strip where
+  its puzzle has it (none where the owner lets visitors turn it off: `games: contact_optional: true`).
 - If the date or the page's address shows on the sheets, turn off **Headers and footers** in the print window.
   On an iPhone or iPad: the Share button in the print options, then **Save to Files**.
 - Without JavaScript the page shows a sample sheet (Easy, code GV65) that prints as it is.
@@ -169,8 +174,8 @@ PHOTO — is the committee's to reword.)
 | "Not enough clues" and Print waits | Fewer than 3 answers match: turn on more themes or levels, or type your own clues (or turn "Only my clues" off). |
 | "Only N clues match these settings…" | The pool has fewer clues than the difficulty's words: the puzzles have fewer words. Turn on more themes or levels. |
 | "Sheet 2: 12 of the 15 words could join the grid" | Some words could not cross the others and no other clue could take their place. Another code (New code) or more themes usually fixes it. |
-| "Sheet 1 has 18 words instead of 22, so that everything fits…" | With that many clues the page had no room at 7 pt (11 pt in Large print), even with shorter words in a smaller grid. The note lists what gives it room — fewer words, landscape (when the sheet is portrait), Large print off (when it is on), Meetings & contact off (when the sheet has it). The difficulties fit as they are; Custom with many words can need it. |
-| "Meetings & contact has no room on sheet 1…" | Nothing fits that page as asked, not even with fewer words: shorten your clues, choose landscape, or turn Large print off. |
+| "Sheet 1 has 18 words instead of 22, so that everything fits…" | With that many clues the page had no room at 7 pt (11 pt in Large print), even with shorter words in a smaller grid. The note lists what gives it room — fewer words, landscape (when the sheet is portrait), Large print off (when it is on), Meetings & contact off (when the sheet has it and visitors may turn it off). The difficulties fit as they are; Custom with many words can need it. |
+| "Meetings & contact has no room on sheet 1…" | Only where visitors may turn the strip off: nothing fits that page as asked, not even with fewer words — shorten your clues, choose landscape, or turn Large print off. (While it is required the sheet keeps it, at the smallest sizes.) |
 | "Only two lines fit: “…” is left out." | Under the Instructions box: the sheet prints two lines. Say it shorter, or choose landscape (its lines are longer). |
 | "Left out of sheet 1 (no place to cross the other words): QQQ" | One of your own answers found no place to cross the others (QQQ shares no letter with them): change it, or add clues it can cross. |
 | "Sheet 1 has room for 10 words, so these clues of yours are not on it: …" | You typed more clues than the difficulty's words: each sheet takes its own share of them. Custom takes up to 30 words. |

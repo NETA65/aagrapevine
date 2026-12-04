@@ -77,12 +77,15 @@ Without JavaScript the page shows a **sample sheet** (Medium, the page's languag
   can share letters as they cross over each other."). Your own: as much as you like in the box, **two lines on the
   sheet** (a little smaller when that helps; what still does not fit is left out after a whole word, with "…", and the
   line under the box says which words). One line break of yours is kept.
-- **A line for a name**, **the grapes drawing** and **Meetings & contact** — each on or off. Meetings & contact is the
-  strip Bingo's cards have (our meetings, how to write to us, the QR code to our site; the site's own facts, nothing to
-  type — [games.md](games.md#4-printing-and-saving-as-pdf)): across the page over the small print; on a landscape page
+- **A line for a name** and **the grapes drawing** — each on or off — and **Meetings & contact**. Meetings & contact is
+  the strip Bingo's cards have (our meetings, how to write to us, the QR code to our site; the site's own facts, nothing
+  to type — [games.md](games.md#4-printing-and-saving-as-pdf)): across the page over the small print; on a landscape page
   with the list beside the grid it goes under the grid or under the list, whichever leaves the grid bigger (under the
   list, in a column as wide as the grid leaves it, in bigger letters where there is room). On a page
-  too full for it, it takes a smaller size before any word is left out.
+  too full for it, it takes a smaller size before any word is left out. It is **required** (since December 4, 2026):
+  its switch is greyed out, on, and every page carries it — the answer keys too, across the page under them —, whatever
+  a link (`info=0`) or this browser kept says. The owner's `config/site.yml` → `games: contact_optional: true` makes it a
+  switch again (keys then without it).
 - Every sheet says "Puzzle 1 of 10 · Code K7Q2" at the bottom left and "© 2026 grapevine.neta65.org" at the right (the
   current year). (Until round 43 there was a line "Find more at …", with a switch; an old link that has it still works.)
 
@@ -132,7 +135,12 @@ only sometimes mean a drink or a drug, like *pot* or *coke*, are not on the list
   grid (or Meetings & contact under the list) and the grid comes out a fifth bigger or more. Nothing on paper is
   smaller than 7 points. When a page would be too full (40 long clues on a 25 × 25 landscape grid), its last words are
   left out, and the note says so.
-- The answer key draws a rounded outline around each word (it reads in black and white too).
+- The answer key draws a rounded outline around each word (it reads in black and white too). A page of keys has the
+  Meetings & contact strip across its foot while the owner requires it (the keys a little smaller for it; where the
+  strip would leave four keys a page under 7 points — Hard in landscape — its compact form with shorter lines, so the
+  keys stay four a page. Only where even that is too tall do they take more pages: two a page instead of four for Hard
+  on A4 landscape paper in normal print and for custom grids 16–18 squares tall in landscape, one a page for a custom
+  grid 25 squares tall on Letter portrait paper).
 - More on printing and PDFs: [games.md](games.md#4-printing-and-saving-as-pdf).
 
 ---
@@ -177,7 +185,7 @@ with a single small theme comes out with fewer words — the builder says how ma
 | "Only 21 words for 22 on this sheet" | Two words of the list are one inside the other (VID and VIDAS): a sheet never hides both. Turn on more themes or choose fewer words. |
 | "No words for a puzzle yet" instead of the sheet | Every theme is off, no word fits these settings, or "Only my words" is on with none typed: turn on themes or type your words. Nothing prints until there are words. |
 | A word of yours is missing | The note under "Your own words" says why: too short (under 3 letters), too long for the grid, or typed twice. A word inside another one (ART in HEART) is named above the preview's sheet. |
-| "3 words left out on this sheet: no room for their lines in the list" | Many long clues for one page (often your own): choose fewer words, shorter clues, a smaller grid, the words instead of clues, or switch off **Meetings & contact**. Landscape does not help: its page is shorter. |
+| "3 words left out on this sheet: no room for their lines in the list" | Many long clues for one page (often your own): choose fewer words, shorter clues, a smaller grid, or the words instead of clues (where the owner lets visitors leave it off, the note also offers switching off **Meetings & contact**). Landscape does not help: its page is shorter. |
 | "A lot for one page: the grid prints small" | Close to the limit: choose fewer words, a shorter list or a smaller grid. |
 | The sheets differ from a colleague's | Not the same code or settings: send them **Copy a link to these settings** instead. |
 | "The game couldn't start" | Part of the page did not load: reload it with a better connection. |

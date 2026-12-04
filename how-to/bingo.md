@@ -169,7 +169,9 @@ already gives both meetings and the e-mail address.
 - **Name & group lines at the top (to draw a winner):** a "First name" and a "Home group" line at the top of the
   card, on to start with.
 - **Meetings & contact:** a strip with our Grapevine Meeting and our committee meeting, the
-  committee's e-mail address, the site's address and a QR code to the site, on to start with. A whole card gives
+  committee's e-mail address, the site's address and a QR code to the site — on every card: since December 4, 2026 it is
+  required (the switch is greyed out, on; a link with `strip=0` or this browser's old choice prints it all the same;
+  `config/site.yml` → `games: contact_optional: true` makes it a switch again, on to start with). A whole card gives
   each meeting in full: "1st Wednesday of the month, 7 – 8 PM Central, Google Meet". On a smaller card the builder
   measures what fits, and takes "1st Wed · 7 PM · Google Meet" (also when the full lines would make the squares
   much smaller), or "1st Wed · 7 PM" when even that would put a square's words under 6 points; a small card leaves

@@ -7,7 +7,8 @@ test_site_in_browser.py's site server and browser). The build and its markup on 
                finger's target); the event's card (its Join and Add to calendar) comes before the quick facts.
   * Bingo    — "Make the Bingo cards" opens the Bingo builder (/games/bingo/) already filled in with the event's name.
   * (round 37's fixer) on a phone an event's own page shows its flyer (in its card, under its words) and the past
-    events' small flyers; the breadcrumb's links are 44 px wide too; "See all events" on the page of an event far down
+    events' small flyers (since round 44 each flyer whole, never cropped: object-fit contain); the breadcrumb's links
+    are 44 px wide too; "See all events" on the page of an event far down
     the list lands on its card at a desktop's width, though the cards are drawn only near the screen (committee.css
     content-visibility: committee.js reveal draws them all for the jump).
 
@@ -107,6 +108,11 @@ class PhoneFlyer(unittest.TestCase):
             # under the card's words and buttons, never squeezing them
             words = page.locator("main .evp-card > .flex-1").first.bounding_box()
             self.assertGreaterEqual(box["y"], words["y"] + words["height"] - 1)
+            # (round 44) the whole flyer, never cropped — the past events' small ones too
+            fits = page.evaluate("""() => [...document.querySelectorAll('main .cm-flyer-thumb img, main img.evp-mini-thumb, main .evp-flyer-pic img')]
+              .map((i) => getComputedStyle(i).objectFit)""")
+            self.assertTrue(fits)
+            self.assertEqual(set(fits), {"contain"})
             self.assertLessEqual(page.evaluate("document.scrollingElement.scrollWidth"), 390)
             # the past events' small flyers show too
             for el in page.locator("main img.evp-mini-thumb").all():

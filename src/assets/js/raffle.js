@@ -37,7 +37,9 @@
      · the printed list's foot (round 43): the Meetings & contact strip (fillInfo: GVGamesUI.contactStrip, measured out
        of sight at PRINT_W inches, so it is ready whatever asks for the print) unless the switch under the list is off
        — a choice of its own ("gv-games:raffle:print"), not the drawing's setup: it can change at any time, also while
-       the setup is locked —, and the small print: the title and the drawing's day, "© <the year> grapevine.neta65.org";
+       the setup is locked; while the owner requires the strip on every printed page (round 44: GVGamesUI.infoAlways)
+       the switch is greyed out, on, and what this browser kept counts for nothing —, and the small print: the title
+       and the drawing's day, "© <the year> grapevine.neta65.org";
      · memory: the setup AND the drawing in this browser (GVGamesUI.storage "gv-games:raffle": GVRaffle.serialize —
        one key, so the two never disagree), written at once after every draw (before its roll), so a reload or a
        closed tab loses nothing; another tab's change is taken up (the storage event — one that comes during a roll
@@ -162,7 +164,9 @@
           this.max = { prizes: RF.MAX_PRIZES, qty: RF.MAX_QTY };
           this.noCrypto = U.randomUint32() === null;
           var print = U.storage.get(KEY, PRINT);
-          this.info = !(print && typeof print === "object" && print.info === false);
+          // (while the owner requires the strip on every printed page — GVGamesUI.infoAlways —, a switch this browser kept
+          // off counts for nothing: the switch is greyed out, on)
+          this.info = U.infoAlways() || !(print && typeof print === "object" && print.info === false);
           this.load(true);
           this.fillInfo();
           U.onFonts(function () { self.fillInfo(); });      // (a font that arrives changes every width: measured again)
@@ -440,6 +444,7 @@
           place.appendChild(strip);
         },
         setInfo: function (on) {
+          if (U.infoAlways()) on = true;            // (the owner's rule: never off, whatever calls this)
           this.info = !!on;
           if (this.info) U.storage.remove(KEY, PRINT);
           else U.storage.set(KEY, { v: 1, info: false }, PRINT);

@@ -67,7 +67,7 @@ class Module(unittest.TestCase):
     API = ["VERSION", "LANGS", "ALPHABET", "PAPERS", "ORIENTS", "MARGIN", "MIN_PT", "INTRO_MAX", "INFO", "HASH_MAX", "HASH_KEYS", "LIST_MAX",
            "TRIES", "seedOf", "rng", "subSeed", "shuffle", "sample", "randInt", "newCode", "cleanCode", "unbiasedIndex",
            "uint32From", "letters", "fmt", "text", "copyright", "introText", "introLines", "sheetBox", "infoBox", "infoForms",
-           "infoPieces", "infoGuess", "encodeHash", "decodeHash", "list", "clamp", "str", "num",
+           "infoPieces", "infoGuess", "infoAlways", "encodeHash", "decodeHash", "list", "clamp", "str", "num",
            "int", "bool", "oneOf", "isMap"]
 
     def test_the_module_and_its_plain_script(self):

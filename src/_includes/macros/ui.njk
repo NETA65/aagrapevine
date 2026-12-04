@@ -651,8 +651,8 @@
 {#- The tile (committee.css .cm-flyer-thumb: 7.5rem wide, 3:4, beside the card's text from 640px; on a phone the
     card's "View flyer" button is the way to it): the flyer's picture when there is one; else — a flyer only its
     own site can show (neta65.org turns other sites away), or a picture still loading or that fails — the tile's
-    own flyer icon and the word "Flyer", never an empty space. The picture covers them once it has loaded
-    (is-loaded: a flyer with transparent parts never shows them through). Its words (alt, since round 43: "Flyer: <the
+    own flyer icon and the word "Flyer", never an empty space. The picture hides them once it has loaded
+    (is-loaded: a flyer with transparent parts never shows them through), whole — never cropped — on white. Its words (alt, since round 43: "Flyer: <the
     card's title>") are for search engines' picture results — the link's own name is its aria-label, so a screen reader
     says it once. cls: classes for where the tile sits. -#}
 {% macro flyerThumb(flyer, title, lang, cls="") %}

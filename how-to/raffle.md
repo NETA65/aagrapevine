@@ -194,9 +194,17 @@ purple screen — full screen where the browser allows it, else the page's own f
 - The browser's **Print** (Ctrl+P, or the menu) prints the list of numbers drawn, plainly, under the title and the
   drawing's date, with 0.4-inch margins. At the foot of each page (since round 43): the games' **Meetings & contact** strip
   — our meetings, how to write to us and the QR code to our site ([games.md](games.md)) — and "© 2026
-  grapevine.neta65.org" with the year it is printed. The switch **Meetings & contact** under the list takes the strip off;
-  that browser remembers it (**Clear everything** puts it back on). It is no part of the setup: it can change at any
-  time, also while the setup is locked.
+  grapevine.neta65.org" with the year it is printed. Nothing prints after the list (since round 44 the site footer's
+  reprint notice is left off, as on every game's sheets), so a list that ends at the very foot of a page never leaves a
+  last sheet without the strip. **Safari** (iPhone, iPad, Mac) is the exception: it prints the list's foot — the strip
+  and the © line — only once, at the end of the list, so a list longer than one page has the strip on its last sheet
+  only. To have it on every sheet of a long list, print it from Chrome, Edge or Firefox (the other games' sheets carry
+  it on every page in Safari too). The switch **Meetings & contact** under the list is greyed out, on, with the line *Always printed with
+  the list.* (the raffle's own words, never "every page", because of Safari): since December 4, 2026 the strip is
+  required on every printed page (a browser that kept it off prints it all the
+  same). Where the owner lets visitors leave it off (`config/site.yml` → `games: contact_optional: true`), the switch takes
+  the strip off; that browser remembers it (**Clear everything** puts it back on). It is no part of the setup: it can
+  change at any time, also while the setup is locked.
 
 ---
 

@@ -105,7 +105,7 @@ EVENTS = [
     item(ASM, "Test Spring Assembly", "2099-03-20", "2099-03-22", url="https://neta65.org/event/test-assembly/",
          tags=["neta65", "assembly"], **PLANO),
     # the Area's GSR/DCM orientation: a leaf
-    item(GSR, "GSR/DCM Orientation — West", at(date(2099, 1, 24), "13:00"), at(date(2099, 1, 24), "18:00"),
+    item(GSR, "GSR/DCM Orientation — West", at(date(2099, 1, 24), "13:00"), at(date(2099, 1, 24), "17:30"),
          tags=["neta65", "gsr-dcm-orientation"], **TYLER),
     # an online-only information workshop: no Event markup
     item(ONLINE, "La Viña Information Workshop (online)", at(date(2099, 2, 20), "10:00"), at(date(2099, 2, 20), "12:00"),

@@ -138,6 +138,7 @@
 .gm-orient-ic.is-landscape { width: 0.8125rem; height: 0.625rem; }
 .gm-switch-row { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; cursor: pointer; font-weight: 500; color: var(--c-ink); line-height: 1.35; }
 .gm-switch-row:has(input:disabled) { color: var(--c-faint); cursor: not-allowed; }
+@media (forced-colors: active) { .gm-switch-row:has(input:disabled) { color: GrayText; } }
 .gm-indent { padding-inline-start: 3.5rem; }
 @media (width < 30rem) { .gm-indent { padding-inline-start: 0; } }
 .gm-textarea { min-height: 6.5rem; padding-block: 0.625rem; line-height: 1.45; resize: vertical; text-overflow: clip; }

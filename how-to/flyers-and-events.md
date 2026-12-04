@@ -636,7 +636,7 @@ Visit our table at the assembly.
 | `title_es` / `title_en` | your own title in the **other** language | machine translation | the other-language title, no "Auto-translated" note, no language pill. A value in the file's own language is ignored. |
 | `summary_es` / `summary_en` | one line, or a block `summary_es: \|` with indented lines | the text below the header, machine-translated | shown **instead of the whole description** on the other-language page |
 | `tags` | `[workshop, la-vina]` or `workshop, la-vina` | — | shown nowhere. A few help the site tell the kind of event and its magazine (since round 37): `acm`, `assembly`, `town-hall`, `gsr-dcm-orientation`, `intergroup`, `la-vina`, `grapevine`; `la-vina` also marks it held in Spanish for search engines |
-| the text below the header | Markdown | — | the card's description; its first 400 characters (plain text) in calendars and search. A meeting ID, Meet code, passcode or written meeting address in it is still shown to people, but since round 35 search engines never quote those values (`data-nosnippet`, [11.5](#115-what-search-engines-are-told)); they are never in the structured data or the event pages' descriptions either |
+| the text below the header | Markdown | — | the card's description; its first 400 characters (plain text) in calendars and search — plain text keeps a link's words, not its address, so while the event is to come the calendars also give each `[words](https://…)` link of it on a line of its own ("Agenda: https://…", the first three; since December 2026). A meeting ID, Meet code, passcode or written meeting address in it is still shown to people, but since round 35 search engines never quote those values (`data-nosnippet`, [11.5](#115-what-search-engines-are-told)); they are never in the structured data or the event pages' descriptions either. The `/events/` card shows its first 280 characters (a monthly series' card: 200); a sentence with one of those values that does not fit there whole is left out of the card, never cut in half (since December 2026) |
 
 ### 6.5 Start and end: every form
 
@@ -864,6 +864,13 @@ Once an event is over, the calendar files (which keep it 90 days for their subsc
 was — the address, or "Online on Zoom" — but no longer how to join: no link, no meeting ID or code, and none of
 the description's sentences that give one. A link, an ID or a passcode in a sentence of their own is what lets
 the calendars leave them out while the rest of the description stays.
+
+The Area's three GSR/DCM orientations of January 2027 are hybrid too (since December 2026: the files
+`content/events/2027-01-*-neta65-gsr-dcm-orientation-*.md`): one Zoom meeting for the three (`online_url` and
+`meeting_id`, the same in each), `language: both` (bilingual, with Spanish interpretation), the meeting ID and the
+passcode in a paragraph of their own, and a link to the agenda last. The calendars keep only the first 400
+characters of the text, so how to join comes before the rest; the agenda's link is a line of its own there
+("Agenda: https://docs.google.com/…") until the day is over (content/events/README.md, "Online events").
 
 #### g) Other platforms
 
@@ -1495,7 +1502,7 @@ A few more timings:
 | `UID` | `ev-<kind>-<id>@neta65-gvlv` (`…-es@…` in the Spanish file): `ev-flyer-<Drive file id>`, `ev-manual-<file name>`, `ev-recurring-<key>-<date>` — written in small letters, other signs turned into dashes. It stays the same while the Drive file, the file name or the key stays the same. |
 | `DTSTART` / `DTEND` | times in UTC; all-day events as dates (`DTEND` = the day after the last day); no end → one hour. The two weekly open meetings in `/events.ics` (since round 36): their own zone, repeating every week (below the example) |
 | `SUMMARY` | the title in the file's language |
-| `DESCRIPTION` | "Details to be confirmed. The date, place or times may still change…" (tentative) · the summary · the repeat line with "Central time" · a "to be announced" place · "Online on Zoom: <link>" (or Google Meet …) · "Meeting ID: …" / "Meeting code: …" · a committee meeting's guest speaker ("Guest speaker: …", "Topic: …", when the speaker's part ends) · "Contact: …" · "Flyer: <link>" · "Details: <page>". An event that is over (the files keep it 90 days) keeps no link or ID: "Online on Zoom" alone, no "Meeting ID" / "Meeting code" line, and none of its summary's sentences that give one ([f) Hybrid](#f-hybrid-a-place-and-zoom)) |
+| `DESCRIPTION` | "Details to be confirmed. The date, place or times may still change…" (tentative) · the summary · the repeat line with "Central time" · a "to be announced" place · "Online on Zoom: <link>" (or Google Meet …) · "Meeting ID: …" / "Meeting code: …" · a committee meeting's guest speaker ("Guest speaker: …", "Topic: …", when the speaker's part ends) · "Contact: …" · "Flyer: <link>" · each link of a hand-written event's text, its words then its address ("Agenda: <link>": the first three `[words](https://…)` links, never its join link or flyer again; since December 2026) · "Details: <page>". An event that is over (the files keep it 90 days) keeps no link or ID (nor its text's links): "Online on Zoom" alone, no "Meeting ID" / "Meeting code" line, and none of its summary's sentences that give one ([f) Hybrid](#f-hybrid-a-place-and-zoom)) |
 | `LOCATION` | the place; the online link when there is no place ("Online on Zoom" once the event is over); nothing for "to be announced" |
 | `URL` | the event's own page on this site — since round 37 for every event, a dated flyer's too (and the same address in the "Details:" line, the Google / Outlook links and a card's `.ics` download). Not for: a committee meeting (`/meetings/#committee-meeting`); a series whose `url:` is one of our pages (the Grapevine Meeting: its section of `/meetings/`); a cancelled event (its notice, then `/events/`); a later month's date worked out from a series' rule, with no page yet (its series' page, else `/events/`). A date-only event from the GV / LV calendars says "Time not listed — see event details: <its organizer's page>", then "Details: <its page here>" |
 | `ATTACH` | the flyer link |

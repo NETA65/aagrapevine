@@ -117,6 +117,11 @@ CONTENT_TESTS: dict[str, str] = {
         "content/events: the six workshops' flyer: lines (their Drive copies) and the notes above them",
     "test_events_feeds.OnlineAndHybridEvents.test_the_readme_says_the_same":
         "content/events/README.md (documentation): a flyer for a file there gets a name without a date",
+    # (round 44) the Area's three GSR/DCM orientations of January 2027, as the owner confirmed them
+    "test_r44_events.":
+        "content/events: the three GSR/DCM orientations of January 2027 (1 to 5:30 PM, hybrid on one Zoom meeting, "
+        "bilingual, their flyer, the agenda's link, the meeting ID and passcode in a line of their own) and their pages, "
+        "calendar entries and machine copies made of those files",
     "test_booth_csv.Real.":
         "content/booth/booth.csv, the booth display's list the committee edits",
     "test_booth_page.Strings.test_every_topic_of_the_booth_file_has_its_words":
@@ -379,6 +384,10 @@ CONTENT_TESTS: dict[str, str] = {
         "tiles\" since November 2026), and the README's More on this site and every list of the committee tabs name "
         "what index.njk's moreLinks (Presentations and Games among them since round 43) and committeeNav make "
         "(Documents since round 41)",
+    # the games' Meetings & contact strip, required (round 44)
+    "test_r44_games.Setting.test_the_settings_file_and_the_guide_say_it":
+        "config/site.yml and how-to/settings.md (documentation): the games: section has its contact_optional (true or "
+        "false) and the guide's section 3.14b says what it does",
 }
 
 # test id prefix → what it checks (these lists; slow: .github/workflows/gate-lists.yml runs them — on every pull

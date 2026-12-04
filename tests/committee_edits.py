@@ -265,7 +265,9 @@ def apply_committee_edits(root: Path) -> list[str]:
             (r'^(    )lv-su-historia:$', r"\1lv-historia:", 1, "site.media: a video's key renamed"),
             (r'^(      media:\s*)"lv-su-historia"', r'\1"lv-historia"', 1, "about_videos: … and renamed where it is named"),
             (r'^(    )lv-carrito-chocon:$', r"\1lv-carrito-chocon-2020:", 1, "site.media: a recording's key renamed"),
-            (r'^(      seconds:\s*)316$', r"\g<1>330", 1, "site.media: a video's length changed")):
+            (r'^(      seconds:\s*)316$', r"\g<1>330", 1, "site.media: a video's length changed"),
+            # (round 44) the owner lets visitors print without the games' Meetings & contact strip again
+            (r'^(  contact_optional:\s*)false$', r"\1true", 1, "games.contact_optional: the strip a visitor may leave off")):
         did(_edit(site, _sub(pattern, repl, count=count)), f"config/site.yml: {what}")
 
     # ------------------------------------------------------------------ the other settings files

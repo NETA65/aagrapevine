@@ -9,7 +9,8 @@ which links its own presentation now (eleventy/event-pages.js, the kind "recordi
                  whose times are the ones the player works out (the full version's).
   * Facts      — the welcome's guest speakers pair {live:meeting_day} / {live:speaker_note} and {live:meeting_after} /
                  {live:speaker_after}, never {live:meeting_next} on the same slide; its GSR/DCM orientations are
-                 content/events' three, and their slide leaves the show after the last one; the booth's codes are the
+                 content/events' three, at their hours (the committee meeting's notes too), and their slide leaves the
+                 show after the last one; how to join them (on Zoom) is never in a deck; the booth's codes are the
                  addresses config/site.yml `links:` gives (and three pages of the site); the Conference's agenda items
                  and dates are only the presenter's blanks; the recording workshop's story lines are the site's.
   * Build      — the build's loader reads the four with no problem, and their JSON has a code for every QR slide.
@@ -202,6 +203,32 @@ class TheFacts(unittest.TestCase):
                 self.assertIn(row[0], meta["title"])
         self.assertEqual(slide["show_until"], max(days), "it leaves the show after the last orientation")
         self.assertTrue(slide.get("optional"))
+        # (round 44) their hours, as the files give them (1 to 5:30 PM since the Area's agenda, December 2026: the
+        # header and the notes), and hybrid: in person or on Zoom — the Zoom link, its meeting ID and its passcode
+        # only on each date's page, never in a deck (each deck's JSON is public: /orientation/presentations/<id>.json)
+        metas = [yaml.safe_load(f.read_text(encoding="utf-8").split("---")[1]) for f in files]
+        hours = {tuple(str(m[k] if isinstance(m[k], str) else m[k].isoformat())[11:16] for k in ("start", "end"))
+                 for m in metas}
+        self.assertEqual(len(hours), 1, "the three orientations keep the same hours")
+        (start, end), = hours
+        spoken = {"13:00": ("1", "one"), "17:30": ("5:30", "five thirty"), "18:00": ("6", "six")}
+        self.assertTrue({start, end} <= set(spoken), f"new hours {start}–{end}: add their words here, then the deck's")
+        self.assertEqual(slide["header"][1], f"Sunday, {spoken[start][0]}–{spoken[end][0]} PM")
+        self.assertIn(f"on three Sundays from {spoken[start][1]} to {spoken[end][1]}:", slide["notes"])
+        if all(m.get("online_url") for m in metas):
+            self.assertIn("in person or on Zoom", slide["takeaway"])
+            self.assertIn("Come in person, or join on Zoom", slide["notes"])
+        values = {str(m.get(k)) for m in metas for k in ("online_url", "meeting_id") if m.get(k)}
+        values |= {code for f in files for code in re.findall(r"passcode (\d+)", f.read_text(encoding="utf-8"))}
+        self.assertTrue(values)
+        for f in FOLDER.glob("*.yml"):
+            text = f.read_text(encoding="utf-8")
+            for value in values:
+                self.assertNotIn(value, text, f"{f.name}: how to join the Area's orientations stays on their pages")
+        # the committee meeting's notes say the same hours (its appendix page of the Area's 2027 dates)
+        cm = (FOLDER / "committee-meeting.yml").read_text(encoding="utf-8")
+        self.assertIn(f"orientations for 2027 are on Sundays in January, from {spoken[start][0]} to {spoken[end][0]} PM",
+                      cm)
 
     def test_the_booths_codes(self):
         d = deck("booth-visit")

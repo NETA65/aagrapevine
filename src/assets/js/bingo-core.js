@@ -45,7 +45,9 @@
      paper (letter | a4) · orient (portrait | landscape) · color (false = black and white, the ink saver) · showName
      (Name & group lines at the top) · showRules ("How to play") · rules (its words, as typed; "" = the page's own: the
      box has no limit — ≤ 1000 here, only so that a link stays a link —, the CARD prints at most two lines of them:
-     rulesLines, bingo.js fitOwn) · showInfo (the "Meetings & contact" strip).
+     rulesLines, bingo.js fitOwn) · showInfo (the "Meetings & contact" strip — always on while base.infoAlways says
+     the owner requires it on every printed card, round 44: bingo.js hands it over from #bingo-data's infoOptional;
+     neither a link, nor what this browser kept, nor the switch can turn it off then).
    The same code and settings give the same cards, on any device: what "Copy a link to these settings" relies on.
 
    THE POOL — pool(items, s) → { pool, pinned, info, rest, cells, need, have, infoTake, free, ok }: the squares a
@@ -359,6 +361,8 @@
     var r = isMap(raw) ? raw : {};
     var out = {};
     Object.keys(DEF).forEach(function (k) { out[k] = normKey(k, r[k], b[k]); });
+    // (the owner's rule, from the page's base — never from a link: the strip on every card)
+    if (isMap(base) && bool(base.infoAlways, false)) out.showInfo = true;
     return out;
   }
   /** A FREE square in the middle: the switch on, and rows and cols both odd. */

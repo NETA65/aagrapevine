@@ -4,15 +4,17 @@ test_site_in_browser.py's; the core's plans: tests/test_r43_xword.py; the strip'
 shared pieces: test_r43_games.py).
 
   * Sheets       — on paper, both languages, Letter and A4, portrait and landscape, every difficulty, Custom with a bank
-                   and 30 words, Large print, 1 and several sheets: one strip a puzzle and none on a key, where the plan
+                   and 30 words, Large print, 1 and several sheets: one strip a puzzle and none on a key (one, in its puzzle's
+                   place, while the owner requires it on every printed page: round 44), where the plan
                    puts it and as big as GVGames.infoBox said; no square, clue, bank or small print under it, nothing
                    sticking out of it or of the sheet, its QR code 0.6 in or more, the meeting place said, its lines at
                    their own line height wherever it is, no word under 7 pt (the strip's 9, the clues 11 in Large print), the margins 0.4 in; the planned sizes kept; the
                    preview the same; one page a sheet in the PDF, no blank one after them.
   * Again        — a sheet whose squares must get smaller on some device is made again without the strip in their corner;
-                   a full page says that switching the strip off gives room.
+                   a full page says that switching the strip off gives room (where a visitor may).
   * Switch       — off: no strip, its room given back; in the link and the saved settings; a link from before this round
-                   opens with it; "Show the answers" has none.
+                   opens with it; "Show the answers" has none. The checks that turn it off run on the pages built with
+                   games.contactOptional true (fixture_pages.optional_games); the site's own: tests/browser/test_r44_games.py.
   * Instructions — two lines on the sheet, whatever is typed: whole, smaller (8 pt; Large print 11), then cut after a whole
                    word with "…", the line under the box saying which; the box never changed; the same on paper; the
                    game's own words in the box's place, longer with a word bank; the note also right while the answers
@@ -28,6 +30,7 @@ import re
 import unittest
 from pathlib import Path
 
+from browser.fixture_pages import optional_games, serving
 from browser.test_site_in_browser import (S, SIDEWAYS, answered, new_context, setUpModule, tearDownModule, url)  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,11 +72,12 @@ def go(page, hash_: str) -> None:
 PRINTED = r"""() => {
   const comp = window.Alpine.$data(document.querySelector('.xw-app')), R = (e) => e.getBoundingClientRect();
   const pt = (e) => Math.round(parseFloat(getComputedStyle(e).fontSize) * 75) / 100;
-  let n = -1;
+  let n = -1, k = -1;
   return [...document.querySelectorAll('#xw-print > .xw-sheet')].map((a) => {
     const key = a.dataset.kind === 'key';
-    if (!key) n++;
-    const p = comp.sheetAt(key ? 0 : n).plan, body = a.querySelector('.xw-body'), sb = R(a), bad = [];
+    if (key) k++; else n++;
+    // (a key: its own puzzle's plan — its strip is where that one has it while the owner requires it on every page)
+    const p = comp.sheetAt(key ? k : n).plan, body = a.querySelector('.xw-body'), sb = R(a), bad = [];
     const strips = [...a.querySelectorAll('.gm-sheet-info')], foot = R(a.querySelector('.gm-sheet-foot'));
     let least = 99, leastClue = 99, leastInfo = 99;
     for (const e of a.querySelectorAll('*')) {
@@ -149,6 +153,8 @@ class Sheets(unittest.TestCase):
         errors: list[str] = []
         try:
             page = open_xw(ctx, errors=errors)
+            # (a key: none in round 43; while the owner requires it on every printed page — round 44 — in its puzzle's place)
+            always = page.evaluate("GVGamesUI.infoAlways()")
             for lang, q in cases:
                 go(page, f"#lang={lang}&{q}")
                 shown = page.evaluate(SHOWN)
@@ -159,7 +165,8 @@ class Sheets(unittest.TestCase):
                 puzzles = [s for s in got if not s["key"]]
                 for i, s in enumerate(got):
                     where = f"{lang} {q} sheet {i + 1}{' (key)' if s['key'] else ''}"
-                    if s["strips"] != (0 if s["key"] else 1) or (s["place"] != ("" if s["key"] else s["plan"])):
+                    want = 1 if always or not s["key"] else 0
+                    if s["strips"] != want or (s["place"] != (s["plan"] if want else "")):
                         problems.append(f"{where}: {s['strips']} strips at {s['place']!r}, planned {s['plan']!r}")
                     if s["bad"] or s["over"] > 1:
                         problems.append(f"{where}: {s['bad']}, over {s['over']}")
@@ -251,6 +258,12 @@ class Again(unittest.TestCase):
             ctx.close()
 
     def test_a_full_page_offers_to_switch_it_off(self):
+        # (where a visitor may: the pages built with games.contactOptional true — never offered while it is required:
+        # tests/browser/test_r44_games.py)
+        with serving(optional_games(self)):
+            self.offers_to_switch_it_off()
+
+    def offers_to_switch_it_off(self):
         ctx = new_context(1280, 900)
         try:
             page = open_xw(ctx, "en", "#lang=en&level=custom&count=30&levels=1,2,3&bank=1&large=1&code=GV65")
@@ -267,6 +280,15 @@ class Again(unittest.TestCase):
 
 # ------------------------------------------------------------------------------------------------------------ the switch
 class Switch(unittest.TestCase):
+    """Where a visitor may turn the strip off (the pages built with games.contactOptional true)."""
+
+    def setUp(self):
+        self.serving = serving(optional_games(self))
+        self.serving.__enter__()
+
+    def tearDown(self):
+        self.serving.__exit__(None, None, None)
+
     def test_the_switch_the_link_and_the_memory(self):
         strips = "document.querySelectorAll('.gm-stage .gm-sheet-info').length"
         ctx = new_context(1280, 900)
@@ -374,7 +396,7 @@ class Instructions(unittest.TestCase):
             # 3,000 characters: the box keeps them, the settings 1,000; another setting changed
             many = (LONG + " ") * 8
             self.typed(page, many)
-            page.locator(".gm-info-switch").uncheck()
+            page.locator(r'input.cm-switch[\:checked="s.name"]').uncheck()
             frames(page)
             self.assertEqual(page.evaluate(SHOWN)["box"], many, "never changed under the visitor")
             self.assertIn("intro=", page.evaluate("location.hash"))

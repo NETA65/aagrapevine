@@ -16,8 +16,8 @@
      · SHOW CARDS ("show") — one or two big covers a page (--cover), each with its number and "Which book is this?"
        over it or, in data-layout "side", at its right;
      · BIG LISTS ("list-show": the titles to choose from; "key-show": the answers) — a list in big print (--pt);
-     · THE CARDS' KEY ("key-cards") — small covers (--thumb, --tcols columns) with their titles, the decoys as an
-       empty dashed box.
+     · THE CARDS' KEY ("key-cards") — small covers (--thumb, in --tcols columns --tcol wide) with their titles, the
+       decoys as an empty dashed box.
    Every size is the core's, in inches and points (the page model): the builder sets them as custom properties and
    only ever makes them smaller (fitPage). Paper is white with dark ink in both themes (the --ink … tokens of
    .gm-sheet); nothing printed under 7 pt; the ink saver (data-ink="bw") prints the covers in grey. Each text box
@@ -46,8 +46,9 @@
 .mtl-side { flex: none; display: flex; flex-direction: column; width: var(--side, 2.2in); min-height: 0; overflow: hidden; }
 .mtl-side > .gm-sheet-info { margin-top: auto; }
 .mtl-sheet[data-layout="side"] .mtl-list { margin-top: 0; }
-/* the list under the covers with the strip at its right (data-layout "row", --side: the strip's width — empty on the
-   answer key, whose list stands where its sheet's does), the strip down at the small print */
+/* the list under the covers with the strip at its right (data-layout "row", --side: the strip's width; on the answer
+   key the strip is there too while it is required on every page — round 44 —, else its place stays empty, so the key's
+   list stands where its sheet's does), the strip down at the small print */
 .mtl-row { flex: 1 0 auto; display: flex; gap: 0.25in; margin-top: 0.16in; }
 .mtl-row > .mtl-list { align-self: flex-start; width: calc(100% - var(--side, 2.2in) - 0.25in); margin-top: 0; }
 .mtl-row > .gm-sheet-info { align-self: flex-end; margin-top: 0; }
@@ -139,9 +140,11 @@
 .mtl-bigp .mtl-num { color: var(--grape); }
 
 /* ================= the memory cards' key ================= */
-.mtl-thumbs { display: grid; grid-template-columns: repeat(var(--tcols, 5), var(--thumb, 1.2in)); justify-content: space-between; row-gap: 0.14in;
-  margin: 0; padding: 0; list-style: none; }
-.mtl-thumb { display: flex; flex-direction: column; gap: 0.06in; width: var(--thumb, 1.2in); min-width: 0; }
+/* (a column --tcol wide, its title's width; the cover --thumb: as wide, or a little less where the strip would cost a
+   row of covers — missing-titles-core.js mkey) */
+.mtl-thumbs { display: grid; grid-template-columns: repeat(var(--tcols, 5), var(--tcol, var(--thumb, 1.2in))); justify-content: space-between;
+  row-gap: 0.14in; margin: 0; padding: 0; list-style: none; }
+.mtl-thumb { display: flex; flex-direction: column; gap: 0.06in; width: var(--tcol, var(--thumb, 1.2in)); min-width: 0; }
 .mtl-thumb .mtl-art { flex: none; width: var(--thumb, 1.2in); height: var(--thumb, 1.2in); }
 .mtl-nocover { --lh: 1.2; display: grid; place-items: center; flex: none; width: var(--thumb, 1.2in); height: var(--thumb, 1.2in); border: 0.75pt dashed var(--line);
   border-radius: 2pt; font-size: 7.5pt; line-height: var(--lh); color: var(--muted); }

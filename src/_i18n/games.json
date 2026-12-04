@@ -191,6 +191,7 @@
     "en": "When and where we meet, how to write to us, and the QR code to our site.",
     "es": "Cuándo y dónde nos reunimos, cómo escribirnos y el código QR de nuestro sitio."
   },
+  "games.ui.info_always": { "en": "Always printed: every page carries it.", "es": "Siempre se imprime: va en cada página." },
   "games.ui.name_line": { "en": "A line for a name", "es": "Una línea para el nombre" },
   "games.ui.large": { "en": "Large print", "es": "Letra grande" },
   "games.ui.level": { "en": "Difficulty", "es": "Dificultad" },

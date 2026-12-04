@@ -13,6 +13,12 @@
 //                   for the no-JavaScript sample sheets only (mark its line data-lastmod="skip": the year moves with the
 //                   clock, not with the page); the browser works out the year whenever it draws a sheet
 //                   (GVGamesUI.copyright)
+//   games.contactOptional  (round 44) config/site.yml games.contact_optional — may a visitor print without the
+//                   Meetings & contact strip? false (the owner's rule of December 4, 2026, and the value whenever the
+//                   setting is left out or is neither true nor false — then with a build warning "[config] …"): every
+//                   page a game prints carries it, answer keys too, and each game's switch is greyed out, on
+//                   (macros/games.njk infoSwitch; the browser reads it from #gm-info's `optional` — Bingo's from
+//                   #bingo-data's `infoOptional` — through GVGamesUI.infoAlways). true: the switch works, as in round 43.
 // One entry a game:
 //   slug    its address under /games/ (/games/<slug>/, /es/games/<slug>/) and its page file games-<slug>.njk
 //   key     its words' key in src/_i18n/games.json: games.list.<key>.name (the card's name), .text (what it is, one
@@ -29,10 +35,13 @@
 // breadcrumb reads Home › Games › <game>: base.njk).
 // (Only the default export here: with a named one, Eleventy would hand the pages the module object instead.)
 import fs from "node:fs";
+import * as yaml from "js-yaml";
 import siteData from "./site.js";
 import { gamesCore } from "../../eleventy/game-cores.js";
 import { nowDate } from "../../eleventy/filters/monthly.js";
 import { ymdOf } from "../../eleventy/central-time.js";
+import { buildWarning } from "../../eleventy/build-warnings.js";
+import { contactOptional } from "../../eleventy/filters/games.js";
 
 const GAMES = [
   { slug: "bingo", key: "bingo", icon: "grid-3x3", kinds: ["print"], group: "print" },
@@ -42,6 +51,14 @@ const GAMES = [
   { slug: "prize-wheel", key: "prize_wheel", icon: "loader-pinwheel", kinds: ["screen", "print"], group: "event" },
   { slug: "raffle", key: "raffle", icon: "ticket", kinds: ["screen"], group: "event", tab: "games.subnav.raffle" },
 ];
+
+/** games.contact_optional as written in config/site.yml (undefined when it, its section or the file cannot be read). */
+function contactSetting() {
+  let cfg = {};
+  try { cfg = yaml.load(fs.readFileSync("config/site.yml", "utf8")) || {}; } catch { return undefined; }
+  const games = cfg && typeof cfg === "object" && cfg.games && typeof cfg.games === "object" ? cfg.games : {};
+  return games.contact_optional;
+}
 
 /** The site's address without https:// and www. ("grapevine.neta65.org"), as eleventy/filters/bingo.js bingoInfo
  *  writes it for the bingo cards. */
@@ -56,6 +73,8 @@ export default function () {
   });
   const shown = all.filter((g) => g.shown);
   const site = hostOf(siteData().url);
+  const contact = contactOptional(contactSetting());
+  if (contact.problem) buildWarning("config", contact.problem);
   return {
     all,
     shown,
@@ -64,5 +83,6 @@ export default function () {
     event: shown.filter((g) => g.group === "event"),
     site,
     copyright: gamesCore().copyright(site, ymdOf(nowDate().getTime()).slice(0, 4)),
+    contactOptional: contact.optional,
   };
 }

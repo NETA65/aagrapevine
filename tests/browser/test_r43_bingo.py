@@ -233,11 +233,12 @@ class OwnWords(unittest.TestCase):
             # 3,000 characters: the box keeps them all, the settings 1,000 (a link stays a link), another setting changed
             many = (LONG + " ") * 8
             typed(page, many)
-            page.locator(".bgo-switch-row", has_text=UI["games.ui.info"]["en"]).locator("input").uncheck()
+            # (the name lines: the Meetings & contact switch is greyed out, on, while the owner requires the strip — round 44)
+            page.locator(".bgo-switch-row", has_text=BINGO["bingo.f_names"]["en"]).locator("input").uncheck()
             settle(page)
             h = page.evaluate(OWN, ".bgo-stage")
             self.assertEqual((h["box"], h["lines"]), (many, 2), "never changed under the visitor")
-            self.assertFalse(printed(page)[0]["qr"], "the strip is off")
+            self.assertTrue(printed(page)[0]["qr"], "the strip stays")
             page.evaluate("() => { navigator.clipboard && (navigator.clipboard.writeText = () => Promise.resolve()); }")
             page.locator(".bgo-actions .btn-secondary").first.click()
             page.wait_for_function("() => location.hash.includes('rules=')")

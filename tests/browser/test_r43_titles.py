@@ -7,11 +7,13 @@ build has the stores' real books: these checks never name a title.
                    the game's own instructions and far too long ones: in print media nothing sticks out of its page or its
                    0.4 in margins, the strip touches no cover, card, cut line, list or line of small print, its QR code is
                    0.6 in, no word is under 7 pt; a strip on every page of a game (memory cards: on those with the room,
-                   at least one a set), none on an answer key; a show card's strip level with the foot of its cover; the very strip, instructions and sizes of the preview;
+                   at least one a set), none on an answer key — while the owner requires it (round 44) on every page, keys
+                   and full pages of cards too —; a show card's strip level with the foot of its cover; the very strip, instructions and sizes of the preview;
                    the small print on its two lines, our site once; Chrome's own PDF has exactly the plan's pages.
   * Switch       — "Meetings & contact" off and on, in the link and in this browser's memory; a link from before round 43
                    opens with it on; the line saying full pages of cards print without it is in the switch's description
-                   while it shows.
+                   while it shows — on the pages built with games.contactOptional true (fixture_pages.optional_games: a
+                   visitor may turn it off, the round-43 way; the site's own, greyed out: tests/browser/test_r44_games.py).
   * Instructions — as many characters as the visitor likes, two lines on every page that prints them, the line under the
                    box saying what is left out — also while the preview shows a page without them (the answers, a show
                    card) —, never a word of the box changed; typing them shows a page that prints them.
@@ -28,6 +30,7 @@ import unittest
 from pathlib import Path
 from urllib.parse import quote
 
+from browser.fixture_pages import optional_games, serving
 from browser.test_r34_bingo import pdf_pages
 from browser.test_r40_missing_titles import READY, builder
 from browser.test_site_in_browser import (S, answered, new_context, setUpModule, tearDownModule, url)  # noqa: F401
@@ -123,6 +126,9 @@ class Paper(unittest.TestCase):
         errors: list[str] = []
         try:
             page = builder(ctx, "en", errors)
+            # (round 43: no answer key has the strip, a page full of memory cards may not; round 44, while the owner requires
+            # it: every page has it)
+            always = page.evaluate("GVGamesUI.infoAlways()")
             for n, c in enumerate(cases):
                 total = go(page, c)
                 where = f"{c['format']} {c['level']} {c['count']} {c['lang']} {c['paper']} {c['orient']}{' long' if c.get('intro') else ''}"
@@ -144,7 +150,7 @@ class Paper(unittest.TestCase):
                     key = p["kind"].startswith("key")
                     if p["kind"] == "sheet":
                         layouts.add(p["layout"])
-                    if p["strips"] > 1 or (key and p["strips"]) or (not key and c["format"] != "memory" and not p["strips"]):
+                    if p["strips"] > 1 or (key and bool(p["strips"]) != always) or (not key and (c["format"] != "memory" or always) and not p["strips"]):
                         problems.append(f"{at}: {p['strips']} strips")
                     if p["strips"]:
                         if p["lang"] != c["lang"] or p["qr"] < 0.595:
@@ -175,7 +181,8 @@ class Paper(unittest.TestCase):
         finally:
             ctx.close()
         self.assertEqual(problems[:20], [])
-        self.assertEqual(set(forms), {"sheet", "memory-covers", "memory-titles", "show", "list-show"}, "every kind of page has its strip")
+        keys = {"key-sheet", "key-cards", "key-show"} if always else set()
+        self.assertEqual(set(forms), {"sheet", "memory-covers", "memory-titles", "show", "list-show"} | keys, "every kind of page has its strip")
         self.assertTrue({"sheet", "memory-covers", "memory-titles", "show"} <= sides, f"a column where the page is wide: {sides}")
         self.assertEqual(layouts, {"under", "row", "side"}, "the list under the covers, with the strip at its right, beside them")
 
@@ -226,6 +233,15 @@ STRIPS = "() => document.querySelectorAll('.mtl-app .gm-stage .gm-sheet-info').l
 
 
 class Switch(unittest.TestCase):
+    """Where a visitor may turn the strip off (the pages built with games.contactOptional true)."""
+
+    def setUp(self):
+        self.serving = serving(optional_games(self))
+        self.serving.__enter__()
+
+    def tearDown(self):
+        self.serving.__exit__(None, None, None)
+
     def test_the_switch_the_link_and_the_memory(self):
         ctx = new_context(1280, 900, lang="es")
         errors: list[str] = []

@@ -250,7 +250,10 @@ class Build(unittest.TestCase):
                    data={"info": INFO}, env={"MONTHLY_NOW": DAY})
         s = i18n()
         self.assertEqual(r["data"]["words"], strip_words(s))
-        self.assertEqual(set(r["data"]), {"site", "info", "words"})
+        # (round 44: and `optional` — games.contactOptional, the owner's config/site.yml games.contact_optional:
+        # tests/test_r44_games.py)
+        self.assertEqual(set(r["data"]), {"site", "info", "words", "optional"})
+        self.assertIs(r["data"]["optional"], False, "no third argument: the strip required (the safe side)")
         self.assertEqual(r["data"]["site"], r["site"])
         self.assertEqual(r["data"]["info"], {k: r["real"].get(k) or None for k in r["keys"]}, "bingo.info's own facts, never a copy")
         self.assertEqual(set(r["keys"]), {"email", "site", "gvMeeting", "gvMeetingMid", "gvMeetingShortFrom", "gvMeetingMidPlain",
@@ -269,7 +272,7 @@ class Build(unittest.TestCase):
 
     def test_the_shared_pieces_are_used(self):
         base = read("src", "_includes", "layouts", "base.njk")
-        self.assertIn('<script type="application/json" id="gm-info">{{ bingo.info | gamesInfo(games.site) | jsonScript | safe }}</script>', base)
+        self.assertIn('<script type="application/json" id="gm-info">{{ bingo.info | gamesInfo(games.site, games.contactOptional) | jsonScript | safe }}</script>', base)
         for L in LANGS:
             self.assertIn('cmQrSymbol("gm-qr-' + L + '")', base)
         ui = read("src", "assets", "js", "games-ui.js")
@@ -419,7 +422,9 @@ class Family(unittest.TestCase):
     ORDER = [("title", "#wds-title, #xw-title, #mtl-title, #whl-title, #bgo-title"),
              ("instructions", "textarea#wds-intro, textarea#xw-intro, textarea#mtl-intro, textarea#bgo-rules"),
              ("name", r'input[\:checked="s.name"], input[\:checked="s.showName"]'),
-             ("info", r'input[\:checked="s.info"], input[\:checked="s.showInfo"]'),
+             # (the Meetings & contact switch: Alpine's while a visitor may turn it off, greyed out while the owner
+             # requires the strip — round 44, tests/test_r44_games.py)
+             ("info", "input.gm-info-switch, input.bgo-info-switch"),
              ("paper", "[id$=-paper-l]"), ("orientation", "[id$=-orient-l]"), ("ink", "[id$=-ink-l]")]
     HAS = {"word-search": ["title", "instructions", "name", "info", "paper", "orientation", "ink"],
            "crossword": ["title", "instructions", "name", "info", "paper", "orientation"],
@@ -448,11 +453,15 @@ class Family(unittest.TestCase):
     def test_the_same_words(self):
         for (L, slug), soup in self.b["soup"].items():
             with self.subTest(lang=L, game=slug):
-                boxes = soup.select(", ".join(rf'main input[\:checked="{v}"]' for v in ("s.info", "s.showInfo", "info")))
+                boxes = soup.select("main input.gm-info-switch, main input.bgo-info-switch")
                 self.assertEqual(len(boxes), 1, "one switch")
                 self.assertEqual(boxes[0].parent.get_text(strip=True), self.s["games.ui.info"][L])
                 line = soup.select_one("#" + boxes[0]["aria-describedby"])
-                self.assertEqual(line.get_text(strip=True), self.s["raffle.info_help" if slug == "raffle" else "games.ui.info_help"][L])
+                help_ = self.s["raffle.info_help" if slug == "raffle" else "games.ui.info_help"][L]
+                # (greyed out while the owner requires the strip: the same line, then "Always printed…")
+                if boxes[0].has_attr("disabled"):
+                    help_ += " " + self.s["raffle.info_always" if slug == "raffle" else "games.ui.info_always"][L]
+                self.assertEqual(line.get_text(strip=True), help_)
                 for sel, key in (("[id$=-paper-l]", "paper"), ("[id$=-orient-l]", "orient"), ("[id$=-ink-l]", "ink")):
                     for e in soup.select("main " + sel):
                         self.assertEqual(e.get_text(strip=True), self.s["games.ui." + key][L])

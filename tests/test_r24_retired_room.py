@@ -7,6 +7,9 @@ and an event that is over in the calendar files.
     and a Zoom number right after the word too; "meeting ideas" is not a meeting ID); its "Add to calendar" links
     and its .ics download say the same. An event still to come keeps all of them. (eleventy/filters/committee.js
     shapeEvent: the workshop of October 3, 2026 kept the retired room in the feeds after it.)
+  * LinksOfTheText (round 44) — the links written in a hand-written event's text ("[Agenda](https://…)": the plain
+    words of the calendars' text keep only "Agenda") are lines of their own in its calendar entry while it is still
+    to come ("Agenda: https://…"), the first three, never its join link twice; none once it is over or cancelled.
   * TheRetiredRoom — no text of ours carries the retired room any more: the sources (content/, config/, src/,
     eleventy/, scripts/), the documentation (README.md, docs/, how-to/) and the other tests' sample data (tests/),
     and a real build of the pages made from the events (the calendar files, /events/, the share pages, the home
@@ -44,6 +47,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))     # nodejs.py
 
 from nodejs import node_path, run_js  # noqa: E402
+from scripts.sync.announcements import markdown_to_text  # noqa: E402
 
 # The retired room, however it is written: "949 476 7497", "949-476-7497", "9494767497" (a Zoom link's — with its
 # password token, whatever it is: "…/j/9494767497?pwd=…"), with no-break spaces (the decks keep an ID on one line);
@@ -232,6 +236,99 @@ class PastEventsInTheCalendars(unittest.TestCase):
                 self.assertEqual(str(entries["ev-manual-zz-hybrid-over"]["LOCATION"]), PLACE)
                 self.assertIn(ZOOM, str(entries["ev-manual-zz-hybrid-ahead"]["DESCRIPTION"]))
                 self.assertIn("abc-defg-hij", str(entries["ev-manual-zz-online-ahead"]["DESCRIPTION"]))
+
+
+# --------------------------------------------------------------------------- the links of an event's text
+AGENDA = "https://docs.google.com/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/edit"
+FLYER = "https://drive.google.com/file/d/1FlYeRfLyErFlYeRfLyEr0123/view"
+LINKS_EN = (
+    "Learn to write your story. Come in person or join on Zoom.\n\n"
+    "Meeting ID 123 456 7890, passcode abc123.\n\n"
+    f"[Agenda]({AGENDA}) (a Word document). [**The** map](https://maps.example.org/place \"The place\"), "
+    f"[join here]({ZOOM}), [a Zoom room too](https://us06web.zoom.us/j/99988877766), ![a picture](https://example.org/p.jpg), "
+    "[write to us](mailto:someone@example.org), [our booth](/about/booth/), "
+    f"[the agenda again]({AGENDA}), [the flyer]({FLYER}), [Fourth:](https://example.org/four), "
+    "[Fifth](https://example.org/five)."
+)
+LINKS_ES = (
+    "Aprende a escribir tu historia. Ven en persona o únete por Zoom.\n\n"
+    "ID de reunión 123 456 7890, código de acceso abc123.\n\n"
+    f"[Agenda (programa)]({AGENDA}), en un documento de Word."
+)
+
+
+def links_items() -> list[dict]:
+    """A hand-written hybrid event whose text links its agenda and more — still to come, over, and cancelled."""
+    out = []
+    for when, (start, end), more in (("ahead", ("2026-12-05T19:00:00Z", "2026-12-05T22:00:00Z"), {}),
+                                     ("over", ("2026-10-03T19:00:00Z", "2026-10-03T22:00:00Z"), {}),
+                                     ("cancelled", ("2026-12-12T19:00:00Z", "2026-12-12T22:00:00Z"), {"cancelled": True})):
+        # (its summary: the text as plain words, as the sync makes it — a link's words, not its address)
+        it = item(f"zz-links-{when}", f"Workshop with links ({when})", start, end, markdown_to_text(LINKS_EN),
+                  markdown_to_text(LINKS_ES), location=PLACE, online_url=ZOOM, platform="Zoom",
+                  meeting_id="123 456 7890", flyer_url=FLYER, body_md=LINKS_EN, **more)
+        it["i18n"]["body_md"] = {"en": LINKS_EN, "es": LINKS_ES}
+        out.append(it)
+    return out
+
+
+class LinksOfTheText(unittest.TestCase):
+    """(round 44, final review) The calendars get an event's text as plain words (the sync's teaser keeps a link's
+    words, not its address: "…Agenda (a Word document)."), so the links written in a hand-written event's text are
+    lines of their own in its calendar entry — "Agenda: https://docs.google.com/…" — while it is still to come: web
+    links written as [words](https://…) only, the first three, each once, none its description already gives (its
+    flyer, its page), never a meeting room's link beside its own join link (committee.js textLinks). The "Add to
+    calendar" links, the .ics download and /events.ics say the same; an event that is over or cancelled has none."""
+
+    res: dict | None = None
+
+    def calendars(self) -> dict:
+        if LinksOfTheText.res is None:
+            site = {"url": "https://example.org/gv", "meeting": {"weekday": "wednesday", "week_of_month": 3,
+                                                                 "start": "19:00", "end": "20:00"}, "links": {}}
+            LinksOfTheText.res = run_js(self, CALENDARS_JS, data={"items": links_items(), "site": site}, now=NOW)
+        return LinksOfTheText.res
+
+    def test_an_event_still_to_come_lists_its_texts_links(self):
+        res = self.calendars()
+        for lang, flyer, details in (("en", "Flyer", "Details"), ("es", "Volante", "Detalles")):
+            ev = res[lang]["events"]["zz-links-ahead"]
+            lines = ev["description"].splitlines()
+            with self.subTest(lang=lang):
+                self.assertFalse(ev["past"])
+                at = lines.index(f"{flyer}: {FLYER}")
+                want = ([f"Agenda: {AGENDA}", "The map: https://maps.example.org/place", "Fourth: https://example.org/four"]
+                        if lang == "en" else [f"Agenda (programa): {AGENDA}"])
+                # after the flyer, before the page's own link: its words, then its address
+                self.assertEqual(lines[at + 1:], want + ["", f"{details}: https://example.org/gv"
+                                                         + ("/es" if lang == "es" else "") + "/events/zz-links-ahead/"])
+                text = ev["description"]
+                # how to join once (its own line), no other meeting room; no picture, e-mail, page of ours; once each
+                self.assertEqual(text.count(ZOOM), 1)
+                for bit in ("99988877766", "p.jpg", "mailto:", "someone@", "/about/booth/", "example.org/five"):
+                    self.assertNotIn(bit, text)
+                self.assertEqual(text.count(AGENDA), 1)
+                self.assertEqual(text.count(FLYER), 1)
+                # the "Add to calendar" links (read back from their query) and the .ics download say the same
+                for copy in (unquote(ev["gcal"]), unquote(ev["outlook"]), ev["ics"]["description"]):
+                    self.assertIn(want[0], copy)
+            cal = plain(res[lang]["feed"])
+            self.assertIn(want[0], cal)
+
+    def test_an_event_that_is_over_or_cancelled_lists_none(self):
+        res = self.calendars()
+        for lang in ("en", "es"):
+            cal = plain(res[lang]["feed"]).replace("\r\n", "\n")
+            for key in ("zz-links-over", "zz-links-cancelled"):
+                # its calendar text (the "Add to calendar" links and the .ics download are made of it) and its entry in
+                # /events.ics (the calendar files keep both: one that is over 90 days, a cancelled one as its notice)
+                entry = re.search(r"BEGIN:VEVENT\n(?:(?!END:VEVENT).)*UID:ev-manual-" + key + r"[-@](?:(?!END:VEVENT).)*"
+                                  r"END:VEVENT", cal, re.S)
+                with self.subTest(lang=lang, event=key):
+                    self.assertIsNotNone(entry)
+                    for bit in (AGENDA, "maps.example.org", "example.org/four", "zoom.us"):
+                        self.assertNotIn(bit, res[lang]["events"][key]["description"])
+                        self.assertNotIn(bit, entry.group(0))
 
 
 # --------------------------------------------------------------------------- the retired room, nowhere of ours

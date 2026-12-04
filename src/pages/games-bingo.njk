@@ -27,11 +27,13 @@ pageStyles: ["/assets/css/bingo.css"]
     (window.GVBingo: the pool, the seeded draw, the link, the sheet plan); the builder: src/assets/js/bingo.js (Alpine
     `bingoBuilder`: the form, the preview, the text fitting, printing); the words: src/_i18n/bingo.json (bingo.*: the
     page's; bingo.ui.*: the builder's; bingo.card.*: the CARD's — both languages, a card's language is chosen apart from
-    the page's), the Meetings & contact switch's every game's (games.ui.info, info_help); the look: src/assets/css/areas/bingo.css (classes bgo-*; the card is paper — white with dark ink in
+    the page's), the Meetings & contact switch's every game's (games.ui.info, info_help, info_always); the look: src/assets/css/areas/bingo.css (classes bgo-*; the card is paper — white with dark ink in
     both themes —, drawn in inches and points).
     #bingo-data hands the script the squares (bingo.items), the facts the cards print (bingo.info), the categories and
     occasions, the card words of both languages and the builder's words — `intro`: the two lines every game says under
-    its instructions (games.ui.intro_fits / intro_cut: one set of words) — (eleventy/script-json.js through jsonScript).
+    its instructions (games.ui.intro_fits / intro_cut: one set of words) —, and `infoOptional` (round 44: config/site.yml
+    games.contact_optional — false: every card carries the Meetings & contact strip, the switch greyed out) —
+    (eleventy/script-json.js through jsonScript).
     The QR codes (the site's home in each language) are drawn once at build, as SVG symbols in svg.bgo-qr-defs beside
     #bgo-print — the print-only container at the end of the page that the script fills with the sheets when printing
     (html[data-print="bingo"]: only the cards go on paper; the browser's own Print fills it too, on beforeprint).
@@ -400,9 +402,17 @@ pageStyles: ["/assets/css/bingo.css"]
               <p id="bgo-rules-note" class="bgo-help bgo-own-note" :class="ownCut() ? 'is-err' : 'is-ok'" x-effect="showNote($el, ownNote())"></p>
             </div>
             <label class="bgo-switch-row"><input type="checkbox" class="cm-switch" :checked="s.showName" @change="set('showName', $event.target.checked)"><span>{{ "bingo.f_names" | t(lang) }}</span></label>
+            {#- (round 44: while the owner requires the strip — config/site.yml games.contact_optional false — the switch
+                stays here greyed out, checked and disabled, "Always printed"; GVBingo.normalize keeps showInfo on: the
+                page's base, from #bingo-data's infoOptional. The same as every game's: macros/games.njk infoSwitch) #}
             <div class="bgo-field-row">
-              <label class="bgo-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="bgo-strip-help" :checked="s.showInfo" @change="set('showInfo', $event.target.checked)"><span>{{ "games.ui.info" | t(lang) }}</span></label>
+              {%- if games.contactOptional %}
+              <label class="bgo-switch-row"><input type="checkbox" class="cm-switch bgo-info-switch" aria-describedby="bgo-strip-help" :checked="s.showInfo" @change="set('showInfo', $event.target.checked)"><span>{{ "games.ui.info" | t(lang) }}</span></label>
               <p id="bgo-strip-help" class="bgo-help bgo-indent">{{ "games.ui.info_help" | t(lang) }}</p>
+              {%- else %}
+              <label class="bgo-switch-row"><input type="checkbox" class="cm-switch bgo-info-switch" checked disabled aria-describedby="bgo-strip-help"><span>{{ "games.ui.info" | t(lang) }}</span></label>
+              <p id="bgo-strip-help" class="bgo-help bgo-indent">{{ "games.ui.info_help" | t(lang) }} {{ "games.ui.info_always" | t(lang) }}</p>
+              {%- endif %}
             </div>
             <p class="bgo-anon-note">{% icon "shield-check", "size-4 shrink-0 text-vine" %}<span>{{ "bingo.f_anon" | t(lang) }} <q :lang="s.lang" x-text="cw().anon">{{ "bingo.card.anon" | t(lang) }}</q></span></p>
           </div>
@@ -563,7 +573,8 @@ pageStyles: ["/assets/css/bingo.css"]
   catNames: "bingo.cat." | tGroup(lang),
   card: { en: "bingo.card." | tGroup("en"), es: "bingo.card." | tGroup("es") },
   ui: "bingo.ui." | tGroup(lang),
-  intro: { fits: "games.ui.intro_fits" | t(lang), cut: "games.ui.intro_cut" | t(lang) }
+  intro: { fits: "games.ui.intro_fits" | t(lang), cut: "games.ui.intro_cut" | t(lang) },
+  infoOptional: games.contactOptional
 } | jsonScript | safe }}</script>
 <template id="bgo-icons">
   <span data-i="grapes">{% icon "grapes", "bgo-logo-svg" %}</span>

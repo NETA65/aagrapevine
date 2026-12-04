@@ -160,6 +160,7 @@ class Settings(unittest.TestCase):
         d = r["d"]
         self.assertEqual(d, {"lang": "en", "level": "easy", "off": [], "count": 12, "levels": [1, 2], "bank": False, "lengths": True,
                              "first": False, "reveal": 0, "mine": "", "only": False, "title": "", "intro": "", "name": True, "info": True,
+                             "infoAlways": False,     # (round 44: the page's own — never in a link)
                              "sheets": 1, "same": False, "code": "", "key": "end", "paper": "letter", "orient": "portrait", "large": False})
         self.assertEqual(r["es"]["lang"], "es")
         j = r["junk"]

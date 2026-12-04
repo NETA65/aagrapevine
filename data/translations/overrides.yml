@@ -276,6 +276,10 @@
 # review): the machine wrote "@ Grand Prairie grupo, 921 w pionero Pkwy" — a street's name is never translated, and
 # the group keeps its own name, "Grand Prairie Group", as /es/meetings/ and the visit's place on /es/events/ show it
 "Grapevine Committee Crash 11am-1pm @ Grand Prairie Group, 921 W Pioneer Pkwy, Grand Prairie, TX 75052": { es: "Visita del Comité de Grapevine 11 a. m.-1 p. m. @ Grand Prairie Group, 921 W Pioneer Pkwy, Grand Prairie, TX 75052" }
+# The Area's three GSR/DCM orientations of January 2027: the owner's picture of their dates and places (a copy in the
+# Drive folder flyers/, 2026-12-04, round 44; the flyer of content/events/2027-01-*-neta65-gsr-dcm-orientation-*.md),
+# in the site's own words for the orientations ("Orientación para RSG y MCD", src/_i18n/evkind.json)
+"GSR DCM Orientations": { es: "Orientaciones para RSG y MCD" }
 # The stores' free shipping banners (copies in the Drive folder flyers/, 2026-11-02; config/site.yml store_offers finds
 # them for /shop/#offers), written by hand: the Documents page, What's New and the feeds list them by their file names.
 "Free shipping on all Grapevine products - banner": { es: "Envío gratis en todos los productos de Grapevine - banner" }

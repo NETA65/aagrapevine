@@ -112,13 +112,20 @@ The page has four groups of settings; the preview follows every change.
   to choose from of the show cards — on Hard, which has no such page, over each show card.
 - **A line for a name** (Sheet): on or off.
 - **Meetings & contact:** the strip every game's sheets have — our meetings, how to write to us, the QR code to our site
-  ([Games, section 4](games.md#4-printing-and-saving-as-pdf)) —, on at first. It goes where it costs the covers least:
-  across the page over the small print, or at the right of the list of titles; on landscape paper, with the list beside the
-  covers, under that list — or across the page under both, where the covers stay as big. **Memory cards:** outside the cut
-  lines — at the right on A4 landscape paper, else under the cards on the pages that have an empty row (the line under the
-  switch says when some pages have none — a screen reader hears it with the switch); when every page of the set is full
-  of cards (12 or 24), on each of them, with the cards a little smaller (still over 2 inches). **Show cards:** under the
-  cover, or at its right under the number and the question. Never on an answer key.
+  ([Games, section 4](games.md#4-printing-and-saving-as-pdf)). **Required** since December 4, 2026: the switch is greyed
+  out, on, and **every page carries it**, answer keys too, whatever a link (`info=0`) or this browser kept says. It goes
+  where it costs the covers least: across the page over the small print, or at the right of the list of titles; on
+  landscape paper, with the list beside the covers, under that list — or across the page under both, where the covers stay
+  as big. **Memory cards:** outside the cut lines — at the right on A4 landscape paper; else under the cards when every
+  page of the set has an empty row for it (one page of covers, one of titles); otherwise on every page, with all the cards
+  a little smaller (still over 2 inches: a full page of cards has no room of its own). **Show cards:** under the cover,
+  or at its right under the number and the question. **Answer keys:** a sheet's key has it where its sheet has it; the
+  memory cards' key and the show cards' key across the page under the answers (on landscape paper the memory cards'
+  key keeps its three rows of covers a page with their small covers a little smaller — about 1.1 inches instead of
+  1.3, their titles as wide — wherever the strip would otherwise cost it a page).
+  Where the owner lets visitors turn it off (`config/site.yml` → `games: contact_optional: true`) it is on at first and
+  works as before December 4: no strip on an answer key, and on memory cards only the pages with an empty row have it
+  (the line under the switch says so — a screen reader hears it with the switch) unless every page is full.
 - **Paper:** Letter or A4 — the paper in the printer. **Orientation:** portrait or landscape. The covers' grid and the
   list rearrange themselves for the paper; nothing on paper is smaller than 7 points.
 - **Ink:** *Color*, or *Black & white (ink saver)*: the covers print in grey and nothing in colour.

@@ -285,7 +285,10 @@ class Built(unittest.TestCase):
                 self.assertEqual(switch[0].parent.get_text(strip=True), self.s["games.ui.info"][L])
                 self.assertIsNone(switch[0].find_parent("fieldset"), "never locked with the setup: it is for the print")
                 self.assertIsNotNone(switch[0].find_parent(class_="rfl-history"), "under the list it is about")
-                self.assertEqual(soup.find(id=switch[0]["aria-describedby"]).get_text(), self.s["raffle.info_help"][L])
+                help_ = self.s["raffle.info_help"][L]
+                if switch[0].has_attr("disabled"):     # (round 44: greyed out, on, while the owner requires the strip)
+                    help_ += " " + self.s["raffle.info_always"][L]     # (the list's own words: Safari prints its foot once)
+                self.assertEqual(soup.find(id=switch[0]["aria-describedby"]).get_text(), help_)
                 self.assertEqual([c["x-text"] for c in soup.select(".rfl-present .rfl-present-copy")], ["copyright()"])
                 self.assertEqual([c["x-text"] for c in soup.select(".rfl-draw > .rfl-site")], ["copyright()"], "on the page itself too")
                 # still no Print button, and no container of sheets

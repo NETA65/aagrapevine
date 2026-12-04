@@ -105,6 +105,12 @@
                                  for it, else broken between its parts only (an e-mail after its "@", an address after
                                  a "/" and before a "." — never in the middle of a word, as Bingo's lines); "" the rest.
                                  The same words — but a no-break space before each "·", which never starts a line
+     infoAlways(raw, base)     → (round 44) the settings' `infoAlways` — every page the game prints carries the strip,
+                                 answer keys too, and `info` stays on: the owner's config/site.yml games.contact_optional
+                                 false, which the page hands its core in base (GVGamesUI.infoAlways). base's when base
+                                 has the key — neither a link nor what a browser kept can change it —, else raw's (a game's
+                                 own settings normalized again keep it), else false (round 43: the switch decides, a page
+                                 too full for the strip has none, a key never). Never in a link
      infoGuess(box, forms)     → { form, pt } — the longest form that should fit the box and its size, by the letters'
                                  widths (the build has no browser to measure in: the no-JS sample's strip; a little
                                  on the safe side)
@@ -228,6 +234,11 @@
   function copyright(site, year) {
     var host = str(site).trim(), y = /^\d{4}$/.test(str(year)) ? str(year) : "";
     return host ? "\u00a9" + (y ? "\u00a0" + y : "") + " " + host : "";
+  }
+  /** settings.infoAlways (round 44): base's when it has one, else raw's, else false (see the top). */
+  function infoAlways(raw, base) {
+    if (isMap(base) && Object.prototype.hasOwnProperty.call(base, "infoAlways")) return bool(base.infoAlways, false);
+    return isMap(raw) && Object.prototype.hasOwnProperty.call(raw, "infoAlways") ? bool(raw.infoAlways, false) : false;
   }
   /** Instructions typed by the visitor, as the settings and the link keep them (see the top). */
   function introText(v) { return text(v, INTRO_MAX, true); }
@@ -576,7 +587,7 @@
     // words, paper
     letters: letters, fmt: fmt, text: text, copyright: copyright, introText: introText, introLines: introLines, sheetBox: sheetBox,
     // the Meetings & contact strip
-    infoBox: infoBox, infoForms: infoForms, infoPieces: infoPieces, infoGuess: infoGuess,
+    infoBox: infoBox, infoForms: infoForms, infoPieces: infoPieces, infoGuess: infoGuess, infoAlways: infoAlways,
     // the link
     encodeHash: encodeHash, decodeHash: decodeHash, list: list,
     // values

@@ -120,10 +120,21 @@ Every printable game works the same way:
   line, *Meetings & contact*, then the paper, the orientation and the ink (the Prize Wheel's title and ink are its look on
   the screen too: under *Look*, before *Print*).
 - **Meetings & contact** — the strip Bingo's cards have, on every game's sheets since round 43, and at the foot of the
-  raffle's printed list: our Grapevine Meeting and the committee meeting, how to write to us, and the QR code to our site
+  raffle's printed list (each page of it; in Safari only at the end of the list — [raffle.md](raffle.md)): our Grapevine
+  Meeting and the committee meeting, how to write to us, and the QR code to our site
   (the sheet language's home page). Each game puts it where its puzzle, covers or wheel stay biggest (its guide says
-  where); an answer key has none. It is **on at first**; a switch in the settings (*Meetings & contact*) takes it off,
-  and a link to the settings remembers it (the raffle, which has no such link: that browser does). Nobody types it: the
+  where). **Since December 4, 2026 it is required** (the owner: "USERS MUST print with meetings and contact info"):
+  **every page a game prints carries it, answer keys too**, and each game's *Meetings & contact* switch stays where it
+  was, greyed out and on, with the line *Always printed: every page carries it.* (the Raffle's: *Always printed with
+  the list.*, as Safari prints a long list's foot only once — [raffle.md](raffle.md)). A link or a browser that kept it off
+  prints it all the same (`info=0` in a Word Search, Crossword, Missing Titles or Prize Wheel link, `strip=0` in a Bingo
+  link, the raffle's kept choice). Where a page had no room for it, the page gives way: a key a little smaller, Missing
+  Titles' full pages of memory cards with all the cards a little smaller, a Crossword with very many clues of your own
+  with a word or two fewer. One setting decides it for all six games: `config/site.yml` → `games: contact_optional`
+  ([settings.md 3.14b](settings.md#314b-games--the-printable-games)). `false` (today): required. `true` lets a visitor
+  turn it off again, as before: then it is **on at first**, the switch takes it off, a link to the settings remembers
+  it (the raffle, which has no such link: that browser does), and an answer key — and a page of memory cards that is
+  full — has none. Nobody types it: the
   days, times, place and addresses are the site's own (`config/site.yml`, the same facts as Bingo's: `bingo.info`), so a
   change there changes every game's sheets with the next build — "from Jan 6" goes away by itself once that day is past.
   It never sticks out of its box (a fixed size for its width; Bingo's takes what its card can spare), and the box has
@@ -285,7 +296,10 @@ exists.
    for it — `opts.lang`, the sheet's language: English needs less in a narrow column —; the builder adds
    `GVGamesUI.contactStrip(lang, box)` and calls `fitInfo(sheet)` once it is laid out; the no-JS sample:
    `gm.contactStrip` of `src/_includes/macros/games.njk`), the setting `info` with its switch
-   (`gm.infoSwitch`), "© 2026 …" (`GVGamesUI.copyright()`; the sample: `games.copyright`, its line marked
+   (`gm.infoSwitch`: greyed out, on, while the owner requires the strip) — and since round 44 the rule
+   `GVGamesUI.infoAlways()` handed to the core in its base (`{ lang, infoAlways }`), whose `normalize` keeps `info` on
+   and `infoAlways` in the settings (`GVGames.infoAlways`: never from a link), so that its layout puts the strip on
+   EVERY page it prints then, answer keys too —, "© 2026 …" (`GVGamesUI.copyright()`; the sample: `games.copyright`, its line marked
    `data-lastmod="skip"`) and, where the visitor may type the instructions, the box of `gm.instructions` with
    `GVGamesUI.twoLines` on the sheet — all of it in Word Search, the game to copy.
 5. **The builder's markup:** the shared classes of `areas/games.css` (its header lists them: `.gm-layout`,
@@ -323,9 +337,9 @@ src/pages/gvr-bingo-redirect.njk  /gvr/bingo/ → /games/bingo/ (keeps ?query an
 | File | What it does |
 |---|---|
 | [src/pages/games.njk](../src/pages/games.njk) | the hub: the cards of the games whose page exists, the tips, *Questions?* |
-| [src/_data/games.js](../src/_data/games.js) | the `games` global: the list, which are shown, the site's address for a sheet's small print, "© <the build's year> …" for the no-JS samples |
-| [eleventy/filters/games.js](../eleventy/filters/games.js) | filters `gamesInfo` (the strip's facts and words for `#gm-info`: `bingo.info`, `bingo.card.*`) and `gamesStrip` (the strip on a no-JS sample) |
-| [src/_includes/macros/games.njk](../src/_includes/macros/games.njk) | `gm.instructions`, `gm.infoSwitch` (the builder's form), `gm.contactStrip` (a no-JS sample) |
+| [src/_data/games.js](../src/_data/games.js) | the `games` global: the list, which are shown, the site's address for a sheet's small print, "© <the build's year> …" for the no-JS samples, `contactOptional` (round 44: `config/site.yml` → `games: contact_optional`) |
+| [eleventy/filters/games.js](../eleventy/filters/games.js) | filters `gamesInfo` (the strip's facts and words for `#gm-info`: `bingo.info`, `bingo.card.*`; and `optional`) and `gamesStrip` (the strip on a no-JS sample); `contactOptional()` reads the setting |
+| [src/_includes/macros/games.njk](../src/_includes/macros/games.njk) | `gm.instructions`, `gm.infoSwitch` (the builder's form: greyed out, on, while the strip is required), `gm.contactStrip` (a no-JS sample) |
 | [eleventy/filters/committee.js](../eleventy/filters/committee.js) | the shortcode `gamesNav`: the two rows of tabs of a game's page (the look: `.cm-subnav*` in `areas/committee.css`; the script: `app.js`) |
 | [src/assets/js/games-core.js](../src/assets/js/games-core.js) | `window.GVGames` — every function and rule is documented in its header comment |
 | [src/assets/js/games-ui.js](../src/assets/js/games-ui.js) | `window.GVGamesUI` — the same |
@@ -339,11 +353,19 @@ src/pages/gvr-bingo-redirect.njk  /gvr/bingo/ → /games/bingo/ (keeps ?query an
 **Tests to run** after a change:
 
 ```text
-python -m unittest tests.test_r40_games_core tests.test_r40_games_hub tests.test_r43_games -v
+python -m unittest tests.test_r40_games_core tests.test_r40_games_hub tests.test_r43_games tests.test_r44_games -v
 # in a real browser, on a build as GitHub Pages gets it (tests/browser/__init__.py says how):
 GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r40_games_hub.py" -v
 GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r43_games.py" -v
+GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "test_r44_games.py" -v
 ```
+
+- `tests/test_r44_games.py` and `tests/browser/test_r44_games.py` (round 44): the strip required — `games:
+  contact_optional` read and checked (a value it cannot read: `false` and a build warning), the six games' switches
+  greyed out (checked, disabled, "Always printed") in pages built each way, every way to turn it off ignored (a link, what
+  a browser kept, the switch), and every printed page of every game with it: the answer keys of Word Search, Crossword and
+  Missing Titles, Missing Titles' full pages of memory cards, a Crossword of very many clues; with `true` the switch works
+  as in round 43 (the round-43 tests that switch it off run on pages built that way: `tests/browser/fixture_pages.py`).
 
 - `tests/test_r43_games.py` and `tests/browser/test_r43_games.py`: the two rows of tabs on every game's page (and the
   current ones; one line from 768 px, never a near miss; 320 px at 150 %, the longest names between the fades), the
@@ -378,6 +400,7 @@ GV_BROWSER_SITE=_site python -m unittest discover -s tests/browser -t tests -p "
 | The wheel or the raffle does not open at the table | It was never opened on that device with a connection: open it once at home first (section [6](#6-at-the-table-the-prize-wheel-and-the-raffle)) |
 | **The game couldn't start** | Part of the page did not load: **Reload the page** with a better connection |
 | The settings you do not want come back | **Start over**, then **Yes, start over** |
+| The *Meetings & contact* switch is greyed out and will not turn off | That is right: the owner requires the strip on every printed page (`config/site.yml` → `games: contact_optional: false`, [§4](#4-printing-and-saving-as-pdf)). `true` lets visitors turn it off again |
 
 ---
 

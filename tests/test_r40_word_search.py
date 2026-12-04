@@ -292,7 +292,9 @@ class Settings(unittest.TestCase):
             with self.subTest(case=str(c)[:120]):
                 self.assertNotIn("err", got)
                 s, p = got["s"], got["p"]
-                self.assertEqual(sorted(s), sorted(KEYS))
+                # (round 44: and infoAlways, the page's own — never in a link: false unless the base says so)
+                self.assertEqual(sorted(s), sorted(KEYS + ["infoAlways"]))
+                self.assertIs(s["infoAlways"], False)
                 self.assertIn(s["lang"], LANGS)
                 self.assertIn(s["level"], ["easy", "medium", "hard", "expert", "custom"])
                 self.assertTrue(6 <= s["rows"] <= 25 and 6 <= s["cols"] <= 25 and 4 <= s["words"] <= 40 and 1 <= s["sheets"] <= 100)

@@ -28,7 +28,9 @@
      · mine ("Your own clues": the typed lines, ≤ LIMITS.mine characters) · only (only my clues) · title ("" = the
      sheet words' title; ≤ 60) · intro (the instructions as typed, GVGames.introText — the sheet prints TWO lines of
      them at most: GVGamesUI.twoLines; "" = the sheet words' own) · name (a Name line) · info (the Meetings & contact
-     strip, on at first) · sheets (1–100) · same (every sheet sheet 1) · code (the game code: GVGames.cleanCode — ""
+     strip, on at first) · infoAlways (round 44, never in a link: GVGames.infoAlways — the page's base
+     says it; true keeps info on, the answer keys carry the strip too — crossword.js — and no sheet is ever without it:
+     fit) · sheets (1–100) · same (every sheet sheet 1) · code (the game code: GVGames.cleanCode — ""
      until the page draws one) · key (end | none: answer key pages after the puzzles) · paper (letter | a4) · orient
      (portrait | landscape) · large (Large print: fewer words, bigger squares and clues).
    rules(s) → what the level means: { count, min, levels, bank, lengths, first, reveal, large } — the preset's (Easy 10
@@ -99,8 +101,9 @@
    makes things smaller, crossword.js settle). ok false: it cannot fit; sheet() then tries a tighter grid (TIGHTER), then takes words off (cut: one, two,
    three fewer — CUT_WALK —, else the most that fit) and lays the grid out again, down to POOL_MIN words.
    MEETINGS & CONTACT (s.info) — the strip of every game's sheet (GVGames.infoBox: a fixed box for its width; the words:
-   GVGamesUI.contactStrip), once on each puzzle, never on a key. Its place is the one that leaves the squares and the
-   clues biggest (plan.strip.place; areas/crossword.css draws each):
+   GVGamesUI.contactStrip), once on each puzzle — and, while the owner requires it on every printed page (s.infoAlways),
+   on its answer key too, in the very place the puzzle has it (crossword.js; round 43: never on a key). Its place is the
+   one that leaves the squares and the clues biggest (plan.strip.place; areas/crossword.css draws each):
      full     across the page, over the small print — the one taken when no other place is better by more than STRIP
      corner   where the grid's place has no squares: beside a grid narrower than the page, with the empty squares of its
               corner on that side (v: top | bottom, h: left | right) — the newspaper's way, and mostly it costs nothing
@@ -110,7 +113,9 @@
      flow     after the last clue, at the end of the clues' last column
    each in the normal box or, when that is worth it, the compact one (box.compact); from STRIP.min wide (Large print
    minLarge). Words are taken off for it only when a sheet is full with it everywhere (Custom with many words, many long
-   clues of your own: the builder's note then offers to switch it off) — the ready-made difficulties never lose one.
+   clues of your own: the builder's note then offers to switch it off — never while s.infoAlways) — the ready-made
+   difficulties never lose one. A page with no room for it even then (ok false: the smallest sizes) has it all the same
+   while s.infoAlways — the compact one across the page —, else none (the builder says so: note_info).
    introOf(s, words, bank) → a puzzle's line under its title: the typed instructions (two lines planned at most), else
    the sheet words' intro (with a word bank: intro_bank).
    sheets(items, s, words) → { list (s.sheets puzzles), keys (the answer keys: one a distinct puzzle, [] when key is
@@ -231,10 +236,11 @@
 
   var DEF = {
     lang: "en", level: "easy", off: [], count: 12, levels: [1, 2], bank: false, lengths: true, first: false, reveal: 0,
-    mine: "", only: false, title: "", intro: "", name: true, info: true, sheets: 1, same: false, code: "", key: "end", paper: "letter",
-    orient: "portrait", large: false,
+    mine: "", only: false, title: "", intro: "", name: true, info: true, infoAlways: false, sheets: 1, same: false, code: "", key: "end",
+    paper: "letter", orient: "portrait", large: false,
   };
-  var KEYS = Object.keys(DEF);
+  // the link's keys: every setting but infoAlways (the page's own: GVGames.infoAlways)
+  var KEYS = Object.keys(DEF).filter(function (k) { return k !== "infoAlways"; });
 
   /* ------------------------------------------------------------------ values */
   function isMap(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
@@ -287,6 +293,9 @@
     s.intro = has(r, "intro") ? G.introText(Array.isArray(r.intro) ? r.intro.join(",") : r.intro) : b.intro;
     s.name = G.bool(r.name, b.name);
     s.info = G.bool(r.info, b.info);
+    // (the owner's rule, from the page — never from a link: GVGames.infoAlways)
+    s.infoAlways = G.infoAlways(r, base);
+    if (s.infoAlways) s.info = true;
     s.sheets = G.int(r.sheets, LIMITS.sheets[0], LIMITS.sheets[1], b.sheets);
     s.same = G.bool(r.same, b.same);
     s.code = has(r, "code") ? (G.cleanCode(str(r.code)) || b.code) : b.code;
@@ -1071,8 +1080,13 @@
     atSize(Z.pt.min);
     for (var pt = Z.pt.max; best && pt > Z.pt.min + 1e-9; pt -= 0.5) atSize(pt);
     var ok = !!best, minNum = n.large ? NUM_MIN_LARGE : G.MIN_PT;
-    // (no room: the smallest sizes, for a page that shows it anyway — without the strip, which the builder then says)
-    if (!best) best = { mode: "below", cols: 2, pt: Z.pt.min, cell: Z.cell.min, clues: 0, bank: 0, strip: null };
+    // (no room: the smallest sizes, for a page that shows it anyway — without the strip, which the builder then says;
+    // while the owner requires it on every page, with its compact box across the page all the same: crossword.js settle
+    // then makes the squares and the clues as small as they must be)
+    if (!best) {
+      best = { mode: "below", cols: 2, pt: Z.pt.min, cell: Z.cell.min, clues: 0, bank: 0,
+               strip: n.infoAlways ? { place: "full", box: G.infoBox(aw, { large: n.large, compact: true, lang: n.lang }) } : null };
+    }
     var strip = best.strip, under = strip && strip.place === "full" ? strip.box.room : 0;
     var cell = Math.floor(best.cell * 1000) / 1000;
     return {

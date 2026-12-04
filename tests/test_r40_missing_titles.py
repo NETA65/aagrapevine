@@ -236,8 +236,8 @@ def core(case: unittest.TestCase, js: str, data: dict | None = None, books: list
 
 
 DEFAULTS = {"pubs": "gv", "lang": "en", "level": "easy", "format": "sheet", "count": 12, "per": 1, "sheets": 1, "same": False,
-            "code": "", "key": True, "paper": "letter", "orient": "portrait", "title": "", "intro": "", "info": True, "name": True,
-            "ink": "color"}
+            "code": "", "key": True, "paper": "letter", "orient": "portrait", "title": "", "intro": "", "info": True,
+            "infoAlways": False, "name": True, "ink": "color"}     # (infoAlways, round 44: the page's own — never in a link)
 ALLOWED = {"pubs": ["gv", "lv", "both"], "lang": ["en", "es"], "level": ["easy", "medium", "hard"],
            "format": ["sheet", "memory", "show"], "paper": ["letter", "a4"], "orient": ["portrait", "landscape"],
            "ink": ["color", "bw"]}
@@ -248,7 +248,7 @@ JUNK_VALUES = [None, True, False, 0, -1, 1, 2, 7, 13, 61, 99, 101, 1e9, -1e9, fl
 
 def random_settings(r: random.Random) -> dict:
     s = {}
-    for k in DEFAULTS:
+    for k in (k for k in DEFAULTS if k != "infoAlways"):     # (what a link or a browser holds: never infoAlways)
         roll = r.random()
         if roll < 0.35:
             continue

@@ -30,7 +30,8 @@
        info: true                the Meetings & contact strip on every page (round 43; on at first, in a link only when off)
        paper: "letter" | "a4", orient: "portrait" | "landscape" }
      opts: { presets: [{ id, en, es, default }] — the ready-made prizes (eleventy/filters/prize-wheel.js items, file
-             order), lang: the page's language }
+             order), lang: the page's language, infoAlways (round 44: GVGamesUI.infoAlways — the owner requires the
+             strip on every printed page: info stays on whatever a link, an old memory or the switch says) }
    defaultSlots(presets, lang) → the ready-made wheel: the prizes marked default first (file order), then the others,
              only those with words in lang — 8 slots ({ p: "", t: "" } when there are fewer prizes)
    fillFromPresets(s, presets) → s with the ready-made slots again ("Fill from presets")
@@ -210,7 +211,7 @@
     return {
       v: 1, lang: lang, n: n, slots: slots, title: typed(r.title, TITLE_MAX),
       ink: oneOf(r.ink, INKS, "color"), sound: bool(r.sound, false), fmt: oneOf(r.fmt, FORMATS, "wheel"),
-      info: bool(r.info, true), paper: oneOf(r.paper, PAPERS, "letter"), orient: oneOf(r.orient, ORIENTS, "portrait"),
+      info: G.infoAlways(null, o) || bool(r.info, true), paper: oneOf(r.paper, PAPERS, "letter"), orient: oneOf(r.orient, ORIENTS, "portrait"),
     };
   }
   function copySettings(s) { return JSON.parse(JSON.stringify(s)); }

@@ -14,6 +14,9 @@ pages: tests/test_r43_wheel.py; the strip itself: tests/browser/test_r43_games.p
   * NothingToSay — settings with nothing for the strip (no meeting, no address): no strip, the margins kept all the same.
   * Switch      — "Meetings & contact" in the Print group: off → no strip in the preview and on paper, kept in this
                   browser and in the link (info=0); a link from before the round, or with junk, has it on; Start over too.
+                  The checks that turn it off (these, the sheets with info=0, the raffle's switch) run on the pages built
+                  with games.contactOptional true (fixture_pages.optional_games); the site's own, greyed out:
+                  tests/browser/test_r44_games.py.
   * Fonts       — a font that arrives in the middle of a spin: the wheel's labels are fitted again, the spin goes on to the
                   segment it chose.
   * Sample      — without JavaScript: the strip fits its box on the sample, which prints as one page on Letter and on A4.
@@ -39,6 +42,7 @@ import unittest
 from pathlib import Path
 from urllib.parse import quote
 
+from browser.fixture_pages import optional_games, serving
 from browser.test_site_in_browser import (S, answered, contrast, new_context, setUpModule, tearDownModule,  # noqa: F401
                                           url)
 
@@ -216,8 +220,16 @@ class Sheets(unittest.TestCase):
         try:
             page = open_wheel(ctx, "en", "#lang=en&n=8", errors)
             for lang, q, info in self.cases():
-                follow(page, f"#lang={lang}&{q}")
-                self.check(page, lang, q, info, problems)
+                if info:
+                    follow(page, f"#lang={lang}&{q}")
+                    self.check(page, lang, q, info, problems)
+            # (the strip off: where a visitor may — the pages built with games.contactOptional true)
+            with serving(optional_games(self)):
+                page = open_wheel(ctx, "en", "#lang=en&n=8", errors)
+                for lang, q, info in self.cases():
+                    if not info:
+                        follow(page, f"#lang={lang}&{q}")
+                        self.check(page, lang, q, info, problems)
             self.assertEqual(errors, [])
         finally:
             ctx.close()
@@ -263,6 +275,15 @@ class NothingToSay(unittest.TestCase):
 
 
 class Switch(unittest.TestCase):
+    """Where a visitor may turn the strip off (the pages built with games.contactOptional true)."""
+
+    def setUp(self):
+        self.serving = serving(optional_games(self))
+        self.serving.__enter__()
+
+    def tearDown(self):
+        self.serving.__exit__(None, None, None)
+
     def test_the_switch_the_link_and_the_memory(self):
         errors: list[str] = []
         ctx = new_context(1280, 900)
@@ -590,6 +611,11 @@ class RaffleList(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_the_switch(self):
+        # (where a visitor may turn it off: the pages built with games.contactOptional true)
+        with serving(optional_games(self)):
+            self.raffle_switch()
+
+    def raffle_switch(self):
         errors: list[str] = []
         ctx = new_context(1280, 900)
         seed(ctx, raffle_state(3))

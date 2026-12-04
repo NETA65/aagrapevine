@@ -31,8 +31,10 @@ gamesWords: true
     SHEET's, in both languages — a sheet's language is chosen apart from the page's) and games.json (games.ui.*,
     games.sheet.*: base.njk hands them over, gamesWords).
     Meetings & contact (round 43): the strip every game's sheets have (macros/games.njk, games-ui.js contactStrip,
-    areas/games.css .gm-sheet-info), on the sheets, the cards' pages and the titles to choose from — never on an answer
-    key —, where it costs the covers least (the core's page.strip); a switch takes it off. Instructions (titles.* has the
+    areas/games.css .gm-sheet-info), where it costs the covers least (the core's page.strip). Since round 44, while
+    config/site.yml games.contact_optional is false (today), it is on EVERY printed page, the answer keys too, and its
+    switch is greyed out and on; with true, a switch takes it off, and it is on the sheets, the cards' pages and the
+    titles to choose from, never on an answer key (round 43). Instructions (titles.* has the
     game's own): the same box as the other games', two lines at most on paper (macros/games.njk instructions).
     #mtl-data hands the script the books and the sheet words of both languages; the print-only container #mtl-print
     (.gm-print, a child of <main>) is filled with the pages while printing.

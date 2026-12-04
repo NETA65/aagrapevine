@@ -365,26 +365,28 @@ slides:
       TRANSITION: First, the Area's dates.
 
   # The Area's three GSR/DCM orientations of 2027 (content/events/2027-01-17-…-central, -24-…-west, -31-…-east: the
-  # owner, 2026-11-19), 1 to 6 PM. In the show until the last one (show_until), then "Coming up" has the Area's dates.
+  # owner, 2026-11-19; confirmed 2026-12-04 with the Area's agenda), 1 to 5:30 PM, in person or on the same Zoom meeting
+  # (its link and passcode only on each date's page, never on a slide). In the show until the last one (show_until),
+  # then "Coming up" has the Area's dates.
   - id: "orientations"
     layout: "table"
     title: "The Area's GSR/DCM orientations, January 2027"
     optional: true
     show_until: "2027-01-31"
-    header: ["", "Sunday, 1–6 PM", "Where"]
+    header: ["", "Sunday, 1–5:30 PM", "Where"]
     rows:
       - ["Central", "January 17, 2027", "Lewisville Group, Lewisville"]
       - ["West", "January 24, 2027", "Eastland Group, Eastland"]
       - ["East", "January 31, 2027", "Downtown Suburban Group, Tyler"]
     widths: [2.2, 3.6, 6]
     first_col_bold: true
-    takeaway: "For the Area's new GSRs and DCMs. Every date and address: [{live:site}/events/](/events/)"
-    source: "Source: Northeast Texas Area 65 (neta65.org), as the committee's Events page lists them"
+    takeaway: "For the Area's new GSRs and DCMs, in person or on Zoom. Every date, address and Zoom link: [{live:site}/events/](/events/)"
+    source: "Source: Northeast Texas Area 65 (neta65.org) and its agenda for the orientations, as the committee's Events page lists them"
     minutes: 1.5
     version_minutes: { short: 1 }
     notes: |
-      SAY: In January, the Area holds three orientations for its new General Service Representatives and District Committee Members, GSRs and DCMs, on three Sundays from one to six: the Central Orientation on January 17 at the Lewisville Group in Lewisville, the West Orientation on January 24 at the Eastland Group in Eastland, and the East Orientation on January 31 at the Downtown Suburban Group in Tyler. If you're a GSR too, or you'd like to go along with yours, ask your DCM.
-      ADDRESSES: Lewisville Group, 1305 S. State Hwy 121, Bldg A Suite 105, Lewisville, TX 75067; Eastland Group, 302 North College Ave, Eastland, TX 76448; Downtown Suburban Group, 1700 E Front St., Tyler, TX 75702. Each orientation has its own page on our Events page.
+      SAY: In January, the Area holds three orientations for its new General Service Representatives and District Committee Members, GSRs and DCMs, on three Sundays from one to five thirty: the Central Orientation on January 17 at the Lewisville Group in Lewisville, the West Orientation on January 24 at the Eastland Group in Eastland, and the East Orientation on January 31 at the Downtown Suburban Group in Tyler. Come in person, or join on Zoom: the same Zoom meeting for all three, open from a quarter to one for fellowship. They're bilingual, with Spanish interpretation, and every NETA 65 AA member is welcome. If you're a GSR too, or you'd like to go along with yours, ask your DCM.
+      ADDRESSES: Lewisville Group, 1305 S. State Hwy 121, Bldg A Suite 105, Lewisville, TX 75067; Eastland Group, 302 North College Ave, Eastland, TX 76448; Downtown Suburban Group, 1700 E Front St., Tyler, TX 75702. Each orientation has its own page on our Events page, with the Zoom link, the meeting ID and passcode, and the agenda (a Word document).
       TIP: These are the Area's orientations, not the committee's: check neta65.org before you announce a change. Our committee's own welcome for GVRs and RLVs is this presentation, and GVR / RLV 101 on our website ({live:site}/orientation/).
       WHEN: this slide leaves the show by itself after January 31, 2027; the Area's other dates are on 'Coming up'.
       {not:short} TRANSITION: And what else is coming up in the Area.
@@ -584,7 +586,7 @@ slides:
     sources:
       - "The service position and registering: aagrapevine.org (become a GVR, GVR resources), aalavina.org (conviértete en RLV, recursos); GVR Workbook (2026); RLV Manual (2025)"
       - "The committee meeting, its guest speakers, our Grapevine Meeting and the weekly open meetings: the committee website, {live:site}/meetings/, as of the date on the title slide"
-      - "The GSR/DCM orientations, the ACMs and the assemblies: Northeast Texas Area 65 (neta65.org), as the committee's Events page lists them"
+      - "The GSR/DCM orientations, the ACMs and the assemblies: Northeast Texas Area 65 (neta65.org; the orientations: the Area's agenda of December 2026), as the committee's Events page lists them"
       - "Prices: AA Grapevine's official stores, as the committee's Shop page reads them; AA Grapevine's letter to intergroups and central offices, October 1, 2026"
       - "Responsibility Statement: written for the 1965 International Convention, Toronto"
     note: |-

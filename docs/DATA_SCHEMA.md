@@ -1720,9 +1720,12 @@ fixture pool `tests/fixtures/bingo_csv/pool.csv`, all but its `RealContent` clas
   contact strip takes the longest that fits (bingo.js measures it). `email` is `meeting.chair_email`, else
   `site.contact_email`.
 * `/games/bingo/` puts `<script type="application/json" id="bingo-data">` into the page: `{ items, info, cats, wheres,
-  catNames, card: { en, es }, ui }` — `bingo.items` and `bingo.info` as above, the categories' names in the page's
-  language, the CARD words of both languages (`src/_i18n/bingo.json` `bingo.card.*`: a card's language is chosen apart
-  from the page's) and the builder's words (`bingo.ui.*`). `src/assets/js/bingo-core.js` (`window.GVBingo`) draws the
+  catNames, card: { en, es }, ui, intro, infoOptional }` — `bingo.items` and `bingo.info` as above, the categories'
+  names in the page's language, the CARD words of both languages (`src/_i18n/bingo.json` `bingo.card.*`: a card's
+  language is chosen apart from the page's), the builder's words (`bingo.ui.*`), `intro` (`{ fits, cut }`: the two
+  lines every game says under its instructions, `games.ui.intro_fits` / `intro_cut`) and `infoOptional` (since round
+  44: `config/site.yml` `games: contact_optional` — `false`, today, prints the Meetings & contact strip on every card
+  whatever the switch, a link or the browser says). `src/assets/js/bingo-core.js` (`window.GVBingo`) draws the
   cards from it in the browser; at build, `eleventy/filters/bingo-sample.js` `bingoSample` runs the same core for the
   no-JavaScript sample card (5×5, game code GV65) and the `/gvr/#bingo` section's small card.
 * A card is never stored: the same settings and game code draw it again (the link, `#grid=5x5&code=K7Q2&…`:

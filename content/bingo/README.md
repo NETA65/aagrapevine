@@ -17,8 +17,9 @@ rows as you like: the check below keeps every row complete and in line with AA's
 The squares show only on bingo cards: in the builder on `/games/bingo/` (its live preview, its printed and PDF cards,
 the sample card shown when a browser runs no JavaScript) and in the small sample card of the **Bingo** section of the
 GVR / RLV corner (`/gvr/#bingo`). They never reach the booth display or any other page. Besides its squares, a card
-can carry a **Meetings & contact** strip (our Grapevine Meeting and committee meeting, the e-mail address, the site's
-address and a QR code to it) — that strip comes from the settings, not from this file.
+carries a **Meetings & contact** strip (our Grapevine Meeting and committee meeting, the e-mail address, the site's
+address and a QR code to it; on every printed card since December 4, 2026 — `config/site.yml` → `games:
+contact_optional`) — that strip comes from the settings, not from this file.
 
 ## Editing it, and when it shows
 

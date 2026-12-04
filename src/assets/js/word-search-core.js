@@ -40,7 +40,9 @@
      · only (true: only your own words, none from the list) · title (≤ LIMITS.title; "" = the sheet's own title) ·
      intro (the instructions as typed, GVGames.introText — the sheet prints TWO lines of them at most:
      GVGamesUI.twoLines; "" = the level's own) · name (a Name line) · art (the grapes drawing) · info (the Meetings &
-     contact strip, on at first: GVGames.infoBox) · sheets (1–100) · same (every sheet sheet 1's puzzle) · code (the
+     contact strip, on at first: GVGames.infoBox) · infoAlways (round 44, never in a link: GVGames.infoAlways — the
+     page's base says it; true keeps info on and puts the strip on the answer keys too: keyPlan) · sheets (1–100) · same
+     (every sheet sheet 1's puzzle) · code (the
      game code, GVGames.cleanCode; "" until the page draws one) · key (none | end — up to 4 small keys a page — | page —
      one a page) · paper (letter | a4) · orient (portrait | landscape) · ink
      (color | bw) · large (Large print: bigger letters, the grid LIMITS.large × LIMITS.large at most, fewer words with
@@ -93,7 +95,10 @@
    the word (readable in black and white).
 
    THE PAGES — keyPlan(s) → { per (answer keys on a page: 4, 2 or 1 — the most that keep the key's letters at
-   GVGames.MIN_PT or more; 1 for "page"), across, down, cell (inches), pt } · pagesOf(s) → { puzzles, keys, total }
+   GVGames.MIN_PT or more; 1 for "page"), across, down, cell (inches), pt, strip (with s.infoAlways the Meetings &
+   contact strip's box across the page, over the small print — its room taken off the keys; its compact form where the
+   normal one would cost them a place on the page and the compact one does not (Hard in landscape: 4 a page, not 2) —;
+   else null: a key page without it, as in round 43) } · pagesOf(s) → { puzzles, keys, total }
    (keys: 0 for "none"; one key for all when every sheet is the same) · roomCell(s, p, texts) → the biggest square
    (inches) a grid gets on its page beside or under a list of these lines (ROOM: what leaves words out, "room") ·
    stripPlan(s, mode, size, grid, texts) → { full, side, left }: the Meetings & contact strip's boxes (GVGames.infoBox;
@@ -144,7 +149,8 @@
   var DEFAULTS = {
     lang: "en", level: "medium", off: [], rows: 13, cols: 13, words: 12, dirs: ["E", "S", "SE", "NE"], list: "words",
     filler: "random", cross: "allow", levels: [1, 2], mine: "", only: false, title: "", intro: "", name: true, art: true,
-    info: true, sheets: 10, same: false, code: "", key: "end", paper: "letter", orient: "portrait", ink: "color", large: false,
+    info: true, infoAlways: false, sheets: 10, same: false, code: "", key: "end", paper: "letter", orient: "portrait", ink: "color",
+    large: false,
   };
   // layouts tried for a sheet (the first that places every word wins), and how many times the filler of a failing
   // find is drawn again before a layout is given up
@@ -162,6 +168,9 @@
   var DROP = 0.36;
   // a key page (inches): its head and foot, the gap between keys, each key's caption line
   var KEY_HEAD = 0.62, KEY_FOOT = 0.32, KEY_GAP = 0.3, KEY_CAP = 0.26;
+  // (Large print's head is taller — its title 26 pt, its line 13 pt: about 0.24 in more, measured in Chrome; counted
+  // since round 44, when the strip under the keys left them no slack for it: 7.3 pt planned printed at 6.9)
+  var KEY_HEAD_LARGE = 0.88;
   // ROOM — a puzzle's list must leave its grid room on ONE page: the list's lines at the list's smallest size
   // (LIST_MIN pt; the builder's fitting starts bigger and comes down: word-search.js SIZES), in columns under the grid or
   // in one column beside it, as areas/word-search.css lays them out (LIST_COL: the columns' width, --list-col; LIST_W:
@@ -301,6 +310,9 @@
     var s = copy(DEFAULTS);
     try { put(s, base); } catch (e) { /* (a broken base: the defaults) */ }
     try { put(s, raw); } catch (e) { /* (what was put before stays) */ }
+    // (the owner's rule, from the page — never from a link: GVGames.infoAlways)
+    s.infoAlways = G.infoAlways(raw, base);
+    if (s.infoAlways) s.info = true;
     return s;
   }
   /** The longest word a grid of rows × cols takes in those directions. */
@@ -880,20 +892,35 @@
   /* ------------------------------------------------------------------ the pages */
   /** The answer keys' page plan (see THE PAGES). */
   function keyPlan(s) {
-    var p = plan(s), box = G.sheetBox(s.paper, s.orient);
-    var w = box.area.w, h = box.area.h - KEY_HEAD - KEY_FOOT;
+    var p = plan(s), box = G.sheetBox(s.paper, s.orient), w = box.area.w;
     var land = box.orient === "landscape";
-    var fit = function (across, down) {
-      var sw = (w - KEY_GAP * (across - 1)) / across, sh = (h - KEY_GAP * (down - 1)) / down - KEY_CAP;
-      var cell = Math.min(sw / p.cols, sh / p.rows);
-      return { per: across * down, across: across, down: down, cell: r3(cell), pt: r3(cell * 72 * (s.large ? LETTER_LARGE : LETTER)) };
-    };
     var tries = s.key === "page" ? [[1, 1]] : [[2, 2], land ? [2, 1] : [1, 2], [1, 1]];
-    for (var i = 0; i < tries.length; i++) {
-      var k = fit(tries[i][0], tries[i][1]);
-      if (k.pt >= G.MIN_PT || i === tries.length - 1) return k;
+    // the most keys a page at MIN_PT or more, with this strip under them (null: none)
+    var most = function (strip) {
+      var h = box.area.h - (s.large ? KEY_HEAD_LARGE : KEY_HEAD) - KEY_FOOT - (strip ? strip.room : 0);
+      var fit = function (across, down) {
+        var sw = (w - KEY_GAP * (across - 1)) / across, sh = (h - KEY_GAP * (down - 1)) / down - KEY_CAP;
+        var cell = Math.min(sw / p.cols, sh / p.rows);
+        return { per: across * down, across: across, down: down, cell: r3(cell), pt: r3(cell * 72 * (s.large ? LETTER_LARGE : LETTER)), strip: strip };
+      };
+      for (var i = 0; i < tries.length - 1; i++) {
+        var k = fit(tries[i][0], tries[i][1]);
+        if (k.pt >= G.MIN_PT) return k;
+      }
+      return fit(tries[tries.length - 1][0], tries[tries.length - 1][1]);
+    };
+    if (!s.infoAlways) return most(null);
+    var o = { large: !!s.large, lang: s.lang };
+    var k = most(G.infoBox(w, o));
+    // (final review) where the strip would cost the keys a place on the page (4 → 2: Hard in landscape), its compact
+    // form — the shorter lines, as on a puzzle page too full for the normal one — when that keeps them as many as
+    // without it: the keys a little smaller, not more pages
+    if (k.per < most(null).per) {
+      o.compact = true;
+      var c = most(G.infoBox(w, o));
+      if (c.per > k.per) return c;
     }
-    return fit(1, 1);
+    return k;
   }
   /** How many pages these settings print (see THE PAGES). */
   function pagesOf(s) {

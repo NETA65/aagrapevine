@@ -4,6 +4,8 @@ served in place of the built ones while the check runs — for a check whose cas
 offers of config/site.yml end on December 31, 2026), the committee meeting's deck with a meeting ahead that has no
 guest speaker (tests/browser/test_r12_u9_meeting_browser.py, test_deck_default_version.py: the last one is December 16,
 2026). Before, such a check skipped itself once the calendar moved on — a regression then passed the Code check unseen.
+Since round 44 also the games' pages with config/site.yml games.contact_optional the other way round (optional_games:
+the round-43 checks that turn the Meetings & contact switch off, while the site's own setting requires the strip).
 
     from browser.fixture_pages import build_pages, serving, forced
     pages = build_pages(case, "shop", ["/shop/", "/es/shop/"], site={"store_offers": [...]}, drive=[...])
@@ -12,8 +14,8 @@ guest speaker (tests/browser/test_r12_u9_meeting_browser.py, test_deck_default_v
 
 build_pages runs one Eleventy build of the src/pages files whose names start with `only` (eleventy.config.js ONLY), for
 the site server's path prefix, in memory (toJSON: nothing is written to the checkout), with `site` merged over
-config/site.yml's site settings (`meeting` merged over meeting:) and `drive` added to the Drive's files — and writes the
-pages asked for into the module's temporary folder. serving() lists them in the site server's overrides file
+config/site.yml's site settings (`meeting` merged over meeting:), `drive` added to the Drive's files and `games` merged
+over the `games` global (src/_data/games.js) — and writes the pages asked for into the module's temporary folder. serving() lists them in the site server's overrides file
 (scripts/ops/serve_site.mjs --overrides: {"files": {address: file}}), and puts back what was there when it ends.
 
 A check uses the day's build when it has the case, else these pages; GV_BROWSER_FIXTURES=1 makes every such check use
@@ -48,6 +50,7 @@ try {
           ...(input.meeting ? { meeting: { ...(data.site.meeting || {}), ...input.meeting } } : {}) }),
         ...(input.drive ? { db: (data) => ({ ...data.db, drive: { ...(data.db.drive || {}),
           items: [...input.drive, ...(((data.db || {}).drive || {}).items || [])] } }) } : {}),
+        ...(input.games ? { games: (data) => ({ ...data.games, ...input.games }) } : {}),
       });
     },
   });
@@ -65,20 +68,22 @@ def forced() -> bool:
 
 
 def build_pages(case: unittest.TestCase, only: str, want: list[str], site: dict | None = None,
-                meeting: dict | None = None, drive: list | None = None) -> dict[str, Path]:
+                meeting: dict | None = None, drive: list | None = None, games: dict | None = None,
+                folder: str = "") -> dict[str, Path]:
     """The pages `want` (their addresses without the path prefix: "/shop/", "/orientation/presentations/x.json") built
-    as above → {the address as the browser asks for it (with the prefix): the file in the module's temporary folder}.
-    Every page asked for must be built (a template that no longer makes it fails the check, never skips it)."""
+    as above → {the address as the browser asks for it (with the prefix): the file in the module's temporary folder — in
+    its own sub-folder `folder`, for two sets of the same pages}. Every page asked for must be built (a template that no
+    longer makes it fails the check, never skips it)."""
     prefix = S["server"].prefix
     got = run_js(case, BUILD_JS, data={"only": only, "prefix": prefix, "want": want, "site": site, "meeting": meeting,
-                                       "drive": drive}, timeout=600)
+                                       "drive": drive, "games": games}, timeout=600)
     missing = [w for w in want if w not in got]
     if missing:
         raise AssertionError(f"the fixture build made no {missing} (ONLY={only})")
-    folder = S["tmp"] / "fixture-pages"
+    base = S["tmp"] / "fixture-pages" / folder if folder else S["tmp"] / "fixture-pages"
     out = {}
     for u, content in got.items():
-        f = folder / re.sub(r"[^A-Za-z0-9.-]+", "_", u.strip("/") or "home")
+        f = base / re.sub(r"[^A-Za-z0-9.-]+", "_", u.strip("/") or "home")
         f = f.with_name(f.name + ("" if f.suffix else ".html"))
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(content, encoding="utf-8", newline="\n")
@@ -130,3 +135,28 @@ def serving(pages: dict[str, Path]):
             path.unlink(missing_ok=True)
         else:
             path.write_text(before, encoding="utf-8")
+
+
+GAME_PAGES = [("/es" if L == "es" else "") + f"/games/{s}/" for L in ("en", "es")
+              for s in ("bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle")]
+_GAMES: dict[tuple, dict[str, str]] = {}
+
+
+def optional_games(case: unittest.TestCase, contact_optional: bool = True) -> dict[str, Path]:
+    """(Round 44) The six games' pages, English and Spanish, built with games.contactOptional = contact_optional — True:
+    the round-43 switch a visitor may turn off (config/site.yml games.contact_optional: true); False: the strip required,
+    the switch greyed out —, whatever the site's own setting says: build_pages' {address: file}. Built once a run for each
+    value (every module's checks share them: each module's temporary folder gets the files again)."""
+    want = bool(contact_optional)
+    key, sub = (S["server"].prefix, want), "games-optional" if want else "games-required"
+    if key not in _GAMES:
+        files = build_pages(case, "games", GAME_PAGES, games={"contactOptional": want}, folder=sub)
+        _GAMES[key] = {u: f.read_text(encoding="utf-8") for u, f in files.items()}
+    out = {}
+    for u, html in _GAMES[key].items():
+        f = S["tmp"] / "fixture-pages" / sub / (re.sub(r"[^A-Za-z0-9.-]+", "_", u.strip("/")) + ".html")
+        if not f.is_file():
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(html, encoding="utf-8", newline="\n")
+        out[u] = f
+    return out

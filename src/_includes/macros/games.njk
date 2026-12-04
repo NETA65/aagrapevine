@@ -15,6 +15,10 @@
       twoLines gave, s.intro)) and introCut() (true when words were left out).
     gm.infoSwitch(L, note)
       The "Meetings & contact" switch of the group "On each sheet" (the setting `info`, on at first) and its line.
+      While the owner requires the strip (round 44: config/site.yml games.contact_optional false — games.contactOptional,
+      src/_data/games.js) the switch stays where it is, greyed out: checked and disabled, no Alpine binding (the game's
+      normalize keeps `info` on: GVGamesUI.infoAlways), its line "…to our site. Always printed: every page carries it."
+      (games.ui.info_always), and no note. Optional (true): the working switch of round 43, and
       note (optional): { text, show } — a second line under it (#gm-info-note), shown while the Alpine expression show
       is true and only then in the switch's description (aria-describedby), so a screen reader hears it with the
       switch: Missing Titles' "Pages full of cards print without it…".
@@ -37,10 +41,15 @@
 
 {% macro infoSwitch(L, note) %}
 <div class="gm-field-row">
+  {%- if games.contactOptional %}
   <label class="gm-switch-row"><input type="checkbox" class="cm-switch gm-info-switch" aria-describedby="gm-info-help"{% if note %} :aria-describedby="({{ note.show }}) ? 'gm-info-help gm-info-note' : 'gm-info-help'"{% endif %} :checked="s.info" @change="set('info', $event.target.checked)"><span>{{ "games.ui.info" | t(L) }}</span></label>
   <p id="gm-info-help" class="gm-help gm-indent">{{ "games.ui.info_help" | t(L) }}</p>
   {%- if note %}
   <p id="gm-info-note" class="gm-help gm-indent" x-show="{{ note.show }}" x-cloak>{{ note.text }}</p>
+  {%- endif %}
+  {%- else %}
+  <label class="gm-switch-row"><input type="checkbox" class="cm-switch gm-info-switch" checked disabled aria-describedby="gm-info-help"><span>{{ "games.ui.info" | t(L) }}</span></label>
+  <p id="gm-info-help" class="gm-help gm-indent">{{ "games.ui.info_help" | t(L) }} {{ "games.ui.info_always" | t(L) }}</p>
   {%- endif %}
 </div>
 {% endmacro %}

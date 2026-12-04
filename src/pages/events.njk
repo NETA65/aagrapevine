@@ -477,9 +477,10 @@ calendarFeed: "/events.ics"
             </ul>
             {%- set foreign = not ev.ownWords and ev.item.lang and ev.item.lang != lang and ev.item.lang != "und" and not (ev.item | machineFor(lang)) -%}
             {#- the summary, three lines of it (its whole description is on its own page): a meeting ID, Meet code,
-                passcode or meeting address in it is never quoted by search engines (cmNoSnippet) -#}
+                passcode or meeting address in it is never quoted by search engines (cmNoSnippet), and never cut in
+                two — a sentence giving one that does not fit whole is left out (cmCardExcerpt) -#}
             {% if ev.summary %}
-            <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | excerpt(280) | escape | cmNoSnippet | safe }}</p>
+            <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | cmCardExcerpt(280) | escape | cmNoSnippet | safe }}</p>
             {% endif %}
             {% if ev.item | machineFor(lang) %}<p class="mt-1.5">{{ ui.autoNote(ev.item, lang) }}</p>{% endif %}
             {#- phones: a two-column grid of equal buttons (an odd last one spans both); from 640px one row, with Share
@@ -696,9 +697,9 @@ calendarFeed: "/events.ics"
           {% if ev.contact %}<li class="inline-flex min-w-0 items-center gap-1.5">{% icon "mail", "size-4 shrink-0 text-faint" %} <a class="link tap-link min-w-0 break-words" href="mailto:{{ ev.contact }}" translate="no"><span class="sr-only">{{ "committee.events.contact" | t(lang) }}: </span>{{ ev.contact | replace("@", "@<wbr>") | safe }}</a></li>{% endif %}
         </ul>
         {#- (its summary, two lines of it: the whole of it is on its series' page; a meeting ID or code in it never
-            quoted by search engines) -#}
+            quoted by search engines, never cut in two — cmCardExcerpt) -#}
         {%- set foreign = not ev.ownWords and ev.item.lang and ev.item.lang != lang and ev.item.lang != "und" and not (ev.item | machineFor(lang)) %}
-        {% if ev.summary %}<p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | excerpt(200) | escape | cmNoSnippet | safe }}</p>{% endif %}
+        {% if ev.summary %}<p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | cmCardExcerpt(200) | escape | cmNoSnippet | safe }}</p>{% endif %}
         <div class="ev-series-next">
           <span class="ev-series-next-l">{{ "evlist.series_next" | t(lang) }}</span>
           <ol class="ev-series-dates" role="list" data-cm-max="{{ s.shown }}">

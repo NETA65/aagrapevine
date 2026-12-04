@@ -44,7 +44,8 @@ pageStyles: ["/assets/css/word-search.css"]
     it is (areas/games.css). Nothing on the page moves with the build's day but the year of its "© 2026 …"
     (data-lastmod="skip") and, once a year, our meeting's first date in its strip. Every word from the CSV and
     the builder goes in as text (autoescape here, textContent in the script), never as HTML.
-    The Meetings & contact strip (round 43: the switch in "On each sheet", on at first) is every game's
+    The Meetings & contact strip (round 43: the switch in "On each sheet"; since round 44 greyed out and on, on every
+    printed page — answer keys too —, while config/site.yml games.contact_optional is false; with true on at first) is every game's
     (macros/games.njk, games-ui.js contactStrip, areas/games.css .gm-sheet-info): its facts are config/site.yml's, as
     on Bingo's cards. The instructions print on two lines at most (GVGamesUI.twoLines), however many are typed. -#}
 {% import "macros/ui.njk" as ui with context %}

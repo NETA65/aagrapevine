@@ -16,7 +16,8 @@
        on two lines at most (GVGamesUI.twoLines; the line under their box says what is left out: introNote) and the
        Meetings & contact strip (GVGamesUI.contactStrip, fitInfo; settings.info) in the box the core kept free for it
        — across the page over the small print, at the right of the list, or in a column at the right —, the same in the
-       preview and on paper;
+       preview and on paper (while the owner requires it on every printed page — settings.infoAlways, GVGamesUI.infoAlways
+       in the core's base — the answer keys and every page of cards have one too);
      · printing: "Print or save as PDF" fills #mtl-print (.gm-print) with every page, fits them and hands them to
        GVGamesUI.print, which waits for every cover to decode (img.decode) and the fonts before it calls
        window.print(); the browser's own Print (Ctrl+P, the menu: GVGamesUI.watchPrint) makes the same pages at once
@@ -129,7 +130,8 @@
       c.style.setProperty("--side", inch(w));
       return add(c, what, strip(m, "side"));
     }
-    /** Under a sheet's covers: the list, and the strip at its right (its place stays empty on the answer key). */
+    /** Under a sheet's covers: the list, and the strip at its right (its place stays empty on the answer key — unless the
+     *  owner requires the strip on every page: then the key has it there too). */
     function listRow(m, list) {
       var r = el("div", "mtl-row");
       r.style.setProperty("--side", inch(m.side));
@@ -321,6 +323,7 @@
       var a = sheet(m, "mtl-keyp");
       a.style.setProperty("--tcols", String(g.cols));
       a.style.setProperty("--thumb", inch(g.thumb));
+      a.style.setProperty("--tcol", inch(g.col || g.thumb));
       a.style.setProperty("--cap", inch(g.capH));
       add(a, head(m, m.heading));
       var body = el("div", "gm-sheet-body mtl-body");
@@ -343,7 +346,7 @@
         grid.appendChild(li);
       });
       body.appendChild(grid);
-      return add(a, body, foot(m));
+      return add(a, body, strip(m, "foot"), foot(m));
     }
 
     return function (m) {
@@ -451,6 +454,8 @@
           U = window.GVGamesUI;
           try { D = JSON.parse(document.getElementById("mtl-data").textContent); } catch (e) { D = null; }
           if (!D || !G || !T || !U || typeof T.normalize !== "function" || !Array.isArray(D.books)) { this.broken = true; return; }
+          // (the owner's rule — the strip on every printed page, whatever a link or this browser kept)
+          base.infoAlways = U.infoAlways();
           BOOKS = T.books(D.books);
           draw = Drawer(siteBase, document.getElementById("mtl-icons") && document.getElementById("mtl-icons").content, U);
           T.PUBS.forEach(function (p) { HAVE[p] = T.available(BOOKS, T.normalize({ pubs: p, lang: L }, base)); });

@@ -1179,7 +1179,9 @@ main > :not(script, template, dialog, style):not(:has(~ :not(script, template, d
   border: 2px solid var(--c-faint); background: var(--c-surface); transition: background-color 0.15s, border-color 0.15s;
 }
 .cm-switch { appearance: none; -webkit-appearance: none; margin: 0; cursor: pointer; }
-.cm-switch:disabled { opacity: 0.5; cursor: not-allowed; }   /* (the recorder's switches while a take is made) */
+/* (the recorder's switches while a take is made; since round 44 a game's Meetings & contact switch, which the owner keeps
+   on: checked and disabled — greyed out, still said with its state; Windows High Contrast: GrayText below) */
+.cm-switch:disabled { opacity: 0.5; cursor: not-allowed; }
 .site-switch::after, .cm-switch::after {
   content: ""; position: absolute; top: 0.1875rem; left: 0.1875rem; width: 0.875rem; height: 0.875rem; border-radius: 9999px;
   background: var(--c-faint); transition: transform 0.15s, background-color 0.15s;
@@ -1192,6 +1194,11 @@ main > :not(script, template, dialog, style):not(:has(~ :not(script, template, d
   .site-switch::after, .cm-switch::after { background: ButtonText; forced-color-adjust: none; }
   [aria-checked="true"] > .site-switch, .cm-switch:checked { border-color: Highlight; background: Highlight; forced-color-adjust: none; }
   [aria-checked="true"] > .site-switch::after, .cm-switch:checked::after { background: HighlightText; }
+  /* (a switch that cannot be changed, on or off: the system's colour for what is unavailable, opacity left out) */
+  .cm-switch:disabled { opacity: 1; border-color: GrayText; }
+  .cm-switch:disabled::after { background: GrayText; }
+  .cm-switch:disabled:checked { border-color: GrayText; background: GrayText; }
+  .cm-switch:disabled:checked::after { background: Canvas; }
 }
 /* …and the pressed chip (.chip[aria-pressed="true"] — Events' "All / Committee meetings / …", About's history, the
    Documents page's and search's filters, Instagram's accounts): its blue fill is all that set it apart, so in Windows

@@ -22,7 +22,12 @@
        table, every row ("No numbers drawn yet" before the first; the no-JavaScript note without JavaScript — never a
        blank sheet), and at the foot of each page (the table's tfoot, which the browser repeats; Safari: once, at the
        end) the games' Meetings & contact strip, unless its switch is off, and the small print with "© <the year>
-       grapevine.neta65.org".
+       grapevine.neta65.org". Nothing after the list (round 44): the site footer's notice does not print here, so in
+       Chrome, Edge and Firefox no sheet goes without the strip. In Safari (iPhone, iPad, Mac) a list longer than a page
+       has it on its last sheet only: Safari does not repeat a table's foot, and nothing else is known to repeat on
+       every printed page in all browsers (a fixed-position strip repeats in Chrome and Firefox, but not provably in
+       Safari; tables cut to the page in the script would need the paper's size, which the browser's own Print never
+       tells a page) — how-to/raffle.md says so.
    The site's tokens (var(--c-*)): light, dark and high contrast work. Sizes in rem: they grow with the "Aa" panel's
    text size; a 320px phone at 150 % text never scrolls sideways (tests/browser/test_r40_raffle.py).
    ===================================================================== */
@@ -253,6 +258,12 @@
   .rfl-table-wrap { display: block !important; }
   .rfl-table-wrap:not(:has(tbody > tr)) thead { display: none; }
   .rfl-page main > :not(#raffle) { display: none !important; }
+  /* (round 44: every printed page carries the strip, and only a page the list takes has its foot — so nothing may come
+     after the list: neither the site footer's reprint notice — no publisher's material on this list, and the other
+     games' sheets print without it too — nor the section's 4rem under it. A list that ended at a page's very foot
+     put either on a sheet of its own, without the strip: 398 numbers on Letter) */
+  .rfl-page .site-footer { display: none !important; }
+  .rfl-page #raffle { padding-bottom: 0 !important; }
   /* (without JavaScript the app is hidden: its note prints instead — never a blank sheet) */
   #raffle > :not(.rfl-app, .gm-nojs), .rfl-setup, .rfl-draw, .rfl-present, .rfl-history .gm-actions, .rfl-history .gm-notes,
   .rfl-print-opt, .rfl-copy-field, .rfl-confirm, .rfl-hist-more { display: none !important; }

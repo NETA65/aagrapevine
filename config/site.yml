@@ -724,6 +724,23 @@ booth:
     photo_every: 8        # one Photos-page picture every … slides (4–30) on every device that has not set its own
 
 # ---------------------------------------------------------------------
+#  Games — the printable games under Committee › Games (/games/):
+#  Bingo, Word Search, Crossword, Missing Titles, the Prize Wheel and
+#  the Raffle's printed list (how-to/games.md).
+# ---------------------------------------------------------------------
+games:
+  # May a visitor print without the "Meetings & contact" strip (when and
+  # where we meet, how to write to us, the QR code to our site)?
+  # false (the owner's rule since December 4, 2026): no. Every page a
+  # game prints carries it, answer keys too, and each game's switch is
+  # shown greyed out, on, with "Always printed". A link or a browser that
+  # kept the switch off prints it all the same.
+  # true: the switch works again — a visitor may turn the strip off, and
+  # the answer keys (and a page too full for it) print without it, as
+  # before. Anything but true or false counts as false (the build says so).
+  contact_optional: false
+
+# ---------------------------------------------------------------------
 #  Content sources (checked daily)
 # ---------------------------------------------------------------------
 sources:

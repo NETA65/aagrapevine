@@ -1071,6 +1071,9 @@ function shapeEvent(it, site, lang, now, descOverride) {
     // since round 37 (its "Details:" line is its page here, which knows no more of the time), points to its own
     // outside page, the organizer's, which gives it (timeNotListed: it has one; never its flyer, listed above).
     const timeAt = timeNotListed && link !== flyerView ? link : "";
+    // (round 44) the links of its own text, while it is still to come — "Agenda: https://docs.google.com/…"
+    // (textLinks: the plain words above keep a link's words, not its address)
+    if (!past) descLines.push(...textLinks(body, online, [flyerView, timeAt, detailsUrl]));
     if (timeAt) descLines.push("", `${t("committee.events.time_not_listed", lang)}: ${timeAt}`);
     if (detailsUrl !== flyerView) {
       descLines.push(...(timeAt ? [] : [""]), `${t(timeNotListed && !timeAt ? "committee.events.time_not_listed" : "committee.cal.details", lang)}: ${detailsUrl}`);
@@ -1410,6 +1413,29 @@ export function withoutJoinDetails(s) {
     return kept.trim() ? [kept] : [];
   }).join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
+// (round 44, final review) The links of a hand-written event's text (content/events: "[Agenda](https://docs.google.com/
+// …) (a Word document)."), for its calendar entry (shapeEvent, while the event is still to come): the calendars get the
+// text as plain words — the sync's teaser keeps a link's words, not its address ("…Agenda (a Word document).") —, so
+// each link is a line of its own, its words then its address: "Agenda: https://docs.google.com/document/d/…/edit". Only
+// web links written as [words](https://…) (an address written out is in the plain words already; never an image,
+// mailto: or a page of this site's), the first TEXT_LINKS_MAX, each once, none the description already gives (`known`:
+// its flyer, its page), and no meeting room's link when the event has its own (`online`: the "Online on Zoom:" line
+// gives how to join — never twice). The machine copies (structured data, descriptions, search) never read these.
+const TEXT_LINKS_MAX = 3;
+const TEXT_LINK = /(?<!!)\[([^\]\n]+)\]\(\s*<?(https?:\/\/[^\s<>()]+)>?(?:\s+(?:"[^"\n]*"|'[^'\n]*'))?\s*\)/g;
+function textLinks(md, online, known = []) {
+  const seen = new Set(known.filter(Boolean));
+  const lines = [];
+  for (const [, label, url] of String(md || "").matchAll(TEXT_LINK)) {
+    if (lines.length === TEXT_LINKS_MAX) break;
+    if (seen.has(url) || (online && JOIN_DETAILS.test(url))) continue;
+    seen.add(url);
+    // its words as plain words (announcements.py markdown_to_text's marks), without a ":" of their own
+    const words = label.replace(/(\*\*|__|\*|_|~~|`)(?=\S)(.+?)(?<=\S)\1/g, "$2").replace(/\s+/g, " ").replace(/[\s:]+$/, "").trim();
+    lines.push(words && words !== url ? `${words}: ${url}` : url);
+  }
+  return lines;
+}
 // (round 37) A Google Meet code that a sentence gives without the words "meeting code": "Join with the Google Meet
 // code rva-tmst-vdb.", "Entra con el código rva-tmst-vdb.", "On Meet: rva-tmst-vdb" — "Meet code", or a code's
 // shape (three letters, four, three) a few words after "Meet", "code" or "código" (NOSNIPPET_VALUE's Meet code; in
@@ -1447,6 +1473,30 @@ function plainLine(s, n = 300) {
     .replace(/\s+/g, " ").trim()
     .split(/(?<=[.!?])\s+/).filter((sentence) => !saysHowToJoin(sentence)).join(" ");
   return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t;
+}
+// (round 44 review) An event's summary cut for a card on /events/ (events.njk: a card's three lines, a series' two —
+// the cmCardExcerpt filter): as the `excerpt` filter cuts (no HTML, single spaces, at most `n` characters, at a word,
+// "…"), but never inside a sentence that says how to join (saysHowToJoin). "…for fellowship. Meeting ID 858 8611…"
+// showed half a meeting ID — a number no one can use, and one data-nosnippet never covers (noSnippetJoin marks whole
+// values only). Such a cut sentence is left out and the card ends after the sentence before it (" …"); the card's own
+// line gives the meeting ID, its page the whole text. What is tested is the WHOLE sentence the cut lands in, not the
+// piece of it that fits: its words may come after the number ("Use 858 8611 9524 as the meeting ID") or be cut off
+// ("Zoom 858 8611 9524, passcode 748714." cut after "Zoom 858"). A sentence with a number as long as a meeting ID
+// (9 to 11 digits, in groups or not: CARD_LONG_NUMBER) counts too, whatever its words ("Únete con el ID 858 8611 9524."
+// has none of saysHowToJoin's) — a phone number too, which a card should not show half of either. A summary that is
+// that one sentence only is cut as before.
+const CARD_LONG_NUMBER = /(?<![\d])\d{3}[\s.-]?\d{3,4}[\s.-]?\d{3,4}(?![\d])/;
+export function cardExcerpt(s, n = 160) {
+  const text = String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  if (text.length <= n) return text;
+  const cut = text.slice(0, n).replace(/\s+\S*$/, "");
+  const sentences = /[.!?]$/.test(cut) ? [] : cut.split(/(?<=[.!?])\s+/);
+  if (sentences.length > 1) {
+    // (cut is the start of text: the last piece starts where it does in text; the whole sentence runs to its end)
+    const whole = text.slice(cut.length - sentences[sentences.length - 1].length).split(/(?<=[.!?])\s+/)[0];
+    if (saysHowToJoin(whole) || CARD_LONG_NUMBER.test(whole)) return sentences.slice(0, -1).join(" ") + " …";
+  }
+  return cut + "…";
 }
 
 // The VALUES that say how to join an online meeting, as people read them in an event's text (noSnippetJoin): a meeting
@@ -3792,6 +3842,9 @@ export default function (eleventyConfig, helpers) {
   // {{ ev.body | md(…) | cmNoSnippet | safe }} (since round 35): how to join an online meeting kept out of search
   // engines' snippets and AI answers — each value in <span data-nosnippet> (noSnippetJoin; plain text: `| escape` first)
   eleventyConfig.addFilter("cmNoSnippet", (html) => noSnippetJoin(html));
+  // {{ ev.summary | cmCardExcerpt(280) | escape | cmNoSnippet | safe }} (round 44 review): a card's few lines of its
+  // summary, never half a sentence that says how to join (cardExcerpt)
+  eleventyConfig.addFilter("cmCardExcerpt", (s, n) => cardExcerpt(s, n));
   // {{ db | cmEventEnds(lang) }}: the upcoming events' end moments (upcomingEventEnds) — their number is /search/'s Events tile
   eleventyConfig.addFilter("cmEventEnds", (db, lang) => upcomingEventEnds(db, lang));
   // {% set dt = db.drive.items | cmDocTabs(lang, site.drive.pinned_flyers) %}: the committee files' categories
