@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T06:18:24Z",
- "updated": "2026-12-04T06:18:24Z",
+ "generated": "2026-12-04T07:06:53Z",
+ "updated": "2026-12-04T07:06:53Z",
  "fixture": false,
  "sources": [
   {
@@ -8,8 +8,8 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-04T06:17:57Z",
-   "attempted": "2026-12-04T06:17:57Z",
+   "updated": "2026-12-04T07:06:27Z",
+   "attempted": "2026-12-04T07:06:27Z",
    "count": 1233,
    "new_7d": 13,
    "error": null,
@@ -135,8 +135,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-04T06:17:57Z",
-   "attempted": "2026-12-04T06:17:57Z",
+   "updated": "2026-12-04T07:06:28Z",
+   "attempted": "2026-12-04T07:06:28Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -159,8 +159,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-04T06:17:57Z",
-   "attempted": "2026-12-04T06:17:57Z",
+   "updated": "2026-12-04T07:06:28Z",
+   "attempted": "2026-12-04T07:06:28Z",
    "count": 21,
    "new_7d": 0,
    "error": null,
@@ -214,8 +214,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-04T06:18:11Z",
-   "attempted": "2026-12-04T06:18:11Z",
+   "updated": "2026-12-04T07:06:36Z",
+   "attempted": "2026-12-04T07:06:36Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -370,14 +370,14 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-04T06:18:00Z",
-   "attempted": "2026-12-04T06:18:00Z",
+   "updated": "2026-12-04T07:06:31Z",
+   "attempted": "2026-12-04T07:06:31Z",
    "count": 320,
    "new_7d": 4,
    "error": null,
    "stats": {
     "fetched": 320,
-    "new": 1,
+    "new": 0,
     "total": 320,
     "active": 320,
     "gone": 0,
@@ -388,34 +388,34 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 272,
       "latest": "2026-11-30T05:15:00Z",
-      "updated": "2026-12-04T06:18:00Z"
+      "updated": "2026-12-04T07:06:31Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 44,
       "latest": "2026-12-04T05:15:00Z",
-      "updated": "2026-12-04T06:18:00Z"
+      "updated": "2026-12-04T07:06:31Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 4,
       "latest": "2026-11-30T05:15:00Z",
-      "updated": "2026-12-04T06:18:00Z"
+      "updated": "2026-12-04T07:06:31Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-11-27T17:33:32Z",
     "discovered_feeds": [],
-    "seconds": 3.2,
+    "seconds": 3.8,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
    },
    "changes": {
-    "added": 1,
+    "added": 0,
     "removed": 0,
     "held": 0
    },
@@ -627,8 +627,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-04T06:18:21Z",
-   "attempted": "2026-12-04T06:18:21Z",
+   "updated": "2026-12-04T07:06:51Z",
+   "attempted": "2026-12-04T07:06:51Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -637,11 +637,11 @@
     "parsed": 2,
     "requests": 2,
     "today": "2026-12-04",
-    "new": 0
+    "new": 2
    },
    "changes": {
-    "added": 0,
-    "removed": 0,
+    "added": 2,
+    "removed": 2,
     "held": 0
    },
    "held": null
@@ -661,8 +661,8 @@
    {
     "day": "2026-12-04",
     "goal_at": "2026-12-04T11:30:00Z",
-    "gv": null,
-    "lv": null
+    "gv": "2026-12-04T07:06:41Z",
+    "lv": "2026-12-04T07:06:51Z"
    },
    {
     "day": "2026-12-03",
@@ -722,16 +722,16 @@
   "updated": "2026-12-03T09:21:31Z"
  },
  "translations": {
-  "cached": 4403,
+  "cached": 4401,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 3,
-  "from_cache": 4398,
+  "translated_this_run": 0,
+  "from_cache": 4401,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 1.0,
-  "model_seconds": 0.5,
-  "texts_per_second": 2.9,
+  "seconds": 0.2,
+  "model_seconds": 0.0,
+  "texts_per_second": null,
   "glossary_entries": 269,
   "problems": [],
   "file_notes": [],
@@ -814,7 +814,7 @@
    "error": "neta65.org answered with a bot check (HTTP 403) — nothing is wrong on our side; there is no good copy of it yet",
    "last_success": null,
    "last_attempt": "2026-12-04T06:18:21Z",
-   "checked_this_run": true,
+   "checked_this_run": false,
    "from_copy": false,
    "events_count": 0,
    "duplicates": 0,
