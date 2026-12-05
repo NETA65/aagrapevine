@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-05T13:21:14Z",
- "attempted": "2026-12-05T13:21:14Z",
+ "updated": "2026-12-05T13:42:55Z",
+ "attempted": "2026-12-05T13:42:55Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 3,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
@@ -31,10 +31,9 @@
    "missing": [],
    "removed": []
   },
-  "thumbs_downloaded": 3,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 3,
+  "new": 0,
   "total": 290,
   "per_account": {
    "gv": 146,
@@ -8783,10 +8782,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17146,
+   "followers": 17149,
    "posts": 4087,
    "owner_id": "48108439509",
-   "checked": "2026-12-05T13:19:50Z",
+   "checked": "2026-12-05T13:41:32Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-04T20:46:06Z"
   },
@@ -8795,10 +8794,10 @@
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2441,
+   "followers": 2439,
    "posts": 3115,
    "owner_id": "48275839129",
-   "checked": "2026-12-05T13:19:53Z",
+   "checked": "2026-12-05T13:41:35Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-04T20:46:06Z"
   }
@@ -8985,13 +8984,13 @@
    "checked": "2026-12-02T04:41:12Z"
   },
   "DeW7iK0jAxB": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DeZIS5pDA5z": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DeZIS7pDJBn": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DeZPKFUgWFJ": {
    "checked": "2026-12-02T10:46:07Z"
@@ -9174,25 +9173,25 @@
    "checked": "2026-12-05T13:19:53Z"
   },
   "DfCVA_hjUtr": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DfCVA_2jS3t": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DfCYcpnjVeP": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DfE5z1fjVQP": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DfE5z2WDW0Z": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DfFR19wjQ4S": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DfFR15tjXfn": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DfHUeVNg1x4": {
    "checked": "2026-12-02T10:46:07Z"
@@ -9528,46 +9527,46 @@
    "checked": "2026-12-05T13:19:53Z"
   },
   "DgH6W7qAEqF": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgH9WAIjSuJ": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgH9WEcDWxi": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgKiI5kjQ8H": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgKiI6NjUZ2": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgKlkpCDXzl": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgKlknsjTvt": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgNG70LjbKs": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgNG7z6DYRc": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgNe91yjfRR": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgNe96yjYXK": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgNj-m0O5XU": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgPruqGDSl1": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgPrurlDajk": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T13:41:35Z"
   },
   "DgQ0AWrA8QC": {
    "checked": "2026-12-02T10:46:07Z"
@@ -9613,6 +9612,24 @@
   },
   "DgXaHa9jSQS": {
    "checked": "2026-12-03T20:32:52Z"
+  },
+  "DgZ-6LjljZ5": {
+   "checked": "2026-12-05T13:41:35Z"
+  },
+  "DgZ-6JOoU_T": {
+   "checked": "2026-12-05T13:41:35Z"
+  },
+  "DgaQGHYvw67": {
+   "checked": "2026-12-05T13:41:35Z"
+  },
+  "DgaCa2fSoQp": {
+   "checked": "2026-12-05T13:41:35Z"
+  },
+  "DgaRPo5RAhQ": {
+   "checked": "2026-12-05T13:41:35Z"
+  },
+  "DgaY0AUuqgl": {
+   "checked": "2026-12-05T13:41:35Z"
   }
  }
 }

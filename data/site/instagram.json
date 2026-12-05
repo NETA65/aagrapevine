@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:21:14Z",
+ "updated": "2026-12-05T13:42:55Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17146,
+   "followers": 17149,
    "posts": 4087,
    "owner_id": "48108439509",
-   "checked": "2026-12-05T13:19:50Z",
+   "checked": "2026-12-05T13:41:32Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -18,10 +18,10 @@
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2441,
+   "followers": 2439,
    "posts": 3115,
    "owner_id": "48275839129",
-   "checked": "2026-12-05T13:19:53Z",
+   "checked": "2026-12-05T13:41:35Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },

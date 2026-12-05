@@ -1,12 +1,12 @@
 {
  "source": "drive",
- "updated": "2026-12-05T13:18:17Z",
- "attempted": "2026-12-05T13:18:17Z",
+ "updated": "2026-12-05T13:40:45Z",
+ "attempted": "2026-12-05T13:40:45Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
-  "removed": 0,
+  "added": 0,
+  "removed": 1,
   "held": 0
  },
  "stats": {
@@ -27,25 +27,25 @@
   "loose_skipped": 1,
   "skipped_panels": [],
   "folders": 111,
-  "files": 1234,
-  "fetched": 1234,
-  "new": 1,
+  "files": 1233,
+  "fetched": 1233,
+  "new": 0,
   "returned": 0,
-  "removed": 0,
+  "removed": 1,
   "kept_unverified": 0,
   "by_category": {
    "photos": 1158,
    "flyers": 34,
    "booth": 19,
    "slides": 13,
-   "notes": 4,
    "reports": 4,
+   "notes": 3,
    "announcements": 1,
    "workshops": 1
   },
   "by_kind": {
    "photo": 1201,
-   "document": 16,
+   "document": 15,
    "slides": 13,
    "video_file": 3,
    "announcement": 1
@@ -120,53 +120,6 @@
   }
  },
  "items": [
-  {
-   "id": "drive:1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
-   "source": "drive",
-   "kind": "document",
-   "url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/view",
-   "title": "2027-Price-Increase-Release anncmt",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-05",
-   "first_seen": "2026-12-05T13:18:17Z",
-   "last_seen": "2026-12-05T13:18:17Z",
-   "image": "https://lh3.googleusercontent.com/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW=w600",
-   "tags": [
-    "panel-77",
-    "pdf"
-   ],
-   "category": "notes",
-   "status": "ok",
-   "extra": {
-    "file_id": "1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
-    "mime": "application/pdf",
-    "name": "2027-Price-Increase-Release_anncmt.pdf",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "notes"
-    ],
-    "album": null,
-    "view_url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/view",
-    "preview_url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW=w600",
-    "image_url": null,
-    "is_image": false,
-    "is_video": false,
-    "is_pdf": true,
-    "file_type": "PDF",
-    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
-    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
-    ],
-    "modified_text": "4:33 am"
-   }
-  },
   {
    "id": "drive:1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh",
    "source": "drive",
@@ -73627,6 +73580,11 @@
    "first_seen": "2026-11-14T17:57:13Z",
    "date": "2025-11-17",
    "removed": "2026-12-04"
+  },
+  "drive:1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW": {
+   "first_seen": "2026-12-05T13:18:17Z",
+   "date": "2026-12-05",
+   "removed": "2026-12-05"
   }
  }
 }

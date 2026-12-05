@@ -1,7 +1,7 @@
 {
  "source": "youtube",
- "updated": "2026-12-05T13:19:49Z",
- "attempted": "2026-12-05T13:19:49Z",
+ "updated": "2026-12-05T13:41:30Z",
+ "attempted": "2026-12-05T13:41:30Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -31,7 +31,7 @@
   "shorts": 18,
   "approx_dates": 1,
   "playlists": 32,
-  "seconds": 42.5,
+  "seconds": 41.4,
   "warnings": [
    "details stopped: YouTube answered with a bot check (“confirm you’re not a bot”) — nothing is wrong on our side; videos keep their last known details"
   ]
@@ -128,7 +128,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 259,
+    "views": 260,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:27:41Z",
+ "updated": "2026-12-05T13:47:13Z",
  "fixture": false,
  "items": [
   {
@@ -89,67 +89,6 @@
    ],
    "is_new": true,
    "wn_date": "2026-12-05T12:30:16Z"
-  },
-  {
-   "id": "drive:1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
-   "source": "drive",
-   "kind": "document",
-   "url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/view",
-   "title": "2027-Price-Increase-Release anncmt",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-05",
-   "first_seen": "2026-12-05T13:18:17Z",
-   "image": "https://lh3.googleusercontent.com/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW=w600",
-   "tags": [
-    "panel-77",
-    "pdf"
-   ],
-   "category": "notes",
-   "status": "ok",
-   "extra": {
-    "file_id": "1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
-    "mime": "application/pdf",
-    "name": "2027-Price-Increase-Release_anncmt.pdf",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "notes"
-    ],
-    "album": null,
-    "view_url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/view",
-    "preview_url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW=w600",
-    "image_url": null,
-    "is_image": false,
-    "is_video": false,
-    "is_pdf": true,
-    "file_type": "PDF",
-    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
-    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
-    ],
-    "modified_text": "4:33 am"
-   },
-   "i18n": {
-    "title": {
-     "en": "2027-Price-Increase-Release anncmt",
-     "es": "2027-Comunicado de aumento de precios anncmt"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": true,
-   "wn_date": "2026-12-05T12:00:00Z"
   },
   {
    "id": "ig:DgjPIwQGExV",
@@ -1532,7 +1471,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 259,
+    "views": 260,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -7399,6 +7338,84 @@
     "author_location": {
      "en": "Worthing",
      "es": "Worthing"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": false,
+   "wn_date": "2026-11-14T12:00:00Z"
+  },
+  {
+   "id": "gv:2026-12:finding-my-voice",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/finding-my-voice",
+   "title": "Finding My Voice",
+   "summary": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
+   "lang": "en",
+   "date": "2026-11-14",
+   "first_seen": "2026-11-14T14:21:46Z",
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/GettyImages-524396819.jpg?itok=8It3iioK",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": "Sober Holidays and Remote Communities",
+    "section": "Our Personal Stories",
+    "author": "Tom W.",
+    "author_location": "Columbus, Ohio",
+    "subtitle": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
+    "teaser": "I drank alcoholically for 25 years while I worked in advertising. I very nearly committed suicide at the end of those 25 years.",
+    "free": false,
+    "online_exclusive": false,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Columbus",
+     "county": null,
+     "counties": [],
+     "state": "OH",
+     "country": "US",
+     "label_en": "Columbus, Ohio",
+     "label_es": "Columbus, Ohio"
+    },
+    "pub_date": "2026-11-14"
+   },
+   "i18n": {
+    "title": {
+     "en": "Finding My Voice",
+     "es": "Encontrar mi voz"
+    },
+    "summary": {
+     "en": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
+     "es": "Un veterano que ya no puede hablar explora nuevas formas de compartir, y uno de ellos está leyendo ahora mismo"
+    },
+    "section": {
+     "en": "Our Personal Stories",
+     "es": "Nuestras historias personales"
+    },
+    "topic": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Columbus, Ohio",
+     "es": "Columbus, Ohio"
     }
    },
    "machine": [

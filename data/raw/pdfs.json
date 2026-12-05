@@ -1,11 +1,11 @@
 {
  "source": "pdfs",
- "updated": "2026-12-05T13:27:38Z",
- "attempted": "2026-12-05T13:27:38Z",
+ "updated": "2026-12-05T13:47:11Z",
+ "attempted": "2026-12-05T13:47:11Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 2,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
@@ -18,16 +18,16 @@
   "pdfs_gone": 13,
   "pdfs_with_details": 139,
   "pdfs_with_thumbs": 139,
-  "last_run_pages": 26,
-  "fetched": 26,
-  "reused": 14,
-  "new": 2,
+  "last_run_pages": 0,
+  "fetched": 0,
+  "reused": 1,
+  "new": 0,
   "not_modified": 0,
   "page_errors": 0,
   "discovered": 0,
-  "details": 2,
+  "details": 0,
   "heads": 0,
-  "requests": 30,
+  "requests": 2,
   "pruned_pages": 0,
   "queue_remaining": 0,
   "est_days_to_full": 0.0
@@ -6177,7 +6177,7 @@
   "known_pages": 3465,
   "crawled_pages": 3465,
   "pdfs": 139,
-  "last_run_pages": 26
+  "last_run_pages": 0
  },
  "hub_problems": []
 }
