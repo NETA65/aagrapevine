@@ -1,7 +1,7 @@
 {
  "source": "manual_events",
- "updated": "2026-12-04T13:23:11Z",
- "attempted": "2026-12-04T13:23:11Z",
+ "updated": "2026-12-05T11:00:33Z",
+ "attempted": "2026-12-05T11:00:33Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -776,7 +776,7 @@
    "lang": "en",
    "date": "2026-10-18T18:00:00Z",
    "first_seen": "2026-10-16T20:52:28Z",
-   "last_seen": "2026-11-28T02:37:36Z",
+   "last_seen": "2026-12-05T11:00:33Z",
    "image": null,
    "tags": [
     "neta65",

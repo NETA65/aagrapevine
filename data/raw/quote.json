@@ -1,82 +1,95 @@
 {
  "source": "quote",
- "updated": "2026-12-04T13:23:33Z",
- "attempted": "2026-12-04T13:23:33Z",
+ "updated": "2026-12-05T11:00:48Z",
+ "attempted": "2026-12-05T11:00:48Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
-  "removed": 0,
+  "added": 2,
+  "removed": 2,
   "held": 0
  },
  "stats": {
   "fetched": 2,
   "parsed": 2,
   "requests": 2,
-  "today": "2026-12-04",
-  "new": 0
+  "today": "2026-12-05",
+  "new": 2
  },
  "items": [
   {
-   "id": "quote:gv:2026-12-04",
+   "id": "quote:gv:2026-12-05",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-   "title": "Grapevine Daily Quote December 4",
+   "title": "Grapevine Daily Quote December 5",
    "summary": "",
    "lang": "en",
-   "date": "2026-12-04",
-   "first_seen": "2026-12-04T07:06:51Z",
-   "last_seen": "2026-12-04T07:06:51Z",
+   "date": "2026-12-05",
+   "first_seen": "2026-12-05T11:00:48Z",
+   "last_seen": "2026-12-05T11:00:48Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "gv",
-    "text": "I am finally leaning really to live one day at a time and to appreciate and be alert to the beautiful, marvel-filled, albeit sometimes infuriating world around me. This is a startlingly pleasant reward.",
-    "attribution": "“Beyond the Generation Gap,” Saratoga, California, August 1985, The Home Group: Heartbeat of AA",
+    "text": "When I begin to look where the answer really is -- inside of me -- I get a sense of 'rightness' when I speak or hear the truth. Step Six helps me develop a sense of intuition that I can truly count on.",
+    "attribution": "\"I'm No Saint!\" Forth Myers, Florida, June 2009, Step By Step",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "date_label": "December 4",
+    "date_label": "December 5",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84617"
+    "node": "node-84618"
    }
   },
   {
-   "id": "quote:lv:2026-12-04",
+   "id": "quote:lv:2026-12-05",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aalavina.org/#quote-of-the-day",
-   "title": "Cita Diaria con La Viña Diciembre 4",
+   "title": "Cita Diaria con La Viña Diciembre 5",
    "summary": "",
    "lang": "es",
-   "date": "2026-12-04",
-   "first_seen": "2026-12-04T07:06:51Z",
-   "last_seen": "2026-12-04T07:06:51Z",
+   "date": "2026-12-05",
+   "first_seen": "2026-12-05T11:00:48Z",
+   "last_seen": "2026-12-05T11:00:48Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "lv",
-    "text": "En la medida en que siga viendo el valor y la dignidad inherentes a todo ser humano, continuaré viviendo en un plano de mayor igualdad con los demás.",
-    "attribution": "“La necesidad de excavar más profundo”. SHREVEPORT, LUISIANA, AGOSTO DE 2012. Del AA Grapevine",
+    "text": "Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo que me regalan en su historial y trato de regalar el mío de la mejor manera para que también le pueda servir a alguien mi experiencia vivida.",
+    "attribution": "LV enero/febrero 2024, Una Visión Espiritual, Alejandro R., Red Oak, TX",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "date_label": "4 de diciembre",
+    "date_label": "5 de diciembre",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84621"
+    "node": "node-84622"
    }
   }
  ],
  "first_harvest": "2026-09-25T14:14:34Z",
  "history": {
   "gv": [
+   {
+    "pub": "gv",
+    "lang": "en",
+    "date": "2026-12-05",
+    "heading": "Grapevine Daily Quote December 5",
+    "text": "When I begin to look where the answer really is -- inside of me -- I get a sense of 'rightness' when I speak or hear the truth. Step Six helps me develop a sense of intuition that I can truly count on.",
+    "attribution": "\"I'm No Saint!\" Forth Myers, Florida, June 2009, Step By Step",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aagrapevine.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
+    "seen": "2026-12-05T11:00:38Z"
+   },
    {
     "pub": "gv",
     "lang": "en",
@@ -245,22 +258,22 @@
     "url": "https://www.aagrapevine.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
     "seen": "2026-11-22T09:57:20Z"
-   },
-   {
-    "pub": "gv",
-    "lang": "en",
-    "date": "2026-11-21",
-    "heading": "Grapevine Daily Quote November 21",
-    "text": "I build today the road I travel tomorrow.",
-    "attribution": "“Short Takes,” Binghamton, New York, July 1967, AA Grapevine",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "seen": "2026-11-21T11:26:32Z"
    }
   ],
   "lv": [
+   {
+    "pub": "lv",
+    "lang": "es",
+    "date": "2026-12-05",
+    "heading": "Cita Diaria con La Viña Diciembre 5",
+    "text": "Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo que me regalan en su historial y trato de regalar el mío de la mejor manera para que también le pueda servir a alguien mi experiencia vivida.",
+    "attribution": "LV enero/febrero 2024, Una Visión Espiritual, Alejandro R., Red Oak, TX",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aalavina.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
+    "seen": "2026-12-05T11:00:48Z"
+   },
    {
     "pub": "lv",
     "lang": "es",
@@ -429,19 +442,6 @@
     "url": "https://www.aalavina.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
     "seen": "2026-11-22T09:57:30Z"
-   },
-   {
-    "pub": "lv",
-    "lang": "es",
-    "date": "2026-11-21",
-    "heading": "Cita Diaria con La Viña Noviembre 21",
-    "text": "Los demás, a través de sus acciones, me brindaron un apoyo incondicional durante toda mi sobriedad. Esto también me demostró cómo debo actuar ante quienes necesitan mi ayuda. Es mi responsabilidad asegurarme de que la mano de AA se le extienda a todo el mundo.",
-    "attribution": "“La novia de nadie”. MORENO VALLEY, CALIFORNIA, DICIEMBRE DE 1992",
-    "source": "I Am Responsible",
-    "source_lang": "en",
-    "url": "https://www.aalavina.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "seen": "2026-11-21T11:26:42Z"
    }
   ]
  }
