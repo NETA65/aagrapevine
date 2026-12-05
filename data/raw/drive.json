@@ -1,12 +1,12 @@
 {
  "source": "drive",
- "updated": "2026-12-04T20:44:49Z",
- "attempted": "2026-12-04T20:44:49Z",
+ "updated": "2026-12-05T02:24:45Z",
+ "attempted": "2026-12-05T02:24:45Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 2,
+  "removed": 0,
   "held": 0
  },
  "stats": {
@@ -31,7 +31,7 @@
   "fetched": 1233,
   "new": 0,
   "returned": 0,
-  "removed": 2,
+  "removed": 0,
   "kept_unverified": 0,
   "by_category": {
    "photos": 1158,
