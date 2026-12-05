@@ -1,7 +1,7 @@
 {
  "source": "pdfs",
- "updated": "2026-12-05T13:47:11Z",
- "attempted": "2026-12-05T13:47:11Z",
+ "updated": "2026-12-05T16:36:15Z",
+ "attempted": "2026-12-05T16:36:15Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -18,8 +18,8 @@
   "pdfs_gone": 13,
   "pdfs_with_details": 139,
   "pdfs_with_thumbs": 139,
-  "last_run_pages": 0,
-  "fetched": 0,
+  "last_run_pages": 5,
+  "fetched": 5,
   "reused": 1,
   "new": 0,
   "not_modified": 0,
@@ -27,7 +27,7 @@
   "discovered": 0,
   "details": 0,
   "heads": 0,
-  "requests": 2,
+  "requests": 7,
   "pruned_pages": 0,
   "queue_remaining": 0,
   "est_days_to_full": 0.0
@@ -123,7 +123,7 @@
    "lang": "en",
    "date": "2026-11-13",
    "first_seen": "2026-11-14T14:25:59Z",
-   "last_seen": "2026-11-28T16:23:16Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/91dbe822e132d341.webp",
    "tags": [
     "news"
@@ -163,7 +163,7 @@
    "lang": "es",
    "date": "2026-11-13",
    "first_seen": "2026-11-14T14:27:46Z",
-   "last_seen": "2026-11-28T16:25:03Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/113d60d960dc4544.webp",
    "tags": [
     "postcard"
@@ -205,7 +205,7 @@
    "lang": "es",
    "date": "2026-11-13",
    "first_seen": "2026-11-14T14:27:46Z",
-   "last_seen": "2026-11-28T16:25:03Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/3fdb9ecb72196f97.webp",
    "tags": [
     "postcard"
@@ -247,7 +247,7 @@
    "lang": "es",
    "date": "2026-11-13",
    "first_seen": "2026-11-14T14:27:46Z",
-   "last_seen": "2026-11-28T16:25:03Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/68840e492c4dcfe9.webp",
    "tags": [
     "postcard"
@@ -6177,7 +6177,7 @@
   "known_pages": 3465,
   "crawled_pages": 3465,
   "pdfs": 139,
-  "last_run_pages": 0
+  "last_run_pages": 5
  },
  "hub_problems": []
 }

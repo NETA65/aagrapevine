@@ -1,7 +1,7 @@
 {
  "source": "youtube",
- "updated": "2026-12-05T13:41:30Z",
- "attempted": "2026-12-05T13:41:30Z",
+ "updated": "2026-12-05T16:28:45Z",
+ "attempted": "2026-12-05T16:28:45Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -31,7 +31,7 @@
   "shorts": 18,
   "approx_dates": 1,
   "playlists": 32,
-  "seconds": 41.4,
+  "seconds": 41.6,
   "warnings": [
    "details stopped: YouTube answered with a bot check (“confirm you’re not a bot”) — nothing is wrong on our side; videos keep their last known details"
   ]
@@ -64,7 +64,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 101,
+    "views": 105,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -162,7 +162,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 228,
+    "views": 226,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -226,7 +226,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 106,
+    "views": 104,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -389,7 +389,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 326,
+    "views": 327,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -790,7 +790,7 @@
    "lang": "en",
    "date": "2026-10-09T04:48:48Z",
    "first_seen": "2026-10-09T14:26:43Z",
-   "last_seen": "2026-11-28T16:17:24Z",
+   "last_seen": "2026-12-05T16:28:45Z",
    "image": "https://i.ytimg.com/vi/CyjwTw116Ec/hqdefault.jpg",
    "tags": [
     "season-2",
@@ -887,7 +887,7 @@
    "lang": "en",
    "date": "2026-10-02T04:37:45Z",
    "first_seen": "2026-10-02T12:38:01Z",
-   "last_seen": "2026-11-28T16:17:24Z",
+   "last_seen": "2026-12-05T16:28:45Z",
    "image": "https://i.ytimg.com/vi/3IlmqK3taOo/hqdefault.jpg",
    "tags": [
     "season-2",
@@ -16420,7 +16420,7 @@
      "CTM"
     ],
     "is_short": false,
-    "views": 14838,
+    "views": 14839,
     "is_live_recording": false,
     "date_approx": false
    }

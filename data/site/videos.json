@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:41:30Z",
+ "updated": "2026-12-05T16:28:45Z",
  "fixture": false,
  "playlists": [
   {
@@ -546,7 +546,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 101,
+    "views": 105,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -683,7 +683,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 228,
+    "views": 226,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -773,7 +773,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 106,
+    "views": 104,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1001,7 +1001,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 326,
+    "views": 327,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -23831,7 +23831,7 @@
      "CTM"
     ],
     "is_short": false,
-    "views": 14838,
+    "views": 14839,
     "is_live_recording": false,
     "date_approx": false
    },

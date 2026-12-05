@@ -1,7 +1,7 @@
 {
  "source": "weekly_open",
- "updated": "2026-12-05T13:22:49Z",
- "attempted": "2026-12-05T13:22:49Z",
+ "updated": "2026-12-05T16:31:58Z",
+ "attempted": "2026-12-05T16:31:58Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -29,7 +29,7 @@
    "lang": "es",
    "date": null,
    "first_seen": "2026-09-24T15:46:38Z",
-   "last_seen": "2026-11-28T16:19:35Z",
+   "last_seen": "2026-12-05T16:31:58Z",
    "image": null,
    "tags": [],
    "category": null,

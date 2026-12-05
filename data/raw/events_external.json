@@ -1,7 +1,7 @@
 {
  "source": "events_external",
- "updated": "2026-12-05T13:46:50Z",
- "attempted": "2026-12-05T13:46:50Z",
+ "updated": "2026-12-05T16:35:28Z",
+ "attempted": "2026-12-05T16:35:28Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -15,7 +15,7 @@
   "upcoming_urls": 18,
   "kept_from_cache": 0,
   "fetched": 0,
-  "refreshed": 0,
+  "refreshed": 3,
   "failed": 0,
   "pending": 0,
   "missing": 0,
@@ -24,7 +24,7 @@
   "online_es": 1,
   "items": 4,
   "new": 0,
-  "requests": 38
+  "requests": 49
  },
  "items": [
   {
@@ -183,7 +183,7 @@
  "first_harvest": "2026-09-23T16:43:55Z",
  "cache": {
   "https://www.aagrapevine.org/get-involved/events/2026-12-04/14th-chiang-mai-roundup-2026": {
-   "at": "2026-11-21T15:33:57Z",
+   "at": "2026-12-05T16:35:13Z",
    "ev": {
     "title": "14th Chiang Mai Roundup 2026",
     "date_text": "December 4, 2026 - December 6, 2026",
@@ -192,18 +192,18 @@
     "all_day": true,
     "location_raw": "Chiang Mai, Thailand",
     "website": "https://www.aathailand.org",
-    "lang": "en",
     "location": "Chiang Mai, Thailand",
     "city": "Chiang Mai",
     "country": "Thailand",
     "online": false,
-    "texas": false
+    "texas": false,
+    "lang": "en"
    },
    "http": 200,
    "fails": 0
   },
   "https://www.aagrapevine.org/get-involved/events/2027-03-19/southern-maryland-roundup": {
-   "at": "2026-11-21T15:34:02Z",
+   "at": "2026-12-05T16:35:13Z",
    "ev": {
     "title": "Southern Maryland Roundup",
     "date_text": "March 19, 2027 - March 21, 2027",
@@ -212,19 +212,19 @@
     "all_day": true,
     "location_raw": "Annapolis, Maryland",
     "website": "https://www.southernmarylandroundup.org/",
-    "lang": "en",
     "location": "Annapolis, Maryland",
     "city": "Annapolis",
     "state": "MD",
     "country": "USA",
     "online": false,
-    "texas": false
+    "texas": false,
+    "lang": "en"
    },
    "http": 200,
    "fails": 0
   },
   "https://www.aalavina.org/get-involved/events/2027-06-11/14a-convencion-nacional-11-12-y-13-de-junio-de-2027-ciudad-de-mexico": {
-   "at": "2026-11-21T15:34:08Z",
+   "at": "2026-12-05T16:35:13Z",
    "ev": {
     "title": "14.a Convención Nacional 11, 12 y 13 de junio de 2027 Ciudad de México «AA una luz de esperanza»",
     "date_text": "Junio 11, 2027 - Junio 13, 2027",
@@ -234,11 +234,11 @@
     "location_raw": "Estadio Ciudad de México",
     "website": "https://convencion.aamexico.mx/",
     "summary": "Teléfonos , , Lada sin costo: Ext. 128",
-    "lang": "es",
     "location": "Estadio Ciudad de México",
     "city": "Estadio Ciudad de México",
     "online": false,
-    "texas": false
+    "texas": false,
+    "lang": "es"
    },
    "http": 200,
    "fails": 0

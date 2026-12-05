@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-05T13:42:55Z",
- "attempted": "2026-12-05T13:42:55Z",
+ "updated": "2026-12-05T16:30:11Z",
+ "attempted": "2026-12-05T16:30:11Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
@@ -31,12 +31,13 @@
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 1,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 290,
+  "new": 1,
+  "total": 291,
   "per_account": {
-   "gv": 146,
+   "gv": 147,
    "lv": 144
   },
   "requests": 32,
@@ -44,6 +45,36 @@
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DgksQA2AKwB",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgksQA2AKwB/",
+   "title": "AA Grapevine on Instagram",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-05T16:19:16Z",
+   "first_seen": "2026-12-05T16:30:11Z",
+   "last_seen": "2026-12-05T16:30:11Z",
+   "image": "/assets/cache/ig/DgksQA2AKwB.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgksQA2AKwB",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgksQA2AKwB.webp",
+    "embed_url": "https://www.instagram.com/p/DgksQA2AKwB/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgksQA2AKwB/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DgkSFvZjTiG",
    "source": "instagram",
@@ -8783,9 +8814,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17149,
-   "posts": 4087,
+   "posts": 4088,
    "owner_id": "48108439509",
-   "checked": "2026-12-05T13:41:32Z",
+   "checked": "2026-12-05T16:28:46Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-04T20:46:06Z"
   },
@@ -8797,7 +8828,7 @@
    "followers": 2439,
    "posts": 3115,
    "owner_id": "48275839129",
-   "checked": "2026-12-05T13:41:35Z",
+   "checked": "2026-12-05T16:28:49Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-04T20:46:06Z"
   }
@@ -8810,7 +8841,7 @@
    "checked": "2026-12-05T13:19:53Z"
   },
   "DdjfEdcjfEc": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DdloZc4l7Ic": {
    "checked": "2026-12-05T13:19:53Z"
@@ -8819,19 +8850,19 @@
    "checked": "2026-12-05T13:19:53Z"
   },
   "DdmVCAoF2V4": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DdoNMTdFyaU": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DdrCh86F-sD": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DdrKBZ_l5JQ": {
    "checked": "2026-12-02T10:46:07Z"
   },
   "DdtWyC6Fyfe": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "Ddtu0JsFzEt": {
    "checked": "2026-12-02T16:04:01Z"
@@ -8978,10 +9009,10 @@
    "checked": "2026-12-05T13:19:53Z"
   },
   "DeWjgBJjADC": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DeW7iGUjEov": {
-   "checked": "2026-12-02T04:41:12Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DeW7iK0jAxB": {
    "checked": "2026-12-05T13:41:35Z"
@@ -8993,7 +9024,7 @@
    "checked": "2026-12-05T13:41:35Z"
   },
   "DeZPKFUgWFJ": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DebtFyZDdWT": {
    "checked": "2026-12-02T16:04:01Z"
@@ -9194,25 +9225,25 @@
    "checked": "2026-12-05T13:41:35Z"
   },
   "DfHUeVNg1x4": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfHemxMF5Zg": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfHemvRl5Jn": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfHxaWCgr1P": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfI20rGOTpu": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfI2-iJu3-8": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfKDZlSl-zh": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfKDZm5F0bN": {
    "checked": "2026-12-02T16:04:01Z"
@@ -9221,34 +9252,34 @@
    "checked": "2026-12-02T16:04:01Z"
   },
   "DfMvD6FDQC3": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfMvD75jbvc": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfNHKc_PgfC": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfNHHEYS6uV": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfPPvDnAWJ7": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfPT2yVFzW9": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfPT2wZlz1i": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfQAjyIvqBJ": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfQaE78AU9w": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfR4pn8lwha": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DfR4ptKl7A6": {
    "checked": "2026-12-03T09:12:54Z"
@@ -9569,19 +9600,19 @@
    "checked": "2026-12-05T13:41:35Z"
   },
   "DgQ0AWrA8QC": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DgSQhhvjamF": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DgSQhkQDSc_": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DgSojsBDTTI": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DgSojuCjfyC": {
-   "checked": "2026-12-02T10:46:07Z"
+   "checked": "2026-12-05T16:28:49Z"
   },
   "DgU1UagDdFS": {
    "checked": "2026-12-02T16:04:01Z"

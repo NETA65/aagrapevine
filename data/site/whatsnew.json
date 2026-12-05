@@ -1,7 +1,51 @@
 {
- "updated": "2026-12-05T13:47:13Z",
+ "updated": "2026-12-05T16:36:17Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DgksQA2AKwB",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgksQA2AKwB/",
+   "title": "AA Grapevine on Instagram",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-05T16:19:16Z",
+   "first_seen": "2026-12-05T16:30:11Z",
+   "image": "/assets/cache/ig/DgksQA2AKwB.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgksQA2AKwB",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgksQA2AKwB.webp",
+    "embed_url": "https://www.instagram.com/p/DgksQA2AKwB/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgksQA2AKwB/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "AA Grapevine on Instagram",
+     "es": "AA Grapevine en Instagram"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-05T16:19:16Z"
+  },
   {
    "id": "ig:DgkSFvZjTiG",
    "source": "instagram",
@@ -490,7 +534,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 101,
+    "views": 105,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3072,7 +3116,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 228,
+    "views": 226,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -4013,7 +4057,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 106,
+    "views": 104,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -4398,7 +4442,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-21T16:00:16Z"
   },
   {
@@ -4442,7 +4486,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-21T16:00:15Z"
   },
   {
@@ -7338,84 +7382,6 @@
     "author_location": {
      "en": "Worthing",
      "es": "Worthing"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:finding-my-voice",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/finding-my-voice",
-   "title": "Finding My Voice",
-   "summary": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/GettyImages-524396819.jpg?itok=8It3iioK",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Our Personal Stories",
-    "author": "Tom W.",
-    "author_location": "Columbus, Ohio",
-    "subtitle": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
-    "teaser": "I drank alcoholically for 25 years while I worked in advertising. I very nearly committed suicide at the end of those 25 years.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Columbus",
-     "county": null,
-     "counties": [],
-     "state": "OH",
-     "country": "US",
-     "label_en": "Columbus, Ohio",
-     "label_es": "Columbus, Ohio"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "Finding My Voice",
-     "es": "Encontrar mi voz"
-    },
-    "summary": {
-     "en": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
-     "es": "Un veterano que ya no puede hablar explora nuevas formas de compartir, y uno de ellos está leyendo ahora mismo"
-    },
-    "section": {
-     "en": "Our Personal Stories",
-     "es": "Nuestras historias personales"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Columbus, Ohio",
-     "es": "Columbus, Ohio"
     }
    },
    "machine": [
