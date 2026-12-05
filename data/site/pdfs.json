@@ -1,7 +1,128 @@
 {
- "updated": "2026-12-04T16:14:33Z",
+ "updated": "2026-12-05T13:27:38Z",
  "fixture": false,
  "items": [
+  {
+   "id": "pdf:2bcbb5abb933",
+   "source": "crawl",
+   "kind": "pdf",
+   "url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+   "title": "Announces A Price Increase",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-05T13:25:37Z",
+   "image": "/assets/cache/pdf/2bcbb5abb933402a.webp",
+   "tags": [],
+   "category": "news",
+   "status": "ok",
+   "extra": {
+    "host": "www.aagrapevine.org",
+    "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+    "filename": "2027-Price-Increase-Release_anncmt.pdf",
+    "size_bytes": 101591,
+    "pages": 3,
+    "thumb": "/assets/cache/pdf/2bcbb5abb933402a.webp",
+    "referrers": [
+     {
+      "url": "https://www.aagrapevine.org/important-updates",
+      "title": "Important Updates"
+     }
+    ],
+    "upload_month": "2026-12",
+    "link_texts": [
+     "Announces A Price Increase"
+    ],
+    "event_date": null,
+    "doc_lang": "en",
+    "multilingual": true,
+    "section": "IMPORTANT UPDATES",
+    "external": false,
+    "orphan": false,
+    "versions": [
+     {
+      "lang": "en",
+      "id": "pdf:2bcbb5abb933",
+      "url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+      "title": "Announces A Price Increase",
+      "title_lang": "en",
+      "i18n_title": {
+       "en": "Announces A Price Increase",
+       "es": "Anuncia un aumento de precios"
+      },
+      "machine": [
+       "es"
+      ],
+      "source": "gv",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05T13:25:37Z",
+      "category": "news",
+      "tags": [],
+      "is_new": true,
+      "host": "www.aagrapevine.org",
+      "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+      "filename": "2027-Price-Increase-Release_anncmt.pdf",
+      "size_bytes": 101591,
+      "pages": 3,
+      "thumb": "/assets/cache/pdf/2bcbb5abb933402a.webp",
+      "upload_month": "2026-12",
+      "referrers": [
+       {
+        "url": "https://www.aagrapevine.org/important-updates",
+        "title": "Important Updates"
+       }
+      ],
+      "orphan": false
+     },
+     {
+      "lang": "es",
+      "id": "pdf:7a6f7915ac54",
+      "url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+      "title": "AA Grapevine, Inc. Anuncia un incremento de precio",
+      "title_lang": "es",
+      "i18n_title": {
+       "en": "AA Grapevine, Inc. Announces Price Increase",
+       "es": "AA Grapevine, Inc. Anuncia un incremento de precio"
+      },
+      "machine": [
+       "en"
+      ],
+      "source": "lv",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05T13:26:47Z",
+      "category": "news",
+      "tags": [],
+      "is_new": true,
+      "host": "www.aalavina.org",
+      "file_url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+      "filename": "ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+      "size_bytes": 90783,
+      "pages": 3,
+      "thumb": "/assets/cache/pdf/7a6f7915ac54af9d.webp",
+      "upload_month": "2026-12",
+      "referrers": [
+       {
+        "url": "https://www.aalavina.org/actualizaciones-importantes",
+        "title": "Actualizaciones Importantes"
+       }
+      ],
+      "orphan": false
+     }
+    ]
+   },
+   "i18n": {
+    "title": {
+     "en": "Announces A Price Increase",
+     "es": "AA Grapevine, Inc. Anuncia un incremento de precio"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "is_new": true
+  },
   {
    "id": "pdf:91dbe822e132",
    "source": "crawl",

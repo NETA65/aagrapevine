@@ -1,7 +1,7 @@
 {
  "source": "events_external",
- "updated": "2026-12-04T16:11:16Z",
- "attempted": "2026-12-04T16:11:16Z",
+ "updated": "2026-12-05T13:25:00Z",
+ "attempted": "2026-12-05T13:25:00Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -19,12 +19,12 @@
   "failed": 0,
   "pending": 0,
   "missing": 0,
-  "cached": 19,
+  "cached": 18,
   "texas": 3,
   "online_es": 1,
   "items": 4,
   "new": 0,
-  "requests": 38
+  "requests": 44
  },
  "items": [
   {
@@ -182,26 +182,6 @@
  ],
  "first_harvest": "2026-09-23T16:43:55Z",
  "cache": {
-  "https://www.aagrapevine.org/get-involved/events/2026-11-27/36th-gratitude-roundup": {
-   "at": "2026-11-20T16:21:53Z",
-   "ev": {
-    "title": "36th Gratitude Roundup",
-    "date_text": "November 27, 2026 - November 29, 2026",
-    "start": "2026-11-27",
-    "end": "2026-11-29",
-    "all_day": true,
-    "location_raw": "Pascagoula, Mississippi",
-    "lang": "en",
-    "location": "Pascagoula, Mississippi",
-    "city": "Pascagoula",
-    "state": "MS",
-    "country": "USA",
-    "online": false,
-    "texas": false
-   },
-   "http": 200,
-   "fails": 0
-  },
   "https://www.aagrapevine.org/get-involved/events/2026-12-04/14th-chiang-mai-roundup-2026": {
    "at": "2026-11-21T15:33:57Z",
    "ev": {

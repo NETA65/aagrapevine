@@ -1,11 +1,11 @@
 {
  "source": "pdfs",
- "updated": "2026-12-04T16:14:33Z",
- "attempted": "2026-12-04T16:14:33Z",
+ "updated": "2026-12-05T13:27:38Z",
+ "attempted": "2026-12-05T13:27:38Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "held": 0
  },
@@ -14,25 +14,105 @@
   "crawled_pages": 3465,
   "never_crawled": 0,
   "never_crawled_events": 0,
-  "pdfs": 137,
+  "pdfs": 139,
   "pdfs_gone": 13,
-  "pdfs_with_details": 137,
-  "pdfs_with_thumbs": 137,
-  "last_run_pages": 29,
-  "fetched": 29,
-  "reused": 13,
-  "new": 0,
+  "pdfs_with_details": 139,
+  "pdfs_with_thumbs": 139,
+  "last_run_pages": 26,
+  "fetched": 26,
+  "reused": 14,
+  "new": 2,
   "not_modified": 0,
   "page_errors": 0,
   "discovered": 0,
-  "details": 0,
+  "details": 2,
   "heads": 0,
-  "requests": 31,
+  "requests": 30,
   "pruned_pages": 0,
   "queue_remaining": 0,
   "est_days_to_full": 0.0
  },
  "items": [
+  {
+   "id": "pdf:2bcbb5abb933",
+   "source": "crawl",
+   "kind": "pdf",
+   "url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+   "title": "Announces A Price Increase",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-05T13:25:37Z",
+   "last_seen": "2026-12-05T13:25:37Z",
+   "image": "/assets/cache/pdf/2bcbb5abb933402a.webp",
+   "tags": [],
+   "category": "news",
+   "status": "ok",
+   "extra": {
+    "host": "www.aagrapevine.org",
+    "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+    "filename": "2027-Price-Increase-Release_anncmt.pdf",
+    "size_bytes": 101591,
+    "pages": 3,
+    "thumb": "/assets/cache/pdf/2bcbb5abb933402a.webp",
+    "referrers": [
+     {
+      "url": "https://www.aagrapevine.org/important-updates",
+      "title": "Important Updates"
+     }
+    ],
+    "upload_month": "2026-12",
+    "link_texts": [
+     "Announces A Price Increase"
+    ],
+    "event_date": null,
+    "doc_lang": "en",
+    "multilingual": true,
+    "section": "IMPORTANT UPDATES",
+    "external": false,
+    "orphan": false
+   }
+  },
+  {
+   "id": "pdf:7a6f7915ac54",
+   "source": "crawl",
+   "kind": "pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+   "title": "AA Grapevine, Inc. Anuncia un incremento de precio",
+   "summary": "",
+   "lang": "es",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-05T13:26:47Z",
+   "last_seen": "2026-12-05T13:26:47Z",
+   "image": "/assets/cache/pdf/7a6f7915ac54af9d.webp",
+   "tags": [],
+   "category": "news",
+   "status": "ok",
+   "extra": {
+    "host": "www.aalavina.org",
+    "file_url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+    "filename": "ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+    "size_bytes": 90783,
+    "pages": 3,
+    "thumb": "/assets/cache/pdf/7a6f7915ac54af9d.webp",
+    "referrers": [
+     {
+      "url": "https://www.aalavina.org/actualizaciones-importantes",
+      "title": "Actualizaciones Importantes"
+     }
+    ],
+    "upload_month": "2026-12",
+    "link_texts": [
+     "AA Grapevine, Inc. Anuncia un incremento de precio"
+    ],
+    "event_date": null,
+    "doc_lang": "es",
+    "multilingual": true,
+    "section": "ACTUALIZACIONES IMPORTANTES",
+    "external": false,
+    "orphan": false
+   }
+  },
   {
    "id": "pdf:91dbe822e132",
    "source": "crawl",
@@ -282,7 +362,7 @@
    "lang": "es",
    "date": "2026-10-14",
    "first_seen": "2026-10-15T12:54:04Z",
-   "last_seen": "2026-11-27T17:40:56Z",
+   "last_seen": "2026-12-05T13:26:47Z",
    "image": "/assets/cache/pdf/34cb24c2889778ea.webp",
    "tags": [],
    "category": "news",
@@ -903,7 +983,7 @@
    "lang": "en",
    "date": "2026-08-21",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/88072b05c7ae4cc1.webp",
    "tags": [
     "order-form"
@@ -944,7 +1024,7 @@
    "lang": "en",
    "date": "2026-08-21",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/84ae8ef99f47d8a7.webp",
    "tags": [
     "order-form"
@@ -985,7 +1065,7 @@
    "lang": "es",
    "date": "2026-08-21",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/c7df47b41d9f194c.webp",
    "tags": [
     "order-form"
@@ -1026,7 +1106,7 @@
    "lang": "es",
    "date": "2026-08-21",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/0c63e49cdbc729d3.webp",
    "tags": [
     "order-form"
@@ -1067,7 +1147,7 @@
    "lang": "en",
    "date": "2026-08-21",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/06fd84448557aa9a.webp",
    "tags": [
     "order-form"
@@ -1108,7 +1188,7 @@
    "lang": "es",
    "date": "2026-08-21",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/9f66a1263a2a43f4.webp",
    "tags": [
     "order-form"
@@ -1149,7 +1229,7 @@
    "lang": "es",
    "date": "2026-08-21",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/4471bb184aff6f77.webp",
    "tags": [
     "order-form"
@@ -1222,7 +1302,7 @@
    "lang": "en",
    "date": "2026-03-31",
    "first_seen": "2026-09-23T16:35:10Z",
-   "last_seen": "2026-11-27T17:40:56Z",
+   "last_seen": "2026-12-05T13:26:47Z",
    "image": "/assets/cache/pdf/783531d417d6ddc5.webp",
    "tags": [],
    "category": "news",
@@ -1259,7 +1339,7 @@
    "lang": "en",
    "date": "2026-03-31",
    "first_seen": "2026-09-23T16:32:30Z",
-   "last_seen": "2026-11-27T17:39:17Z",
+   "last_seen": "2026-12-05T13:25:37Z",
    "image": "/assets/cache/pdf/66ca3ec18987b396.webp",
    "tags": [],
    "category": "news",
@@ -1296,7 +1376,7 @@
    "lang": "en",
    "date": "2026-03-31",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/07004da3dd1298c0.webp",
    "tags": [
     "workbook"
@@ -1337,7 +1417,7 @@
    "lang": "en",
    "date": "2026-02-27",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/1a2d0bbff1d2dc48.webp",
    "tags": [
     "postcard"
@@ -1378,7 +1458,7 @@
    "lang": "es",
    "date": "2026-02-27",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/36f8cbc11009653c.webp",
    "tags": [
     "postcard"
@@ -1419,7 +1499,7 @@
    "lang": "en",
    "date": "2026-02-27",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/52ad1c5c67364cb8.webp",
    "tags": [
     "postcard"
@@ -1460,7 +1540,7 @@
    "lang": "en",
    "date": "2026-02-18",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/dc071bae68b2b5dd.webp",
    "tags": [
     "guidelines"
@@ -1501,7 +1581,7 @@
    "lang": "en",
    "date": "2026-02-18",
    "first_seen": "2026-09-23T16:33:01Z",
-   "last_seen": "2026-11-27T17:40:20Z",
+   "last_seen": "2026-12-05T13:26:22Z",
    "image": "/assets/cache/pdf/37b867242f163ec5.webp",
    "tags": [],
    "category": "guidelines",
@@ -1542,7 +1622,7 @@
    "lang": "en",
    "date": "2026-02-02",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:39:02Z",
+   "last_seen": "2026-12-05T13:25:26Z",
    "image": "/assets/cache/pdf/43a3c9f07b2123be.webp",
    "tags": [
     "catalog"
@@ -1589,7 +1669,7 @@
    "lang": "es",
    "date": "2026-02-02",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:46Z",
+   "last_seen": "2026-12-05T13:26:42Z",
    "image": "/assets/cache/pdf/deec20bb607cdcaf.webp",
    "tags": [
     "catalog"
@@ -1636,7 +1716,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/b99b60bb25069613.webp",
    "tags": [
     "postcard"
@@ -1677,7 +1757,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/98c45b8072b5ede0.webp",
    "tags": [
     "postcard"
@@ -1718,7 +1798,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/7756943c8098052a.webp",
    "tags": [
     "postcard"
@@ -1759,7 +1839,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/47ce67b100b6b5f8.webp",
    "tags": [
     "postcard"
@@ -1800,7 +1880,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/16ff103a8e560017.webp",
    "tags": [
     "postcard"
@@ -1841,7 +1921,7 @@
    "lang": "es",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/12db76ab9b4b8251.webp",
    "tags": [
     "postcard"
@@ -1882,7 +1962,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/87268e522aca4eab.webp",
    "tags": [
     "postcard"
@@ -1923,7 +2003,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/1a63c437e130b50d.webp",
    "tags": [
     "postcard"
@@ -1964,7 +2044,7 @@
    "lang": "es",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/629a8e1ad1b9c754.webp",
    "tags": [
     "postcard"
@@ -2005,7 +2085,7 @@
    "lang": "es",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/452a10c9aa242ac3.webp",
    "tags": [
     "postcard"
@@ -2046,7 +2126,7 @@
    "lang": "es",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/80459bad57a90a23.webp",
    "tags": [
     "postcard"
@@ -2087,7 +2167,7 @@
    "lang": "es",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/b9252fa7f9be49a7.webp",
    "tags": [
     "postcard"
@@ -2128,7 +2208,7 @@
    "lang": "es",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/c09c5d737ba0be65.webp",
    "tags": [
     "postcard"
@@ -2169,7 +2249,7 @@
    "lang": "es",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/6698f4ea422e98b3.webp",
    "tags": [
     "postcard"
@@ -2210,7 +2290,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/3577a6c0d35346d7.webp",
    "tags": [
     "postcard"
@@ -2251,7 +2331,7 @@
    "lang": "en",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/8b41cec5a51021d0.webp",
    "tags": [
     "postcard"
@@ -2292,7 +2372,7 @@
    "lang": "es",
    "date": "2026-01-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/6204f8818b748ca1.webp",
    "tags": [
     "postcard"
@@ -2333,7 +2413,7 @@
    "lang": "es",
    "date": "2026-01-07",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:41:30Z",
+   "last_seen": "2026-12-05T13:27:13Z",
    "image": "/assets/cache/pdf/deb7b50edbf6c7db.webp",
    "tags": [
     "guidelines"
@@ -2378,7 +2458,7 @@
    "lang": "es",
    "date": "2025-09-24",
    "first_seen": "2026-09-23T16:35:10Z",
-   "last_seen": "2026-11-27T17:40:56Z",
+   "last_seen": "2026-12-05T13:26:47Z",
    "image": "/assets/cache/pdf/ad5be4309243763e.webp",
    "tags": [],
    "category": "news",
@@ -2415,7 +2495,7 @@
    "lang": "en",
    "date": "2025-09-24",
    "first_seen": "2026-09-23T16:32:30Z",
-   "last_seen": "2026-11-27T17:39:17Z",
+   "last_seen": "2026-12-05T13:25:37Z",
    "image": "/assets/cache/pdf/f308af095e816425.webp",
    "tags": [],
    "category": "news",
@@ -2486,7 +2566,7 @@
    "lang": "es",
    "date": "2025-07-01",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/97e5716146777c2e.webp",
    "tags": [
     "service"
@@ -2527,7 +2607,7 @@
    "lang": "en",
    "date": "2025-03-25",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/15b1c7506bc8dce6.webp",
    "tags": [
     "service"
@@ -2568,7 +2648,7 @@
    "lang": "es",
    "date": "2025-03-25",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/663b07196b3c4bd8.webp",
    "tags": [
     "service"
@@ -2609,7 +2689,7 @@
    "lang": "en",
    "date": "2025-03-25",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/860bfed83754f64e.webp",
    "tags": [
     "service"
@@ -2650,7 +2730,7 @@
    "lang": "es",
    "date": "2025-03-25",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/12b4c45b814370c3.webp",
    "tags": [
     "service"
@@ -2691,7 +2771,7 @@
    "lang": "es",
    "date": "2025-01-03",
    "first_seen": "2026-09-23T16:35:33Z",
-   "last_seen": "2026-11-27T17:41:18Z",
+   "last_seen": "2026-12-05T13:27:08Z",
    "image": "/assets/cache/pdf/ef200fc9a6933af3.webp",
    "tags": [],
    "category": "service",
@@ -2767,7 +2847,7 @@
    "lang": "en",
    "date": "2024-12-04",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/b71a6351d37761a9.webp",
    "tags": [
     "literature"
@@ -2808,7 +2888,7 @@
    "lang": "es",
    "date": "2024-10-10",
    "first_seen": "2026-09-23T16:35:16Z",
-   "last_seen": "2026-11-27T17:41:01Z",
+   "last_seen": "2026-12-05T13:26:58Z",
    "image": "/assets/cache/pdf/80b857c93aa4d9e6.webp",
    "tags": [],
    "category": "news",
@@ -2882,7 +2962,7 @@
    "lang": "en",
    "date": "2024-08-08",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/3fef49e6cff7a752.webp",
    "tags": [
     "service"
@@ -2960,7 +3040,7 @@
    "lang": "en",
    "date": "2024-05-24",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/214314cd41d9a6b6.webp",
    "tags": [
     "order-form"
@@ -3001,7 +3081,7 @@
    "lang": "es",
    "date": "2024-05-24",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/90ad5e6b55e380ff.webp",
    "tags": [
     "order-form"
@@ -3042,7 +3122,7 @@
    "lang": "en",
    "date": "2024-05-24",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/84bb6e16ff0bd9f4.webp",
    "tags": [
     "order-form"
@@ -3083,7 +3163,7 @@
    "lang": "en",
    "date": "2024-05-24",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/1accaa943f341a91.webp",
    "tags": [
     "order-form"
@@ -3124,7 +3204,7 @@
    "lang": "en",
    "date": "2024-05-15",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/ed3575afc692fc24.webp",
    "tags": [
     "postcard"
@@ -3165,7 +3245,7 @@
    "lang": "en",
    "date": "2024-05-02",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/aadedeffd40e0a09.webp",
    "tags": [
     "postcard"
@@ -3206,7 +3286,7 @@
    "lang": "es",
    "date": "2024-05-02",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/c829fed91a19125b.webp",
    "tags": [
     "postcard"
@@ -3247,7 +3327,7 @@
    "lang": "en",
    "date": "2024-05-02",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/4e6c7d14474e90d9.webp",
    "tags": [
     "postcard"
@@ -3288,7 +3368,7 @@
    "lang": "en",
    "date": "2024-02-16",
    "first_seen": "2026-09-23T16:32:46Z",
-   "last_seen": "2026-11-27T17:39:34Z",
+   "last_seen": "2026-12-05T13:25:52Z",
    "image": "/assets/cache/pdf/513a3f70ac4443b3.webp",
    "tags": [],
    "category": "news",
@@ -3325,7 +3405,7 @@
    "lang": "en",
    "date": "2023-09-19",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/958990011a8f5319.webp",
    "tags": [
     "postcard"
@@ -3366,7 +3446,7 @@
    "lang": "es",
    "date": "2023-09-19",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/86fd6990d74af1fd.webp",
    "tags": [
     "postcard"
@@ -3407,7 +3487,7 @@
    "lang": "en",
    "date": "2023-09-14",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/6b1252c90bd4e838.webp",
    "tags": [
     "postcard"
@@ -3448,7 +3528,7 @@
    "lang": "es",
    "date": "2023-09-14",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/00c278e47d5dae77.webp",
    "tags": [
     "postcard"
@@ -3489,7 +3569,7 @@
    "lang": "es",
    "date": "2023-09-05",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/9372f4b133057e9a.webp",
    "tags": [
     "postcard"
@@ -3530,7 +3610,7 @@
    "lang": "es",
    "date": "2023-06-06",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/7a460ec6a9327fa4.webp",
    "tags": [
     "workbook"
@@ -3571,7 +3651,7 @@
    "lang": "en",
    "date": "2023-03-23",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/499d34a9edf44200.webp",
    "tags": [
     "postcard"
@@ -3650,7 +3730,7 @@
    "lang": "en",
    "date": "2023-02-17",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/9bccc7e53e894592.webp",
    "tags": [
     "guidelines"
@@ -3691,7 +3771,7 @@
    "lang": "en",
    "date": "2023-02-17",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/1c273b52faf9d65e.webp",
    "tags": [
     "guidelines"
@@ -3806,7 +3886,7 @@
    "lang": "es",
    "date": "2022-11-02",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/7103cfa7646a1b7f.webp",
    "tags": [
     "postcard"
@@ -3847,7 +3927,7 @@
    "lang": "en",
    "date": "2022-11-02",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/1a714a5eb3cd28bc.webp",
    "tags": [
     "postcard"
@@ -3888,7 +3968,7 @@
    "lang": "es",
    "date": "2022-11-02",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/975d663513555e7c.webp",
    "tags": [
     "postcard"
@@ -3929,7 +4009,7 @@
    "lang": "en",
    "date": "2022-11-02",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/371d7cd3445ff793.webp",
    "tags": [
     "postcard"
@@ -4009,7 +4089,7 @@
    "lang": "en",
    "date": "2022-09-12",
    "first_seen": "2026-09-23T16:32:24Z",
-   "last_seen": "2026-11-27T17:39:12Z",
+   "last_seen": "2026-12-05T13:25:32Z",
    "image": "/assets/cache/pdf/21b819b85a9ebac0.webp",
    "tags": [],
    "category": "news",
@@ -4046,7 +4126,7 @@
    "lang": "es",
    "date": "2022-08-29",
    "first_seen": "2026-09-23T16:32:24Z",
-   "last_seen": "2026-11-27T17:41:12Z",
+   "last_seen": "2026-12-05T13:27:03Z",
    "image": "/assets/cache/pdf/dc164744bb1fd3ec.webp",
    "tags": [],
    "category": "news",
@@ -4089,7 +4169,7 @@
    "lang": "en",
    "date": "2022-08-29",
    "first_seen": "2026-09-23T16:35:27Z",
-   "last_seen": "2026-11-27T17:41:12Z",
+   "last_seen": "2026-12-05T13:27:03Z",
    "image": "/assets/cache/pdf/068112ae483f537b.webp",
    "tags": [],
    "category": "news",
@@ -4128,7 +4208,7 @@
    "lang": "en",
    "date": "2022-08-29",
    "first_seen": "2026-09-23T16:32:24Z",
-   "last_seen": "2026-11-27T17:41:12Z",
+   "last_seen": "2026-12-05T13:27:03Z",
    "image": "/assets/cache/pdf/e988c419172afc49.webp",
    "tags": [],
    "category": "news",
@@ -4251,7 +4331,7 @@
    "lang": "en",
    "date": "2022-06-15",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/ab7ca00ffa486ebf.webp",
    "tags": [
     "literature"
@@ -4368,7 +4448,7 @@
    "lang": "en",
    "date": "2021-12-03",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/2eeff7852f12d30e.webp",
    "tags": [
     "postcard"
@@ -4409,7 +4489,7 @@
    "lang": "en",
    "date": "2021-12-03",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/cebb6e0c52899b61.webp",
    "tags": [
     "postcard"
@@ -4450,7 +4530,7 @@
    "lang": "es",
    "date": "2021-12-03",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/edab663272243e45.webp",
    "tags": [
     "postcard"
@@ -4566,7 +4646,7 @@
    "lang": "en",
    "date": "2021-08-04",
    "first_seen": "2026-09-23T16:32:40Z",
-   "last_seen": "2026-11-27T17:39:28Z",
+   "last_seen": "2026-12-05T13:25:47Z",
    "image": "/assets/cache/pdf/e6269ba5c7e98311.webp",
    "tags": [],
    "category": "news",
@@ -4610,7 +4690,7 @@
    "lang": "en",
    "date": "2021-08-04",
    "first_seen": "2026-09-23T16:32:40Z",
-   "last_seen": "2026-11-27T17:39:28Z",
+   "last_seen": "2026-12-05T13:25:47Z",
    "image": "/assets/cache/pdf/9a31506105fb5aae.webp",
    "tags": [],
    "category": "news",
@@ -4654,7 +4734,7 @@
    "lang": "en",
    "date": "2021-08-04",
    "first_seen": "2026-09-23T16:32:40Z",
-   "last_seen": "2026-11-27T17:39:28Z",
+   "last_seen": "2026-12-05T13:25:47Z",
    "image": "/assets/cache/pdf/bc77b83a78872b55.webp",
    "tags": [],
    "category": "news",
@@ -4830,7 +4910,7 @@
    "lang": "en",
    "date": "2021-05-24",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/017d9a73c5ea8409.webp",
    "tags": [
     "literature"
@@ -4871,7 +4951,7 @@
    "lang": "en",
    "date": "2021-05-24",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/ee332f3a2bdcec06.webp",
    "tags": [
     "literature"
@@ -5033,7 +5113,7 @@
    "lang": "es",
    "date": "2021-01-21",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/4ba168777b90fd13.webp",
    "tags": [],
    "category": "rlv",
@@ -5072,7 +5152,7 @@
    "lang": "en",
    "date": "2021-01-21",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/7ce9ca1221d8d320.webp",
    "tags": [],
    "category": "gvr",
@@ -5111,7 +5191,7 @@
    "lang": "es",
    "date": "2021-01-21",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/ac1914fe80d6cf42.webp",
    "tags": [],
    "category": "rlv",
@@ -5150,7 +5230,7 @@
    "lang": "en",
    "date": "2021-01-21",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/2f5e68ed2e67f5dd.webp",
    "tags": [],
    "category": "gvr",
@@ -5189,7 +5269,7 @@
    "lang": "es",
    "date": "2021-01-21",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/13eb77d3afffc849.webp",
    "tags": [],
    "category": "rlv",
@@ -5228,7 +5308,7 @@
    "lang": "es",
    "date": "2020-09-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/c94db17d31dc0a56.webp",
    "tags": [
     "postcard"
@@ -5269,7 +5349,7 @@
    "lang": "es",
    "date": "2020-09-08",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/9ecaa2e1cb4af858.webp",
    "tags": [
     "postcard"
@@ -5310,7 +5390,7 @@
    "lang": "es",
    "date": "2020-08-26",
    "first_seen": "2026-09-23T16:36:08Z",
-   "last_seen": "2026-11-27T17:41:50Z",
+   "last_seen": "2026-12-05T13:27:28Z",
    "image": "/assets/cache/pdf/22c088624056db20.webp",
    "tags": [],
    "category": "order-form",
@@ -5347,7 +5427,7 @@
    "lang": "es",
    "date": "2020-08-26",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/d961c93a40c5f271.webp",
    "tags": [],
    "category": "rlv",
@@ -5386,7 +5466,7 @@
    "lang": "es",
    "date": "2020-08-26",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/b4bd767eade4bc5e.webp",
    "tags": [
     "postcard"
@@ -5427,7 +5507,7 @@
    "lang": "es",
    "date": "2020-08-26",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/16e3868989b530cb.webp",
    "tags": [
     "guidelines"
@@ -5468,7 +5548,7 @@
    "lang": "es",
    "date": "2020-08-26",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/028c038c4067cd57.webp",
    "tags": [
     "guidelines"
@@ -5513,7 +5593,7 @@
    "lang": "es",
    "date": "2020-08-26",
    "first_seen": "2026-09-23T16:34:39Z",
-   "last_seen": "2026-11-27T17:40:40Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/4d7d701d03240dc8.webp",
    "tags": [
     "guidelines"
@@ -5554,7 +5634,7 @@
    "lang": "en",
    "date": "2020-08-24",
    "first_seen": "2026-09-23T16:33:01Z",
-   "last_seen": "2026-11-27T17:39:49Z",
+   "last_seen": "2026-12-05T13:26:02Z",
    "image": "/assets/cache/pdf/11cb4e58801d547f.webp",
    "tags": [],
    "category": "other",
@@ -5632,7 +5712,7 @@
    "lang": "en",
    "date": "2020-01-01",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/1f9a03e84f7a06fe.webp",
    "tags": [
     "guidelines"
@@ -5677,7 +5757,7 @@
    "lang": "en",
    "date": "2020-01-01",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/0a860da72f01ed5a.webp",
    "tags": [
     "guidelines"
@@ -5722,7 +5802,7 @@
    "lang": "en",
    "date": "2020-01-01",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/d7d42e5ceff06185.webp",
    "tags": [
     "postcard"
@@ -5763,7 +5843,7 @@
    "lang": "en",
    "date": "2020-01-01",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/eed64d52e6de7e37.webp",
    "tags": [
     "postcard"
@@ -5804,7 +5884,7 @@
    "lang": "en",
    "date": "2020-01-01",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/92f1ed7b303abd4a.webp",
    "tags": [
     "postcard"
@@ -5845,7 +5925,7 @@
    "lang": "en",
    "date": "2020-01-01",
    "first_seen": "2026-09-23T16:31:37Z",
-   "last_seen": "2026-11-27T17:42:16Z",
+   "last_seen": "2026-12-05T13:26:37Z",
    "image": "/assets/cache/pdf/ecd56494be6a1af5.webp",
    "tags": [],
    "category": "other",
@@ -5892,7 +5972,7 @@
    "lang": "en",
    "date": "2020-01-01",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/d8d096df517b9dfd.webp",
    "tags": [],
    "category": "gvr",
@@ -5931,7 +6011,7 @@
    "lang": "en",
    "date": "2020-01-01",
    "first_seen": "2026-09-23T16:31:53Z",
-   "last_seen": "2026-11-27T17:38:56Z",
+   "last_seen": "2026-12-05T13:25:21Z",
    "image": "/assets/cache/pdf/91f7799a1976ce4a.webp",
    "tags": [],
    "category": "gvr",
@@ -6096,8 +6176,8 @@
  "crawl": {
   "known_pages": 3465,
   "crawled_pages": 3465,
-  "pdfs": 137,
-  "last_run_pages": 29
+  "pdfs": 139,
+  "last_run_pages": 26
  },
  "hub_problems": []
 }

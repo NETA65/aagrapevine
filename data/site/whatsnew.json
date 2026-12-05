@@ -1,7 +1,200 @@
 {
- "updated": "2026-12-05T11:01:02Z",
+ "updated": "2026-12-05T13:27:41Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DgkSFvZjTiG",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgkSFvZjTiG/",
+   "title": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of…",
+   "summary": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of 'rightness' when I speak or hear the truth. Step Six helps me develop a sense of intuition that I can truly count on.\" \"I'm No Saint!\" Forth Myers, Florida, June 2009, Step By Step Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-05T12:30:17Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgkSFvZjTiG.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgkSFvZjTiG",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgkSFvZjTiG.webp",
+    "embed_url": "https://www.instagram.com/p/DgkSFvZjTiG/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgkSFvZjTiG/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of…",
+     "es": "\"Cuando empiezo a mirar donde la respuesta realmente está... dentro de mí... tengo una sensación de …"
+    },
+    "summary": {
+     "en": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of 'rightness' when I speak or hear the truth. Step Six helps me develop a sense of intuition that I can truly count on.\" \"I'm No Saint!\" Forth Myers, Florida, June 2009, Step By Step Daily Quote at www.aagrapevine.org",
+     "es": "\"Cuando empiezo a mirar donde la respuesta realmente está -- dentro de mí -- tengo un sentido de 'justicia' cuando hablo o escucho la verdad. Paso Seis me ayuda a desarrollar un sentido de intuición que realmente puedo contar\". \"¡No soy un santo!\" Myers, Florida, junio de 2009, paso a paso Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-05T12:30:17Z"
+  },
+  {
+   "id": "ig:DgkSFsGjZ1_",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgkSFsGjZ1_/",
+   "title": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo…",
+   "summary": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo que me regalan en su historial y trato de regalar el mío de la mejor manera para que también le pueda servir a alguien mi experiencia vivida.\" LV enero/febrero 2024, Una Visión Espiritual, Alejandro R., Red Oak, TX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-05T12:30:16Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgkSFsGjZ1_.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgkSFsGjZ1_",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgkSFsGjZ1_.webp",
+    "embed_url": "https://www.instagram.com/p/DgkSFsGjZ1_/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgkSFsGjZ1_/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "\"I always try to have an open and receptive mind forever to take me some …",
+     "es": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo…"
+    },
+    "summary": {
+     "en": "\"I always try to have an open and receptive mind to always carry me some of what they give me in their history and try to give away mine in the best way so that I can also serve someone my lived experience.\" LV January / February 2024, A Spiritual Vision, Alejandro R., Red Oak, TX Daily Quote in www.aalavina.org",
+     "es": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo que me regalan en su historial y trato de regalar el mío de la mejor manera para que también le pueda servir a alguien mi experiencia vivida.\" LV enero/febrero 2024, Una Visión Espiritual, Alejandro R., Red Oak, TX Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-05T12:30:16Z"
+  },
+  {
+   "id": "drive:1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/view",
+   "title": "2027-Price-Increase-Release anncmt",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-05",
+   "first_seen": "2026-12-05T13:18:17Z",
+   "image": "https://lh3.googleusercontent.com/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
+    "mime": "application/pdf",
+    "name": "2027-Price-Increase-Release_anncmt.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/view",
+    "preview_url": "https://drive.google.com/file/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1u0gGt3bHfhROQ01Xym-8Br8sgqB5gRCW=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "4:33 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "2027-Price-Increase-Release anncmt",
+     "es": "2027-Comunicado de aumento de precios anncmt"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-05T12:00:00Z"
+  },
+  {
+   "id": "ig:DgjPIwQGExV",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgjPIwQGExV/",
+   "title": "We’re at the Pacific Regional Forum.",
+   "summary": "We’re at the Pacific Regional Forum.",
+   "lang": "en",
+   "date": "2026-12-05T02:45:00Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgjPIwQGExV.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgjPIwQGExV",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "carousel",
+    "thumb": "/assets/cache/ig/DgjPIwQGExV.webp",
+    "embed_url": "https://www.instagram.com/p/DgjPIwQGExV/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgjPIwQGExV/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "We’re at the Pacific Regional Forum.",
+     "es": "Estamos en el Foro Regional del Pacífico."
+    },
+    "summary": {
+     "en": "We’re at the Pacific Regional Forum.",
+     "es": "Estamos en el Foro Regional del Pacífico."
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-05T02:45:00Z"
+  },
   {
    "id": "ig:DghtS2xDZhw",
    "source": "instagram",
@@ -211,6 +404,128 @@
    "wn_date": "2026-12-04T12:00:00Z"
   },
   {
+   "id": "pdf:2bcbb5abb933",
+   "source": "crawl",
+   "kind": "pdf",
+   "url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+   "title": "Announces A Price Increase",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-04",
+   "first_seen": "2026-12-05T13:25:37Z",
+   "image": "/assets/cache/pdf/2bcbb5abb933402a.webp",
+   "tags": [],
+   "category": "news",
+   "status": "ok",
+   "extra": {
+    "host": "www.aagrapevine.org",
+    "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+    "filename": "2027-Price-Increase-Release_anncmt.pdf",
+    "size_bytes": 101591,
+    "pages": 3,
+    "thumb": "/assets/cache/pdf/2bcbb5abb933402a.webp",
+    "referrers": [
+     {
+      "url": "https://www.aagrapevine.org/important-updates",
+      "title": "Important Updates"
+     }
+    ],
+    "upload_month": "2026-12",
+    "link_texts": [
+     "Announces A Price Increase"
+    ],
+    "event_date": null,
+    "doc_lang": "en",
+    "multilingual": true,
+    "section": "IMPORTANT UPDATES",
+    "external": false,
+    "orphan": false,
+    "versions": [
+     {
+      "lang": "en",
+      "id": "pdf:2bcbb5abb933",
+      "url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+      "title": "Announces A Price Increase",
+      "title_lang": "en",
+      "i18n_title": {
+       "en": "Announces A Price Increase",
+       "es": "Anuncia un aumento de precios"
+      },
+      "machine": [
+       "es"
+      ],
+      "source": "gv",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05T13:25:37Z",
+      "category": "news",
+      "tags": [],
+      "is_new": true,
+      "host": "www.aagrapevine.org",
+      "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
+      "filename": "2027-Price-Increase-Release_anncmt.pdf",
+      "size_bytes": 101591,
+      "pages": 3,
+      "thumb": "/assets/cache/pdf/2bcbb5abb933402a.webp",
+      "upload_month": "2026-12",
+      "referrers": [
+       {
+        "url": "https://www.aagrapevine.org/important-updates",
+        "title": "Important Updates"
+       }
+      ],
+      "orphan": false
+     },
+     {
+      "lang": "es",
+      "id": "pdf:7a6f7915ac54",
+      "url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+      "title": "AA Grapevine, Inc. Anuncia un incremento de precio",
+      "title_lang": "es",
+      "i18n_title": {
+       "en": "AA Grapevine, Inc. Announces Price Increase",
+       "es": "AA Grapevine, Inc. Anuncia un incremento de precio"
+      },
+      "machine": [
+       "en"
+      ],
+      "source": "lv",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-05T13:26:47Z",
+      "category": "news",
+      "tags": [],
+      "is_new": true,
+      "host": "www.aalavina.org",
+      "file_url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+      "filename": "ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
+      "size_bytes": 90783,
+      "pages": 3,
+      "thumb": "/assets/cache/pdf/7a6f7915ac54af9d.webp",
+      "upload_month": "2026-12",
+      "referrers": [
+       {
+        "url": "https://www.aalavina.org/actualizaciones-importantes",
+        "title": "Actualizaciones Importantes"
+       }
+      ],
+      "orphan": false
+     }
+    ]
+   },
+   "i18n": {
+    "title": {
+     "en": "Announces A Price Increase",
+     "es": "AA Grapevine, Inc. Anuncia un incremento de precio"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "is_new": true,
+   "wn_date": "2026-12-04T12:00:00Z"
+  },
+  {
    "id": "yt:1g8oHRas6GE",
    "source": "youtube",
    "kind": "video",
@@ -236,7 +551,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 36,
+    "views": 101,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -1171,7 +1486,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 99,
+    "views": 108,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1217,7 +1532,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 239,
+    "views": 259,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2818,7 +3133,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 222,
+    "views": 228,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3713,7 +4028,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 300,
+    "views": 304,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -4232,7 +4547,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-21T12:30:16Z"
   },
   {
@@ -4276,7 +4591,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-21T12:30:15Z"
   },
   {
@@ -5559,7 +5874,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 250,
+    "views": 262,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -5779,7 +6094,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 306,
+    "views": 307,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -5825,7 +6140,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 206,
+    "views": 207,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -7084,470 +7399,6 @@
     "author_location": {
      "en": "Worthing",
      "es": "Worthing"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:finding-my-voice",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/finding-my-voice",
-   "title": "Finding My Voice",
-   "summary": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/GettyImages-524396819.jpg?itok=8It3iioK",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Our Personal Stories",
-    "author": "Tom W.",
-    "author_location": "Columbus, Ohio",
-    "subtitle": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
-    "teaser": "I drank alcoholically for 25 years while I worked in advertising. I very nearly committed suicide at the end of those 25 years.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Columbus",
-     "county": null,
-     "counties": [],
-     "state": "OH",
-     "country": "US",
-     "label_en": "Columbus, Ohio",
-     "label_es": "Columbus, Ohio"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "Finding My Voice",
-     "es": "Encontrar mi voz"
-    },
-    "summary": {
-     "en": "A longtimer who can no longer talk explores new ways to share—and one of them you’re reading right now",
-     "es": "Un veterano que ya no puede hablar explora nuevas formas de compartir, y uno de ellos está leyendo ahora mismo"
-    },
-    "section": {
-     "en": "Our Personal Stories",
-     "es": "Nuestras historias personales"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Columbus, Ohio",
-     "es": "Columbus, Ohio"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:giving-back",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/giving-back",
-   "title": "Giving Back",
-   "summary": "A drunken night on the town turned him into a thief. When amends time came, he had to get creative",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/GettyImages-1450813275.jpg?itok=bxHnthg5",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Into Action",
-    "author": "C.L.",
-    "author_location": "Albany, Georgia",
-    "subtitle": "A drunken night on the town turned him into a thief. When amends time came, he had to get creative",
-    "teaser": "In the late 1980s, I was a student at the University of Georgia in Athens, a city known for its vibrant music scene at the time.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Albany",
-     "county": null,
-     "counties": [],
-     "state": "GA",
-     "country": "US",
-     "label_en": "Albany, Georgia",
-     "label_es": "Albany, Georgia"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "Giving Back",
-     "es": "Dando la vuelta"
-    },
-    "summary": {
-     "en": "A drunken night on the town turned him into a thief. When amends time came, he had to get creative",
-     "es": "Una noche de borrachos en la ciudad lo convirtió en un ladrón. Cuando llegó el tiempo de enmienda, tuvo que ser creativo"
-    },
-    "section": {
-     "en": "Into Action",
-     "es": "En acción"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Albany, Georgia",
-     "es": "Albany, Georgia"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:keeping-myself-check",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/keeping-myself-check",
-   "title": "Keeping myself in check",
-   "summary": "The concept of principles before personalities is a vital part of our AA program. For me, the principles of this program are arrived at over time.",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/bayone._abstract_illustration_of_a_confident_woman_with_a_sli_8fc0415c-3bc8-4d0f-b486-6d7c62fa6d45_0.jpg?itok=g6fBA1_d",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Tradition Twelve",
-    "author": "Eileen D.",
-    "author_location": "Ellsworth, Maine",
-    "subtitle": null,
-    "teaser": "The concept of principles before personalities is a vital part of our AA program. For me, the principles of this program are arrived at over time.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Ellsworth",
-     "county": null,
-     "counties": [],
-     "state": "ME",
-     "country": "US",
-     "label_en": "Ellsworth, Maine",
-     "label_es": "Ellsworth, Maine"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "Keeping myself in check",
-     "es": "Mantenerme en el cheque"
-    },
-    "summary": {
-     "en": "The concept of principles before personalities is a vital part of our AA program. For me, the principles of this program are arrived at over time.",
-     "es": "El concepto de principios ante las personalidades es una parte vital de nuestro programa AA. Para mí, los principios de este programa se llegan a lo largo del tiempo."
-    },
-    "section": {
-     "en": "Tradition Twelve",
-     "es": "Duodécima Tradición"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Ellsworth, Maine",
-     "es": "Ellsworth, Maine"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:letter-editor-december-2026",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/letter-editor-december-2026",
-   "title": "Letter from the Editor",
-   "summary": "Each December we love to feature remote community stories. It’s a perfect time of the year to remember our fellow alcoholics who have a difficult time reaching AA.",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "/assets/cache/articles/870c7bae5aa6922e.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "In Every Issue",
-    "author": null,
-    "author_location": null,
-    "subtitle": null,
-    "teaser": "Each December we love to feature remote community stories. It’s a perfect time of the year to remember our fellow alcoholics who have a difficult time reaching AA.",
-    "free": false,
-    "online_exclusive": false,
-    "department": true,
-    "geo": {
-     "scope": "unknown",
-     "city": null,
-     "county": null,
-     "counties": [],
-     "state": null,
-     "country": null,
-     "label_en": null,
-     "label_es": null
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "Letter from the Editor",
-     "es": "Carta del editor"
-    },
-    "summary": {
-     "en": "Each December we love to feature remote community stories. It’s a perfect time of the year to remember our fellow alcoholics who have a difficult time reaching AA.",
-     "es": "Cada diciembre nos encanta contar con historias comunitarias remotas. Es un momento perfecto del año para recordar a nuestros compañeros alcohólicos que tienen un tiempo difícil alcanzando AA."
-    },
-    "section": {
-     "en": "In Every Issue",
-     "es": "En cada edición"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:lifeline-cameroon",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/lifeline-cameroon",
-   "title": "Lifeline in Cameroon",
-   "summary": "Getting sober far away with no AA meetings was tough. Luckily for Lise, AA connected her with Loners Internationalists",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/GettyImages-484207088%20copy.jpg?itok=-sb3mFSE",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Featured Section",
-    "author": "Lise O.",
-    "author_location": "Raleigh, North Carolina",
-    "subtitle": "Getting sober far away with no AA meetings was tough. Luckily for Lise, AA connected her with Loners Internationalists",
-    "teaser": "In 1983, I was 27 years old and newly sober. I moved back to Cameroon in West Africa for the second time with my husband, armed with a Big Book, the “Twelve and Twelve” and Grapevine.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Raleigh",
-     "county": null,
-     "counties": [],
-     "state": "NC",
-     "country": "US",
-     "label_en": "Raleigh, North Carolina",
-     "label_es": "Raleigh, Carolina del Norte"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "Lifeline in Cameroon",
-     "es": "Línea de vida en Camerún"
-    },
-    "summary": {
-     "en": "Getting sober far away with no AA meetings was tough. Luckily for Lise, AA connected her with Loners Internationalists",
-     "es": "Llegar sobrio lejos sin reuniones de AA fue difícil. Por suerte para Lise, AA la conectó con Loners Internationalists"
-    },
-    "section": {
-     "en": "Featured Section",
-     "es": "Sección destacada"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Raleigh, North Carolina",
-     "es": "Raleigh, Carolina del Norte"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-14T12:00:00Z"
-  },
-  {
-   "id": "gv:2026-12:me-my-friend-god",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/me-my-friend-god",
-   "title": "Me, My Friend & God",
-   "summary": "Should he go to his high school reunion or not? The answer came with a prayer and a whisper",
-   "lang": "en",
-   "date": "2026-11-14",
-   "first_seen": "2026-11-14T14:21:46Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-11/bahia_a_group_of_adults_having_a_party_in_a_school_gymnasium_th_b8aab6fd-092b-42b9-a213-af8aa6aa350c.jpg?itok=IgfoxVFS",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": "Sober Holidays and Remote Communities",
-    "section": "Spiritual Awakenings",
-    "author": "Kevin C.",
-    "author_location": "Rochester, New York",
-    "subtitle": "Should he go to his high school reunion or not? The answer came with a prayer and a whisper",
-    "teaser": "I had an amazing spiritual experience yesterday. My 40th high school reunion was held last night. I’d had a tough time deciding whether I wanted to go or not.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Rochester",
-     "county": null,
-     "counties": [],
-     "state": "NY",
-     "country": "US",
-     "label_en": "Rochester, New York",
-     "label_es": "Rochester, Nueva York"
-    },
-    "pub_date": "2026-11-14"
-   },
-   "i18n": {
-    "title": {
-     "en": "Me, My Friend & God",
-     "es": "Yo, mi amigo y Dios"
-    },
-    "summary": {
-     "en": "Should he go to his high school reunion or not? The answer came with a prayer and a whisper",
-     "es": "¿Debería ir a su reunión de la secundaria o no? La respuesta vino con una oración y un susurro"
-    },
-    "section": {
-     "en": "Spiritual Awakenings",
-     "es": "Despertares espirituales"
-    },
-    "topic": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Rochester, New York",
-     "es": "Rochester, Nueva York"
     }
    },
    "machine": [

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:25:59Z",
+ "updated": "2026-12-05T13:21:14Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17146,
-   "posts": 4084,
+   "posts": 4087,
    "owner_id": "48108439509",
-   "checked": "2026-12-05T02:24:50Z",
+   "checked": "2026-12-05T13:19:50Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,142 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3113,
+   "posts": 3115,
    "owner_id": "48275839129",
-   "checked": "2026-12-05T02:24:53Z",
+   "checked": "2026-12-05T13:19:53Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DgkSFvZjTiG",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgkSFvZjTiG/",
+   "title": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of…",
+   "summary": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of 'rightness' when I speak or hear the truth. Step Six helps me develop a sense of intuition that I can truly count on.\" \"I'm No Saint!\" Forth Myers, Florida, June 2009, Step By Step Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-05T12:30:17Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgkSFvZjTiG.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgkSFvZjTiG",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgkSFvZjTiG.webp",
+    "embed_url": "https://www.instagram.com/p/DgkSFvZjTiG/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgkSFvZjTiG/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of…",
+     "es": "\"Cuando empiezo a mirar donde la respuesta realmente está... dentro de mí... tengo una sensación de …"
+    },
+    "summary": {
+     "en": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of 'rightness' when I speak or hear the truth. Step Six helps me develop a sense of intuition that I can truly count on.\" \"I'm No Saint!\" Forth Myers, Florida, June 2009, Step By Step Daily Quote at www.aagrapevine.org",
+     "es": "\"Cuando empiezo a mirar donde la respuesta realmente está -- dentro de mí -- tengo un sentido de 'justicia' cuando hablo o escucho la verdad. Paso Seis me ayuda a desarrollar un sentido de intuición que realmente puedo contar\". \"¡No soy un santo!\" Myers, Florida, junio de 2009, paso a paso Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DgkSFsGjZ1_",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgkSFsGjZ1_/",
+   "title": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo…",
+   "summary": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo que me regalan en su historial y trato de regalar el mío de la mejor manera para que también le pueda servir a alguien mi experiencia vivida.\" LV enero/febrero 2024, Una Visión Espiritual, Alejandro R., Red Oak, TX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-05T12:30:16Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgkSFsGjZ1_.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgkSFsGjZ1_",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgkSFsGjZ1_.webp",
+    "embed_url": "https://www.instagram.com/p/DgkSFsGjZ1_/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgkSFsGjZ1_/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "\"I always try to have an open and receptive mind forever to take me some …",
+     "es": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo…"
+    },
+    "summary": {
+     "en": "\"I always try to have an open and receptive mind to always carry me some of what they give me in their history and try to give away mine in the best way so that I can also serve someone my lived experience.\" LV January / February 2024, A Spiritual Vision, Alejandro R., Red Oak, TX Daily Quote in www.aalavina.org",
+     "es": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo que me regalan en su historial y trato de regalar el mío de la mejor manera para que también le pueda servir a alguien mi experiencia vivida.\" LV enero/febrero 2024, Una Visión Espiritual, Alejandro R., Red Oak, TX Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DgjPIwQGExV",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgjPIwQGExV/",
+   "title": "We’re at the Pacific Regional Forum.",
+   "summary": "We’re at the Pacific Regional Forum.",
+   "lang": "en",
+   "date": "2026-12-05T02:45:00Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgjPIwQGExV.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgjPIwQGExV",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "carousel",
+    "thumb": "/assets/cache/ig/DgjPIwQGExV.webp",
+    "embed_url": "https://www.instagram.com/p/DgjPIwQGExV/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgjPIwQGExV/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "We’re at the Pacific Regional Forum.",
+     "es": "Estamos en el Foro Regional del Pacífico."
+    },
+    "summary": {
+     "en": "We’re at the Pacific Regional Forum.",
+     "es": "Estamos en el Foro Regional del Pacífico."
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DghtSu6jaJR",
    "source": "instagram",
@@ -2608,7 +2737,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgAO9djDWfD",
@@ -2651,7 +2780,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Df9qKlWDW5Y",

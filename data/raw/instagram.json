@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-05T02:25:59Z",
- "attempted": "2026-12-05T02:25:59Z",
+ "updated": "2026-12-05T13:21:14Z",
+ "attempted": "2026-12-05T13:21:14Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 3,
   "removed": 0,
   "held": 0
  },
@@ -27,23 +27,114 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 25,
+   "checked": 30,
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 3,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 287,
+  "new": 3,
+  "total": 290,
   "per_account": {
-   "gv": 144,
-   "lv": 143
+   "gv": 146,
+   "lv": 144
   },
-  "requests": 27,
+  "requests": 32,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DgkSFvZjTiG",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgkSFvZjTiG/",
+   "title": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of…",
+   "summary": "\"When I begin to look where the answer really is -- inside of me -- I get a sense of 'rightness' when I speak or hear the truth. Step Six helps me develop a sense of intuition that I can truly count on.\" \"I'm No Saint!\" Forth Myers, Florida, June 2009, Step By Step Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-05T12:30:17Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "last_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgkSFvZjTiG.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgkSFvZjTiG",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgkSFvZjTiG.webp",
+    "embed_url": "https://www.instagram.com/p/DgkSFvZjTiG/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgkSFvZjTiG/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DgkSFsGjZ1_",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgkSFsGjZ1_/",
+   "title": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo…",
+   "summary": "\"Siempre trato de tener una mente abierta y receptiva para siempre llevarme algo de lo que me regalan en su historial y trato de regalar el mío de la mejor manera para que también le pueda servir a alguien mi experiencia vivida.\" LV enero/febrero 2024, Una Visión Espiritual, Alejandro R., Red Oak, TX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-05T12:30:16Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "last_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgkSFsGjZ1_.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgkSFsGjZ1_",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgkSFsGjZ1_.webp",
+    "embed_url": "https://www.instagram.com/p/DgkSFsGjZ1_/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgkSFsGjZ1_/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DgjPIwQGExV",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgjPIwQGExV/",
+   "title": "We’re at the Pacific Regional Forum.",
+   "summary": "We’re at the Pacific Regional Forum.",
+   "lang": "en",
+   "date": "2026-12-05T02:45:00Z",
+   "first_seen": "2026-12-05T13:21:14Z",
+   "last_seen": "2026-12-05T13:21:14Z",
+   "image": "/assets/cache/ig/DgjPIwQGExV.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgjPIwQGExV",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "carousel",
+    "thumb": "/assets/cache/ig/DgjPIwQGExV.webp",
+    "embed_url": "https://www.instagram.com/p/DgjPIwQGExV/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgjPIwQGExV/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DghtSu6jaJR",
    "source": "instagram",
@@ -8693,9 +8784,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17146,
-   "posts": 4084,
+   "posts": 4087,
    "owner_id": "48108439509",
-   "checked": "2026-12-05T02:24:50Z",
+   "checked": "2026-12-05T13:19:50Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-04T20:46:06Z"
   },
@@ -8705,28 +8796,28 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3113,
+   "posts": 3115,
    "owner_id": "48275839129",
-   "checked": "2026-12-05T02:24:53Z",
+   "checked": "2026-12-05T13:19:53Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-04T20:46:06Z"
   }
  },
  "removal": {
   "DdhkB_AOd9a": {
-   "checked": "2026-12-01T09:09:02Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DdjDmnFnGVU": {
-   "checked": "2026-12-01T09:09:02Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DdjfEdcjfEc": {
    "checked": "2026-12-02T04:41:12Z"
   },
   "DdloZc4l7Ic": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DdmAc51F06J": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DdmVCAoF2V4": {
    "checked": "2026-12-02T04:41:12Z"
@@ -8861,31 +8952,31 @@
    "checked": "2026-12-04T20:44:57Z"
   },
   "DeRZ6P6l4nY": {
-   "checked": "2026-12-01T09:09:02Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DeRZ6Xclylr": {
-   "checked": "2026-12-01T09:09:02Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DeSA8RBuGuH": {
-   "checked": "2026-12-01T09:09:02Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DeSBpfBpO-y": {
    "checked": "2026-12-05T02:24:53Z"
   },
   "DeSD1cqpBBA": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DeSpnvXJxm6": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DeT-tKZjMTi": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DeT-tLljDOq": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DeWjgDBjPU3": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DeWjgBJjADC": {
    "checked": "2026-12-02T04:41:12Z"
@@ -9062,7 +9153,7 @@
    "checked": "2026-12-05T02:24:53Z"
   },
   "De9HiSMgXPS": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "De9LbN9DR-M": {
    "checked": "2026-12-05T02:24:53Z"
@@ -9071,16 +9162,16 @@
    "checked": "2026-12-05T02:24:53Z"
   },
   "De_wOH8jVeC": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "De_wOGujUKO": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DfAITC9DS8g": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DfAITLDDS-J": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DfCVA_hjUtr": {
    "checked": "2026-12-02T04:41:12Z"
@@ -9398,43 +9489,43 @@
    "checked": "2026-12-05T02:24:53Z"
   },
   "DgAm_eEjaQy": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgAm_g1DTi5": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgBTTefG2Pu": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgCzwV1DcB3": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgCzwn7Df3N": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgDE63EjWEl": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgDE6_DjYcO": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgFN5hVu6oL": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgFOX_AgVdh": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgFYjKzDTnm": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgFYjK8jRLA": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgFwlMaDVCh": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgFwlSKDQ-6": {
-   "checked": "2026-12-01T09:22:51Z"
+   "checked": "2026-12-05T13:19:53Z"
   },
   "DgH6W7qAEqF": {
    "checked": "2026-12-02T04:41:12Z"
