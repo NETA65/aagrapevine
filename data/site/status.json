@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-05T16:36:17Z",
- "updated": "2026-12-05T16:36:17Z",
+ "generated": "2026-12-05T20:24:26Z",
+ "updated": "2026-12-05T20:24:26Z",
  "fixture": false,
  "sources": [
   {
@@ -8,8 +8,8 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-05T16:28:00Z",
-   "attempted": "2026-12-05T16:28:00Z",
+   "updated": "2026-12-05T20:22:52Z",
+   "attempted": "2026-12-05T20:22:52Z",
    "count": 1233,
    "new_7d": 12,
    "error": null,
@@ -135,8 +135,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-05T16:28:00Z",
-   "attempted": "2026-12-05T16:28:00Z",
+   "updated": "2026-12-05T20:22:52Z",
+   "attempted": "2026-12-05T20:22:52Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -159,8 +159,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-05T16:28:00Z",
-   "attempted": "2026-12-05T16:28:00Z",
+   "updated": "2026-12-05T20:22:52Z",
+   "attempted": "2026-12-05T20:22:52Z",
    "count": 21,
    "new_7d": 0,
    "error": null,
@@ -214,8 +214,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-05T16:35:34Z",
-   "attempted": "2026-12-05T16:35:34Z",
+   "updated": "2026-12-05T20:24:09Z",
+   "attempted": "2026-12-05T20:24:09Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -370,8 +370,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-05T16:28:04Z",
-   "attempted": "2026-12-05T16:28:04Z",
+   "updated": "2026-12-05T20:22:55Z",
+   "attempted": "2026-12-05T20:22:55Z",
    "count": 320,
    "new_7d": 3,
    "error": null,
@@ -388,28 +388,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 272,
       "latest": "2026-11-30T05:15:00Z",
-      "updated": "2026-12-05T16:28:04Z"
+      "updated": "2026-12-05T20:22:55Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 44,
       "latest": "2026-12-04T05:15:00Z",
-      "updated": "2026-12-05T16:28:04Z"
+      "updated": "2026-12-05T20:22:55Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 4,
       "latest": "2026-11-30T05:15:00Z",
-      "updated": "2026-12-05T16:28:04Z"
+      "updated": "2026-12-05T20:22:55Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-05T13:19:07Z",
     "discovered_feeds": [],
-    "seconds": 3.2,
+    "seconds": 3.3,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -426,8 +426,8 @@
    "label": "Instagram posts",
    "label_es": "Publicaciones de Instagram",
    "ok": true,
-   "updated": "2026-12-05T16:30:11Z",
-   "attempted": "2026-12-05T16:30:11Z",
+   "updated": "2026-12-05T20:24:06Z",
+   "attempted": "2026-12-05T20:24:06Z",
    "count": 291,
    "new_7d": 31,
    "error": null,
@@ -449,25 +449,26 @@
     "fetched": 12,
     "manual": 0,
     "removal": {
-     "checked": 30,
-     "missing": [],
+     "checked": 25,
+     "missing": [
+      "DgksQA2AKwB"
+     ],
      "removed": []
     },
-    "thumbs_downloaded": 1,
     "pruned": 0,
     "thumbs_deleted": 0,
-    "new": 1,
+    "new": 0,
     "total": 291,
     "per_account": {
      "gv": 147,
      "lv": 144
     },
-    "requests": 32,
+    "requests": 27,
     "anonymous": true,
     "graph_api": false
    },
    "changes": {
-    "added": 1,
+    "added": 0,
     "removed": 0,
     "held": 0
    },
@@ -628,8 +629,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-05T16:35:39Z",
-   "attempted": "2026-12-05T16:35:39Z",
+   "updated": "2026-12-05T20:24:24Z",
+   "attempted": "2026-12-05T20:24:24Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -730,7 +731,7 @@
   "from_cache": 4413,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 0.3,
+  "seconds": 0.1,
   "model_seconds": 0.0,
   "texts_per_second": null,
   "glossary_entries": 269,
