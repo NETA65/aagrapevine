@@ -1,0 +1,611 @@
+/* =====================================================================
+   Area styles: HOME page (owned by the home page) — a stylesheet of its own since November 2026
+   (/assets/css/home.css, src/assets/css/home.css: linked by the home page only, so the other pages skip it).
+   Only what Tailwind utilities can't express nicely lives here. Colors come
+   from the theme tokens (var(--c-*)) so dark mode works; the meeting card in
+   the hero is always dark, so it uses fixed white-on-navy values.
+   The hero itself is the shared ui.pageHero (main.css → "PAGE HERO"): same art,
+   gradient and height as every other page. Only home-specific parts are here.
+   ===================================================================== */
+
+/* ---------- 1. Hero (shared ui.pageHero) — home additions ---------- */
+/* Our two monthly meetings are the hero's right column from 1024px (.home-meets: the committee
+   meeting's card, then the Grapevine Meeting's, 0.75rem apart). Below that they are the first
+   block under the hero (.home-under), so the hero keeps its standard height there.
+   With both cards the Home hero is taller than the 30rem (480px) every other page keeps — the
+   hero grows to fit its right column (round 30: the owner asked for both meetings in the hero).
+   Measured in Edge, November 2026 — the hero's height (in brackets the Grapevine Meeting card's)
+   at 1024 · 1280 · 1536 · 1920px wide:
+     a month without a guest speaker   EN 642 (131) · 592 (111) · 592 · 592
+                                       ES 664 (153) · 594 (113) · 594 · 594
+     until January 6, 2027 (its card also says "First meeting"; on /es/ the two pills take a
+     line of their own below 1536px)   EN 664 (153) · 594 (113) · 594 · 594
+                                       ES 664 (153) · 634 (153) · 614 (132) · 614
+     with a guest speaker on the committee meeting's card (most months of 2027; its topic keeps
+     to one line here)                 EN 662 · 639 · 639 · 639   ES 684 · 641 · 641 · 641
+   (Before: 499 at 1024px, 480 from 1280px; with a guest speaker 565 and 535.) The committee
+   meeting's card is 301px tall from 1280px (348 with a speaker), 331 at 1024 (351). */
+@media (width < 64rem) { #homeHero .gv-hero-aside { display: none; } }
+.home-meets { display: grid; gap: 0.75rem; }
+/* Phones: keep the hero within the phone height (24–28rem) in English and Spanish — both
+   CTAs on one row (no icons, a little less padding), and no eyebrow pill: on phones it only
+   repeats the site name the header shows right above it ("Grapevine / La Viña"). */
+@media (width < 40rem) {
+  #homeHero .gv-hero-eyebrow { display: none; }
+  .home-hero-actions > a { padding-inline: 1rem; }
+  .home-hero-actions > a > .icon { display: none; }
+}
+
+/* Compact "next committee meeting" card (index.njk → meetingCard): heading, date, time,
+   a live countdown and the actions. Two looks: --hero (dark glass, in the hero) and
+   --page (a light card, below the hero on tablets and phones). */
+.home-meet { display: grid; gap: 0.875rem; }
+.home-meet-eyebrow {
+  font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; line-height: 1.35;
+  letter-spacing: 0.16em; text-transform: uppercase;
+}
+.home-meet-date {
+  margin-top: 0.375rem;
+  font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; line-height: 1.2;
+  letter-spacing: -0.01em; text-wrap: balance;
+}
+.home-meet-time { margin-top: 0.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.9rem; line-height: 1.4; }
+.home-meet-rule { margin-top: 0.125rem; font-size: 0.85rem; line-height: 1.4; }
+.home-meet-count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.home-count { border-radius: 0.875rem; padding: 0.45rem 0.25rem 0.4rem; text-align: center; }
+.home-count-n { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.home-count-l { display: block; margin-top: 0.3rem; font-size: 0.62rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
+.home-meet-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.home-meet-actions > * { flex: 1 1 auto; }
+.home-meet-actions > .home-meet-join { flex-basis: 100%; }
+.home-meet-actions > .btn-sm { padding-inline: 0.75rem; }
+
+/* Compact "next Grapevine Meeting" card (index.njk → gvmCard, under the committee meeting's): the
+   eyebrow with its pills on the right ("Happening now", "First meeting", "En inglés" on /es/ — they
+   wrap under it in a narrow card), the date and time as ONE line of text (the date in the display
+   face, "· 7:00 – 8:00 PM CST" after it; the time moves under the date where it must, without its dot), then Join + Details (small
+   buttons, one row). No countdown tiles: it stays about 110px tall in the hero from 1280px (130–155
+   in the narrower 1024–1279px column, where the date and the time take two lines). Same two looks
+   as the committee card (--hero, --page, below). */
+.home-gvm { display: grid; gap: 0.5rem; }
+.home-gvm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; }
+.home-gvm-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
+.home-gvm-pill {
+  display: inline-flex; align-items: center; border-radius: 9999px; padding: 0.0625rem 0.5rem;
+  font-size: 0.72rem; font-weight: 700; line-height: 1.35;
+}
+.home-gvm-when { margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.45; overflow: hidden; }
+/* The " · " between the date and the time shows only while both sit on one line: each part starts with its
+   own dot, and the row is pulled 0.75rem (the dot's width) to the left inside the clipped paragraph, so the dot of whichever
+   part begins a line (the date always; the time when it wraps under the date) falls outside and is cut off —
+   never a line that starts with "·". The dot is drawn by CSS, with empty alt text for screen readers. The time
+   moves to the second line in one piece (an inline-block still wraps inside itself in a card narrower than it:
+   320px phones at 150 % text). */
+.home-gvm-row { display: flex; flex-wrap: wrap; align-items: baseline; margin-left: -0.75rem; }
+.home-gvm-row > *::before { content: "·"; content: "·" / ""; display: inline-block; width: 0.75rem; text-indent: 0; text-align: center; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 400; }
+.home-gvm-time { display: inline-block; }
+/* (round 38) …and when the time wraps inside itself (150 % text with relaxed spacing on a 320px phone; 130–150 % on
+   768–900px tablets), its next line starts at the paragraph's visible edge too — it started in the cut-off strip and
+   lost its first letter ("ST" for "CST", ":00 p. m."). Its first line, with its dot, is where it was; the dot keeps
+   its own place (text-indent: 0 above — the indent is inherited). */
+.home-gvm-time { padding-inline-start: 0.75rem; text-indent: -0.75rem; }
+.home-gvm-date { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+/* (round 38) when the date itself wraps (larger text on a phone: "Wednesday, January" / "6"), its second line starts
+   at the paragraph's visible edge — it started inside the cut-off strip too, and lost its first letter ("anuary 6",
+   "nero"). The first line, with its dot, is where it was. */
+.home-gvm-date { padding-inline-start: 0.75rem; text-indent: -0.75rem; }
+.home-gvm-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.home-gvm-actions > .btn-sm { padding-inline: 0.75rem; }
+
+/* Narrow cards (phones, and the 19rem hero column at 1024–1279px): no decorative arrow on
+   "Details" and a little less padding, so "Add to calendar" / "Agregar al calendario" and
+   "Details" stay on one row — and, in the Grapevine Meeting's card, "Join on Google Meet" /
+   "Entrar por Google Meet" (without its camera) and "Details" — so the hero grows no more than it must. */
+@media (width < 30rem), (64rem <= width < 80rem) {
+  :is(.home-meet-actions, .home-gvm-actions) > .btn-sm { padding-inline: 0.625rem; }
+  :is(.home-meet-more, .home-gvm-more, .home-gvm-join) > .icon { display: none; }
+}
+
+/* --hero: dark glass, so contrast holds over the bright string lights (both meeting cards: the
+   Grapevine Meeting's is the same glass, with less padding top and bottom). A two-line Spanish date
+   ("Miércoles, 16 de septiembre") still fits. */
+.home-meet--hero { padding: 1.125rem 1.25rem; }
+.home-gvm--hero { padding: 0.75rem 1.25rem; }
+:is(.home-meet--hero, .home-gvm--hero) {
+  border-radius: 1.5rem;
+  color: #fff;
+  background: linear-gradient(160deg, rgb(15 30 60 / 0.76), rgb(8 20 45 / 0.64));
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  text-shadow: none;
+}
+.home-meet--hero .home-meet-eyebrow, .home-meet--hero .home-meet-time, .home-gvm--hero :is(.home-meet-eyebrow, .home-gvm-time) { color: rgb(255 255 255 / 0.9); }
+.home-gvm--hero .home-gvm-pill { color: #fff; background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
+.home-meet--hero .home-count { background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+.home-meet--hero .home-count-l { color: rgb(255 255 255 / 0.85); }
+@media (width >= 80rem) {
+  .home-meet--hero { padding: 1.5rem; }
+  .home-gvm--hero { padding: 0.75rem 1.5rem; }
+  .home-meet--hero .home-meet-date { font-size: 1.625rem; }
+  .home-meet--hero .home-count-n { font-size: 1.75rem; }
+}
+
+/* --page: light card under the hero (tablets and phones) */
+:is(.home-meet--page, .home-gvm--page) .home-meet-eyebrow { color: var(--c-gv); }
+.home-meet--page .home-meet-date, .home-gvm--page .home-gvm-date { color: var(--c-ink); }
+.home-meet--page .home-meet-time, .home-meet--page .home-meet-rule, .home-gvm--page .home-gvm-time { color: var(--c-muted); }
+.home-meet--page .home-count { color: var(--c-gv); background: var(--c-gv-soft); }
+:is(.home-meet--page, .home-gvm--page) .home-live-pill { color: var(--c-vine); background: var(--c-vine-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-vine) 40%, transparent); }
+:is(.home-meet--page, .home-gvm--page) .home-live-pill::before { background: var(--c-vine); }
+.home-gvm--page .home-gvm-pill { color: var(--c-gv); background: var(--c-gv-soft); }
+@media (width >= 48rem) {
+  /* date + time on the left, countdown on the right, the actions underneath */
+  .home-meet--page { grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem); align-items: center; column-gap: 2rem; }
+  .home-meet--page .home-meet-actions { grid-column: 1 / -1; }
+  .home-meet--page .home-meet-actions > * { flex-grow: 0; }
+  .home-meet--page .home-meet-actions > .home-meet-join { flex-basis: auto; }
+  /* the Grapevine Meeting's: what and when on the left, its two buttons on the right */
+  .home-gvm--page { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2rem; }
+}
+/* (round 38) …but at 150 % text on tablets (768–1023px) each card is one column, as on a phone: the countdown or the
+   two buttons under the date. Beside the countdown (17–20rem: 408–480px there) and beside the buttons the date had
+   ~180px — "Wednes|day", "Decem|ber", "Miérc|oles" broke in two, and the Grapevine Meeting's date ran past the card's
+   edge and was cut off ("Miércoles, 6 de en"). */
+@media (48rem <= width < 64rem) {
+  :root:where(.gv-prefs)[data-text="150"] :is(.home-meet--page, .home-gvm--page) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.home-live-pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.72rem; font-weight: 700;
+  background: rgb(74 222 128 / 0.18);
+  color: #bbf7d0;
+  box-shadow: inset 0 0 0 1px rgb(74 222 128 / 0.45);
+}
+.home-live-pill::before {
+  content: ""; width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: #4ade80;
+  animation: home-pulse 1.6s ease-out infinite;
+}
+@keyframes home-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.55); }
+  70% { box-shadow: 0 0 0 0.55rem rgb(74 222 128 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0); }
+}
+
+/* ---------- 1b. Under the hero: the two meeting cards (below 1024px) ---------- */
+/* The cards under the hero share one inner edge: 16px on a phone, 16px × 20px from 640px (they were 20 and 24px
+   before the owner's "tighten spacing", November 2026), and stand 12px apart (.home-under). */
+.home-under-card { padding: 1rem; }
+@media (width >= 40rem) { .home-under-card { padding: 1rem 1.25rem; } }
+@media (width < 64rem) {
+  .home-under-meet + .home-under-gvm { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--c-line); }
+}
+/* ---------- 1d. "Where would you like to start?" (index.njk .home-choose): four big buttons ----------
+   One under the other on a phone, two in a row from 640px (the write button the wider one on its line: round 38b,
+   below), four in a row from 1280px. Each button is a whole
+   link (at least 4.5rem tall — far past the 44px touch size): its icon on a soft tile in its tone, its words
+   (the label, one line under it, and — on "I want to write my story" — the next story deadline), an arrow.
+   The arrow floats at the end of the label's first line (it is inside .home-choose-label), not in a column of its
+   own: only that line makes room for it and the words get the button's whole width, so the buttons are shorter (a
+   phone: 554px for the four instead of 689) — and where a larger-text rule hides the arrow, its room goes with it.
+   Four in a row (from 1280px) the buttons are the same height, the tallest one's. The third, "I want to write my
+   story", has the most words and the deadline line (~265px, ~300 in Spanish), so its column is 1.45 times as wide as
+   the others: at 1280px the four are 138px tall (160 in Spanish) instead of 206 (226), with little empty room left in
+   any (a button added, taken out or moved in index.njk's `choices`: change that 4-column line too, and the
+   two-in-a-row rules below, which find the write button by its deadline line and "I want to subscribe" as the one
+   after it). At 130–150% text the buttons stay one under the other at every width (the rule under the 4-column one). */
+.home-choose { padding: 1rem; }
+@media (width >= 40rem) { .home-choose { padding: 1rem 1.25rem; } }
+.home-choose-title { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; line-height: 1.25; color: var(--c-ink); }
+.home-choose-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.625rem; margin-top: 0.75rem; }
+/* (round 38b) Two in a row (640–1279px) is a row that wraps two to a line (flex, not two grid columns), so that each
+   line shares out its own width: on the line of "I want to write my story" — while its deadline line shows — that
+   button gets about 63 % and "I want to subscribe" 37 % (each starts at 34 %, which keeps two to a line, and the
+   line's other 32 % goes 10 : 1); the first line stays two halves. With two grid columns both lines were halves, and
+   "I want to subscribe" had 84–107px of nothing under its words at 640–800px (45px at 900–1279px) beside the taller
+   write button; now 3–45px at 640–800px (English and Spanish, 100 %; from 896px the rule below: 0–26px), and the
+   buttons are never taller (Home at 100 % is 19–62px shorter at 640 and 768px). A button is never narrower than its
+   longest word (a flex item's own minimum: at 115 % with relaxed spacing on 672–719px "suscribirme" stays whole there). With no deadline line (none open, or it has
+   passed: app.js hides it) both lines are halves again. (Measured in Chrome, 640–1279px, 100 % and 115 % text, both
+   spacings: 59 % : 41 % left up to 65px; 10 : 1 is the share that never made a line taller.) */
+@media (40rem <= width < 80rem) {
+  .home-choose-grid { display: flex; flex-wrap: wrap; }
+  .home-choose-grid > li { flex: 1 1 34%; }
+  .home-choose-grid > li:has(.home-choose-due:not([hidden])) { flex-grow: 10; }
+}
+/* (round 38b review) From 896px, at 100 % text with normal spacing, "I want to subscribe" (the button after the write
+   button) keeps 29 % of that line and does not grow; the write button takes the rest (about 70 %: its basis of 60 %
+   still keeps it off the first line). With 10 : 1 the write button's words still took one or two lines more there,
+   and "I want to subscribe" had 26–45px of nothing under its words (45px at 960–1112px in English, 968–1200 in
+   Spanish); now 0–26px, mostly 3–6, and the line is never taller — 3–20px shorter at a third of those widths (Chrome,
+   896–1279px every 4px, English and Spanish). Not at 115 % or with relaxed spacing, where a narrower subscribe
+   button made the line taller (its own words wrapped more): those keep 10 : 1; nor below 896px, where 29 % moved the
+   empty room to the write button and made the line taller. */
+@media (56rem <= width < 80rem) {
+  :root:not([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .home-choose-grid > li:has(.home-choose-due:not([hidden])) { flex: 1 1 60%; }
+  :root:not([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .home-choose-grid > li:has(.home-choose-due:not([hidden])) + li { flex: 0 1 29%; }
+}
+@media (width >= 80rem) { .home-choose-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr); } }
+/* (one column: a grid again — two in a row is a flex row) */
+:root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .home-choose-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* (round 38) At 115 % with relaxed spacing the words are wider than the columns where two and four in a row begin:
+   "representante" (Spanish) broke in two at 640–646px in two columns and at 1280–1386px in four. With both settings
+   the buttons are one under the other below 672px and two in a row below 1440px. The 100 % row is as it was, and so
+   are the other settings (the least room left beside a word there: 10px, Spanish at 115 % on a 1280px screen). */
+@media (40rem <= width < 42rem) { :root:where(.gv-prefs)[data-text="115"][data-spacing="relaxed"] .home-choose-grid { display: grid; grid-template-columns: minmax(0, 1fr); } }
+@media (80rem <= width < 90rem) { :root:where(.gv-prefs)[data-text="115"][data-spacing="relaxed"] .home-choose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.home-choose-btn {
+  display: flex; align-items: flex-start; gap: 0.75rem; height: 100%; min-height: 4.5rem; padding: 0.875rem;
+  border: 1px solid var(--c-line); border-radius: 1rem; background: var(--c-surface);
+  color: var(--c-ink); text-decoration: none; transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+}
+.home-choose-btn:hover { border-color: var(--tone); background: color-mix(in srgb, var(--tone-soft) 45%, var(--c-surface)); }
+.home-choose-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: 0.875rem; color: var(--tone); background: var(--tone-soft); }
+.home-choose-body { display: flex; flex: 1 1 0%; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.home-choose-label { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+.home-choose-text { font-size: 0.875rem; line-height: 1.4; color: var(--c-muted); }
+.home-choose-due { display: inline-flex; align-items: center; gap: 0.375rem; margin-top: 0.125rem; font-size: 0.8125rem; font-weight: 600; color: var(--c-ink); }
+.home-choose-go { float: right; display: flex; margin: 0.0625rem 0 0 0.375rem; color: var(--c-faint); transition: transform 0.15s, color 0.15s; }
+.home-choose-btn:hover .home-choose-go { transform: translateX(2px); color: var(--tone); }
+/* the tone's own colour for the icon is too light on its soft tile in high contrast: ink instead */
+:root[data-contrast="high"] .home-choose-icon { color: var(--c-ink); }
+/* Larger text on a phone: the words get the button's whole width — the icon tile and the arrow step aside (as the
+   page heroes' icons do: access.css), at 130–150% below 640px and at 115% below 400px; at 130–150% below 400px the
+   card and the buttons have 0.75rem sides. Beside them, at 150% on a 390px phone the words had 92px ("repres /
+   entant / e"; 182px since the arrow sits in the label, 266 with both aside), and on a 320px phone one letter a line
+   and a sideways scroll. At 100% text nothing changes from 360px (below it they step aside at any size: the rule
+   after these). */
+@media (width < 40rem) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) :is(.home-choose-icon, .home-choose-go) { display: none; }
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .home-choose-label { hyphens: auto; }
+}
+@media (width < 25rem) {
+  :root:where(.gv-prefs)[data-text="115"] :is(.home-choose-icon, .home-choose-go) { display: none; }
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) :is(.home-choose, .home-choose-btn) { padding-inline: 0.75rem; }
+}
+/* (round 38) and at any text size below 360px: on a 320px phone the words had 120px beside them, and
+   "Soy representante de grupo" broke inside its long word ("representant / e") even at 100 % */
+@media (width < 22.5rem) {
+  :is(.home-choose-icon, .home-choose-go) { display: none; }
+}
+
+/* ---------- 1e. Pinned on the Bulletin (index.njk .home-pins): only while a pinned post is on ----------
+   One quiet card between the four buttons and the daily quote: its eyebrow in the Bulletin's tone, then each
+   pinned post (two at most) as a row — its title, one line of it (two on a phone) and "Read", to the post. */
+.home-pins { padding: 1rem; }
+@media (width >= 40rem) { .home-pins { padding: 1rem 1.25rem; } }
+.home-pins-title {
+  display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-vine);
+}
+.home-pins-list { margin-top: 0.625rem; }
+.home-pin { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; row-gap: 0.375rem; }
+.home-pin + .home-pin { margin-top: 0.875rem; padding-top: 0.875rem; border-top: 1px solid var(--c-line); }
+.home-pin-body { flex: 1 1 18rem; min-width: 0; }
+.home-pin-title { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; line-height: 1.3; color: var(--c-ink); text-wrap: balance; }
+.home-pin-text {
+  margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.45; color: var(--c-muted);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+@media (width >= 48rem) { .home-pin-text { -webkit-line-clamp: 1; line-clamp: 1; } }
+:root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .home-pin-text { -webkit-line-clamp: 3; line-clamp: 3; }
+.home-pin-read { display: inline-flex; align-items: center; gap: 0.375rem; flex-shrink: 0; font-weight: 600; }
+:root[data-contrast="high"] .home-pins-title { color: var(--c-ink); }
+
+/* ---------- 1c. Daily quote: the last card of the page-overlap block (index.njk → .home-quote) ----------
+   The card's heading is an eyebrow in the Read tone (above the magazine names in the hierarchy).
+   Grapevine's and La Viña's quotes side by side from 1024px (a hairline between them), stacked with a
+   divider below that (on tablets two ~40-character columns of italic text read poorly). On phones
+   (< 640px, with JS) the second quote waits behind its button (.home-q-toggle; the card gets .is-open).
+   Each quote: the magazine's name (italic display, its tone) + its day, the quote with a tone bar on
+   its left (text + attribution + source), then the two links — right under the quote, so a short quote
+   next to a long one never leaves a blank band between its text and its links. Under the quotes, once
+   for the card (outside the grid: on a phone it stays whichever quote shows), the publishers' permission
+   credits as one quiet line of small print (.home-quote-rights: 12px, the faint token — 5:1 and more on
+   the card in every theme —, wrapping as plain text; the no-break space keeps the dot between the two
+   credits off a line's start, and screen readers skip the dot). */
+/* stacked cards: 12px apart (a gap, so a card hidden at some widths leaves no stray margin) */
+.home-under { display: flex; flex-direction: column; gap: 0.75rem; }
+.home-quote { padding: 1rem; }
+.home-quote-title {
+  display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-sans);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-gv);
+}
+@media (width >= 40rem) { .home-quote { padding: 1rem 1.25rem 1.125rem; } }
+.home-quote-grid { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0.75rem; }
+.home-q { display: flex; flex-direction: column; min-width: 0; }
+.home-q.is-other { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--c-line); }
+.home-q-toggle { display: none; }
+.home-q-toggle .icon { transition: transform 0.15s; }
+.home-q-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+@media (width < 40rem) {
+  :root.js .home-q-toggle { display: inline-flex; justify-self: start; margin: 0.75rem 0 0 -0.625rem; }
+  :root.js .home-quote-grid:not(.is-open) .home-q.is-other { display: none; }
+}
+@media (width >= 64rem) {
+  .home-quote-grid:not(.is-single) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .home-quote-grid:not(.is-single) .home-q.is-other { position: relative; margin-top: 0; padding-top: 0; border-top: 0; }
+  .home-quote-grid:not(.is-single) .home-q.is-other::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -1.5rem; border-left: 1px solid var(--c-line);
+  }
+}
+.home-q-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+.home-q-mag { font-family: var(--font-display); font-size: 1.25rem; font-style: italic; font-weight: 600; line-height: 1.2; color: var(--tone); }
+.home-q-when { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.8125rem; color: var(--c-muted); }
+.home-q-fig { margin-top: 0.625rem; padding-left: 1rem; border-left: 3px solid color-mix(in srgb, var(--tone) 55%, transparent); }
+.home-q-text, .home-q-by { max-width: 72ch; }
+.home-q-text p {
+  font-family: var(--font-display); font-size: 1rem; font-style: italic; line-height: 1.55; color: var(--c-ink);
+  text-wrap: pretty;
+}
+@media (width >= 40rem) { .home-q-text p { font-size: 1.0625rem; } }
+.home-q-by { margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.5; color: var(--c-muted); }
+.home-q-by cite { font-style: italic; }
+.home-q-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 1.25rem; padding-top: 0.75rem; font-size: 0.875rem; }
+.home-q-links a { display: inline-flex; align-items: center; gap: 0.375rem; }
+.home-quote-rights { margin-top: 0.75rem; font-size: 0.75rem; line-height: 1.5; color: var(--c-faint); text-wrap: pretty; }
+
+/* Tone families used by the start buttons, date tiles and magazine heads */
+.home-tone-gv { --tone: var(--c-gv); --tone-soft: var(--c-gv-soft); }
+.home-tone-lv { --tone: var(--c-lv); --tone-soft: var(--c-lv-soft); }
+.home-tone-grape { --tone: var(--c-grape); --tone-soft: var(--c-grape-soft); }
+.home-tone-vine { --tone: var(--c-vine); --tone-soft: var(--c-vine-soft); }
+
+/* ---------- 5. Magazines ---------- */
+/* This month's Book of the Month (under the magazines, while the stores' offer is on): compact covers */
+.home-mag-more .shop-teaser-covers { padding: 0.25rem 0.375rem 0.25rem 0.125rem; }
+.home-mag-more .shop-teaser-covers img { width: 2.75rem; }
+/* (round 38) at 115 % on a phone below 400px its arrow steps aside, as the start buttons' does: beside the two covers
+   its words had 88px on a 320px phone and "descuento" broke in two ("descuent / o"); without the arrow, 125px */
+@media (width < 25rem) { :root:where(.gv-prefs)[data-text="115"] .home-botm-go { display: none; } }
+/* (a size container: at larger text the magazine's name is sized by the column's width — access.css) */
+.home-mag-head {
+  container-type: inline-size;
+  color: var(--tone);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--tone) 16%, transparent), transparent 60%),
+    var(--tone-soft);
+}
+/* The magazine's name and the small line above it ("AA's magazine in Spanish") in the tone darkened with a little
+   ink: the plain La Viña orange at 12px was 4.1 : 1 on its tinted panel (the line used to be 90 % opacity) */
+.home-mag-head h3, .home-mag-head .home-mag-tagline { color: color-mix(in srgb, var(--tone) 85%, var(--c-ink)); }
+.home-mag-grapes {
+  position: absolute; right: 1rem; top: 0.75rem;
+  width: 7.5rem; height: 7.5rem;
+  opacity: 0.13;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+.home-mag-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  max-width: 100%;
+  margin: 0 0.35rem 0.5rem 0;
+  vertical-align: middle;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  line-height: 1.35;
+}
+/* The real magazine cover (portrait, cached locally by the sync) */
+.home-mag-cover {
+  display: block;
+  width: 5.25rem;
+  aspect-ratio: 480 / 686;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background: var(--tone-soft);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 14px 28px -12px rgb(0 0 0 / 0.45);
+  transform: rotate(3deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.home-mag-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-mag-cover:hover, .home-mag-cover:focus-visible { transform: rotate(0deg) translateY(-3px) scale(1.03); box-shadow: 0 2px 4px rgb(0 0 0 / 0.14), 0 22px 38px -14px rgb(0 0 0 / 0.5); }
+@media (width >= 40rem) { .home-mag-cover { width: 7.25rem; } }
+@media (48rem <= width < 64rem) { .home-mag-cover { width: 5.25rem; } } /* two magazines side by side on tablets */
+/* "Auto-translated from …" note above a magazine's story list */
+.home-mag-mt { background: color-mix(in srgb, var(--c-surface-2) 60%, transparent); }
+@media (width >= 80rem) { .home-mag-cover { width: 8rem; } }
+
+/* ---------- 6. Listen & watch ---------- */
+/* The episode card + "More episodes" (index.njk .home-lw): side by side from 1024px, the same height
+   (the grid stretches both). At 150% text below 1280px they stack, as the site's other main + side
+   pairs do there (main.css .layout-aside): side by side "More episodes" was about 16rem wide. */
+@media (64rem <= width < 80rem) { :root:where(.gv-prefs)[data-text="150"] .home-lw { grid-template-columns: minmax(0, 1fr); } }
+.home-episode::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--c-grape) 10%, transparent), transparent 70%);
+}
+/* (round 38b) "Also on" (the episode card's Apple Podcasts · Spotify · Amazon Music, index.njk): one line that scrolls
+   sideways below 1024px and wraps from there (main.css chip-row) — on purpose: three buttons in one short row. Each
+   button keeps its one-line width there at every text size and spacing: larger text and relaxed spacing let a label
+   wrap inside the row's visible width (main.css) and broke its words ("Pod|casts", "Spo|tify", "Ama|zon": 44 of 224
+   phone settings measured — 320–639px, 100–150 %, both spacings, English and Spanish), though the row scrolls. The
+   page never scrolls sideways: the row clips its buttons. */
+@media (width < 64rem) { .home-episode .chip-row > * { white-space: nowrap; max-width: none; } }
+/* (round 38b) "More episodes" at 150 % with relaxed spacing below 360px: its heading's icon steps aside, as other
+   headings' icons do on small phones — beside it "episodios" ("Más episodios") was wider than its line and broke in
+   two on a 320px phone */
+@media (width < 22.5rem) { :root:where(.gv-prefs)[data-text="150"][data-spacing="relaxed"] .home-more-eps .card-h > span:first-child { display: none; } }
+.home-audio { height: 3rem; border-radius: 9999px; }
+[data-theme="dark"] .home-audio { color-scheme: dark; }
+.home-play:hover, .home-play.is-playing { background: var(--c-grape); color: #fff; }
+[data-theme="dark"] .home-play:hover, [data-theme="dark"] .home-play.is-playing { color: var(--c-paper); }
+/* (round 38) "Weekly open meetings" (index.njk woLink, .home-wo-link): the last row of "More episodes" (under the
+   player when there are no more episodes). Below 360px its camera tile and arrow step aside, as the start buttons'
+   do: on a 320px phone its words get 218px instead of 138 and the link is 98px tall instead of 134 (251 instead of
+   383 at 150 %). (Under the player, inside its frame, the words had 104px there and broke in two: "Wednesda / ys",
+   "Reunion / es"; that frame's narrower sides at 130–150 % are not needed in "More episodes".) */
+@media (width < 22.5rem) { :is(.home-wo-icon, .home-wo-go) { display: none; } }
+
+/* The newest video: one compact strip under the two cards (index.njk .home-video). Its height is the small video's
+   or its words', whichever is the taller — nothing in it grows to fill. A phone: the video (40% of the card, rounded,
+   inside the card's padding) beside its badges, title (two lines at most) and date; "Subscribe on YouTube" waits for
+   640px (on a phone "All videos" in the section's head is the way on). From 640px the video sits flush on the card's
+   left edge, at its top, 13rem wide (15rem — 135px tall — from 1024px) and always 16:9, its words beside it and the
+   link under them; from 1024px the link is the strip's right end. The video plays right here, in its small frame
+   (YouTube's full-screen button makes it big). At 130–150% text on a phone the words go under the video (beside it
+   they had ~9 characters a line), and at 115 % below 360px (below 400px with relaxed spacing). */
+.home-video {
+  display: grid; align-items: center; gap: 0.25rem 0.875rem; padding: 0.75rem; overflow: hidden;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-areas: "yt info";
+}
+.home-video-info { grid-area: info; display: flex; min-width: 0; flex-direction: column; gap: 0.25rem; }
+.home-video-title { font-size: 1rem; }
+.home-video-act { grid-area: act; display: none; }
+lite-youtube.home-yt { grid-area: yt; max-width: none; width: 100%; border-radius: 0.75rem; overflow: hidden; }
+lite-youtube.home-yt::before { display: none; } /* title is shown beside the video instead */
+lite-youtube.home-yt > .lyt-playbtn:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+@media (width < 40rem) {
+  lite-youtube.home-yt > .lyt-playbtn { background-size: 46px 32px; } /* YouTube's button, in scale with a 130px video */
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .home-video { grid-template-columns: minmax(0, 1fr); grid-template-areas: "yt" "info"; row-gap: 0.75rem; }
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) lite-youtube.home-yt > .lyt-playbtn { background-size: 68px 48px; }
+}
+/* (round 38b) …and at 115 % below 360px: beside the video the words had 143px — the "Nuevo en YouTube" / "New on
+   YouTube" badge (158px / 146px on one line) wrapped onto two lines, and on a 320px phone the 95 × 53px video sat
+   beside a strip 229px tall in Spanish (158 in English). Under it, the video has the strip's width. With relaxed
+   spacing the badge is wider still and wrapped up to 393px in Spanish (368 in English: a 111–124px-wide video beside
+   a strip 266px tall, 195 in English), so there the words go under the video below 400px, in both languages as at
+   320–359px (the strip is 327–373px tall there instead of 175–266). */
+@media (width < 22.5rem) {
+  :root:where(.gv-prefs)[data-text="115"] .home-video { grid-template-columns: minmax(0, 1fr); grid-template-areas: "yt" "info"; row-gap: 0.75rem; }
+  :root:where(.gv-prefs)[data-text="115"] lite-youtube.home-yt > .lyt-playbtn { background-size: 68px 48px; }
+}
+@media (width < 25rem) {
+  :root:where(.gv-prefs)[data-text="115"][data-spacing="relaxed"] .home-video { grid-template-columns: minmax(0, 1fr); grid-template-areas: "yt" "info"; row-gap: 0.75rem; }
+  :root:where(.gv-prefs)[data-text="115"][data-spacing="relaxed"] lite-youtube.home-yt > .lyt-playbtn { background-size: 68px 48px; }
+}
+@media (width >= 40rem) {
+  .home-video { grid-template-columns: 13rem minmax(0, 1fr); grid-template-areas: "yt info" "yt act"; column-gap: 1.25rem; padding: 0; }
+  /* flush on the card's left edge, at its top (the card clips its corner). Where the words are taller than the video
+     (most tablets; larger text; relaxed spacing) it keeps its 16:9 and the card's own surface is under it (round 38 —
+     stretched to their height it was 208 × 143px at 640–1023px and 100 % text, 239 × 227 in Spanish at 115 % with
+     relaxed spacing: its picture cropped at the sides, and it played with black bars) */
+  lite-youtube.home-yt { align-self: start; border-radius: 0; }
+  .home-video-info { align-self: end; padding: 0.875rem 1.25rem 0 0; }
+  .home-video-act { display: block; align-self: start; padding: 0.25rem 1.25rem 0.75rem 0; margin-left: -0.875rem; }
+  .home-video-title { font-size: 1.125rem; }
+}
+@media (width >= 64rem) {
+  .home-video { grid-template-columns: 15rem minmax(0, 1fr) auto; grid-template-areas: "yt info act"; }
+  .home-video-info { align-self: center; padding: 0.875rem 0; }
+  .home-video-act { align-self: center; padding: 0 1.25rem 0 0; margin-left: 0; }
+}
+/* 130–150% text from 640 to 1279px: the link stays under the words, and the video is its usual size (13rem, 15rem
+   from 1024px — rem grows with the text) but never more than 40% of the strip: on a 640px screen 13rem would be
+   about half of it. (40% alone made the video bigger than at 1280px: 465px wide at 1279px.) The words are taller
+   than the video there: it keeps its 16:9 in the strip's top corner, as at every text size (the rule above; stretched
+   to their height it was 236 × 251px at 640px and 150 %, 236 × 394 in Spanish with relaxed spacing). */
+@media (40rem <= width < 80rem) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .home-video { grid-template-columns: min(40%, 13rem) minmax(0, 1fr); grid-template-areas: "yt info" "yt act"; }
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .home-video-info { align-self: end; padding: 0.875rem 1.25rem 0 0; }
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .home-video-act { align-self: start; padding: 0.25rem 1.25rem 0.75rem 0; margin-left: -0.875rem; }
+}
+@media (64rem <= width < 80rem) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .home-video { grid-template-columns: min(40%, 15rem) minmax(0, 1fr); }
+}
+
+/* ---------- 7. Events: date tiles ---------- */
+.home-datetile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 4.25rem; flex-shrink: 0;
+  padding: 0.55rem 0.25rem 0.5rem;
+  border-radius: 0.9rem;
+  color: var(--tone);
+  background: var(--tone-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 22%, transparent);
+  line-height: 1;
+  text-align: center;
+  align-self: flex-start;
+}
+.home-datetile-month { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.home-datetile-day { margin-top: 0.2rem; font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; }
+/* No opacity here: blending the tone into the soft tile drops the small text below 4.5:1. */
+.home-datetile-wd { margin-top: 0.25rem; font-size: 0.68rem; font-weight: 500; text-transform: capitalize; }
+/* A date RANGE (an event over several days: "MAR · 19–21 · Fri–Sun"): smaller figures so it fits. */
+.home-datetile.is-range .home-datetile-day { font-size: 1.25rem; white-space: nowrap; letter-spacing: -0.01em; }
+.home-datetile.is-range .home-datetile-month, .home-datetile.is-range .home-datetile-wd { white-space: nowrap; letter-spacing: 0.04em; }
+/* (in a row from 640px; its three parts go on a second line where the card is narrower than them — two columns at 150 %
+   text with relaxed spacing: a range scrolled the page sideways up to 688px) */
+@media (width >= 40rem) {
+  .home-datetile { flex-flow: row wrap; align-items: baseline; justify-content: flex-start; gap: 0.15rem 0.5rem; width: auto; max-width: 100%; align-self: flex-start; padding: 0.5rem 0.8rem; }
+  .home-datetile-day { margin-top: 0; font-size: 1.6rem; }
+  .home-datetile-wd { margin-top: 0; }
+  .home-datetile.is-range .home-datetile-day { font-size: 1.4rem; }
+}
+
+/* ---------- 7b. "Calendar on your phone" filler card ---------- */
+.home-cal-cta {
+  background:
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--c-vine) 10%, transparent), transparent 70%),
+    var(--c-surface);
+  border-style: dashed;
+}
+
+/* ---------- 8. "More on this site": one link card per page (index.njk .home-more) ---------- */
+/* Eight tiles (round 43: Presentations and Games joined six) in two columns, four from 1024px, one only where two
+   would break a word: full rows at each, and all of one height (the row with the longest words sets it: a name or a
+   line that takes one line more made its own row taller than the others).
+   The room a tile has is measured here, not the screen (container queries, in em: the text size — the "Aa" panel's or
+   the browser's own — counts by itself, so there is no list of widths per text size any more): every name keeps whole
+   words at every width, text size and spacing (tests/browser/test_r43_home.py). The longest one decides: "Presentaciones",
+   7.5em in the name's type, 9.2em with relaxed spacing (its letters stand 0.12em apart); then "Presentations" (6.7em,
+   8.2em), "Documentos" (6.1em). The limits below are that word and about a quarter of an em to spare (another system draws the
+   letters a hair wider) + what stands beside it + the card's sides and its 2px of border; the columns' limits are the
+   narrowest tile — four in a row: the tile with its icon — as many times as there are columns and the 0.75rem between
+   them. A longer name means new limits.
+     a tile from 13.2em (relaxed 14.9em)  as drawn: the icon's tile 2.5rem, 0.75rem, the words; sides 0.75rem, 1rem from 640px
+     below that                           the icon's tile 1.75rem, 0.5rem from the words, sides 0.5rem (so a 400px phone
+                                          keeps its icons: a tile of 178px)
+     below 11.1em (relaxed 12.85em)       no icon: the name has the card
+     below 9.4em (relaxed 11.1em)         …whose sides are 0.5rem and the name a touch smaller (a 320px phone)
+     two columns where they have 17.55em (relaxed 20.75em), else one: every phone from 313px at 100 %, a 360px phone at 115 %;
+     four from 1024px where they have 55.1em (relaxed 61.9em), else two: at 100 % always, at 115 % from about 1090px,
+     at 130 % from about 1235px, at 150 % from about 1425px (relaxed 1065, 1225, 1385 and 1600px; a scrollbar that
+     takes room of its own adds its width).
+   (A browser without container queries draws two columns with the icons everywhere: names may break on a phone.) */
+.home-more-box { container: home-more / inline-size; }
+.home-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; }
+.home-more > li { container: home-more-tile / inline-size; }
+.home-more-link { min-height: 3.5rem; }
+@media (width >= 40rem) { .home-more-link { min-height: 4.5rem; } }
+@container home-more (width < 17.55em) { .home-more { grid-template-columns: minmax(0, 1fr); } }
+@container home-more (width < 20.75em) { :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more { grid-template-columns: minmax(0, 1fr); } }
+@media (width >= 64rem) {
+  @container home-more (width >= 55.1em) { .home-more { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @container home-more (width < 61.9em) { :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+}
+@container home-more-tile (width < 13.2em) {
+  .home-more-link { gap: 0.5rem; padding: 0.5rem; }
+  .home-more-icon { width: 1.75rem; height: 1.75rem; }
+}
+@container home-more-tile (width < 11.1em) {
+  .home-more-link { padding: 0.75rem; }
+  .home-more-icon { display: none; }
+}
+@container home-more-tile (width < 9.4em) {
+  .home-more-link { padding-inline: 0.5rem; }
+  .home-more-name { font-size: 0.9375rem; }
+}
+@container home-more-tile (width < 14.9em) {
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-link { gap: 0.5rem; padding: 0.5rem; }
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-icon { width: 1.75rem; height: 1.75rem; }
+}
+@container home-more-tile (width < 12.85em) {
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-link { padding: 0.75rem; }
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-icon { display: none; }
+}
+@container home-more-tile (width < 11.1em) {
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-link { padding-inline: 0.5rem; }
+  :root:where(.gv-prefs)[data-spacing="relaxed"] .home-more-name { font-size: 0.9375rem; }
+}
+/* on paper a card is never cut in two by the end of the sheet */
+@media print { .home-more > li { break-inside: avoid; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-live-pill::before { animation: none; }
+  .home-mag-cover, .home-choose-btn, .home-choose-go { transition: none; }
+}

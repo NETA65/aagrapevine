@@ -1,0 +1,48 @@
+---js
+// (JavaScript front matter: the pagination's `before` and the page's data are functions. The imports are read from
+// the project's top folder, where every build runs — not from this file's folder. Every name here is page data: the
+// pages' plan is eleventy/event-pages.js, what they say eleventy/event-page-model.js.)
+import { eventPageData } from "./eleventy/event-page-model.js";
+
+// every event's own page, in each language (eventPagePlan's pages) — the series' pages are event-share-series.njk's, a
+// cancelled event's notice event-share-cancelled.njk's: one plan for all three, so no address is written twice
+const pagination = {
+  data: "db.events.items", size: 1, alias: "share",
+  before: (items, full) => eventPageData(full).pages,
+};
+const permalink = (data) => data.share.path + "index.html";
+const layout = "layouts/base.njk";
+// under Events in the menu
+const pageKey = "events";
+// the "Add to calendar" menu, its .ics file and the flyer's viewer (src/assets/js/committee.js)
+const pageScripts = ["/assets/js/committee.js"];
+// its title (with its day — " — <its city>" when another page of the language has that title), the same for the tab and
+// the share card (a long one's month in short), the tail of the tab's title, its description (≤ 160 characters, never how to join) and its share picture (the flyer — never an online
+// meeting's, which prints how to join): eventPageHead. For the site's graph (base.njk): its breadcrumb (Home → Events →
+// [its series →] the event: the same steps as the visible one), and that the page is about its Event (ldEvent).
+const eleventyComputed = {
+  lang: (data) => data.share.lang,
+  title: (data) => data.share.head.title,
+  headTitle: (data) => data.share.head.headTitle,
+  titleTail: (data) => data.share.head.titleTail,
+  description: (data) => data.share.head.description,
+  ogImage: (data) => data.share.head.ogImage,
+  ldTrail: (data) => data.share.m.crumbs,
+  ldEvent: (data) => data.share.ld,
+};
+---
+{#- An event's own page (since round 35 for the "leaves"; since round 37 for every event of /events/ but the committee
+    meeting): /events/<its card's anchor>/ (/es/events/…/) — the address its card's Share button sends. Since round 43
+    every one of them is INDEXABLE and in the sitemap: each date of the CityWide booth, of the Grapevine Meeting and of
+    La Viña's monthly workshop, the events from Grapevine's and La Viña's own calendars and those that are over too
+    (until then those were noindex pages of event-share-date.njk, gone; the owner: "remove all noindex"). A page of the
+    site like the others (base.njk): the header and footer, the site's graph with its breadcrumb, its own address as
+    canonical, its twin in the other language (hreflang — the plan pairs the languages; the [seo] check: its <title> and
+    its description name its day, no two pages of a language share one).
+    eventPagePlan's tiers: "leaf" (still to come, at a place with a real street address in both languages: its Event's
+    structured data on the page — Google's event results take only "a unique URL (a leaf page) and markup on that URL"),
+    "page" (still to come, with no such place: a place to be announced, online only … — no Event markup), "past" (over:
+    "This event is over", no way to join it — no Join, no meeting ID, no calendar menu, its summary without how to join —
+    and no Event). Once an event leaves data/site/events.json the address is a 404, which sends people on to /events/
+    (src/assets/js/community.js). What the page says: src/_includes/partials/event-page.njk. -#}
+{% include "partials/event-page.njk" %}

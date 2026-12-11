@@ -1,0 +1,201 @@
+{#- =========================================================================
+    Media-area macros (Listen, Watch, Instagram). Import with:
+      {% import "macros/media.njk" as media with context %}
+
+    media.shareBlock(lang, id, text, announcement, shareUrl, shareTitle, shareText="")
+      The closing "Tell your group" block of every media page: ONE title
+      ("media.share_title"), ONE tone (grape) — a megaphone tile, a line for GVRs/RLVs,
+      the announcement to read out or paste (with a Copy button) and "Share this page".
+      It is the page's last block: the footer's own top margin is the gap below it.
+        {{ media.shareBlock(lang, "listen-share-title", "media.share_listen_text" | t(lang), announcement,
+             page.url | siteUrl(site), "media.listen_share_title" | t(lang), "media.listen_sub" | t(lang)) }}
+
+    media.magVideo(v, lang, opts=null)
+      One of AA Grapevine's videos about the magazines (config/site.yml about_videos → the readAboutVideos filter,
+      eleventy/filters/read.js: id, isLv, lang, title, summary, url, seconds, tr, media), on About (#videos) and on the
+      GVR / RLV corner (/gvr/ #ideas). Its player:
+        · v.media (since round 39: the entry's `media:` key resolves in site.media, eleventy/site-media.js) — the
+          committee's own ORIGINAL file, in its shared Drive folder booth/Media/, played by GOOGLE DRIVE'S OWN PLAYER
+          (since 2026-11-29, the owner's choice: Drive refuses to stream a file into a <video> on another site —
+          drive.usercontent.google.com answers 403 to the cross-site request every browser sends — while its /preview
+          page plays in an <iframe> on any site). Until the visitor asks, a click-to-load facade [data-gv-media] that
+          asks NOTHING of Drive (nor of YouTube): the site's own poster (/assets/img/media/…, an <img>), the title
+          (a band over its top, aria-hidden: the button says it), and a real <button> [data-gv-media-play] — "Play"
+          and the length, its name "Play the video “…” (5:16)" in the page language; it needs JavaScript
+          (data-js-only). Play → app.js (GV.siteMedia) puts <iframe src="m.embed?autoplay=1" allow="autoplay;
+          fullscreen" allowfullscreen loading="eager" title="… — Google Drive's player"> in the same box (16:9 for a
+          video, a short box for audio: data-gv-media-kind) and moves the focus to it; with autoplay=1 the one click
+          starts Drive's video player (checked in Chrome, 2026-11-29; Drive's audio player waits for its own Play).
+          The poster stays under it for print (paper shows the poster and the Drive link, never the player). Under
+          the box, one plain line: "If the player doesn't load, open it in Google Drive." (m.view). With Data saver
+          on, a line says how much data the file can use (site.media `mb`). Our caption files (.vtt) are not shown
+          by Drive's player — unless the owner adds them to the file in Drive (how-to/settings.md). Never a copy of
+          the file in the site, never saved for offline (the owner's rule).
+        · else lite-youtube, privacy-enhanced: only the preview picture loads until it is played, and with Data
+          saver not even that (pwa.js "Load video (uses data)"). Such a card needs lite-youtube's script and
+          stylesheet: the page loads them with media.ytAssets(vids) — only when one of its videos is a YouTube one
+          (about.njk and gvr.njk no longer list them in pageScripts / pageStyles).
+      The magazine, the video's language (and the language of the subtitles in the picture, v.media.burnedIn) and
+      length, its title in its own language (lang="…" on the other-language page) and, there, our translation
+      (v.tr); the Drive copy's credit line ("Video © AA Grapevine, Inc.").
+        {{ media.magVideo(v, lang) }}                              About: the full card — player · badges · title ·
+                                                                   summary · our translation (its title, the summary
+                                                                   one tap away) · the links ("Watch on YouTube",
+                                                                   "Open in Google Drive") and the credit line: six
+                                                                   parts, the rows of about.njk's subgrid from 1024px
+        {{ media.magVideo(v, lang, { compact: true, h: 4 }) }}     /gvr/: player · badges · title, and on the
+                                                                   other-language page our translated title, small;
+                                                                   the credit line and the two links, small ("Open in
+                                                                   Google Drive", "Watch on YouTube") — no summary
+                                                                   (read.css .read-vid-c: the player above its words
+                                                                   or beside them, by the width of its list); not
+                                                                   printed
+      opts: compact, h (the title's heading level: 3, or 4 inside a card with its own h3). One card per video and page
+      (its title's id is vid-<id>-h).
+
+    media.ytAssets(vids)
+      lite-youtube's stylesheet and script (the build's ?v= addresses, as base.njk writes pageStyles / pageScripts)
+      when one of `vids` (readAboutVideos) has no Drive copy — magVideo then draws a lite-youtube player —, else
+      nothing. Once per page, before its first card.
+    ========================================================================= -#}
+{% macro shareBlock(lang, id, text, announcement, shareUrl, shareTitle, shareText="") %}
+<section class="container-page" aria-labelledby="{{ id }}">
+  <div class="card media-anywhere media-share p-6 sm:p-8">
+    <span class="grid size-14 place-items-center rounded-2xl bg-grape-soft text-grape">{% icon "megaphone", "size-7" %}</span>
+    <div>
+      <h2 id="{{ id }}" class="h-section">{{ "media.share_title" | t(lang) }}</h2>
+      <p class="measure mt-2 text-muted">{{ text }}</p>
+    </div>
+    <div class="media-share-quote">
+      <blockquote class="rounded-2xl border border-line bg-surface p-4 font-display text-lg leading-snug text-ink [overflow-wrap:anywhere]">{{ announcement }}</blockquote>
+      <div class="mt-4 grid grid-cols-1 gap-2 min-[25rem]:flex min-[25rem]:flex-wrap sm:gap-3">
+        <button type="button" class="btn-primary btn-sm" data-js-only data-copy="{{ announcement }}">{% icon "copy", "size-4" %} {{ "media.copy_announcement" | t(lang) }}</button>
+        <button type="button" class="btn-secondary btn-sm" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ shareTitle }}"{% if shareText %} data-share-text="{{ shareText }}"{% endif %}>{% icon "share-2", "size-4" %} {{ "media.share_page" | t(lang) }}</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro ytAssets(vids) %}
+{%- if vids | rejectattr("media") | length %}
+<link rel="stylesheet" href="/assets/vendor/lite-yt-embed.css?v={{ build.version }}">
+<script src="/assets/vendor/lite-yt-embed.js?v={{ build.version }}" defer></script>
+{%- endif %}
+{% endmacro %}
+
+{% macro magVideo(v, lang, opts=null) %}
+{%- set o = opts or {} -%}
+{%- set hx = "h" ~ (o.h or 3) -%}
+{%- set m = v.media -%}
+{%- set play = ("media.play" | t(lang)) ~ ": " ~ v.title -%}
+{%- set other = v.lang != lang -%}
+{%- set ext -%}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span>{%- endset -%}
+{%- set player -%}
+{%- if m %}
+{%- set mlen = m.seconds | duration if m.seconds else "" -%}
+{%- set mlabel = ("media.drive_play_" + m.kind) | t(lang, { title: m.title }) ~ ((" (" ~ mlen ~ ")") if mlen else "") -%}
+        <div class="media-native" data-gv-media data-gv-media-kind="{{ m.kind }}">
+          <div class="drive-box" data-gv-media-box>
+            <div class="drive-facade" data-gv-media-facade>
+              {%- if m.poster %}
+              <img class="drive-poster" src="{{ m.poster }}" alt="{{ m.title }}" aria-hidden="true" width="{{ m.width or 1280 }}" height="{{ m.height or 720 }}" loading="lazy" decoding="async" onerror="this.alt=''">
+              {%- endif %}
+              <p class="drive-title" aria-hidden="true">{{ m.title }}</p>
+              <button type="button" class="drive-play" data-js-only data-gv-media-play data-gv-embed="{{ m.embed }}?autoplay=1"
+                      data-gv-frame-title="{{ 'media.drive_frame' | t(lang, { title: m.title }) }}" aria-label="{{ mlabel }}">
+                <span class="drive-pill">{% icon "play", "drive-ic" %}<span>{{ "media.play" | t(lang) }}</span>{% if mlen %}<span class="drive-len">{{ mlen }}</span>{% endif %}</span>
+              </button>
+            </div>
+          </div>
+          <p class="drive-help">{{ "media.drive_help" | t(lang) }} <a class="link" href="{{ m.view }}" target="_blank" rel="noopener">{{ "media.drive_help_link" | t(lang) }}{{ ext | safe }}</a>.</p>
+          {%- if m.mb %}
+          {#- the file's size — only while Data saver is on (areas/pwa.css .pwa-saver-only) -#}
+          <p class="pwa-saver-only media-size">{{ "media.drive_size" | t(lang, { mb: m.mb | round }) }}</p>
+          {%- endif %}
+        </div>
+{%- else %}
+        <lite-youtube videoid="{{ v.id }}" class="media-lyt" params="rel=0&amp;playsinline=1&amp;hl={{ lang }}"
+                      style="background-image: url('{{ v.id | ytThumb('hqdefault') }}');" playlabel="{{ play }}">
+          <a href="{{ v.url }}" class="lyt-playbtn" title="{{ play }}" target="_blank" rel="noopener"><span class="lyt-visually-hidden">{{ play }}</span></a>
+        </lite-youtube>
+{%- endif %}
+{%- endset -%}
+{%- set badges -%}
+        <span class="{{ 'badge-lv' if v.isLv else 'badge-gv' }}">{% icon "grapes", "size-3" %} {{ "La Viña" if v.isLv else "Grapevine" }}</span>
+        <span class="badge-muted">{% icon "languages", "size-3" %} {{ ("committee.weekly.lang_" + v.lang) | t(lang) }}</span>
+        {%- if m and m.burnedIn in ["en", "es"] %}
+        <span class="badge-muted">{% icon "captions", "size-3" %} {{ ("read.about.vid_subs_" + m.burnedIn) | t(lang) }}</span>
+        {%- endif %}
+        {%- if v.seconds %}
+        <span class="inline-flex items-center gap-1 text-sm text-muted">{% icon "clock-3", "size-3.5 shrink-0" %}<span class="sr-only">{{ "read.about.vid_length" | t(lang) }}:</span> {{ v.seconds | mediaMinutes }}</span>
+        {%- endif %}
+{%- endset -%}
+{%- if o.compact %}
+    <article class="read-vid-c min-w-0 print:hidden" aria-labelledby="vid-{{ v.id }}-h">
+      <div class="read-vid-c-player">
+{{ player | safe }}
+      </div>
+      <div class="min-w-0">
+        <p class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+{{ badges | safe }}
+        </p>
+        <{{ hx }} id="vid-{{ v.id }}-h" class="read-vid-c-title"{% if other %} lang="{{ v.lang }}"{% endif %}>{{ v.title }}</{{ hx }}>
+        {#- our translated title (the other-language page only), small under the original -#}
+        {%- if v.tr and v.tr.title %}
+        <p class="mt-1 flex items-start gap-1.5 text-sm leading-snug text-muted">{% icon "languages", "mt-0.5 size-3.5 shrink-0 text-grape" %}<span class="min-w-0"><span class="sr-only">{{ "read.about.vid_tr" | t(lang) }}: </span>{{ v.tr.title }}{% if v.tr.machine %} <span class="auto-note" title="{{ 'common.auto_translated_help' | t(lang) }}">{{ "common.auto_translated" | t(lang) }}</span>{% endif %}</span></p>
+        {%- endif %}
+        {%- if m %}
+        {%- if m.credit %}
+        <p class="mt-1 text-xs leading-snug text-faint">{{ m.credit }}</p>
+        {%- endif %}
+        {#- the two links, small — with or without JavaScript, as About's full card has them (as buttons): the file's
+            Drive page and the official channel's copy on YouTube -#}
+        <p class="mt-1 flex flex-wrap gap-x-3 text-sm"><a class="link" href="{{ m.view }}" target="_blank" rel="noopener">{{ "media.open_drive" | t(lang) }}{{ ext | safe }}</a>{% if m.youtubeUrl %}<a class="link" href="{{ m.youtubeUrl }}" target="_blank" rel="noopener">{{ "media.watch_on_yt" | t(lang) }}{{ ext | safe }}</a>{% endif %}</p>
+        {%- endif %}
+      </div>
+    </article>
+{%- else %}
+    <article class="card read-vid flex min-w-0 flex-col overflow-hidden lg:row-span-6 lg:grid lg:grid-rows-subgrid" aria-labelledby="vid-{{ v.id }}-h">
+      <div class="read-vid-player">
+{{ player | safe }}
+      </div>
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-5 pt-5 sm:px-6">
+{{ badges | safe }}
+      </p>
+      <{{ hx }} id="vid-{{ v.id }}-h" class="h-card mt-3 px-5 text-balance sm:px-6"{% if other %} lang="{{ v.lang }}"{% endif %}>{{ v.title }}</{{ hx }}>
+      <div class="px-5 sm:px-6">{% if v.summary %}<p class="mt-2 leading-relaxed text-muted"{% if other %} lang="{{ v.lang }}"{% endif %}>{{ v.summary }}</p>{% endif %}</div>
+      {#- our translation (the other-language page only): the translated title shows, the summary opens under it -#}
+      <div class="px-5 sm:px-6">
+        {%- if v.tr and (v.tr.title or v.tr.summary) %}
+        <details class="read-vid-tr group/tr mt-4">
+          <summary>
+            {% icon "languages", "size-4 mt-0.5 shrink-0 text-grape" %}
+            <span class="min-w-0 flex-1"><span class="eyebrow block">{{ "read.about.vid_tr" | t(lang) }}</span>{% if v.tr.title %}<span class="mt-0.5 block font-semibold leading-snug text-ink">{{ v.tr.title }}</span>{% endif %}</span>
+            {% icon "chevron-down", "size-4 mt-0.5 shrink-0 text-muted transition group-open/tr:rotate-180" %}
+          </summary>
+          <div class="px-4 pb-4">
+            {% if v.tr.summary %}<p class="text-sm leading-relaxed text-muted">{{ v.tr.summary }}</p>{% endif %}
+            {% if v.tr.machine %}<p class="mt-2"><span class="auto-note" title="{{ 'common.auto_translated_help' | t(lang) }}">{% icon "languages", "size-3" %} {{ "common.auto_translated" | t(lang) }}</span></p>{% endif %}
+          </div>
+        </details>
+        {%- endif %}
+      </div>
+      {#- the links — "Watch on YouTube" (the official channel's copy) and, for the Drive copy, "Open in Google Drive" —
+          then its credit line -#}
+      <div class="mt-auto px-5 pt-5 pb-5 sm:px-6 sm:pb-6">
+        <p class="flex flex-wrap gap-2">
+          {%- if not m or m.youtubeUrl %}
+          <a class="btn-secondary btn-sm" href="{{ m.youtubeUrl if m else v.url }}" target="_blank" rel="noopener">{% icon "youtube", "size-4" %} {{ "media.watch_on_yt" | t(lang) }}{{ ext | safe }}</a>
+          {%- endif %}
+          {%- if m %}
+          <a class="btn-secondary btn-sm" href="{{ m.view }}" target="_blank" rel="noopener">{% icon "hard-drive", "size-4" %} {{ "media.open_drive" | t(lang) }}{{ ext | safe }}</a>
+          {%- endif %}
+        </p>
+        {%- if m and m.credit %}
+        <p class="mt-3 text-xs leading-snug text-faint">{{ m.credit }}</p>
+        {%- endif %}
+      </div>
+    </article>
+{%- endif %}
+{% endmacro %}

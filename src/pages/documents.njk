@@ -1,0 +1,514 @@
+---
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}documents/index.html"
+layout: layouts/base.njk
+pageKey: documents
+titleKey: nav.documents
+ldType: CollectionPage
+descKey: library.meta_desc
+pageScripts: ["/assets/vendor/minisearch.js", "/assets/js/search.js", "/assets/js/library.js"]
+pageStyles: ["/assets/css/library.css"]
+---
+{#- DOCUMENTS (/documents/ + /es/documents/, under Committee) — since round 41 the Library (/library/) and the
+    committee's Portfolio (/portfolio/) in ONE page: everything both had, each document once.
+      · every official document found on aagrapevine.org + aalavina.org (files on official AA hosts only:
+        config/site.yml library.official_hosts; each document once, its language editions on one card —
+        scripts/sync/pdf_curate.py), and
+      · EXACTLY the committee Drive files the Portfolio listed (eleventy/filters/committee.js isDocItem: reports,
+        notes, slides, workshops, flyers — the pictures too —, forms and any other folder by its own name).
+    Both old addresses are small forwarding pages (library-redirect.njk, portfolio-redirect.njk) that keep the
+    ?query and the #anchor; this page reads both vocabularies (library.js: ?cat=flyers, the Portfolio's
+    #docs-<category>, #doc-list, #how-docs).
+    Top → bottom: the shared hero (two actions — the list, the committee's own files —, three numbers; on its right
+    the committee's PINNED flyers, "Flyers to share" — cmDocTeaser, as the Portfolio's card was — else "Latest
+    upload"; its pictures open the page's one preview); the committee sub-nav; the find bar (search + how fresh the list is) and the quick collections; the
+    filters (Source, Type, Format, Language, Year, Panel once the committee's files span two panels, Only new) beside
+    the results (status, sort, view, active filters, the cards, Load more); "How it works"; for committee members,
+    how to add documents (#how-docs); the preview dialog.
+    The newest SSR_COUNT cards are rendered here (no-JS / SEO), and in the <noscript> every committee file by type
+    (#lib-all); /assets/js/library.js then loads /library-index.json (see library-index.11ty.js) and takes over search,
+    filters, collections, sorting and paging (the controls that need it are data-js-only).
+    A card (docCard below — mirrored in library.js → renderCard(); keep them in sync): the Library's card plus the
+    Portfolio's extras — "Pinned" (a pinned flyer), "Present on the web" with its fixed-copy note (a deck that is also
+    a web presentation: /orientation/?present=<id>, matched by the Drive file's own title), ONE "Sign up" button for
+    a Google Form (no preview, no download), "Added <date>" for a committee file with no date of its own, the panel
+    once there are two, a deck's first slide shown whole. -#}
+{% import "macros/ui.njk" as ui with context %}
+{%- set SSR_COUNT = 30 -%}
+{%- set docs = db | libDocs(lang, site, presentations) -%}
+{%- set facets = docs | libFacets(lang) -%}
+{%- set cols = docs | libCollections(lang) -%}
+{%- set stats = docs | libStats -%}
+{%- set updated = db.pdfs.updated or db.drive.updated -%}
+{%- set ssrShown = SSR_COUNT if docs.length > SSR_COUNT else docs.length -%}
+{#- the Panel filter and the panel on a card: only once the committee's files span two panels or more -#}
+{%- set multiPanel = facets.panel.length > 1 -%}
+{%- set cardOpts = { multiPanel: multiPanel, present: "/orientation/" | lurl(lang) } -%}
+{%- set pins = site.drive.pinned_flyers if site.drive else [] -%}
+{%- set di = db.status | cmDriveInfo(site) -%}
+
+{#- ---------- macros ---------- -#}
+{% macro srcBadge(s, lang) -%}
+{%- if s == "lv" %}<span class="badge-lv">{% icon "grapes", "size-3" %} La Viña</span>
+{%- elif s == "neta" %}<span class="badge-vine">{% icon "users", "size-3" %} NETA 65</span>
+{%- else %}<span class="badge-gv">{% icon "grapes", "size-3" %} Grapevine</span>{% endif -%}
+{%- endmacro %}
+
+{% macro docCard(d, lang, o) -%}
+{%- set dateStyle = "month" if d.dp == "m" else "medium" -%}
+{%- set catIcon = d.c | libCatIcon -%}
+{#- a committee file's download is the Portfolio's (none for a form, none Drive can't hand over); a crawled PDF is its own download -#}
+{%- set dlu = d.dl if d.s == "neta" else (d.dl or d.u) -%}
+{#- is-deck: a deck's first slide, shown whole — in the list view its column takes what the card can spare (library.css) -#}
+<article class="lib-card{{ ' is-orphan' if d.or }}{{ ' is-deck' if (d.ft == 'slides' and d.th and d.tf) }}" id="doc-{{ d.id | replace(':', '-') }}">
+  <div class="lib-media">
+    <div class="lib-tile" data-tone="{{ d.s }}" aria-hidden="true">
+      <span class="lib-sheet"><span class="lib-sheet-icon">{% icon catIcon, "size-6" %}</span><span class="lib-sheet-lines"></span>{% if d.ft != "pdf" %}<span class="lib-sheet-ft">{{ ("library.ft." + d.ft) | t(lang) }}</span>{% endif %}</span>
+    </div>
+    {%- if d.th %}{% if d.tf %}<img class="lib-th-blur" src="{{ d.th }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}<img{% if d.tf %} class="lib-th-fit"{% endif %} src="{{ d.th }}" alt="{{ d.t }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
+    {%- if d.n and not d.or %}<span class="badge-new lib-new">{{ "common.new" | t(lang) }}</span>{% endif %}
+  </div>
+  <div class="lib-body">
+    {#- the type: a General Service Conference's by its short name ("77th GSC" — round 46), its whole name for screen readers -#}
+    {%- set catShort = d.c | libCatShort(lang) %}
+    <div class="lib-badges">{{ srcBadge(d.s, lang) }}<span class="badge-muted">{% if catShort %}<span aria-hidden="true">{{ catShort }}</span><span class="sr-only">{{ d.c | libCatLabel(lang) }}</span>{% else %}{{ d.cn or (d.c | libCatLabel(lang)) }}{% endif %}</span>{% if d.l != lang %}<span class="badge-muted uppercase" title="{{ ('library.lang_title.' + d.l) | t(lang) }}">{{ d.l }}</span>{% endif %}
+      {%- if d.pin %}<span class="badge-lv">{% icon "pin", "size-3" %} {{ "committee.docs.pinned" | t(lang) }}</span>{% endif %}
+      {%- if o.multiPanel and d.panel %}<span class="badge-muted">{% icon "layers", "size-3" %} {{ d.panel }}</span>{% endif %}</div>
+    {#- d.o is set only when d.t is a translation; otherwise d.t IS the original title, in language d.tl. -#}
+    <h3 class="lib-title"{% if not d.o and d.tl != lang %} lang="{{ d.tl }}"{% endif %}><a href="{{ d.u }}" target="_blank" rel="noopener">{{ d.t }}</a></h3>
+    {%- if d.o %}<p class="lib-orig"><span class="sr-only">{{ "library.original_title" | t(lang) }}: </span><span lang="{{ d.tl }}">{{ d.o }}</span></p>{% endif %}
+    {%- if d.ev %}<p class="lib-event">{% icon "calendar-days", "size-3.5" %}<time datetime="{{ d.ev }}">{{ "library.event_on" | t(lang, {date: d.ev | fmtDate(lang, "medium")}) }}</time></p>{% endif %}
+    {%- if d.d or d.pg or d.sz or d.hx %}
+    <p class="lib-meta">{% if d.d %}<time datetime="{{ d.d }}">{{ ("committee.docs.added" | t(lang, { date: d.d | fmtDate(lang, "medium") })) if d.ad else (d.d | fmtDate(lang, dateStyle)) }}</time>{% endif %}{% if d.pg %}<span>{{ ("library.page_one" | t(lang)) if d.pg == 1 else ("common.pages" | t(lang, {n: d.pg | libNum(lang)})) }}</span>{% endif %}{% if d.sz %}<span>{{ d.sz | fileSize }}</span>{% endif %}{% if d.hx %}<span>{{ "library.opens_on" | t(lang, {host: d.hx}) }}</span>{% endif %}</p>
+    {%- endif %}
+    {%- if d.vs and d.vs.length > 1 %}
+    <p class="lib-versions">{% icon "languages", "size-3.5" %}<span>{{ "library.versions" | t(lang) }}</span>
+      {%- for v in d.vs %}<a href="{{ v.u }}" hreflang="{{ v.l }}" target="_blank" rel="noopener"><span lang="{{ v.l }}">{{ v.name }}</span>{% if v.l != lang %}<span class="sr-only"> ({{ ('library.lang.' + v.l) | t(lang) }})</span>{% endif %}</a>{% endfor %}</p>
+    {%- endif %}
+    {%- if d.r %}<p class="lib-ref">{{ "library.found_on" | t(lang) }} <a href="{{ d.r.url }}" target="_blank" rel="noopener">{{ d.r.title }}</a></p>{% endif %}
+    {%- if d.or %}<p class="lib-orphan">{% icon "unlink", "size-3.5" %}<span>{{ "library.orphan" | t(lang) }}</span></p>{% endif %}
+    {%- if d.m %}<p class="lib-auto"><span class="auto-note" title="{{ 'common.auto_translated_help' | t(lang) }}">{% icon "languages", "size-3" %} {{ "common.auto_translated" | t(lang) }}</span></p>{% endif %}
+    {%- if d.wd %}
+    {#- a committee deck that is also a web presentation (GVR / RLV 101): this file is a fixed copy; the web one stays
+        current — on a line of its own over the file's buttons (a fourth button in their row left Download alone) -#}
+    <div class="lib-web">
+      <p class="lib-web-note">{% icon "refresh-cw", "size-3.5" %}<span>{{ "committee.docs.present_web_note" | t(lang) }}</span></p>
+      <a class="btn-primary btn-sm lib-web-btn" href="{{ o.present }}?present={{ d.wd }}">{% icon "presentation", "size-4" %} {{ "committee.docs.present_web" | t(lang) }}<span class="sr-only">: {{ d.t }}</span></a>
+    </div>
+    {%- endif %}
+    <div class="lib-actions">
+      {%- if d.ft == "form" %}
+      {#- a Google Form: one button, "Sign up" (its own page on Google Forms) — no preview, no download -#}
+      <a class="lib-btn lib-btn-main is-go" href="{{ d.u }}" target="_blank" rel="noopener">{% icon "clipboard-pen-line", "size-4" %}<span>{{ "committee.docs.sign_up" | t(lang) }}</span><span class="sr-only">: {{ d.t }}</span></a>
+      {%- elif d.pv %}
+      <button type="button" class="lib-btn lib-btn-main" data-js-only data-lib-preview="{{ d.pv }}" data-title="{{ d.t }}" data-open="{{ d.u }}" data-dl="{{ d.dl }}" aria-label="{{ 'library.preview_aria' | t(lang, {title: d.t}) }}">{% icon "eye", "size-4" %}<span>{{ "common.preview" | t(lang) }}</span></button>
+      <a class="lib-btn lib-icon" href="{{ d.u }}" target="_blank" rel="noopener" aria-label="{{ 'library.open_aria' | t(lang, {title: d.t}) }}" title="{{ 'common.open' | t(lang) }}">{% icon "external-link", "size-4" %}</a>
+      {%- else %}
+      <a class="lib-btn lib-btn-main" href="{{ d.u }}" target="_blank" rel="noopener" aria-label="{{ 'library.open_aria' | t(lang, {title: d.t}) }}">{% icon "external-link", "size-4" %}<span>{{ "common.open" | t(lang) }}</span></a>
+      {%- endif %}
+      {%- if dlu %}
+      <a class="lib-btn lib-icon" href="{{ dlu }}" download target="_blank" rel="noopener" aria-label="{{ 'library.download_aria' | t(lang, {title: d.t}) }}" title="{{ 'common.download' | t(lang) }}">{% icon "download", "size-4" %}</a>
+      {%- endif %}
+      {%- if not d.pv %}
+      <button type="button" class="lib-btn lib-icon" data-js-only data-lib-copy="{{ d.u }}" aria-label="{{ 'library.copy_aria' | t(lang, {title: d.t}) }}" title="{{ 'common.copy_link' | t(lang) }}">{% icon "link", "size-4" %}</button>
+      {%- endif %}
+      <button type="button" class="lib-btn lib-icon" data-js-only data-lib-share="{{ d.u }}" data-title="{{ d.t }}" aria-label="{{ 'library.share_aria' | t(lang, {title: d.t}) }}" title="{{ 'common.share' | t(lang) }}">{% icon "share-2", "size-4" %}</button>
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro chip(facet, v, lang) -%}
+<button type="button" class="chip lib-chip" data-f="{{ facet }}" data-v="{{ v.key }}" aria-pressed="false">
+  {%- if facet == "src" %}<span class="lib-dot" data-tone="{{ v.key }}" aria-hidden="true"></span>{% endif -%}
+  <span>{{ v.label }}</span><span class="lib-chip-n" data-n>{{ v.count | libNum(lang) }}</span>
+</button>
+{%- endmacro %}
+
+{#- ---------- hero (the shared ui.pageHero: same height as every page) ----------
+    The visitor's actions ("Browse documents" → the list, and "Committee files" → the list filtered to the committee's
+    own files, ?src=neta, while the list holds the magazines' documents too; with nothing synced yet, the update
+    status alone) and three compact numbers (shown from 768px): every document, new this month (only once the month has one), the committee's files
+    — the per-source counts are on the Source filter chips.
+    On its right (the shared hero aside; hidden on smaller screens and at larger text, where the list follows right
+    away — side "hide", as on the committee's other pages) the Portfolio's card: "Flyers to share" — the committee's
+    PINNED flyers first (config/site.yml drive.pinned_flyers, in that order), then the newest others, as many files as
+    there are patterns (2 to 4) — else "Latest upload" (cmDocTeaser with `every`: any category, the list below starts
+    with the newest of every kind). The layout follows the count: 1 → a large picture beside its name, kind and date
+    (feature); 2 → two square tiles; 3–4 → compact rows (four rows keep the hero at its height; ui.njk's measures).
+    Its pictures open the page's ONE preview (data-lib-preview: library.js); its link goes to the list filtered to
+    that type (?cat=flyer — library.js applies a link to this same page in place). The magazine catalog the Library's
+    hero showed is on the Shop (and in the list: Type "Catalogs"). -#}
+{%- set teaser = ((db.drive.items | cmDocTabs(lang, pins)) | cmDocTeaser(pins, true)) if stats.bySrc.neta else null -%}
+<div id="documents" class="lib-page">
+{% call(slot) ui.pageHero(lang, "nav.documents" | t(lang), "library.subtitle" | t(lang), "folder-open", "committee.docs.eyebrow" | t(lang), { side: "hide" }) %}
+{%- if slot == "side" %}
+  {%- if teaser %}
+  {%- set nTeaser = teaser.docs | length %}
+  {%- set many = nTeaser > 1 %}
+  {#- 1 → feature · 2 → tiles · 3–4 → rows (as ui.heroAsideMedia lays out its pictures) -#}
+  {%- set haLayout = "feature" if nTeaser == 1 else ("tiles" if nTeaser == 2 else "rows") %}
+  {#- the category's word on this page: the Portfolio's "flyers" is the type "flyer"; a loose file's "Other" folder is "other" -#}
+  {%- set tKey = ({ "flyers": "flyer", "folder-other": "other", "folder-otros": "other" })[teaser.tab.key] or teaser.tab.key %}
+  {%- set tLabel = teaser.tab.label if tKey.startsWith("folder-") else (tKey | libCatLabel(lang)) %}
+  {% call ui.heroAside(("committee.docs.aside_flyers" if teaser.kind == "flyers" else "committee.docs.aside_title") | t(lang), lang, { id: "docs-aside-title", icon: ("megaphone" if teaser.kind == "flyers" else "sparkles"), href: ("/documents/" | lurl(lang)) + "?cat=" + tKey, linkLabel: "committee.docs.aside_more" | t(lang, { cat: tLabel }) }) %}
+  <ul class="hero-aside-{{ haLayout }}" role="list">
+    {%- for ld in teaser.docs %}
+    <li><a class="hero-aside-item" href="{{ ld.view }}" target="_blank" rel="noopener"{% if ld.preview %} data-lib-preview="{{ ld.preview }}" data-title="{{ ld.title }}" data-open="{{ ld.view }}" data-dl="{{ ld.download }}"{% endif %}>
+      <span class="hero-aside-thumb {{ 'is-square' if many else 'is-portrait' }} cm-ha-doc">{% icon ld.type.icon, "size-7" %}{% if ld.thumb %}<img src="{{ ld.thumb }}" alt="{{ ld.title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
+      <span class="hero-aside-item-body">
+        <span class="hero-aside-item-title">{{ ld.title }}</span>
+        {%- if not many %}
+        <span class="hero-aside-item-text">{{ ("committee.type." + ld.type.key) | t(lang) }}{% if ld.added %} · {{ "committee.docs.added" | t(lang, { date: (ld.added | fmtDate(lang, "medium")) }) }}{% endif %}</span>
+        {%- endif %}
+      </span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+  {% endcall %}
+  {%- endif %}
+{%- else %}
+  <div class="hero-actions">
+    {#- the visitor's actions (the committee's how-to is ui.memberHelp, below): the list; and — while it also holds the
+        magazines' documents — the committee's own files in one tap (the Source filter's "NETA 65 committee", which a
+        phone keeps folded behind "Filters": the Portfolio's view, for those who came for it). With JavaScript the
+        link filters the list in place (library.js) and its #lib-all only brings the list into view; without, it lands
+        on the <noscript> list of every committee file. -#}
+    {% if docs.length %}
+    <a class="btn-light" href="#lib-main">{% icon "layout-grid", "size-4" %} {{ "committee.docs.browse" | t(lang) }}</a>
+    {%- if stats.bySrc.neta and stats.bySrc.neta < docs.length %}
+    <a class="btn-on-dark" href="{{ '/documents/' | lurl(lang) }}?src=neta#lib-all">{% icon "users", "size-4" %} {{ "committee.docs.browse_committee" | t(lang) }}</a>
+    {%- endif %}
+    {% else %}
+    <a class="btn-light" href="{{ '/status/' | lurl(lang) }}">{% icon "activity", "size-4" %} {{ "library.how_status" | t(lang) }}</a>
+    {% endif %}
+  </div>
+  {%- if stats.total %}
+  {#- "new this month": only once the month has one (on the 1st it would say 0 until the next document comes) -#}
+  {{ ui.heroStats([
+    { value: stats.total | libNum(lang), label: "library.stat_total" | t(lang) },
+    { value: (stats.recent | libNum(lang)) if stats.recent else "", label: "library.stat_new" | t(lang) },
+    { value: (stats.bySrc.neta | libNum(lang)) if stats.bySrc.neta else "", label: "committee.docs.stat_files" | t(lang) }
+  ]) }}
+  {%- endif %}
+{%- endif %}
+{% endcall %}
+
+{% committeeNav lang, "documents", db %}
+
+{#- ---------- page start: search box + quick collections (right under the committee bar, which tucks into the
+     hero's fade: the find card starts a normal block below it — pt like the committee's other pages) ----------
+     Without JavaScript the search box, the collections, the filters, sort / view, "Load more" and the cards' Preview /
+     Copy link / Share would do nothing (the server renders the newest SSR_COUNT cards; library.js does the rest):
+     they are data-js-only (main.css), as Watch's filters, and the <noscript> under the list says so — and lists every
+     committee file, so no report or note is out of reach. -#}
+<div class="container-page pt-8 sm:pt-10">
+  <div class="lib-find">
+    <form id="lib-form" role="search" class="lib-find-form" action="{{ '/documents/' | lurl(lang) }}" method="get" autocomplete="off" data-js-only>
+      <label for="lib-q" class="sr-only">{{ "library.search_label" | t(lang) }}</label>
+      <div class="relative">
+        <span class="lib-find-ic pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint">{% icon "search", "size-5" %}</span>
+        <input id="lib-q" name="q" type="search" enterkeyhint="search" spellcheck="false" autocapitalize="off"
+               placeholder="{{ 'library.search_placeholder' | t(lang) }}"
+               class="lib-q lib-find-input"
+               aria-controls="lib-results" aria-describedby="lib-status">
+        <button type="button" id="lib-clear" class="lib-find-clear" aria-label="{{ 'library.search_clear' | t(lang) }}" hidden>{% icon "x", "size-5" %}</button>
+        <kbd id="lib-kbd" class="lib-find-kbd" aria-hidden="true">/</kbd>
+      </div>
+    </form>
+    {{ ui.freshness(updated, lang, { note: true, class: "lib-find-note" }) }}
+  </div>
+
+  {#- quick collections — only the ones that have documents (an empty one is left out) -#}
+  {%- set liveCols = cols | selectattr("count") %}
+  {% if docs.length and liveCols.length %}
+  <section class="mt-4" aria-labelledby="lib-cols-h" data-js-only>
+    <h2 id="lib-cols-h" class="sr-only">{{ "library.collections_title" | t(lang) }}</h2>
+    <div class="lib-cols" data-n="{{ liveCols.length }}" style="--lib-cols-n: {{ liveCols.length }}">
+      {% for c in liveCols %}
+      <button type="button" class="lib-col" data-col="{{ c.key }}" data-tone="{{ c.tone }}" aria-pressed="false">
+        <span class="lib-col-icon">{% icon c.icon, "size-5" %}</span>
+        <span class="lib-col-text">
+          {#- (a General Service Conference's: "77th GSC" to everyone, its whole name added for screen readers — c.full,
+              round 46. The short words stay in the button's name — "77th GSC (77th General Service Conference) …":
+              WCAG 2.5.3 Label in Name, a voice-control user says what the tile shows; tests/test_a11y_layout.py
+              LabelInName. A card's badge, which is no button, may swap them: docCard.) -#}
+          <span class="lib-col-label">{{ c.label }}{% if c.full %}<span class="sr-only"> ({{ c.full }})</span>{% endif %}</span>
+          <span class="lib-col-desc">{{ c.desc }}</span>
+        </span>
+        <span class="lib-col-n">{{ c.count | libNum(lang) }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+
+{#- ---------- browse: filters (fixed-width sidebar) + results (grow with the screen) ---------- -#}
+{% if not docs.length %}
+{#- nothing synced yet: the shared page-level empty card (the visitor action is the hero's), then the member how-to -#}
+<div class="container-page pt-10 pb-12 sm:pt-12 sm:pb-16" id="lib-main">
+  {{ ui.pageEmpty("folder-open", "library.empty_title" | t(lang), "library.empty_text" | t(lang), { id: "lib-empty-title" }) }}
+</div>
+{% else %}
+<section class="container-page pt-10 pb-12 sm:pt-12 sm:pb-16" id="lib-main" aria-labelledby="lib-results-h">
+  <div class="layout-sidebar">
+    {#- filters (JavaScript only: without it the list takes the whole width — library.css) -#}
+    <div data-js-only>
+      <button type="button" id="lib-facets-toggle" class="btn-secondary w-full justify-between lg:hidden" aria-expanded="false" aria-controls="lib-facets">
+        <span class="inline-flex items-center gap-2">{% icon "sliders-horizontal", "size-4" %} {{ "library.filters" | t(lang) }} <span id="lib-facets-n" class="badge-gv" hidden>0</span></span>
+        {% icon "chevron-down", "size-4 lib-chev" %}
+      </button>
+      {#- a <section> (a named region), not an <aside>: inside the page's named section an aside was a landmark
+          within a landmark -#}
+      <section id="lib-facets" class="lib-facets hidden lg:block" aria-label="{{ 'library.filters' | t(lang) }}">
+        <h2 class="mb-4 hidden font-display text-xl font-semibold lg:block">{{ "library.filters_title" | t(lang) }}</h2>
+        {#- Source · Type · Format · Language · Year · Panel (only once there are two) — multi-select within a group,
+            every group at once; a value with nothing left under the other filters hides (library.js data-zero) -#}
+        {% set groups = [["src", "library.facet_src", facets.src], ["cat", "library.facet_cat", facets.cat], ["fmt", "library.facet_fmt", facets.fmt], ["lang", "library.facet_lang", facets.lang], ["year", "library.facet_year", facets.year], ["panel", "library.facet_panel", (facets.panel if multiPanel else [])]] %}
+        {% for g in groups %}{% if g[2].length %}
+        <div class="lib-facet" role="group" aria-labelledby="lib-f-{{ g[0] }}">
+          <h3 id="lib-f-{{ g[0] }}" class="eyebrow mb-2.5 font-sans">{{ g[1] | t(lang) }}</h3>
+          <div class="flex flex-wrap gap-2">{% for v in g[2] %}{{ chip(g[0], v, lang) }}{% endfor %}</div>
+        </div>
+        {% endif %}{% endfor %}
+        {#- "Only new" (?new=1): a toggle of its own — the documents marked new (the "New" badge on their cards) -#}
+        {% if facets.nw %}
+        <div class="lib-facet" role="group" aria-labelledby="lib-f-new">
+          <h3 id="lib-f-new" class="eyebrow mb-2.5 font-sans">{{ "library.facet_new" | t(lang) }}</h3>
+          <div class="flex flex-wrap gap-2"><button type="button" id="lib-only-new" class="chip lib-chip" aria-pressed="false">{% icon "sparkles", "size-4" %}<span>{{ "library.only_new" | t(lang) }}</span><span class="lib-chip-n" data-n>{{ facets.nw | libNum(lang) }}</span></button></div>
+        </div>
+        {% endif %}
+        <button type="button" id="lib-clear-all" class="btn-ghost btn-sm mt-2 w-full" hidden>{% icon "x", "size-4" %} {{ "library.clear_all" | t(lang) }}</button>
+        {#- phones and tablets (the filters fold above the list, a long panel): done — the panel folds and the list comes
+            into view, its heading focused; the button says the list's count (library.js renderStatus) -#}
+        <button type="button" id="lib-facets-done" class="btn-primary mt-3 w-full lg:hidden">{% icon "arrow-down", "size-4" %} <span data-done>{{ ("library.show_one" | t(lang)) if docs.length == 1 else ("library.show_n" | t(lang, {n: docs.length | libNum(lang)})) }}</span></button>
+      </section>
+    </div>
+
+    {#- results -#}
+    <div class="min-w-0">
+      {%- set libStatus -%}<span id="lib-status" role="status" aria-live="polite">{{ ("library.count_one" | t(lang)) if docs.length == 1 else ("library.count_all" | t(lang, {n: docs.length | libNum(lang)})) }}</span>{%- endset %}
+      {% call ui.sectionHead("library.results_title" | t(lang), libStatus, "", "", "files", { eyebrow: "library.results_eyebrow" | t(lang), tone: "text-gv", id: "lib-results-h", lang: lang, class: "mb-0! sm:mb-0!" }) %}
+        <div class="flex items-center gap-2" data-js-only>
+          <label class="sr-only" for="lib-sort">{{ "library.sort_label" | t(lang) }}</label>
+          <div class="relative">
+            <select id="lib-sort" class="input lib-select h-11 w-auto cursor-pointer appearance-none py-0 pr-9 pl-3.5 text-sm font-medium">
+              <option value="rel" hidden>{{ "library.sort_relevance" | t(lang) }}</option>
+              <option value="new" selected>{{ "library.sort_new" | t(lang) }}</option>
+              <option value="old">{{ "library.sort_old" | t(lang) }}</option>
+              <option value="az">{{ "library.sort_az" | t(lang) }}</option>
+            </select>
+            <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted">{% icon "chevron-down", "size-4" %}</span>
+          </div>
+          <div class="lib-view" role="group" aria-label="{{ 'library.view_label' | t(lang) }}">
+            <button type="button" data-view="grid" aria-pressed="true" title="{{ 'library.view_grid' | t(lang) }}"><span class="sr-only">{{ "library.view_grid" | t(lang) }}</span>{% icon "layout-grid", "size-[1.1rem]" %}</button>
+            <button type="button" data-view="list" aria-pressed="false" title="{{ 'library.view_list' | t(lang) }}"><span class="sr-only">{{ "library.view_list" | t(lang) }}</span>{% icon "list", "size-[1.1rem]" %}</button>
+          </div>
+        </div>
+      {% endcall %}
+
+      <div id="lib-active" class="mt-4 flex flex-wrap items-center gap-2" hidden></div>
+      <p id="lib-partial" class="mt-4 flex items-start gap-2 rounded-xl bg-lv-soft px-4 py-3 text-sm text-lv-strong" hidden>{% icon "info", "size-4 mt-0.5" %}<span>{{ "library.partial" | t(lang) }}</span></p>
+      <div id="lib-error" class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" role="alert" hidden>
+        <span class="inline-flex items-center gap-2">{% icon "circle-x", "size-4 text-danger" %} {{ "library.load_error" | t(lang) }}</span>
+        <button type="button" id="lib-retry" class="btn-secondary btn-sm">{% icon "refresh-cw", "size-4" %} {{ "library.retry" | t(lang) }}</button>
+      </div>
+      {#- the list shown is neither this page's own nor a newer one: its own could not be had (library.js settle) -#}
+      <div id="lib-older" class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" role="status" hidden>
+        <span class="inline-flex items-center gap-2">{% icon "info", "size-4 shrink-0" %} {{ "library.older_list" | t(lang) }}</span>
+        <button type="button" id="lib-older-retry" class="btn-secondary btn-sm">{% icon "refresh-cw", "size-4" %} {{ "library.retry" | t(lang) }}</button>
+      </div>
+
+      <div id="lib-results" class="lib-results mt-6 sm:mt-8" data-view="grid">
+        {#- Pick the saved / URL / phone-default layout before the cards paint (no flash). Removed by library.js on re-render. -#}
+        <script>(function(e){try{var v=new URLSearchParams(location.search).get("view");try{v=v||localStorage.getItem("lib-view")}catch(x){}v=v||(innerWidth<640?"list":"grid");e.parentNode.setAttribute("data-view",v==="list"?"list":"grid")}catch(x){}})(document.currentScript)</script>
+        {%- for d in docs | limit(SSR_COUNT) %}
+        {{ docCard(d, lang, cardOpts) }}
+        {%- endfor %}
+      </div>
+
+      <div id="lib-empty" class="mt-5" hidden>
+        <div class="empty-state">
+          <span class="lib-empty-icon mx-auto mb-3 grid size-12 place-items-center rounded-full bg-surface-2 text-faint" data-empty-icon>{% icon "search-x", "size-6" %}</span>
+          <p class="font-semibold text-ink" data-empty-title>{{ "library.none_title" | t(lang) }}</p>
+          <p class="mx-auto mt-1 max-w-md text-sm" data-empty-text>{{ "library.none_text" | t(lang) }}</p>
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
+            <button type="button" class="btn-secondary btn-sm" data-lib-reset>{% icon "x", "size-4" %} {{ "library.clear_all" | t(lang) }}</button>
+            <a class="btn-ghost btn-sm" id="lib-site-search" href="{{ '/search/' | lurl(lang) }}">{% icon "search", "size-4" %} {{ "library.search_site" | t(lang) }}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center gap-2" id="lib-more-wrap"{% if docs.length <= SSR_COUNT %} hidden{% endif %} data-js-only>
+        <button type="button" id="lib-more" class="btn-secondary min-w-48">{% icon "arrow-down", "size-4" %} {{ "library.load_more" | t(lang) }}</button>
+        <p id="lib-shown" class="text-xs text-faint">{{ "library.count_shown" | t(lang, {shown: ssrShown | libNum(lang), n: docs.length | libNum(lang)}) }}</p>
+      </div>
+      {#- Without JavaScript: what the list is, then EVERY committee file by type (libCommitteeGroups — the Portfolio
+          listed them all; among ~150 documents the older reports and notes fall past the first SSR_COUNT). Its
+          #lib-all is where the Meetings page's "Agendas and past reports" link and the hero's "Committee files" land
+          without JavaScript (with it, the link's ?col=reports / ?src=neta filters the list, and library.js reads the
+          anchor, which the live page has not got, as "the list": in view, the anchor left out of the address). -#}
+      {%- set nsGroups = docs | libCommitteeGroups(lang) %}
+      <noscript>
+        <p class="mt-6 rounded-xl bg-surface-2 px-4 py-3 text-center text-sm text-muted">{{ "library.noscript" | t(lang, {shown: ssrShown | libNum(lang), n: docs.length | libNum(lang)}) }}</p>
+        {%- if nsGroups.length %}
+        <section id="lib-all" class="mt-8" aria-labelledby="lib-all-h">
+          <h3 id="lib-all-h" class="font-display text-xl font-semibold">{{ "library.noscript_committee" | t(lang) }}</h3>
+          {%- for g in nsGroups %}
+          <h4 class="eyebrow mt-6 mb-2 font-sans">{{ g.label }} · {{ g.docs.length | libNum(lang) }}</h4>
+          <ul class="space-y-1.5 text-sm" role="list">
+            {%- for d in g.docs %}
+            <li><a class="link" href="{{ d.u }}" target="_blank" rel="noopener"{% if not d.o and d.tl != lang %} lang="{{ d.tl }}"{% endif %}>{{ d.t }}</a>{% if d.d %} <span class="text-faint">· <time datetime="{{ d.d }}">{{ d.d | fmtDate(lang, "month" if d.dp == "m" else "medium") }}</time></span>{% endif %}</li>
+            {%- endfor %}
+          </ul>
+          {%- endfor %}
+        </section>
+        {%- endif %}
+      </noscript>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{#- ---------- how it works: three short points, then "ask us" (the copyright line closes it) ---------- -#}
+<section class="container-page" aria-labelledby="lib-how-h">
+  {{ ui.sectionHead("library.how_title" | t(lang), "library.how_sub" | t(lang), "", "", "info", { eyebrow: "library.how_eyebrow" | t(lang), tone: "text-gv", id: "lib-how-h", lang: lang }) }}
+  <ul class="grid grid-cols-1 gap-5 md:grid-cols-3" role="list">
+    <li class="panel-muted">
+      <h3 class="card-h"><span>{% icon "badge-check", "size-5" %}</span>{{ "library.how_official_title" | t(lang) }}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">{{ "library.how_official" | t(lang) }}</p>
+    </li>
+    <li class="panel-muted">
+      <h3 class="card-h"><span class="text-vine!">{% icon "folder-open", "size-5" %}</span>{{ "library.how_drive_title" | t(lang) }}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">{{ "library.how_drive" | t(lang) }}</p>
+      {% if docs.length and not stats.bySrc.neta %}<p class="mt-3 flex items-start gap-1.5 border-t border-line pt-3 text-xs leading-relaxed text-muted">{% icon "hourglass", "mt-0.5 size-3.5 shrink-0 text-vine" %}<span>{{ "library.how_drive_empty" | t(lang) }}</span></p>{% endif %}
+    </li>
+    <li class="panel-muted">
+      <h3 class="card-h"><span class="text-lv!">{% icon "languages", "size-5" %}</span>{{ "library.how_lang_title" | t(lang) }}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">{{ "library.how_lang" | t(lang) }}</p>
+    </li>
+  </ul>
+  <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-sm text-muted">{{ "library.ask" | t(lang) }}</p>
+    <a class="btn-secondary btn-sm self-start sm:self-auto" href="mailto:{{ site.contact_email }}">{% icon "mail", "size-4" %} {{ "library.ask_cta" | t(lang) }}</a>
+  </div>
+  <p class="mt-4 text-xs text-faint">{{ "library.copyright" | t(lang) }}</p>
+</section>
+
+{#- ---------- For committee members (collapsed, #how-docs — an address with it opens it: library.js): how to add
+     documents — the steps, where a file goes on the Drive, the two Drive actions (Open Drive folder · Ask for upload
+     access) and the folder names (the Portfolio's how-to, as it was) ---------- -#}
+<div class="container-page pt-10 sm:pt-12">
+  {% call ui.memberHelp(lang, "committee.docs.how_btn" | t(lang), { id: "how-docs" }) %}
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-10">
+    <div>
+      <h2 class="card-h"><span>{% icon "list-checks", "size-5" %}</span>{{ "committee.docs.how_title" | t(lang) }}</h2>
+      <ol class="mt-5 space-y-4">
+        {% for k in ["1", "2", "3"] %}
+        <li class="flex gap-3.5">
+          <span class="step-num" aria-hidden="true">{{ k }}</span>
+          <p class="leading-relaxed text-muted"><strong class="text-ink">{{ ("committee.docs.how_" + k + "_title") | t(lang) }}</strong> {{ ("committee.docs.how_" + k) | t(lang, { panel: (di.panel.label if di.panel else "Panel") }) }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="mt-5">
+        <p class="eyebrow">{{ "committee.docs.empty_where" | t(lang) }}</p>
+        {% cmDrivePath lang, di, "reports", ("committee.docs.empty_example" | t(lang)) %}
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        {% if di.url %}<a class="btn-primary" href="{{ di.url }}" target="_blank" rel="noopener">{% icon "folder-open", "size-4" %} {{ "committee.drive.open_folder" | t(lang) }}</a>{% endif %}
+        <a class="btn-secondary" href="mailto:{{ site.contact_email }}?subject={{ 'committee.docs.mail_subject' | t(lang) | urlencode }}">{% icon "mail", "size-4" %} {{ "committee.docs.ask_access" | t(lang) }}</a>
+      </div>
+      {% if not stats.bySrc.neta %}{% cmDriveChecked lang, di %}{% endif %}
+    </div>
+    <div class="panel-muted">
+      <p class="eyebrow">{{ "committee.docs.folders_title" | t(lang) }}</p>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+        {#- [folder, its Spanish word, icon, the type it makes when that has no committee.docs.goes_<folder> line] — a
+            General Service Conference's folder by its number (round 46: "77gsc" → "77th General Service Conference") -#}
+        {% for f in [["reports", "informes", "file-chart-column"], ["notes", "notas", "notepad-text"], ["slides", "presentaciones", "presentation"], ["workshops", "talleres", "graduation-cap"], ["flyers", "volantes", "megaphone"], ["forms", "formularios", "file-pen-line"], ["77gsc", "77csg", "landmark", "gsc-77"], ["photos", "fotos", "images"], ["bulletin", "boletín", "bell-ring"]] %}
+        <li class="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5 rounded-xl bg-surface px-3 py-2.5 text-sm">
+          <span class="text-gv">{% icon f[2], "size-4" %}</span>
+          <span class="font-mono text-[0.8rem] font-semibold text-ink"{% if lang != "en" %} title="{{ f[1] }}"{% endif %}>{{ f[0] }}</span>
+          <span class="ml-auto text-xs text-muted">{{ (f[3] | libCatLabel(lang)) if f[3] else (("committee.docs.goes_" + f[0]) | t(lang)) }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="mt-4 flex gap-2 text-xs leading-relaxed text-muted">{% icon "info", "size-4 shrink-0 text-faint" %} {{ "committee.docs.folders_note" | t(lang) }}</p>
+    </div>
+  </div>
+  {% endcall %}
+</div>
+</div>
+
+{#- ---------- the ONE preview dialog (native <dialog>: focus trap + Esc built in) — the cards' Preview and the hero
+     card's pictures (data-lib-preview, library.js). Drive's viewer: documents, decks, pictures, videos (fullscreen). ---------- -#}
+<dialog id="lib-preview" class="lib-dialog m-auto" aria-labelledby="lib-preview-title">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
+      <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-vine-soft text-vine">{% icon "eye", "size-[1.1rem]" %}</span>
+      <h2 id="lib-preview-title" class="min-w-0 flex-1 truncate font-display text-lg font-semibold">{{ "common.preview" | t(lang) }}</h2>
+      <a id="lib-preview-open" class="btn-secondary btn-sm hidden sm:inline-flex" href="#" target="_blank" rel="noopener">{% icon "external-link", "size-4" %} {{ "common.open" | t(lang) }}</a>
+      <a id="lib-preview-dl" class="btn-secondary btn-sm hidden sm:inline-flex" href="#" target="_blank" rel="noopener" download>{% icon "download", "size-4" %} {{ "common.download" | t(lang) }}</a>
+      <button type="button" class="grid size-11 shrink-0 place-items-center rounded-full hover:bg-surface-2" data-lib-close aria-label="{{ 'common.close' | t(lang) }}">{% icon "x", "size-5" %}</button>
+    </div>
+    <div class="relative flex-1 bg-surface-2">
+      <iframe id="lib-preview-frame" title="{{ 'common.preview' | t(lang) }}" class="absolute inset-0 size-full border-0" loading="lazy" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
+    </div>
+    <div class="flex items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-xs text-faint sm:px-5">
+      <span>{{ "library.preview_hint" | t(lang) }}</span>
+      <span class="flex gap-2 sm:hidden">
+        <a id="lib-preview-open-m" class="btn-secondary btn-sm" href="#" target="_blank" rel="noopener">{% icon "external-link", "size-4" %} {{ "common.open" | t(lang) }}</a>
+      </span>
+    </div>
+  </div>
+</dialog>
+
+{#- ---------- icons + strings for library.js ---------- (`list`: which list the page was built with, its data's time —
+     data-lastmod: that moves with every sync, no change of the page: eleventy/lastmod.js) -#}
+<template id="lib-icons">
+  {%- for name in ["grapes", "users", "external-link", "download", "link", "share-2", "eye", "check", "x", "languages", "badge-check", "book-open", "newspaper", "megaphone", "mail", "list-checks", "notebook-pen", "clipboard-list", "hand-heart", "book-marked", "file-chart-column", "notepad-text", "presentation", "graduation-cap", "file-pen-line", "landmark", "file-text", "folder", "folder-open", "calendar-days", "unlink", "search-x", "pin", "layers", "refresh-cw", "clipboard-pen-line"] %}
+  <i data-icon="{{ name }}">{% icon name, "size-4" %}</i>
+  {%- endfor %}
+</template>
+<script type="application/json" id="lib-config" data-lastmod="skip:list">{{ {
+  lang: lang,
+  locale: "es-US" if lang == "es" else "en-US",
+  index: "/library-index.json" | lurl(lang),
+  list: db | libIndexStamp(lang, site, presentations),
+  search: "/search/" | lurl(lang),
+  present: "/orientation/" | lurl(lang),
+  pageSize: SSR_COUNT,
+  ssr: ssrShown,
+  total: docs.length,
+  multiPanel: multiPanel,
+  catIcons: facets.cat | libCatIconMap,
+  catShort: facets.cat | libCatShortMap,
+  known: facets | libKnown(lang),
+  src: { gv: "Grapevine", lv: "La Viña", neta: "NETA 65" },
+  srcLong: { gv: "library.src.gv" | t(lang), lv: "library.src.lv" | t(lang), neta: "library.src.neta" | t(lang) },
+  langs: { en: "library.lang.en" | t(lang), es: "library.lang.es" | t(lang), fr: "library.lang.fr" | t(lang) },
+  langTitle: { en: "library.lang_title.en" | t(lang), es: "library.lang_title.es" | t(lang), fr: "library.lang_title.fr" | t(lang) },
+  ft: { pdf: "library.ft.pdf" | t(lang), doc: "library.ft.doc" | t(lang), slides: "library.ft.slides" | t(lang), form: "library.ft.form" | t(lang), image: "library.ft.image" | t(lang), video: "library.ft.video" | t(lang), file: "library.ft.file" | t(lang) },
+  cols: cols | libColsConfig,
+  s: {
+    countAll: "library.count_all" | t(lang), countOne: "library.count_one" | t(lang),
+    countMatch: "library.count_match" | t(lang), countMatchOne: "library.count_match_one" | t(lang),
+    countShown: "library.count_shown" | t(lang), pages: "common.pages" | t(lang), pageOne: "library.page_one" | t(lang),
+    orphan: "library.orphan" | t(lang), eventOn: "library.event_on" | t(lang), opensOn: "library.opens_on" | t(lang),
+    isNew: "common.new" | t(lang), auto: "common.auto_translated" | t(lang), autoHelp: "common.auto_translated_help" | t(lang),
+    foundOn: "library.found_on" | t(lang), original: "library.original_title" | t(lang), versions: "library.versions" | t(lang),
+    open: "common.open" | t(lang), download: "common.download" | t(lang), preview: "common.preview" | t(lang),
+    copyLink: "common.copy_link" | t(lang), share: "common.share" | t(lang), copied: "common.copied" | t(lang),
+    openAria: "library.open_aria" | t(lang), downloadAria: "library.download_aria" | t(lang), copyAria: "library.copy_aria" | t(lang),
+    shareAria: "library.share_aria" | t(lang), previewAria: "library.preview_aria" | t(lang),
+    removeFilter: "library.remove_filter" | t(lang), collection: "library.collection" | t(lang), onlyNew: "library.only_new" | t(lang),
+    noneTitle: "library.none_title" | t(lang), noneText: "library.none_text" | t(lang),
+    colEmptyTitle: "library.col_empty_title" | t(lang), colEmptyText: "library.col_empty_text" | t(lang), colEmptyReports: "library.col_empty_reports" | t(lang), howDocs: "committee.docs.how_btn" | t(lang),
+    typeEmptyDrive: "library.type_empty_drive" | t(lang),
+    showN: "library.show_n" | t(lang), showOne: "library.show_one" | t(lang), showNone: "library.show_none" | t(lang),
+    pinned: "committee.docs.pinned" | t(lang), added: "committee.docs.added" | t(lang), signUp: "committee.docs.sign_up" | t(lang),
+    presentWeb: "committee.docs.present_web" | t(lang), presentNote: "committee.docs.present_web_note" | t(lang)
+  }
+} | jsonScript | safe }}</script>

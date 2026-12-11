@@ -1,0 +1,8 @@
+/* /assets/css/crossword.css — the Grapevine & La Viña Crossword (areas/games.css: the builder frame every game shares,
+   the paper, printing; areas/crossword.css: the grid, the clues, the word bank), only on its page: /games/crossword/
+   (pageStyles in src/pages/games-crossword.njk). One of the page-area stylesheets: see "Page-area styles" at the end of
+   main.css; tests/test_page_weight.py AREA_INCLUDES says this entry carries the games area too. @reference reads
+   main.css (theme, variants, utilities for @apply) without writing any of it here. */
+@reference "./main.css";
+@import "./areas/games.css";
+@import "./areas/crossword.css";

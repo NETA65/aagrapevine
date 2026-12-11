@@ -1,0 +1,2726 @@
+{
+ "updated": "2026-12-11T00:26:39Z",
+ "fixture": false,
+ "botm": [
+  {
+   "id": "botm:gv",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Into Action: Stories from AA Grapevine",
+   "url": "https://www.aagrapevine.org/store/action-stories-aa-grapevine-softcover",
+   "page_url": "https://www.aagrapevine.org/BOTM",
+   "image": "/assets/cache/shop/6cf883971ba2a7a0.webp",
+   "price": 14.99,
+   "sale_price": 11.99,
+   "discount_pct": 20,
+   "currency": "USD",
+   "sku": "GV28",
+   "starts": "2026-11-15",
+   "ends": "2026-12-14",
+   "month_label": "December",
+   "blurb": "This collection of Grapevine stories shows the many ways members work the program of AA. Written by men and women, young and old, with different lengths of sobriety, the articles in this book highlight how members practice the Twelve Steps, use our literature and slogans, and get into service, sponsorship and fellowship. The stories demonstrate the various ways members get active in AA to stay…",
+   "read": "2026-12-10",
+   "price_stale": false,
+   "i18n": {
+    "title": {
+     "en": "Into Action: Stories from AA Grapevine",
+     "es": "En acción: historias de AA Grapevine"
+    },
+    "blurb": {
+     "en": "This collection of Grapevine stories shows the many ways members work the program of AA. Written by men and women, young and old, with different lengths of sobriety, the articles in this book highlight how members practice the Twelve Steps, use our literature and slogans, and get into service, sponsorship and fellowship. The stories demonstrate the various ways members get active in AA to stay…",
+     "es": "Esta colección de historias de Grapevine muestra las muchas maneras en que los miembros trabajan el programa de AA. Escrito por hombres y mujeres, jóvenes y viejos, con diferentes longitudes de sobriedad, los artículos en este libro destacan cómo los miembros practican los Doce Pasos, usan nuestra literatura y lemas, y entran en servicio, padrinazgo y compañerismo. Las historias demuestran las diversas maneras en que los miembros se activan en AA para permanecer …"
+    },
+    "month_label": {
+     "en": "December",
+     "es": "Diciembre"
+    }
+   },
+   "machine": [
+    "es"
+   ]
+  },
+  {
+   "id": "botm:lv",
+   "pub": "lv",
+   "lang": "es",
+   "title": "El lenguaje del corazón: los escritos de Bill W. para el Grapevine",
+   "url": "https://www.aalavina.org/tienda/el-lenguaje-del-corazon",
+   "page_url": "https://www.aalavina.org/libro-del-mes",
+   "image": "/assets/cache/shop/fecca25da58205f0.webp",
+   "price": 16.99,
+   "sale_price": 13.59,
+   "discount_pct": 20,
+   "currency": "USD",
+   "sku": "SGV08",
+   "starts": "2026-10-15",
+   "ends": "2026-12-14",
+   "month_label": "Diciembre",
+   "blurb": "En este volumen están todos los artículos de Bill Grapevine, incluyendo sus primeros pensamientos sobre las Tradiciones, la crónica de sus batallas contra la depresión crónica, su orgullo espiritual, y los recuerdos de una noche entera de tragos con Ebby, además de una vívida descripción de cómo llegó a organizar los Pasos (había seis en el primer borrador).",
+   "read": "2026-12-10",
+   "price_stale": false,
+   "i18n": {
+    "title": {
+     "en": "The Language of the Heart: Bill W.'s Grapevine Writings",
+     "es": "El lenguaje del corazón: los escritos de Bill W. para el Grapevine"
+    },
+    "blurb": {
+     "en": "In this volume are all the articles of Bill Grapevine, including his first thoughts on Traditions, the chronicle of his battles against chronic depression, his spiritual pride, and the memories of an entire night of drinks with Ebby, in addition to a vivid description of how he came to organize the Steps (there were six in the first draft).",
+     "es": "En este volumen están todos los artículos de Bill Grapevine, incluyendo sus primeros pensamientos sobre las Tradiciones, la crónica de sus batallas contra la depresión crónica, su orgullo espiritual, y los recuerdos de una noche entera de tragos con Ebby, además de una vívida descripción de cómo llegó a organizar los Pasos (había seis en el primer borrador)."
+    },
+    "month_label": {
+     "en": "December",
+     "es": "Diciembre"
+    }
+   },
+   "machine": [
+    "en"
+   ]
+  }
+ ],
+ "bulk_discounts": {
+  "source_url": "https://www.aagrapevine.org/store/action-stories-aa-grapevine-softcover",
+  "tiers": [
+   {
+    "min": 1,
+    "max": 4,
+    "off": 0.0
+   },
+   {
+    "min": 5,
+    "max": 9,
+    "off": 0.5
+   },
+   {
+    "min": 10,
+    "max": 19,
+    "off": 1.0
+   },
+   {
+    "min": 20,
+    "max": 29,
+    "off": 2.0
+   },
+   {
+    "min": 30,
+    "max": null,
+    "off": 3.0
+   }
+  ],
+  "note": {
+   "en": "These discounts apply exclusively to physical books. Subscriptions and gift certificates are not included.",
+   "es": "Esta oferta se aplica exclusivamente a libros físicos. No incluye suscripciones ni certificados de regalo."
+  }
+ },
+ "subscriptions": [
+  {
+   "pub": "gv",
+   "region": "us",
+   "url": "https://www.aagrapevine.org/store/us-subscriptions",
+   "plans": [
+    {
+     "type": "print",
+     "term_months": 12,
+     "title": "Grapevine Print Subscriptions: 1-Year",
+     "price": 36.0,
+     "currency": "USD",
+     "sku": "GVUS1",
+     "url": "https://www.aagrapevine.org/store/grapevine-print-subscriptions-1-year",
+     "image": "/assets/cache/shop/b863047b363d0518.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 35.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 35.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 34.0
+      }
+     ],
+     "change": {
+      "key": "2027-01",
+      "new": 39.0,
+      "stale": true
+     }
+    },
+    {
+     "type": "print",
+     "term_months": 24,
+     "title": "Grapevine Print Subscriptions: 2-Years",
+     "price": 68.0,
+     "currency": "USD",
+     "sku": "GVUS2",
+     "url": "https://www.aagrapevine.org/store/grapevine-print-subscriptions-2-years",
+     "image": "/assets/cache/shop/b863047b363d0518.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 67.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 67.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 66.0
+      }
+     ]
+    },
+    {
+     "type": "print",
+     "term_months": 36,
+     "title": "Grapevine Print Subscriptions: 3-Years",
+     "price": 90.0,
+     "currency": "USD",
+     "sku": "GVUS3",
+     "url": "https://www.aagrapevine.org/store/grapevine-print-subscriptions-3-years",
+     "image": "/assets/cache/shop/b863047b363d0518.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 89.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 89.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 88.0
+      }
+     ]
+    },
+    {
+     "type": "complete",
+     "term_months": 1,
+     "title": "Grapevine Complete Subscription: 1-Month",
+     "price": 6.0,
+     "currency": "USD",
+     "sku": "GVV1M",
+     "url": "https://www.aagrapevine.org/store/grapevine-complete-subscription-1-month",
+     "image": "/assets/cache/shop/7c0246762f596900.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 12,
+     "title": "Grapevine Complete Subscription: 1-Year",
+     "price": 56.0,
+     "currency": "USD",
+     "sku": "GVV1Y",
+     "url": "https://www.aagrapevine.org/store/grapevine-complete-subscription-1-year",
+     "image": "/assets/cache/shop/7c0246762f596900.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 24,
+     "title": "Grapevine Complete Subscription: 2-Years",
+     "price": 98.0,
+     "currency": "USD",
+     "sku": "GVV2Y",
+     "url": "https://www.aagrapevine.org/store/grapevine-complete-subscription-2-years",
+     "image": "/assets/cache/shop/7c0246762f596900.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 36,
+     "title": "Grapevine Complete Subscription: 3-Years",
+     "price": 130.0,
+     "currency": "USD",
+     "sku": "GVV3Y",
+     "url": "https://www.aagrapevine.org/store/grapevine-complete-subscription-3-years",
+     "image": "/assets/cache/shop/7c0246762f596900.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 1,
+     "title": "Grapevine Digital Subscription: 1-Month",
+     "price": 2.99,
+     "currency": "USD",
+     "sku": "GO1M",
+     "url": "https://www.aagrapevine.org/store/grapevine-digital-subscription-1-month",
+     "image": "/assets/cache/shop/7622944ef45fbb93.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 12,
+     "title": "Grapevine Digital Subscription: 1-Year",
+     "price": 29.99,
+     "currency": "USD",
+     "sku": "GO1Y",
+     "url": "https://www.aagrapevine.org/store/grapevine-digital-subscription-1-year",
+     "image": "/assets/cache/shop/7622944ef45fbb93.webp",
+     "volume": [],
+     "change": {
+      "key": "2027-01",
+      "new": 34.0,
+      "stale": true
+     }
+    },
+    {
+     "type": "digital",
+     "term_months": 24,
+     "title": "Grapevine Digital Subscription: 2-Year",
+     "price": 49.0,
+     "currency": "USD",
+     "sku": "GO2Y",
+     "url": "https://www.aagrapevine.org/store/grapevine-digital-subscription-2-year",
+     "image": "/assets/cache/shop/7622944ef45fbb93.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 36,
+     "title": "Grapevine Digital Subscription: 3-Year",
+     "price": 69.0,
+     "currency": "USD",
+     "sku": "GO3Y",
+     "url": "https://www.aagrapevine.org/store/grapevine-digital-subscription-3-year",
+     "image": "/assets/cache/shop/7622944ef45fbb93.webp",
+     "volume": []
+    }
+   ]
+  },
+  {
+   "pub": "gv",
+   "region": "ca",
+   "url": "https://www.aagrapevine.org/store/canada-subscriptions",
+   "plans": [
+    {
+     "type": "print",
+     "term_months": 12,
+     "title": "Canada: Grapevine Print Subscription: 1-Year",
+     "price": 36.0,
+     "currency": "USD",
+     "sku": "GVCAN1",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-print-subscription-1-year",
+     "image": "/assets/cache/shop/b863047b363d0518.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 35.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 35.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 34.0
+      }
+     ],
+     "change": {
+      "key": "2027-01",
+      "new": 39.0,
+      "stale": true
+     }
+    },
+    {
+     "type": "print",
+     "term_months": 24,
+     "title": "Canada: Grapevine Print Subscription: 2-Years",
+     "price": 68.0,
+     "currency": "USD",
+     "sku": "GVCAN2",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-print-subscription-2-years",
+     "image": "/assets/cache/shop/b863047b363d0518.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 67.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 67.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 66.0
+      }
+     ]
+    },
+    {
+     "type": "print",
+     "term_months": 36,
+     "title": "Canada: Grapevine Print Subscription: 3-Years",
+     "price": 90.0,
+     "currency": "USD",
+     "sku": "GVCAN3",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-print-subscription-3-years",
+     "image": "/assets/cache/shop/b863047b363d0518.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 89.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 89.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 88.0
+      }
+     ]
+    },
+    {
+     "type": "complete",
+     "term_months": 1,
+     "title": "Canada: Grapevine Complete Subscription: 1-Month",
+     "price": 6.0,
+     "currency": "USD",
+     "sku": "GVVCA1M",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-complete-subscription-1-month",
+     "image": "/assets/cache/shop/7c0246762f596900.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 12,
+     "title": "Canada: Grapevine Complete Subscription: 1-Year",
+     "price": 56.0,
+     "currency": "USD",
+     "sku": "GVVCAN",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-complete-subscription-1-year",
+     "image": "/assets/cache/shop/7c0246762f596900.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 24,
+     "title": "Canada: Grapevine Complete Subscription: 2-Years",
+     "price": 98.0,
+     "currency": "USD",
+     "sku": "GVVCA2",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-complete-subscription-2-years",
+     "image": "/assets/cache/shop/7c0246762f596900.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 36,
+     "title": "Canada: Grapevine Complete Subscription: 3-Years",
+     "price": 130.0,
+     "currency": "USD",
+     "sku": "GVVCA3",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-complete-subscription-3-years",
+     "image": "/assets/cache/shop/7c0246762f596900.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 1,
+     "title": "Canada: Grapevine Digital Subscription: 1-Month",
+     "price": 2.99,
+     "currency": "USD",
+     "sku": "GOCA1M",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-digital-subscription-1-month",
+     "image": "/assets/cache/shop/7622944ef45fbb93.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 12,
+     "title": "Canada: Grapevine Digital Subscription: 1-Year",
+     "price": 29.99,
+     "currency": "USD",
+     "sku": "GOCA1Y",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-digital-subscription-1-year",
+     "image": "/assets/cache/shop/7622944ef45fbb93.webp",
+     "volume": [],
+     "change": {
+      "key": "2027-01",
+      "new": 34.0,
+      "stale": true
+     }
+    },
+    {
+     "type": "digital",
+     "term_months": 24,
+     "title": "Canada: Grapevine Digital Subscription: 2-Year",
+     "price": 49.0,
+     "currency": "USD",
+     "sku": "GOCA2Y",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-digital-subscription-2-year",
+     "image": "/assets/cache/shop/7622944ef45fbb93.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 36,
+     "title": "Canada: Grapevine Digital Subscription: 3-Year",
+     "price": 69.0,
+     "currency": "USD",
+     "sku": "GOCA3Y",
+     "url": "https://www.aagrapevine.org/store/canada-grapevine-digital-subscription-3-year",
+     "image": "/assets/cache/shop/7622944ef45fbb93.webp",
+     "volume": []
+    }
+   ]
+  },
+  {
+   "pub": "gv",
+   "region": "intl",
+   "url": "https://www.aagrapevine.org/store/international-subscriptions",
+   "plans": [
+    {
+     "type": "digital",
+     "term_months": 1,
+     "title": "International: Grapevine Digital Subscription: 1-Month",
+     "price": 2.99,
+     "currency": "USD",
+     "sku": "GOINTL1M",
+     "url": "https://www.aagrapevine.org/store/international-grapevine-digital-subscription-1-month",
+     "image": "/assets/cache/shop/828da78c40d51e2c.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 12,
+     "title": "International: Grapevine Digital Subscription: 1-Year",
+     "price": 29.99,
+     "currency": "USD",
+     "sku": "GOINTL1",
+     "url": "https://www.aagrapevine.org/store/international-grapevine-digital-subscription-1-year",
+     "image": "/assets/cache/shop/828da78c40d51e2c.webp",
+     "volume": [],
+     "change": {
+      "key": "2027-01",
+      "new": 34.0,
+      "stale": true
+     }
+    },
+    {
+     "type": "digital",
+     "term_months": 24,
+     "title": "International: Grapevine Digital Subscription: 2-Year",
+     "price": 49.0,
+     "currency": "USD",
+     "sku": "GOINTL2",
+     "url": "https://www.aagrapevine.org/store/international-grapevine-digital-subscription-2-year",
+     "image": "/assets/cache/shop/828da78c40d51e2c.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 36,
+     "title": "International: Grapevine Digital Subscription: 3-Year",
+     "price": 69.0,
+     "currency": "USD",
+     "sku": "GOINTL3",
+     "url": "https://www.aagrapevine.org/store/international-grapevine-digital-subscription-3-year",
+     "image": "/assets/cache/shop/828da78c40d51e2c.webp",
+     "volume": []
+    }
+   ]
+  },
+  {
+   "pub": "lv",
+   "region": "us",
+   "url": "https://www.aalavina.org/US-suscripciones",
+   "plans": [
+    {
+     "type": "print",
+     "term_months": 12,
+     "title": "Suscripción revista impresa de La Viña: 1 Año",
+     "price": 18.0,
+     "currency": "USD",
+     "sku": "LVUS1",
+     "url": "https://www.aalavina.org/tienda/suscripcion-revista-impresa-de-la-vina-1-ano",
+     "image": "/assets/cache/shop/dff8fe476e868d1b.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 17.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 17.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 16.0
+      }
+     ],
+     "change": {
+      "key": "2027-01",
+      "new": 19.5,
+      "stale": true
+     }
+    },
+    {
+     "type": "print",
+     "term_months": 24,
+     "title": "Suscripción revista impresa de La Viña: 2 años",
+     "price": 34.0,
+     "currency": "USD",
+     "sku": "LVUS2",
+     "url": "https://www.aalavina.org/tienda/suscripcion-revista-impresa-de-la-vina-2-anos",
+     "image": "/assets/cache/shop/dff8fe476e868d1b.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 33.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 33.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 32.0
+      }
+     ]
+    },
+    {
+     "type": "print",
+     "term_months": 36,
+     "title": "Suscripción revista impresa de La Viña: 3 años",
+     "price": 45.0,
+     "currency": "USD",
+     "sku": "LVUS3",
+     "url": "https://www.aalavina.org/tienda/suscripcion-revista-impresa-de-la-vina-3-anos",
+     "image": "/assets/cache/shop/dff8fe476e868d1b.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 44.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 44.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 43.0
+      }
+     ]
+    },
+    {
+     "type": "complete",
+     "term_months": 1,
+     "title": "Suscripción completa a La Viña: 1 mes",
+     "price": 4.0,
+     "currency": "USD",
+     "sku": "LVV1M",
+     "url": "https://www.aalavina.org/tienda/suscripcion-completa-la-vina-1-mes",
+     "image": "/assets/cache/shop/a337de6501ef9fc7.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 12,
+     "title": "Suscripción completa a La Viña: 1 año",
+     "price": 28.0,
+     "currency": "USD",
+     "sku": "LVV1",
+     "url": "https://www.aalavina.org/tienda/suscripcion-completa-la-vina-1-ano",
+     "image": "/assets/cache/shop/a337de6501ef9fc7.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 24,
+     "title": "Suscripción completa a La Viña: 2 años",
+     "price": 49.0,
+     "currency": "USD",
+     "sku": "LVV2",
+     "url": "https://www.aalavina.org/tienda/suscripcion-completa-la-vina-2-anos",
+     "image": "/assets/cache/shop/a337de6501ef9fc7.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 36,
+     "title": "Suscripción completa a La Viña: 3 años",
+     "price": 65.0,
+     "currency": "USD",
+     "sku": "LVV3",
+     "url": "https://www.aalavina.org/tienda/suscripcion-completa-la-vina-3-anos",
+     "image": "/assets/cache/shop/a337de6501ef9fc7.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 1,
+     "title": "Suscripción Digital a La Viña: 1 mes",
+     "price": 2.99,
+     "currency": "USD",
+     "sku": "LO1M",
+     "url": "https://www.aalavina.org/tienda/suscripcion-digital-la-vina-1-mes",
+     "image": "/assets/cache/shop/22cfbba7bd5d3dc3.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 12,
+     "title": "Suscripción Digital a La Viña: 1 año",
+     "price": 14.99,
+     "currency": "USD",
+     "sku": "LO1A",
+     "url": "https://www.aalavina.org/tienda/suscripcion-digital-la-vina-1-ano",
+     "image": "/assets/cache/shop/22cfbba7bd5d3dc3.webp",
+     "volume": [],
+     "change": {
+      "key": "2027-01",
+      "new": 17.0,
+      "stale": true
+     }
+    },
+    {
+     "type": "digital",
+     "term_months": 24,
+     "title": "Suscripción Digital a La Viña: 2 años",
+     "price": 24.0,
+     "currency": "USD",
+     "sku": "LO2A",
+     "url": "https://www.aalavina.org/tienda/suscripcion-digital-la-vina-2-anos",
+     "image": "/assets/cache/shop/22cfbba7bd5d3dc3.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 36,
+     "title": "Suscripción Digital a La Viña: 3 años",
+     "price": 32.0,
+     "currency": "USD",
+     "sku": "LO3A",
+     "url": "https://www.aalavina.org/tienda/suscripcion-digital-la-vina-3-anos",
+     "image": "/assets/cache/shop/22cfbba7bd5d3dc3.webp",
+     "volume": []
+    }
+   ]
+  },
+  {
+   "pub": "lv",
+   "region": "ca",
+   "url": "https://www.aalavina.org/tienda/canada-suscripciones",
+   "plans": [
+    {
+     "type": "print",
+     "term_months": 12,
+     "title": "Canadá: Suscripción revista impresa de La Viña: 1 año",
+     "price": 18.0,
+     "currency": "USD",
+     "sku": "LVCN1",
+     "url": "https://www.aalavina.org/tienda/canada-suscribase-la-vina-por-1-ano",
+     "image": "/assets/cache/shop/dff8fe476e868d1b.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 17.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 17.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 16.0
+      }
+     ],
+     "change": {
+      "key": "2027-01",
+      "new": 19.5,
+      "stale": true
+     }
+    },
+    {
+     "type": "print",
+     "term_months": 24,
+     "title": "Canadá: Suscripción revista impresa de La Viña: 2 años",
+     "price": 34.0,
+     "currency": "USD",
+     "sku": "LVCN2",
+     "url": "https://www.aalavina.org/tienda/canada-suscribase-la-vina-por-2-anos",
+     "image": "/assets/cache/shop/dff8fe476e868d1b.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 33.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 33.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 32.0
+      }
+     ]
+    },
+    {
+     "type": "print",
+     "term_months": 36,
+     "title": "Canadá: Suscripción revista impresa de La Viña: 3 años",
+     "price": 45.0,
+     "currency": "USD",
+     "sku": "LVCN3",
+     "url": "https://www.aalavina.org/tienda/canada-suscribase-la-vina-por-3-anos",
+     "image": "/assets/cache/shop/dff8fe476e868d1b.webp",
+     "volume": [
+      {
+       "min": 2,
+       "max": 19,
+       "price": 44.5
+      },
+      {
+       "min": 20,
+       "max": 39,
+       "price": 44.0
+      },
+      {
+       "min": 40,
+       "max": null,
+       "price": 43.0
+      }
+     ]
+    },
+    {
+     "type": "complete",
+     "term_months": 1,
+     "title": "Canadá: Suscripción completa a La Viña: 1 mes",
+     "price": 4.0,
+     "currency": "USD",
+     "sku": "LVV1MCA",
+     "url": "https://www.aalavina.org/tienda/canada-suscripcion-completa-1-mes",
+     "image": "/assets/cache/shop/a337de6501ef9fc7.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 12,
+     "title": "Canadá: Suscripción completa a La Viña: 1 año",
+     "price": 28.0,
+     "currency": "USD",
+     "sku": "LVV1CA",
+     "url": "https://www.aalavina.org/tienda/canada-suscripcion-completa-1-ano",
+     "image": "/assets/cache/shop/a337de6501ef9fc7.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 24,
+     "title": "Canadá: Suscripción completa a La Viña: 2 años",
+     "price": 49.0,
+     "currency": "USD",
+     "sku": "LVV2CA",
+     "url": "https://www.aalavina.org/tienda/canada-suscripcion-completa-la-vina-2-anos",
+     "image": "/assets/cache/shop/a337de6501ef9fc7.webp",
+     "volume": []
+    },
+    {
+     "type": "complete",
+     "term_months": 36,
+     "title": "Canadá: Suscripción completa a La Viña: 3 años",
+     "price": 65.0,
+     "currency": "USD",
+     "sku": "LVV3CA",
+     "url": "https://www.aalavina.org/tienda/canada-suscripcion-completa-la-vina-3-anos",
+     "image": "/assets/cache/shop/a337de6501ef9fc7.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 1,
+     "title": "Canadá: Suscripción Digital a La Viña: 1 mes",
+     "price": 2.99,
+     "currency": "USD",
+     "sku": "LO1MCA",
+     "url": "https://www.aalavina.org/tienda/canada-suscripcion-digital-la-vina-1-mes",
+     "image": "/assets/cache/shop/22cfbba7bd5d3dc3.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 12,
+     "title": "Canadá: Suscripción Digital a La Viña: 1 año",
+     "price": 14.99,
+     "currency": "USD",
+     "sku": "LO1ACA",
+     "url": "https://www.aalavina.org/tienda/canada-suscripcion-digital-la-vina-1-ano",
+     "image": "/assets/cache/shop/22cfbba7bd5d3dc3.webp",
+     "volume": [],
+     "change": {
+      "key": "2027-01",
+      "new": 17.0,
+      "stale": true
+     }
+    },
+    {
+     "type": "digital",
+     "term_months": 24,
+     "title": "Canadá: Suscripción Digital a La Viña: 2 años",
+     "price": 24.0,
+     "currency": "USD",
+     "sku": "LO2ACA",
+     "url": "https://www.aalavina.org/tienda/canada-suscripcion-digital-la-vina-2-anos",
+     "image": "/assets/cache/shop/22cfbba7bd5d3dc3.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 36,
+     "title": "Canadá: Suscripción Digital a La Viña: 3 años",
+     "price": 32.0,
+     "currency": "USD",
+     "sku": "LO3ACA",
+     "url": "https://www.aalavina.org/tienda/canada-suscripcion-digital-la-vina-3-anos",
+     "image": "/assets/cache/shop/22cfbba7bd5d3dc3.webp",
+     "volume": []
+    }
+   ]
+  },
+  {
+   "pub": "lv",
+   "region": "intl",
+   "url": "https://www.aalavina.org/tienda/internacional-suscripciones",
+   "plans": [
+    {
+     "type": "digital",
+     "term_months": 1,
+     "title": "Internacional: Suscripción Digital a La Viña: 1 mes",
+     "price": 2.99,
+     "currency": "USD",
+     "sku": "LO1MINT",
+     "url": "https://www.aalavina.org/tienda/internacional-suscripcion-digital-la-vina-1-mes",
+     "image": "/assets/cache/shop/0c190b7624e92eba.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 12,
+     "title": "Internacional: Suscripción Digital a La Viña: 1 año",
+     "price": 14.99,
+     "currency": "USD",
+     "sku": "LO1AINT",
+     "url": "https://www.aalavina.org/tienda/internacional-suscripcion-digital-la-vina-1-ano",
+     "image": "/assets/cache/shop/0c190b7624e92eba.webp",
+     "volume": [],
+     "change": {
+      "key": "2027-01",
+      "new": 17.0,
+      "stale": true
+     }
+    },
+    {
+     "type": "digital",
+     "term_months": 24,
+     "title": "Internacional: Suscripción Digital a La Viña: 2 años",
+     "price": 24.0,
+     "currency": "USD",
+     "sku": "LO2AINT",
+     "url": "https://www.aalavina.org/tienda/internacional-suscripcion-digital-la-vina-2-anos",
+     "image": "/assets/cache/shop/0c190b7624e92eba.webp",
+     "volume": []
+    },
+    {
+     "type": "digital",
+     "term_months": 36,
+     "title": "Internacional: Suscripción Digital a La Viña: 3 años",
+     "price": 32.0,
+     "currency": "USD",
+     "sku": "LO3AINT",
+     "url": "https://www.aalavina.org/tienda/internacional-suscripcion-digital-la-vina-3-anos",
+     "image": "/assets/cache/shop/0c190b7624e92eba.webp",
+     "volume": []
+    }
+   ]
+  }
+ ],
+ "types": {
+  "gv": {
+   "print": {
+    "en": "Enjoy 12 Issues yearly. A Meeting Anytime.",
+    "es": "Disfrutar de 12 Temas anuales. Una reunión en cualquier momento."
+   },
+   "digital": {
+    "en": "Online access to both the Grapevine website and App.",
+    "es": "Acceso en línea tanto al sitio web de Grapevine como a la App."
+   },
+   "complete": {
+    "en": "Combines the Grapevine print magazine, complete online access to the website, archive and the App.",
+    "es": "Combina la revista de impresión Grapevine, acceso en línea completo al sitio web, archivo y la App."
+   }
+  },
+  "lv": {
+   "print": {
+    "es": "Disfruta de seis (6) ejemplares de la revista impresa de La Viña.",
+    "en": "Enjoy six (6) copies of the La Viña printed magazine."
+   },
+   "digital": {
+    "es": "Un año de acceso en línea tanto al sitio web como a la aplicación de La Viña.",
+    "en": "A year of online access to both the website and the La Viña application."
+   },
+   "complete": {
+    "es": "Combina la revista impresa con el acceso completo al sitio web, el archivo y la aplicación.",
+    "en": "It combines the printed journal with full access to the website, the file and the application."
+   }
+  }
+ },
+ "specialty": [
+  {
+   "id": "special:gv:GVGC01",
+   "pub": "gv",
+   "lang": "en",
+   "type": "cards",
+   "title": "Greeting cards",
+   "url": "https://www.aagrapevine.org/store/greeting-cards",
+   "image": "/assets/cache/shop/e4310a0bbdaaba1e.webp",
+   "price": 36.0,
+   "currency": "USD",
+   "sku": "GVGC01",
+   "volume": [
+    {
+     "min": 5,
+     "max": null,
+     "price": 34.8
+    }
+   ],
+   "trilingual": false,
+   "pack": 24,
+   "text": "Each card is beautifully illustrated with a cartoon about humorous moments in sobriety. All cartoons are conceived and drawn by AA members and were previously published in AA Grapevine.",
+   "page_url": "https://www.aagrapevine.org/store/greeting-cards"
+  },
+  {
+   "id": "special:gv:MS09",
+   "pub": "gv",
+   "lang": "en",
+   "type": "planner",
+   "title": "Annual Pocket Planner",
+   "url": "https://www.aagrapevine.org/store/annual-pocket-planner",
+   "image": "/assets/cache/shop/d10238ef27517935.webp",
+   "price": 6.0,
+   "currency": "USD",
+   "sku": "MS09",
+   "volume": [
+    {
+     "min": 5,
+     "max": null,
+     "price": 5.5
+    }
+   ],
+   "trilingual": true,
+   "pack": null,
+   "text": "A companion to the Wall Calendar, the Planner (annual) features a month-at-a-glance spread and quotations from the Calendar.",
+   "page_url": "https://www.aagrapevine.org/store/annual-pocket-planner"
+  },
+  {
+   "id": "special:gv:MS08",
+   "pub": "gv",
+   "lang": "en",
+   "type": "calendar",
+   "title": "Annual Wall Calendar",
+   "url": "https://www.aagrapevine.org/store/annual-wall-calendar",
+   "image": "/assets/cache/shop/f764e515dcc666ae.webp",
+   "price": 10.5,
+   "currency": "USD",
+   "sku": "MS08",
+   "volume": [
+    {
+     "min": 5,
+     "max": null,
+     "price": 10.0
+    }
+   ],
+   "trilingual": true,
+   "pack": null,
+   "text": "Full of beautiful color photographs shot by AA members, accompanied by brief inspiring quotes selected from published Grapevine articles.",
+   "page_url": "https://www.aagrapevine.org/store/annual-wall-calendar"
+  },
+  {
+   "id": "special:gv:GVGCH1",
+   "pub": "gv",
+   "lang": "en",
+   "type": "holiday",
+   "title": "Holiday Greeting Cards",
+   "url": "https://www.aagrapevine.org/store/holiday-greeting-cards-12-pack",
+   "image": "/assets/cache/shop/53fe8ebaaa5586cc.webp",
+   "price": 22.0,
+   "currency": "USD",
+   "sku": "GVGCH1",
+   "volume": [
+    {
+     "min": 5,
+     "max": null,
+     "price": 20.0
+    }
+   ],
+   "trilingual": false,
+   "pack": 12,
+   "text": "Two different cartoons illustrated by AA members! Each card is beautifully illustrated with a cartoon about humorous moments in sobriety.",
+   "page_url": "https://www.aagrapevine.org/store/holiday-greeting-cards-12-pack"
+  },
+  {
+   "id": "special:lv:LVGCH1",
+   "pub": "lv",
+   "lang": "es",
+   "type": "holiday",
+   "title": "¡Tarjetas de ocasión para las fiestas! Paquete de 12",
+   "url": "https://www.aalavina.org/tienda/tarjetas-de-ocasion-para-las-fiestas-paquete-de-12",
+   "image": "/assets/cache/shop/b3aee4f8e7e6f7da.webp",
+   "price": 22.0,
+   "currency": "USD",
+   "sku": "LVGCH1",
+   "volume": [
+    {
+     "min": 5,
+     "max": null,
+     "price": 20.0
+    }
+   ],
+   "trilingual": false,
+   "pack": 12,
+   "text": "¡Dos diseños diferentes, ilustrados por miembros de AA! Cada tarjeta está ilustrada con una caricatura que representa momentos divertidos de la sobriedad.",
+   "page_url": "https://www.aalavina.org/tienda/tarjetas-de-ocasion-para-las-fiestas-paquete-de-12"
+  },
+  {
+   "id": "special:lv:LVGC01",
+   "pub": "lv",
+   "lang": "es",
+   "type": "cards",
+   "title": "Tarjetas de Ocasión",
+   "url": "https://www.aalavina.org/tarjetas-de-ocasion",
+   "image": "/assets/cache/shop/d79f539ca26cfa33.webp",
+   "price": 36.0,
+   "currency": "USD",
+   "sku": "LVGC01",
+   "volume": [
+    {
+     "min": 5,
+     "max": null,
+     "price": 34.8
+    }
+   ],
+   "trilingual": false,
+   "pack": null,
+   "text": "",
+   "page_url": "https://www.aalavina.org/tienda/articulos-especiales"
+  },
+  {
+   "id": "special:lv:MS09LV",
+   "pub": "lv",
+   "lang": "es",
+   "type": "planner",
+   "title": "Agenda de Bolsillo",
+   "url": "https://www.aalavina.org/tienda/agenda-de-bolsillo",
+   "image": "/assets/cache/shop/bbd9ebbeaac136fc.webp",
+   "price": 6.0,
+   "currency": "USD",
+   "sku": "MS09LV",
+   "volume": [
+    {
+     "min": 10,
+     "max": null,
+     "price": 5.5
+    }
+   ],
+   "trilingual": false,
+   "pack": null,
+   "text": "",
+   "page_url": "https://www.aalavina.org/tienda/articulos-especiales"
+  },
+  {
+   "id": "special:lv:MS08LV",
+   "pub": "lv",
+   "lang": "es",
+   "type": "calendar",
+   "title": "Calendario Anual de Pared",
+   "url": "https://www.aalavina.org/tienda/calendario-anual-de-pared",
+   "image": "/assets/cache/shop/b3647bebf38db744.webp",
+   "price": 10.5,
+   "currency": "USD",
+   "sku": "MS08LV",
+   "volume": [
+    {
+     "min": 5,
+     "max": null,
+     "price": 10.0
+    }
+   ],
+   "trilingual": false,
+   "pack": null,
+   "text": "",
+   "page_url": "https://www.aalavina.org/tienda/articulos-especiales"
+  }
+ ],
+ "books": [
+  {
+   "id": "book:gv:GV50",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Gratitude",
+   "short": "Gratitude",
+   "title_tr": {
+    "en": "Gratitude",
+    "es": "Gratitud"
+   },
+   "url": "https://www.aagrapevine.org/store/gratitude",
+   "image": "/assets/cache/shop/books/5265b483fc536ca7.webp",
+   "art": "/assets/cache/shop/books/5265b483fc536ca7.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV50",
+   "kind": "book",
+   "edition": "",
+   "group": "gratitude",
+   "position": 0,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV48",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Next Frontier: Emotional Sobriety I & II",
+   "short": "The Next Frontier",
+   "title_tr": {
+    "en": "The Next Frontier: Emotional Sobriety I & II",
+    "es": "Más allá del horizonte: Sobriedad Emocional I y II"
+   },
+   "url": "https://www.aagrapevine.org/store/the-next-frontier",
+   "image": "/assets/cache/shop/books/acba1eb05b52bc8c.webp",
+   "art": null,
+   "price": 16.99,
+   "currency": "USD",
+   "sku": "GV48",
+   "kind": "book",
+   "edition": "",
+   "group": "next-frontier",
+   "position": 1,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV47",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Our Twelve Steps",
+   "short": "Our Twelve Steps",
+   "title_tr": {
+    "en": "Our Twelve Steps",
+    "es": "Nuestros Doce Pasos"
+   },
+   "url": "https://www.aagrapevine.org/store/our-twelve-steps",
+   "image": "/assets/cache/shop/books/03a674875d6dc025.webp",
+   "art": "/assets/cache/shop/books/03a674875d6dc025.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV47",
+   "kind": "book",
+   "edition": "",
+   "group": "our-twelve-steps",
+   "position": 2,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:ENGLOH_IC25",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Language of the Heart - International Convention Commemorative Edition",
+   "short": "The Language of the Heart",
+   "title_tr": {
+    "en": "The Language of the Heart",
+    "es": "El Lenguaje del Corazón"
+   },
+   "url": "https://www.aagrapevine.org/store/language-heart-international-convention-edition",
+   "image": "/assets/cache/shop/books/3c9586ffe416b1e9.webp",
+   "art": null,
+   "price": 17.99,
+   "currency": "USD",
+   "sku": "ENGLOH_IC25",
+   "kind": "book",
+   "edition": "convention",
+   "group": "language-of-the-heart",
+   "position": 3,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV46",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Home Group: Heartbeat of AA",
+   "short": "The Home Group",
+   "title_tr": {
+    "en": "The Home Group: Heartbeat of AA",
+    "es": "El Grupo Base: Corazón de AA"
+   },
+   "url": "https://www.aagrapevine.org/store/home-group-heartbeat-aa",
+   "image": "/assets/cache/shop/books/1d7967e2dddfba90.webp",
+   "art": "/assets/cache/shop/books/1d7967e2dddfba90.art2-90-390.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV46",
+   "kind": "book",
+   "edition": "",
+   "group": "home-group",
+   "position": 4,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV45",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Fun in Sobriety",
+   "short": "Fun in Sobriety",
+   "title_tr": {
+    "en": "Fun in Sobriety",
+    "es": "Diversión en la sobriedad"
+   },
+   "url": "https://www.aagrapevine.org/store/fun-sobriety",
+   "image": "/assets/cache/shop/books/02920ce84f77c7fa.webp",
+   "art": "/assets/cache/shop/books/02920ce84f77c7fa.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV45",
+   "kind": "book",
+   "edition": "",
+   "group": "fun-in-sobriety",
+   "position": 5,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV49",
+   "pub": "gv",
+   "lang": "en",
+   "title": "AA Grapevine International Convention Journal (Trilingual)",
+   "short": "AA Grapevine International Convention Journal",
+   "title_tr": {
+    "en": "AA Grapevine International Convention Journal",
+    "es": "Diario Conmemorativo de la Convención Internacional de AA"
+   },
+   "url": "https://www.aagrapevine.org/store/aa-grapevine-international-convention-journal-trilingual",
+   "image": "/assets/cache/shop/books/bf6b79776c8bffe3.webp",
+   "art": null,
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV49",
+   "kind": "other",
+   "edition": "trilingual",
+   "group": "aa-grapevine-international-convention-journal",
+   "position": 6,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV38",
+   "pub": "gv",
+   "lang": "en",
+   "title": "AA in the Military",
+   "short": "AA in the Military",
+   "title_tr": {
+    "en": "AA in the Military",
+    "es": "AA en las Fuerzas Armadas"
+   },
+   "url": "https://www.aagrapevine.org/store/aa-military",
+   "image": "/assets/cache/shop/books/e197c64a67f57069.webp",
+   "art": "/assets/cache/shop/books/e197c64a67f57069.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV38",
+   "kind": "book",
+   "edition": "",
+   "group": "aa-in-the-military",
+   "position": 7,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV20",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Beginners' Book: Getting and Staying Sober in AA",
+   "short": "Beginners' Book",
+   "title_tr": {
+    "en": "Beginners' Book: Getting and Staying Sober in AA",
+    "es": "Libro para principiantes: cómo lograr y mantener la sobriedad en AA"
+   },
+   "url": "https://www.aagrapevine.org/store/beginners-book-getting-and-staying-sober-aa",
+   "image": "/assets/cache/shop/books/2ea55dbee01e9b1a.webp",
+   "art": "/assets/cache/shop/books/2ea55dbee01e9b1a.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV20",
+   "kind": "book",
+   "edition": "",
+   "group": "beginners-book",
+   "position": 8,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV17",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Emotional Sobriety: The Next Frontier (Softcover)",
+   "short": "Emotional Sobriety",
+   "title_tr": {
+    "en": "Emotional Sobriety: The Next Frontier",
+    "es": "Sobriedad Emocional: Más allá del horizonte"
+   },
+   "url": "https://www.aagrapevine.org/store/emotional-sobriety-next-frontier-softcover",
+   "image": "/assets/cache/shop/books/79f14fa3a6385500.webp",
+   "art": "/assets/cache/shop/books/79f14fa3a6385500.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV17",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "emotional-sobriety",
+   "position": 9,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV26",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Emotional Sobriety II (Softcover)",
+   "short": "Emotional Sobriety II",
+   "title_tr": {
+    "en": "Emotional Sobriety II",
+    "es": "Sobriedad emocional II"
+   },
+   "url": "https://www.aagrapevine.org/store/emotional-sobriety-ii-softcover",
+   "image": "/assets/cache/shop/books/88ef523857419910.webp",
+   "art": "/assets/cache/shop/books/88ef523857419910.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV26",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "emotional-sobriety-ii",
+   "position": 10,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV34",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Forming True Partnerships",
+   "short": "Forming True Partnerships",
+   "title_tr": {
+    "en": "Forming True Partnerships",
+    "es": "Formar relaciones verdaderas"
+   },
+   "url": "https://www.aagrapevine.org/store/forming-true-partnerships",
+   "image": "/assets/cache/shop/books/ce7abd9dc6eba504.webp",
+   "art": "/assets/cache/shop/books/ce7abd9dc6eba504.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV34",
+   "kind": "book",
+   "edition": "",
+   "group": "forming-true-partnerships",
+   "position": 11,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV43",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Free On The Inside",
+   "short": "Free on the Inside",
+   "title_tr": {
+    "en": "Free on the Inside",
+    "es": "Libres por dentro"
+   },
+   "url": "https://www.aagrapevine.org/store/free-inside",
+   "image": "/assets/cache/shop/books/2dfd21f57e0fdd8a.webp",
+   "art": "/assets/cache/shop/books/2dfd21f57e0fdd8a.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV43",
+   "kind": "book",
+   "edition": "",
+   "group": "free-on-the-inside",
+   "position": 12,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV29",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Happy, Joyous & Free: The Lighter Side of Sobriety (Softcover)",
+   "short": "Happy, Joyous & Free",
+   "title_tr": {
+    "en": "Happy, Joyous & Free: The Lighter Side of Sobriety",
+    "es": "Felices, Alegres y Libres"
+   },
+   "url": "https://www.aagrapevine.org/store/happy-joyous-free-lighter-side-sobriety-softcover",
+   "image": "/assets/cache/shop/books/1dfca67f82361d97.webp",
+   "art": "/assets/cache/shop/books/1dfca67f82361d97.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV29",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "happy-joyous-free",
+   "position": 13,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV19",
+   "pub": "gv",
+   "lang": "en",
+   "title": "In Our Own Words: Stories of Young AAs in Recovery (Softcover)",
+   "short": "In Our Own Words",
+   "title_tr": {
+    "en": "In Our Own Words: Stories of Young AAs in Recovery",
+    "es": "En nuestras propias palabras: historias de miembros jóvenes de AA en recuperación"
+   },
+   "url": "https://www.aagrapevine.org/store/our-own-words-stories-young-aas-recovery-softcover",
+   "image": "/assets/cache/shop/books/106e3e3140ac90a1.webp",
+   "art": "/assets/cache/shop/books/106e3e3140ac90a1.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV19",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "in-our-own-words",
+   "position": 14,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV28",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Into Action: Stories from AA Grapevine (Softcover)",
+   "short": "Into Action",
+   "title_tr": {
+    "en": "Into Action: Stories from AA Grapevine",
+    "es": "En acción: historias de AA Grapevine"
+   },
+   "url": "https://www.aagrapevine.org/store/action-stories-aa-grapevine-softcover",
+   "image": "/assets/cache/shop/books/b4c060bc4993f615.webp",
+   "art": "/assets/cache/shop/books/b4c060bc4993f615.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV28",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "into-action",
+   "position": 15,
+   "botm": true,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV18",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Language of the Heart (Large Print)",
+   "short": "The Language of the Heart",
+   "title_tr": {
+    "en": "Language of the Heart",
+    "es": "El Lenguaje del Corazón"
+   },
+   "url": "https://www.aagrapevine.org/store/language-heart-large-print",
+   "image": "/assets/cache/shop/books/d875aead208eabe3.webp",
+   "art": "/assets/cache/shop/books/d875aead208eabe3.art2.webp",
+   "price": 17.99,
+   "currency": "USD",
+   "sku": "GV18",
+   "kind": "book",
+   "edition": "large-print",
+   "group": "language-of-the-heart",
+   "position": 16,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV11",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Language of the Heart (Softcover)",
+   "short": "The Language of the Heart",
+   "title_tr": {
+    "en": "Language of the Heart",
+    "es": "El Lenguaje del Corazón"
+   },
+   "url": "https://www.aagrapevine.org/store/language-heart-softcover",
+   "image": "/assets/cache/shop/books/b782d204f5c5cde2.webp",
+   "art": "/assets/cache/shop/books/b782d204f5c5cde2.art2.webp",
+   "price": 16.99,
+   "currency": "USD",
+   "sku": "GV11",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "language-of-the-heart",
+   "position": 17,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV36",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Making Amends",
+   "short": "Making Amends",
+   "title_tr": {
+    "en": "Making Amends",
+    "es": "Hacer enmiendas"
+   },
+   "url": "https://www.aagrapevine.org/store/making-amends",
+   "image": "/assets/cache/shop/books/8d700f63ad3ebc40.webp",
+   "art": "/assets/cache/shop/books/8d700f63ad3ebc40.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV36",
+   "kind": "book",
+   "edition": "",
+   "group": "making-amends",
+   "position": 18,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV31",
+   "pub": "gv",
+   "lang": "en",
+   "title": "No Matter What: Dealing With Adversity in Sobriety",
+   "short": "No Matter What",
+   "title_tr": {
+    "en": "No Matter What: Dealing with Adversity in Sobriety",
+    "es": "Pase lo que pase: cómo enfrentar la adversidad en la sobriedad"
+   },
+   "url": "https://www.aagrapevine.org/store/no-matter-what-dealing-adversity-sobriety",
+   "image": "/assets/cache/shop/books/470d596475d27504.webp",
+   "art": "/assets/cache/shop/books/470d596475d27504.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV31",
+   "kind": "book",
+   "edition": "",
+   "group": "no-matter-what",
+   "position": 19,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV39",
+   "pub": "gv",
+   "lang": "en",
+   "title": "One Big Tent",
+   "short": "One Big Tent",
+   "title_tr": {
+    "en": "One Big Tent",
+    "es": "Bajo el Mismo Techo"
+   },
+   "url": "https://www.aagrapevine.org/store/one-big-tent",
+   "image": "/assets/cache/shop/books/fb0eef7966f860a9.webp",
+   "art": "/assets/cache/shop/books/fb0eef7966f860a9.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV39",
+   "kind": "book",
+   "edition": "",
+   "group": "one-big-tent",
+   "position": 20,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV30",
+   "pub": "gv",
+   "lang": "en",
+   "title": "One on One: AA Sponsorship in Action",
+   "short": "One on One",
+   "title_tr": {
+    "en": "One on One: AA Sponsorship in Action",
+    "es": "Frente a Frente: El apadrinamiento en acción"
+   },
+   "url": "https://www.aagrapevine.org/store/one-one-aa-sponsorship-action",
+   "image": "/assets/cache/shop/books/7348759322341c38.webp",
+   "art": "/assets/cache/shop/books/7348759322341c38.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV30",
+   "kind": "book",
+   "edition": "",
+   "group": "one-on-one",
+   "position": 21,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV35",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Our Twelve Traditions",
+   "short": "Our Twelve Traditions",
+   "title_tr": {
+    "en": "Our Twelve Traditions",
+    "es": "Nuestras Doce Tradiciones"
+   },
+   "url": "https://www.aagrapevine.org/store/our-twelve-traditions",
+   "image": "/assets/cache/shop/books/d457f62936a363dd.webp",
+   "art": "/assets/cache/shop/books/d457f62936a363dd.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV35",
+   "kind": "book",
+   "edition": "",
+   "group": "our-twelve-traditions",
+   "position": 22,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV44",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Prayer and Meditation",
+   "short": "Prayer and Meditation",
+   "title_tr": {
+    "en": "Prayer and Meditation",
+    "es": "Oración y Meditación"
+   },
+   "url": "https://www.aagrapevine.org/store/prayer-and-meditation",
+   "image": "/assets/cache/shop/books/e4ec65eea98dd8ab.webp",
+   "art": "/assets/cache/shop/books/e4ec65eea98dd8ab.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV44",
+   "kind": "book",
+   "edition": "",
+   "group": "prayer-and-meditation",
+   "position": 23,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV33",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Sober & Out",
+   "short": "Sober & Out",
+   "title_tr": {
+    "en": "Sober & Out",
+    "es": "Sobrios y fuera del clóset"
+   },
+   "url": "https://www.aagrapevine.org/store/sober-out",
+   "image": "/assets/cache/shop/books/81e1da792b239871.webp",
+   "art": "/assets/cache/shop/books/81e1da792b239871.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV33",
+   "kind": "book",
+   "edition": "",
+   "group": "sober-out",
+   "position": 24,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV14",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Spiritual Awakenings: Journeys of the Spirit (Softcover)",
+   "short": "Spiritual Awakenings",
+   "title_tr": {
+    "en": "Spiritual Awakenings: Journeys of the Spirit",
+    "es": "Despertares espirituales: viajes del espíritu"
+   },
+   "url": "https://www.aagrapevine.org/store/spiritual-awakenings-journeys-spirit-softcover",
+   "image": "/assets/cache/shop/books/286dbb6aa4a8add1.webp",
+   "art": "/assets/cache/shop/books/286dbb6aa4a8add1.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV14",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "spiritual-awakenings",
+   "position": 25,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV23",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Spiritual Awakenings II: More Journeys of the Spirit (Softcover)",
+   "short": "Spiritual Awakenings II",
+   "title_tr": {
+    "en": "Spiritual Awakenings II: More Journeys of the Spirit",
+    "es": "Despertares espirituales II: más viajes del espíritu"
+   },
+   "url": "https://www.aagrapevine.org/store/spiritual-awakenings-ii-more-journeys-spirit-softcover",
+   "image": "/assets/cache/shop/books/f4c8fbe0465863f6.webp",
+   "art": "/assets/cache/shop/books/f4c8fbe0465863f6.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV23",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "spiritual-awakenings-ii",
+   "position": 26,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV25",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Step By Step",
+   "short": "Step by Step",
+   "title_tr": {
+    "en": "Step by Step",
+    "es": "Paso a paso"
+   },
+   "url": "https://www.aagrapevine.org/store/step-step",
+   "image": "/assets/cache/shop/books/6d56248215637561.webp",
+   "art": "/assets/cache/shop/books/6d56248215637561.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV25",
+   "kind": "book",
+   "edition": "",
+   "group": "step-by-step",
+   "position": 27,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV13",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Thank You For Sharing (Softcover)",
+   "short": "Thank You for Sharing",
+   "title_tr": {
+    "en": "Thank You for Sharing",
+    "es": "Gracias por compartir"
+   },
+   "url": "https://www.aagrapevine.org/store/thank-you-sharing-softcover",
+   "image": "/assets/cache/shop/books/801765121011b27b.webp",
+   "art": "/assets/cache/shop/books/801765121011b27b.art2-215-470.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV13",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "thank-you-for-sharing",
+   "position": 28,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:BB07",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Best of Bill (Large Print)",
+   "short": "The Best of Bill",
+   "title_tr": {
+    "en": "The Best of Bill",
+    "es": "Lo Mejor de Bill"
+   },
+   "url": "https://www.aagrapevine.org/store/best-bill-large-print",
+   "image": "/assets/cache/shop/books/fd9a037f0a2ea781.webp",
+   "art": "/assets/cache/shop/books/fd9a037f0a2ea781.art2.webp",
+   "price": 8.99,
+   "currency": "USD",
+   "sku": "BB07",
+   "kind": "book",
+   "edition": "large-print",
+   "group": "best-of-bill",
+   "position": 29,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:BB06",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Best of Bill",
+   "short": "The Best of Bill",
+   "title_tr": {
+    "en": "The Best of Bill",
+    "es": "Lo Mejor de Bill"
+   },
+   "url": "https://www.aagrapevine.org/store/best-bill",
+   "image": "/assets/cache/shop/books/fd9a037f0a2ea781.webp",
+   "art": "/assets/cache/shop/books/fd9a037f0a2ea781.art2.webp",
+   "price": 7.99,
+   "currency": "USD",
+   "sku": "BB06",
+   "kind": "book",
+   "edition": "",
+   "group": "best-of-bill",
+   "position": 30,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV41",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Best of the Grapevine: Volumes 1, 2, 3",
+   "short": "The Best of the Grapevine",
+   "title_tr": {
+    "en": "The Best of the Grapevine: Volumes 1, 2, 3",
+    "es": "Lo mejor del Grapevine: volúmenes 1, 2 y 3"
+   },
+   "url": "https://www.aagrapevine.org/store/best-grapevine-volumes-1-2-3",
+   "image": "/assets/cache/shop/books/7bc41c138e6781ac.webp",
+   "art": null,
+   "price": 28.99,
+   "currency": "USD",
+   "sku": "GV41",
+   "kind": "book",
+   "edition": "",
+   "group": "best-of-the-grapevine",
+   "position": 31,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV06",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Language of the Heart (Hard cover)",
+   "short": "The Language of the Heart",
+   "title_tr": {
+    "en": "The Language of the Heart",
+    "es": "El Lenguaje del Corazón"
+   },
+   "url": "https://www.aagrapevine.org/store/language-heart-hard-cover",
+   "image": "/assets/cache/shop/books/82a5b39b38e46400.webp",
+   "art": "/assets/cache/shop/books/82a5b39b38e46400.art2.webp",
+   "price": 17.99,
+   "currency": "USD",
+   "sku": "GV06",
+   "kind": "book",
+   "edition": "hardcover",
+   "group": "language-of-the-heart",
+   "position": 32,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV21",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Voices of Long-Term Sobriety",
+   "short": "Voices of Long-Term Sobriety",
+   "title_tr": {
+    "en": "Voices of Long-Term Sobriety",
+    "es": "Voces de la sobriedad a largo plazo"
+   },
+   "url": "https://www.aagrapevine.org/store/voices-long-term-sobriety",
+   "image": "/assets/cache/shop/books/09c86eaa44c7fafb.webp",
+   "art": "/assets/cache/shop/books/09c86eaa44c7fafb.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV21",
+   "kind": "book",
+   "edition": "",
+   "group": "voices-of-long-term-sobriety",
+   "position": 33,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:BNHB9B",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Heartbeat of AA Book Set",
+   "short": "The Heartbeat of AA Book Set",
+   "title_tr": {
+    "en": "The Heartbeat of AA Book Set",
+    "es": "Juego de libros: el corazón de AA"
+   },
+   "url": "https://www.aagrapevine.org/store/heartbeat-aa-book-set",
+   "image": "/assets/cache/shop/books/23ee6b31574310fa.webp",
+   "art": null,
+   "price": 19.25,
+   "currency": "USD",
+   "sku": "BNHB9B",
+   "kind": "set",
+   "edition": "",
+   "group": "heartbeat-of-aa-book-set",
+   "position": 34,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:BNLS76",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Lighter Side Book Set",
+   "short": "The Lighter Side Book Set",
+   "title_tr": {
+    "en": "The Lighter Side Book Set",
+    "es": "Juego de libros: el lado divertido de la sobriedad"
+   },
+   "url": "https://www.aagrapevine.org/store/lighter-side-book-set",
+   "image": "/assets/cache/shop/books/126929c46ecf2d34.webp",
+   "art": null,
+   "price": 19.25,
+   "currency": "USD",
+   "sku": "BNLS76",
+   "kind": "set",
+   "edition": "",
+   "group": "lighter-side-book-set",
+   "position": 35,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:BNFB0B",
+   "pub": "gv",
+   "lang": "en",
+   "title": "For Beginners Book Set",
+   "short": "For Beginners Book Set",
+   "title_tr": {
+    "en": "For Beginners Book Set",
+    "es": "Juego de libros para principiantes"
+   },
+   "url": "https://www.aagrapevine.org/store/beginners-book-set-0",
+   "image": "/assets/cache/shop/books/3fcc4da58ff94e10.webp",
+   "art": null,
+   "price": 19.25,
+   "currency": "USD",
+   "sku": "BNFB0B",
+   "kind": "set",
+   "edition": "",
+   "group": "for-beginners-book-set",
+   "position": 36,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV37",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Voices of Women in AA: Stories of Experience, Strength & Hope (Softcover)",
+   "short": "Voices of Women in AA",
+   "title_tr": {
+    "en": "Voices of Women in AA: Stories of Experience, Strength & Hope",
+    "es": "Voces de mujeres en AA: historias de experiencia, fortaleza y esperanza"
+   },
+   "url": "https://www.aagrapevine.org/store/voices-women-aa-stories-experience-strength-hope-softcover",
+   "image": "/assets/cache/shop/books/0a67edd779071881.webp",
+   "art": "/assets/cache/shop/books/0a67edd779071881.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV37",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "voices-of-women-in-aa",
+   "position": 37,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV27",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Young & Sober: Stories from AA Grapevine",
+   "short": "Young & Sober",
+   "title_tr": {
+    "en": "Young & Sober: Stories from AA Grapevine",
+    "es": "Jóvenes y sobrios: historias de AA Grapevine"
+   },
+   "url": "https://www.aagrapevine.org/store/young-sober-stories-aa-grapevine",
+   "image": "/assets/cache/shop/books/4005e964c9338b3d.webp",
+   "art": "/assets/cache/shop/books/4005e964c9338b3d.art2-0-350.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV27",
+   "kind": "book",
+   "edition": "",
+   "group": "young-sober",
+   "position": 38,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV42",
+   "pub": "gv",
+   "lang": "en",
+   "title": "The Grapevine Daily Quote Book (New Cover)",
+   "short": "The Grapevine Daily Quote Book",
+   "title_tr": {
+    "en": "The Grapevine Daily Quote Book",
+    "es": "Libro de Cita Diaria con el Grapevine"
+   },
+   "url": "https://www.aagrapevine.org/store/grapevine-daily-quote-book-new-cover",
+   "image": "/assets/cache/shop/books/46e99a193a57c2e1.webp",
+   "art": "/assets/cache/shop/books/46e99a193a57c2e1.art2-262-587.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV42",
+   "kind": "book",
+   "edition": "",
+   "group": "grapevine-daily-quote-book",
+   "position": 39,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV40",
+   "pub": "gv",
+   "lang": "en",
+   "title": "Take Me To Your Sponsor",
+   "short": "Take Me to Your Sponsor",
+   "title_tr": {
+    "en": "Take Me to Your Sponsor",
+    "es": "Llévame con tu padrino"
+   },
+   "url": "https://www.aagrapevine.org/store/take-me-your-sponsor",
+   "image": "/assets/cache/shop/books/3f594ad580580a07.webp",
+   "art": null,
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV40",
+   "kind": "book",
+   "edition": "",
+   "group": "take-me-to-your-sponsor",
+   "position": 40,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:gv:GV22",
+   "pub": "gv",
+   "lang": "en",
+   "title": "A Rabbit Walks Into A Bar (Softcover)",
+   "short": "A Rabbit Walks into a Bar",
+   "title_tr": {
+    "en": "A Rabbit Walks into a Bar",
+    "es": "Un conejo entra a un bar"
+   },
+   "url": "https://www.aagrapevine.org/store/rabbit-walks-bar-softcover",
+   "image": "/assets/cache/shop/books/a7c2e55e1fb1c740.webp",
+   "art": null,
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV22",
+   "kind": "book",
+   "edition": "softcover",
+   "group": "rabbit-walks-into-a-bar",
+   "position": 41,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV14",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Despertares espirituales",
+   "short": "Despertares espirituales",
+   "title_tr": {
+    "en": "Spiritual Awakenings",
+    "es": "Despertares espirituales"
+   },
+   "url": "https://www.aalavina.org/tienda/despertares-espirituales",
+   "image": "/assets/cache/shop/books/bdf7edc8971dc9f5.webp",
+   "art": "/assets/cache/shop/books/bdf7edc8971dc9f5.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV14",
+   "kind": "book",
+   "edition": "",
+   "group": "despertares-espirituales",
+   "position": 42,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV05",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Lo Mejor De La Viña II",
+   "short": "Lo Mejor de La Viña II",
+   "title_tr": {
+    "en": "The Best of La Viña II",
+    "es": "Lo Mejor de La Viña II"
+   },
+   "url": "https://www.aalavina.org/lo-mejor-de-LV-ii",
+   "image": "/assets/cache/shop/books/180591f1da7a61f7.webp",
+   "art": "/assets/cache/shop/books/180591f1da7a61f7.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV05",
+   "kind": "book",
+   "edition": "",
+   "group": "mejor-de-la-vina-ii",
+   "position": 43,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV47",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Nuestros Doce Pasos",
+   "short": "Nuestros Doce Pasos",
+   "title_tr": {
+    "en": "Our Twelve Steps",
+    "es": "Nuestros Doce Pasos"
+   },
+   "url": "https://www.aalavina.org/tienda/nuestros-doce-pasos",
+   "image": "/assets/cache/shop/books/26525b22f4dbc432.webp",
+   "art": "/assets/cache/shop/books/26525b22f4dbc432.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV47",
+   "kind": "book",
+   "edition": "",
+   "group": "our-twelve-steps",
+   "position": 44,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:AGLV01",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Agenda de grupo La Viña",
+   "short": "Agenda de grupo La Viña",
+   "title_tr": {
+    "en": "La Viña Group Planner",
+    "es": "Agenda de grupo La Viña"
+   },
+   "url": "https://www.aalavina.org/agenda-de-grupo",
+   "image": "/assets/cache/shop/books/3c2595cf26faaf0d.webp",
+   "art": null,
+   "price": 19.99,
+   "currency": "USD",
+   "sku": "AGLV01",
+   "kind": "other",
+   "edition": "",
+   "group": "agenda-de-grupo-la-vina",
+   "position": 45,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:GV49-LV",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Diario Conmemorativo de la Convención Internacional de AA",
+   "short": "Diario Conmemorativo de la Convención Internacional de AA",
+   "title_tr": {
+    "en": "AA Grapevine International Convention Journal",
+    "es": "Diario Conmemorativo de la Convención Internacional de AA"
+   },
+   "url": "https://www.aalavina.org/tienda/diario-conmemorativo-de-la-convencion-internacional-de-aa",
+   "image": "/assets/cache/shop/books/de10be26a5777c0a.webp",
+   "art": null,
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "GV49-LV",
+   "kind": "other",
+   "edition": "",
+   "group": "diario-conmemorativo-de-la-convencion-internacional-de-aa",
+   "position": 46,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV44",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Oración Y Meditación",
+   "short": "Oración y Meditación",
+   "title_tr": {
+    "en": "Prayer and Meditation",
+    "es": "Oración y Meditación"
+   },
+   "url": "https://www.aalavina.org/tienda/oracion-y-meditacion",
+   "image": "/assets/cache/shop/books/2e6999d553a7110e.webp",
+   "art": "/assets/cache/shop/books/2e6999d553a7110e.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV44",
+   "kind": "book",
+   "edition": "",
+   "group": "prayer-and-meditation",
+   "position": 47,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV39",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Bajo El Mismo Techo",
+   "short": "Bajo el Mismo Techo",
+   "title_tr": {
+    "en": "One Big Tent",
+    "es": "Bajo el Mismo Techo"
+   },
+   "url": "https://www.aalavina.org/tienda/bajo-el-mismo-techo",
+   "image": "/assets/cache/shop/books/ca369fe98d652bb7.webp",
+   "art": "/assets/cache/shop/books/ca369fe98d652bb7.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV39",
+   "kind": "book",
+   "edition": "",
+   "group": "one-big-tent",
+   "position": 48,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV37",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Mujeres en AA",
+   "short": "Mujeres en AA",
+   "title_tr": {
+    "en": "Women in AA",
+    "es": "Mujeres en AA"
+   },
+   "url": "https://www.aalavina.org/tienda/mujeres-en-aa",
+   "image": "/assets/cache/shop/books/ac405fbd10d113a1.webp",
+   "art": "/assets/cache/shop/books/ac405fbd10d113a1.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV37",
+   "kind": "book",
+   "edition": "",
+   "group": "mujeres-en-aa",
+   "position": 49,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV15",
+   "pub": "lv",
+   "lang": "es",
+   "title": "El Grupo Base",
+   "short": "El Grupo Base",
+   "title_tr": {
+    "en": "The Home Group",
+    "es": "El Grupo Base"
+   },
+   "url": "https://www.aalavina.org/tienda/el-grupo-base",
+   "image": "/assets/cache/shop/books/5a58bbd1e5e02f4a.webp",
+   "art": "/assets/cache/shop/books/5a58bbd1e5e02f4a.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV15",
+   "kind": "book",
+   "edition": "",
+   "group": "grupo-base",
+   "position": 50,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV08",
+   "pub": "lv",
+   "lang": "es",
+   "title": "El Lenguaje del Corazón",
+   "short": "El Lenguaje del Corazón",
+   "title_tr": {
+    "en": "The Language of the Heart",
+    "es": "El Lenguaje del Corazón"
+   },
+   "url": "https://www.aalavina.org/tienda/el-lenguaje-del-corazon",
+   "image": "/assets/cache/shop/books/85d6f111a48f6e68.webp",
+   "art": "/assets/cache/shop/books/85d6f111a48f6e68.art2.webp",
+   "price": 16.99,
+   "currency": "USD",
+   "sku": "SGV08",
+   "kind": "book",
+   "edition": "",
+   "group": "language-of-the-heart",
+   "position": 51,
+   "botm": true,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV29",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Felices, Alegres y Libres",
+   "short": "Felices, Alegres y Libres",
+   "title_tr": {
+    "en": "Happy, Joyous & Free: The Lighter Side of Sobriety",
+    "es": "Felices, Alegres y Libres"
+   },
+   "url": "https://www.aalavina.org/tienda/felices-alegres-y-libres",
+   "image": "/assets/cache/shop/books/f92615dccf09ae7f.webp",
+   "art": "/assets/cache/shop/books/f92615dccf09ae7f.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV29",
+   "kind": "book",
+   "edition": "",
+   "group": "happy-joyous-free",
+   "position": 52,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV04",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Frente a Frente",
+   "short": "Frente a Frente",
+   "title_tr": {
+    "en": "One on One",
+    "es": "Frente a Frente"
+   },
+   "url": "https://www.aalavina.org/tienda/frente-frente",
+   "image": "/assets/cache/shop/books/fe0873d1038291dc.webp",
+   "art": "/assets/cache/shop/books/fe0873d1038291dc.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV04",
+   "kind": "book",
+   "edition": "",
+   "group": "frente-a-frente",
+   "position": 53,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SBB06",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Lo Mejor De Bill",
+   "short": "Lo Mejor de Bill",
+   "title_tr": {
+    "en": "The Best of Bill",
+    "es": "Lo Mejor de Bill"
+   },
+   "url": "https://www.aalavina.org/tienda/lo-mejor-de-bill",
+   "image": "/assets/cache/shop/books/e43da16fdb43ee6d.webp",
+   "art": "/assets/cache/shop/books/e43da16fdb43ee6d.art2.webp",
+   "price": 7.99,
+   "currency": "USD",
+   "sku": "SBB06",
+   "kind": "book",
+   "edition": "",
+   "group": "best-of-bill",
+   "position": 54,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV01",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Lo Mejor De La Viña",
+   "short": "Lo Mejor de La Viña",
+   "title_tr": {
+    "en": "The Best of La Viña",
+    "es": "Lo Mejor de La Viña"
+   },
+   "url": "https://www.aalavina.org/tienda/lo-mejor-de-la-vina",
+   "image": "/assets/cache/shop/books/897c29f36593f182.webp",
+   "art": "/assets/cache/shop/books/897c29f36593f182.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV01",
+   "kind": "book",
+   "edition": "",
+   "group": "mejor-de-la-vina",
+   "position": 55,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV17",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Sobriedad Emocional",
+   "short": "Sobriedad Emocional",
+   "title_tr": {
+    "en": "Emotional Sobriety",
+    "es": "Sobriedad Emocional"
+   },
+   "url": "https://www.aalavina.org/tienda/sobriedad-emocional",
+   "image": "/assets/cache/shop/books/eaf70bfdff8cae66.webp",
+   "art": "/assets/cache/shop/books/eaf70bfdff8cae66.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV17",
+   "kind": "book",
+   "edition": "",
+   "group": "sobriedad-emocional",
+   "position": 56,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV03",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Un Día A La Vez",
+   "short": "Un Día a la Vez",
+   "title_tr": {
+    "en": "One Day at a Time",
+    "es": "Un día a la vez"
+   },
+   "url": "https://www.aalavina.org/tienda/un-dia-la-vez",
+   "image": "/assets/cache/shop/books/55d1ce0b47b453d0.webp",
+   "art": "/assets/cache/shop/books/55d1ce0b47b453d0.art2.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV03",
+   "kind": "book",
+   "edition": "",
+   "group": "dia-a-la-vez",
+   "position": 57,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  },
+  {
+   "id": "book:lv:SGV32",
+   "pub": "lv",
+   "lang": "es",
+   "title": "Libro de Cita Diaria con el Grapevine",
+   "short": "Libro de Cita Diaria con el Grapevine",
+   "title_tr": {
+    "en": "The Grapevine Daily Quote Book",
+    "es": "Libro de Cita Diaria con el Grapevine"
+   },
+   "url": "https://www.aalavina.org/tienda/libro-de-cita-diaria-con-el-grapevine",
+   "image": "/assets/cache/shop/books/1f97b758c367dfc9.webp",
+   "art": "/assets/cache/shop/books/1f97b758c367dfc9.art2-262-594.webp",
+   "price": 14.99,
+   "currency": "USD",
+   "sku": "SGV32",
+   "kind": "book",
+   "edition": "",
+   "group": "grapevine-daily-quote-book",
+   "position": 58,
+   "botm": false,
+   "read": "2026-12-10",
+   "price_stale": false,
+   "machine": []
+  }
+ ],
+ "price_changes": [
+  {
+   "key": "2027-01",
+   "announced": "2026-10-01",
+   "effective": "2027-01-01",
+   "notice_until": "2027-01-31",
+   "at": {
+    "announced": "2026-10-01T05:00:00Z",
+    "effective": "2027-01-01T06:00:00Z",
+    "notice_end": "2027-02-01T06:00:00Z"
+   },
+   "source": {
+    "en": "AA Grapevine's letter to Intergroups and Central Offices, October 1, 2026",
+    "es": "Carta de AA Grapevine a las oficinas intergrupales y centrales, 1 de octubre de 2026"
+   },
+   "source_lang": {
+    "en": "en",
+    "es": "es"
+   },
+   "why": {
+    "en": "AA Grapevine says the costs of producing and distributing its publications and products keep rising, including printing, paper and materials, fulfillment, postage and shipping.",
+    "es": "AA Grapevine explica que siguen subiendo los costos de producir y distribuir sus publicaciones y productos, entre ellos la impresión, el papel y los materiales, la preparación de pedidos, el correo y el envío."
+   },
+   "why_lang": {
+    "en": "en",
+    "es": "es"
+   },
+   "doc_match": "pricing update.*2027|actualizaci[oó]n de precios.*2027",
+   "books_more": 2.0,
+   "yearly": [
+    {
+     "pub": "gv",
+     "type": "print",
+     "new": 39.0,
+     "now": 36.0,
+     "after": 39.0
+    },
+    {
+     "pub": "gv",
+     "type": "digital",
+     "new": 34.0,
+     "now": 29.99,
+     "after": 34.0
+    },
+    {
+     "pub": "lv",
+     "type": "print",
+     "new": 19.5,
+     "now": 18.0,
+     "after": 19.5
+    },
+    {
+     "pub": "lv",
+     "type": "digital",
+     "new": 17.0,
+     "now": 14.99,
+     "after": 17.0
+    }
+   ]
+  }
+ ]
+}

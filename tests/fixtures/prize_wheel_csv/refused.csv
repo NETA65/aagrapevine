@@ -1,0 +1,10 @@
+id,on,default,en,es,notes
+money,yes,,$5 gift card,Tarjeta de regalo,money
+cash,yes,,Cash,Efectivo,money
+buy,yes,,Buy a book,Compra un libro,"buying (booth's ""buy now"" is not it)"
+ticket,yes,,Raffle ticket,Boleto,tickets
+hug,yes,,A hug,Un abrazo,no hugs
+names,yes,,Your last name,Tu apellido,anonymity
+donate,yes,,Donate,Donativo,the booth's rule
+pdf,yes,,Big Book PDF,PDF del Libro Grande,the booth's rule
+fine,yes,,Hugo's high five,Paypal-free candy?,words around the refused ones are fine

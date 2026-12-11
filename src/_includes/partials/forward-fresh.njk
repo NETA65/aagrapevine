@@ -1,0 +1,48 @@
+{#- The script (and, without JavaScript, the meta refresh) of a forwarding page whose target WAS a forwarding page
+    itself — to this very address: /documents/ forwarded to /portfolio/ until round 41, and now /portfolio/ (and
+    /library/) forwards to /documents/. Used by portfolio-redirect.njk and library-redirect.njk with `target`.
+
+    A device may still hold that old /documents/ in the offline worker's caches (gvlv-pages-v1, gvlv-saved-v1: a copy
+    marked x-gvlv-moved, sw-core.js stamp), and the worker answers with it whenever the site is slow (4 s) or out of
+    reach: the two kept copies then sent the visitor back and forth for good, hundreds of times a minute, with nothing
+    to read. The site's worker no longer does that (sw-core.js keptCopy), but the one that is in charge on a device may
+    still be an older one. So this page first takes such a copy — only one marked as a forwarding page — out of the
+    caches, then goes on as every forwarding page does, with the ?query and the #anchor: the visitor gets the page,
+    or the offline page. It takes a few milliseconds; after 1.5 s it goes on anyway (nothing to wait for where the page
+    has no Cache Storage). Only when the copy could not be taken out (or not in time, or there is no Cache Storage to
+    look in) AND the visitor was sent here by the target itself does it stay: its own words and link are there to read —
+    never round again.
+    Those few milliseconds are enough for the browser to paint the page: its words (<main>) are hidden by the script from
+    the start (data-forwarding on <html>: never without JavaScript) and shown when it stays, after the 1.5 s in any case
+    (Documents is slow, the way on failed or was stopped) and when the page comes back from the back-forward cache. What
+    is left is the paper, in the visitor's colors: the site's own choice ("gvlv-theme", base.njk) when one was made, else
+    the device's (the page's <style>).
+    The meta refresh is for a visitor without JavaScript only (<noscript>): beside the script it would go on first. The
+    worker still sees it (stamp: x-gvlv-moved), and follows its address (forwardsTo). -#}
+<style>[data-forwarding] main { visibility: hidden; }</style>
+<script>
+(function () {
+  {#- the base plugin does not rewrite script text, so the url filter adds the path prefix #}
+  var to = {{ (target | url) | dump | safe }}, sent = false;
+  var root = document.documentElement;
+  function show() { root.removeAttribute("data-forwarding"); }
+  function go() { if (!sent) { sent = true; location.replace(to + location.search + location.hash); } }
+  function stuck() { if (document.referrer.split(/[?#]/)[0] !== location.origin + to) go(); else show(); }
+  function drop(name) {
+    return caches.has(name).then(function (has) {
+      return has && caches.open(name).then(function (c) {
+        return c.match(to).then(function (r) { return r && r.headers.get("x-gvlv-moved") && c.delete(to).then(gone); });
+      });
+    });
+  }
+  function gone(ok) { if (!ok) throw new Error("kept"); }   {#- (it is still there: stuck) #}
+  try { var t = localStorage.getItem("gvlv-theme"); if (t === "dark" || t === "light") root.setAttribute("data-theme", t); } catch (e) {}
+  try {
+    setTimeout(function () { show(); stuck(); }, 1500);     {#- (set before anything is hidden) #}
+    addEventListener("pageshow", function (e) { if (e.persisted) show(); });
+    root.setAttribute("data-forwarding", "");
+    Promise.all([drop("gvlv-pages-v1"), drop("gvlv-saved-v1")]).then(go, stuck);
+  } catch (e) { stuck(); }
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url={{ target }}">{#- the HTML base plugin adds the path prefix here -#}</noscript>

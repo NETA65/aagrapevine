@@ -1,0 +1,145 @@
+{
+ "updated": "2026-12-10T14:00:00Z",
+ "fixture": false,
+ "items": [
+  {
+   "id": "ann:2026-12-01-test-spring-writing-workshop",
+   "source": "committee",
+   "kind": "announcement",
+   "url": "/bulletin/#2026-12-01-test-spring-writing-workshop",
+   "title": "A test notice: the spring writing workshop",
+   "summary": "A test notice of our own: the committee's spring writing workshop, for every member who has a story to tell.",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-01T15:00:00Z",
+   "image": null,
+   "tags": [],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "body_md": "A test notice of our own: the committee's spring writing workshop, for every member who has a story to tell. Bring a friend.\n\n## Where and when\n\nSaturday, March 6, 2027, from 10 AM to noon, at the district office. Coffee from 9:30. The room has step-free access, and there is parking behind the building.\n\n- **Who:** any AA member, GVRs and RLVs first of all — newcomers too.\n- **What it costs:** nothing. A basket is passed for the coffee.\n- **Who to ask:** [write to us](mailto:grapevine@neta65.org?subject=Workshop) or call [(800) 555-1212](tel:+18005551212).\n\n## What to bring\n\nA pen, paper, and one memory of a meeting that changed something for you. We read two stories from the magazine first, then everyone writes for twenty minutes, then those who want to read theirs aloud.\n\n1. Read [La Viña's page for writers](https://www.aalavina.org/escribe?utm_source=newsletter&utm_medium=email) before you come.\n2. Watch [a short video on writing your story](https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=AbCdEf123) if you can.\n3. Print [the flyer](https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view?usp=sharing) for your group's board.\n\n## Links\n\n- Grapevine's own site: [aagrapevine.org](https://www.aagrapevine.org/)\n- Subscriptions and prices on [our Shop page](/shop/#subscriptions)\n- Carry the Message: https://www.aagrapevine.org/carry-the-message\n- The district's flyer is [the next post](#ann-drive-1test-pdf-flyer-000000000000)\n\nThe stories you write belong to you. If you send one to the magazine, it is Grapevine's or La Viña's to print; until then it is yours alone.\n",
+    "expires": "2026-12-31",
+    "pinned": true,
+    "slug": "2026-12-01-test-spring-writing-workshop",
+    "file": "content/bulletin/2026-12-01-test-spring-writing-workshop.md",
+    "link": null,
+    "own_i18n": {
+     "title": {
+      "es": "Un aviso de prueba: el taller de escritura de primavera"
+     },
+     "summary": {
+      "es": "Un aviso de prueba nuestro: el taller de escritura de primavera del comité, para todo miembro que tenga una historia que contar."
+     },
+     "body_md": {
+      "es": "Un aviso de prueba nuestro: el taller de escritura de primavera del comité, para todo miembro que tenga una historia que contar. Trae a un amigo.\n\n## Dónde y cuándo\n\nSábado 6 de marzo de 2027, de 10 a. m. a mediodía, en la oficina del distrito. Café desde las 9:30. La sala no tiene escalones y hay estacionamiento detrás del edificio.\n\n- **Quién:** cualquier miembro de AA, sobre todo los RLV y GVR — también los recién llegados.\n- **Cuánto cuesta:** nada. Se pasa una canasta para el café.\n- **A quién preguntar:** [escríbenos](mailto:grapevine@neta65.org?subject=Taller) o llama al [(800) 555-1212](tel:+18005551212).\n\n## Qué traer\n\nUna pluma, papel y un recuerdo de una reunión que cambió algo en ti. Primero leemos dos historias de la revista, luego todos escriben veinte minutos y después lee en voz alta quien quiera.\n\n1. Lee [la página de La Viña para escritores](https://www.aalavina.org/escribe?utm_source=newsletter&utm_medium=email) antes de venir.\n2. Mira [un video corto sobre cómo escribir tu historia](https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=AbCdEf123) si puedes.\n3. Imprime [el volante](https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view?usp=sharing) para el tablero de tu grupo.\n\n## Enlaces\n\n- El sitio de Grapevine: [aagrapevine.org](https://www.aagrapevine.org/)\n- Suscripciones y precios en [nuestra Tienda](/shop/#subscriptions)\n- Lleva el Mensaje: https://www.aalavina.org/lleva-el-mensaje\n- El volante del distrito es [la publicación siguiente](#ann-drive-1test-pdf-flyer-000000000000)\n\nLas historias que escribes son tuyas. Si mandas una a la revista, es de Grapevine o de La Viña para publicarla; hasta entonces es solo tuya.\n"
+     }
+    }
+   },
+   "i18n": {
+    "title": {
+     "en": "A test notice: the spring writing workshop",
+     "es": "Un aviso de prueba: el taller de escritura de primavera"
+    },
+    "summary": {
+     "en": "A test notice of our own: the committee's spring writing workshop, for every member who has a story to tell.",
+     "es": "Un aviso de prueba nuestro: el taller de escritura de primavera del comité, para todo miembro que tenga una historia que contar."
+    },
+    "body_md": {
+     "en": "A test notice of our own: the committee's spring writing workshop, for every member who has a story to tell. Bring a friend.\n\n## Where and when\n\nSaturday, March 6, 2027, from 10 AM to noon, at the district office. Coffee from 9:30. The room has step-free access, and there is parking behind the building.\n\n- **Who:** any AA member, GVRs and RLVs first of all — newcomers too.\n- **What it costs:** nothing. A basket is passed for the coffee.\n- **Who to ask:** [write to us](mailto:grapevine@neta65.org?subject=Workshop) or call [(800) 555-1212](tel:+18005551212).\n\n## What to bring\n\nA pen, paper, and one memory of a meeting that changed something for you. We read two stories from the magazine first, then everyone writes for twenty minutes, then those who want to read theirs aloud.\n\n1. Read [La Viña's page for writers](https://www.aalavina.org/escribe?utm_source=newsletter&utm_medium=email) before you come.\n2. Watch [a short video on writing your story](https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=AbCdEf123) if you can.\n3. Print [the flyer](https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view?usp=sharing) for your group's board.\n\n## Links\n\n- Grapevine's own site: [aagrapevine.org](https://www.aagrapevine.org/)\n- Subscriptions and prices on [our Shop page](/shop/#subscriptions)\n- Carry the Message: https://www.aagrapevine.org/carry-the-message\n- The district's flyer is [the next post](#ann-drive-1test-pdf-flyer-000000000000)\n\nThe stories you write belong to you. If you send one to the magazine, it is Grapevine's or La Viña's to print; until then it is yours alone.\n",
+     "es": "Un aviso de prueba nuestro: el taller de escritura de primavera del comité, para todo miembro que tenga una historia que contar. Trae a un amigo.\n\n## Dónde y cuándo\n\nSábado 6 de marzo de 2027, de 10 a. m. a mediodía, en la oficina del distrito. Café desde las 9:30. La sala no tiene escalones y hay estacionamiento detrás del edificio.\n\n- **Quién:** cualquier miembro de AA, sobre todo los RLV y GVR — también los recién llegados.\n- **Cuánto cuesta:** nada. Se pasa una canasta para el café.\n- **A quién preguntar:** [escríbenos](mailto:grapevine@neta65.org?subject=Taller) o llama al [(800) 555-1212](tel:+18005551212).\n\n## Qué traer\n\nUna pluma, papel y un recuerdo de una reunión que cambió algo en ti. Primero leemos dos historias de la revista, luego todos escriben veinte minutos y después lee en voz alta quien quiera.\n\n1. Lee [la página de La Viña para escritores](https://www.aalavina.org/escribe?utm_source=newsletter&utm_medium=email) antes de venir.\n2. Mira [un video corto sobre cómo escribir tu historia](https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=AbCdEf123) si puedes.\n3. Imprime [el volante](https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view?usp=sharing) para el tablero de tu grupo.\n\n## Enlaces\n\n- El sitio de Grapevine: [aagrapevine.org](https://www.aagrapevine.org/)\n- Suscripciones y precios en [nuestra Tienda](/shop/#subscriptions)\n- Lleva el Mensaje: https://www.aalavina.org/lleva-el-mensaje\n- El volante del distrito es [la publicación siguiente](#ann-drive-1test-pdf-flyer-000000000000)\n\nLas historias que escribes son tuyas. Si mandas una a la revista, es de Grapevine o de La Viña para publicarla; hasta entonces es solo tuya.\n"
+    }
+   },
+   "machine": [],
+   "is_new": false
+  },
+  {
+   "id": "drive:1test-md-carry-0000000000000",
+   "source": "drive",
+   "kind": "announcement",
+   "url": "https://drive.google.com/file/d/1test-md-carry-0000000000000/view",
+   "title": "Ways a group can carry the message (test)",
+   "summary": "A short list of simple ways a group can carry the message with the magazines.",
+   "lang": "en",
+   "date": "2026-11-20",
+   "first_seen": "2026-11-20T15:00:00Z",
+   "image": null,
+   "tags": [
+    "md"
+   ],
+   "category": "announcements",
+   "status": "ok",
+   "extra": {
+    "file_id": "1test-md-carry-0000000000000",
+    "mime": "text/markdown",
+    "name": "Ways a group can carry the message (test).md",
+    "file_type": "MD",
+    "view_url": "https://drive.google.com/file/d/1test-md-carry-0000000000000/view",
+    "body_md": "A short list of simple ways a group can carry the message with the magazines. Take what works for yours.\n\n# At the meeting\n\n- **Read one story aloud.** A two-minute story opens a topic meeting well.\n- **Pass the magazine on.** Leave a read copy in a waiting room or a laundromat.\n\n# Online\n\n- **Share the daily quote** in your group's chat ([today's quote](/#quote-title)).\n- **Follow us** on [our Instagram page](/instagram/).\n\n![The committee's logo](/assets/img/logo-180x180.png)\n\n# Every month\n\nThe [Monthly toolkit](/monthly/) has this month's issues and the story deadlines.\n",
+    "pinned": false,
+    "is_pdf": false,
+    "is_image": false,
+    "is_video": false
+   },
+   "i18n": {
+    "title": {
+     "en": "Ways a group can carry the message (test)",
+     "es": "Formas en que un grupo puede llevar el mensaje (prueba)"
+    },
+    "summary": {
+     "en": "A short list of simple ways a group can carry the message with the magazines.",
+     "es": "Una lista corta de formas sencillas en que un grupo puede llevar el mensaje con las revistas."
+    },
+    "body_md": {
+     "en": "A short list of simple ways a group can carry the message with the magazines. Take what works for yours.\n\n# At the meeting\n\n- **Read one story aloud.** A two-minute story opens a topic meeting well.\n- **Pass the magazine on.** Leave a read copy in a waiting room or a laundromat.\n\n# Online\n\n- **Share the daily quote** in your group's chat ([today's quote](/#quote-title)).\n- **Follow us** on [our Instagram page](/instagram/).\n\n![The committee's logo](/assets/img/logo-180x180.png)\n\n# Every month\n\nThe [Monthly toolkit](/monthly/) has this month's issues and the story deadlines.\n",
+     "es": "Una lista corta de formas sencillas en que un grupo puede llevar el mensaje con las revistas. Toma lo que le sirva al tuyo.\n\n# En la reunión\n\n- **Lee una historia en voz alta.** Una historia de dos minutos abre bien una reunión de tema.\n- **Pasa la revista.** Deja un ejemplar leído en una sala de espera o una lavandería.\n\n# En línea\n\n- **Comparte la cita diaria** en el chat de tu grupo ([cita de hoy](/#quote-title)).\n- **Síguenos** en [nuestra página de Instagram](/instagram/).\n\n![El logotipo del comité](/assets/img/logo-180x180.png)\n\n# Cada mes\n\nEl [Kit del mes](/monthly/) tiene las revistas de este mes y las fechas límite para historias.\n"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": false
+  },
+  {
+   "id": "drive:1test-pdf-flyer-000000000000",
+   "source": "drive",
+   "kind": "announcement",
+   "url": "https://drive.google.com/file/d/1test-pdf-flyer-000000000000/view",
+   "title": "The district's spring flyer (test)",
+   "summary": "The district's flyer for the spring assembly, as a PDF.",
+   "lang": "en",
+   "date": "2026-11-15",
+   "first_seen": "2026-11-15T15:00:00Z",
+   "image": null,
+   "tags": [
+    "pdf"
+   ],
+   "category": "announcements",
+   "status": "ok",
+   "extra": {
+    "file_id": "1test-pdf-flyer-000000000000",
+    "mime": "application/pdf",
+    "name": "The district's spring flyer (test).pdf",
+    "file_type": "PDF",
+    "view_url": "https://drive.google.com/file/d/1test-pdf-flyer-000000000000/view",
+    "pinned": false,
+    "is_pdf": true,
+    "is_image": false,
+    "is_video": false
+   },
+   "i18n": {
+    "title": {
+     "en": "The district's spring flyer (test)",
+     "es": "El volante de primavera del distrito (prueba)"
+    },
+    "summary": {
+     "en": "The district's flyer for the spring assembly, as a PDF.",
+     "es": "El volante del distrito para la asamblea de primavera, en PDF."
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": false
+  }
+ ]
+}

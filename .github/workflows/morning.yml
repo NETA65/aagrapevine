@@ -1,0 +1,417 @@
+# =====================================================================
+#  Morning check (new day by 5:30 AM) — the new day and both daily
+#  quotes on the website by 5:30 AM Central (config/site.yml →
+#  site.morning_goal), every day.
+#
+#  GitHub starts timed ("scheduled") runs when it has room: since late
+#  August 2026 hours late (4 to 12 in November 2026), and it skips many
+#  (docs/OPERATIONS.md → Morning check). So the morning does not wait for
+#  Website update's own schedule. This small workflow reads the LIVE
+#  site's build.json (published with every build):
+#    · today's build with today's Grapevine AND La Viña quotes → nothing
+#      to do (a few seconds);
+#    · otherwise it starts Website update in MORNING mode (the new day's
+#      dates, the daily quote, Drive, the bulletin, podcasts — on the 1st
+#      also the new magazine issues, on the 1st and 15th the Book of the
+#      Month; about 3 minutes), follows it, reads the live site again and
+#      writes in the run summary when today's update went live. A magazine
+#      whose quote is not out yet is asked again every 10 minutes (one
+#      polite request), from 2 AM — 3½ hours before the goal; the magazines
+#      usually publish the new day's quote about then — until 90 minutes
+#      after the goal; a check that starts later asks it once. A Website update
+#      run already going (the full daily update, a long search) is
+#      followed first — a morning refresh would only wait behind it — and
+#      a refresh is started only for what that run did not bring.
+#    · on the 1st of the month — and when no full daily update has run for
+#      30 hours — it also starts the full daily update (also when today's
+#      update was already there);
+#    · its own runs that had nothing to do (today's update was already
+#      there, or it was too early to ask a magazine) are deleted a day
+#      later (job "tidy"), so the Actions tab shows the mornings that did
+#      something.
+#  What starts it (the first one does the work, the others find it done):
+#    · GitHub's schedule below — the MAIN way while no morning alarm is
+#      set up (November 2026). GitHub starts these runs hours late or
+#      drops them (in November 2026 it ran only 2 or 3 of the 15 a day),
+#      so a scheduled run that comes in the evening or the night WAITS
+#      (job "wait", up to 5 h 45 min) until 2:00 AM Central, when the
+#      magazines may be asked, and then does the morning's work: one late
+#      evening firing is enough for the next morning;
+#    · [the morning alarm, to add later] an outside alarm clock
+#      (cron-job.org) presses "Run workflow" at 4:30 AM Central — the
+#      sure way to 5:30 while GitHub runs late (docs/OPERATIONS.md → "Set
+#      up the cron-job.org alarm later"; then config/site.yml →
+#      site.morning_alarm: true turns on the issue "The daily quote
+#      missed the morning goal");
+#    · anyone: Actions → Morning check (new day by 5:30 AM) → Run
+#      workflow (it only does what is missing — at once, or right after
+#      another check that is putting the day up; tick "check_only" to
+#      just see what it would do).
+#  A red ✗ = today's update did NOT reach the site (GitHub e-mails whoever
+#  started the run — for the alarm, the owner of its key). Green with a
+#  yellow note = only a magazine's quote was late at the source (or the
+#  site had not shown a finished update yet).
+# =====================================================================
+# The name shown in the Actions sidebar, the "Run workflow" menu and GitHub's "Run failed: …" e-mails; its
+# "5:30 AM" is config/site.yml → site.morning_goal (change the two together — tests/test_run_names.py checks that
+# they agree, and pins this name). Nothing finds the workflow by it: the morning alarm
+# (…/actions/workflows/morning.yml/dispatches), the "tidy" job below, the tests and the docs' links use the FILE
+# name (morning.yml).
+name: Morning check (new day by 5:30 AM)
+# Each run's title says what started it: GitHub's schedule, "check_only" ticked, or who pressed Run workflow (the
+# morning alarm shows as the owner of its key). Folded (>-) into one line: every line at the same indentation.
+run-name: >-
+  ${{ github.event_name == 'schedule' && 'Morning check (GitHub schedule)'
+  || inputs.check_only && 'Morning check (look only)'
+  || format('Morning check (started by {0})', github.triggering_actor) }}
+
+on:
+  schedule:
+    # Plain UTC (no `timezone:` key): 25 past every hour from 19:25 to 11:25 UTC = 2:25 PM to 6:25 AM
+    # CDT (1:25 PM to 5:25 AM CST); never on the hour, GitHub's busiest minute. GitHub starts this
+    # repository's schedules hours late (4 to 12 in November 2026), and drops most of them, so the line
+    # starts in the early afternoon: a firing that comes late lands in the evening or the night, and one
+    # that comes from 5 h 45 min before 2:00 AM Central (WAIT_MAX below) waits in job "wait" until then —
+    # any ONE of the firings that GitHub delays into the evening is enough for the next morning. One that
+    # runs on time in the afternoon finds today's build live and is a 5-second no-op (deleted the next
+    # day). Every hour from 2 AM (when the check starts asking the magazines for a late quote) to 5 AM
+    # Central gets firings both on time and 4 to 8 hours late, in summer (CDT) and in winter (CST), and
+    # every evening hour from 8:15 PM Central time (summer and winter alike) gets one 4 to 8 hours late —
+    # tests/test_morning.py checks it. 8 to 12 hours late, the firings of 19:25 to 23:25 UTC still land
+    # between the evening and the early morning (the first night of job "wait", November 27-28, 2026, had
+    # both quotes on the site at 4:44 AM CST).
+    - cron: "25 0-11,19-23 * * *"
+  # The morning alarm (to add later, docs/OPERATIONS.md → "Set up the cron-job.org alarm later") presses Run
+  # workflow: POST https://api.github.com/repos/NETA65/aagrapevine/actions/workflows/morning.yml/dispatches
+  # with the body {"ref":"main"} — no input is needed. A run started this way never sleeps in job "wait": its update
+  # job starts at once, or right after another check's update job (the concurrency of job "update").
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Only look: say what is on the site and what would be done — start nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# (No workflow-wide concurrency: only job "update" takes turns — see there — so a run that sleeps in job "wait"
+# for hours holds up neither a person's Run workflow nor the morning alarm.)
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  # -------------------------------------------------------------------
+  look:
+    name: Is today's update already on the site?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: read              # the site's public address (a custom domain included)
+      actions: read            # is another scheduled run already waiting for the morning?
+    outputs:
+      done: ${{ steps.live.outputs.done }}
+      full: ${{ steps.live.outputs.full }}
+      site: ${{ steps.site.outputs.url }}
+      wait: ${{ steps.live.outputs.wait }}
+      until: ${{ steps.live.outputs.until }}
+      # "true": job "update" has nothing to do now (another scheduled run sleeps in job "wait" for the morning)
+      skip: ${{ steps.live.outputs.skip }}
+    steps:
+      - name: Find the site's address
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The address GitHub Pages actually serves; if this fails, the next job uses site.url
+          # from config/site.yml.
+          url="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.html_url' 2>/dev/null || true)"
+          echo "url=${url%/}" >> "$GITHUB_OUTPUT"
+          echo "Site address: ${url:-"(not known here — the next step looks closer)"}"
+
+      - name: Read the live site's build.json
+        id: live
+        env:
+          SITE: ${{ steps.site.outputs.url }}
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          # job "wait"'s name, as the runs' jobs list it (another run sleeping there brings the morning)
+          WAIT_JOB: "Wait for the morning (a scheduled run that came early)"
+          # When the magazines may first be asked about the new day's quote: goal − 3½ hours (scripts/ops/
+          # morning_check.py WINDOW_BEFORE; tests/test_morning.py checks the two agree), in Central time.
+          WINDOW_OPENS: "02:00"
+          # The longest a scheduled run waits for it (job "wait"): 5 h 45 min, inside GitHub's 6 hours for a job.
+          WAIT_MAX: "20700"
+        run: |
+          # done — the SAME test as is_done() in scripts/ops/morning_check.py (keep the two equal): the
+          # build's Central day is today and both quotes are dated today. No answer → the next job looks
+          # closer.
+          # full — the SAME rule as full_run_reason() there (keep the two equal): the full daily update is
+          # due when build.json "full" (when the last one ran) is before midnight on the 1st of the month
+          # (Central), or more than 30 hours ago; not known → never. Then the next job runs even when
+          # today's update is there, and starts it.
+          # ?check=… keeps GitHub's cache from answering with an older copy. -L: an address that forwards (the
+          # github.io address to the custom domain, http:// to https:// once "Enforce HTTPS" is ticked) is followed,
+          # a few hops at most.
+          set -uo pipefail
+          today="$(TZ=America/Chicago date +%F)"
+          info=""
+          if [ -n "$SITE" ]; then info="$(curl -fsSL --max-redirs 3 --max-time 20 --retry 2 "${SITE}/build.json?check=$(date +%s)" 2>/dev/null || true)"; fi
+          day="$(jq -r '.day // empty' <<<"$info" 2>/dev/null || true)"
+          gv="$(jq -r '.quotes.gv // empty' <<<"$info" 2>/dev/null || true)"
+          lv="$(jq -r '.quotes.lv // empty' <<<"$info" 2>/dev/null || true)"
+          last="$(jq -r '.full // empty' <<<"$info" 2>/dev/null || true)"
+          full=""
+          if [ -n "$last" ] && last_s="$(date -u -d "$last" +%s 2>/dev/null)"; then
+            now_s="$(date -u +%s)"
+            midnight_s="$(TZ=America/Chicago date -d "${today} 00:00" +%s)"
+            if [ "$(TZ=America/Chicago date +%d)" = "01" ] && [ "$last_s" -lt "$midnight_s" ]; then
+              full="the 1st of the month"
+            elif [ $((now_s - last_s)) -gt $((30 * 3600)) ]; then
+              full="no full update for $(((now_s - last_s) / 3600)) hours"
+            fi
+          fi
+          echo "full=${full}" >> "$GITHUB_OUTPUT"
+          # wait — the seconds until the window opens (WINDOW_OPENS, Central), for a run of GitHub's schedule that
+          # comes before it — at most WAIT_MAX before (the evening, or the night after midnight): job "wait" then
+          # sleeps until it (until = that moment), and the update job does the morning's work. Not for Run workflow
+          # (a person, the alarm: at once), not when the window's own day is already done (a quote out before 2 AM),
+          # not into the next day when the full daily update is due (the next job starts it now — in the evening of
+          # the 1st, the 1st of the month would be over by 2 AM; after midnight the run waits for 2 AM that same day,
+          # whose check still finds it due and starts it), never more than WAIT_MAX ahead (then a later firing
+          # waits), and not while another scheduled run already sleeps in job "wait" (one is enough). Such a run
+          # goes on to job "update" at once — which puts the new day up when the live build is still yesterday's —
+          # except before today's window with today's build already live and nothing else due (only a quote is not
+          # out yet): that job would only say "too early to ask", so skip=true skips it, and the sleeping run asks
+          # the magazines at 2 AM.
+          # window_at DAY → the moment DAY's window opens. On the day clocks spring forward (2027-03-14) there is no
+          # 2:00 AM in Central time: then the offset before the change (CST, -06:00) — 08:00 UTC, the moment
+          # morning_check.py's window opens too — never a failure of this step (it runs under bash -e).
+          window_at() {
+            TZ=America/Chicago date -d "$1 ${WINDOW_OPENS}" +%s 2>/dev/null \
+              || TZ=America/Chicago date -d "$1 ${WINDOW_OPENS} -0600" +%s 2>/dev/null
+          }
+          wait=""
+          until_w=""
+          skip=""
+          if [ "${EVENT:-}" = "schedule" ] && [ -n "${WINDOW_OPENS:-}" ]; then
+            now_w="$(date -u +%s)"
+            early=""
+            if open_w="$(window_at "$today")"; then
+              if [ "$open_w" -le "$now_w" ] && [ -n "$full" ]; then
+                open_w=""                      # the full daily update is due: the next job starts it now
+              elif [ "$open_w" -le "$now_w" ]; then
+                # today's window has opened: the next one is tomorrow's (Central)
+                tomorrow="$(TZ=America/Chicago date -d "${today} +1 day" +%F)"
+                open_w="$(window_at "$tomorrow" || true)"
+              elif [ "$day" = "$today" ] && [ "$gv" = "$today" ] && [ "$lv" = "$today" ]; then
+                open_w=""                      # before today's window, but today's update is already there
+              else
+                early=1                        # before today's window, and today's update is not all there yet
+              fi
+              if [ -n "$open_w" ] && [ $((open_w - now_w)) -gt 0 ] && [ $((open_w - now_w)) -le "${WAIT_MAX:-0}" ]; then
+                wait="$((open_w - now_w))"
+                until_w="$open_w"
+              fi
+            fi
+            # Another run of this workflow already sleeping in job "wait" brings the morning: this one does not wait
+            # too (a pile of sleepers would only queue at 2 AM, and GitHub cancels all but two). The runs cannot be
+            # listed (no token, GitHub not answering) → it waits, as before.
+            if [ -n "$wait" ] && [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
+              others="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/morning.yml/runs?status=in_progress&per_page=30" 2>/dev/null \
+                | jq -r --arg me "${GITHUB_RUN_ID:-0}" '.workflow_runs[]? | select((.id | tostring) != $me) | .id' 2>/dev/null || true)"
+              for id in $others; do
+                sleeping="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs?per_page=30" 2>/dev/null \
+                  | jq -r --arg job "${WAIT_JOB:-}" '[.jobs[]? | select(.name == $job and .status == "in_progress")] | length' 2>/dev/null || true)"
+                if [ "${sleeping:-0}" != "0" ] && [ -n "${sleeping:-}" ]; then
+                  echo "Another scheduled run (${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/${id}) is already waiting for the morning — this one does not wait." | tee -a "$GITHUB_STEP_SUMMARY"
+                  wait=""
+                  until_w=""
+                  # before the window, today's build already live and nothing else due: job "update" would only say
+                  # "too early to ask" — it is skipped (and this run deleted a day later, like any no-op)
+                  if [ -n "$early" ] && [ "$day" = "$today" ] && [ -z "$full" ]; then
+                    skip=true
+                    at_w="$(TZ=America/Chicago date -d "@${open_w}" '+%-I:%M %p %Z')"
+                    echo "Today's build is on the site, and it is too early to ask the magazines for the quote: that run asks them from ${at_w} — nothing to do here." | tee -a "$GITHUB_STEP_SUMMARY"
+                  fi
+                  break
+                fi
+              done
+            fi
+          fi
+          echo "wait=${wait}" >> "$GITHUB_OUTPUT"
+          echo "until=${until_w}" >> "$GITHUB_OUTPUT"
+          echo "skip=${skip}" >> "$GITHUB_OUTPUT"
+          if [ -n "$wait" ]; then
+            at="$(TZ=America/Chicago date -d "@$((now_w + wait))" '+%-I:%M %p %Z')"
+            echo "A scheduled run before the morning: job \"wait\" waits $((wait / 60)) minutes, until ${at}, when the magazines may be asked — then the next job does the morning's work${full:+ and starts the full daily update (${full})}." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$day" = "$today" ] && [ "$gv" = "$today" ] && [ "$lv" = "$today" ]; then
+            built="$(jq -r '.built // empty' <<<"$info" 2>/dev/null || true)"
+            at="$(TZ=America/Chicago date -d "$built" '+%-I:%M %p %Z' 2>/dev/null || echo "$built")"
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            if [ -z "$full" ]; then
+              echo "Nothing to do: today's update (built ${at}, with today's Grapevine and La Viña quotes) is on the site." | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "Today's update (built ${at}, with today's Grapevine and La Viña quotes) is on the site; the full daily update is due (${full}) — the next job starts it." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+            echo "Live site: day ${day:-?}, Grapevine quote ${gv:-?}, La Viña quote ${lv:-?} — today is ${today} (Central)."
+          fi
+
+  # -------------------------------------------------------------------
+  wait:
+    # A run of GitHub's schedule that came in the evening or the night: it waits here until the magazines may be
+    # asked (2:00 AM Central, job "look" → wait), so that the next job puts the new day and both quotes on the
+    # site — GitHub's late, dropped firings still make the morning as long as one comes in the evening. It holds
+    # nobody up (only job "update" takes turns), and a later scheduled run that finds it sleeping does not wait
+    # too (job "look"). Free on a public repository (GitHub's runners cost nothing there).
+    name: Wait for the morning (a scheduled run that came early)
+    needs: look
+    if: ${{ needs.look.outputs.wait != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355       # WAIT_MAX (345 min) and a few minutes; GitHub stops any job after 360
+    permissions: {}
+    steps:
+      - name: Wait until the magazines may be asked
+        env:
+          WAIT: ${{ needs.look.outputs.wait }}
+          UNTIL: ${{ needs.look.outputs.until }}
+        run: |
+          set -euo pipefail
+          case "$WAIT" in ''|*[!0-9]*) echo "Not a number of seconds: ${WAIT}"; exit 1;; esac
+          # until the moment itself (a job that GitHub started late sleeps that much less); WAIT when it is not known
+          case "${UNTIL:-}" in ''|*[!0-9]*) left="$WAIT" ;; *) left=$((UNTIL - $(date -u +%s))) ;; esac
+          if [ "$left" -le 0 ]; then echo "The window is open already."; exit 0; fi
+          echo "Waiting $((left / 60)) minutes (until $(TZ=America/Chicago date -d "@$(( $(date -u +%s) + left ))" '+%-I:%M %p %Z'))."
+          sleep "$left"
+
+  # -------------------------------------------------------------------
+  update:
+    # scripts/ops/morning_check.py (UPDATE_JOB) and the "tidy" job below find this job by its NAME —
+    # keep the three equal.
+    name: Put today's update on the site
+    needs: [look, wait]
+    # when the site does not have today's update — also when the first job failed (it then said nothing):
+    # the script reads the live site itself —, when it has, but the full daily update is due, and after job
+    # "wait" (the new day) — also when that one failed (a lost runner): the script reads the site and decides.
+    # Right after "look" when "wait" was skipped (not a scheduled run before the morning). Never when "look" said
+    # skip (a scheduled run before 2 AM, today's build live, another run sleeping in "wait" to ask at 2 AM: this
+    # job would only say "too early"); Run workflow (a person, the alarm) is never skipped.
+    if: ${{ !cancelled() && needs.look.outputs.skip != 'true' && (needs.look.outputs.done != 'true' || needs.look.outputs.full != '' || needs.wait.result == 'success' || needs.wait.result == 'failure') }}
+    # One check at a time puts the day up: a second one's update job waits until the first has ended, then finds
+    # the work done — morning_check.py reads the live site first, and does only what is still missing; a third
+    # replaces the waiting one (GitHub keeps one waiting job per group), which does the same work. Only this job
+    # takes turns: job "wait" (hours of sleep) holds nobody up.
+    concurrency:
+      group: morning-check
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 240       # nothing new after 170 min (GUARD_MAX); a refresh it starts then takes ≤ 45 + 5 min
+    permissions:
+      actions: write           # start Website update (and the full daily update) and follow it
+      contents: read           # the scripts
+    steps:
+      - name: Check out the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          # A cache of its own (this file is part of the key): it holds only the five packages below, and
+          # must never stand in for the full one that update.yml, check.yml and link-check.yml share under
+          # requirements.txt's key (a cache, once saved, cannot be changed).
+          cache-dependency-path: |
+            requirements.txt
+            .github/workflows/morning.yml
+
+      - name: Install Python packages (the polite session and the quote reader)
+        run: |
+          set -euo pipefail
+          # Only what the Morning check imports (scripts/ops/morning_check.py → scripts/sync/quote.py and
+          # common.py), at the versions requirements.txt allows — not the update's translation, video
+          # and PDF tools, so a problem with one of those never stops the morning. tzdata: the time-zone
+          # data zoneinfo falls back to where the system has none (Linux runners have it; Windows does not).
+          grep -iE '^(requests|beautifulsoup4|lxml|protego|PyYAML)[<>=!~ ]' requirements.txt > "$RUNNER_TEMP/morning-requirements.txt"
+          python -m pip install --upgrade pip
+          python -m pip install -r "$RUNNER_TEMP/morning-requirements.txt" tzdata
+
+      - name: Start the morning update, follow it, check the live site
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ needs.look.outputs.site }}
+          CHECK_ONLY: ${{ inputs.check_only }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "${CHECK_ONLY:-false}" = "true" ]; then args+=(--check-only); fi
+          python -m scripts.ops.morning_check "${args[@]}"
+
+      # The check started, followed and asked nothing (it wrote idle=true): today's update was already
+      # there, or it was too early to ask a magazine. The "tidy" job of a later check finds this step by
+      # its NAME (IDLE_STEP below — keep the two equal) and deletes the run a day from now.
+      - name: Nothing to do (deleted a day later)
+        if: ${{ steps.check.outputs.idle == 'true' }}
+        run: echo "Nothing was started, followed or asked — this run is deleted a day from now."
+
+  # -------------------------------------------------------------------
+  tidy:
+    # Keeps the Actions tab readable: deletes THIS workflow's own runs that had nothing to do — finished
+    # more than 24 hours ago, green, and their "Put today's update on the site" job skipped (the site
+    # already had today's update) or ended at its step "Nothing to do" (it started, followed and asked
+    # nothing). Never a failed run, never one that started or followed an update or asked a magazine, never
+    # another workflow's run; at most 50 a run. A problem here is only a notice.
+    name: Tidy up old runs that had nothing to do
+    needs: look
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write           # list this workflow's runs and delete the ones that did nothing
+    steps:
+      - name: Delete this workflow's no-op runs older than a day
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_FILE: morning.yml
+          UPDATE_JOB: "Put today's update on the site"
+          IDLE_STEP: "Nothing to do (deleted a day later)"
+          MAX_DELETE: "50"
+        run: |
+          set -uo pipefail
+          err="${RUNNER_TEMP:-/tmp}/tidy-error.txt"
+          # the runs of the week before yesterday (older ones were tidied already, or are left alone)
+          cutoff="$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)"
+          since="$(date -u -d '8 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+          if ! runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_FILE}/runs?status=success&created=${since}..${cutoff}&per_page=100" 2>"$err")"; then
+            echo "::notice title=Tidy::Could not list the Morning check's runs, so none were deleted: $(head -c 200 "$err" | tr '\n' ' ')"
+            exit 0
+          fi
+          # green and finished, and created before the cutoff (checked here too, whatever the API returned)
+          ids="$(jq -r --arg cutoff "$cutoff" '.workflow_runs[]? | select(.status == "completed" and .conclusion == "success" and (.created_at // "") < $cutoff) | .id' <<<"$runs" 2>/dev/null || true)"
+          n=0
+          for id in $ids; do
+            if [ "$n" -ge "$MAX_DELETE" ]; then break; fi
+            if ! jobs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs?per_page=30" 2>"$err")"; then
+              echo "::notice title=Tidy::Could not look at run ${id}, so it stays: $(head -c 200 "$err" | tr '\n' ' ')"
+              continue
+            fi
+            # a no-op: its update job is there, and was skipped (the site already had today's update) or
+            # ended at the step "Nothing to do" (it started, followed and asked nothing)
+            noop="$(jq -r --arg job "$UPDATE_JOB" --arg idle "$IDLE_STEP" '[.jobs[]? | select(.name == $job)] | length == 1 and (.[0].conclusion == "skipped" or ([.[0].steps[]? | select(.name == $idle and .conclusion == "success")] | length == 1))' <<<"$jobs" 2>/dev/null || echo false)"
+            if [ "$noop" != "true" ]; then continue; fi
+            if gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/runs/${id}" >/dev/null 2>&1; then
+              n=$((n + 1))
+            else
+              echo "::notice title=Tidy::Could not delete run ${id} — it stays."
+            fi
+          done
+          echo "Deleted ${n} Morning check run(s) older than a day that had nothing to do."

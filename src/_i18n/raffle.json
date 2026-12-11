@@ -1,0 +1,264 @@
+{
+  "raffle.title": { "en": "Raffle number picker", "es": "Sorteo de números" },
+  "raffle.meta_desc": {
+    "en": "A free door-prize drawing from the numbers on the registration badges: type the ranges and the prizes, then draw fairly on a screen, even without Wi-Fi.",
+    "es": "Un sorteo gratis de premios con los números de los gafetes de registro: escribe los rangos y los premios y saca los números en pantalla, aun sin wifi."
+  },
+  "raffle.eyebrow": { "en": "Games · Raffle number picker", "es": "Juegos · Sorteo de números" },
+  "raffle.hero_sub": {
+    "en": "A free door-prize drawing from the numbers already on the registration badges — nothing to buy, no tickets to print. Type the badges' numbers and the prizes, then draw on this screen.",
+    "es": "Un sorteo gratis de premios con los números que ya están en los gafetes de registro: nada que comprar, ningún boleto que imprimir. Escribe los números de los gafetes y los premios, y saca los números en esta pantalla."
+  },
+  "raffle.hero_btn": { "en": "Set up the drawing", "es": "Preparar el sorteo" },
+  "raffle.hero_tips": { "en": "How it works", "es": "Cómo funciona" },
+  "search.kw.raffle": {
+    "en": "raffle door prize drawing draw numbers badges registration random number picker free prizes game event table",
+    "es": "sorteo rifa premios sacar números gafetes registro número al azar gratis juego evento mesa"
+  },
+
+  "raffle.app_eyebrow": { "en": "Your drawing", "es": "Tu sorteo" },
+  "raffle.app_title": { "en": "Set it up, then draw", "es": "Prepáralo y saca los números" },
+  "raffle.app_sub": {
+    "en": "Type the numbers on the badges and the prizes. Each number is drawn fairly from the ones still in, and everything stays in this browser.",
+    "es": "Escribe los números de los gafetes y los premios. Cada número sale de forma justa entre los que quedan, y todo se queda en este navegador."
+  },
+  "raffle.nojs_text": {
+    "en": "The raffle number picker draws numbers on this screen: you type the numbers on the registration badges and the prizes, and it draws each number fairly, keeps the list of numbers drawn and works without Wi-Fi once the page has opened. Turn JavaScript on to use it.",
+    "es": "El sorteo de números saca los números en esta pantalla: escribes los números de los gafetes de registro y los premios, y saca cada número de forma justa, guarda la lista de números que salieron y funciona sin wifi una vez que se abrió la página. Activa JavaScript para usarlo."
+  },
+
+  "raffle.g_numbers": { "en": "Numbers on the badges", "es": "Números de los gafetes" },
+  "raffle.f_ranges": { "en": "The badges’ numbers", "es": "Los números de los gafetes" },
+  "raffle.f_ranges_help": {
+    "en": "Ranges and single numbers, like 1-150, 201-260, 300 — separated by commas, semicolons, spaces or new lines. “1 to 150” works too.",
+    "es": "Rangos y números sueltos, como 1-150, 201-260, 300, separados por comas, punto y coma, espacios o renglones. También sirve «1 a 150»."
+  },
+  "raffle.f_out": { "en": "Leave out (optional)", "es": "Dejar fuera (opcional)" },
+  "raffle.f_out_help": {
+    "en": "Numbers that were not handed out, like 13, 40-45: they are never drawn.",
+    "es": "Números que no se entregaron, como 13, 40-45: nunca salen."
+  },
+  "raffle.g_look": { "en": "How the numbers look", "es": "Cómo se ven los números" },
+  "raffle.look_label": { "en": "Show the numbers", "es": "Mostrar los números" },
+  "raffle.look_plain": { "en": "Plain", "es": "Tal cual" },
+  "raffle.look_pad": { "en": "Zero-padded", "es": "Con ceros" },
+  "raffle.look_prefix": { "en": "With a prefix", "es": "Con prefijo" },
+  "raffle.f_digits": { "en": "Digits", "es": "Dígitos" },
+  "raffle.f_prefix": { "en": "Prefix", "es": "Prefijo" },
+  "raffle.f_prefix_help": {
+    "en": "As printed on the badges before the number, like A- or GV.",
+    "es": "Como sale en los gafetes antes del número, como A- o LV."
+  },
+  "raffle.g_prizes": { "en": "Prizes", "es": "Premios" },
+  "raffle.prizes_help": {
+    "en": "Small things — literature, a magazine, a bookmark, candy. Put the grand prize first.",
+    "es": "Cosas pequeñas: literatura, una revista, un separador, dulces. Pon el premio mayor primero."
+  },
+  "raffle.add_prize": { "en": "Add a prize", "es": "Agregar un premio" },
+  "raffle.quick_add": { "en": "Quick add", "es": "Agregar rápido" },
+  "raffle.preset.gv_book": { "en": "Grapevine book", "es": "Libro de Grapevine" },
+  "raffle.preset.lv_book": { "en": "La Viña book", "es": "Libro de La Viña" },
+  "raffle.preset.gv_mag": { "en": "Grapevine magazine", "es": "Revista Grapevine" },
+  "raffle.preset.lv_mag": { "en": "La Viña magazine", "es": "Revista La Viña" },
+  "raffle.preset.bookmark": { "en": "Bookmark", "es": "Separador" },
+  "raffle.preset.candy": { "en": "Candy", "es": "Dulces" },
+  "raffle.preset.sticker": { "en": "Sticker", "es": "Calcomanía" },
+  "raffle.f_order": { "en": "Draw order", "es": "Orden del sorteo" },
+  "raffle.order_top": { "en": "Top to bottom", "es": "De arriba abajo" },
+  "raffle.order_bottom": { "en": "Bottom to top (grand prize last)", "es": "De abajo arriba (el premio mayor al final)" },
+  "raffle.show": { "en": "Show", "es": "Mostrar" },
+  "raffle.jump": { "en": "Go to the drawing", "es": "Ir al sorteo" },
+
+  "raffle.draw_title": { "en": "The drawing", "es": "El sorteo" },
+  "raffle.draw": { "en": "Draw a number", "es": "Sacar un número" },
+  "raffle.claimed": { "en": "Claimed", "es": "Lo recogió" },
+  "raffle.not_here": { "en": "Not here — draw again", "es": "No está: sacar otro" },
+  "raffle.undo": { "en": "Undo last", "es": "Deshacer lo último" },
+  "raffle.copy": { "en": "Copy the results", "es": "Copiar los resultados" },
+  "raffle.download": { "en": "Download the results (CSV)", "es": "Descargar los resultados (CSV)" },
+  "raffle.copy_field": { "en": "The results", "es": "Los resultados" },
+  "raffle.over_draws": { "en": "Clear the numbers drawn", "es": "Borrar los números que salieron" },
+  "raffle.over_all": { "en": "Clear everything", "es": "Borrar todo" },
+  "raffle.over_no": { "en": "Keep it", "es": "Conservarlo" },
+  "raffle.history_title": { "en": "Numbers drawn", "es": "Números que salieron" },
+  "raffle.col_n": { "en": "#", "es": "#" },
+  "raffle.col_number": { "en": "Number", "es": "Número" },
+  "raffle.col_prize": { "en": "Prize", "es": "Premio" },
+  "raffle.col_time": { "en": "Time", "es": "Hora" },
+  "raffle.col_status": { "en": "Status", "es": "Estado" },
+  "raffle.info_always": {
+    "en": "Always printed with the list.",
+    "es": "Siempre se imprime con la lista."
+  },
+  "raffle.info_help": {
+    "en": "At the foot of the list when you print it with your browser: when and where we meet, how to write to us, and the QR code to our site.",
+    "es": "Al pie de la lista cuando la imprimes con tu navegador: cuándo y dónde nos reunimos, cómo escribirnos y el código QR de nuestro sitio."
+  },
+  "raffle.saved_note": {
+    "en": "The drawing stays in this browser only — a reload or a closed tab loses nothing, and nothing you type is sent anywhere.",
+    "es": "El sorteo se queda solo en este navegador: si recargas o cierras la pestaña no se pierde nada, y nada de lo que escribes se envía a ningún lado."
+  },
+  "raffle.present_keys": { "en": "Space: draw · Esc: leave", "es": "Espacio: sacar · Esc: salir" },
+  "raffle.present_label": { "en": "The drawing, full screen", "es": "El sorteo en pantalla completa" },
+
+  "raffle.tips_eyebrow": { "en": "At the event", "es": "En el evento" },
+  "raffle.tips_title": { "en": "How it works", "es": "Cómo funciona" },
+  "raffle.tips_sub": {
+    "en": "A drawing for door prizes, the AA way: free, short and simple.",
+    "es": "Un sorteo de premios al estilo de AA: gratis, breve y sencillo."
+  },
+  "raffle.tip1_t": { "en": "Number the badges", "es": "Numera los gafetes" },
+  "raffle.tip1": {
+    "en": "Write or stamp a number on each registration badge as people sign in — 1, 2, 3… or one range per table or per day (Saturday 1-300, Sunday 301-500). No tickets to buy or print.",
+    "es": "Escribe o sella un número en cada gafete de registro cuando la gente se registra: 1, 2, 3… o un rango por mesa o por día (sábado 1-300, domingo 301-500). Ningún boleto que comprar ni imprimir."
+  },
+  "raffle.tip2_t": { "en": "Free, never sold", "es": "Gratis, nunca a la venta" },
+  "raffle.tip2": {
+    "en": "Everyone with a badge is in — nobody pays to play. In keeping with the Seventh Tradition, our groups pay their own way: we never sell chances or raffle tickets.",
+    "es": "Todos los que tienen gafete participan: nadie paga por jugar. De acuerdo con la Séptima Tradición, nuestros grupos se mantienen a sí mismos: nunca vendemos oportunidades ni boletos de rifa."
+  },
+  "raffle.tip3_t": { "en": "Small prizes", "es": "Premios pequeños" },
+  "raffle.tip3": {
+    "en": "A Grapevine or La Viña book or magazine, a bookmark, candy, a sticker. Call the number, and if the person is not here, “Not here — draw again” draws for the same prize.",
+    "es": "Un libro o una revista de La Viña o Grapevine, un separador, dulces, una calcomanía. Di el número en voz alta, y si la persona no está, «No está: sacar otro» saca otro número para el mismo premio."
+  },
+  "raffle.tip4_t": { "en": "No Wi-Fi at the event?", "es": "¿No hay wifi en el evento?" },
+  "raffle.tip4": {
+    "en": "Open this page once before you go, with a connection (or choose “Save key pages for offline” in the Aa menu): it keeps working without one. Presentation mode shows the number big on a TV or projector and keeps the screen on.",
+    "es": "Abre esta página una vez antes de salir, con conexión (o elige «Guardar páginas clave» en el menú Aa): sigue funcionando sin ella. El modo presentación muestra el número en grande en una televisión o proyector y mantiene la pantalla encendida."
+  },
+  "raffle.tip_anon": {
+    "en": "Numbers, not names: the drawing calls a badge number, so nobody’s name is said aloud or kept.",
+    "es": "Números, no nombres: el sorteo dice un número de gafete, así que el nombre de nadie se dice en voz alta ni se guarda."
+  },
+  "raffle.next_title": { "en": "More for the event", "es": "Más para el evento" },
+  "raffle.next_sub": {
+    "en": "Other games, events to bring them to, and the GVR / RLV corner.",
+    "es": "Otros juegos, eventos a los que llevarlos y el rincón del RLV / GVR."
+  },
+  "raffle.ns_events": {
+    "en": "Assemblies, workshops and meetings where a door-prize drawing could welcome people.",
+    "es": "Asambleas, talleres y reuniones donde un sorteo de premios puede dar la bienvenida."
+  },
+  "raffle.ns_events_cta": { "en": "See the events", "es": "Ver los eventos" },
+  "raffle.ns_gvr_cta": { "en": "Go to the corner", "es": "Ir al rincón" },
+
+  "raffle.ui.count_none": { "en": "Type the numbers on the badges to start.", "es": "Escribe los números de los gafetes para empezar." },
+  "raffle.ui.count_one": { "en": "1 number in the drawing", "es": "1 número en el sorteo" },
+  "raffle.ui.count_many": { "en": "{n} numbers in the drawing", "es": "{n} números en el sorteo" },
+  "raffle.ui.count_detail": { "en": "{total} on the badges · {out} left out", "es": "{total} en los gafetes · {out} fuera" },
+  "raffle.ui.count_bad": { "en": "Fix the mistakes below to start.", "es": "Corrige los errores de abajo para empezar." },
+  "raffle.ui.field_out": { "en": "Leave out", "es": "Dejar fuera" },
+  "raffle.ui.err_char": {
+    "en": "“{text}” (line {line}): numbers only — no dots, # or other signs.",
+    "es": "«{text}» (renglón {line}): solo números, sin puntos, # ni otros signos."
+  },
+  "raffle.ui.err_letters": {
+    "en": "“{text}” (line {line}): numbers only. A letter before the number, like “A-”, goes under How the numbers look.",
+    "es": "«{text}» (renglón {line}): solo números. Una letra antes del número, como «A-», va en Cómo se ven los números."
+  },
+  "raffle.ui.err_start": { "en": "“{text}” (line {line}): a range needs a first number.", "es": "«{text}» (renglón {line}): a un rango le falta el primer número." },
+  "raffle.ui.err_end": { "en": "“{text}” (line {line}): a range needs a last number.", "es": "«{text}» (renglón {line}): a un rango le falta el último número." },
+  "raffle.ui.err_shape": { "en": "“{text}” (line {line}): one dash per range, like 1-150.", "es": "«{text}» (renglón {line}): un guion por rango, como 1-150." },
+  "raffle.ui.err_big": { "en": "“{text}” (line {line}): numbers go up to {max}.", "es": "«{text}» (renglón {line}): los números llegan hasta {max}." },
+  "raffle.ui.err_thousands": {
+    "en": "“{text}” (line {line}): a comma separates numbers — for one number write {plain}, without it; for two, put a space after the comma.",
+    "es": "«{text}» (renglón {line}): la coma separa números; si es un solo número escribe {plain}, sin ella; si son dos, pon un espacio después de la coma."
+  },
+  "raffle.ui.err_spaced": {
+    "en": "“{text}” (line {line}): a space splits a number in two — for one number write {plain}, without the space; for two, put a comma between them.",
+    "es": "«{text}» (renglón {line}): un espacio parte un número en dos; si es un solo número escribe {plain}, sin el espacio; si son dos, pon una coma entre ellos."
+  },
+  "raffle.ui.err_long": { "en": "The box holds {max} characters: what is past them was not read.", "es": "El recuadro admite {max} caracteres: lo que sigue no se leyó." },
+  "raffle.ui.err_pieces": { "en": "The box holds {max} pieces: what is past them was not read.", "es": "El recuadro admite {max} partes: lo que sigue no se leyó." },
+  "raffle.ui.err_many": { "en": "That is {count} numbers: a drawing takes up to {max}.", "es": "Son {count} números: un sorteo admite hasta {max}." },
+  "raffle.ui.err_empty": { "en": "Every number on the badges is left out.", "es": "Todos los números de los gafetes quedaron fuera." },
+  "raffle.ui.err_more": { "en": "…and {n} more.", "es": "…y {n} más." },
+  "raffle.ui.note_overlap": { "en": "“{text}” and “{text2}” overlap: the numbers in both count once.", "es": "«{text}» y «{text2}» se enciman: los números repetidos cuentan una vez." },
+  "raffle.ui.note_twice": { "en": "“{text}” is there twice: it counts once.", "es": "«{text}» está dos veces: cuenta una vez." },
+  "raffle.ui.note_reversed": { "en": "“{text}” is read as {a}–{b}.", "es": "«{text}» se lee como {a}–{b}." },
+  "raffle.ui.note_outside": { "en": "“{text}” is not on the badges.", "es": "«{text}» no está en los gafetes." },
+  "raffle.ui.show_piece": { "en": "Show “{text}” in the box", "es": "Mostrar «{text}» en el recuadro" },
+  "raffle.ui.look_example": { "en": "Example: {a} … {b}", "es": "Ejemplo: {a} … {b}" },
+  "raffle.ui.prize_n": { "en": "Prize {n}", "es": "Premio {n}" },
+  "raffle.ui.prize_of": { "en": "{name} ({n} of {total})", "es": "{name} ({n} de {total})" },
+  "raffle.ui.prize_name": { "en": "Name of prize {n}", "es": "Nombre del premio {n}" },
+  "raffle.ui.prize_qty": { "en": "How many: {name}", "es": "Cuántos: {name}" },
+  "raffle.ui.prize_up": { "en": "Move {name} up", "es": "Subir {name}" },
+  "raffle.ui.prize_down": { "en": "Move {name} down", "es": "Bajar {name}" },
+  "raffle.ui.prize_remove": { "en": "Remove {name}", "es": "Quitar {name}" },
+  "raffle.ui.prizes_none": { "en": "No prizes yet — add one, or just draw numbers.", "es": "Todavía no hay premios: agrega uno, o solo saca números." },
+  "raffle.ui.prizes_one": { "en": "1 prize", "es": "1 premio" },
+  "raffle.ui.prizes_many": { "en": "{n} prizes", "es": "{n} premios" },
+  "raffle.ui.order_line": { "en": "Drawn in this order: {list}", "es": "Salen en este orden: {list}" },
+  "raffle.ui.locked": {
+    "en": "The setup is locked while a drawing is under way. Undo every number, or start over, to change it.",
+    "es": "La configuración está bloqueada mientras hay un sorteo en curso. Deshaz todos los números, o empieza de nuevo, para cambiarla."
+  },
+  "raffle.ui.idle": { "en": "Ready", "es": "Listo" },
+  "raffle.ui.idle_bad": { "en": "Fix the badges’ numbers first.", "es": "Primero corrige los números de los gafetes." },
+  "raffle.ui.idle_none": { "en": "Type the badges’ numbers to start.", "es": "Escribe los números de los gafetes para empezar." },
+  "raffle.ui.for_prize": { "en": "For: {prize}", "es": "Para: {prize}" },
+  "raffle.ui.next_prize": { "en": "Next: {prize}", "es": "Sigue: {prize}" },
+  "raffle.ui.extra": { "en": "Extra draw", "es": "Número extra" },
+  "raffle.ui.all_given": {
+    "en": "All {n} prizes are given. You can keep drawing: these numbers are extras.",
+    "es": "Ya se entregaron los {n} premios. Puedes seguir sacando: estos números son extra."
+  },
+  "raffle.ui.all_given_one": {
+    "en": "The prize is given. You can keep drawing: these numbers are extras.",
+    "es": "Ya se entregó el premio. Puedes seguir sacando: estos números son extra."
+  },
+  "raffle.ui.pending_help": {
+    "en": "Claimed? Or not here — draw again for the same prize. Drawing the next number marks this one claimed.",
+    "es": "¿Lo recogió? Si no está, saca otro para el mismo premio. Al sacar el siguiente número, este cuenta como recogido."
+  },
+  "raffle.ui.counts": { "en": "{drawn} drawn · {left} left", "es": "Salieron: {drawn} · Quedan: {left}" },
+  "raffle.ui.given": { "en": "{given} of {total} prizes given", "es": "{given} de {total} premios entregados" },
+  "raffle.ui.given_one": { "en": "{given} of 1 prize given", "es": "{given} de 1 premio entregado" },
+  "raffle.ui.empty": { "en": "Every number has been drawn.", "es": "Ya salieron todos los números." },
+  "raffle.ui.s_claimed": { "en": "Claimed", "es": "Lo recogió" },
+  "raffle.ui.s_absent": { "en": "Not here", "es": "No estaba" },
+  "raffle.ui.s_pending": { "en": "Waiting", "es": "Esperando" },
+  "raffle.ui.said_drawn": { "en": "Number {n}. {prize}", "es": "Número {n}. {prize}" },
+  "raffle.ui.said_claimed": { "en": "{n}: claimed.", "es": "{n}: lo recogió." },
+  "raffle.ui.said_undone": { "en": "Undone: {n}.", "es": "Se deshizo: {n}." },
+  "raffle.ui.history_none": { "en": "No numbers drawn yet.", "es": "Todavía no ha salido ningún número." },
+  "raffle.ui.history_more": {
+    "en": "The last {n} numbers — the copied results and the CSV file have every one.",
+    "es": "Los últimos {n} números: los resultados copiados y el archivo CSV los tienen todos."
+  },
+  "raffle.ui.copied": { "en": "Results copied", "es": "Resultados copiados" },
+  "raffle.ui.copy_select": {
+    "en": "The results are in the box: select them and copy them.",
+    "es": "Los resultados están en el recuadro: selecciónalos y cópialos."
+  },
+  "raffle.ui.file_name": { "en": "raffle-results", "es": "sorteo-resultados" },
+  "raffle.ui.results_head": { "en": "Raffle number picker · {date}", "es": "Sorteo de números · {date}" },
+  "raffle.ui.over_q": {
+    "en": "Start over? Clear only the numbers drawn (the badges’ numbers and the prizes stay), or everything?",
+    "es": "¿Empezar de nuevo? ¿Borrar solo los números que salieron (los números de los gafetes y los premios se quedan) o todo?"
+  },
+  "raffle.ui.over_q_setup": {
+    "en": "Start over? The badges’ numbers and the prizes will be cleared.",
+    "es": "¿Empezar de nuevo? Se borrarán los números de los gafetes y los premios."
+  },
+  "raffle.ui.restored": { "en": "Your drawing is back: {n} numbers drawn.", "es": "Se recuperó tu sorteo: salieron {n} números." },
+  "raffle.ui.restored_one": { "en": "Your drawing is back: 1 number drawn.", "es": "Se recuperó tu sorteo: salió 1 número." },
+  "raffle.ui.restore_lost": {
+    "en": "This browser’s storage was full, so the last drawing could not be kept (numbers drawn: {n}) and the page started fresh. Use the results you copied or downloaded.",
+    "es": "El almacenamiento de este navegador estaba lleno, así que no se pudo guardar el último sorteo (números que salieron: {n}) y la página empezó de nuevo. Usa los resultados que copiaste o descargaste."
+  },
+  "raffle.ui.restore_bad": {
+    "en": "The drawing kept in this browser could not be read, so the page started fresh.",
+    "es": "No se pudo leer el sorteo guardado en este navegador, así que la página empezó de nuevo."
+  },
+  "raffle.ui.not_kept": {
+    "en": "This browser is not keeping the drawing (a private window, or storage blocked or full): a reload or a closed tab will lose it. Keep this tab open until the end, and copy or download the results. Nothing you type is sent anywhere.",
+    "es": "Este navegador no está guardando el sorteo (una ventana privada, o el almacenamiento bloqueado o lleno): si recargas o cierras la pestaña se perderá. Deja esta pestaña abierta hasta el final, y copia o descarga los resultados. Nada de lo que escribes se envía a ningún lado."
+  },
+  "raffle.ui.no_crypto": {
+    "en": "This browser cannot draw fairly (it has no secure random numbers). Open the page in another browser.",
+    "es": "Este navegador no puede sacar números de forma justa (no tiene números aleatorios seguros). Abre la página en otro navegador."
+  }
+}

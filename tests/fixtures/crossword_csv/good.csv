@@ -1,0 +1,8 @@
+﻿ID,On,Theme,Level,Answer_EN,Clue_EN,Answer_ES,Clue_ES,Source,Notes,Extra
+# a comment row,,,,,,,,,,
+good-one,,grapevine,1,Grapevine,"A clue, with a comma",Grapevine,"Una pista, con una coma",fixture,an unknown column is ignored,anything
+
+good-two,Sí,Lavina,2,La Viña,"A clue on
+two lines",La Viña,Una pista,fixture,
+good-three,no,books,3,Big Book,A clue,,,fixture,off: checked but not used
+good-four,y,fun,1,,,Café,Una pista en español,fixture,Spanish only

@@ -1,0 +1,355 @@
+﻿id,on,theme,level,en,es,hint_en,hint_es,notes
+gv-grapevine,yes,grapevine,1,Grapevine,Grapevine,"AA's monthly magazine, founded in 1944","La revista mensual de AA, en inglés",owner's sample word
+gv-magazine,yes,grapevine,1,Magazine,Revista,Grapevine is AA's monthly one,La Viña es la de AA en español,owner's sample word
+gv-meeting-in-print,yes,grapevine,3,Meeting in print,Reunión impresa,What members call the Grapevine,Así llaman los miembros a La Viña,GV + LV Statements of Purpose
+gv-stories,yes,grapevine,2,Stories,Historias,Members share them in every issue,Los miembros las comparten en cada número,owner's sample word
+gv-photos,yes,grapevine,1,Photos,Fotos,If Walls Could Talk shows meeting-room ones,Puedes enviarlas a La Viña con tu historia,owner's sample word
+gv-art,yes,grapevine,1,Art,Arte,Members' drawings and paintings in the magazine,Ilustraciones que envían los miembros,owner's sample word
+gv-jokes,yes,grapevine,2,Jokes,Chistes,Readers send them in for At Wit's End,La sección de Humor de La Viña los publica,owner's sample word
+gv-inspiration,yes,grapevine,3,Inspiration,Inspiración,What a daily quote can bring each morning,Lo que una cita diaria trae cada mañana,owner's sample word
+gv-instagram,yes,grapevine,2,Instagram,Instagram,GV posts its Daily Quote there each morning,La Viña publica allí su Cita Diaria,"owner's sample word; a brand name (GV/LV official accounts since July 7, 2021)"
+gv-podcast,yes,grapevine,2,Podcast,Podcast,"Grapevine's weekly audio show, free",La Viña estrenó el suyo en noviembre de 2026,"owner's sample word; LV podcast began Nov 9, 2026 (factbase f307)"
+gv-quote,yes,grapevine,1,Quote,Cita,The Daily ___ comes by email each morning,La ___ Diaria llega cada mañana por correo,owner's sample word
+gv-monthly,yes,grapevine,2,Monthly,Mensual,How often Grapevine comes out,Cada cuánto sale el Grapevine,
+gv-issue,yes,grapevine,1,Issue,Número,Each month's new Grapevine,Cada edición de la revista,
+gv-cover,yes,grapevine,2,Cover,Portada,The front page of each issue,La primera página de cada número,
+gv-cartoon,yes,grapevine,2,Cartoon,Caricatura,The first one was in Grapevine's third issue,La primera salió en el tercer número del GV,factbase f029
+gv-victor-e,yes,grapevine,2,Victor E.,Victor E.,Grapevine's best-known cartoon character,Personaje de caricatura del Grapevine,debut year conflicts (history.yml 1958 vs factbase July 1962): no year in the clue
+gv-editor,yes,grapevine,1,Editor,Editor,Prepares each issue of the magazine,Prepara cada número de la revista,
+gv-publisher,yes,grapevine,3,Publisher,Editor general,"Heads the staff of AA Grapevine, Inc.","Dirige al personal de AA Grapevine, Inc.",factbase f270 (ES: editor general)
+gv-digest,yes,grapevine,2,Digest,Bolsillo,Grapevine's pocket-size format since 1948,De ___: el tamaño del Grapevine desde 1948,history.yml Sept 1948
+gv-staple-free,yes,grapevine,2,Staple-free,Sin grapas,"Since 2009, so it can go into prisons","El Grapevine, desde 2009, para entrar en las prisiones",GV Handbook p.7; March 2009 redesign
+gv-dear-grapevine,yes,grapevine,3,Dear Grapevine,,The magazine's letters section,,magazine page: In Every Issue
+gv-at-wits-end,yes,grapevine,2,At Wit's End,,"Grapevine's humor page, named in 2007",,factbase f223 (April 2007)
+gv-whats-on-your-mind,yes,grapevine,3,What's On Your Mind,,"A Grapevine department, asked as a question",,evolution-magazine page
+gv-old-timers,yes,grapevine,2,Old-Timers,Veteranos,Long-sober members; also a GV department,Miembros con muchos años de sobriedad,
+gv-letters,yes,grapevine,2,Letters,Cartas,Readers write them to Dear Grapevine,Los lectores las escriben a La Viña,
+gv-daily-quote,yes,grapevine,2,Daily Quote,Cita Diaria,A line from a Grapevine story each morning,Llega cada mañana por correo y en la app,
+gv-story-archive,yes,grapevine,3,Story Archive,Archivo de historias,"Every Grapevine article since 1944, searchable",Todos los artículos de La Viña desde 1996,
+gv-audio-project,yes,grapevine,3,Audio Project,,"Record your story by phone, about 7 minutes",,GV audio-portal; LV's is Graba tu historia
+gv-audio,yes,grapevine,1,Audio,Audio,"Every story of each issue, to listen to","Cada historia de La Viña, para escuchar",
+gv-app,yes,grapevine,2,App,Aplicación,Read or listen to Grapevine on your phone,Lee o escucha La Viña en tu teléfono,apps since Sept 2023
+gv-variety-hour,yes,grapevine,3,Variety Hour,,Grapevine's Monday podcast: a meeting after the meeting,,The AA Grapevine Half-Hour Variety Hour (factbase f271)
+gv-if-walls-could-talk,yes,grapevine,3,If Walls Could Talk,,"Gallery of meeting rooms, without people",,GV contributing guidelines
+gv-preamble,yes,grapevine,2,Preamble,Preámbulo,First appeared in the Grapevine in 1947,Apareció en el Grapevine en 1947,factbase f058 (June 1947)
+gv-lifeline,yes,grapevine,3,Lifeline,Cuerda salvavidas,GV is a ___ linking one alcoholic to another,La Viña es una ___ que une a un alcohólico con otro,GV + LV Statements of Purpose
+gv-international-journal,yes,grapevine,3,International journal,Revista internacional,What the Conference recognizes GV as,Así reconoce la Conferencia a La Viña y Grapevine,1986 Conference; GV Workbook p.20-21
+gv-bill-w,yes,grapevine,1,Bill W.,Bill W.,AA co-founder; about 150 Grapevine articles,Cofundador de AA; unos 150 artículos en GV,GV fact sheet; factbase f367 + conflict C26: say about 150
+gv-june,yes,grapevine,1,June,Junio,"Month of the first Grapevine, 1944","Mes del primer Grapevine, en 1944",history.yml
+gv-new-york,yes,grapevine,2,New York,Nueva York,City where Grapevine began in 1944,Ciudad donde nació el Grapevine en 1944,history.yml
+gv-armed-forces,yes,grapevine,3,Armed Forces,Fuerzas armadas,1944: AAs in them called GV a meeting in print,"En 1944, sus miembros llamaron al GV «reunión impresa»",history-aa-grapevine: Mail Call page
+gv-sobriety-calculator,yes,grapevine,3,Sobriety calculator,,Counts your sober time on GV's site and app,,aagrapevine.org/sobriety-calculator
+gv-eighty,yes,grapevine,2,Eighty,Ochenta,Grapevine's age in June 2024,Los años que cumplió el Grapevine en 2024,factbase f285
+gv-theme,yes,grapevine,1,Theme,Tema,"Each issue has one, like Sober Holidays","Cada número tiene uno, como La alegría de vivir",GV Dec 2026 / LV Nov-Dec 2026 issues
+gv-subscription,yes,grapevine,3,Subscription,Suscripción,"Every issue, in print, digital or both","Cada número, impreso, digital o los dos",print / digital / complete (factbase f370)
+gv-digital,yes,grapevine,1,Digital,Digital,A subscription you read on a screen,Una suscripción que se lee en pantalla,
+gv-archive,yes,grapevine,2,Archive,Archivo,Grapevine's Story ___: stories from past issues,El ___ de historias de Grapevine: números pasados,
+lv-lavina,yes,lavina,1,La Viña,La Viña,"AA's magazine in Spanish, since 1996","La revista de AA en español, desde 1996",owner's sample word; first issue July/August 1996 (factbase f194 f195)
+lv-bimonthly,yes,lavina,2,Bimonthly,Bimestral,How often La Viña comes out,Cada cuánto sale La Viña,
+lv-spanish,yes,lavina,1,Spanish,Español,The language of La Viña,El idioma de La Viña,
+lv-spanish-speaking,yes,lavina,3,Spanish-speaking,Hispanohablantes,Who writes and reads La Viña,Quienes escriben y leen La Viña,
+lv-july,yes,lavina,1,July,Julio,La Viña celebrates its anniversary then,Mes del aniversario de La Viña,first issue July/August 1996; LV turned 30 in July 2026
+lv-puerto-rico,yes,lavina,1,Puerto Rico,Puerto Rico,1962: its delegate asked for GV in Spanish,1962: su delegado pidió el GV en español,factbase f107
+lv-thirty,yes,lavina,1,Thirty,Treinta,La Viña's age in July 2026,Los años que cumplió La Viña en 2026,factbase f301
+lv-esta-es-tu-casa,yes,lavina,3,,Esta es tu casa,,Título del primer editorial de La Viña (1996),factbase f195
+lv-graba-tu-historia,yes,lavina,3,,Graba tu historia,,Grabación de hasta 7 minutos para La Viña,aalavina.org/graba-tu-historia
+lv-cartas-del-lector,yes,lavina,3,,Cartas del lector,,Sección de La Viña con mensajes de quienes la leen,aalavina.org/la-revista: En cada edición
+lv-bienvenida,yes,lavina,2,,Bienvenida,,La carta que abre cada número de La Viña,aalavina.org/la-revista: En cada edición
+lv-noticias-de-aa,yes,lavina,3,,Noticias de AA,,Sección de La Viña con novedades de AA,aalavina.org/la-revista: En cada edición
+lv-tema-de-discusion,yes,lavina,3,,Tema de discusión,,Sección con un asunto para comentar en grupo,aalavina.org/la-revista: En cada edición
+lv-share-your-story,yes,lavina,3,Share your story,Comparte tu historia,Send your written experience to La Viña,Envía tu experiencia escrita a La Viña,site nav + aalavina.org/comparte
+lv-humor,yes,lavina,1,Humor,Humor,La Viña's section of jokes (since 2014),Sección de chistes de La Viña,LV May/June 2014 cover NUEVA SECCIÓN: HUMOR (factbase; LV Catálogo 2026 p.26)
+lv-pase-lo-que-pase,yes,lavina,3,,Pase lo que pase,,Uno de los temas de La Viña en 2026,Temas de LV 2026
+lv-jovenes-en-aa,yes,lavina,3,,Jóvenes en AA,,Tema de La Viña en 2026 sobre la juventud,Temas de LV 2026
+lv-taller-informativo,yes,lavina,3,,Taller informativo,,Sesión mensual en línea de La Viña,LV events calendar (since June 2023)
+lv-manual-del-rlv,yes,lavina,3,,Manual del RLV,,Guía de La Viña para el representante del grupo,Manual-RLV-2025.pdf
+lv-rlv,yes,lavina,1,RLV,RLV,A group's La Viña Representative,Representante de La Viña en el grupo,glossary
+lv-mexico,yes,lavina,1,Mexico,México,The first La Viña went to readers there in 1996,El primer número de La Viña llegó a lectores allí,"factbase f193 (US, Canada, Mexico, Central and South America …)"
+lv-six,yes,lavina,1,Six,Seis,How many La Viña issues come out each year,Cuántos números de La Viña salen cada año,"factbase f191 (every two months, six issues a year)"
+lv-flower,yes,lavina,1,Flower,Flor,The first La Viña cover showed a photo of one,La primera portada de La Viña mostraba una,factbase f196
+lv-readers,yes,lavina,1,Readers,Lectores,They write most of what La Viña prints today,Escriben casi todo lo que publica hoy La Viña,factbase f190
+lv-countries,yes,lavina,2,Countries,Países,La Viña reached some 30 of them in 2020,En 2020 La Viña llegaba a unos 30,"factbase f259 (about 9,000 subscribers in some 30 countries)"
+lv-whatsapp,yes,lavina,2,WhatsApp,WhatsApp,La Viña opened a news channel there in 2026,La Viña abrió allí un canal de noticias en 2026,"factbase f298; a brand name, as Instagram"
+lv-handwritten,yes,lavina,3,Handwritten,Escritas a mano,"Many La Viña stories arrive this way, on paper",Así llegan muchas historias a La Viña,factbase f264
+lv-hispanic-community,yes,lavina,3,Hispanic community,Comunidad hispana,La Viña gave it its own voice in AA,La Viña le dio su propia voz en AA,factbase f288 f302
+lv-sixty-eight,yes,lavina,3,Sixty-eight,Sesenta y ocho,Pages in each La Viña issue,Páginas de cada número de La Viña,factbase f249 f292
+bk-epub,yes,books,1,EPUB,EPUB,A file format for digital books,Un formato de archivo para libros digitales,owner's sample word; a file format (the GV store says eBook and names no format)
+bk-books,yes,books,1,Books,Libros,"AA Grapevine publishes dozens, in three languages",La Viña publica más de una docena,owner's sample word; AAGV Today 2025 (34 EN + 12 ES + 7 FR titles); shop.json 15 LV books
+bk-literature,yes,books,1,Literature,Literatura,"AA books, pamphlets and magazines","Libros, folletos y revistas de AA",owner's sample word
+bk-big-book,yes,books,3,Big Book,Libro Grande,AA's basic text,El texto básico de AA,
+bk-twelve-and-twelve,yes,books,3,Twelve and Twelve,Doce y Doce,AA's book on the Steps and Traditions,El libro de AA sobre Pasos y Tradiciones,
+bk-language-of-the-heart,yes,books,3,Language of the Heart,El lenguaje del corazón,Bill W.'s Grapevine writings in one book,"Los escritos de Bill W. en el Grapevine, en un libro",history.yml 1988
+bk-best-of-bill,yes,books,3,The Best of Bill,Lo mejor de Bill,"The co-founder's GV essays on faith, fear, love…",Libro breve con escritos del cofundador de AA,aagrapevine.org/store/best-bill
+bk-emotional-sobriety,yes,books,3,Emotional Sobriety,Sobriedad emocional,"Bill W.'s 1958 article, now a book title",Libro; también un artículo de Bill W. de 1958,factbase f093 (January 1958)
+bk-one-on-one,yes,books,3,One on One,Frente a frente,Grapevine book about sponsorship,Libro de La Viña sobre el apadrinamiento,same book in both stores (shop.json group)
+bk-one-big-tent,yes,books,3,One Big Tent,Bajo el mismo techo,Grapevine stories by atheist and agnostic members,Historias de miembros ateos y agnósticos,"both store pages (same stories, same art)"
+bk-the-home-group,yes,books,3,The Home Group,El grupo base,Grapevine book: the heartbeat of AA,"Libro de La Viña: 42 artículos, una segunda casa",subtitle Heartbeat of AA; aalavina.org/tienda/el-grupo-base
+bk-prayer-and-meditation,yes,books,3,Prayer and Meditation,Oración y meditación,Book named for two Step Eleven practices,Libro con dos prácticas del Paso Once,
+bk-our-twelve-steps,yes,books,3,Our Twelve Steps,Nuestros Doce Pasos,Grapevine book on AA's program of recovery,Libro de La Viña sobre el programa de recuperación,aagrapevine.org/store/our-twelve-steps
+bk-our-twelve-traditions,yes,books,3,Our Twelve Traditions,,Grapevine book on the principles of AA unity,,
+bk-happy-joyous-free,yes,books,3,"Happy, Joyous & Free",,Grapevine book: the lighter side of sobriety,,"ES title (Felices, alegres y libres) has 21 letters"
+bk-into-action,yes,books,2,Into Action,,Grapevine book; also a Big Book chapter,,
+bk-making-amends,yes,books,3,Making Amends,,55 Grapevine stories of working Step Nine,,aagrapevine.org/store/making-amends
+bk-no-matter-what,yes,books,3,No Matter What,,Grapevine book on adversity in sobriety,,
+bk-fun-in-sobriety,yes,books,3,Fun in Sobriety,,Grapevine stories of enjoying life without a drink,,aagrapevine.org/store/fun-sobriety
+bk-free-on-the-inside,yes,books,3,Free on the Inside,,Grapevine stories of members who found AA in prison,,aagrapevine.org/store/free-inside
+bk-sober-out,yes,books,2,Sober & Out,,Grapevine stories by LGBT members of AA,,aagrapevine.org/store/sober-out
+bk-voices-of-women-in-aa,yes,books,3,Voices of Women in AA,,Grapevine book of stories by female members,,
+bk-mujeres-en-aa,yes,books,3,,Mujeres en AA,,Libro de La Viña con 44 historias de compañeras,LV store; 44 stories
+bk-young-sober,yes,books,2,Young & Sober,,Grapevine book; also a GV department,,
+bk-in-our-own-words,yes,books,3,In Our Own Words,,Grapevine book: stories of young AAs,,
+bk-step-by-step,yes,books,2,Step by Step,,"Grapevine book: real AAs, real recovery",,store tagline
+bk-thank-you-for-sharing,yes,books,3,Thank You for Sharing,,Grapevine book named for words after a share,,
+bk-beginners-book,yes,books,3,Beginners' Book,,Grapevine title on getting and staying sober,,
+bk-aa-in-the-military,yes,books,3,AA in the Military,,Grapevine book of members who served,,
+bk-best-of-the-grapevine,yes,books,3,Best of the Grapevine,,Anthology of the magazine's favorite stories,,history.yml 1985
+lv-best-of-la-vina,yes,books,3,,Lo mejor de La Viña,,53 artículos de los primeros diez años,aalavina.org/tienda
+bk-aa-today,yes,books,2,AA Today,,The first Grapevine book,,year conflicts (1960 vs 1961): no year in the clue
+bk-as-bill-sees-it,yes,books,3,As Bill Sees It,Como lo ve Bill,"AA book of the co-founder's thoughts, many from GV",Libro de AA con reflexiones del cofundador,many quotes first appeared in GV
+bk-daily-reflections,yes,books,3,Daily Reflections,Reflexiones diarias,AA book with a reading for each day,Libro de AA con una lectura para cada día,
+bk-living-sober,yes,books,3,Living Sober,Viviendo sobrio,AA book of tips for not drinking today,Libro de AA con ideas para no beber,
+bk-book-of-the-month,yes,books,3,Book of the Month,Libro del mes,A new Grapevine title in the spotlight 12 times a year,"Un título de Grapevine destacado, doce veces al año",Shop page #botm
+bk-audiobook,yes,books,2,Audiobook,Audiolibro,A book read aloud for you to hear,Un libro leído en voz alta para escuchar,
+bk-ebooks,yes,books,1,eBooks,,Grapevine titles to read on a device,,GV store: 31 eBooks (2025)
+bk-libros-electronicos,yes,books,3,,Libros electrónicos,,Títulos de La Viña para leer en un dispositivo,LV store: 8 e-books (2025)
+bk-pamphlets,yes,books,2,Pamphlets,Folletos,Short pieces of AA literature,Literatura breve de AA,
+bk-catalog,yes,books,1,Catalog,Catálogo,Grapevine's printed list of books and items,Lista impresa de los libros de La Viña,GV + LV catalogs 2026
+bk-author,yes,books,1,Author,Autor,Who wrote the story,Quien escribió la historia,
+bk-store,yes,books,1,Store,Tienda,Where to find Grapevine's books online,Donde encontrar los libros de La Viña en línea,
+bk-spiritual-awakenings,yes,books,3,Spiritual Awakenings,Despertares,A Grapevine book of journeys of the spirit,Un libro de La Viña: ___ espirituales,both stores' books (Spiritual Awakenings: Journeys of the Spirit; Despertares espirituales)
+bk-title,yes,books,1,Title,Título,A book's name,El nombre de un libro,
+bk-pages,yes,books,1,Pages,Páginas,What you turn as you read,Lo que pasas al leer,
+bk-chapter,yes,books,1,Chapter,Capítulo,One part of a book,Una parte de un libro,
+bk-edition,yes,books,2,Edition,Edición,Language of the Heart has several,Un libro puede tener varias,"GV store: Language of the Heart in large print, softcover, hard cover and a commemorative edition"
+bk-hardcover,yes,books,2,Hardcover,Tapa dura,A book bound with stiff boards,Un libro con cubiertas rígidas,GV store: The Language of the Heart (Hard cover)
+bk-large-print,yes,books,3,Large print,Letra grande,Bigger type for easier reading,Para leer sin forzar la vista,GV store: Language of the Heart and The Best of Bill (Large Print)
+st-steps,yes,steps,1,Steps,Pasos,AA has twelve of them for recovery,AA tiene doce para la recuperación,
+st-powerless,yes,steps,2,Powerless,Impotentes,Step One: we admitted we were ___,Paso Uno: admitimos que éramos ___,Steps (SMF-121SP)
+st-unmanageable,yes,steps,3,Unmanageable,Ingobernables,Step One: what our lives had become,Paso Uno: así se habían vuelto nuestras vidas,Steps (SMF-121SP)
+st-came-to-believe,yes,steps,3,Came to Believe,Llegamos a creer,How Step Two begins,Así empieza el Segundo Paso,Steps (SMF-121SP)
+st-higher-power,yes,steps,3,Higher Power,Poder Superior,Step Two: one greater than ourselves,Paso Dos: uno más grande que nosotros,Steps (SMF-121SP)
+st-sanity,yes,steps,2,Sanity,Sano juicio,Step Two: what a Power could restore us to,Paso Dos: lo que se nos podría devolver,Steps (SMF-121SP)
+st-decision,yes,steps,2,Decision,Decidimos,Step Three: we made one,La primera palabra del Tercer Paso,Steps (SMF-121SP)
+st-inventory,yes,steps,2,Inventory,Inventario,Steps Four and Ten ask us to take one,Pasos Cuatro y Diez: hacemos uno,Steps (SMF-121SP)
+st-fearless,yes,steps,2,Fearless,Sin miedo,Step Four: a searching and ___ inventory,Paso Cuatro: así hicimos el inventario,Steps (SMF-121SP)
+st-admitted,yes,steps,2,Admitted,Admitimos,The first word of Step Five,La primera palabra de los Pasos Uno y Cinco,Steps (SMF-121SP)
+st-defects,yes,steps,2,Defects,Defectos,Step Six: ___ of character,Pasos Seis y Siete: Dios nos libera de ellos,Steps (SMF-121SP)
+st-humility,yes,steps,2,Humility,Humildad,The heart of Step Seven,El centro del Séptimo Paso,Step 7: Humbly / Humildemente
+st-shortcomings,yes,steps,3,Shortcomings,,Step Seven: we asked Him to remove them,,Steps (SMF-121SP)
+st-amends,yes,steps,1,Amends,Reparar,Steps Eight and Nine: we make them,Paso Ocho: dispuestos a ___ el daño,Steps (SMF-121SP)
+st-willing,yes,steps,2,Willing,Dispuestos,Step Eight: we became this,Pasos Seis y Ocho: estuvimos ___,Steps (SMF-121SP)
+st-prayer,yes,steps,1,Prayer,Oración,Step Eleven: ___ and meditation,Paso Once: la ___ y la meditación,Steps (SMF-121SP)
+st-meditation,yes,steps,2,Meditation,Meditación,Step Eleven: prayer and ___,Paso Once: la oración y la ___,Steps (SMF-121SP)
+st-conscious-contact,yes,steps,3,Conscious contact,Contacto consciente,Step Eleven: what we seek to improve,Paso Once: lo que buscamos mejorar,Steps (SMF-121SP)
+st-spiritual-awakening,yes,steps,3,Spiritual awakening,Despertar espiritual,Step Twelve: we had one,Paso Doce: lo obtuvimos,Steps (SMF-121SP)
+st-twelfth-step,yes,steps,3,Twelfth Step,Paso Doce,Carrying the message is its work,Llevar el mensaje es su trabajo,
+st-honesty,yes,steps,1,Honesty,Honestidad,How It Works asks for rigorous ___,Ser sinceros con nosotros y con los demás,Big Book p.58
+st-promises,yes,steps,2,Promises,Promesas,Read after Step Nine in the Big Book,Se leen tras el Noveno Paso en el Libro Grande,Big Book pp.83-84
+st-faith,yes,steps,1,Faith,,Trust in a Power greater than ourselves,,ES Fe has 2 letters
+st-harmed,yes,steps,1,Harmed,Daño,Step Eight: all persons we had ___,Paso Nueve: reparamos el ___ causado,Steps (SMF-121SP)
+st-list,yes,steps,1,List,Lista,Step Eight: we made one,Paso Ocho: hicimos una,Steps (SMF-121SP)
+st-moral,yes,steps,1,Moral,Moral,Step Four: a searching and fearless ___ inventory,Paso Cuatro: un minucioso inventario ___,Steps (SMF-121SP)
+st-lives,yes,steps,1,Lives,Vidas,Step Three: our will and our ___,Paso Tres: nuestras voluntades y nuestras ___,Steps (SMF-121SP)
+st-will,yes,steps,2,Will,Voluntad,Step Eleven: knowledge of His ___ for us,Paso Once: conocer su ___ para con nosotros,Steps (SMF-121SP)
+st-care,yes,steps,1,Care,Cuidado,Step Three: to the ___ of God,Paso Tres: al ___ de Dios,Steps (SMF-121SP)
+st-humbly,yes,steps,3,Humbly,Humildemente,Step Seven: we ___ asked Him to remove our shortcomings,Paso Siete: ___ le pedimos que nos liberase,Steps (SMF-121SP)
+st-awakening,yes,steps,2,Awakening,Despertar,Step Twelve: having had a spiritual ___,Paso Doce: habiendo obtenido un ___ espiritual,Steps (SMF-121SP)
+tr-principles,yes,traditions,2,Principles,Principios,Tradition Twelve: ___ before personalities,Tradición Doce: los ___ antes que las personalidades,Traditions (SP-28)
+tr-traditions,yes,traditions,3,Traditions,Tradiciones,"First published in the Grapevine, 1946",Se publicaron en el Grapevine en 1946,history.yml April 1946
+tr-unity,yes,traditions,1,Unity,Unidad,Tradition One: recovery depends on it,Tradición Uno: la recuperación depende de ella,Traditions (SP-28)
+tr-common-welfare,yes,traditions,3,Common welfare,Bienestar común,Tradition One: it should come first,Tradición Uno: debe tener la preferencia,Traditions (SP-28)
+tr-group-conscience,yes,traditions,3,Group conscience,Conciencia de grupo,Tradition Two: a loving God speaks through it,Tradición Dos: un Dios amoroso se expresa en ella,Traditions (SP-28)
+tr-trusted-servants,yes,traditions,3,Trusted servants,Servidor de confianza,Tradition Two: what our leaders are,Tradición Dos: así es cada uno de nuestros líderes,Traditions (SP-28); ES singular (plural has 21 letters)
+tr-leaders,yes,traditions,1,Leaders,Líderes,Tradition Two: they do not govern,Tradición Dos: no gobiernan,Traditions (SP-28)
+tr-requirement,yes,traditions,3,Requirement,Requisito,Tradition Three: AA has only one,Tradición Tres: AA tiene solo uno,Traditions (SP-28)
+tr-desire,yes,traditions,1,Desire,,Tradition Three: the only requirement is a ___,,ES text says querer dejar de beber
+tr-membership,yes,traditions,2,Membership,Miembro,Tradition Three: the only requirement for AA ___,Tradición Tres: el único requisito para ser ___,Traditions (SP-28)
+tr-autonomous,yes,traditions,2,Autonomous,Autónomo,Tradition Four: what each group should be,Tradición Cuatro: así debe ser cada grupo,Traditions (SP-28)
+tr-group,yes,traditions,1,Group,Grupo,Tradition Five: each has one primary purpose,Tradición Cinco: cada uno tiene un solo objetivo,Traditions (SP-28)
+tr-primary-purpose,yes,traditions,3,Primary purpose,Objetivo primordial,Tradition Five: to carry the message,Tradición Cinco: llevar el mensaje,Traditions (SP-28)
+tr-money,yes,traditions,1,Money,Dinero,"Tradition Six: problems of ___, property…","Tradición Seis: problemas de ___, propiedad…",Traditions (SP-28)
+tr-property,yes,traditions,2,Property,Propiedad,"Tradition Six: money, ___ and prestige","Tradición Seis: dinero, ___ y prestigio",Traditions (SP-28)
+tr-prestige,yes,traditions,2,Prestige,Prestigio,"Tradition Six: money, property and ___","Tradición Seis: dinero, propiedad y ___",Traditions (SP-28)
+tr-self-supporting,yes,traditions,3,Self-supporting,Automantenimiento,Tradition Seven: every group should be fully ___,Séptima Tradición: mantenernos a nosotros mismos,ES = AA's self-support pamphlet word
+tr-contributions,yes,traditions,3,Contributions,Contribuciones,Tradition Seven: we decline outside ones,Tradición Siete: rechazamos las de afuera,Traditions (SP-28)
+tr-nonprofessional,yes,traditions,3,Nonprofessional,,Tradition Eight: AA should remain forever ___,,Traditions (SP-28)
+tr-special-workers,yes,traditions,3,Special workers,Trabajadores,Tradition Eight: service centers may employ them,Tradición Ocho: los centros de servicio los emplean,Traditions (SP-28)
+tr-outside-issues,yes,traditions,3,Outside issues,Asuntos ajenos,Tradition Ten: AA has no opinion on them,Tradición Diez: AA no opina sobre ellos,Traditions (SP-28)
+tr-controversy,yes,traditions,3,Controversy,Polémicas,Tradition Ten: keep AA's name out of public ___,"Tradición Diez: el nombre de AA, fuera de ellas",Traditions (SP-28)
+tr-attraction,yes,traditions,2,Attraction,Atracción,Tradition Eleven: rather than promotion,Tradición Once: más bien que la promoción,Traditions (SP-28)
+tr-promotion,yes,traditions,2,Promotion,Promoción,Tradition Eleven: attraction rather than ___,Tradición Once: la atracción más que la ___,Traditions (SP-28)
+tr-public-relations,yes,traditions,3,Public relations,Relaciones públicas,Tradition Eleven: our ___ policy,Tradición Once: nuestra política de ___,Traditions (SP-28)
+tr-press,yes,traditions,1,Press,Prensa,Tradition Eleven: anonymity at the level of ___,Tradición Once: anonimato ante la ___,Traditions (SP-28)
+tr-radio,yes,traditions,1,Radio,Radio,"Tradition Eleven: press, ___ and films","Tradición Once: la prensa, la ___ y el cine",Traditions (SP-28)
+tr-films,yes,traditions,1,Films,Cine,"Tradition Eleven: press, radio and ___","Tradición Once: la prensa, la radio y el ___",Traditions (SP-28)
+tr-anonymity,yes,traditions,1,Anonymity,Anonimato,Spiritual foundation of all our Traditions,La base espiritual de nuestras Tradiciones,Traditions (SP-28)
+tr-spiritual-foundation,yes,traditions,3,Spiritual foundation,Base espiritual,Tradition Twelve: what anonymity is,Tradición Doce: eso es el anonimato,Traditions (SP-28)
+tr-personalities,yes,traditions,3,Personalities,Personalidades,Tradition Twelve: principles before ___,Tradición Doce: anteponer los principios a las ___,Traditions (SP-28)
+tr-fellowship,yes,traditions,1,Fellowship,Comunidad,The Preamble: AA is a ___ of people…,El Preámbulo: AA es una ___ de personas…,Preamble (2021 wording)
+tr-checklist,yes,traditions,3,Checklist,Lista de verificación,Traditions ___: questions from the Grapevine,Preguntas del Grapevine sobre cada Tradición,factbase: GV Traditions Checklist
+co-concepts,yes,concepts,2,Concepts,Conceptos,Twelve ___ for World Service,Doce ___ para el Servicio Mundial,
+co-world-service,yes,concepts,3,World Service,Servicio Mundial,The Twelve Concepts are for it,Los Doce Conceptos son para él,
+co-conference,yes,concepts,3,Conference,Conferencia,The General Service ___ meets each year,La ___ de Servicios Generales se reúne cada año,
+co-collective-conscience,yes,concepts,3,Collective conscience,Conciencia colectiva,Concept I: where final authority resides,Concepto I: donde reside la autoridad final,Concepts (SF-150 ES text)
+co-active-voice,yes,concepts,3,Active voice,Voz activa,Concept II: the Conference is AA's ___,Concepto II: la ___ y la conciencia efectiva,Concepts (SF-150 ES text)
+co-right-of-decision,yes,concepts,3,Right of Decision,Derecho de Decisión,Concept III: it insures effective leadership,Concepto III: asegura una dirección eficaz,Concepts (SF-150 ES text)
+co-participation,yes,concepts,3,Participation,Participación,Concept IV: a traditional Right of ___,Concepto IV: un Derecho de ___ tradicional,Concepts (SF-150 ES text)
+co-right-of-appeal,yes,concepts,3,Right of Appeal,Derecho de Apelación,Concept V: so minority opinion is heard,Concepto V: para que se escuche a la minoría,Concepts (SF-150 ES text)
+co-minority,yes,concepts,1,Minority,Minoría,Concept V: its opinion will be heard,Concepto V: su opinión debe escucharse,Concepts (SF-150 ES text)
+co-trustees,yes,concepts,2,Trustees,Custodios,Concept VI: they act as the General Service Board,Concepto VI: actúan como Junta de Servicios Generales,Concepts (SF-150 ES text)
+co-charter,yes,concepts,3,Charter,Carta Constitutiva,"Concept VII: with the Bylaws, a legal instrument","Concepto VII: con los Estatutos, instrumento legal",Concepts (SF-150 ES text)
+co-bylaws,yes,concepts,2,Bylaws,Estatutos,Concept VII: they go with the Charter,Concepto VII: van con la Carta Constitutiva,Concepts (SF-150 ES text)
+co-directors,yes,concepts,2,Directors,Directores,Concept VIII: the trustees elect them,Concepto VIII: los custodios los eligen,Concepts (SF-150 ES text)
+co-leadership,yes,concepts,2,Leadership,Dirección,Concept IX: good service ___ at all levels,Concepto IX: la ___ básica del servicio mundial,Concepts (SF-150 ES text)
+co-authority,yes,concepts,2,Authority,Autoridad,Concept X: equal to each responsibility,Concepto X: equivale a la responsabilidad,Concepts (SF-150 ES text)
+co-responsibility,yes,concepts,3,Responsibility,Responsabilidad,Concept X: matched by an equal authority,Concepto X: le corresponde una autoridad igual,Concepts (SF-150 ES text)
+co-warranties,yes,concepts,2,Warranties,Garantías,Concept XII: the General ___,Concepto XII: las ___ Generales,Concepts (SF-150 ES text)
+co-unanimity,yes,concepts,2,Unanimity,Unanimidad,Concept XII: substantial ___ when possible,"Concepto XII: ___ sustancial, si es posible",Concepts (SF-150 ES text)
+co-democratic,yes,concepts,3,Democratic,Democrática,"Concept XII: in thought and action, always",Concepto XII: en pensamiento y en acción,Concepts (SF-150 ES text)
+co-reserve,yes,concepts,1,Reserve,Reserva,Concept XII: operating funds plus an ample ___,Concepto XII: fondos suficientes y una ___,Concepts (SF-150 ES text)
+co-general-service-board,yes,concepts,3,General Service Board,,Concept VI: AA's trustees make it up,,ES name (Junta de Servicios Generales) has 25 letters
+co-gso,yes,concepts,2,GSO,OSG,AA's General Service Office in New York,Oficina de Servicios Generales de AA,
+co-three-legacies,yes,concepts,3,Three Legacies,Tres Legados,"Recovery, Unity and Service","Recuperación, Unidad y Servicio",
+co-board,yes,concepts,1,Board,Junta,Concept VI: trustees act as the General Service ___,Concepto VI: los custodios son la ___ de Servicios Generales,Concepts (SF-150 ES text)
+co-funds,yes,concepts,1,Funds,Fondos,Concept XII: sufficient operating ___,Concepto XII: ___ suficientes para funcionar,Concepts (SF-150 ES text)
+co-wealth,yes,concepts,2,Wealth,Riqueza,Concept XII: never a seat of perilous ___,Concepto XII: nunca sede de peligrosa ___,Concepts (SF-150 ES text)
+co-legal,yes,concepts,1,Legal,Legal,Concept VII: Charter and Bylaws are ___ instruments,Concepto VII: la Carta y los Estatutos son instrumentos ___,Concepts (SF-150 ES text)
+co-delegate,yes,concepts,1,Delegate,Delegado,Each Area sends one to the Conference,Cada Área envía uno a la Conferencia,glossary
+co-appeal,yes,concepts,2,Appeal,Apelación,Concept V: a traditional Right of ___,Concepto V: un Derecho de ___ tradicional,Concepts (SF-150 ES text)
+co-office,yes,concepts,1,Office,Oficina,The O in GSO,La O de OSG,
+co-power,yes,concepts,1,Power,Poder,Concept XII: never a seat of perilous wealth or ___,Concepto XII: nunca sede de peligrosa riqueza o ___,Concepts (SF-150 ES text)
+co-staff,yes,concepts,1,Staff,Personal,AA Grapevine has a small one: about ten people,AA Grapevine tiene uno pequeño: unos diez empleados,factbase f313 (10 full-time and 1 part-time)
+sl-slogans,yes,slogans,2,Slogans,Lemas,Short sayings like Easy Does It,Frases cortas como Vive y deja vivir,GV first hand-lettered them 1956-57
+sl-one-day-at-a-time,yes,slogans,3,One Day at a Time,Un día a la vez,AA slogan: stay sober just for today,Lema de AA y título de un libro de La Viña,
+sl-first-things-first,yes,slogans,3,First Things First,Lo primero es lo primero,AA slogan about priorities,Lema de AA sobre las prioridades,ES as in the site's history deck
+sl-easy-does-it,yes,slogans,3,Easy Does It,Tómalo con calma,AA slogan: slow down,Lema de AA: sin prisa,ES as in the site's history deck
+sl-live-and-let-live,yes,slogans,3,Live and Let Live,Vive y deja vivir,AA slogan about tolerance,Lema de AA sobre la tolerancia,ES as in the site's history deck
+sl-think,yes,slogans,1,Think,Piensa,"AA slogan, often said three times",Lema de AA que se suele decir tres veces,"Think, Think, Think (factbase f089)"
+sl-but-for-the-grace-of-god,yes,slogans,3,But for the Grace of God,,An AA slogan of gratitude and humility,,ES (De no ser por la gracia de Dios) has 24 letters
+sl-keep-it-simple,yes,slogans,3,Keep It Simple,Hazlo sencillo,AA slogan: don't complicate things,Lema de AA: no lo compliques,
+sl-keep-coming-back,yes,slogans,3,Keep Coming Back,Sigue viniendo,Said to newcomers at the end of a meeting,Se le dice a quien llega por primera vez,
+sl-serenity-prayer,yes,slogans,3,Serenity Prayer,Oración de la Serenidad,In every Grapevine issue since 1967,En cada número del Grapevine desde 1967,factbase: regular since July 1967
+sl-serenity,yes,slogans,1,Serenity,Serenidad,To accept the things I cannot change,Para aceptar las cosas que no puedo cambiar,
+sl-courage,yes,slogans,1,Courage,Valor,To change the things I can,Para cambiar las que puedo,
+sl-wisdom,yes,slogans,1,Wisdom,Sabiduría,To know the difference,Para reconocer la diferencia,Serenity Prayer
+sl-acceptance,yes,slogans,2,Acceptance,Aceptación,Peace with what we cannot change,Paz con lo que no podemos cambiar,
+sl-experience,yes,slogans,3,Experience,Experiencia,"We share our ___, strength and hope","Compartimos nuestra ___, fortaleza y esperanza",Preamble
+sl-strength,yes,slogans,1,Strength,Fortaleza,"We share our experience, ___ and hope","Compartimos experiencia, ___ y esperanza",Preamble
+sl-progress,yes,slogans,2,Progress,Progreso,"Big Book: we claim it, not perfection","Lo que buscamos, no la perfección",Big Book p.60
+sl-sober,yes,slogans,1,Sober,Sobrio,Not drinking today,Sin beber hoy,
+sl-i-am-responsible,yes,slogans,3,I am responsible,Yo soy responsable,How the Responsibility Declaration begins,Así empieza la Declaración de la Responsabilidad,1965 Declaration
+sl-hand,yes,slogans,1,Hand,Mano,Declaration: the ___ of AA always there,Declaración: que la ___ de AA siempre esté allí,1965 Declaration
+sl-love,yes,slogans,1,Love,Amor,Big Book: ___ and tolerance of others is our code,"Junto con la tolerancia, es nuestro código",Big Book p.84
+sl-peace,yes,slogans,1,Peace,Paz,The Promises: we will know ___,Una de las Promesas: la conoceremos,Big Book p.84
+sl-patience,yes,slogans,2,Patience,Paciencia,"Waiting calmly, one day at a time","Saber esperar con calma, un día a la vez",
+sl-tolerance,yes,slogans,2,Tolerance,Tolerancia,Accepting others as they are,Aceptar a los demás como son,
+sv-message,yes,service,1,Message,Mensaje,What we carry to the alcoholic who still suffers,Lo que llevamos al alcohólico que aún sufre,owner's sample word; Tradition Five
+sv-recovery,yes,service,3,Recovery,Recuperación,"One of the Three Legacies, with unity and service","Uno de los Tres Legados, con la unidad y el servicio",
+sv-service,yes,service,1,Service,Servicio,One of AA's Three Legacies,Uno de los Tres Legados de AA,
+sv-gsr,yes,service,2,GSR,RSG,General Service Representative,Representante de Servicios Generales,glossary
+sv-dcm,yes,service,2,DCM,MCD,District Committee Member,Miembro del Comité de Distrito,glossary
+sv-representative,yes,service,3,Representative,Representante,What the R in GVR and RLV stands for,Lo que significa la R de RLV y GVR,
+sv-sponsor,yes,service,1,Sponsor,Padrino,Guides a sponsee through the Steps,Guía a su ahijado en los Pasos,
+sv-madrina,yes,service,1,,Madrina,,Guía a su ahijada en los Pasos,
+sv-sponsee,yes,service,1,Sponsee,Ahijado,Works the Steps with a sponsor,Trabaja los Pasos con su padrino,
+sv-sponsorship,yes,service,3,Sponsorship,Apadrinamiento,A Grapevine department; One on One's topic,Uno de los temas de La Viña en 2027,Temas de LV 2027
+sv-newcomer,yes,service,3,Newcomer,Recién llegado,Someone at their first AA meetings,Quien llega a sus primeras reuniones de AA,
+sv-home-group,yes,service,1,Home group,Grupo base,"Your own AA meeting, where you vote",La reunión de AA que sientes como tu casa,
+sv-literature-table,yes,service,3,Literature table,Mesa de literatura,Where a group shows books and magazines,Donde el grupo muestra libros y revistas,
+sv-carry-the-message,yes,service,3,Carry the Message,Lleva el mensaje,Gift subscriptions for alcoholics in need,Suscripciones para alcohólicos que las necesitan,GV + LV project pages
+sv-gift-subscription,yes,service,3,Gift subscription,Suscripción de regalo,Give someone a year of the magazine,Un año de revista para otra persona,
+sv-volunteer,yes,service,1,Volunteer,Voluntario,Serves without pay,Sirve sin recibir pago,
+sv-rotation,yes,service,2,Rotation,Rotación,New trusted servants each term,Nuevos servidores en cada periodo,
+sv-panel,yes,service,2,Panel,Panel,A two-year service term,Un periodo de servicio de dos años,glossary
+sv-district,yes,service,1,District,Distrito,Its DCM links groups with the Area,Su MCD une a los grupos con el Área,glossary
+sv-prisons,yes,service,2,Prisons,Prisiones,GV went staple-free so it can reach them,Tema de La Viña cada julio/agosto,GV Handbook p.7; LV yearly prisons theme
+sv-announce,yes,service,2,Announce,Anunciar,GVRs do it when a new issue comes out,El RLV lo hace con cada número nuevo,LV conviertete-en-rlv job list
+sv-lending-library,yes,service,3,Lending library,Biblioteca de préstamo,Old issues members can borrow,Revistas que los miembros pueden llevarse,
+sv-waiting-room,yes,service,3,Waiting room,Sala de espera,Leave a magazine in one to carry the message,Deja ahí una revista para llevar el mensaje,
+sv-back-issues,yes,service,3,Back issues,Números atrasados,Older magazines to pass on to others,Revistas pasadas para regalar,
+sv-serve,yes,service,1,Serve,Servir,What trusted servants do,Lo que hacen los servidores de confianza,
+sv-gift,yes,service,1,Gift,Regalo,A magazine subscription makes a good one,Una suscripción es un buen ___,
+cm-gvr,yes,committee,1,GVR,GVR,A group's Grapevine Representative,Representante de Grapevine en el grupo,glossary
+cm-workbook,yes,committee,2,Workbook,,Grapevine's guide for GVRs and committees,,GV Workbook 2026; LV's guide is the Manual del RLV
+cm-area,yes,committee,1,Area,Área,"Ours is Northeast Texas, number 65","La nuestra es el Noreste de Texas, número 65",NETA 65
+cm-committee,yes,committee,1,Committee,Comité,Ours serves Grapevine and La Viña in Area 65,El nuestro sirve a La Viña y Grapevine,
+cm-neta,yes,committee,2,NETA,NETA,"Northeast Texas Area, our Area 65","Área del Noreste de Texas, nuestra Área 65",glossary
+cm-texas,yes,committee,1,Texas,Texas,Our Area serves the northeast of it,Nuestra Área sirve al noreste de este estado,
+cm-chairperson,yes,committee,3,Chairperson,Coordinador,Leads a committee's meetings,Dirige las reuniones de un comité,
+cm-secretary,yes,committee,2,Secretary,Secretario,Keeps a committee's minutes,Lleva el acta de un comité,
+cm-agenda,yes,committee,1,Agenda,Agenda,The list of what a meeting will cover,Lo que se tratará en la reunión,
+cm-minutes,yes,committee,2,Minutes,Acta,The written record of a meeting,El registro escrito de una reunión,
+cm-report,yes,committee,1,Report,Informe,A GVR or RLV gives one at the district,El RLV o GVR lo da en el distrito,
+cm-bulletin,yes,committee,2,Bulletin,Boletín,Committee news and notices on our site,Noticias y avisos del comité en el sitio,site nav
+cm-flyer,yes,committee,1,Flyer,Volante,A one-page notice for an event,Aviso de una página para un evento,
+cm-poster,yes,committee,1,Poster,Cartel,A printed sign for a group's wall or table,Aviso impreso para la pared o la mesa,
+cm-toolkit,yes,committee,2,Toolkit,Kit del mes,"Monthly ___: issues, dates and posters","Revistas, fechas y carteles de cada mes",site nav
+cm-orientation,yes,committee,3,Orientation,Orientación,GVR / RLV 101 for new reps,RLV / GVR 101 para nuevos representantes,site nav
+cm-presentation,yes,committee,3,Presentation,Presentación,Slides shown at a workshop or meeting,Diapositivas para un taller o reunión,
+cm-documents,yes,committee,2,Documents,Documentos,"Our site's page of committee files, flyers and forms","Página del sitio con archivos, volantes y formularios",site nav
+cm-website,yes,committee,2,Website,Sitio web,"Ours has games, events and more","El nuestro tiene juegos, eventos y más",
+cm-calendar,yes,committee,2,Calendar,Calendario,Where our events are listed,Donde aparecen nuestros eventos,
+cm-motion,yes,committee,1,Motion,Moción,A proposal put to a vote,Propuesta que se somete a votación,
+cm-vote,yes,committee,2,Vote,Votación,How members decide on a motion,Cómo se decide una moción,
+cm-election,yes,committee,2,Election,Elección,How trusted servants are chosen,Cómo se escoge a los servidores de confianza,
+cm-glossary,yes,committee,2,Glossary,Glosario,Service words in plain language,Palabras de servicio en lenguaje sencillo,site glossary
+cm-email,yes,committee,1,Email,Correo,Write to grapevine@neta65.org,Escríbenos a grapevine@neta65.org,committee's public address
+ev-workshop,yes,events,2,Workshop,Taller,A session to learn and share about service,Sesión para aprender y compartir,
+ev-writing-workshop,yes,events,3,Writing workshop,Taller de escritura,Where members write their stories together,Donde los miembros escriben juntos sus historias,LV writing workshops at Regional Forums
+ev-booth,yes,events,1,Booth,Mesa,Our magazine table at an event,Donde mostramos las revistas en un evento,site: mesa = booth
+ev-assembly,yes,events,2,Assembly,Asamblea,GSRs meet to vote and elect the Delegate,Los RSG se reúnen a votar y elegir Delegado,glossary
+ev-acm,yes,events,2,ACM,ACM,Area Committee Meeting,Reunión del Comité de Área,glossary
+ev-convention,yes,events,2,Convention,Convención,AA's International one comes every 5 years,La Internacional de AA es cada 5 años,
+ev-vancouver,yes,events,2,Vancouver,Vancouver,City of AA's 2025 International Convention,Sede de la Convención Internacional 2025,history.yml July 2025
+ev-regional-forum,yes,events,3,Regional Forum,Foro Regional,A weekend with AA's trustees and staff,Fin de semana con custodios y personal de AA,
+ev-anniversary,yes,events,3,Anniversary,Aniversario,La Viña celebrates one each July,La Viña celebra el suyo cada julio,
+ev-open-meeting,yes,events,3,Open meeting,Reunión abierta,Anyone may attend; GV holds one weekly,Cualquiera puede ir; La Viña tiene una semanal,factbase f299 / f306
+ev-speaker,yes,events,1,Speaker,Orador,The weekly open meetings have two,Las reuniones abiertas semanales tienen dos,factbase f299 / f306
+ev-grapevine-meeting,yes,events,3,Grapevine Meeting,Reunión de Grapevine,Our monthly online gathering around a GV story,"Nuestro encuentro mensual en línea, en inglés","config/site.yml grapevine-meeting (from Jan 6, 2027)"
+ev-badge,yes,events,1,Badge,Gafete,Wear one with your first name only,Llévalo con tu nombre de pila,anonymity: first names
+ev-online,yes,events,1,Online,En línea,Where the weekly open meetings happen,Donde ocurren las reuniones abiertas semanales,
+ev-meeting,yes,events,1,Meeting,Reunión,Where AA members gather to share,Donde los miembros de AA se juntan a compartir,
+ev-birthday,yes,events,1,Birthday,Cumpleaños,Many groups celebrate a member's sober one,Muchos grupos celebran el de sobriedad de un miembro,
+ev-picnic,yes,events,1,Picnic,Picnic,A meal outdoors: many groups hold one,Comida al aire libre que hacen muchos grupos,
+ev-in-person,yes,events,1,In person,En persona,Not online: face to face,No en línea: cara a cara,
+ev-schedule,yes,events,1,Schedule,Horario,When each part of an event happens,Cuándo pasa cada parte de un evento,
+ev-hybrid,yes,events,2,Hybrid,Híbrida,A meeting both in person and online,Una reunión en persona y en línea a la vez,
+ev-registration,yes,events,3,Registration,Inscripción,Signing up for an assembly or convention,Anotarse para una asamblea o convención,
+ev-countdown,yes,events,3,Countdown,Cuenta regresiva,Sober years counted down at many conventions,"Los años de sobriedad, de más a menos, en una convención",
+ev-flag-ceremony,yes,events,3,Flag ceremony,Ceremonia de banderas,Opens AA's International Convention,Abre la Convención Internacional de AA,International Convention opening meeting
+fn-hope,yes,fun,2,Hope,Esperanza,"We share experience, strength and ___","Compartimos experiencia, fortaleza y ___",Preamble
+fn-sobriety,yes,fun,2,Sobriety,Sobriedad,"Living without a drink, a day at a time","Vivir sin beber, un día a la vez",
+fn-gratitude,yes,fun,2,Gratitude,Gratitud,A Grapevine book title; a daily attitude,Lo que sentimos por cada día sobrio,GV store: Gratitude
+fn-grapes,yes,fun,1,Grapes,Uvas,A grapevine grows them,Las da la vid,
+fn-vine,yes,fun,1,Vine,Vid,The plant that grapes grow on,La planta que da las uvas,
+fn-vineyard,yes,fun,2,Vineyard,Viñedo,A field of grapevines,Campo de vides,
+fn-bunch,yes,fun,1,Bunch,Racimo,Grapes grow in one,Las uvas crecen en uno,
+fn-leaf,yes,fun,1,Leaf,Hoja,The green part of a grapevine,La parte verde de la vid,
+fn-purple,yes,fun,1,Purple,Morado,The color of many grapes,El color de muchas uvas,
+fn-harvest,yes,fun,2,Harvest,Cosecha,Picking time in a vineyard,Cuando se recogen las uvas,
+fn-coffee,yes,fun,1,Coffee,Café,A meeting-room favorite,Favorito del salón de reuniones,
+fn-cookies,yes,fun,2,Cookies,Galletas,A snack with coffee after a meeting,Con el café después de la reunión,
+fn-cake,yes,fun,1,Cake,Pastel,Some groups share one for a sobriety birthday,Para celebrar un aniversario en el grupo,
+fn-smile,yes,fun,2,Smile,Sonrisa,Free to give at the door,Se regala gratis en la puerta,
+fn-laughter,yes,fun,2,Laughter,Risa,At Wit's End brings it,La sección de Humor la provoca,
+fn-friends,yes,fun,2,Friends,Amigos,Found in the rooms of AA,Se encuentran en las salas de AA,
+fn-welcome,yes,fun,2,Welcome,,What we say to every newcomer,,
+fn-joy,yes,fun,2,Joy,Alegría,Happiness shared in sobriety,Tema de La Viña: la ___ de vivir,Temas de LV 2026
+fn-freedom,yes,fun,2,Freedom,Libertad,The Promises: a new ___ and a new happiness,Una de las Promesas del Libro Grande,Big Book p.83
+fn-happiness,yes,fun,2,Happiness,Felicidad,Promised along with a new freedom,Prometida en el Libro Grande con la libertad,Big Book p.83
+fn-pencil,yes,fun,1,Pencil,Lápiz,Grab one to circle the words,Tómalo para marcar las palabras,
+fn-puzzle,yes,fun,2,Puzzle,Pasatiempo,You are solving one right now,Estás resolviendo uno ahora,
+fn-bingo,yes,fun,1,Bingo,Bingo,Another game on our Games page,Otro juego de nuestra página de Juegos,
+fn-prize,yes,fun,1,Prize,Premio,A spin of the wheel can win one,Lo que da la rueda al girar,
+fn-candy,yes,fun,1,Candy,Dulces,A small prize at our table,Un premio pequeño en nuestra mesa,
+fn-sticker,yes,fun,2,Sticker,Calcomanía,A small prize to stick on,Un premio para pegar,
+fn-bookmark,yes,fun,2,Bookmark,Separador,Keeps your page in a book,Marca tu página en un libro,
+fn-pen,yes,fun,2,Pen,Bolígrafo,Write your story with one,Escribe tu historia con uno,
+fn-fun,yes,fun,2,Fun,Diversión,There's plenty of it in sobriety,Hay mucha en la sobriedad,
+fn-hello,yes,fun,1,Hello,Hola,Say it to someone new,Díselo a alguien nuevo,
+fn-thank-you,yes,fun,2,Thank you,Gracias,What we say after someone shares,Lo que decimos cuando alguien comparte,
+fn-reading,yes,fun,2,Reading,Lectura,What you do with each new issue,Lo que haces con cada número nuevo,
+fn-listen,yes,fun,2,Listen,Escuchar,Do it with the podcast,Hazlo con el podcast,
+fn-share,yes,fun,2,Share,Compartir,What members do at a meeting,Lo que hacen los miembros en una reunión,
+fn-crossword,yes,fun,2,Crossword,Crucigrama,A puzzle of words that cross,Un juego de palabras que se cruzan,
+fn-friendship,yes,fun,2,Friendship,Amistad,What many find in a home group,Lo que muchos encuentran en un grupo base,

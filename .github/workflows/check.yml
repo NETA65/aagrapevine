@@ -1,0 +1,238 @@
+# =====================================================================
+#  Code check (tests and test build) — nothing is published.
+#
+#  Runs for every pull request (for example Dependabot's monthly
+#  "chore(deps)" and "chore(actions)" updates) AND for every push to
+#  main that changes code, templates, settings, content or a workflow.
+#  It builds the website exactly like the daily "Website update" does
+#  (strict about missing button/heading texts; the Morning check's
+#  build.json included), opens that build in a real browser (the browser
+#  checks, tests/browser) and runs the offline Python tests.
+#
+#  On a pull request, a broken update shows a red ✗ BEFORE it is merged.
+#  On a push, a red ✗ here means "something in that change is broken" —
+#  undo or fix the change (the live site keeps working either way:
+#  "Website update" runs the same tests before it publishes — all but
+#  the ones that judge the day's synced data, the committee's own files
+#  or the documentation, scripts/ops/gate_tests.py — and publishes
+#  nothing until they pass; a slip in content/ or config/ turns only
+#  this check red — except what the build itself refuses: a
+#  config/site.yml YAML cannot read, and a mistake in config/carry.yml,
+#  orientation.yml, history.yml, expenses.yml or a deck, which stops
+#  Website update's build too, as the docs say).
+#
+#  Rule of thumb (README → Housekeeping): merge a pull request only when
+#  it shows a green ✓.
+# =====================================================================
+# The name shown in the Actions sidebar, the "Run workflow" menu, a commit's or pull request's checks and GitHub's
+# "Run failed: …" e-mails. Nothing finds the workflow by it: the tests and the docs' links use the FILE name
+# (check.yml); tests/test_run_names.py only pins this name (change it there too).
+name: Code check (tests and test build)
+# A push or a pull request keeps GitHub's own title (the commit's subject, the pull request's title).
+run-name: ${{ github.event_name == 'workflow_dispatch' && 'Code check (started by hand)' || '' }}
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    # Only changes that can break the build or the sync scripts. The bot's
+    # daily data commits never start this (they are pushed with the built-in
+    # token, which cannot start workflows).
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "src/**"
+      - "!src/assets/cache/**"
+      - "eleventy/**"
+      - "eleventy.config.js"
+      - "config/**"
+      - "content/**"
+      - "data/geo/**"                 # the Texas places list (the place tests read it)
+      - "data/translations/overrides.yml"
+      - "data/translations/glossary.yml"
+      - "package.json"
+      - "package-lock.json"
+      - "requirements.txt"
+      # every workflow (the tests read them: the schedules, the morning mode, the Morning check)
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request (or branch) replaces the check that is running.
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  build:
+    # (not "Build the website": that is the name of Website update's own build step)
+    name: Test build of the website
+    runs-on: ubuntu-latest
+    # the browser checks' 85 minutes, then about 5 for checkout, the build and the set-up, and the offline checks of
+    # the build (about a minute with their packages) — 95 (60 until round 43: about 55 minutes in all now)
+    timeout-minutes: 95
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install site tools (Eleventy, Tailwind, …)
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the website (as for GitHub Pages)
+        env:
+          # A project site lives in a folder named after the repository.
+          PATH_PREFIX: /${{ github.event.repository.name }}/
+          # Same as "Website update": a button or heading text missing from src/_i18n/ fails the build.
+          I18N_STRICT: "1"
+          # Stricter than "Website update": a build warning — a missing icon, a page missing from the sitemap, an
+          # [seo] problem in what search engines read (eleventy/seo-check.js), a link in the data that had to be
+          # repaired or hidden (eleventy/build-warnings.js) — fails this check.
+          # (The booth display's [booth] notes are expected here and do not count.)
+          STRICT_BUILD: "1"
+        run: npx @11ty/eleventy
+
+      - name: Check the build
+        run: |
+          set -euo pipefail
+          # Same checks as "Website update" → "Check the build".
+          test -s _site/index.html || { echo "::error::_site/index.html is missing — the build did not produce a home page."; exit 1; }
+          test -s _site/es/index.html || { echo "::error::_site/es/index.html is missing — the Spanish site was not built."; exit 1; }
+          # Every stylesheet: main.css and the page-area ones (bingo, booth, expenses, monthly, orientation, presentations,
+          # report …) — each .css at the top of src/assets/css is built to _site/assets/css/ under its own name.
+          for css in src/assets/css/*.css; do
+            test -s "_site/assets/css/${css##*/}" || { echo "::error::The stylesheet ${css##*/} was not built."; exit 1; }
+          done
+          # The Morning check (morning.yml) reads the live build.json: a change that loses it is caught here
+          # (Website update only warns, so that a deploy is never blocked by it).
+          test -s _site/build.json || { echo "::error::_site/build.json is missing — the Morning check could not see the site's builds."; exit 1; }
+          pages=$(find _site -name '*.html' | wc -l)
+          size=$(du -sm _site | cut -f1)
+          echo "Built ${pages} pages, ${size} MB."
+          echo "**Website:** ${pages} pages, ${size} MB — builds fine with this change." >> "$GITHUB_STEP_SUMMARY"
+
+      # The browser checks (tests/browser): this build, served the way GitHub Pages serves it, in the runner's own
+      # Google Chrome (headless, through Python Playwright — pinned in scripts/ops/requirements-browser.txt; nothing
+      # else is downloaded, and the browser reaches no other site). What the offline tests cannot see: the header's
+      # focus ring stands out (light, dark, high contrast), What's New's sticky filter bar never hides the focused
+      # element, no page scrolls sideways on a phone at 150 % text, a new version of the offline worker takes over
+      # without waiting for the open tabs, the main pages run without a script error, and a poster's share picture
+      # (made by Website update) can be made — and the layout checks of every page family (tests/browser/*.py; docs/
+      # OPERATIONS.md lists them), the booth display's own window among them (since November 17, 2026: 12 more). The
+      # 84 checks of October 16, 2026 took 6¾ minutes here (409 s); with 96 a little over 8; the 165 of November 19,
+      # 2026 (the bingo cards' 16 among them, about 1½ minutes) 15 on a slow runner (900 s: they all passed, but the
+      # step ran out of time then), so the step could take 25. Round 38b brings about 260 (234 before it): side by
+      # side on one PC the 234 took 1,081 s and 260 of them 1,296 s (the 26 new ones then about 226 s, the
+      # every-event-page sweep the longest, 44 s), so here they may take about 20–27 minutes — not yet timed on GitHub:
+      # the step may take 40, and the job's 45 still covers checkout, build and setup (about 5). Read the step's time
+      # on the next runs and update this (and docs/OPERATIONS.md → "Browser checks"). On November 29, 2026 the step
+      # took 1,468 s here (of 2,400). Round 40's games bring 384 checks (317 before): on one quiet Windows PC with
+      # Chrome, December 1, 2026, the whole set took 1,366 s, the 8 new files 133 s of it, so the 317 about 1,233 s —
+      # here 1.19 times as long: about 1,630 s (27 minutes), past 65 % of 40: 50 (about 46 % room), the job 60. On
+      # December 3, 2026 the 446 checks of then took 2,442 s here (41 of the 50 minutes). Round 43's seven files bring
+      # 526: 2,069 s on one quiet Windows PC with Chrome, the new ones about 415 s of it, so the 446 about 1,650 s — here
+      # 1.48 times as long: about 3,060 s (51 minutes). The step may take 85 (40 % room) and the job 95.
+      - name: Set up Python (for the browser checks)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/ops/requirements-browser.txt
+
+      - name: Install the browser checks' tools (Playwright, for the runner's Chrome)
+        run: python -m pip install -r scripts/ops/requirements-browser.txt
+
+      - name: Browser checks (focus ring, sticky bar, large text, offline update, script errors)
+        timeout-minutes: 85
+        env:
+          GV_BROWSER_SITE: _site
+          GV_BROWSER_CHANNEL: chrome
+          # a browser that cannot start is a failure here, never a silent skip
+          GV_BROWSER_REQUIRED: "1"
+        run: python -m unittest discover -s tests/browser -t tests -v
+
+      # The offline checks that read a build (tests/built_site.py): the Shop's specialty section and Home's Book of
+      # the Month card (tests/test_shop.py BuiltSpecialtySection, BuiltHomeTeaser), the booth display's section,
+      # dialog and settings on About (tests/test_booth_page.py Built), the December 12 workshop's Spanish deck
+      # (tests/test_presentations_spanish.py) and — since round 43 — what search engines read of the whole site
+      # (tests/test_r43_seo.py Built: no noindex, every page reached by plain links, the stubs' heads …). The Python tests job below builds no site, so until November 2026 they
+      # ran only after a build on a computer. Here they read this build (its /<repository>/ prefix included) with
+      # only the five packages they import (requirements.txt's versions — the Morning check's set); a build missing or
+      # older than its sources is a failure (GV_BUILT_REQUIRED), while a skip for the day's data (no Book of the
+      # Month, the workshop over) stays a skip. About half a minute.
+      - name: Install the Python packages the checks of the build read with
+        run: |
+          set -euo pipefail
+          grep -iE '^(requests|beautifulsoup4|lxml|protego|PyYAML)[<>=!~ ]' requirements.txt > "$RUNNER_TEMP/built-requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/built-requirements.txt"
+
+      - name: Offline checks of this build (Shop, booth display, a Spanish deck, what search engines read)
+        timeout-minutes: 5
+        env:
+          GV_BUILT_SITE: _site
+          GV_BUILT_REQUIRED: "1"
+        run: >-
+          python -m unittest -v tests.test_shop.BuiltSpecialtySection tests.test_shop.BuiltHomeTeaser
+          tests.test_booth_page.Built tests.test_presentations_spanish.SpanishEvents.test_the_built_pages
+          tests.test_r43_seo.Built
+
+  tests:
+    name: Python tests (offline)
+    runs-on: ubuntu-latest
+    # about 6 minutes on a quiet runner, 25 on a slow one (PR #20: 3,646 tests in 1,477 s); round 40's games added
+    # about 270 tests and round 43 as many (4,700 in all), so a slow runner now needs about 35 minutes of the 45. The gate's
+    # list check (tests/test_automation.py GateLists: every gated test again in copies of the repository with
+    # committee-like edits, 4 more) runs in gate-lists.yml since November 2026 — on every pull request, beside this
+    # one — and is skipped here
+    timeout-minutes: 45
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      # A few tests run the site's own JavaScript (the district report, the offline worker, the
+      # website's copy of the monthly-digest rules — tests/nodejs.py); without Node.js and the
+      # site's packages they would be skipped.
+      - name: Set up Node.js (for the tests that run the site's JavaScript)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install site tools
+        run: npm ci --no-audit --no-fund
+
+      - name: Run the tests
+        # The translation models are not downloaded here, so the tests that need them
+        # are skipped; everything else (text handling, content parsing, build rules) runs.
+        run: python -m unittest discover -s tests -v
+
+      - name: Check the e-mail digest still builds
+        # Standard library only; writes a preview into the runner's temp folder, sends nothing
+        # (and adds nothing to this run's summary).
+        run: GITHUB_STEP_SUMMARY="" python -m scripts.notify.send_digest --dry-run --out-dir "$RUNNER_TEMP/digest-preview"

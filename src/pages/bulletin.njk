@@ -1,0 +1,297 @@
+---
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}bulletin/index.html"
+layout: layouts/base.njk
+pageKey: bulletin
+titleKey: nav.bulletin
+ldType: CollectionPage
+descKey: committee.ann.meta_desc
+pageScripts: ["/assets/js/committee.js"]
+---
+{#- The committee's bulletin (/bulletin/; it was /announcements/ — announcements-redirect.njk keeps that
+    address working): Google Docs in the Drive "bulletin" folder or content/bulletin/*.md (the data
+    keeps its old name: db.announcements, kind "announcement"). Pinned first, full body,
+    auto-translated, each with a deep-link anchor (#ann-… or the file's name) and share buttons.
+    Below the shared page hero and the committee sub-nav: the posts, one per row at every width (each
+    has the page's whole width — two side by side left a long post half as wide, without "In this
+    post", beside an empty column); with none, one solid card written for visitors. Then (round 46) "The
+    Area's e-mails" (#area-emails: NETA 65's own e-mails, newest first, and the button to sign up for them —
+    below), then, collapsed, "For committee members · Post to the bulletin" (ui.memberHelp, #how-to-post).
+    The ways to keep up (digest, RSS, calendar) are in the footer.
+    A post's text is whatever Markdown the chair wrote (scripts/sync/announcements.py tidies it):
+    `md({ h: 3, ids })` makes its "# …" headings h3 and down, under the post's own h2 title, each with
+    an id of its own (#<anchor>--<words>), and .cm-md (committee.css) styles all of it — tables in their
+    own sideways-scrolling box, quotes, code, pictures, long addresses that wrap.
+    After the text, the post's aside: "In this post" (its sections, when it has two or more: mdToc) and
+    its actions (Open the document / More information, Copy link, Share and — since round 47, with JavaScript —
+    Print / save). A card with the width for it (every post from 1024px) shows the aside beside the text,
+    the two centred as one block and the aside sticky ("In this post" marks the section being read:
+    committee.js annToc); a narrower card (phones, tablets, larger text on a laptop) shows only the
+    actions, as a bar under the text — committee.css, "the bulletin".
+    The hero's buttons: "Get the monthly digest" and (round 46) "The Area's e-mails", which jumps to that section
+    (#area-emails: it comes after every post, thousands of pixels down on a phone) — only while the section shows.
+    The hero's right-hand card (the shared hero aside, "Coming up"): the next committee meeting and the
+    next event, linking to them. With no posts it is the page's first card on smaller screens and at
+    larger text too ("below"); with posts it is hidden there (they come first).
+    A post with an `expires` day hides itself once that day is over in Central time, between the daily
+    builds too (data-gv-expire: fsDayEnd, app.js GV.expire — never while a button in it has keyboard focus;
+    committee.js, also loaded here, leaves these attributes alone); when the last one has gone, the
+    "nothing posted" card shows instead (data-gv-expire-list → data-gv-expire-empty). A post scheduled
+    for a later day (`publish:`, Drive "(from …)") is not in the data before its day at all (build_data).
+    On paper (round 47; committee.css "the bulletin on paper"): each post is a notice — its address online above its
+    date (.cm-ann-paper), the text as this page shows it, each link's address after its words where they differ
+    (the md filter's `paper` option: data-paper), "Open the document"'s address instead of the button — one after the
+    other (Ctrl+P), then the Area's e-mails; "Print / save" on a post (committee.js annPrint) prints that post alone,
+    under the committee's logo and name, the site's address and the post's QR code. -#}
+{% import "macros/ui.njk" as ui with context %}
+{%- set anns = db.announcements.items | cmAnnouncements -%}
+{%- set pageAbs = page.url | siteUrl(site) -%}
+{#- (round 47) on paper: the site's address in this language, and what the md filter needs to print a link's address
+    after its words (its `paper` option: eleventy.config.js paperUrl) -#}
+{%- set homeAbs = '/' | lurl(lang) | siteUrl(site) -%}
+{%- set paperAt = { site: site.url, page: pageAbs } -%}
+{%- set di = db.status | cmDriveInfo(site) -%}
+{#- the Area's e-mails (#area-emails, below the posts — the hero's second button jumps there): committee.js cmAreaEmails;
+    the Area's newsletter by its own name, in English (lang="en" on /es/: a Spanish voice reads it as English) -#}
+{%- set ae = db.area_emails | cmAreaEmails(site) -%}
+{%- set mailNn = "Notes and Notables" if lang == "en" else '<span lang="en">Notes and Notables</span>' -%}
+
+{%- set nm = site | cmNextMeeting(lang) -%}
+{%- set ne = (db.events.items | cmEvents(site, lang)) | where("past", false) | whereNot("committee", true) | first -%}
+{%- set neKind = (ne | eventTone) if ne else "" -%}
+{%- set toneOf = { gv: "gv", lv: "lv", committee: "grape", booth: "lv" } -%}
+{% call(slot) ui.pageHero(lang, "nav.bulletin" | t(lang), "committee.ann.hero_sub" | t(lang), "megaphone", "committee.ann.eyebrow" | t(lang), { side: ("hide" if anns | length else "below") }) %}
+{%- if slot == "side" %}
+  {%- if nm or ne %}
+  {% call ui.heroAside("committee.ann.meanwhile" | t(lang), lang, { id: "ann-aside-title", icon: "calendar-days", href: "/events/" | lurl(lang), linkLabel: "committee.ann.all_events" | t(lang) }) %}
+  <ul class="hero-aside-links" role="list">
+    {%- if nm %}
+    {#- (round 39) its date and time roll on to the next meeting in the browser once this one is over (app.js
+        GV.meetingLines: "Dec 16, 2026 · 7:00 – 8:00 PM CST") -#}
+    {%- set nmRule = meeting.rule | json -%}
+    <li>{{ ui.heroAsideLink({ href: ("/meetings/" | lurl(lang)) + "#committee-meeting", label: "committee.events.stat_next_meeting" | t(lang), text: (nm.startIso | fmtDate(lang, "short")) + (" · " + nm.timeLabel if nm.timeLabel else ""), icon: "users", tone: "grape",
+      textAttrs: { "data-gv-meeting": nmRule, "data-at": nm.startIso, "data-tpl": ("{date} · {timerange}" if nm.timeLabel else "{date}"), "data-date": "short" } }, lang) }}</li>
+    {%- endif %}
+    {%- if ne %}
+    <li>{{ ui.heroAsideLink({ href: ne | evHref(lang, db, site), label: ne.title, text: ("committee.ann.next_event" | t(lang)) + " · " + (ne.rangeLabel if ne.multiDay else ((ne.startIso | fmtDate(lang, "short")) + (" · " + ne.timeLabel if ne.timeLabel else ""))), icon: "calendar-days", tone: toneOf[neKind] or "vine" }, lang) }}</li>
+    {%- endif %}
+  </ul>
+  {% endcall %}
+  {%- endif %}
+{%- else %}
+  <div class="hero-actions">
+    <a class="btn-light" href="{{ '/digest/' | lurl(lang) }}">{% icon "mail-plus", "size-4" %} {{ "committee.ann.get_digest" | t(lang) }}</a>
+    {%- if ae.shown %}
+    <a class="btn-on-dark" href="#area-emails">{% icon "mail", "size-4" %} {{ "committee.mail.title" | t(lang) }}</a>
+    {%- endif %}
+  </div>
+{%- endif %}
+{% endcall %}
+
+{% committeeNav lang, "bulletin", db %}
+
+<section class="cm-ann-sec container-page section pt-10 sm:pt-12" aria-label="{{ 'nav.bulletin' | t(lang) }}">
+  {% if anns | length %}
+  {#- (round 47) data-ann-doc: what "Save as PDF" names the file of one printed post — "<its title> · NETA 65 Bulletin"
+      (committee.js annPrint puts it in the page's title while the print window is open) -#}
+  <ol class="cm-ann-list" data-gv-expire-list data-gv-expire-empty="#ann-empty" data-ann-doc="{{ 'committee.ann.print_doc' | t(lang) }}">
+    {% for a in anns %}
+    {%- set title = a | tx("title", lang) -%}
+    {%- set body = a | tx("body_md", lang) or (a | tx("summary", lang)) -%}
+    {%- set when = a.date or a.first_seen -%}
+    {%- set annEnd = (a.extra.expires | fsDayEnd) if (a.extra and a.extra.expires) else "" -%}
+    {#- its sections for "In this post" (two or more — eleventy.config.js mdToc): the same options as its text
+        below, so each link finds its heading ("#<anchor>--why-it-matters"); the ids take the words of the
+        post's own language (idsFrom), so a section's link is the same on the English and the Spanish page -#}
+    {%- set original = (a.extra.body_md if a.extra) or a.summary -%}
+    {%- set toc = body | mdToc({ h: 3, ids: a._anchor, idsFrom: original }) -%}
+    <li class="min-w-0" data-gv-expire-item{% if annEnd %} data-gv-expire="{{ annEnd }}"{% endif %}>
+      <article id="{{ a._anchor }}" class="card cm-ann{{ ' is-pinned' if a._pinned }}" aria-labelledby="{{ a._anchor }}-h">
+        {#- (round 47) On paper only (hidden on every screen; committee.css "the bulletin on paper"): where the sheet
+            comes from and where this post lives online. .cm-ann-brand — the committee's logo (an <img>, the header's
+            own file: it prints, and costs no second download) and name, and the site's address — and the post's QR
+            code (data-qr: committee.js annQr draws it) only when this post alone is printed ("Print / save"); its
+            address (.cm-ann-where: "Bulletin · grapevine.neta65.org/bulletin/#<anchor>", /es/ on this page) every
+            time, so each post of a printed Bulletin says where it is. -#}
+        {%- set postAbs = pageAbs + "#" + a._anchor %}
+        <div class="cm-ann-paper">
+          <div class="cm-ann-brand">
+            <img src="/assets/img/logo-wide.png" alt="" width="128" height="63" class="cm-ann-logo">
+            <p><span class="cm-ann-brand-name">{{ "site.tagline" | t(lang) }}</span> <span class="cm-ann-brand-site" translate="no">{{ homeAbs | paperUrl(site) }}</span></p>
+            <span class="cm-ann-qr" data-qr="{{ postAbs | cmQrBits }}"></span>
+          </div>
+          {%- set pa = postAbs | cmShortUrl %}{%- set cut = pa.indexOf("#") %}
+          <p class="cm-ann-where"><span class="cm-ann-where-word">{{ "nav.bulletin" | t(lang) }}</span> <span class="cm-ann-where-addr" translate="no">{% if cut > 0 %}{{ pa.slice(0, cut) }}<span class="cm-ann-where-hash">{{ pa.slice(cut) }}</span>{% else %}{{ pa }}{% endif %}</span></p>
+        </div>
+        <div class="cm-ann-main">
+          <div class="flex flex-wrap items-center gap-2 text-sm">
+            {% if a._pinned %}<span class="badge-lv">{% icon "pin", "size-3" %} {{ "committee.ann.pinned" | t(lang) }}</span>{% endif %}
+            {% if a.is_new %}<span class="badge-new">{{ "common.new" | t(lang) }}</span>{% endif %}
+            <p class="meta-row text-muted">
+              {%- if when %}<time datetime="{{ when | isoDate }}">{{ when | fmtDate(lang, "long") }}</time>{% endif %}
+              {#- a meta-row item keeps the row's size (its "·" and hanging indent are 1.1em of it): the smaller words go inside -#}
+              {%- if a.extra and a.extra.expires %}<span><span class="text-xs text-faint">{{ "committee.ann.until" | t(lang, { date: (a.extra.expires | fmtDate(lang, "medium")) }) }}</span></span>{% endif %}
+              {#- (round 47) on paper the "Auto-translated" note comes here, before the text (on the screen: with the buttons) -#}
+              {%- if a | machineFor(lang) %}<span class="cm-ann-mt-paper">{{ ui.autoNote(a, lang) }}</span>{% endif %}
+            </p>
+          </div>
+          {#- a title the translation left as it was (rejected, or the same words) is in the post's own language -#}
+          <h2 id="{{ a._anchor }}-h" class="mt-3 font-display text-2xl font-semibold leading-tight text-ink sm:text-[1.75rem]"{% if a.lang and a.lang != lang and title == a.title %} lang="{{ a.lang }}"{% endif %}>
+            <a href="#{{ a._anchor }}" class="cm-anchor-link hover:text-gv">{{ title }}<span class="cm-hash" aria-hidden="true">#</span></a>
+          </h2>
+          {#- lang="…" only when the text shown IS the original: not machine-translated, not the committee's own
+              summary_es (its sections in "In this post" are in that language too) -#}
+          {%- set bodyLang = a.lang if (a.lang and a.lang != lang and not (a | machineFor(lang)) and body == original) else "" %}
+          <div class="prose-site cm-md mt-4 max-w-none"{% if bodyLang %} lang="{{ bodyLang }}"{% endif %}>
+            {{ body | md({ h: 3, lang: lang, name: title, ids: a._anchor, idsFrom: original, paper: paperAt }) | safe }}
+          </div>
+          {% if a | machineFor(lang) %}
+          <details class="cm-original mt-5">
+            <summary>{% icon "languages", "size-4" %} {{ "committee.ann.show_original" | t(lang) }} <span class="text-faint">· {{ ("lang." + a.lang) | t(lang) }}</span></summary>
+            <div class="prose-site cm-md mt-3 text-[0.95rem]" lang="{{ a.lang }}">
+              <p class="font-semibold">{{ a.title }}</p>
+              {{ original | md({ h: 3, lang: lang, name: a.title + " (" + (("lang." + a.lang) | t(lang)) + ")", paper: paperAt }) | safe }}
+            </div>
+          </details>
+          {% endif %}
+        </div>
+        {#- The post's aside, after its text (the reading and Tab order at every width): "In this post" — its
+            sections — and its actions. A narrow card (phones, tablets) shows only the actions, as a bar
+            along the bottom of the card; a wide one (every post on a desktop: one per row) puts the aside
+            beside the text, sticky while the post scrolls by (committee.css .cm-ann-side). A <div>, not an
+            <aside>: inside the page's named section an aside is a landmark within a landmark (axe
+            landmark-complementary-is-top-level); the list is a nav named "In this post" + the title. -#}
+        <div class="cm-ann-side">
+          {%- if toc | length %}
+          <nav class="cm-ann-toc" aria-labelledby="{{ a._anchor }}-toc {{ a._anchor }}-h">
+            <p id="{{ a._anchor }}-toc" class="cm-ann-toc-h">{% icon "list", "size-4 shrink-0" %}<span>{{ "committee.ann.in_post" | t(lang) }}</span></p>
+            <ol class="cm-ann-toc-list" role="list"{% if bodyLang %} lang="{{ bodyLang }}"{% endif %}>
+              {%- for s in toc %}
+              <li><a href="#{{ s.id }}">{{ s.text }}</a></li>
+              {%- endfor %}
+            </ol>
+          </nav>
+          {%- endif %}
+          <div class="cm-ann-actions">
+            {#- A post whose whole text is shown above and came from a plain-text file on Drive (.md / .txt) needs no
+                "Open the document": Drive would only show the same words as raw text. A PDF, a picture, a Google
+                Doc or a .docx keeps the button (there the file itself, or its formatting, is the message). -#}
+            {%- set plainText = a.source == "drive" and a.extra and a.extra.body_md and (a.extra.file_type == "MD" or a.extra.file_type == "TXT" or a.extra.file_type == "MARKDOWN" or (a.extra.mime or "").startsWith("text/")) -%}
+            {%- set more = a.extra.link if (a.extra and a.extra.link) else (a.url if (a.source == "drive" and a.url and not plainText) else "") -%}
+            {%- set isDoc = a.source == "drive" and not (a.extra and a.extra.link) -%}
+            {%- set moreIcon = "file-text" if isDoc else "arrow-up-right" -%}
+            {#- `url:` may name a file saved next to the post (/bulletin/files/…, the same in both languages) -#}
+            {%- set moreHref = (more if more.startsWith('/bulletin/files/') else (more | lurl(lang))) if more else "" %}
+            {% if more %}<a class="btn-primary btn-sm" href="{{ moreHref }}"{% if more.startsWith("http") %} target="_blank" rel="noopener"{% endif %}>{% icon moreIcon, "size-4" %} {{ ("committee.ann.open_doc" if isDoc else "committee.ann.more_info") | t(lang) }}</a>
+            {#- (round 47) on paper the button's address instead of the button: "Open the document: drive.google.com/file/d/…" -#}
+            <p class="cm-ann-more-paper">{{ ("committee.ann.open_doc" if isDoc else "committee.ann.more_info") | t(lang) }}: <span translate="no">{{ moreHref | paperUrl(site) }}</span></p>{% endif %}
+            {{ ui.autoNote(a, lang) }}
+            <span class="cm-ann-gap"></span>
+            <button type="button" class="btn-ghost btn-sm cm-ann-copy" data-copy="{{ pageAbs }}#{{ a._anchor }}">{% icon "link", "size-4" %} {{ "common.copy_link" | t(lang) }}</button>
+            <button type="button" class="btn-secondary btn-sm" data-share="{{ pageAbs }}#{{ a._anchor }}" data-share-title="{{ title }}" data-share-text="{{ (a | tx('summary', lang)) | excerpt(140) }}">{% icon "share-2", "size-4" %} {{ "common.share" | t(lang) }}</button>
+            {#- (round 47) this post alone on paper or as a PDF (committee.js annPrint: window.print, so it needs JavaScript —
+                data-js-only hides it without; a screen reader hears "Print / save this post: <its title>", the words
+                shown first) -#}
+            <button type="button" class="btn-ghost btn-sm cm-ann-print" data-js-only data-ann-print="{{ a._anchor }}">{% icon "printer", "size-4" %} {{ "committee.ann.print" | t(lang) }}<span class="sr-only"> {{ "committee.ann.print_this" | t(lang) }}: <span{% if a.lang and a.lang != lang and title == a.title %} lang="{{ a.lang }}"{% endif %}>{{ title }}</span></span></button>
+          </div>
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  {#- Nothing posted: one solid card for visitors ("Coming up" — the next meeting and event — is the
+      hero's right-hand card, the first card under the hero on smaller screens). With posts it waits,
+      hidden, for the last of them to expire between two builds (GV.expire) — and so do its words: they are
+      in data-gv-say until GV.expire shows the card (ui.pageEmpty `later`; since round 35 — a crawler that runs no
+      script read "Nothing on the bulletin right now" next to the posts). -#}
+  <div id="ann-empty" class="cm-ann-empty is-solo"{% if anns | length %} hidden{% endif %}>
+    {{ ui.pageEmpty("megaphone", "committee.ann.empty_title" | t(lang), "committee.ann.empty_text" | t(lang), { id: "ann-empty-h", later: (anns | length) > 0 }) }}
+  </div>
+</section>
+
+{#- ---------- The Area's e-mails (#area-emails, round 46) ----------
+    NETA 65's e-mails to its members, as its Mailchimp archive page lists them (scripts/sync/area_emails.py keeps every
+    one it has seen; db.area_emails → committee.js cmAreaEmails, with config/site.yml sources.area_emails): the
+    section's head with the Subscribe button (subscribe_url, a new tab), then one card — the newest `show` e-mails,
+    each its day and its subject linking the e-mail on Mailchimp (a new tab; "New" for one sent in the last 7 days:
+    build_data), the rest behind a native <details> "Show all N" (no script needed), and the link to the Area's own
+    archive. The subjects are the Area's words, in English: on /es/ each carries lang="en" and the line under the
+    heading says once that they are in English (and the newsletter's name in that line is lang="en"). With no
+    e-mails yet: one line, the button and the archive link. Left out only when there is nothing at all to show (no
+    e-mail, no button, no link — and then the hero has no button to it and the site search no entry for it:
+    eleventy/search-sections.js). Print: the list as it is (the button and "Show all" stay on the screen:
+    committee.css "the Area's e-mails"), and instead of the archive link — which cannot be followed on paper, and whose
+    Mailchimp address no one would type — this section's own short address to type in, where every e-mail and the
+    sign-up are ("Read them all and sign up online: grapevine.neta65.org/bulletin/#area-emails"; round 46's final
+    review, UX-6). -#}
+{%- macro mailRows(rows) %}
+  {%- for m in rows %}
+  <li class="cm-mail-row">
+    <span class="cm-mail-main">
+      {% if m.date %}<time class="cm-mail-date" datetime="{{ m.date }}">{{ m.date | fmtDate(lang, "short") }}</time>{% else %}<span class="cm-mail-date" aria-hidden="true">—</span>{% endif %}
+      <span class="cm-mail-title"><a class="cm-mail-link" href="{{ m.url }}" target="_blank" rel="noopener"><span{% if lang != "en" %} lang="en"{% endif %}>{{ m.title }}</span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>{% if m.isNew %} <span class="badge-new">{{ "common.new" | t(lang) }}</span>{% endif %}</span>
+    </span>
+    {% icon "arrow-up-right", "size-4 cm-mail-ext" %}
+  </li>
+  {%- endfor %}
+{%- endmacro %}
+{% if ae.shown %}
+<section id="area-emails" class="container-page section pt-0 cm-mail" aria-labelledby="area-emails-title">
+  {% call ui.sectionHead("committee.mail.title" | t(lang), ("committee.mail.sub" | t(lang, { nn: mailNn })) + ((" " + ("committee.mail.in_english" | t(lang))) if lang != "en" else ""), "", "", "mail", { eyebrow: "committee.mail.eyebrow" | t(lang), tone: "text-grape", id: "area-emails-title", lang: lang }) %}
+    {%- if ae.subscribeUrl %}<a class="btn-primary cm-mail-sub" href="{{ ae.subscribeUrl }}" target="_blank" rel="noopener">{% icon "mail-plus", "size-4" %} {{ "committee.mail.subscribe" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>{% endif %}
+  {% endcall %}
+  <div class="card cm-mail-card">
+    {%- if ae.total %}
+    <ol class="cm-mail-list" role="list">{{ mailRows(ae.list) }}
+    </ol>
+    {%- if ae.more | length %}
+    <details class="cm-mail-more group/mail">
+      <summary class="cm-mail-toggle">{% icon "chevron-down", "size-4 shrink-0 transition group-open/mail:rotate-180" %}<span class="group-open/mail:hidden">{{ "committee.mail.show_all" | t(lang, { n: ae.total }) }}</span><span class="hidden group-open/mail:inline">{{ "committee.mail.show_fewer" | t(lang) }}</span></summary>
+      <ol class="cm-mail-list" role="list">{{ mailRows(ae.more) }}
+      </ol>
+    </details>
+    {%- endif %}
+    {%- else %}
+    <p class="cm-mail-none">{{ "committee.mail.none" | t(lang) }}</p>
+    {%- endif %}
+    {%- if ae.archiveUrl %}
+    {#- (the arrow inside the words, glued to the last one — cm-mail-glue, committee.css, as the shop's links do: on a
+        phone it never wraps onto a line of its own — a no-break space does not hold it in Chrome; a margin, not a
+        space, sets it apart, so the underline stops at the last letter) #}
+    {%- set archWords = ("committee.mail.archive" | t(lang)).split(" ") %}
+    <p class="cm-mail-foot print:hidden"><a class="link tap-link inline-flex items-center gap-1.5" href="{{ ae.archiveUrl }}" target="_blank" rel="noopener">{% icon "archive", "size-4 shrink-0" %}<span>{% if archWords.length > 1 %}{{ archWords.slice(0, -1).join(" ") }} {% endif %}<span class="cm-mail-glue">{{ archWords | last }}{% icon "arrow-up-right", "ml-1 inline-block size-3.5 align-[-0.15em]" %}</span></span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a></p>
+    {%- endif %}
+    {#- on paper only: where to find them all (and the sign-up) — this section's address, to type in -#}
+    {%- set paperAddr = (pageAbs | cmShortUrl) + '#area-emails' %}
+    <p class="cm-mail-foot cm-mail-paper hidden print:block">{{ ("committee.mail.paper_sub" if ae.subscribeUrl else "committee.mail.paper") | t(lang) }} <span class="font-semibold" translate="no">{{ paperAddr }}</span></p>
+  </div>
+</section>
+{% endif %}
+
+{#- ---------- For committee members (collapsed): how to post to the bulletin ---------- -#}
+<div class="container-page">
+  {% call ui.memberHelp(lang, "committee.ann.how_title" | t(lang), { id: "how-to-post" }) %}
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-10">
+    <div>
+      <ol class="space-y-4">
+        {% for k in ["1", "2", "3", "4"] %}
+        <li class="flex gap-3.5">
+          <span class="step-num" aria-hidden="true">{{ k }}</span>
+          <p class="leading-relaxed text-muted">{{ ("committee.ann.how_" + k) | t(lang, { panel: (di.panel.label if di.panel else "Panel") }) }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        {% if di.url %}<a class="btn-primary" href="{{ di.url }}" target="_blank" rel="noopener">{% icon "folder-open", "size-4" %} {{ "committee.drive.open_folder" | t(lang) }}</a>{% endif %}
+        <a class="btn-secondary" href="mailto:{{ site.contact_email }}?subject={{ 'committee.docs.mail_subject' | t(lang) | urlencode }}">{% icon "mail", "size-4" %} {{ "committee.docs.ask_access" | t(lang) }}</a>
+      </div>
+    </div>
+    <div class="panel-muted">
+      <p class="eyebrow">{{ "committee.ann.where" | t(lang) }}</p>
+      {% cmDrivePath lang, di, "bulletin", ("committee.ann.example_name" | t(lang)) %}
+      {% if not (anns | length) %}{% cmDriveChecked lang, di %}{% endif %}
+    </div>
+  </div>
+  {% endcall %}
+</div>
