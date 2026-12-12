@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-11T10:09:56Z",
- "attempted": "2026-12-11T10:09:56Z",
+ "updated": "2026-12-12T00:40:21Z",
+ "attempted": "2026-12-12T00:40:21Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 3,
   "removed": 0,
   "held": 0
  },
@@ -27,23 +27,114 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 25,
+   "checked": 30,
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 3,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 312,
+  "new": 3,
+  "total": 315,
   "per_account": {
-   "gv": 158,
-   "lv": 154
+   "gv": 160,
+   "lv": 155
   },
-  "requests": 27,
+  "requests": 32,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DgzyG07g6v6",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgzyG07g6v6/",
+   "title": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
+   "summary": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
+   "lang": "en",
+   "date": "2026-12-11T13:03:29Z",
+   "first_seen": "2026-12-12T00:40:21Z",
+   "last_seen": "2026-12-12T00:40:21Z",
+   "image": "/assets/cache/ig/DgzyG07g6v6.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgzyG07g6v6",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgzyG07g6v6.webp",
+    "embed_url": "https://www.instagram.com/p/DgzyG07g6v6/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgzyG07g6v6/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:Dgzu3A1IX1k",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dgzu3A1IX1k/",
+   "title": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me…",
+   "summary": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me to help him, I might remain sober myself. The seed that was to flower as AA began to grow toward the light.” AA Co-Founder, Bill W., January 1951, “Dr. Bob: A Tribute”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-11T12:30:17Z",
+   "first_seen": "2026-12-12T00:40:21Z",
+   "last_seen": "2026-12-12T00:40:21Z",
+   "image": "/assets/cache/ig/Dgzu3A1IX1k.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dgzu3A1IX1k",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dgzu3A1IX1k.webp",
+    "embed_url": "https://www.instagram.com/p/Dgzu3A1IX1k/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dgzu3A1IX1k/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:Dgzu255oWxF",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dgzu255oWxF/",
+   "title": "Hoy en día puedo darme cuenta, al haber trabajado en el centro de rehabilitación y…",
+   "summary": "Hoy en día puedo darme cuenta, al haber trabajado en el centro de rehabilitación y asistido a los grupos de AA, tanto en Rusia como aquí en Estados Unidos, que las historias son diferentes, pero los principios de la enfermedad son los mismos. Ahora puedo entender por que los principios de AA, que son los Doce Pasos y las Doce Tradiciones, empiezan con la palabra \"nosotros\". LV enero/febrero 2024…",
+   "lang": "es",
+   "date": "2026-12-11T12:30:15Z",
+   "first_seen": "2026-12-12T00:40:21Z",
+   "last_seen": "2026-12-12T00:40:21Z",
+   "image": "/assets/cache/ig/Dgzu255oWxF.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dgzu255oWxF",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dgzu255oWxF.webp",
+    "embed_url": "https://www.instagram.com/p/Dgzu255oWxF/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dgzu255oWxF/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DgxKEELIacF",
    "source": "instagram",
@@ -9442,24 +9533,24 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17182,
-   "posts": 4106,
+   "followers": 17180,
+   "posts": 4109,
    "owner_id": "48108439509",
-   "checked": "2026-12-11T10:08:46Z",
+   "checked": "2026-12-12T00:38:57Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
-   "_avatar_checked": "2026-12-04T20:46:06Z"
+   "_avatar_checked": "2026-12-12T00:40:21Z"
   },
   "lv": {
    "username": "alcoholicosanonimos_lv",
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2445,
-   "posts": 3133,
+   "followers": 2443,
+   "posts": 3135,
    "owner_id": "48275839129",
-   "checked": "2026-12-11T10:08:49Z",
+   "checked": "2026-12-12T00:39:00Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
-   "_avatar_checked": "2026-12-04T20:46:06Z"
+   "_avatar_checked": "2026-12-12T00:40:21Z"
   }
  },
  "removal": {
@@ -9563,7 +9654,7 @@
    "checked": "2026-12-11T05:48:54Z"
   },
   "DeHGu2Yl-6l": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeHMGIfANDj": {
    "checked": "2026-12-11T05:48:54Z"
@@ -9578,25 +9669,25 @@
    "checked": "2026-12-11T05:48:54Z"
   },
   "DeJrhtXF7XV": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeMQUqWjINJ": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeMQUmZjL_1": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeMTwPXjMKc": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeMghbFR3oI": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeMg_x2A8zs": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeMhgvov9lB": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeNAYtXjHk1": {
    "checked": "2026-12-08T01:53:44Z"
@@ -9605,7 +9696,7 @@
    "checked": "2026-12-08T01:53:44Z"
   },
   "DeO1HeJDJa6": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DeO1HexjHK2": {
    "checked": "2026-12-08T01:53:44Z"
@@ -9734,7 +9825,7 @@
    "checked": "2026-12-11T10:08:49Z"
   },
   "Derh5O8l7Ms": {
-   "checked": "2026-12-07T20:53:59Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Detup7GFy91": {
    "checked": "2026-12-11T10:08:49Z"
@@ -9779,13 +9870,13 @@
    "checked": "2026-12-08T01:53:44Z"
   },
   "De1dCpIjQSb": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "De1dClCjWPr": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "De3BeoJjFUs": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "De4B1cwF7TM": {
    "checked": "2026-12-08T06:45:30Z"
@@ -10058,22 +10149,22 @@
    "checked": "2026-12-11T05:48:54Z"
   },
   "DfulbWiDW-F": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DfulbYmDZt8": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DfwyMKWDVS3": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DfwyMO2jREA": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Dfxe4YtPbRC": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Dfxe3mfyPa-": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DfzVhvdOihh": {
    "checked": "2026-12-11T10:08:49Z"
@@ -10118,34 +10209,34 @@
    "checked": "2026-12-08T06:45:30Z"
   },
   "Df7FXrgjepx": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Df7FXrIjTAd": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Df7kdbxuYng": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Df7rIrujXJM": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Df7rItoDXO3": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Df9cM-3gn5m": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Df9qKeGDb0p": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "Df9qKlWDW5Y": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DgAO9djDWfD": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DgAO9dyjR-A": {
-   "checked": "2026-12-08T01:53:44Z"
+   "checked": "2026-12-12T00:39:00Z"
   },
   "DgAm_eEjaQy": {
    "checked": "2026-12-08T19:39:11Z"
@@ -10362,6 +10453,9 @@
   },
   "DgpbrdFDYY-": {
    "checked": "2026-12-11T10:08:49Z"
+  },
+  "DgpbranDZon": {
+   "checked": "2026-12-12T00:39:00Z"
   }
  }
 }

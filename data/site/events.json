@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T21:58:21Z",
+ "updated": "2026-12-12T00:46:47Z",
  "fixture": false,
  "items": [
   {
@@ -7380,65 +7380,6 @@
     "recurrence_label": {
      "en": "Every fourth Thursday of the month · 2:00 – 3:00 PM",
      "es": "Cada cuarto jueves del mes · 2:00–3:00 p. m."
-    }
-   },
-   "machine": [],
-   "is_new": false
-  },
-  {
-   "id": "ev:recurring:citywide-dallas:2026-09-12",
-   "source": "committee",
-   "kind": "event",
-   "url": "https://citywidedallasaa.org",
-   "title": "GV/LV booth at CityWide Dallas",
-   "summary": "Stop by our Grapevine and La Viña literature table at CityWide Dallas, the monthly AA gathering at Lovers Lane United Methodist Church (potluck at 5:30 PM, speaker at 7:00 PM). Browse the magazines and ask us how to subscribe or how to become a GVR or RLV.",
-   "lang": "en",
-   "date": "2026-09-12T22:30:00Z",
-   "first_seen": null,
-   "image": null,
-   "tags": [
-    "recurring"
-   ],
-   "category": "recurring",
-   "status": "ok",
-   "extra": {
-    "start": "2026-09-12T22:30:00Z",
-    "end": "2026-09-13T00:30:00Z",
-    "all_day": false,
-    "location": "Lovers Lane United Methodist Church, 9200 Inwood Road, Dallas, TX 75220",
-    "online_url": null,
-    "flyer_url": null,
-    "flyer_thumb": null,
-    "city": "Dallas",
-    "state": "TX",
-    "recurring": true,
-    "series": "citywide-dallas",
-    "rule": {
-     "week_of_month": 2,
-     "weekday": "saturday",
-     "start": "17:30",
-     "end": "19:30"
-    },
-    "recurrence_label": "Every second Saturday of the month · 5:30 – 7:30 PM",
-    "host": "neta",
-    "online": false,
-    "platform": null,
-    "meeting_id": null,
-    "contact": null,
-    "past": true
-   },
-   "i18n": {
-    "title": {
-     "en": "GV/LV booth at CityWide Dallas",
-     "es": "Mesa de GV/LV en CityWide Dallas"
-    },
-    "summary": {
-     "en": "Stop by our Grapevine and La Viña literature table at CityWide Dallas, the monthly AA gathering at Lovers Lane United Methodist Church (potluck at 5:30 PM, speaker at 7:00 PM). Browse the magazines and ask us how to subscribe or how to become a GVR or RLV.",
-     "es": "Visita nuestra mesa de literatura de Grapevine y La Viña en CityWide Dallas, la reunión mensual de AA en la Iglesia Metodista Unida Lovers Lane (comida compartida a las 5:30 p. m. y orador a las 7:00 p. m.). Hojea las revistas y pregúntanos cómo suscribirte o ser RLV o GVR."
-    },
-    "recurrence_label": {
-     "en": "Every second Saturday of the month · 5:30 – 7:30 PM",
-     "es": "Cada segundo sábado del mes · 5:30–7:30 p. m."
     }
    },
    "machine": [],

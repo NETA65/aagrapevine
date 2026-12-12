@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T00:22:25Z",
+ "updated": "2026-12-12T00:38:56Z",
  "fixture": false,
  "playlists": [
   {
@@ -521,6 +521,53 @@
  ],
  "items": [
   {
+   "id": "yt:kTY4xMEguw8",
+   "source": "youtube",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=kTY4xMEguw8",
+   "title": "Grapevine Weekly Open AA Meeting, December 9, 2026 [Season 2, Episode 24]",
+   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 9, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Ted and Bob, who share their experience, strength…",
+   "lang": "en",
+   "date": "2026-12-11T05:30:13Z",
+   "first_seen": "2026-12-12T00:38:56Z",
+   "image": "https://i.ytimg.com/vi/kTY4xMEguw8/hqdefault.jpg",
+   "tags": [
+    "season-2",
+    "weekly-open",
+    "live"
+   ],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "video_id": "kTY4xMEguw8",
+    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
+    "duration_sec": null,
+    "playlists": [
+     "Grapevine Weekly Open AA Meeting"
+    ],
+    "is_short": false,
+    "views": 78,
+    "is_live_recording": true,
+    "date_approx": false,
+    "season": 2,
+    "episode": 24
+   },
+   "i18n": {
+    "title": {
+     "en": "Grapevine Weekly Open AA Meeting, December 9, 2026 [Season 2, Episode 24]",
+     "es": "Grapevine Weekly Open AA Meeting, 9 de diciembre de 2026 [Temporada 2, Episodio 24]"
+    },
+    "summary": {
+     "en": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 9, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Ted and Bob, who share their experience, strength…",
+     "es": "En este AA Grapevine Podcast, usted escuchará una grabación de la reunión abierta AA de Grapevine, celebrada el 9 de diciembre de 2026. Nos reunimos cada miércoles al mediodía (hora del Este) y esperamos que se una a nosotros. El código de Zoom es 871 2036 8287 y la contraseña es 238047. Cada reunión se graba y distribuye como podcast. Esta semana el líder de la reunión Matt da la bienvenida a los oradores Ted y Bob, que comparten su experiencia, fuerza …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
    "id": "yt:566kp2CGjw4",
    "source": "youtube",
    "kind": "video",
@@ -542,7 +589,7 @@
     "duration_sec": null,
     "playlists": [],
     "is_short": false,
-    "views": 113,
+    "views": 130,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -585,7 +632,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 81,
+    "views": 94,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -630,7 +677,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 253,
+    "views": 272,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -677,7 +724,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 217,
+    "views": 220,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -722,7 +769,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 128,
+    "views": 130,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -767,7 +814,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 363,
+    "views": 366,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -814,7 +861,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 254,
+    "views": 258,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -859,7 +906,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 329,
+    "views": 331,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -904,7 +951,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 113,
+    "views": 114,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -951,7 +998,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 236,
+    "views": 239,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -997,7 +1044,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 270,
+    "views": 274,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -1040,7 +1087,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 317,
+    "views": 318,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1085,7 +1132,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 224,
+    "views": 225,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1132,7 +1179,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 329,
+    "views": 332,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -1177,7 +1224,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 200,
+    "views": 201,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1355,7 +1402,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 351,
+    "views": 353,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1444,7 +1491,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 371,
+    "views": 372,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1491,7 +1538,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 354,
+    "views": 355,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -1580,7 +1627,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 371,
+    "views": 372,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1719,7 +1766,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 368,
+    "views": 369,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -1765,7 +1812,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 334,
+    "views": 335,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -1855,7 +1902,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 379,
+    "views": 380,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -2264,7 +2311,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 391,
+    "views": 394,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2356,7 +2403,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 535,
+    "views": 537,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -5998,7 +6045,7 @@
     "duration_sec": 128,
     "playlists": [],
     "is_short": true,
-    "views": 3619,
+    "views": 3622,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -6039,7 +6086,7 @@
     "duration_sec": 66,
     "playlists": [],
     "is_short": true,
-    "views": 809,
+    "views": 810,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -6080,7 +6127,7 @@
     "duration_sec": 65,
     "playlists": [],
     "is_short": true,
-    "views": 1665,
+    "views": 1667,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -6522,7 +6569,7 @@
      "AMOR Y SERVICIO"
     ],
     "is_short": false,
-    "views": 235,
+    "views": 236,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -6563,7 +6610,7 @@
      "AMOR Y SERVICIO"
     ],
     "is_short": false,
-    "views": 398,
+    "views": 401,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -6604,7 +6651,7 @@
      "AMOR Y SERVICIO"
     ],
     "is_short": false,
-    "views": 86,
+    "views": 87,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -7055,7 +7102,7 @@
      "STAYING SOBER"
     ],
     "is_short": false,
-    "views": 209,
+    "views": 211,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -8994,7 +9041,7 @@
      "International Voices: \"Stories from ICYPAA and EURYPAA.”"
     ],
     "is_short": false,
-    "views": 522,
+    "views": 524,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -9117,7 +9164,7 @@
      "International Voices: \"Stories from ICYPAA and EURYPAA.”"
     ],
     "is_short": false,
-    "views": 142,
+    "views": 143,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -10546,7 +10593,7 @@
      "MUJERES EN AA"
     ],
     "is_short": false,
-    "views": 238,
+    "views": 239,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -11197,7 +11244,7 @@
      "ESPERANZA Y RECUPERACIÓN"
     ],
     "is_short": false,
-    "views": 324,
+    "views": 326,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -12219,7 +12266,7 @@
      "La Viña"
     ],
     "is_short": false,
-    "views": 4082,
+    "views": 4087,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -12926,7 +12973,7 @@
      "The Grapevine YPAA World Tour: Kickoff at the 64th ICYPAA in Austin"
     ],
     "is_short": false,
-    "views": 178,
+    "views": 179,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -14903,7 +14950,7 @@
      "Blessed"
     ],
     "is_short": false,
-    "views": 1445,
+    "views": 1447,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -20591,7 +20638,7 @@
      "Grapevine and La Viña Apps"
     ],
     "is_short": false,
-    "views": 3625,
+    "views": 3626,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -22284,7 +22331,7 @@
      "Many Roads to Spirituality"
     ],
     "is_short": false,
-    "views": 6607,
+    "views": 6609,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -22448,7 +22495,7 @@
      "Many Roads to Spirituality"
     ],
     "is_short": false,
-    "views": 2998,
+    "views": 3002,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -23143,7 +23190,7 @@
      "From Relapse to Recovery"
     ],
     "is_short": false,
-    "views": 6429,
+    "views": 6430,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -23921,7 +23968,7 @@
      "Voices of Women: “We need to give ourselves time.”"
     ],
     "is_short": false,
-    "views": 4875,
+    "views": 4876,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -23962,7 +24009,7 @@
      "CTM"
     ],
     "is_short": false,
-    "views": 14856,
+    "views": 14858,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24209,7 +24256,7 @@
      "GVR/RLV"
     ],
     "is_short": false,
-    "views": 1648,
+    "views": 1649,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24410,7 +24457,7 @@
      "Sponsorship: “Willing to go to any length.”"
     ],
     "is_short": false,
-    "views": 890,
+    "views": 891,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24533,7 +24580,7 @@
      "Sponsorship: “Willing to go to any length.”"
     ],
     "is_short": false,
-    "views": 3188,
+    "views": 3189,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24615,7 +24662,7 @@
      "Sponsorship: “Willing to go to any length.”"
     ],
     "is_short": false,
-    "views": 6883,
+    "views": 6884,
     "is_live_recording": false,
     "date_approx": false
    },

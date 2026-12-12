@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T10:09:56Z",
+ "updated": "2026-12-12T00:40:21Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17182,
-   "posts": 4106,
+   "followers": 17180,
+   "posts": 4109,
    "owner_id": "48108439509",
-   "checked": "2026-12-11T10:08:46Z",
+   "checked": "2026-12-12T00:38:57Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -18,14 +18,143 @@
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2445,
-   "posts": 3133,
+   "followers": 2443,
+   "posts": 3135,
    "owner_id": "48275839129",
-   "checked": "2026-12-11T10:08:49Z",
+   "checked": "2026-12-12T00:39:00Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DgzyG07g6v6",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DgzyG07g6v6/",
+   "title": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
+   "summary": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
+   "lang": "en",
+   "date": "2026-12-11T13:03:29Z",
+   "first_seen": "2026-12-12T00:40:21Z",
+   "image": "/assets/cache/ig/DgzyG07g6v6.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DgzyG07g6v6",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DgzyG07g6v6.webp",
+    "embed_url": "https://www.instagram.com/p/DgzyG07g6v6/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DgzyG07g6v6/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
+     "es": "En la reunión de esta semana de 9 de diciembre, Matt da la bienvenida a Ted y Bob. 🍇"
+    },
+    "summary": {
+     "en": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
+     "es": "En la reunión de esta semana de 9 de diciembre, Matt da la bienvenida a Ted y Bob. 🍇"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dgzu3A1IX1k",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dgzu3A1IX1k/",
+   "title": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me…",
+   "summary": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me to help him, I might remain sober myself. The seed that was to flower as AA began to grow toward the light.” AA Co-Founder, Bill W., January 1951, “Dr. Bob: A Tribute”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-11T12:30:17Z",
+   "first_seen": "2026-12-12T00:40:21Z",
+   "image": "/assets/cache/ig/Dgzu3A1IX1k.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dgzu3A1IX1k",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dgzu3A1IX1k.webp",
+    "embed_url": "https://www.instagram.com/p/Dgzu3A1IX1k/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dgzu3A1IX1k/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me…",
+     "es": "“Después de contarle a Dr. Bob mi historia, expliqué lo verdaderamente que le necesitaba. ¿Me permite …"
+    },
+    "summary": {
+     "en": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me to help him, I might remain sober myself. The seed that was to flower as AA began to grow toward the light.” AA Co-Founder, Bill W., January 1951, “Dr. Bob: A Tribute”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+     "es": "“Después de contarle a Dr. Bob mi historia, expliqué lo verdaderamente que le necesitaba. ¿Me permite que lo ayude, podría estar sobrio yo mismo? La semilla que iba a florecer como AA comenzó a crecer hacia la luz.” AA cofundador, Bill W., enero de 1951, “Dr. Bob: un homenaje”, El lenguaje del corazón Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dgzu255oWxF",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dgzu255oWxF/",
+   "title": "Hoy en día puedo darme cuenta, al haber trabajado en el centro de rehabilitación y…",
+   "summary": "Hoy en día puedo darme cuenta, al haber trabajado en el centro de rehabilitación y asistido a los grupos de AA, tanto en Rusia como aquí en Estados Unidos, que las historias son diferentes, pero los principios de la enfermedad son los mismos. Ahora puedo entender por que los principios de AA, que son los Doce Pasos y las Doce Tradiciones, empiezan con la palabra \"nosotros\". LV enero/febrero 2024…",
+   "lang": "es",
+   "date": "2026-12-11T12:30:15Z",
+   "first_seen": "2026-12-12T00:40:21Z",
+   "image": "/assets/cache/ig/Dgzu255oWxF.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dgzu255oWxF",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dgzu255oWxF.webp",
+    "embed_url": "https://www.instagram.com/p/Dgzu255oWxF/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dgzu255oWxF/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Today I can realize, having worked in the rehabilitation center and …",
+     "es": "Hoy en día puedo darme cuenta, al haber trabajado en el centro de rehabilitación y…"
+    },
+    "summary": {
+     "en": "Today I can realize, having worked at the rehabilitation center and attended the AA groups, both in Russia and here in the United States, that the stories are different, but the principles of the disease are the same. Now I can understand why the principles of AA, which are the Twelve Steps and Twelve Traditions, begin with the word \"us\". LV January / February 2024 …",
+     "es": "Hoy en día puedo darme cuenta, al haber trabajado en el centro de rehabilitación y asistido a los grupos de AA, tanto en Rusia como aquí en Estados Unidos, que las historias son diferentes, pero los principios de la enfermedad son los mismos. Ahora puedo entender por que los principios de AA, que son los Doce Pasos y las Doce Tradiciones, empiezan con la palabra \"nosotros\". LV enero/febrero 2024…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DgxKEELIacF",
    "source": "instagram",
@@ -2471,7 +2600,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgPrurlDajk",

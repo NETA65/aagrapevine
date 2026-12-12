@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T00:26:39Z",
+ "updated": "2026-12-12T00:42:55Z",
  "fixture": false,
  "botm": [
   {
@@ -19,7 +19,7 @@
    "ends": "2026-12-14",
    "month_label": "December",
    "blurb": "This collection of Grapevine stories shows the many ways members work the program of AA. Written by men and women, young and old, with different lengths of sobriety, the articles in this book highlight how members practice the Twelve Steps, use our literature and slogans, and get into service, sponsorship and fellowship. The stories demonstrate the various ways members get active in AA to stay…",
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "i18n": {
     "title": {
@@ -56,7 +56,7 @@
    "ends": "2026-12-14",
    "month_label": "Diciembre",
    "blurb": "En este volumen están todos los artículos de Bill Grapevine, incluyendo sus primeros pensamientos sobre las Tradiciones, la crónica de sus batallas contra la depresión crónica, su orgullo espiritual, y los recuerdos de una noche entera de tragos con Ebby, además de una vívida descripción de cómo llegó a organizar los Pasos (había seis en el primer borrador).",
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "i18n": {
     "title": {
@@ -1207,7 +1207,7 @@
    "group": "gratitude",
    "position": 0,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1232,7 +1232,7 @@
    "group": "next-frontier",
    "position": 1,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1257,7 +1257,7 @@
    "group": "our-twelve-steps",
    "position": 2,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1282,7 +1282,7 @@
    "group": "language-of-the-heart",
    "position": 3,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1307,7 +1307,7 @@
    "group": "home-group",
    "position": 4,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1332,7 +1332,7 @@
    "group": "fun-in-sobriety",
    "position": 5,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1357,7 +1357,7 @@
    "group": "aa-grapevine-international-convention-journal",
    "position": 6,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1382,7 +1382,7 @@
    "group": "aa-in-the-military",
    "position": 7,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1407,7 +1407,7 @@
    "group": "beginners-book",
    "position": 8,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1432,7 +1432,7 @@
    "group": "emotional-sobriety",
    "position": 9,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1457,7 +1457,7 @@
    "group": "emotional-sobriety-ii",
    "position": 10,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1482,7 +1482,7 @@
    "group": "forming-true-partnerships",
    "position": 11,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1507,7 +1507,7 @@
    "group": "free-on-the-inside",
    "position": 12,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1532,7 +1532,7 @@
    "group": "happy-joyous-free",
    "position": 13,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1557,7 +1557,7 @@
    "group": "in-our-own-words",
    "position": 14,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1582,7 +1582,7 @@
    "group": "into-action",
    "position": 15,
    "botm": true,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1607,7 +1607,7 @@
    "group": "language-of-the-heart",
    "position": 16,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1632,7 +1632,7 @@
    "group": "language-of-the-heart",
    "position": 17,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1657,7 +1657,7 @@
    "group": "making-amends",
    "position": 18,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1682,7 +1682,7 @@
    "group": "no-matter-what",
    "position": 19,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1707,7 +1707,7 @@
    "group": "one-big-tent",
    "position": 20,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1732,7 +1732,7 @@
    "group": "one-on-one",
    "position": 21,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1757,7 +1757,7 @@
    "group": "our-twelve-traditions",
    "position": 22,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1782,7 +1782,7 @@
    "group": "prayer-and-meditation",
    "position": 23,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1807,7 +1807,7 @@
    "group": "sober-out",
    "position": 24,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1832,7 +1832,7 @@
    "group": "spiritual-awakenings",
    "position": 25,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1857,7 +1857,7 @@
    "group": "spiritual-awakenings-ii",
    "position": 26,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1882,7 +1882,7 @@
    "group": "step-by-step",
    "position": 27,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1907,7 +1907,7 @@
    "group": "thank-you-for-sharing",
    "position": 28,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1932,7 +1932,7 @@
    "group": "best-of-bill",
    "position": 29,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1957,7 +1957,7 @@
    "group": "best-of-bill",
    "position": 30,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -1982,7 +1982,7 @@
    "group": "best-of-the-grapevine",
    "position": 31,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2007,7 +2007,7 @@
    "group": "language-of-the-heart",
    "position": 32,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2032,7 +2032,7 @@
    "group": "voices-of-long-term-sobriety",
    "position": 33,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2057,7 +2057,7 @@
    "group": "heartbeat-of-aa-book-set",
    "position": 34,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2082,7 +2082,7 @@
    "group": "lighter-side-book-set",
    "position": 35,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2107,7 +2107,7 @@
    "group": "for-beginners-book-set",
    "position": 36,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2132,7 +2132,7 @@
    "group": "voices-of-women-in-aa",
    "position": 37,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2157,7 +2157,7 @@
    "group": "young-sober",
    "position": 38,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2182,7 +2182,7 @@
    "group": "grapevine-daily-quote-book",
    "position": 39,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2207,7 +2207,7 @@
    "group": "take-me-to-your-sponsor",
    "position": 40,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2232,7 +2232,7 @@
    "group": "rabbit-walks-into-a-bar",
    "position": 41,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2257,7 +2257,7 @@
    "group": "despertares-espirituales",
    "position": 42,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2282,7 +2282,7 @@
    "group": "mejor-de-la-vina-ii",
    "position": 43,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2307,7 +2307,7 @@
    "group": "our-twelve-steps",
    "position": 44,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2332,7 +2332,7 @@
    "group": "agenda-de-grupo-la-vina",
    "position": 45,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2357,7 +2357,7 @@
    "group": "diario-conmemorativo-de-la-convencion-internacional-de-aa",
    "position": 46,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2382,7 +2382,7 @@
    "group": "prayer-and-meditation",
    "position": 47,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2407,7 +2407,7 @@
    "group": "one-big-tent",
    "position": 48,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2432,7 +2432,7 @@
    "group": "mujeres-en-aa",
    "position": 49,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2457,7 +2457,7 @@
    "group": "grupo-base",
    "position": 50,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2482,7 +2482,7 @@
    "group": "language-of-the-heart",
    "position": 51,
    "botm": true,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2507,7 +2507,7 @@
    "group": "happy-joyous-free",
    "position": 52,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2532,7 +2532,7 @@
    "group": "frente-a-frente",
    "position": 53,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2557,7 +2557,7 @@
    "group": "best-of-bill",
    "position": 54,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2582,7 +2582,7 @@
    "group": "mejor-de-la-vina",
    "position": 55,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2607,7 +2607,7 @@
    "group": "sobriedad-emocional",
    "position": 56,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2632,7 +2632,7 @@
    "group": "dia-a-la-vez",
    "position": 57,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   },
@@ -2657,7 +2657,7 @@
    "group": "grapevine-daily-quote-book",
    "position": 58,
    "botm": false,
-   "read": "2026-12-10",
+   "read": "2026-12-11",
    "price_stale": false,
    "machine": []
   }

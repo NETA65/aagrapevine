@@ -1,7 +1,7 @@
 {
  "source": "shop",
- "updated": "2026-12-11T00:26:39Z",
- "attempted": "2026-12-11T00:26:39Z",
+ "updated": "2026-12-12T00:42:55Z",
+ "attempted": "2026-12-12T00:42:55Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -54,7 +54,7 @@
     "store_position": 0,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2026-03/Gratitude-Book-icon.png?itok=Sg20F_sc",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/5265b483fc536ca7.art2.webp",
     "art_sig": "e5cec4e4ccc1e3cac0e4c9bee4c8bee6c7bee7c8bfeac8beefcebef0ccbbf0cab8f0c8b7f0c7b6f1c6b6f2c7b6eec2aae5af96ebb8a0f3c9b3f8cebaf7cab5f6c8b2e4b296efbfa4cc895fcb845bf6c9aaf6c8aad1977acb8f5fd09270dca086ebc8a3e4c8a0ebcc9fe8cba4edcfa7b58b60bf8661edc09ec75c5dd2756fd8a581b2725dc0866ddab98cdcb787c29667be5d4dae4848c58464ac6f4caf6449ad6f4fa47145b1694d844c3293503d73492b6d4d277752376b4421773e26bb574f"
    }
@@ -86,7 +86,7 @@
     "store_position": 1,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2025-03/Next-Frontier-Icon-GV-Store.jpg?itok=XVBnT1Wh",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the picture is not a cover's shape (wider than a book)"
    }
   },
@@ -117,7 +117,7 @@
     "store_position": 2,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2024-03/Our-12-Steps-Book.png?itok=X4enwwQ1",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/03a674875d6dc025.art2.webp",
     "art_sig": "d6ceaee2d3abe5dfc3eee2c5f4e1c6c6bcaee5d9c6ece2cecacbacc5b172abccbce2cfb1daab955e585cd4c7b8eddfc68ab3a97c9593c6b29ad0b993798c8c9d7862d8c08dead3aa63adaf4aabb34badb2c29e82d39276edb793e3c09be7d7ba68a4ab7f9276536d64bcaf95d88355eab086e6bc9eeb9e8588a7aa859696d7906e8f9485c59266da8762d8bf8fc0cfc2aab9b928849aa5b0a6d0b49ad9915ebf9877be73575a6368acb4b8a8bac0cec7b8d2bd99bdbfb0b0beb8a0b7a997c4c7"
    }
@@ -150,7 +150,7 @@
     "store_position": 3,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2025-07/icon-ENGLOH_IC25.png?itok=-85JrL1-",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the bottom corners are not one colour (no title band)"
    }
   },
@@ -181,7 +181,7 @@
     "store_position": 4,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-03/Icon-Cover_HG-NB.png?itok=6Yx73-Kj",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/1d7967e2dddfba90.art2-90-390.webp",
     "art_sig": "a3998fbca98acad1c8a3acac95999895a5aeb1bab9ccc4b9b2b8b0becac4b9aea2866f5fa39386c0aea6bba8a4b6a497e3e5e1c2a09ab5aa9ad0d6cec5b6acceb1a9c98062acbaabe6ebead4d5d3c9d1caccd2caccc1b8cacbc5c5b9b4808684c7bbb1cdcecccbccc3bbc4c0b59787c7cac1b8d0cabdd1cadacfc6e3e7e6d1d4cfc3ad8ab59a71bfbbafccd1c8b0b09aeef1f0e4dad8cac0c2bab1a8aa7d74c1bab2b8baaac4ccbfeef1f0e5ebe9c1b9bbac7e82b49399c4c4bfccdad4ccdad5",
     "art_note": "book_art"
@@ -214,7 +214,7 @@
     "store_position": 6,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Fun-Sobriety-Icon.png?itok=Y1LhlvD6",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/02920ce84f77c7fa.art2.webp",
     "art_sig": "858276a15c7a7f457555477dd4ae52a26d8995679dd2ab9f8f525284416c934c79a3756d7e6064a48b50b17664a85960913b557c3f57ab7867d08566765678b3765ad295389f4a409f487a8e6c7b9c7c59d6a438c889abd2a670d5994fd9763dac3747c96d6db57468a94f77d97345b05943a05e3fd79838c77575b86e6093476790436ed27f60874e5a8e5a73d29578c9aa899b4d559a42588a5756c18c617856837a5978bc8d97a59d45ae5c5db26656a49b43827047878062857e66827048"
    }
@@ -247,7 +247,7 @@
     "store_position": 5,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2025-08/Store-icon-journal_0.png?itok=bMi_Uu-n",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the picture is not a cover's shape (wider than a book)"
    }
   },
@@ -278,7 +278,7 @@
     "store_position": 7,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000656_aa-in-the-military.jpeg?itok=aCEaxGk6",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/e197c64a67f57069.art2.webp",
     "art_sig": "c8b9aab0a08edbcfc2c7c1b5e7e3d99c9991373c3e9d846cbbac9aa08c79d1b8ade3ded1e1d9c9e0d9cddfddd6ece4d9c5b2a0c1a18ec6a18fcbc0af7b705ed7d1c7dbd4c9b9afa1cfbaa8a67665957f6bbcae9a6a5c499a8979b9ac9a9b8e7ecdaea3705343ae9e8b94826b61503fa79a8cb2a490cac2b78c5448a89681987262835a48483326b09c91a99986cfb5a86d5a4785745e877363907e6b988874c8b6aac0b0a1a378657769557264509a8e7b8e7e67a49682baa496a7867b66503d"
    }
@@ -310,7 +310,7 @@
     "store_position": 8,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Icon-Begginers-GV.png?itok=CKwEHpB1",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/2ea55dbee01e9b1a.art2.webp",
     "art_sig": "657d9f627b9c5f78995b7596577293546e904f6a8c496688788aa37588a067778d6f829b6a7f98647a956076915b708d67737e7884914b525a4d555e6e7c8a3339407282934f5b6b2424253f424525262815161736393c222425484c50101113050505685e538577680101010101017e7e777c7b740101010505058d85757c7364010101030303b4aa91b4a58a050504050505cca36e806645010101010101c9a36bba9f6d0201011c160eaf843db4873d040404241c10ad8439a27b33130e09"
    }
@@ -343,7 +343,7 @@
     "store_position": 9,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Emotional-Icon.png?itok=VXHG7Pic",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/79f14fa3a6385500.art2.webp",
     "art_sig": "e0b5c0ecd3daf5e5e5fef5f0fffaf4fef6eefef5ebfef3e739242c6e5356a08a8cd2bbbcf0dad8f0dcdcf2dad7f7ded32417222717212d19224b323c492b316f4f5297777bba939e2217222618207e5f25dab463e4cfc354343029182222161f2419252617207e5b36d4a747ebba44e6c4373e282320151e261a2b281a292b192345282a937671a07b68341f231f151f60557a4538543120303a25364126342d1b28251823201621b6b0d7a49bcb7e6cac6f568a5e49704835502c1d2d221725"
    }
@@ -376,7 +376,7 @@
     "store_position": 10,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Emotional-II-Icon.png?itok=zo-KvRfQ",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/88ef523857419910.art2.webp",
     "art_sig": "e8e3e5f8f3f5faf7f8f8f5f6f4f1f3f2eff2dfdadec9c3c8e1dbdef6f0f2f9f6f7f8f5f6edeaede3e0e4ded9ddb7b1b8eae4e5f2eeefeceaeac7c5c4b0aeaee7e4e8d2d1d68e94a3a7a3a2bebabafaf6f5bab8b87b7b7cd5d6dbbec0c6616e7f6d6a699f9895ddd5d1a9a3a2b0aba9ddd7d7bfbcbf565a60726c6ba89f9cc6bab5b6aca79e95919e9592787271414246434043776e6e928685847c7c706d70716c71595a603a3c423433365b515462585a5851554a484e47454b3c3b402f3032"
    }
@@ -408,7 +408,7 @@
     "store_position": 11,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000314_forming-true-partnerships.jpeg?itok=CYbHPLhY",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/ce7abd9dc6eba504.art2.webp",
     "art_sig": "64554a2b2a2b3431347e6348685a4935333726242057463864595442434a4e4640967c608a755c403e4836322b59493a695b5649474e4f433a825e419374554b46493532315c4a3bcea77d6d5c4f866d4fd8ae7bdfad75685b4d3a3a43aa916b7e624b5d4e3ead8d67c09464c49d6f8b6a4c433f3c715c458764465a4734896445b28054986c498a694b493d30574431a36f4b9475548260439e744fbd8d5f966746957452c0a37c8f6647d5aa73cca06dca9e6ad9b07dc28d5cc0986bbd9465"
    }
@@ -440,7 +440,7 @@
     "store_position": 12,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Free-On-The-Inside-Icon.png?itok=wDXBYAqZ",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/2dfd21f57e0fdd8a.art2.webp",
     "art_sig": "edd771fdc418ffc20ffcc51bedd876ebda82ebda82ebda82f4ce47ffc20fffc20fffc20ff3d04eebda82ebda82ebda82f2d156ffc20fffc20fe9b414ae9c52ebda82ebda82ebda82ebda81f4cf4afac82ceecb4c554f35ead982ebda82ebda82e9d881ebda82ebda82ebda82c7b970d2c377ebda82ebda82656043968e5dc6b975dfd07fe7d781ebda82ebda82ebda8200000108080711110e2c2a205c583e8f885bb7ac6dc3b774201b142923180202020000000202020101010c0b0a1d1b17"
    }
@@ -473,7 +473,7 @@
     "store_position": 13,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000688_happy-joyous-free-the-lighter-side-of-sobriety-softcover.jpeg?itok=ToWw4s42",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/1dfca67f82361d97.art2.webp",
     "art_sig": "9ab0da9aafdba9bfeab4cbf5bdd6fbc1dcfcc5dcfcc9defba3b6df777984a9a9bdb7bbcec6defbcbe4fccddff3c0ceddadbbdfb0c0e6bfd0f3c7d0e7cdccd4daebf7dce8f3969a9eacb1cabcc1ddc6bbc3d1e5fbdee4edecf4faecf4fae4ecf4bccbedbec5e5b9abb6d7e5f6e3e2e9f1f8fceff7fbeef4fabfc7d7c1d1f4a58775d7dfefe7eaf1d9b072bbc3c5e4e8ecc5b7a3c3d4f6bcb7c4d2d0dfe5e8ece8f0f89da5a9515858bfbac5c2cceacadcfad0e1f7ddeefbe9f3faebf3faebf3fa"
    }
@@ -506,7 +506,7 @@
     "store_position": 14,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000299_in-our-own-words-stories-of-young-aas-in-recovery-softcover.jpeg?itok=G6dUneF2",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/106e3e3140ac90a1.art2.webp",
     "art_sig": "fffcfbfffcfbfffcfbfffdfbfffdfbfffcfafffcfafffcfbfaf6f3faf6f3faf6f3faf6f4f9f6f4faf6f4faf6f4f9f6f4f1ebeaefded4efd9cef0ebeaf0ebeaf0eae9e8d0c7e9d4cce2d1c9e8cbb9e7c3b2dab4a2dab6a4e3d4cddbb6a5e4bca9bda394c7a18bd09f85c08a6fcb9578c29683cf9f8de2b29cbd957db08870cfa58cab7b61c09377b17e65bd8f79b38e78b98d75b18b77cda38c926549ba9b83a77e68af76589e70529376679f816ca37f699d735aad8d769e7a62a87e628a644b"
    }
@@ -539,7 +539,7 @@
     "store_position": 15,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000307_into-action-stories-from-aa-grapevine-softcover.jpeg?itok=4wuEjOkX",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/b4c060bc4993f615.art2.webp",
     "art_sig": "352f39555a742933638666714f55712c477a5d414f765e6d3f4e66485b75384f695d637c45556c3e5671525a714a4f621b354d2f5a832545651f374f325a8231577f24374b284b6d2e59832e5780274f753059833159822850762d567e2e578166627d466086345c8670667d475e80325c86345c876e647b6b7190466a94345c864d608344699539608c3a5f89696b87325983395e88365c86335a83345a84335a84325a832a547d31578032588132588232598230577f345a82325880315780"
    }
@@ -572,7 +572,7 @@
     "store_position": 16,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/LOH-largeprint.jpg?itok=Cj25Waz1",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/d875aead208eabe3.art2.webp",
     "art_sig": "dccbbddac9bbcdb8a9c0aa998c766586705f7f6e61554b42776a5fd6c8bcd6c5b6bca6958c76657b6655705f5350463c7c6c5fac9f93ab958477695e66584c4b3e35413930362f285244387763549e8979b0a0949d8d816a5c5041382f2d2822342d253931283f352c403830413a3339322b26221c25211c25211c27231e3d342c27231d27231d25211c24201b24201b26221d25211c27231d24201b29251f26211c24201b24201b2e282228241f26221d25211c24201b25221c24201b24201b"
    }
@@ -605,7 +605,7 @@
     "store_position": 17,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/LOH-sofandhardCover-Icon.png?itok=GuDNQNGs",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/b782d204f5c5cde2.art2.webp",
     "art_sig": "aea89e9d988db6afa3d3ccbfc7bdaeb7aa9b93847583736599948b5a544b897e72d9d1c6c1b6a9a79a8d9a8d7f64584d78736b837a706d6256aaa0949787784b473f4c463f4a423b2e2a253b332c5c4f427363559c8f81b1aa9fb8b1a588807623211d27231d373028322c24473e3547413a45423b2e2a261c1b1811110e141310161511211f1914130f1313101514111c1a1714141014130f1c1a1629251e12120d12110e14141016151312110f13110d13120d12120d11120c11110d151510"
    }
@@ -637,7 +637,7 @@
     "store_position": 18,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000316_making-amends.jpeg?itok=1PjnH6hm",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/8d700f63ad3ebc40.art2.webp",
     "art_sig": "405f2f4d6a338d8d875c5f667c8089808175415e2f3b522b344b294363319a9594928c8ab1aaa97870673e582d4463303851293a522ba2a59eacada9bebab682887a4260314b6b344361303e592d6076536d855d7c916f5b78483d552c476632334b28394d2a3e582e3b562c4766344864324764314e703332482739502a324334404e6237464b4259384b6f354565324366323f582d656d5bada2969f9a985666463d592d3f5b2f354e28425d2e9ea473c0a77dddc49482895c425f2e4a6632"
    }
@@ -669,7 +669,7 @@
     "store_position": 19,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000311_no-matter-what-dealing-with-adversity-in-sobriety.jpeg?itok=krevACJO",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/470d596475d27504.art2.webp",
     "art_sig": "f2f4f6f7f8f9f1f4f5819c9d3047461d1e1927261c5e5234fdfcfbfbfbfbfdfcfcced4d395aaaa6a7c775b54369f885cf8f9f8f2f2f1f7f8f8c0c6c2f1f2eee0dac7775830ab7a32ffffff8c8d8cfdfdfbc0c0aef1ebd9e6d7b076582cac8130f2f5f7c9cdcef9fbfbb1c7cc5a7263877a3d5845238e6e2ed8e3eadae5e9f1f5f7b2cbd536646f27312c26251d42382181acbb93b6c4c0d3dc77a1b127464d22282620211c1e1e192b515e3664735685963963712536392225221f201b1c1d18"
    }
@@ -701,7 +701,7 @@
     "store_position": 20,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000682_one-big-tent.jpeg?itok=IdWRLkVB",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/fb0eef7966f860a9.art2.webp",
     "art_sig": "beafa89895a17e81977f81977e81977e81977f81987f8298c9b8a7d7c3a6c7b8a28c8b9a7d7f957d80967f81987f8197baaca8dec9a7f0daa7cabca37d7f947d80957d7f95a9a29cd1bca4ebd5a5dac6a5d0c0a381839784889b878897dacaa9d3bea6d6b297d9c4a4f3dca9c1b7a78c90a0b0a6a1f2ddb0b8a38da28c7abfa88bc7b08eb19d8a7f757a90807bae957dd4c6abb5a48ec3ad91ccb693a38e79ab9582a68f849f867bf2e1b9f6eacbeddec0f1ddb3dcc6a2beaca7b9a9a2e3cfab"
    }
@@ -733,7 +733,7 @@
     "store_position": 21,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-04/Icon-One_Book.png?itok=blFcBRRD",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/7348759322341c38.art2.webp",
     "art_sig": "836c5ad9cfb4f0ece0fdfdfafffffffdfdf9ebd0b7b87d5e836351eae4d2faf8f2f8f5f2fefefefaf9f7f0ddc8b47f59654a40dad2b9ded5c99f776adcd3ccb8a392e5d4bd9d714c655743907c6a765c4d5029228d75626a4d3acfbf9f7c593f64694f4d39335d453d35201d816d55523e2f8d785d6954421b15152f25254b3e3a33282565564b483b305f4e42483e384157515f6c5f878b7f94938dbcbab47f807d878a7b66726261877ba3b791dadeb0eeeedefffffff9f9f3dcdfb798b08e"
    }
@@ -765,7 +765,7 @@
     "store_position": 22,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000315_our-twelve-traditions.jpeg?itok=JPABCQLr",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/d457f62936a363dd.art2.webp",
     "art_sig": "ceb59cd9bca1ddd2c4e3d9c7dabea0bb7746a2643f857b6eddc5afaf7044674c35ad6e3ba56435ac663a996d54928b7be5e3deb6b3a5d8d4cabbaf96cdb393cead90d0c2ae999284dfddd7b4a898d6d2c9c0b29ecfb89e71624da19279605446cecac2ad886ec9b5a0977156a987739e8776c59f7865594da8a6a2867467d6c1abad8f779c8a864641477262553b322b775a437e6552d7bca2e4dacf936e5c79685d52453c423931483229744e39836858b2b8c05e4f474f3e33352e27372f27"
    }
@@ -797,7 +797,7 @@
     "store_position": 23,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Prayer-meditation-Icon.png?itok=aZyvqQ4I",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/e4ec65eea98dd8ab.art2.webp",
     "art_sig": "ebd4c8ebd4c8ebcdbfec9a7aed9473ebc6b5ebd4c8ebd4c8ebd4c8ebd4c8ee784df05722ef5823d37654b9b5b1c0bab5dea5c8dfaac5e87361e17769c293a1ac999e959385899695dc9fc7dc9fc8dc9ec3dc9587db8c45db8726db8726d17f2adb9583db947bd17e39b1552cb85e2bb2572c8f2f30832132e6c5a3e6b9899e49458321328423349f525cc18c8eceaba898c2bba3c7becbd3c8d0bdb7d3ccc3c0d1c6a2c6bd98c2bb3893a8499dac7bb5b695c1bb8fbeba6badb34a9ead3693a7"
    }
@@ -829,7 +829,7 @@
     "store_position": 24,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000313_sober-out.jpeg?itok=OE6D24ad",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/81e1da792b239871.art2.webp",
     "art_sig": "ba988dddbeb8e6c6bcd9ac97c09281a2877c999695ccbfb6dcd7ced6c7bfdcb4a8d3b1a9d2c1bac7ac9a4d463ec7c1b5ebe6e0e3d0cbe1b9afece0dcfbfbf8a7a199816950aaa3a2efece69a99916f605cbfbab9fefefcbeb9a97c75566a7077eeebe595968c3c3835a9a8a2f8f7f4aca897726e51707c82ebede5a0a397403c3cb9ab8fc8ad89be9f81958462939796fdfcf7eeebc8514d47d9c7a6cab0829d865ba68a648f8d7df3e8e0d1cf99534f3e908261a18866787a49b0957187866c"
    }
@@ -862,7 +862,7 @@
     "store_position": 25,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Spiritual-Awake-Icon.png?itok=k4h9H_30",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/286dbb6aa4a8add1.art2.webp",
     "art_sig": "3b3b393d3c393f3d3943413c45423c4a463f48443e47423d41413e44433f4b4a45514f495350475a54465952446157454f544f535752595a53605e535c594f66604f73634e82705271544964726f7388877c8d8b787d777d796aa78868ab906e412a2352535094acae99a8a7989f9b9e968ad3ac8ac9ac8d35252140302c91847bb09c8eb49684b08d79c39677b38b7046322b443029573c32664538624337754b39764a365f433455392e48342b5c3a2f4433294d342a5e3a2e5b382e423028"
    }
@@ -895,7 +895,7 @@
     "store_position": 26,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Spiritual-Awake-II-Icon.png?itok=LHje6cM4",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/f4c8fbe0465863f6.art2.webp",
     "art_sig": "32455e4656708d7485d8d1d1b0a3aa80809e5d7faa4973a1363e4869737fa69398c6bdc0b3abb5b1b2be8498af6380a2363b3f6b7782a4a8adbab1afa7a0a4a4b0ba95a6b18697a4434747818e93818d9481868c98a0a3b6bfbcbfc4bdafb3ab1d2223484b4a6c6865a49e97beb9afc5c1b1c6c2b09c9a8e252b2d717a7f817b7fa2a0a09c9ea28e91967c868a6d767b12131430363f554b53aba19b7c7477595b694353623b4a560c0a0916100e241819482c2e392c2e2f38412a333b252d33"
    }
@@ -927,7 +927,7 @@
     "store_position": 27,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000305_step-by-step.jpeg?itok=2IT-2eKu",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/6d56248215637561.art2.webp",
     "art_sig": "2f352d43553b526f466686546280506a88555069445c74472c2e2a4b58416d795d5f6750808b66898f7977895d6a815161625733342e626153928d7e99957d8b90748e9c7492a37086877c30322d30312c31322d73746a6468586b7b52687e51494b414e52459d998bb6afa1c1bda88b9571606d4b4a573f31352d909282cdcbc0c1bfb8a2a097565a4b565e475b6649373d32393d33383a335a5b557a7c6f6b7557535a448c96695c714ba7ae95e7e6dde3e1d8c0beacaeaf9a858a6c64704e"
    }
@@ -960,7 +960,7 @@
     "store_position": 28,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000295_thank-you-for-sharing-softcover.jpeg?itok=lL5VwY8z",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/801765121011b27b.art2-215-470.webp",
     "art_sig": "789d997a9f9c7a9f9c6e918e698a87739895789d9a7a9f9c7499957a9f9c7195926a8d8a6487836a8d8a7195927a9f9c5f817d4a65635978756689856386826688856c908d759a975a79764d69664b656353706d698c896386836a8c8a719591587874445b594055543c515061837e5f827f61827e6688854864614e6865445a58334444587774698c886e918e7599963c52504d6766475f5d3b4f4d688a867a9f9c7a9f9c789d996786845f7c7a5e7d7a7598957a9f9c7a9f9c7a9f9c7a9f9c",
     "art_note": "book_art"
@@ -994,7 +994,7 @@
     "store_position": 29,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Best-Bill-Book-Icon.png?itok=S2Sd7Nzb",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/fd9a037f0a2ea781.art2.webp",
     "art_sig": "2423241a19191a19191818182b2b2b1b1a1a1c1a1b1c1b1c2f2e2e1818181818181818181919191918181a1919201f1f5b5b5b2727272525252d2d2d4d4d4d5f5f5f585757484848e7e6e4cbc9c8d2d0cfceccccd5d4d3d4d2d2d1d0cfd0cfcfccc9c8efedece8e7e5dad9d7e6e4e2f7f5f3e7e6e49d9d9dcbc9c8c7c6c6dcdbdae6e5e3e0dedce5e3e1adadac8b8b8bf2f0eec5c4c4a9a9a9b9b9b8e1dfdebbbbbbc0bfbee0dfddf4f2f0e6e5e3c3c3c3b0b0b0a9a9a8d6d5d4efedebebeae8"
    }
@@ -1026,7 +1026,7 @@
     "store_position": 30,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Best-Bill-Book-Icon.png?itok=S2Sd7Nzb",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/fd9a037f0a2ea781.art2.webp",
     "art_sig": "2423241a19191a19191818182b2b2b1b1a1a1c1a1b1c1b1c2f2e2e1818181818181818181919191918181a1919201f1f5b5b5b2727272525252d2d2d4d4d4d5f5f5f585757484848e7e6e4cbc9c8d2d0cfceccccd5d4d3d4d2d2d1d0cfd0cfcfccc9c8efedece8e7e5dad9d7e6e4e2f7f5f3e7e6e49d9d9dcbc9c8c7c6c6dcdbdae6e5e3e0dedce5e3e1adadac8b8b8bf2f0eec5c4c4a9a9a9b9b9b8e1dfdebbbbbbc0bfbee0dfddf4f2f0e6e5e3c3c3c3b0b0b0a9a9a8d6d5d4efedebebeae8"
    }
@@ -1058,7 +1058,7 @@
     "store_position": 31,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Best-GV-Book-Icon.png?itok=nKZcA-1G",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the title band is too short (2% of the cover)"
    }
   },
@@ -1090,7 +1090,7 @@
     "store_position": 32,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-12/Icon-LOH-GV.png?itok=wp7rKeHF",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/82a5b39b38e46400.art2.webp",
     "art_sig": "b2aba59b948eb9b0a9d9d0cacfc3bac0b0a59e8d7f8f7c6f9e9792635952918379dcd5cec5b8aeac9d93a6968a66584e7c746f897d7576675cafa39aa39084544c464f4740534841322b254639306756497c695ba49388b5aba3c1b6b090857d25201c2e26203f342c392f274d41384d433c473f3a332c271e191514100c16120e1a151128211c17120f15110e15110e1d191518141016130f201b1630282214100d14100e16121115110e14100c14100d15110d15110f130f0e15100f171211"
    }
@@ -1122,7 +1122,7 @@
     "store_position": 33,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000707_voices-of-long-term-sobriety.jpeg?itok=kQB5CN6S",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/09c86eaa44c7fafb.art2.webp",
     "art_sig": "d7d8ead9d9ead7d7e7d6d6e9d1d2e7cfd0e6d2d2e7d4d5e9d5d8eaccccdea49088aca0a0d1d3e7d1d2e6d1d2e6a6a4add6daecbab1b4a2876faf98878e7e70918371a091839c999db0a4aa7c604e9e75599b7b628f6f5282643a81663e73624a866d617f634f7c5b437f68538c70486c553071582f7f6336624c38674a3573523a88755b67532f634e2b70562e6d542c3d3223a9855db78e62af8455be9a6b654f2b59452574592f644f35b79066ab7f4fc29e6fbe95655c4728654d29674f29"
    }
@@ -1154,7 +1154,7 @@
     "store_position": 34,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2024-05/The%20Heartbeat%20of%20AA%20Book%20Set.png?itok=rRFEcviF",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the picture is not a cover's shape (wider than a book)"
    }
   },
@@ -1185,7 +1185,7 @@
     "store_position": 35,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2024-05/The%20Lighter%20Side%20Book%20Set.png?itok=FZDA_fLp",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the picture is not a cover's shape (wider than a book)"
    }
   },
@@ -1216,7 +1216,7 @@
     "store_position": 36,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2024-05/For%20Beginners%20Book%20Set.png?itok=92xcVkvr",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the picture is not a cover's shape (wider than a book)"
    }
   },
@@ -1248,7 +1248,7 @@
     "store_position": 37,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Voices-Women-Icon.png?itok=ORqrebMu",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/0a67edd779071881.art2.webp",
     "art_sig": "f5f6f1f6f7f2f5f5f0e0d8d2ccaba6d9c8c5f3ece7f6f7f2f5f5f0f6f8f2f3eee8b59a989e8986ac8583d29797f7f7f2f5f6f0f5f6f1e9d7cfc79b94aa8f8ea8908fb88a89ede7e2f5f6f1f5f6f1e3c9beddafa5d1a897ac9a96b89f9ce0d4d1f6f7f1f5f6f1ead8d1dcb6addebba2d2c0a6edebe5f6f8f2f7f9f3f5f6f1f6f6f1f5f7f1deb5a5f0eab2f7f8edf7f8f3f6f7f1f5f6f0f7f8f2f4f4eed7bda8afa28eedebddf6f7f1f5f6f1f6f7f2f5f7f1c9bdb69c8e88a49b96aea8a3f6f7f2"
    }
@@ -1280,7 +1280,7 @@
     "store_position": 38,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-03/Icon_cover_YS.png?itok=rH2-mvo1",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/4005e964c9338b3d.art2-0-350.webp",
     "art_sig": "dbb799d5a68bf4ccb3fefcf8fefcf7e6c2a4e0b682e0b475cba082d8ad92ebc6adf3dfcdf9ecdde5be9de3ba82e5ba7cd9bf9fddaf90f4e8daf8f0e6e6ccb7e7c4b5e0c59fe7c087c4b8a7ceb098e6c8b3f9f3ebe9dcd1e9c6bdc0a985b6a07c75695c9c9388e2b392e0cebcddc8b5e6beb4d8c5a6c2ab85a59e8aa19782d8ab92e7cbbbdabe9cdeb4a8c5aa83d9c2a16e625357462ebf9e89dfbab0d1a26ddbab9a977f66d6b68d0a0201190e017f624cd9b0abcc977ad19d957a6561846d59",
     "art_note": "book_art"
@@ -1313,7 +1313,7 @@
     "store_position": 39,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000831_the-grapevine-daily-quote-book-new-cover.jpeg?itok=H6niYBSd",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/46e99a193a57c2e1.art2-262-587.webp",
     "art_sig": "a1b8bdb8d1bed9d4b5b98e38bc984dd5bf8fb5af8aad915f8cc7cad8d7b9bc8c35b4762ec69f55c6833be1c2a3b7c2a7d5dac1d5a756c67638c18150cdb27bce9848e0956be5c7b4dcb163dd8b5dd58e5fbed0d1c8d4bcd3ba78d49a52d08e66e79874de9772b4c7c287bed2acbf9bbacbaadbc786d09452e9a58ebed5d287c3ce83c1d9b4b692a2ac83b2d0ccd8c384bdd6d38ccdd59ad0e48fc0d1cec6b0ae9f70a19e85acd2dc89c9d396bcc99eb3bc7bb1ca82b3c8c7c6b1b9945fa6a088",
     "art_note": "book_art"
@@ -1346,7 +1346,7 @@
     "store_position": 40,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2023-01/Take-Me-Ro-Your-Icon.png?itok=zsFyyO6Y",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the picture is not a cover's shape (wider than a book)"
    }
   },
@@ -1378,7 +1378,7 @@
     "store_position": 41,
     "listing_url": "https://www.aagrapevine.org/store/books",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_card/public/product-images/2022-11/0000444_a-rabbit-walks-into-a-bar-softcover.jpeg?itok=Pkeki1Xt",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the picture is not a cover's shape (wider than a book)"
    }
   },
@@ -1409,7 +1409,7 @@
     "store_position": 0,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2026-08/Despertares-espirituales-icon.png?itok=AZCUqreo",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/bdf7edc8971dc9f5.art2.webp",
     "art_sig": "070b4e0c0a520b0a510a0a500a0a510e0a53110a57120a584f427dbaa4bb5c51881914621a1564102d6f16286e1c18689f7fa6eecfd0a988a44b1d6f57207453257552257a4c21786d2775b96c92ad4d80a03872ad3f779d3e7897397b90327d982c75c74873df5c6dbb2e4ade4d68992d50983052db537bc34276e86071f0826df39570eb6e5bb313338a1b34da6068d04473e8676bf5a070fbc57ffab370db413a9f2c38ea5861e03e66ed6a63f69b63fcc56ffdd980d85137a22730ed664f"
    }
@@ -1441,7 +1441,7 @@
     "store_position": 1,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2025-07/Icon-lo-mejor-lv-II.png?itok=iykZe_cq",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/180591f1da7a61f7.art2.webp",
     "art_sig": "399bd63497d23394d03490cd358cca358ac93588c73685c63faee23e9ac737a6dd34a3db34a0d9359fd8349cd6369bd560b1cc76837359b5d753bbe864c0ec54bcea60c0ec62beeb9dc9d897a69096cfe394d8f691d6f58bd4f48fd3f392d2f2c9d1d2c8d0d1bdc7c9aab6bbb6c1c5c4ced1c3ccd0c2cbcfdaccc0ada39aa0999298938dc7beb4e2d4c7e1d4c8decfc4ded1c4cbbfb4cfc4ba908a84908b859d968fb6aca4cdbfb3d9cabbdbcbbcdbcabcdacbbfbfb2a7aea49db8aea6cdbdb0"
    }
@@ -1473,7 +1473,7 @@
     "store_position": 2,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2026-04/Icon-Nuestros-12-pasos.png?itok=Eu8O175H",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/26525b22f4dbc432.art2.webp",
     "art_sig": "d5ceafe2cc98dfdcc1ebdfc0f6dec0b7ac9fd3c5b7eee0ccc5c9aab4ad7ba7ccbce1ceafdea79274605fb9b1a9eedec280b0a9809a97c5b29acdb6926d8688a9826bd5b788eace9a5eabae3da4ad3dabb0c09f84d79274edb594e4c09be8d3b361a2a985957658695bb3aa91d5885be8a67de5c5a5ec937a87a5a8819495d69273909286c69161d68568d9b47fc4cfc0a8b8ba27849aa2b1a8d1b69dd9925fc79674ba7b5f535054abb4b9a9bbc1cdc7b8d3be9abebdabb0beb8a2b6a795c3c6"
    }
@@ -1505,7 +1505,7 @@
     "store_position": 3,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2025-09/Icon-Agenda-Grupo-LV.png?itok=VZj-PWgM",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the bottom corners are not one colour (no title band)"
    }
   },
@@ -1536,7 +1536,7 @@
     "store_position": 4,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2025-08/Store-icon-journal_0.png?itok=bMi_Uu-n",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art_note": "the picture is not a cover's shape (wider than a book)"
    }
   },
@@ -1567,7 +1567,7 @@
     "store_position": 5,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2023-08/Icon-oracion-y-meditacion.png?itok=aPcZO4Ky",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/2e6999d553a7110e.art2.webp",
     "art_sig": "ebd4c8ebd4c8ebcbbbed9371ee8c68ecc1aeebd4c8ebd4c8ebd4c8ebd4c8ee7448f05722ee5824cf7453b4b2afbab7b2dda2c8dfa7c5e87668e17a70c394a6b0989b9893808b9592dc9fc8dc9fc8dc9ec1dc9582db8b40db8726da8626d07b29dc9480db9377d07c36ae532cb55b2bb0552c8e2d30832132e5c7a6e7ba8b9f4b47832132842434a0535dc28e90cfaeaa97c1baa1c5bccad3c8d1bfb9d3ccc4c0d0c6a1c6bc96c1ba3693a7499dab7bb4b594c0b98fbdb86badb2499dab3592a7"
    }
@@ -1599,7 +1599,7 @@
     "store_position": 6,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2023-01/Bajo-Techo-Icon.png?itok=7oJJVdUh",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/ca369fe98d652bb7.art2.webp",
     "art_sig": "ceb9a7b8aaa58f8d9a7e81977d80967d7f947d80967e8096bdafa8dcc7a6edd6a6baafa17d7e947c7f947d80967d7f95c9b6a8e4cea6ecd5a8ddcaa57c7e937c7f947d7e948e8c97d0baa3e6d0a6d1bda5e4cfa799959b888b9d848699cdbea5d1bba1cca58bdbc5a1efd9a7dac8a89496a3918f9be1cca8b39d889c8777b09a81b9a387ab94808b7a75847573a08774e4d6bab8a792c6b296ddc7a0b29d849b8676aa958b9e867bf3e0b9f9ebccedddc0f4e1b7e0cca5c6b3a6bbaaa5d6c4aa"
    }
@@ -1631,7 +1631,7 @@
     "store_position": 7,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2022-11/Icon-Mujeres-AA--T.jpg?itok=gS0UPGkC",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/ac405fbd10d113a1.art2.webp",
     "art_sig": "b7bcdab3b5d5b7bcdab7bcdab7bcdab7bcdab7bcdab7bcda9489b47e6a9db3afcca3a7c29ea1bcbfa9b6d26a45c0a0a8a5a3c89e6877b998a7575460b1715fc3a7ace48c5bc19ea6cfa4a2a24c3e9e8b95654946bf7b668a7b8fe1af8fc5b0b0da98825c4e4f865955967480c497977e6b89a35d4ce9d9d759393ea67062a96f71bb9496f7ccabb097a79b5954c4a4aa9a6c85aa656f895070aa7680f0ae7bf5ceb4dec2bc8065948d5b76c188a4915a76f1aeb8f5ae9ff4b1b8f1d0c8c68983"
    }
@@ -1663,7 +1663,7 @@
     "store_position": 8,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2024-05/Grupo-Base-Icon.png?itok=wkHycRke",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/5a58bbd1e5e02f4a.art2.webp",
     "art_sig": "75badc5ba3c7407c93375666446e7a6ebce375c3ea78c7ed88d5f483d1f35181894d4e5b5f818a7ed1f380d3f481d3f48cd8f688d7f554858467657370939986d7f585d7f686d7f48ed8f48dd8f453827d6b6a76789c9b8bd8f489d8f48bd8f48cd8f38bd8f34f7b716c636b779c9b8ad8f48cd8f48cd8f461a49760a5946183728d847d6e978561a68e61a89260a58f759f939ea69caaa49da8a098808e7c538f6c56946f56936d99958f9c958d9f978b9f968b9390856b83725f846d628c74"
    }
@@ -1695,7 +1695,7 @@
     "store_position": 9,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2022-11/Icon-lenguaje-del-corazon.png?itok=CGOVL71v",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/85d6f111a48f6e68.art2.webp",
     "art_sig": "c6bfb9978f89c5bcb6d8cfc8cabfb5bfb0a49c897c8a786bb4aca7584d459d9188dad2cbc7bbb2ac9e9498897e6f5f5590878283776e7a6d63b3a79d99887c524b45534b45483e3839312c483b326a5a4d7c6b5da8988db9b0a9beb4af897e772a232130282240352d39302855493f49413c4d46422a2521201c1a1412101513111b1815241f1b161411141210141211211d1b161412171512241e1a2a241e13111013110f14121017151413110f13110f141210131110120f1012100f141310"
    }
@@ -1727,7 +1727,7 @@
     "store_position": 10,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2022-11/Icon_felices-alegres-y-libres.png?itok=QfPOOoWU",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/f92615dccf09ae7f.art2.webp",
     "art_sig": "a5b4d5a7b1ccbac8e1c5d2e6cdd8e9d2dbedd4ddeed5dfefadb8d591868cbeb1b8c8c2cad6dcebd8dfedd6d7e0cdd0d7b6bdd5c6cfe2d1d6e3d5d4ded6cbcee0e4efe5e8f28d8b8cb9b5c8c9c1cad1c5c7dfe6f1e3e4ece9edf4e9edf4e2e7eccad3e6ceceddc8b4b6e1e0eae5e5ebebf1f6ebf1f6ebf0f6cbcaced0d2e2b18b7ee0dfe8e6e2e5d1ad7dafb2b6dbd4d7cdbdaed5dbebcfc8cee2e7f2e7eaf3e8ebf3aaacae545353c7bcc2d2d5e4d9e2f0dde5f1e4e9f3e8ebf4e9eef5e9eff5"
    }
@@ -1759,7 +1759,7 @@
     "store_position": 11,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2022-11/Icon_frente-a-frente.png?itok=xmHUR1k_",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/fe0873d1038291dc.art2.webp",
     "art_sig": "818f979aa6adadb7bdd1d5d8bcc4c8b1b9c0a6adb2a8afb36c826e6386568caa85e1e6e5d8dfdf85a5826286566a7f6b46603f4b70394a793abbccb4bcceb64a7a3a4b7238465f3e41593d49693e4e7a3abaceb5bcceb64e7b39496a3e41593d5164513c53373f6134a6bda6a4bca54063333d523654675356695831452f5b6e5cb3bfbfb7c3c360766031442f5669579ca7a07e877ec2cacac0c9cac2cacdc5cdd08d9491a1aba945574042533e465941455a40485d43465a4143533e485a43"
    }
@@ -1791,7 +1791,7 @@
     "store_position": 12,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2022-11/Icon-lo-mejor-de-bill.png?itok=0SNOkUri",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/e43da16fdb43ee6d.art2.webp",
     "art_sig": "2d2c2c1a19191a191a1818181919191a19191b191a1e1c1d4140411818181818181818181919191918181b1b1b211f206c6b6b595958454445403f3f7b7a7b8b8b8b8686867c7b7bd9d8d6eae9e7ebe9e7e8e6e5d2d0cedbd9d9dfdddcc6c5c3c6c4c4e8e6e5e4e2e0dedcdaeae8e6f5f3f1e7e6e49c9c9bd9d8d7bebdbdd1d0d0e0dfdde3e2e0e4e2e1b2b1b0909090f7f5f3dad9d8aaa9a9b0b0afdcdad9c3c2c1bebdbce2e0dff7f5f3ebeae8cdcdccb4b4b4a0a0a0d0d0cfeeeceaedebea"
    }
@@ -1823,7 +1823,7 @@
     "store_position": 13,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2023-01/Lo-Mejor-LV-Icon.png?itok=BftJ4x6A",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/897c29f36593f182.art2.webp",
     "art_sig": "a9742917130e69624d8b79560e0f0c0f0e0bb37e3a23190d7f5624a3702533291cc4b4930d0f0b5940227552270d0c0b261f1a96733ebd7e2cc29e68755938b877374533180c0d0bdbb395d1a8889d794b8c6d46896941a291559c934d32321f1b16146448298e642d79634cb68d57906f44ab8e50ada4581a1613875a256e5336c09e7ec39253846139ac7f491413105b3e1e67421f1f1a15a88b6e70573475644271573455452f9e6d2d2017111f1b16b497764b3c25aa835317120cb1844a"
    }
@@ -1855,7 +1855,7 @@
     "store_position": 14,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2022-11/Icon-sobriedad-emocional.png?itok=ihNMlUSK",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/eaf70bfdff8cae66.art2.webp",
     "art_sig": "e4e4e2e5e6e3e5e6e3e5e6e3e5e6e3e5e6e3e6e6e4e5e6e3e2e2e0e3e3e1e3e4e2e4e5e3e5e6e3e5e6e3e5e6e3e5e6e3dfdfdde0e1dee1e2e0e2e2e1e3e4e2e3e5e3e5e6e3e5e6e3e1dfd9e3e0d8e4e1d9e3ded4e3ddd4e5e3dde5e3dde7e3dbdcdbd8deddd8e1ded8f8e9d6e1c8a8d9cfc3e1ded9e1ded9e7d5bee7d5bee8d4bcf1cfaac69062d5baa1e2ceb8e2ceb9e7d1b6e6cfb4e5cbafe2b88cca9f73d7bda1e0c7aee4cbb1e9d2b7e8d0b6e8cfb5ebcaa0e9c18de9caa0e8cfb3e8d2b7"
    }
@@ -1887,7 +1887,7 @@
     "store_position": 15,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2022-11/Icon-un-dia-a-la-vez.png?itok=Es5mtB5Z",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/55d1ce0b47b453d0.art2.webp",
     "art_sig": "b2c7c8b2c7c8b1c5c59a968b9da49fb5c8c8b2c6c6b0c3c3a0b6b59eb5af8d988c785a39a2aca0a3b6b2a4b5b1a1b6b290adb395a8a5695f487a5c4189836d97b3b593b2b796b3b688a4ad84a1aa576060593f2585918988a7ac8aa8a58daba0aab9bba7b3b07b888c5e432a807b6682a3ac7f9fa881a2a9cdd4d4d0d6d2949e9f655037958d76b2cac39cb7b5a0bdb8bfc7b8c3c9bb9eafae443d2fbbc1b6bfccb7b9c3a7b4bd9e5d80675e81645e816f596757688873668a766b8f7b6b8e7c"
    }
@@ -1919,7 +1919,7 @@
     "store_position": 16,
     "listing_url": "https://www.aalavina.org/tienda/libros",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_card/public/product-images/2022-11/Icon-libro-de-cita-diara.png?itok=kiTVB6rE",
-    "read": "2026-12-10",
+    "read": "2026-12-11",
     "art": "/assets/cache/shop/books/1f97b758c367dfc9.art2-262-594.webp",
     "art_sig": "a3b7babad0bdd8d3b2b9913dbc9749d9c9a3ada37ab38f5a8ec8cad7d5b5bb8b34b67c35c3994bc7853fdeccb2aeb698d4d8bbd4a554c57437c28756c7ab6bd09547e29973e2d1c1dcb063dc895bd48f61bdd2d3cbd3b8d0b367d69756cc8e67e69874dd9773aec5c08bc1d4a9bc94c3cfb0d8be75d09156e9a891b6d2cf8ac5d182c0d7b2b38aa1ad85bad5d0d4b871b6d3d18eced796cde296c3d3c9bfa3ac9d6f9fa290b5d6dc8bcad595b7c4a1b7bf77aec682b2c7c6bfa4ba9460a1a593",
     "art_note": "book_art"
@@ -1955,7 +1955,7 @@
     "offer_text": "Offer good for this title: NOV. 15 thru DEC. 14 Only.",
     "product_name": "Into Action: Stories from AA Grapevine (Softcover)",
     "image_src": "https://www.aagrapevine.org/sites/default/files/styles/product_feature_image/public/product-images/2022-11/0000307_into-action-stories-from-aa-grapevine-softcover.jpeg?itok=ebjS4UhB",
-    "read": "2026-12-10"
+    "read": "2026-12-11"
    }
   },
   {
@@ -1988,7 +1988,7 @@
     "offer_text": "Oferta válida del 15 de OCTUBRE al 14 de DICIEMbre",
     "product_name": "El Lenguaje del Corazón",
     "image_src": "https://www.aalavina.org/sites/default/files/styles/product_feature_image/public/product-images/2022-11/Icon-lenguaje-del-corazon.png?itok=phQJDwuy",
-    "read": "2026-12-10"
+    "read": "2026-12-11"
    }
   },
   {

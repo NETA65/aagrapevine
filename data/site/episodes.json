@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-11T12:55:23Z",
+ "updated": "2026-12-12T00:38:05Z",
  "fixture": false,
  "shows": [
   {
    "key": "gv",
    "name": "AA Grapevine's Podcast",
-   "title": "AA Grapevine's Podcast",
+   "title": "The AA Grapevine Half Hour Variety Hour",
    "feed": "https://feeds.captivate.fm/aa-grapevine/",
    "description": "AA members Don, Olis and Sam interview other AA members about their experience, strength, and hope in recovering from alcoholism. Expect both humor and inspiration as these AA members share their stories.",
    "image": "https://artwork.captivate.fm/0ad84761-e27d-40a0-be3f-982e28f5cfed/NA7eDTnRxVFYjt4qJyGSFDog.jpeg",
@@ -20,8 +20,8 @@
    "thumb": "/assets/cache/pod/345ae0651cb102a9.webp",
    "i18n": {
     "title": {
-     "en": "AA Grapevine's Podcast",
-     "es": "AA Grapevine's Podcast"
+     "en": "The AA Grapevine Half Hour Variety Hour",
+     "es": "El AA Grapevine hora de la variedad"
     },
     "description": {
      "en": "AA members Don, Olis and Sam interview other AA members about their experience, strength, and hope in recovering from alcoholism. Expect both humor and inspiration as these AA members share their stories.",

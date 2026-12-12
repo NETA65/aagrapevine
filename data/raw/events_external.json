@@ -1,7 +1,7 @@
 {
  "source": "events_external",
- "updated": "2026-12-11T00:27:41Z",
- "attempted": "2026-12-11T00:27:41Z",
+ "updated": "2026-12-12T00:44:05Z",
+ "attempted": "2026-12-12T00:44:05Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -15,16 +15,16 @@
   "upcoming_urls": 16,
   "kept_from_cache": 0,
   "fetched": 0,
-  "refreshed": 0,
+  "refreshed": 1,
   "failed": 0,
   "pending": 0,
   "missing": 0,
-  "cached": 18,
+  "cached": 17,
   "texas": 3,
   "online_es": 1,
   "items": 4,
   "new": 0,
-  "requests": 32
+  "requests": 33
  },
  "items": [
   {
@@ -303,7 +303,7 @@
    "fails": 0
   },
   "https://www.aagrapevine.org/get-involved/events/2027-02-19/meeting-paradise-2027": {
-   "at": "2026-11-27T17:38:35Z",
+   "at": "2026-12-12T00:43:59Z",
    "ev": {
     "title": "Meeting in Paradise 2027",
     "date_text": "February 19, 2027 - February 21, 2027",
@@ -312,12 +312,12 @@
     "all_day": true,
     "location_raw": "San Pedro, Belize",
     "website": "https://www.meetinginparadise.com/",
-    "lang": "en",
     "location": "San Pedro, Belize",
     "city": "San Pedro",
     "country": "Belize",
     "online": false,
-    "texas": false
+    "texas": false,
+    "lang": "en"
    },
    "http": 200,
    "fails": 0
@@ -339,24 +339,6 @@
     "country": "USA",
     "online": false,
     "texas": true
-   },
-   "http": 200,
-   "fails": 0
-  },
-  "https://www.aalavina.org/get-involved/events/2026-12-03/reunion-virtual-abierta-de-la-vina": {
-   "at": "2026-11-29T16:32:55Z",
-   "ev": {
-    "title": "Reunión Virtual Abierta de La Viña",
-    "date_text": "Diciembre 3, 2026",
-    "start": "2026-12-03",
-    "all_day": true,
-    "location_raw": "https://us02web.zoom.us/j/87120368287?pwd=VYskKcQbHB4KtZiTk0EmDcMuJO95kV.1",
-    "lang": "es",
-    "location": "Zoom",
-    "online_url": "https://us02web.zoom.us/j/87120368287?pwd=VYskKcQbHB4KtZiTk0EmDcMuJO95kV.1",
-    "platform": "Zoom",
-    "online": true,
-    "texas": false
    },
    "http": 200,
    "fails": 0
