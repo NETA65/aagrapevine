@@ -1,0 +1,1179 @@
+# =====================================================================
+#  "The History of AA Grapevine and La Viña" — the whole story of AA's two magazines, from the six volunteers of
+#  1944 to the apps and podcasts of 2026, as a web presentation on /orientation/ (Presentations). New in round 39
+#  (November 2026); its PowerPoint copy in the committee's Drive `slides` folder since November 29, 2026: `drive_title`. Its Spanish twin, written separately by hand for a
+#  Spanish-speaking room, is historia-grapevine-la-vina.yml.
+#
+#  Where the facts come from: the committee's verified fact base of November 28, 2026 (387 facts from aa.org,
+#  aagrapevine.org, aalavina.org, the Conference Advisory Actions M-39, the Service Manual, P-52, Box 4-5-9, About AA,
+#  Markings and the Grapevine's own anniversary histories), each one reopened by a checker. Only verified or
+#  corrected facts are used; where two sources disagree, the slide says what the fact base's resolution says (for
+#  example "four women and two men", "1946" for Bill W.'s letter, "by January 1949" for "international journal",
+#  "La Viña's first issue (July/August 1996) came off the press in June 1996", "cassettes from the 1980s; members'
+#  recorded stories since 2012", "a small staff"). The open questions (when the audio edition began, the Daily
+#  Quote's first year, Carry the Message's first year, Bill W.'s date of death …) are never stated as facts, and the
+#  restricted figures (circulation from reports for use within AA) are left out. Every slide's notes end with a
+#  SOURCES line: a short web address, or a document and its page.
+#
+#  How it is written:
+#   · retold in our own words; quoted word for word only: the Preamble (its credit line, as in the other decks),
+#     the AA Grapevine Statement of Purpose (aagrapevine.org/about-us, read November 28, 2026, over two slides) and
+#     La Viña's Statement of Purpose (P-52, 2026, p. 4), each "© AA Grapevine, Inc.; reprinted with permission", the Responsibility Statement,
+#     and a few words of Bill W. and of the Advisory Actions, with their sources;
+#   · the committee's own copy of AA Grapevine's video (config/site.yml site.media "gv-twelfth-step-tools"),
+#     streamed from its Google Drive: 0:00–1:25 in Part 1 (founding to Bill W.'s writings) and 2:30–4:39 in Part 5
+#     (the archive, the channel, the apps, the podcast). The parts leave out the two members the video names, the
+#     Bill W. quotation it ends with (its issue and date are an open question of the fact base) and its closing
+#     request, so the room hears no member's name but Bill W.'s. La Viña's video (lv-su-historia, English
+#     subtitles in the picture) is an extra slide that starts switched off. Since November 29, 2026 they play in
+#     Google Drive's own player: it starts Part 5 at 2:30 by itself but never stops by itself, so the notes say where
+#     to pause each part (and Part 1's `cut` takes the player away at about 1:26 if the pause is missed, before the
+#     name);
+#   · the newest issues' covers (cover: "both"), as Home shows them;
+#   · the versions: "full" (about 60 minutes) and "short" (about 30: the slides marked optional left out, the
+#     others shorter). A TRANSITION to a slide the short version leaves out has its own {not:short} / {only:short}
+#     line. The agenda's times are the full version's; the player works them out for the version shown;
+#   · no member named but Bill W., Dr. Bob and Lois W.; the presenter is a service position.
+#  Checked by tests/test_presentations.py and tests/test_presentations_history.py (and by the build, I18N_STRICT=1).
+#    .venv\Scripts\python.exe tests\test_presentations.py config\presentations\history-grapevine-la-vina.yml
+# =====================================================================
+
+id: "history-grapevine-la-vina"
+order: 12
+lang: "en"
+title: "The History of AA Grapevine and La Viña"
+short: "GV & LV History"
+eyebrow: "Our history in print"
+footer: "NETA 65 Grapevine & La Viña Committee · {live:panel}"
+minutes: 60
+icon: "history"
+tone: "grape"
+drive_title: "The History of AA Grapevine and La Viña"
+
+card:
+  title:
+    en: "The History of AA Grapevine and La Viña"
+    es: "La historia de AA Grapevine y La Viña (en inglés)"
+  summary:
+    en: "From six volunteers and an eight-page newsletter in 1944 to AA's international journals in print, audio and apps: the Traditions and the Preamble, what the Conference decided about the magazines over the decades, La Viña's beginnings in 1995–96, and how a group can take part today. With AA Grapevine's own video."
+    es: "De seis voluntarios y un boletín de ocho páginas en 1944 a las revistas internacionales de AA, impresas, en audio y en aplicaciones: las Tradiciones y el Preámbulo, lo que la Conferencia decidió sobre las revistas a lo largo de las décadas, los comienzos de La Viña en 1995–96 y cómo puede participar un grupo hoy. Con el video del propio AA Grapevine."
+  audience:
+    en: "For any AA group, district or service event: GVRs, RLVs, GSRs and every member curious about our meeting in print."
+    es: "Para cualquier grupo, distrito o evento de servicio de AA: RLV, GVR, RSG y todo miembro con curiosidad por nuestra reunión impresa."
+
+presets:
+  - id: "full"
+    label: { en: "The full story (about 60 minutes)", es: "La historia completa (unos 60 minutos)" }
+    minutes: 60
+  - id: "short"
+    label: { en: "30-minute version", es: "Versión de 30 minutos" }
+    minutes: 30
+    hide: ["three-guesses", "meeting-in-print", "national-1945", "preamble-changes", "digest-international",
+           "first-conference", "milestones", "paying-its-way", "spanish-roots", "books", "audio", "watch-today",
+           "today", "self-support-today", "review"]
+    note:
+      en: "For a district meeting or a group visit: one part of the video, the main dates of each era and both Statements of Purpose. Leaves out the warm-up, the slides marked optional (the Preamble's changes, the inside of the magazine, the money story, La Viña's roots before 1995, the books, the audio, the second part of the video, who makes the magazines today) and the review questions."
+      es: "Para una reunión de distrito o la visita a un grupo: una parte del video, las fechas principales de cada época y los dos Enunciados de Propósito. Deja fuera el calentamiento, las diapositivas marcadas como opcionales (los cambios del Preámbulo, el interior de la revista, la historia del dinero, las raíces de La Viña antes de 1995, los libros, el audio, la segunda parte del video, quién hace hoy las revistas) y las preguntas de repaso."
+
+fillins:
+  - key: "date"
+    label: { en: "Date", es: "Fecha" }
+    hint: "Month DD, YYYY"
+  - key: "place"
+    label: { en: "Place, or online", es: "Lugar, o en línea" }
+    hint: "Place, or online"
+  - key: "presenter"
+    label: { en: "Presenter's service position", es: "Puesto de servicio de quien presenta" }
+    hint: "Service position"
+    default: "Area 65 Grapevine / La Viña Chair"
+    shared: true
+  - key: "first_name"
+    label: { en: "Your first name (only in your notes)", es: "Tu nombre de pila (solo en tus notas)" }
+    hint: "first name"
+    shared: true
+    notes_only: true
+
+slides:
+  # ===================================================================
+  #  OPENING
+  # ===================================================================
+  - id: "title"
+    layout: "title"
+    eyebrow: "NETA 65 · Grapevine & La Viña Committee"
+    title: "The History of AA Grapevine and La Viña"
+    subtitle: "Our meeting in print, from 1944 to today"
+    lines: ["{fill:presenter} · {live:panel}", "{fill:date} · {fill:place}"]
+    minutes: 0.75
+    version_minutes: { short: 0.5 }
+    notes: |
+      {not:short} SAY: (Show this slide while people arrive.) Welcome, everyone, and thank you for coming. My name is {fill:first_name}, and I'm an alcoholic. I serve as {fill:presenter} in Northeast Texas Area 65, {live:panel}. Over the next hour we'll walk through the history of AA's two magazines: how six volunteers started a newsletter in 1944, how it became the voice of AA and its international journal, how La Viña was born in Spanish, and how a group can take part today.
+      {only:short} SAY: Welcome, everyone, and thank you for having us. My name is {fill:first_name}, and I'm an alcoholic. I serve as {fill:presenter} in Northeast Texas Area 65, {live:panel}. In the next half hour we'll walk through the history of AA's two magazines, Grapevine and La Viña, from a small newsletter in 1944 to today, and how a group can take part.
+      DO: Before you start, fill in the date and place ({ui:customize} → {ui:your_details}) and go through the checklist in {ui:customize} → {ui:prepare}. The videos play from the committee's Google Drive: test the internet and the sound before people arrive. Have a printed Grapevine and a printed La Viña to hold up.
+      SOURCES: every fact here comes from official AA, AA Grapevine and La Viña sources, checked in November 2026; each slide names its own, and the Credits slide lists them all.
+      TRANSITION: A few things first, so everyone feels at home.
+
+  - id: "welcome"
+    layout: "bullets"
+    title: "Welcome"
+    items:
+      - "**Opening:** a moment of silence; we'll read the Preamble together when our story reaches 1947"
+      - "**Anonymity:** please don't photograph, screenshot or record anyone. Who you see here and what you hear here stays here."
+      - "**Online:** your first name only; cameras are optional; questions in the chat"
+      - "**Two short parts of AA Grapevine's own video** play during the hour, with sound"
+      - "Questions are welcome: we'll gather them for the end"
+    version_fields:
+      short:
+        items:
+          - "**Opening:** a moment of silence; we'll read the Preamble together when our story reaches 1947"
+          - "**Anonymity:** please don't photograph, screenshot or record anyone. Who you see here and what you hear here stays here."
+          - "**Online:** your first name only; cameras are optional; questions in the chat"
+          - "**A short part of AA Grapevine's own video** plays near the start, with sound"
+          - "Questions are welcome: we'll gather them for the end"
+    takeaway: "You don't need to know any AA history to enjoy this."
+    minutes: 1.25
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: Let's open with a moment of silence. (Pause.) Thank you. We won't read the Preamble right now: it has a birthday in our story, in 1947, and we'll read it together when we get there. A few things so this goes well. Please don't take photos of people or record this session, and if we're online, no screenshots. If you're joining online, use just your first name; cameras are up to you. Questions are welcome at any time; I'll keep a list for the end.
+      {not:short} SAY: We'll also watch two short parts of AA Grapevine's own video about its history, so the sound will come on twice.
+      {only:short} SAY: We'll also watch a short part of AA Grapevine's own video about its history, so the sound will come on.
+      DO: If the group you're visiting usually opens with the Serenity Prayer, say it together after the moment of silence. Online, ask a helper to watch the chat, gather questions and make sure nobody is recording.
+      SOURCES: anonymity practice as in the committee's other presentations; the Preamble's history is on slide {slide:preamble-1947}.
+      TRANSITION: Before we go further, a word about who is presenting today.
+
+  - id: "about"
+    layout: "bullets"
+    title: "About this presentation"
+    items:
+      - "Presented by the **NETA 65 Grapevine & La Viña Committee**, trusted servants of Area 65"
+      - "**Not an official AA Grapevine, Inc. presentation**, and not Conference-approved literature"
+      - "Every fact comes from an official source, named at the bottom of its slide"
+      - "Dates as the sources give them; where two sources differ, the notes say so"
+      - "No member is named but Bill W., Dr. Bob and Lois W., as AA itself names them"
+    takeaway: "History told in our own words, with sources you can check."
+    minutes: 0.75
+    version_minutes: { short: 0.5 }
+    notes: |
+      SAY: I want to say plainly what this is. It's put on by our Area committee, a group of trusted servants, not by AA Grapevine, Inc., the publisher, and nobody here speaks for the magazines or for AA as a whole. What we can do is tell the story accurately, with the source of each fact at the bottom of its slide. And in keeping with our Traditions, we name no member except Bill W., Dr. Bob and Lois W., as AA itself names them.
+      FACILITATOR TIP: Some popular 'firsts' about the Grapevine couldn't be confirmed, and the sources differ on a few dates. Don't add dates or names that aren't on the slides; if someone asks about one, offer to look it up ({live:email}).
+      SOURCES: the Credits slide ({slide:credits}) lists every source; the facts were checked against aa.org, aagrapevine.org and aalavina.org in November 2026.
+      TRANSITION: Here's the plan.
+
+  # The times are minutes from the start (the full version's); with `from` the player works each one out for the
+  # version shown.
+  - id: "agenda"
+    layout: "agenda"
+    title: "Our hour together"
+    version_fields:
+      short: { title: "Our half hour together" }
+    items:
+      - { time: "0:00", title: "Welcome", from: "title" }
+      - { time: "0:05", title: "1944 · Six volunteers and a newsletter", from: "part-1" }
+      - { time: "0:12", title: "1945–1950 · The voice of AA: the Traditions and the Preamble", from: "part-2" }
+      - { time: "0:22", title: "1951–1994 · The Conference era: what the groups decided", from: "part-3" }
+      - { time: "0:33", title: "La Viña · AA's meeting in print in Spanish", from: "part-4" }
+      - { time: "0:40", title: "Books, audio and the digital era", from: "part-5" }
+      - { time: "0:47", title: "Today · Who makes the magazines, and what they are for", from: "part-6" }
+      - { time: "0:54", title: "How a group can take part · Questions", from: "part-7" }
+    minutes: 0.5
+    notes: |
+      SAY: Here's our plan. We'll go decade by decade: the beginning in 1944, the years when the Grapevine became the voice of AA, the decisions the General Service Conference made about it, La Viña's own story in Spanish, the books, audio and digital years, the magazines today, and finally how a group can take part.
+      DO: The times are minutes from the start and follow the version chosen in {ui:customize} → {ui:version}. Each slide's notes end with a line that says where you should be.
+      {only:full} RUNNING LATE? The 30-minute version ({ui:customize} → {ui:version}) leaves out the slides marked optional in their notes and shortens the others.
+      SOURCES: the parts follow the dates of the fact base the slides cite (Service Manual, Advisory Actions M-39, P-52, aagrapevine.org, aalavina.org).
+      {not:short} TRANSITION: First, a quick warm-up.
+      {only:short} TRANSITION: Let's go back to 1944.
+
+  # An activity is green (eyebrow, steps, time card), whatever its part.
+  - id: "three-guesses"
+    layout: "activity"
+    eyebrow: "Activity"
+    accent: "vine"
+    title: "Three quick guesses"
+    steps:
+      - "Which is older: the Grapevine or the General Service Conference?"
+      - "Where did the AA Preamble first appear?"
+      - "In what year did the first issue of La Viña come out?"
+    duration: 1.5
+    takeaway: "Keep your guesses: the answers come up as we go."
+    minutes: 1.5
+    optional: true
+    notes: |
+      SAY: Let's warm up with three quick guesses. Raise a hand, call it out, or type it in the chat. Which is older, the Grapevine or the General Service Conference? Where did the AA Preamble first appear? And in what year did the first issue of La Viña come out? Hold on to your guesses: the answers come up as we go.
+      DO: Don't give the answers now. They are: the Grapevine, June 1944, is almost seven years older than the first General Service Conference, April 1951 ({slide:first-conference}); the Preamble first appeared in the June 1947 Grapevine ({slide:preamble-1947}); and La Viña's first issue, dated July/August 1996, came off the press in June 1996 ({slide:first-la-vina}).
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: Service Manual (2026–2028), p. 80 (June 1944); M-39 (Advisory Actions), p. 7 (April 1951); SMF-127 (the Preamble, June 1947); aalavina.org/Historia-de-LV and Box 4-5-9, Aug.–Sept. 1996, p. 3 (La Viña, 1996).
+      TRANSITION: Let's go back to the spring of 1944.
+
+  # ===================================================================
+  #  PART 1 · 1944: six volunteers and a newsletter
+  # ===================================================================
+  - id: "part-1"
+    layout: "section"
+    number: 1
+    title: "1944: Six volunteers and a newsletter"
+    subtitle: "In the New York area, nine years after AA began"
+    accent: "gv"
+    minutes: 0.25
+    notes: |
+      SAY: Part one takes us to the spring of 1944. AA was nine years old, World War II was still going on, and the whole Fellowship had only a little over ten thousand members.
+      SOURCES: P-52 (2026), p. 13 (spring 1944, nine years after AA began); Grapevine, June 1974 ('Thirty Years of Grapevine History'), p. 1 (AA's membership during the war).
+      TRANSITION: Let's begin the way AA Grapevine begins its own story.
+
+  # AA Grapevine's own video (the committee's copy, streamed from its Drive): 0:00–1:25, from 1944 to Bill W.'s
+  # writings — it stops before the part that names one of the first editors. Its `cut`: if the presenter misses the
+  # pause, the room screen takes Drive's player away by itself 86 seconds after Drive's page has loaded (its video
+  # starts a moment later: 0.2–0.4 s, measured November 29, 2026), early in "The AA Preamble was crafted by the first
+  # AA…" (85.2–88.16 s in its captions), before "Grapevine editor," and the name that follows it.
+  - id: "watch-beginnings"
+    layout: "video"
+    media: "gv-twelfth-step-tools"
+    title: "In AA Grapevine's own words"
+    intro: "The first minute and a half of AA Grapevine's short history of the two magazines."
+    end: 85
+    cut: 86
+    caption: "From AA Grapevine's video “AA’s Twelfth Step Tools: Grapevine and La Viña” (2025)"
+    minutes: 1.75
+    version_minutes: { short: 1.5 }
+    notes: |
+      SAY: AA Grapevine made a short video about its history and La Viña's. Let's watch its first minute and a half together: it takes us from 1944 to Bill W.'s writings in a few breaths, and then we'll slow down and look closer.
+      DO: Click Play on the slide, or press K (in the {ui:presenter_view}, K or its button shows the player on the room screen). Google Drive's own player opens on the slide and starts by itself; if it doesn't, press its Play. It plays from the committee's Google Drive, so it needs internet; without it, the slide shows a QR code and links instead. If the room needs captions, press CC in Drive's player.
+      STOP: It doesn't stop by itself. Pause it at 1:25, right after '…in print, audio, and digital formats', before the video names the Preamble's writer, then go to the next slide (first click outside the player: while it has the focus, your keys and clicker work Drive's player, not the slides). If you miss it, the slide takes Drive's player away by itself at about 1:26, before the name: then just go on. Pausing it in the middle doesn't stop that count, so let it play through.
+      FACILITATOR TIP: The video rounds two things our slides say more carefully. It says a free copy went to every group 'in the country': our sources say the first issue went to every AA group, about 300, and to every known member overseas. And it says Bill W. wrote more than 150 articles: the Service Manual says about 150.
+      SOURCES: AA Grapevine's video 'AA's Twelfth Step Tools: Grapevine and La Viña', published July 16, 2025 (youtube.com/watch?v=V3RzyHdgQCY), 0:00–1:25, played from the committee's copy in its Google Drive; Service Manual (2026–2028), pp. 80, 170.
+      TRANSITION: So who were those six members, and what did they do?
+
+  - id: "founders"
+    layout: "bullets"
+    title: "Spring 1944: an idea and a blessing"
+    items:
+      - "Six AA members in the New York area, **four women and two men**"
+      - "Inspired by a newsletter from the Cleveland group, they asked Bill W. about starting one"
+      - "His answer: “Go to it, and blessings on you.”"
+      - "Bill W. felt AA would need a national magazine one day, and that theirs might become it"
+      - "They gathered articles, borrowed money for paper and printing, and worked from their own apartments"
+    takeaway: "Bill W. called them, fondly, the “six ink-stained wretches.”"
+    source: "Sources: aagrapevine.org/history-aa-grapevine · aagrapevine.org/magazine/2014/jun/1944 · Box 4-5-9, Feb.–Mar. 1994, p. 2 · Markings, Spring–Summer 2013, p. 4"
+    minutes: 1.75
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: In the spring of 1944 six AA members in the New York area, four women and two men, had an idea. A newsletter from the Cleveland group had inspired them, and they asked Bill W. what he thought of a newsletter of their own. As they remembered it ten years later, his answer was: 'Go to it, and blessings on you.' Bill told them AA would need a national magazine one of these days, and that their paper might become it. So they gathered articles, borrowed money for paper and printing, and worked out of their own apartments. Their printer was in New Rochelle, twenty-five miles away, at a time when gasoline was rationed and only one of them had a car. Bill W. called them, fondly, the 'six ink-stained wretches'.
+      FACILITATOR TIP: The sources give the founders' names in different ways, and we never use them: say 'six volunteers, four women and two men'. Grapevine's own history page is the source for the four women and two men.
+      SOURCES: aagrapevine.org/history-aa-grapevine; aagrapevine.org/magazine/2014/jun/1944 (Grapevine's June 2014 timeline: the Cleveland newsletter, the 'ink-stained wretches'); Box 4-5-9, Feb.–Mar. 1994, p. 2 (a national magazine one day; the founders' work); Markings (F-151), Spring–Summer 2013, p. 4, quoting the June 1954 Grapevine (Bill W.'s answer); Grapevine, June 1954 ('How It All Began'), p. 2 (the printer).
+      TRANSITION: And in June 1944, the first issue came out.
+
+  - id: "first-issue"
+    layout: "columns"
+    style: "cards"
+    title: "June 1944: the first issue"
+    columns:
+      - heading: "The paper"
+        accent: "gv"
+        items:
+          - "Eight pages, three columns"
+          - "1,200 copies"
+          - "15 cents a copy"
+      - heading: "Who got it"
+        accent: "grape"
+        items:
+          - "Every AA group: about 300 at the time"
+          - "Every known AA member serving overseas"
+      - heading: "Its name"
+        accent: "vine"
+        items:
+          - "“The Grapevine”: an informal but powerful way to pass the word along"
+          - "Written over grapes, leaves and tendrils"
+    takeaway: "It came out in the month of D-Day, in the middle of World War II."
+    source: "Sources: Service Manual (2026–2028), p. 80 · aagrapevine.org/history-aa-grapevine · aagrapevine.org/evolution-magazine · About AA, Fall 2004, p. 1"
+    minutes: 1.75
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: On the evening of May 22, 1944, the volunteer editors met in a small apartment in Manhattan to look over the first issue. It came out in June 1944, the month of D-Day in Normandy. It was eight pages in three columns, 1,200 copies, and it cost fifteen cents. A copy went to every AA group, about three hundred at the time, and to every AA member anyone knew of serving overseas in the armed forces. The name 'The Grapevine' was meant to suggest an informal but powerful way of passing the word along, and it was written over a drawing of grapes, leaves and tendrils. In that first issue Bill W. wished that its rays of hope and experience would one day light every dark corner of the alcoholic world.
+      IF TIME, ASK: Eight pages then, sixty-four now. What do you think those first readers were hungry to hear?
+      FACILITATOR TIP: AA Grapevine still sells an exact reproduction of the June 1944 issue; if you have one, pass it around. The sources disagree on what the first issue cost to make; if someone asks, say it was under $200.
+      SOURCES: aagrapevine.org/magazine/2014/jun/1944 (May 22, 1944); Service Manual (2026–2028), pp. 80, 170 (June 1944; Bill W.'s wish); aagrapevine.org/history-aa-grapevine and P-52 (2026), p. 13 (every group, about 300, and members overseas); aagrapevine.org/evolution-magazine (eight pages); Box 4-5-9, Feb.–Mar. 1994, p. 2 (1,200 copies); aagrapevine.org/magazine/2009/jun/grapevine-timeline (15 cents); About AA (F-13), Fall 2004, p. 1 (the name); Grapevine, June 1964, p. 1 (D-Day); Grapevine Catalog 2026, p. 15 (the reproduction).
+      {not:short} TRANSITION: Those copies reached members far from any meeting, and they gave the magazine its nickname.
+      {only:short} TRANSITION: Within a few years, this little paper became the voice of AA.
+
+  - id: "meeting-in-print"
+    layout: "bullets"
+    title: "Mail call: “our meeting in print”"
+    items:
+      - "Each month a full page, “Mail Call for All AAs in the Armed Forces,” printed letters from members in the military"
+      - "Far from any meeting, they called the Grapevine their **“meeting in print”**: both magazines still carry the phrase"
+      - "Members in the armed services received it free until the war was over"
+      - "Early pages: members' stories, news of new groups, book reviews, readers' letters, and debates about women in AA and returning veterans"
+      - "December 1944: Lois W. told how she learned to live by AA principles herself"
+    takeaway: "The first cartoon came in the third issue: humor has been there from the start."
+    source: "Sources: aagrapevine.org/history-aa-grapevine · P-52 (2026), p. 13 · aagrapevine.org/evolution-magazine · Grapevine, June 1974, p. 1"
+    minutes: 1.5
+    optional: true
+    notes: |
+      SAY: Here is where a phrase we use all the time comes from. Each month a full page, 'Mail Call for All AAs in the Armed Forces', printed letters from members in the military. Far from any meeting, they began calling the Grapevine their 'meeting in print', and both magazines still carry those words on their covers. Members known to be in the armed services received it free until the war was over. The early pages mixed members' stories with news of new groups, book reviews and readers' letters, and they argued openly about the place of women in AA and about returning veterans. In December 1944 Lois W. told how she learned to live by AA principles for herself. And the first cartoon appeared in only the third issue.
+      ASK: Who here calls the magazine 'a meeting in print'? Where do you read it?
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: aagrapevine.org/history-aa-grapevine and P-52 (2026), p. 13 (Mail Call; 'meeting in print'); Grapevine, June 1974 ('Thirty Years of Grapevine History'), p. 1 (free copies for the armed services); aagrapevine.org/history-aa-grapevine (the early pages); Grapevine, March 1978 ('Through the Years With the Grapevine') (Lois W., December 1944); aagrapevine.org/evolution-magazine (the first cartoon).
+      TRANSITION: Within a year, the groups made it their national magazine.
+
+  # ===================================================================
+  #  PART 2 · 1945–1950: the voice of AA
+  # ===================================================================
+  - id: "part-2"
+    layout: "section"
+    number: 2
+    title: "1945–1950: The voice of AA"
+    subtitle: "The national journal, the Traditions and the Preamble"
+    accent: "grape"
+    minutes: 0.25
+    notes: |
+      SAY: Part two. In just six years the little newsletter became AA's national, then international journal, and some of AA's most important words appeared first on its pages: the Traditions, the Preamble, and the proposal for a General Service Conference.
+      SOURCES: Service Manual (2026–2028), pp. 80, 170 (Appendix T); P-52 (2026), p. 5.
+      {not:short} TRANSITION: It starts in 1945.
+      {only:short} TRANSITION: In 1945 the groups made it their national magazine; in 1946 it got its charter.
+
+  - id: "national-1945"
+    layout: "bullets"
+    title: "1945: AA's national magazine"
+    items:
+      - "June 1945: Bill W. joins the volunteer staff"
+      - "Within a year, subscriptions grow from 165 to 2,000, and to 3,500 by September 1945"
+      - "Late 1945: Bill W. writes to the secretaries of more than 600 groups: should it be AA's national periodical?"
+      - "The groups say yes: in 1945, at their request, it becomes AA's national journal"
+      - "April 1945: a Grapevine questionnaire becomes the basis of E. M. Jellinek's chart of the phases of alcohol addiction"
+    takeaway: "Bill W. asked for “the Voice of all A.A.”: not the views of any one person, group or office."
+    source: "Sources: aagrapevine.org/history-aa-grapevine · Service Manual (2026–2028), pp. 80, 170 · About AA, Summer 1996, p. 1 · aagrapevine.org/magazine/1945"
+    minutes: 1.5
+    optional: true
+    notes: |
+      SAY: In June 1945, as the Grapevine began its second year, Bill W. joined its volunteer staff. Within a year subscriptions jumped from 165 to 2,000, and by September 1945 there were 3,500. Late that year Bill wrote to the secretaries of more than six hundred groups: did they want the Grapevine as AA's national periodical, one that reflected 'the Voice of all A.A.' and not the views of any one person, group or office? They did. In 1945, at the groups' request, the Grapevine became AA's national journal; the December 1945 issue was the first. That same spring a Grapevine questionnaire, answered by hundreds of members, became the basis of E. M. Jellinek's well-known chart of the phases of alcohol addiction. And in its second year the magazine started a humor feature, 'Barley Corn', the ancestor of today's 'At Wit's End'.
+      FACILITATOR TIP: Sources describe the groups' choice in different words (a poll, a vote, a request). Say 'in 1945, at the groups' request'.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: aagrapevine.org/magazine/1945/jun/bill-w-help-edit-grapevine; About AA (F-13), Summer 1996, p. 1 (subscriptions); aagrapevine.org/magazine/1945/nov/grapevine-adopted-national-periodical-will-be-made-larger; aagrapevine.org/history-aa-grapevine and Service Manual (2026–2028), pp. 80, 170 (national journal; 'the Voice of all A.A.'); aagrapevine.org/magazine/2009/jun/grapevine-timeline (December 1945); aagrapevine.org/magazine/2004/jun/aa-grapevine-timeline (the questionnaire); aagrapevine.org/evolution-magazine (Barley Corn).
+      TRANSITION: The next year, the Grapevine got a charter, and a purpose in Bill W.'s words.
+
+  - id: "voice-1946"
+    layout: "bullets"
+    title: "1946: “the voice of the Alcoholics Anonymous movement”"
+    items:
+      - "The Grapevine is incorporated; today AA Grapevine, Inc. is one of the two operating corporations of AA's General Service Board"
+      - "Bill W. writes to the lawyers drafting its charter: it will be the voice of AA as a whole"
+      - "Its trustees may suggest and advise, but not command"
+      - "April 1946: “The Grapevine” becomes “The AA Grapevine”: the FBI's in-house magazine had the same name"
+      - "The price goes from 15 to 25 cents a copy"
+    takeaway: "Bill W.'s words from that 1946 letter close the Grapevine's Statement of Purpose today."
+    source: "Sources: Box 4-5-9, Aug.–Sept. 2004, p. 2 · About AA, Fall 2004, p. 1 · aagrapevine.org/magazine/2001/jun/inc-grapevine · aagrapevine.org/about-us"
+    minutes: 1.5
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: In 1946 the Grapevine was legally incorporated. Today AA Grapevine, Inc. is one of the two operating corporations of AA's General Service Board; the other is A.A. World Services. Bill W. wrote to the New York lawyers drafting its certificate of incorporation to set out what the magazine was for: it would be the voice of the Alcoholics Anonymous movement, accountable to AA as a whole, and its trustees should be able to suggest and advise, but not command. In April 1946 the name changed too: the FBI's in-house magazine was also called 'The Grapevine', so the paper simply added two letters and became 'The AA Grapevine'. That year a copy went from fifteen to twenty-five cents.
+      DO: Point to the takeaway: we'll read those words of Bill W. near the end, in the Statement of Purpose ({slide:statement-of-purpose-2}).
+      FACILITATOR TIP: Sources date Bill's letter 1945, March 1946 or June 1946. Say '1946', as the Statement of Purpose does.
+      SOURCES: Box 4-5-9, Aug.–Sept. 2004, p. 2 (incorporated in 1946); Service Manual (2026–2028), p. 64 and P-52 (2026), p. 8 (today's two operating corporations); aagrapevine.org/magazine/2001/jun/inc-grapevine (the letter to the lawyers); About AA (F-13), Fall 2004, p. 1 ('suggest and advise, but not command'); aagrapevine.org/about-us ('the voice of the Alcoholics Anonymous movement'); Grapevine, June 1964, p. 2 and Box 4-5-9, Oct.–Nov. 1973, p. 1 (the name); Grapevine, June 1974, p. 2 and M-39, p. 51 (the price).
+      TRANSITION: The same month the name changed, the Grapevine carried an article that would shape all of AA.
+
+  - id: "traditions-1946"
+    layout: "bullets"
+    title: "April 1946: the Twelve Traditions first appear"
+    items:
+      - "Mid-1945: a Grapevine series begins putting AA's basic principles up for discussion"
+      - "April 1946: Bill W. sets out the Twelve Traditions in a Grapevine article, “Twelve Suggested Points for A.A. Tradition”"
+      - "It opens with words still quoted today: “Nobody invented Alcoholics Anonymous. It grew.”"
+      - "December 1947 to November 1948: the Grapevine publishes the Traditions one at a time"
+      - "1950: the First International Convention, in Cleveland, adopts them"
+    takeaway: "The long form of Tradition Nine still names “our principal newspaper, the A.A. Grapevine.”"
+    source: "Sources: aa.org/the-beginnings-of-the-twelve-traditions · P-52 (2026), p. 5 · aagrapevine.org/magazine/2007/nov/twelve-suggested-points-aa-tradition · Alcoholics Anonymous, Appendix I, pp. 561, 565"
+    minutes: 1.75
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: From the middle of 1945 a Grapevine series put AA's basic principles up for discussion, and in April 1946 Bill W. first presented the Twelve Traditions to the Fellowship in a Grapevine article, 'Twelve Suggested Points for A.A. Tradition'. It opens with words still quoted today: 'Nobody invented Alcoholics Anonymous. It grew.' Bill offered the points neither as one man's rule nor as a creed. That long form of the Traditions, first printed in 1946, is still in an appendix of the Big Book, and its Tradition Nine names the magazine: 'our principal newspaper, the A.A. Grapevine'. From December 1947 to November 1948 the Grapevine published the Traditions one at a time, and in 1950 the First International Convention in Cleveland adopted them.
+      ASK: Which Tradition do you think was the hardest for the groups to accept in 1946?
+      FACILITATOR TIP: Older texts give the April 1946 article another title; use the one on the slide (aa.org's), or just say 'an April 1946 Grapevine article'.
+      SOURCES: aagrapevine.org/magazine/1946/jan/suggestion (mid-1945 series); aa.org/the-beginnings-of-the-twelve-traditions (April 1946; not a creed; one at a time; adopted in 1950); P-52 (2026), p. 5; aagrapevine.org/magazine/2007/nov/twelve-suggested-points-aa-tradition ('Nobody invented…'); Alcoholics Anonymous (Big Book), Appendix I, pp. 561, 565 (the long form; Tradition Nine).
+      TRANSITION: The next year, the Grapevine printed a few lines that open most of our meetings.
+
+  # The Preamble word for word in its 2021 wording, with its credit line, as the other decks give it.
+  - id: "preamble-1947"
+    layout: "quote"
+    accent: "grape"
+    title: "June 1947: the AA Preamble"
+    quote: "Alcoholics Anonymous® is a fellowship of people who share their experience, strength and hope with each other that they may solve their common problem and help others to recover from alcoholism. The only requirement for membership is a desire to stop drinking. There are no dues or fees for A.A. membership; we are self-supporting through our own contributions. A.A. is not allied with any sect, denomination, politics, organization or institution; does not wish to engage in any controversy; neither endorses nor opposes any causes. Our primary purpose is to stay sober and help other alcoholics to achieve sobriety."
+    credit: "Copyright © by AA Grapevine, Inc.; reprinted with permission."
+    source: "Sources: SMF-127 (the Preamble's history) · aagrapevine.org/grapevine-fact-sheet · Grapevine Workbook (2026), p. 29"
+    minutes: 1.75
+    version_minutes: { short: 1.5 }
+    notes: |
+      SAY: Our story has reached 1947, so let's read the Preamble together. (Read it together.) It first appeared in the June 1947 Grapevine. The Grapevine's editor at the time wrote it, borrowing much of its wording from the Foreword to the first edition of the Big Book. It was written to say what AA is and is not, not to open meetings; it proved so popular that groups began opening their meetings with it. AA Grapevine, Inc. still holds its copyright, which is why the credit line is under it.
+      DO: Invite the room to read it aloud together, slowly.
+      FACILITATOR TIP: Say 'the Grapevine's editor at the time', never a name: the sources name the writer in different ways, and we keep the anonymity of members.
+      SOURCES: SMF-127 (AA's archives paper on the Preamble); aagrapevine.org/grapevine-fact-sheet (June 1947, the editor, the Foreword); Grapevine Workbook (March 2026), p. 29 (what AA 'is and is not'); text and credit line as in the committee's other presentations (P-52 (2026), p. 2).
+      {not:short} TRANSITION: The words you just read are not quite the ones of 1947.
+      {only:short} TRANSITION: Within two more years the Grapevine was reaching readers abroad, and in 1950 it carried a proposal that changed AA.
+
+  - id: "preamble-changes"
+    layout: "agenda"
+    title: "The Preamble over the years"
+    items:
+      - { time: "1947", title: "First printed, in the June Grapevine", detail: "“…an honest desire to stop drinking” · “A.A. has no dues or fees”" }
+      - { time: "1958", title: "“Honest” is dropped", detail: "The new wording first appears in the September 1958 Grapevine" }
+      - { time: "1961", title: "A request to delete “no dues or fees” is referred on", detail: "The committee calls those words vital for newcomers" }
+      - { time: "1966", title: "“No dues or fees” stays", detail: "A floor action keeps the words" }
+      - { time: "1987", title: "No changes or additions", detail: "The Conference asks that the Preamble stay as it is" }
+      - { time: "2021", title: "“Men and women” becomes “people”", detail: "First in the July 2021 Grapevine and the July/August 2021 La Viña" }
+    source: "Sources: SMF-127 · Markings, Summer 2008, p. 1 · M-39 (Advisory Actions), pp. 52, 54, 57, 83"
+    minutes: 1.25
+    optional: true
+    notes: |
+      SAY: The Preamble has changed a few times, always through the Fellowship's conscience. In 1947 it said 'an honest desire to stop drinking' and simply 'A.A. has no dues or fees'. In 1958 the word 'honest' was dropped, and the new wording first appeared in the September 1958 Grapevine. In 1961 a request to delete 'There are no dues or fees for A.A. membership' was referred on, and the committee called those words vital for newcomers; a 1966 floor action kept them. In 1987 the Conference said no changes or additions should be made. And in 2021 the Conference changed 'men and women' to 'people', first printed in the July 2021 Grapevine and the July/August 2021 La Viña.
+      FACILITATOR TIP: Which board formally adopted the 2021 wording isn't stated in the sources: say 'the 2021 Conference changed it'.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: SMF-127 and aagrapevine.org/magazine/1947/jun/alcoholics-anonymous-preamble (the 1947 wording); Markings (F-151), Summer 2008, p. 1 and aagrapevine.org/magazine/1998/aug/why-was-word-honest-deleted-preamble (1958); M-39 (Advisory Actions), p. 83 (1961), p. 52 (1966), p. 54 (1987), p. 57 (2021).
+      TRANSITION: Back to the magazine itself, which was about to change shape.
+
+  - id: "digest-international"
+    layout: "bullets"
+    title: "1948–1949: pocket size, and the world"
+    items:
+      - "1948: at members' request, the big three-column paper becomes today's pocket (digest) size, with color on the covers"
+      - "1948: “Women in A.A. Face Special Problems,” at a time when AA was overwhelmingly male"
+      - "By January 1949, with readers in Canada and Europe, its masthead called it the international journal of AA"
+      - "Already by September 1946 the New York Public Library kept a Grapevine file; the first three issues were out of print"
+    takeaway: "From a New York newsletter to AA's international journal in under five years."
+    source: "Sources: aagrapevine.org/evolution-magazine · Box 4-5-9, Aug.–Sept. 2004, p. 1 · Service Manual (2026–2028), p. 80 · aagrapevine.org/magazine/1946/sep"
+    minutes: 1.25
+    optional: true
+    notes: |
+      SAY: In 1948, at members' request, the Grapevine changed from a large three-column newspaper to the pocket size, the digest size, it still has today, and it added color to its covers. That same year it ran 'Women in A.A. Face Special Problems', at a time when AA was overwhelmingly male. By January 1949, with readers in Canada and Europe, its masthead called it the international journal of Alcoholics Anonymous. The world was noticing: by September 1946 the New York Public Library had started a Grapevine file, though the first three issues were already out of print.
+      FACILITATOR TIP: The year 1948 is firm for the new size; only one source gives a month, so don't name one. A Grapevine fact sheet says early groups adopted it as the international journal in 1946; most sources say by January 1949, as the slide does.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: aagrapevine.org/evolution-magazine and About AA (F-13), Summer 1996, p. 1 (digest size and color, 1948); Box 4-5-9, Aug.–Sept. 2004, p. 1 (women in AA); Service Manual (2026–2028), p. 80 and aagrapevine.org/history-aa-grapevine (January 1949); aagrapevine.org/magazine/1946/sep/new-york-library-needs-first-three-issues-aa-grapevine.
+      TRANSITION: And in 1950, the Grapevine carried a proposal that changed how AA serves itself.
+
+  - id: "third-legacy-1950"
+    layout: "bullets"
+    title: "1950: “Your Third Legacy”"
+    items:
+      - "June 1950: the Grapevine addresses its report on the coming First International Convention to Dr. Bob, then in hospital"
+      - "1950, Cleveland: the Convention adopts the Twelve Traditions"
+      - "December 1950: “Your Third Legacy,” signed by Dr. Bob and Bill W., proposes that the groups form a General Service Conference"
+      - "Dr. Bob dies on November 16, 1950; the Grapevine's memorial issue follows in January 1951"
+    takeaway: "The General Service Conference was first proposed on the Grapevine's pages."
+    source: "Sources: aagrapevine.org/magazine/1950/jun/report-dr-bob · aagrapevine.org/magazine/1950/dec/your-third-legacy · aa.org/the-beginnings-of-the-twelve-traditions · aagrapevine.org/magazine/1951/jan/dr-bob"
+    minutes: 1.25
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: In June 1950 the Grapevine addressed its report on the coming First International Convention in Cleveland to Dr. Bob, who was then in hospital. That Convention adopted the Twelve Traditions. In the December 1950 Grapevine, an article called 'Your Third Legacy', signed by Dr. Bob and Bill W., proposed that the groups form a General Service Conference. Dr. Bob had died on November 16, 1950, before that issue came out: the article was written before his death, and the same issue carried a late news flash. Bill W.'s tribute ran in January 1951, in a memorial issue that AA Grapevine still sells in facsimile.
+      IF TIME, ASK: Why do you think Bill and Dr. Bob chose the Grapevine to propose the Conference?
+      SOURCES: aagrapevine.org/magazine/1950/jun/report-dr-bob; aa.org/the-beginnings-of-the-twelve-traditions (1950); aagrapevine.org/magazine/1950/dec/your-third-legacy and Service Manual (2026–2028), p. 170 (Your Third Legacy); aagrapevine.org/magazine/1951/jan/dr-bob and Grapevine, June 1964, p. 2 (Dr. Bob's death; the news flash); Grapevine Catalog 2026, p. 15 (the memorial issue).
+      TRANSITION: Four months later, the first General Service Conference met.
+
+  # ===================================================================
+  #  PART 3 · 1951–1994: the Conference era — the Advisory Actions (M-39) about the Grapevine, the most meaningful
+  #  of each decade, in the action's own words where a word is quoted
+  # ===================================================================
+  - id: "part-3"
+    layout: "section"
+    number: 3
+    title: "1951–1994: The Conference era"
+    subtitle: "What the groups decided about their magazine, year by year"
+    accent: "navy"
+    minutes: 0.25
+    notes: |
+      SAY: Part three. From 1951 the groups speak through the General Service Conference, and the Conference has spoken about the Grapevine in most years since. Here are the decisions that shaped the magazine, and our service.
+      SOURCES: M-39 (Advisory Actions), pp. 51–58 (the Grapevine and La Viña section, year by year).
+      {not:short} TRANSITION: It begins in April 1951.
+      {only:short} TRANSITION: Here are the 1950s.
+
+  - id: "first-conference"
+    layout: "bullets"
+    title: "April 1951: the first General Service Conference"
+    items:
+      - "37 delegates from the U.S. and Canada meet with the trustees, Bill W. and staff from GSO and the Grapevine"
+      - "Grapevine staff have been members of the Conference from the very start"
+      - "The Grapevine is losing money: without real improvement by October 1, 1951, its price should go up"
+      - "Some mild promotion to grow circulation, such as a four-month trial subscription for $1"
+      - "1952: the Grapevine may also report non-AA news that matters to AA readers"
+    takeaway: "The Grapevine is almost seven years older than the Conference."
+    source: "Sources: M-39 (Advisory Actions), pp. 7, 51 · Markings, Summer 2009"
+    minutes: 1.25
+    optional: true
+    notes: |
+      SAY: At the first General Service Conference, in April 1951, thirty-seven delegates from the U.S. and Canada met with the trustees, Bill W. and staff from the General Service Office and the Grapevine. Accredited Grapevine staff have been Conference members from the very start. That first Conference found the magazine losing money and said that, without real improvement by October 1, 1951, the price should go up to protect the Foundation's reserve. It also suggested some mild promotion to grow circulation, like a four-month trial subscription for one dollar, and it saw a filmstrip on the Grapevine's and GSO's services and said they 'should not be curtailed'. In 1952 it backed the Grapevine's policy of also reporting outside news when it matters to AA readers.
+      DO: If you did the warm-up, here is the first answer: the Grapevine is older than the Conference.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: Markings (F-151), Summer 2009 and M-39 (Advisory Actions), p. 7 (April 1951, 37 delegates, Grapevine staff); M-39, p. 51 (1951: the price, the trial subscription; 1952: outside news), p. 38 (the filmstrip).
+      TRANSITION: Through the rest of the 1950s, the Conference shaped how groups would carry the magazine.
+
+  - id: "actions-1950s"
+    layout: "table"
+    title: "The 1950s: a reporter, then a representative"
+    header: ["Year", "What the Conference decided"]
+    rows:
+      - ["1954", "A Grapevine committee meets at the Conference for the first time; each group may name a “Grapevine reporter”"]
+      - ["1955", "A Grapevine representative in each group, “heartily endorsed”: the start of the GVR"]
+      - ["1957", "A copy goes from 25 to 35 cents, “a necessity for the financial survival of the Grapevine”"]
+      - ["1958", "Occasional 48-page issues, no heavy promotion, a $10,000 emergency reserve"]
+      - ["1959", "A permanent area Grapevine representative; the Grapevine, a special tool of communication in AA"]
+    widths: [1.6, 10.2]
+    first_col_bold: true
+    source: "Sources: Conference Advisory Actions (M-39), pp. 51–52 · P-52 (2026), p. 7"
+    minutes: 1.75
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: In 1954 a Grapevine committee met at the Conference for the first time, and the Conference suggested that each group name a 'Grapevine reporter' to handle subscriptions and encourage members to send stories. In 1955 the committee 'heartily endorsed' a Grapevine representative in each group: that is the start of the GVR. In 1957 a copy went from twenty-five to thirty-five cents, 'a necessity for the financial survival of the Grapevine'. In 1958 the Conference allowed occasional 48-page issues, opposed heavy promotion and kept a ten-thousand-dollar emergency reserve. And in 1959 it asked for a permanent area Grapevine representative and called the Grapevine a special tool of communication in AA.
+      {not:short} IF TIME, SAY: Also in 1954 the trustees set up the General Service Board Reserve Fund, which stands behind AA Grapevine to this day. And in 1958 the Agenda Committee decided that a full afternoon was too much time to spend on the Grapevine.
+      FACILITATOR TIP: The committee met as the Conference Committee on the Grapevine from 1954; since 2020 it is the Conference Committee on Grapevine and La Viña.
+      SOURCES: M-39 (Advisory Actions), p. 51 (1954, 1955, 1957, 1958), p. 52 (1959), p. 7 (the Agenda Committee); P-52 (2026), p. 7 (the committee since 1954); Service Manual (2026–2028), p. 65 (the Reserve Fund, 1954).
+      TRANSITION: In the 1960s, the Conference talked about how we present the magazine, and about Spanish.
+
+  - id: "actions-1960s"
+    layout: "table"
+    title: "The 1960s: an informative attitude"
+    header: ["Year", "What the Conference decided"]
+    rows:
+      - ["1960", "Grapevine presentations keep an “informative attitude” rather than a “hard sell”"]
+      - ["1961", "Groups may send a gift subscription each month: to a doctor, a minister, a library, a prison or a hospital"]
+      - ["1962", "Retiring delegates become GVRs, toward a GVR in every group; subscriptions for newcomers, “a useful tool of sobriety”"]
+      - ["1962", "At the request of the delegate from Puerto Rico: look into printing the Grapevine in Spanish"]
+      - ["1967", "The Serenity Prayer in every issue (since July 1967)"]
+      - ["1968", "The Grapevine is “the voice of individual A.A. members”: it prints their opinions, without endorsing them"]
+    widths: [1.6, 10.2]
+    first_col_bold: true
+    source: "Sources: Conference Advisory Actions (M-39), pp. 52–53 · aagrapevine.org/aa-grapevines-contributions-aa"
+    minutes: 1.75
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: In 1960 the Conference asked that Grapevine presentations keep an 'informative attitude' rather than a 'hard sell': that is still how we talk about the magazines, and how this presentation tries to. In 1961 it encouraged groups to send a gift subscription every month to a doctor, a minister, a library, a prison or a hospital, an early root of today's Carry the Message. In 1962 it asked retiring delegates to become Grapevine representatives, toward a GVR in every group, and recommended subscriptions for newcomers 'as a useful tool of sobriety'. Also in 1962, at the request of the delegate from Puerto Rico, it asked the Grapevine boards to look into printing the Grapevine in Spanish, thirty-three years before La Viña was approved. After a 1967 action, the Serenity Prayer has been in every issue since July 1967. And in 1968 the Conference called the Grapevine 'the voice of individual A.A. members'.
+      FACILITATOR TIP: Don't say the Serenity Prayer was 'first published' in the Grapevine: it reached AA in the early 1940s, and the Grapevine helped make it familiar. The 1962 action says 'retiring' delegates.
+      SOURCES: M-39 (Advisory Actions), p. 52 (1960, 1961, 1962), p. 53 (1967, 1968); aagrapevine.org/aa-grapevines-contributions-aa (July 1967); SMF-129 (the Serenity Prayer's origin).
+      TRANSITION: The 1970s and 1980s built the service structure many of us serve in now.
+
+  - id: "actions-1970s-1980s"
+    layout: "table"
+    title: "The 1970s and 1980s: chairs, tables and the international journal"
+    header: ["Year", "What the Conference decided"]
+    rows:
+      - ["1971", "It affirms the spirit and the wording of the Responsibility Declaration"]
+      - ["1973", "Each area chooses a Grapevine chair, to build a structure with the groups"]
+      - ["1977", "Delegates set up area Grapevine committees; a Grapevine in every new-group kit"]
+      - ["1978", "A Grapevine table at every conference, convention and assembly"]
+      - ["1979", "Prepaid gift certificates: the tool behind today's gift subscriptions"]
+      - ["1986", "AA Grapevine is “the” international journal of AA (in 1985 it had said “an”)"]
+      - ["1988", "The magazine's format and editorial policy are its editorial staff's right of decision"]
+    widths: [1.6, 10.2]
+    first_col_bold: true
+    source: "Sources: Conference Advisory Actions (M-39), pp. 53–55 · Grapevine Workbook (2026), p. 29 · GV News, July 2025"
+    minutes: 1.75
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: In 1971 the Conference affirmed both the spirit and the wording of the Responsibility Declaration, the 'I am responsible' we'll say at the end. In 1973 it asked each area to choose a Grapevine chair to build a structure with the groups: that is the origin of today's Area Grapevine and La Viña chair. In 1977 delegates became responsible for setting up area Grapevine committees, and GSO began putting a Grapevine in every new-group kit. In 1978 the Conference asked for a Grapevine information table at every conference, convention and assembly, like the one our committee keeps. In 1979 came prepaid gift certificates, the tool behind today's gift subscriptions. In 1986 it recognized AA Grapevine as 'the' international journal of AA. And in 1988 it said the magazine's format and editorial policy are the editorial staff's right of decision.
+      {not:short} IF TIME, SAY: Along the way: in 1971 the Conference let the board raise a copy from 35 to 50 cents if costs required it; in 1974 the Conference noted that 'The Grapevine protects anonymity at all times'; in 1981 it asked for district Grapevine representatives; in 1983 the first audio, a trial cassette; in 1988 a Grapevine awareness month, Grape-a-thons and workshops, like our own Grape-a-Thon; and in 1989 it asked delegates to explain that the Grapevine does not accept group contributions.
+      SOURCES: Grapevine Workbook (March 2026), p. 29 (1971); M-39 (Advisory Actions), p. 53 (1971 price, 1973, 1974, 1977, 1978), p. 54 (1979, 1981, 1983, 1985, 1986), p. 55 (1988, 1989); GV News, July 2025 (1988, the editorial staff's right of decision); GV News, July 2026 (Grapevine awareness month).
+      TRANSITION: That 1986 decision answers a question we still hear today.
+
+  - id: "international-journal"
+    layout: "bullets"
+    title: "1986: AA's international journal"
+    items:
+      - "A monthly magazine can't go through the Conference-approval process issue by issue: it “would never go to press”"
+      - "1985: the Conference recognizes the Grapevine as “an” international journal of AA"
+      - "1986: it corrects the word: “the” international journal of Alcoholics Anonymous"
+      - "The recognition extends to La Viña: together they are AA's international journals"
+      - "The Conference reviews Grapevine's policies and book topics, not each issue; its Charter protects the editor's right to accept or reject material"
+    takeaway: "Say “recognized by the Conference as AA's international journal,” not “Conference-approved literature.”"
+    source: "Sources: M-39 (Advisory Actions), p. 54 · Service Manual (2026–2028), pp. 82, 170 · P-52 (2026), p. 6"
+    minutes: 1.25
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: Here's the honest answer to 'Is the Grapevine Conference-approved?'. Because each monthly issue cannot go through the Conference-approval process, a monthly magazine 'would never go to press' that way. So in 1985 the Conference recognized the Grapevine as 'an' international journal of AA, and in 1986 it corrected the word: 'the' international journal of Alcoholics Anonymous. That recognition extends to La Viña, so together they are AA's international journals. The Conference reviews the Grapevine's policies and the topics of its books, not the magazine's content, and the Conference Charter protects the editor's right to accept or reject material.
+      FACILITATOR TIP: If a group has a 'Conference-approved literature only' custom, this is useful information for its group conscience. Share it and let the group decide.
+      SOURCES: M-39 (Advisory Actions), p. 54 (1985, 1986); Service Manual (2026–2028), pp. 82, 121, 126, 170 (Appendix T); P-52 (2026), p. 6 ('would never go to press'); aagrapevine.org/grapevine-editorial-policy.
+      {not:short} TRANSITION: Meanwhile, inside the magazine, some of AA's best-loved pages appeared.
+      {only:short} TRANSITION: And all that time, Spanish-speaking members were asking for a magazine of their own.
+
+  - id: "milestones"
+    layout: "agenda"
+    title: "Inside the magazine, 1955–2009"
+    items:
+      - { time: "1955", title: "“The Man on the Bed”", detail: "A volunteer illustrator's painting of Bill W. and Dr. Bob's visit to AA number three, in the December centerfold" }
+      - { time: "1956–57", title: "The slogans, hand-lettered", detail: "First Things First, Easy Does It, Live and Let Live and two more, one per issue" }
+      - { time: "1958", title: "“The Next Frontier: Emotional Sobriety”", detail: "Bill W., in the January 1958 Grapevine" }
+      - { time: "1962", title: "Victor E. makes his debut", detail: "The cartoon character who comes close to a drink, and always walks away (July 1962)" }
+      - { time: "1965", title: "“I am responsible…”", detail: "The Responsibility Declaration, written for the Toronto Convention by a former Grapevine editor and trustee" }
+      - { time: "1989", title: "The first full-color cover", detail: "June 1989; most covers in full color since 1994" }
+      - { time: "1994", title: "Fifty years: 600 issues in a row", detail: "June 1994, with more than 122,000 subscribers" }
+      - { time: "2009", title: "Full color and staple-free", detail: "For the 65th anniversary, so it can go into prisons that ban staples" }
+    source: "Sources: aagrapevine.org/evolution-magazine · aagrapevine.org/aa-grapevines-contributions-aa · Grapevine Workbook (2026), p. 17 · Box 4-5-9, Feb.–Mar. 1994, p. 3"
+    minutes: 1.25
+    optional: true
+    notes: |
+      SAY: Some of AA's best-loved pages appeared inside the magazine. In December 1955 the centerfold was 'The Man on the Bed', a volunteer illustrator's painting that recalls Bill W. and Dr. Bob's Twelfth Step visit to AA number three. In late 1956 and early 1957 the slogans first appeared in their familiar hand-lettered form, one per issue. In January 1958 came Bill W.'s 'The Next Frontier: Emotional Sobriety'. In July 1962 Victor E., the cartoon character who comes close to a drink and always walks away, made his debut. The Responsibility Declaration was written for the 1965 International Convention in Toronto by a former Grapevine editor and trustee. The first full-color cover came in June 1989; the 50th anniversary, in June 1994, marked exactly 600 issues in a row. And in March 2009, for its 65th anniversary, the magazine became full color and staple-free, so it can go into prisons that ban staples.
+      FACILITATOR TIP: The painting and the cartoons are AA Grapevine's artwork and may not be shown: describe them in words. Bill W. wrote about 150 articles for the Grapevine, nearly all collected in 'The Language of the Heart'.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: aagrapevine.org/evolution-magazine (1955, 1989, 2009); aagrapevine.org/aa-grapevines-contributions-aa (the slogans, the Responsibility Declaration); Grapevine Workbook (March 2026), p. 17 (1958); aagrapevine.org/magazine/1995/jul/victor-e (1962); Box 4-5-9, Feb.–Mar. 1994, p. 3 and aagrapevine.org/magazine/1993/jun/year-ahead (1994); Service Manual (2026–2028), p. 170 (about 150 articles).
+      TRANSITION: How did the magazine pay for all this? Not easily.
+
+  # The money story as AA's sources tell it: the 1958 action and Grapevine's 1974 account (in the black by 1964,
+  # sending money to the General Fund from 1967), never the founders' 1954 "self-sustaining".
+  - id: "paying-its-way"
+    layout: "flow"
+    title: "Paying its own way"
+    steps:
+      - { title: "1951", text: "Losing money; a price rise if things don't improve" }
+      - { title: "1957", text: "From 25 to 35 cents, for its “financial survival”" }
+      - { title: "1964", text: "In the black, after twenty years in the red" }
+      - { title: "1967", text: "For the first time, money for the General Fund" }
+      - { title: "Today", text: "No contributions, no advertising: subscriptions and books" }
+    source: "Sources: M-39 (Advisory Actions), p. 51 · Grapevine, June 1974 (“Thirty Years of Grapevine History”), p. 3 · Service Manual (2026–2028), p. 68"
+    minutes: 1.25
+    optional: true
+    notes: |
+      SAY: The Grapevine has always lived on what readers pay for it, and that was hard for a long time. In 1951 it was losing money. In 1957 the price went up 'as a necessity for the financial survival of the Grapevine', and in 1958 the Conference admitted it might not pay its own way 'for some time'. After running in the red for its first twenty years, it came into the black in 1964 and repaid a loan of more than eleven thousand dollars; in 1967, for the first time, it sent money to the General Fund. Today AA Grapevine, Inc. accepts no contributions, no advertising and no membership fees.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: M-39 (Advisory Actions), p. 51 (1951, 1957, 1958); Grapevine, June 1974 ('Thirty Years of Grapevine History'), p. 3 (1964, 1967); Service Manual (2026–2028), p. 68 (today).
+      TRANSITION: All this time, Spanish-speaking members were asking for a magazine of their own.
+
+  # ===================================================================
+  #  PART 4 · La Viña: AA's meeting in print in Spanish
+  # ===================================================================
+  - id: "part-4"
+    layout: "section"
+    number: 4
+    title: "La Viña: our meeting in print in Spanish"
+    subtitle: "From a request in 1962 to thirty years in 2026"
+    accent: "lv"
+    minutes: 0.25
+    notes: |
+      SAY: Part four is La Viña's story. It began with a request from Spanish-speaking members, and in July 2026 La Viña turned thirty.
+      SOURCES: M-39 (Advisory Actions), p. 52 (1962); aalavina.org/edicion-de-revista/julio-agosto-2026 (thirty years).
+      {not:short} TRANSITION: The request goes back further than most people think.
+      {only:short} TRANSITION: In 1995, the Conference said yes.
+
+  - id: "spanish-roots"
+    layout: "agenda"
+    title: "Before La Viña: Spanish-speaking members ask"
+    items:
+      - { time: "1962", title: "Could the Grapevine be printed in Spanish?", detail: "At the request of the delegate from Puerto Rico, the Conference asks the boards to look into it" }
+      - { time: "1963", title: "Still under review", detail: "Plans for the Grapevine in Spanish and other languages" }
+      - { time: "1986", title: "Trial tapes in Spanish and in French", detail: "Even at a possible loss" }
+      - { time: "1980s", title: "Late in the decade, the idea of a Spanish magazine grows", detail: "As the Spanish-speaking Fellowship in the U.S. and Canada grows fast" }
+      - { time: "1991", title: "An article in Spanish every month", detail: "In the Grapevine, from September 1991 to June 1996" }
+      - { time: "1993", title: "A Spanish newsletter? Not “at this time”", detail: "Studied in 1992; staffing and cost; other ways to reach Spanish speakers" }
+    source: "Sources: M-39 (Advisory Actions), pp. 52, 54–55 · Box 4-5-9, Summer 2021, p. 1 · aalavina.org/Historia-de-LV"
+    minutes: 1.5
+    optional: true
+    notes: |
+      SAY: In 1962, at the request of the delegate from Puerto Rico, the Conference asked the Grapevine boards to look into printing the Grapevine in Spanish, and in 1963 it kept reviewing plans for Spanish and other languages. In 1986 it asked for trial tapes in Spanish and in French, even at a possible loss. In the late 1980s, as the Spanish-speaking Fellowship in the U.S. and Canada grew fast, the idea of a magazine in Spanish modeled on the Grapevine grew with it. Because Spanish-speaking members asked through the service structure, the 1991 Conference asked the Grapevine to print at least one article in Spanish every month; those articles ran from September 1991 to June 1996. In 1992 the Conference had a quarterly Spanish newsletter studied, and in 1993 decided not to start one 'at this time', because of staffing and cost.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: M-39 (Advisory Actions), p. 52 (1962), p. 52 (1963), p. 54 (1986), p. 55 (1991, 1992, 1993); Box 4-5-9, Summer 2021, p. 1 (the late 1980s); aalavina.org/Historia-de-LV and aagrapevine.org/history-aa-lavina (September 1991 to June 1996).
+      TRANSITION: Then, in 1995, the Conference said yes.
+
+  - id: "approved-1995"
+    layout: "bullets"
+    title: "1995: the Conference says yes"
+    items:
+      - "The General Service Conference approves a Spanish edition of the Grapevine, every two months, as a five-year trial"
+      - "Up to five years of Reserve Fund money; start-up costs estimated at $84,000"
+      - "Summer 1995: a pilot issue entirely in Spanish, with no name yet, at the International Convention in San Diego"
+      - "Probably the same issue: a July 1995 special Spanish edition of the Grapevine, a lighthouse on its cover and {lang:es}“Recuperación · Unidad · Servicio”{/lang}"
+      - "Not “El Grapevine” but **La Viña**, “the vineyard,” where grapes, cooperation and spiritual growth flourish"
+    takeaway: "La Viña was born because Spanish-speaking members asked, through the service structure."
+    source: "Sources: M-39 (Advisory Actions), p. 56 · aalavina.org/Historia-de-LV · Box 4-5-9, Summer 2021, p. 1 · aagrapevine.org/history-aa-lavina"
+    minutes: 1.5
+    version_minutes: { short: 1.25 }
+    notes: |
+      {only:short} SAY: The request went back to 1962, when the delegate from Puerto Rico asked whether the Grapevine could be printed in Spanish, and from September 1991 the Grapevine printed an article in Spanish every month.
+      SAY: In 1995 the General Service Conference approved a bimonthly Spanish edition of the Grapevine as a five-year trial, with up to five years of Reserve Fund money and start-up costs estimated at 84,000 dollars. The Grapevine took a business plan to the trustees' Finance Committee, which approved it. That summer a pilot issue entirely in Spanish, with no name yet, was handed out at the International Convention in San Diego and met with great enthusiasm. It was probably the same issue as the special Spanish edition of the Grapevine dated July 1995, with a lighthouse on its cover and the words 'Recuperación, Unidad, Servicio'. At first the name 'El Grapevine' was considered, but the new magazine would have its own identity, so it got its own name: La Viña, the vineyard, an echo of the Grapevine and the place where grapes, cooperation and spiritual growth flourish.
+      FACILITATOR TIP: Two sources say the Conference asked for La Viña 'in 1996'; the Advisory Action is from 1995. Say 'approved in 1995, first issue in 1996'. The San Diego pilot issue and the July 1995 special edition are probably one issue, told two ways: don't count them as two.
+      SOURCES: M-39 (Advisory Actions), p. 56 (1995); aagrapevine.org/history-aa-lavina and aalavina.org/Historia-de-LV (the business plan; July 1995); Box 4-5-9, Summer 2021, p. 1 and Box 4-5-9, Aug.–Sept. 1996, p. 3 (the San Diego pilot issue; the name); aalavina.org's 'Historia de LV' (2020), the name.
+      TRANSITION: And in 1996, the first La Viña came off the press.
+
+  - id: "first-la-vina"
+    layout: "bullets"
+    title: "1996: the first La Viña"
+    items:
+      - "La Viña's first issue (July/August 1996) came off the press in June 1996: Volume 1, Number 1"
+      - "Its opening editorial: {lang:es}“Esta es tu casa”{/lang} (This is your home)"
+      - "About 7,000 copies, for readers in the U.S., Canada, Mexico, Central and South America, the Caribbean and Europe"
+      - "$7.50 a year; readers could switch an English subscription to the Spanish edition"
+      - "At first mostly stories translated from the Grapevine; today most of La Viña is written in Spanish"
+    takeaway: "La Viña keeps its anniversary in July."
+    source: "Sources: aalavina.org/Historia-de-LV · aalavina.org/revista/julio-agosto-1996/esta-es-tu-casa · Box 4-5-9, Aug.–Sept. 1996, p. 3 · Box 4-5-9, Summer 2021, pp. 1–2"
+    minutes: 1.75
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: La Viña's first issue, dated July/August 1996, Volume 1, Number 1, came off the press in June 1996. Its opening editorial was called 'Esta es tu casa', this is your home. About seven thousand copies went to readers in the United States, Canada, Mexico, Central and South America, the Caribbean and Europe. A year cost seven dollars and fifty cents, and readers could switch an English subscription to the Spanish edition. Its first editor, on the Grapevine staff, was a Colombian-born writer and translator. At first La Viña relied mostly on stories translated from the Grapevine, with a few written in Spanish; thanks to its readers, most of what it prints today is written in Spanish. And La Viña keeps its anniversary in July.
+      {not:short} FACILITATOR TIP: If you did the warm-up, here is the third answer: 1996. If you have time for La Viña's own video, it's the next slide; it starts switched off ({ui:customize} → {ui:slides}).
+      {only:short} FACILITATOR TIP: Some sources say July 1996: that's the cover date. The issue was printed in June. For one word, say '1996'.
+      SOURCES: aalavina.org/Historia-de-LV and Service Manual (2026–2028), p. 80 (June 1996, its readers); aalavina.org/revista/julio-agosto-1996/esta-es-tu-casa and Box 4-5-9, Aug.–Sept. 1996, p. 3 (Volume 1, Number 1; the price); Box 4-5-9, Summer 2021, pp. 1–2 (about 7,000 copies; the first editor; translations).
+      TRANSITION: Over thirty years, La Viña grew into a magazine of its own.
+
+  # La Viña's own video (the committee's copy; English subtitles are part of the picture): its first 2:12, from its
+  # beginnings to what it offers today. Starts switched off: the Presenter turns it on for a bilingual room.
+  - id: "watch-la-vina"
+    layout: "video"
+    media: "lv-su-historia"
+    title: "La Viña tells its own story"
+    intro: "In Spanish, with English subtitles in the picture: the first two minutes of La Viña's video."
+    end: 132
+    caption: "From AA Grapevine's video “La Viña: su historia y el impacto en la comunidad hispana de AA” (2024)"
+    minutes: 2.5
+    optional: true
+    starts_off: true
+    notes: |
+      SAY: La Viña has its own short video, in Spanish with English subtitles in the picture. Let's watch its first two minutes: how La Viña was born, and what it offers today.
+      DO: This slide starts switched off: turn it on in {ui:customize} → {ui:slides} for a bilingual room, or when you have the time. Click Play on the slide, or press K (in the {ui:presenter_view}, K or its button shows the player on the room screen). Google Drive's own player opens on the slide and starts by itself; if it doesn't, press its Play. It plays from the committee's Google Drive, so it needs internet.
+      STOP: It doesn't stop by itself. Pause it at 2:12, right after '{lang:es}…y una aplicación para teléfono inteligente{/lang}', before it turns to La Viña's editorial policy, then go to the next slide (first click outside the player: while it has the focus, your keys and clicker work Drive's player, not the slides).
+      OPTIONAL: not counted in either version; it adds about two and a half minutes.
+      SOURCES: AA Grapevine's video 'La Viña: su historia y el impacto en la comunidad hispana de AA', published August 21, 2024 (youtube.com/watch?v=Bqb1FP0lx1E), 0:00–2:12, played from the committee's copy in its Google Drive.
+      TRANSITION: Here's how La Viña grew over thirty years.
+
+  - id: "la-vina-grows"
+    layout: "agenda"
+    title: "La Viña grows, 1997–2026"
+    items:
+      - { time: "1997", title: "In the Service Manual", detail: "And information about both magazines for prisons and treatment facilities" }
+      - { time: "2000", title: "27 issues, more than 250 RLVs", detail: "Nearly 10% of its circulation outside the U.S. (December 2000)" }
+      - { time: "2001", title: "La Viña continues", detail: "Published by AA Grapevine, supported by the General Service Board, as a service to the Fellowship" }
+      - { time: "2003", title: "RLVs named in an Advisory Action", detail: "For the first time, beside GvRs" }
+      - { time: "2004", title: "For the Spanish Big Book", detail: "The Conference asks that its third edition include stories selected from La Viña" }
+      - { time: "2010", title: "“Spiritual parity”", detail: "From 2011, a perfect-bound, 68-page magazine" }
+      - { time: "2020", title: "A Conference committee named for both", detail: "The Conference Committee on Grapevine and La Viña" }
+      - { time: "2026", title: "Thirty years", detail: "The July/August 2026 issue celebrates La Viña's 30th anniversary" }
+    source: "Sources: M-39 (Advisory Actions), pp. 56–57, 97–99 · aagrapevine.org/magazine/2000/dec/update-la-vina · aalavina.org/edicion-de-revista/julio-agosto-2026"
+    minutes: 2
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: In 1997 the Conference added La Viña to the Service Manual and asked that information about both magazines go to prisons and treatment facilities. By December 2000 La Viña had published 27 issues, had a network of more than 250 La Viña representatives in the U.S., and sent nearly ten percent of its circulation outside the country. After the five-year trial, the 2001 Conference recommended that La Viña continue to be published by AA Grapevine and supported by the General Service Board as a service to the Fellowship. In 2003 an Advisory Action named La Viña representatives, RLVs, for the first time. In 2004 the Conference asked that the third edition of the Spanish Big Book include stories selected from La Viña. In 2010 it asked for La Viña's 'spiritual parity' with the Grapevine: from 2011, a perfect-bound magazine of 68 pages; in 2018 the Conference recommended it stay that way, six times a year, in full color. In 2020 the Conference committee was renamed the Conference Committee on Grapevine and La Viña. And in July 2026 La Viña turned thirty.
+      {not:short} IF TIME, SAY: In 2020 La Viña reached about 9,000 subscribers in some 30 countries, including places where AA is fairly new, such as Cuba, and many prisons. For the 30th anniversary, the Grapevine and La Viña staff wrote that La Viña did not just translate: it gave Hispanic members a platform to speak in their own voice.
+      FACILITATOR TIP: Say La Viña 'continues', the 2001 action's word, not 'became permanent'.
+      SOURCES: M-39 (Advisory Actions), p. 56 (1997, 2001, 2003), pp. 97–99 (2004), p. 56 (2010), p. 57 (2018, 2020); aagrapevine.org/magazine/2000/dec/update-la-vina (2000); aalavina.org's 'Historia de LV' (2020, about 30 countries); aalavina.org/edicion-de-revista/julio-agosto-2026 and aalavina.org/revista/julio-agosto-2026/mas-alla-de-las-paginas (2026).
+      TRANSITION: Both magazines also became much more than paper.
+
+  # ===================================================================
+  #  PART 5 · Books, audio and the digital era
+  # ===================================================================
+  - id: "part-5"
+    layout: "section"
+    number: 5
+    title: "Books, audio and the digital era"
+    subtitle: "From the first book in 1960 to apps and podcasts"
+    accent: "vine"
+    minutes: 0.25
+    notes: |
+      SAY: Part five. The magazines grew into books, into audio, and in the last thirty years into websites, an archive, apps and podcasts.
+      SOURCES: P-52 (2026), pp. 9–10; Service Manual (2026–2028), p. 83.
+      {not:short} TRANSITION: First, the books.
+      {only:short} TRANSITION: Here are the digital years, in eight steps.
+
+  - id: "books"
+    layout: "agenda"
+    title: "From the magazine to the bookshelf"
+    items:
+      - { time: "1960", title: "_AA Today_, the first Grapevine book", detail: "For AA's 25th anniversary, at the International Convention in Long Beach" }
+      - { time: "1985–86", title: "_Best of the Grapevine_", detail: "An anthology of articles from the magazine" }
+      - { time: "1988", title: "_The Language of the Heart_", detail: "Nearly all of Bill W.'s Grapevine articles (October 1988): still its most popular book" }
+      - { time: "2020", title: "The Daily Quote Book", detail: "In English, Spanish and French, for the International Convention" }
+      - { time: "2021", title: "{lang:es}_Mujeres en AA_{/lang}", detail: "44 stories; all but two written for La Viña by Spanish-speaking women" }
+      - { time: "2024", title: "_Our Twelve Steps_", detail: "Members' stories on working the Steps, later {lang:es}_Nuestros Doce Pasos_{/lang}" }
+      - { time: "2026", title: "{lang:es}_Despertares espirituales_{/lang}", detail: "From La Viña, September 10, 2026" }
+    takeaway: "More than a dozen stories in the Big Book's second, third and fourth editions first appeared in the Grapevine."
+    source: "Sources: Grapevine, June 1964, p. 3 · M-39 (Advisory Actions), pp. 52, 54–55 · Grapevine Catalog 2026, p. 4 · aagrapevine.org/aa-grapevines-contributions-aa"
+    minutes: 1.25
+    optional: true
+    notes: |
+      SAY: The first Grapevine book, 'AA Today', was unveiled at the 1960 International Convention in Long Beach, California, for AA's 25th anniversary. By 1985 and 1986 there was an anthology, 'Best of the Grapevine'. In October 1988 came 'The Language of the Heart', with nearly all of Bill W.'s Grapevine articles: about 25,000 copies sold by the end of that year, and it is still the Grapevine's most popular book. In 2025 it was the theme of the International Convention, AA's 90th. More recent books include the Daily Quote Book in three languages (2020), La Viña's 'Mujeres en AA' (2021), 'Our Twelve Steps' (2024) and La Viña's 'Despertares espirituales' (September 2026). And more than a dozen stories in the Big Book's second, third and fourth editions first appeared in the Grapevine.
+      FACILITATOR TIP: A Grapevine handbook says books 'since 1951' but names no 1951 title; say 1960, the first Grapevine book.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: Grapevine, June 1964 ('The Grapevine Starts Its Twenty-First Year'), p. 3 and M-39, p. 52 (AA Today, 1960); aagrapevine.org/magazine/1985/nov/po-box-1980 and M-39, p. 54 (Best of the Grapevine); Box 4-5-9, Oct.–Nov. 1988, p. 1 and Grapevine Catalog 2026, pp. 4, 13 (The Language of the Heart); aagrapevine.org/daily-quote-books; Box 4-5-9, Summer 2021, p. 2 (Mujeres en AA); aagrapevine.org/new-book-april-2024; La Viña News, Sept.–Oct. 2026, p. 1 (Despertares espirituales); aagrapevine.org/aa-grapevines-contributions-aa (the Big Book stories).
+      TRANSITION: The magazines also learned to speak.
+
+  - id: "audio"
+    layout: "bullets"
+    title: "Listening: from cassettes to members' own voices"
+    items:
+      - "1983: a trial cassette of classic Grapevine articles; from 1984, at least one tape a year"
+      - "2012: members may call in and record their own story; it goes through the same editorial process as print"
+      - "Today every Grapevine story is also offered in audio, and La Viña records every issue"
+      - "Record yours by phone, about seven minutes: Grapevine {live:gv_audio_phone}, La Viña {live:lv_audio_phone}"
+      - "Stories by Deaf members in American Sign Language, signed by professional interpreters to protect anonymity"
+    takeaway: "Cassettes from the 1980s; members' recorded stories since 2012."
+    source: "Sources: M-39 (Advisory Actions), pp. 54, 57 · Grapevine Workbook (2026), p. 13 · aagrapevine.org/audio-portal · aalavina.org/graba-tu-historia"
+    minutes: 1.25
+    optional: true
+    notes: |
+      SAY: The first Grapevine audio was a trial cassette of classic articles, recommended in 1983; after a good response, the 1984 Conference asked for at least one tape a year. In 2012 the Conference approved an audio plan: members can call in and record their own story, which goes through the same editorial process as a printed one; today that is the Audio Project, and La Viña's 'Graba tu historia'. Today every story in each Grapevine issue is also offered in audio, read by professional actors, and La Viña records every issue, online from its publication day. Grapevine also offers stories by Deaf members in American Sign Language, signed by professional interpreters to protect anonymity.
+      FACILITATOR TIP: When the full audio edition began isn't stated in the sources: don't give a year. The phone lines on the slide come from the committee website and stay current.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: M-39 (Advisory Actions), p. 54 (1983, 1984), p. 57 (2012); Grapevine Workbook (March 2026), p. 13 and La Viña News, Nov.–Dec. 2026, p. 3 (audio of every story and issue); aagrapevine.org/audio-portal and aalavina.org/graba-tu-historia (recording by phone); aagrapevine.org/announcement-asl-videos.
+      TRANSITION: And then came the internet.
+
+  - id: "online"
+    layout: "agenda"
+    title: "Online, 1998–2026"
+    items:
+      - { time: "1998", title: "Grapevine begins reaching out online", detail: "Its website, built in 1997, had visitors from more than 71 countries within months" }
+      - { time: "2004", title: "The Digital Archive opens", detail: "June 1, 2004, for the 60th anniversary: more than 12,000 articles and letters since 1944" }
+      - { time: "2011", title: "Digital channels", detail: "Phones, tablets, e-readers and apps, keeping the Traditions of attraction, anonymity and non-affiliation" }
+      - { time: "2018", title: "YouTube", detail: "Approved by the 2017 Conference, with comments never shown" }
+      - { time: "2020", title: "Free for everyone during the pandemic", detail: "From March 2020: every Grapevine and La Viña issue, with audio" }
+      - { time: "2021", title: "Instagram and the podcast", detail: "Both magazines on Instagram from July 7; the weekly podcast from October 4" }
+      - { time: "2023", title: "The Grapevine and La Viña apps", detail: "Read or listen to every issue, search the archives, the Daily Quote" }
+      - { time: "2026", title: "Weekly open meetings, and their podcasts", detail: "Grapevine's podcast from February; La Viña's meeting, in Spanish, from November 5 (its podcast from November 9)" }
+    source: "Sources: P-52 (2026), pp. 9–10 · Box 4-5-9, Aug.–Sept. 2004, p. 1 · M-39 (Advisory Actions), pp. 56–57 · aagrapevine.org/grapevine-weekly-open · aalavina.org/Estamos-aqui-para-ayudar"
+    minutes: 1.75
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: Grapevine began reaching out to alcoholics online in 1998; its website, built in 1997, had visitors from more than 71 countries within its first months. On June 1, 2004, for the 60th anniversary, it opened the Digital Archive, more than 12,000 articles and letters since 1944. In 2011 the Conference let the Grapevine use phones, tablets, e-readers and apps, while protecting the Traditions of attraction, anonymity and non-affiliation. The YouTube channel, approved in 2017 with comments never shown, launched in 2018. In March 2020, during the pandemic, AA Grapevine opened free access to every issue of both magazines, with audio. In 2021 both magazines came to Instagram, on July 7, and the weekly podcast began on October 4. The apps arrived in 2023. And in 2026 Grapevine began a podcast of its weekly online open meeting in February, and La Viña began its own weekly open meeting in Spanish on November 5, with its podcast from November 9.
+      {not:short} IF TIME, SAY: Both websites were redesigned in 2020, and aalavina.org got its own story archive for the first time. Today the Grapevine's archive holds nearly every story printed since 1944, and La Viña's every article since 1996.
+      FACILITATOR TIP: The YouTube channel was created in 2017 and launched in 2018; the apps were announced for September 2023. Say the years on the slide.
+      SOURCES: P-52 (2026), pp. 9–10 (1998, 2018, 2023); aagrapevine.org/magazine/2002/oct/aa-grapevine-website-wwwaagrapevineorg (1997) and Box 4-5-9, June–July 1999, p. 8 (71 countries); Box 4-5-9, Aug.–Sept. 2004, p. 1 (the Digital Archive); M-39 (Advisory Actions), pp. 56–57 (2011, 2017, 2021); GV News, March 2025 (March 2020); aagrapevine.org/follow-grapevine (Instagram); feeds.captivate.fm/aa-grapevine (October 4, 2021); aagrapevine.org/grapevine-weekly-open; aalavina.org/Estamos-aqui-para-ayudar and aalavina.org/actualizaciones-importantes-de-aa-grapevine (November 2026); Box 4-5-9, Winter 2020, p. 7 and AA Grapevine Today (2025) (the archives).
+      {not:short} TRANSITION: AA Grapevine's video tells this part best. Two more minutes.
+      {only:short} TRANSITION: That brings us to today.
+
+  # The same video, 2:30–4:39: the archive, the channel, ASL, self-support, the apps, the podcast, Instagram and the
+  # reps. It starts after the cartoon editor's name (Drive's player starts there by itself: #t=150) and the notes have
+  # the presenter pause it at "…AA past, present, and future.", before the Bill W.
+  # quotation (its issue is not known yet: never played cut off) and the closing request.
+  - id: "watch-today"
+    layout: "video"
+    media: "gv-twelfth-step-tools"
+    title: "The magazines today, in AA Grapevine's words"
+    intro: "Two more minutes of AA Grapevine's video: the archive, the channel, the apps and the podcast."
+    start: 150
+    end: 279
+    caption: "From AA Grapevine's video “AA’s Twelfth Step Tools: Grapevine and La Viña” (2025)"
+    minutes: 2.5
+    optional: true
+    notes: |
+      SAY: Let's go back to AA Grapevine's video for two more minutes: the archive, the YouTube channel, the apps, the podcast, and the GVRs and RLVs who carry it all to the groups.
+      DO: Click Play on the slide, or press K (in the {ui:presenter_view}, K or its button shows the player on the room screen). Google Drive's own player opens on the slide and starts by itself at 2:30; if it doesn't start, press its Play, and if it starts at 0:00, drag it to 2:30 first. It plays from the committee's Google Drive, so it needs internet.
+      STOP: It doesn't stop by itself. Pause it at 4:39, right after '…the living community of AA past, present, and future', before 'Bill W. put it this way', then go to the next slide (first click outside the player: while it has the focus, your keys and clicker work Drive's player, not the slides).
+      FACILITATOR TIP: The video is from 2025. Since then the apps reached more countries (the European Union in February 2026), and La Viña's weekly open meeting and podcast began in November 2026.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: AA Grapevine's video 'AA's Twelfth Step Tools: Grapevine and La Viña', published July 16, 2025 (youtube.com/watch?v=V3RzyHdgQCY), 2:30–4:39, played from the committee's copy in its Google Drive; GV News, February 2026 (the apps in the European Union).
+      TRANSITION: So who makes the magazines today?
+
+  # ===================================================================
+  #  PART 6 · Today
+  # ===================================================================
+  - id: "part-6"
+    layout: "section"
+    number: 6
+    title: "Today"
+    subtitle: "Who makes the magazines, and what they are for"
+    accent: "gv"
+    minutes: 0.25
+    notes: |
+      SAY: Part six: the magazines today, who makes them, and what they say they are for, in their own Statements of Purpose.
+      SOURCES: Service Manual (2026–2028), pp. 64–68, 81–85; aagrapevine.org/about-us; P-52 (2026), pp. 3–4.
+      {not:short} TRANSITION: First, who makes them.
+      {only:short} TRANSITION: Here are the newest issues.
+
+  - id: "today"
+    layout: "bullets"
+    title: "Who makes them today"
+    items:
+      - "**AA Grapevine, Inc.** publishes both: one of the two operating entities of AA's General Service Board, with its own board, staff and finances"
+      - "A board of nine directors oversees circulation, finance and publishing for both magazines"
+      - "A small staff at the General Service Office building in New York; everyone who decides content and design is a sober AA member"
+      - "Each magazine has a volunteer Editorial Advisory Board of AA members"
+      - "Grapevine's publisher and La Viña's editor are voting members of the General Service Conference"
+    source: "Sources: Service Manual (2026–2028), pp. 67, 81–83 · P-52 (2026), p. 8 · Grapevine Workbook (2026), p. 8"
+    minutes: 1
+    optional: true
+    notes: |
+      SAY: AA Grapevine, Inc. publishes both magazines. It is one of the two operating entities of AA's General Service Board, the other being A.A. World Services, with its own board, staff and finances, separate from the General Service Office. Its board of nine directors oversees circulation, finance and publishing for both magazines. A small staff works in the General Service Office building in New York, and everyone in the editorial department who decides content and design is a sober AA member. Each magazine has a volunteer Editorial Advisory Board of AA members, which advises the editors. And Grapevine's publisher and La Viña's editor are voting members of the General Service Conference.
+      {not:short} IF TIME, SAY: In 2025 the Conference asked AA Grapevine for a survey of the Fellowship on the relevance, usefulness and financial viability of its products, with a final report to the 2027 Conference.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: Service Manual (2026–2028), p. 64 and P-52 (2026), p. 8 (two operating entities); Service Manual, p. 67 (nine directors), pp. 81–82 (staff; sober members), p. 83 (Editorial Advisory Boards), p. 82 (Conference members); Grapevine Workbook (March 2026), p. 8 (the GSO building); M-39 (Advisory Actions), p. 58 (the 2025 survey).
+      TRANSITION: And here's what they make.
+
+  # The newest issue's cover of each magazine, as Home shows it (cover: "both"): "the newest issue", never "this
+  # month's" — it can be a month ahead of {live:gv_issue}.
+  - id: "newest-issues"
+    layout: "bullets"
+    cover: "both"
+    title: "The newest issues"
+    items:
+      - "**Grapevine:** every month, 64 full-color pages without staples, 18 to 20 members' stories"
+      - "**La Viña:** every two months, 68 pages, usually 20 to 23 stories by Spanish-speaking members"
+      - "In print, online, in the apps, and in audio"
+      - "Each cover here is the newest one, as the committee website's home page shows it"
+    source: "Sources: Grapevine Workbook (2026), pp. 11, 28 · RLV Manual (2025), p. 4 · AA Grapevine Today (2025)"
+    minutes: 1
+    notes: |
+      SAY: Here are the newest covers, the same ones the committee website's home page shows. Today's Grapevine is a 64-page monthly in full color, bound without staples, with 18 to 20 members' stories in each issue. La Viña has 68 pages, comes out six times a year and usually carries 20 to 23 stories by Spanish-speaking members. Both come in print, online, in the apps and in audio. Eight pages in 1944; sixty-four now.
+      DO: If you have printed copies, pass them around now so people can hold them.
+      FACILITATOR TIP: The covers change by themselves when a new issue is out; under each one is its month and the line 'Cover © AA Grapevine, Inc.'. Call them 'the newest issues', not 'this month's'.
+      SOURCES: Grapevine Workbook (March 2026), pp. 11, 28 (Grapevine today); RLV Manual (2025), p. 4 and La Viña's Self-Support sheet (2025) (La Viña today); AA Grapevine Today (2025) (print, digital and audio).
+      TRANSITION: What are they for? AA Grapevine answers in its Statement of Purpose.
+
+  # The AA Grapevine Statement of Purpose word for word (aagrapevine.org/about-us, read November 28, 2026), over two
+  # slides so it reads from the back of a room; credit "© AA Grapevine, Inc.; reprinted with permission" (the committee holds AA Grapevine's written permission:
+  # the owner, November 28, 2026).
+  - id: "statement-of-purpose"
+    layout: "quote"
+    accent: "gv"
+    title: "The AA Grapevine Statement of Purpose"
+    quote: |
+      The AA Grapevine is the international journal of Alcoholics Anonymous. Written, edited, illustrated, and read by AA members and others interested in the AA program of recovery from alcoholism, the Grapevine is a lifeline linking one alcoholic to another.
+
+      Often referred to as our "meeting in print," the AA Grapevine communicates the experience, strength, and hope of its contributors and reflects a broad geographic spectrum of current AA experience with recovery, unity, and service. Founded in 1944, the Grapevine does not receive group contributions, but is supported entirely through magazine subscription sales and additional income derived from the sale of Grapevine items.
+    credit: "The AA Grapevine Statement of Purpose (1 of 2), aagrapevine.org/about-us · © AA Grapevine, Inc.; reprinted with permission"
+    minutes: 1.25
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: This is the AA Grapevine Statement of Purpose, word for word, as AA Grapevine prints it on its website. Let's read it together, or I'll read it. (Read it.) Notice how much of our history is in it: the meeting in print from the soldiers' letters, founded in 1944, and no group contributions, only what readers buy.
+      DO: Read it slowly, or invite a member to read it.
+      FACILITATOR TIP: These are AA Grapevine's own words, shown with its copyright line. The pamphlet P-52 (2026) prints a slightly different version ('in print, digital and audio'); this one is the website's, read November 28, 2026. No Advisory Action adopts or changes a Statement of Purpose.
+      SOURCES: aagrapevine.org/about-us (read November 28, 2026); P-52 (2026), p. 3 (the printed version); M-39 (Advisory Actions), searched 1951–2026.
+      TRANSITION: It goes on, and it ends with Bill W.'s words of 1946.
+
+  - id: "statement-of-purpose-2"
+    layout: "quote"
+    accent: "gv"
+    title: "The AA Grapevine Statement of Purpose (continued)"
+    quote: |
+      The awareness that every AA member has an individual way of working the program permeates the pages of the Grapevine, and throughout its history the magazine has been a forum for the varied and often divergent opinions of AAs around the world. As such, articles are not intended to be statements of AA policy, nor does publication of any article imply endorsement by either AA or the Grapevine.
+
+      As Bill W. expressed it in 1946, "The Grapevine will be the voice of the Alcoholics Anonymous movement. Its editors and staff will be primarily accountable to the AA movement as a whole. . . . Within the bounds of friendliness and good taste, the Grapevine will enjoy perfect freedom of speech on all matters directly pertaining to Alcoholics Anonymous. . . . Like the Alcoholics Anonymous movement it is to mirror, there will be but one central purpose: The Grapevine will try to carry the AA message to alcoholics and practice the AA principles in all its affairs."
+    credit: "The AA Grapevine Statement of Purpose (2 of 2), aagrapevine.org/about-us · © AA Grapevine, Inc.; reprinted with permission"
+    minutes: 1.25
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: (Read it.) Those last words are from Bill W.'s 1946 letter to the lawyers drafting the Grapevine's charter, the one we met in Part two. Eighty years later, they are still the magazine's purpose: one central purpose, to carry the AA message and practice AA principles in all its affairs.
+      ASK: Which line of this statement says the most to you?
+      SOURCES: aagrapevine.org/about-us (read November 28, 2026); aagrapevine.org/magazine/2001/jun/inc-grapevine (the 1946 letter).
+      TRANSITION: La Viña has a statement of its own.
+
+  # La Viña's Statement of Purpose word for word (P-52, 2026, p. 4: aalavina.org has no page of its own for it).
+  - id: "la-vina-statement"
+    layout: "quote"
+    accent: "lv"
+    title: "La Viña's Statement of Purpose"
+    quote: |
+      La Viña is often referred to as "our meeting in print" for Spanish-speaking members of A.A. and contains stories, interviews and articles written in Spanish, as well as some writings translated from Grapevine. Written, edited, illustrated and read by A.A. members and others interested in the A.A. program of recovery from alcoholism, La Viña is a lifeline linking one alcoholic to another.
+
+      La Viña communicates the experience, strength and hope of its contributors and reflects a broad geographic spectrum of current A.A. experience with recovery, unity and service.
+
+      The awareness that every A.A. member has an individual way of working his or her A.A. program permeates the pages of La Viña and the magazine is a forum for the varied and often divergent opinions of A.A.s around the world. Articles are not intended to be statements of A.A. policy, nor does publication of any article imply endorsement by either A.A. or AA Grapevine, Inc.
+    credit: "La Viña Statement of Purpose, from AA Grapevine and La Viña: Our Meetings in Print (P-52, 2026), p. 4 · © AA Grapevine, Inc.; reprinted with permission"
+    minutes: 1.25
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: And here is La Viña's Statement of Purpose, as the pamphlet on the two magazines prints it. (Read it.) The same lifeline, the same meeting in print, for Spanish-speaking members, with stories written in Spanish and some translated from the Grapevine.
+      DO: In a bilingual room, invite a Spanish-speaking member to read the Spanish text from the Spanish pamphlet (SP-52, p. 4) after the English one.
+      FACILITATOR TIP: aalavina.org has no page of its own for this statement: the pamphlets P-52 and SP-52 print it, with AA Grapevine's copyright.
+      SOURCES: P-52 (2026), p. 4 (the English text); SP-52, p. 4 (the Spanish text).
+      {not:short} TRANSITION: How do the magazines pay their way today?
+      {only:short} TRANSITION: The history is still being written, and every group can take part.
+
+  - id: "self-support-today"
+    layout: "bullets"
+    title: "How they pay their way today"
+    items:
+      - "AA Grapevine, Inc. accepts no contributions, no advertising and no membership fees"
+      - "Groups support the magazines by buying subscriptions, gift certificates and books, or through Carry the Message"
+      - "Extra money goes to the General Service Board Reserve Fund; the Board covers a shortfall"
+      - "La Viña is a unique hybrid: its sales pay what they can, and the General Fund covers the rest"
+      - "September 2025: the Publisher writes that the magazines need help “now more than ever”"
+    source: "Sources: Service Manual (2026–2028), p. 68 · P-52 (2026), pp. 8–9 · M-39 (Advisory Actions), p. 50 · Grapevine letter to the Fellowship, September 24, 2025"
+    minutes: 1
+    optional: true
+    notes: |
+      SAY: AA Grapevine, Inc. accepts no contributions from individuals or groups, no advertising and no membership fees. Groups support the magazines by buying subscriptions, gift certificates and books, or through the Carry the Message project. When AA Grapevine has more than it needs, the extra is invested with the General Service Board Reserve Fund, and the Board covers any shortfall. La Viña is a unique hybrid in our service structure: its sales pay what they can, and the General Service Board's General Fund covers the rest. On September 24, 2025 the Publisher wrote to the Fellowship that Grapevine and La Viña need help 'now more than ever': their only income is subscriptions and book sales.
+      FACILITATOR TIP: Describe, never sell: share the facts and let each group's conscience decide. AA's self-support pamphlet lists Grapevine literature among a group's basic expenses.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: Service Manual (2026–2028), p. 68 (no contributions, advertising or fees; La Viña's hybrid status); P-52 (2026), pp. 8–9 (the Reserve Fund); M-39 (Advisory Actions), p. 50 (the 2026 self-support pamphlet's answer); F-3 (June 2026), p. 7 (Grapevine literature); Grapevine letter to the AA Fellowship, September 24, 2025.
+      TRANSITION: The history is still being written, and every group can take part.
+
+  # ===================================================================
+  #  PART 7 · How a group can take part, and the closing
+  # ===================================================================
+  - id: "part-7"
+    layout: "section"
+    number: 7
+    title: "How a group can take part"
+    subtitle: "The history is still being written, by members"
+    accent: "lv"
+    minutes: 0.25
+    notes: |
+      SAY: Last part. Everything we've seen tonight was made by members: six volunteers, the groups that asked, the GVRs and RLVs, the writers. The next chapter is ours.
+      SOURCES: Service Manual (2026–2028), pp. 80, 84; RLV Manual (2025), p. 6.
+      TRANSITION: Here are four ways a group can take part.
+
+  - id: "take-part"
+    layout: "columns"
+    style: "cards"
+    title: "Four ways a group can take part"
+    columns:
+      - heading: "A GVR or an RLV"
+        accent: "gv"
+        text: "The group's link with the AA Grapevine office: the GVR since the 1950s, and the RLV for La Viña"
+      - heading: "A subscription for the group"
+        accent: "lv"
+        text: "Copies for newcomers and anniversaries; a gift through Carry the Message to an alcoholic in prison or treatment"
+      - heading: "A meeting from the magazine"
+        accent: "grape"
+        text: "Open with the Preamble, read a story together, close with the Serenity Prayer"
+      - heading: "Your own story"
+        accent: "vine"
+        text: "Write it, or record it by phone: the magazines are written by members"
+    takeaway: "Some areas keep June as Grapevine Month; La Viña celebrates its anniversary in July."
+    source: "Sources: Service Manual (2026–2028), p. 84 · RLV Manual (2025), p. 6 · aagrapevine.org/archive · “12 Ways Grapevine Helps” (2022) · Grapevine Workbook (2026)"
+    minutes: 1.75
+    version_minutes: { short: 1.5 }
+    notes: |
+      SAY: Here are four ways a group can take part in this history. First, a GVR or an RLV: the group's link with the AA Grapevine office. The GVR grew out of the Conference's 'Grapevine reporter' of 1954 and representative of 1955, and in 2003 an Advisory Action named the RLV, La Viña's representative, beside it. Second, a subscription for the group: copies to give newcomers and members celebrating an anniversary, or a gift through Carry the Message, which AA Grapevine or La Viña gives to an alcoholic in need, in prison, in treatment or at home; you don't need to know who. Third, a meeting from the magazine: open with the Preamble, read a story together, and close with the Serenity Prayer. And fourth, your own story: write it, or record it by phone. The magazines have always been written by members.
+      ASK: Which of these does your group already do? Which could it try?
+      FACILITATOR TIP: Each group decides for itself (Tradition Four). Describe, never sell. Our committee can help a new GVR or RLV get started ({live:email}). June as Grapevine Month is a custom, not a rule: one Area assembly chose it, and other areas have tried it since.
+      SOURCES: Service Manual (2026–2028), p. 84 (GVRs and RLVs); M-39 (Advisory Actions), pp. 51, 56 (1954, 1955, 2003); RLV Manual (2025), p. 6 (how groups use La Viña); aagrapevine.org/archive and aalavina.org/lleva-el-mensaje (Carry the Message); '12 Ways Grapevine Helps' (aagrapevine.org, 2022) (a meeting from the magazine); aagrapevine.org/audio-portal (recording); Grapevine Workbook (March 2026) (June and July).
+      {not:short} TRANSITION: Before questions, four quick ones of mine.
+      {only:short} TRANSITION: What questions do you have?
+
+  # Review questions (a numbered list: the number is the agenda's first column, the choices the line under each).
+  # The wide gaps between the choices are two em spaces, written  .
+  - id: "review"
+    layout: "agenda"
+    eyebrow: "Review questions"
+    title: "Looking back: four questions"
+    items:
+      - { time: "1.", title: "Who started the Grapevine in 1944?", detail: "a) The General Service Office  b) Six volunteers in the New York area  c) Bill W., alone" }
+      - { time: "2.", title: "Where did the Twelve Traditions first appear?", detail: "a) In a Grapevine article  b) In the first Big Book  c) At the first Conference" }
+      - { time: "3.", title: "What did the Conference recognize the Grapevine as, in 1986?", detail: "a) Conference-approved literature  b) AA's international journal  c) A newsletter" }
+      - { time: "4.", title: "Why was La Viña born?", detail: "a) Spanish-speaking members asked  b) A publisher's idea  c) To translate every Grapevine" }
+    minutes: 1.5
+    optional: true
+    notes: |
+      SAY: Four quick questions, just to see what stuck; call out the answer or type it in the chat. One: who started the Grapevine in 1944? Two: where did the Twelve Traditions first appear? Three: what did the Conference recognize the Grapevine as, in 1986? Four: why was La Viña born?
+      DO: Let the room answer each one, then give it: 1 b), six volunteers in the New York area, four women and two men ({slide:founders}); 2 a), in Bill W.'s April 1946 Grapevine article ({slide:traditions-1946}); 3 b), AA's international journal, which extends to La Viña ({slide:international-journal}); 4 a), Spanish-speaking members asked, through the service structure ({slide:approved-1995}).
+      FACILITATOR TIP: Keep it light and celebrate every answer. This is a review, not a test.
+      OPTIONAL: the 30-minute version leaves this slide out.
+      SOURCES: aagrapevine.org/history-aa-grapevine (1); aa.org/the-beginnings-of-the-twelve-traditions (2); M-39 (Advisory Actions), p. 54 (3); M-39, p. 55 and aalavina.org/Historia-de-LV (4).
+      TRANSITION: Now your questions.
+
+  - id: "questions"
+    layout: "qa"
+    accent: "grape"
+    eyebrow: "Closing"
+    title: "Questions and memories"
+    prompts:
+      - "What questions do you have about the magazines' history?"
+      - "What surprised you today?"
+      - "Does your group have a story of its own about Grapevine or La Viña?"
+    note: "Please keep shares short so everyone has a turn."
+    minutes: 1.5
+    version_minutes: { short: 1 }
+    notes: |
+      SAY: What questions do you have? And I'd love to hear your memories too: a Grapevine story that reached you at the right moment, or how your group first met La Viña.
+      DO: Take the questions gathered earlier first, and repeat each one so everyone, online too, hears it.
+      LIKELY QUESTIONS: (1) Is the Grapevine Conference-approved? The Conference recognizes it as AA's international journal, and that extends to La Viña ({slide:international-journal}). (2) Who wrote the Preamble? The Grapevine's editor at the time, in 1947; we don't name members ({slide:preamble-1947}). (3) Can our group send a contribution? No: AA Grapevine, Inc. takes none; groups support it by buying and using the magazines. (4) Can we copy a story for our newsletter? Not without AA Grapevine's permission (licensing@aagrapevine.org); share the issue or the link instead.
+      FACILITATOR TIP: If you don't know an answer, say so and offer to find out ({live:email}). Some popular 'firsts' couldn't be confirmed; don't guess.
+      SOURCES: M-39 (Advisory Actions), p. 54; SMF-127; Service Manual (2026–2028), p. 68; aagrapevine.org/copyright_reprint_policy.
+      TRANSITION: Let's close together.
+
+  # No copyright holder is printed for the Responsibility Statement: a source line, not a permission line.
+  - id: "responsibility"
+    layout: "quote"
+    eyebrow: "Closing"
+    accent: "lv"
+    title: "The Responsibility Statement"
+    quote: "I am responsible. When anyone, anywhere, reaches out for help, I want the hand of A.A. always to be there. And for that: I am responsible."
+    credit: "— Responsibility Statement, written for the 1965 International Convention, Toronto"
+    minutes: 0.5
+    notes: |
+      SAY: Thank you all for being here. Let's close with the Responsibility Statement. It was written for the 1965 International Convention in Toronto by a former Grapevine editor and trustee, and the 1971 Conference affirmed its spirit and its wording. Please join me. (Read together.) I am responsible. When anyone, anywhere, reaches out for help, I want the hand of A.A. always to be there. And for that: I am responsible.
+      DO: Invite everyone to read it together. Use the exact words on the slide. Grapevine's website calls it the Responsibility Declaration; it's the same text.
+      SOURCES: aagrapevine.org/aa-grapevines-contributions-aa (1965; the 'Responsibility Declaration'); Grapevine Workbook (March 2026), p. 29 (1971); P-52 (2026), back cover (the text).
+      TRANSITION: Thank you.
+
+  # Every source, the trademark line and the deck's own disclaimer (in `note`), shown a few seconds at the end.
+  - id: "credits"
+    layout: "credits"
+    accent: "gv"
+    eyebrow: "Closing"
+    title: "Credits & sources"
+    sources:
+      - "AA Grapevine, Inc.: [aagrapevine.org](https://www.aagrapevine.org) (its history pages, the evolution of the magazine, its contributions to AA, about us, the editorial policy, the magazine archive), read November 2026"
+      - "La Viña: [aalavina.org](https://www.aalavina.org) ({lang:es}Historia de La Viña, la revista, el Manual del RLV 2025, La Viña Hoy 2025{/lang})"
+      - "A.A.W.S.: _The A.A. Service Manual_, 2026–2028; _Conference Advisory Actions_ (M-39); _AA Grapevine and La Viña: Our Meetings in Print_ (P-52, 2026); the Preamble's history (SMF-127); _The Beginnings of the Twelve Traditions_ (aa.org)"
+      - "AA's newsletters: Box 4-5-9 (1973–2021), About AA (1986–2011), Markings (2008–2013); the Grapevine's own anniversary histories (June 1954, June 1964, June 1974, March 1978)"
+      - "Videos: AA Grapevine's “AA’s Twelfth Step Tools: Grapevine and La Viña” (2025) and “La Viña: su historia y el impacto en la comunidad hispana de AA” (2024), played from the committee's Google Drive"
+      - "NETA 65 Grapevine & La Viña Committee: [{live:site}](/)"
+    note: |
+      The Preamble carries its credit line on its slide; both Statements of Purpose are © AA Grapevine, Inc., reprinted with permission; the Responsibility Statement was written for the 1965 International Convention.
+      Grapevine and La Viña are trademarks of AA Grapevine, Inc. The names identify the magazines; the only pictures are the newest issues' covers and the videos' own, each with AA Grapevine's credit.
+      This presentation was prepared by the NETA 65 Grapevine & La Viña Committee for local service use. It is not an official AA Grapevine, Inc. presentation, it is not AA Conference-approved literature, and it does not speak for AA as a whole or for AA Grapevine, Inc.
+    minutes: 0.25
+    notes: |
+      SAY: These are the sources for today's history, and the credit lines for what we quoted. Once more: this was prepared by our Area committee for local service. It isn't Conference-approved literature, and it doesn't speak for AA as a whole or for AA Grapevine, Inc.
+      DO: Show this slide for a few seconds; there's no need to read it.
+      SOURCES: every slide's own source line; the committee's fact base of November 28, 2026.
+      TRANSITION: Thank you.
+
+  - id: "thank-you"
+    layout: "closing"
+    title: "Thank you"
+    message: "For carrying the message, one member to another, since 1944. Our committee meets {live:meeting_rule}, {live:meeting_time}, on {live:meeting_platform}: every AA member is welcome."
+    lines: ["NETA 65 Grapevine & La Viña Committee", "{live:email}", "{live:site}"]
+    qr: "/"
+    minutes: 0.5
+    notes: |
+      SAY: Thank you for your time and your service. Take a magazine home if we have extras, and tell one person something you heard today. Our committee meets {live:meeting_rule}, and every AA member is welcome. The QR code opens our website, where this presentation and everything we talked about stay current. Keep coming back.
+      DO: Leave this slide up while people leave. Collect the magazines that were passed around. If anything was recorded by mistake, delete it.
+      SOURCES: the committee website ({live:site}), its Meetings page.
+
+  # ===================================================================
+  #  FOR THE PRESENTER — Customize → Prepare (never shown in the show)
+  # ===================================================================
+  - id: "before-you-present"
+    layout: "bullets"
+    facilitator: true
+    checklist: true
+    eyebrow: "For the presenter · not shown in the slide show"
+    accent: "navy"
+    title: "Before you present"
+    items:
+      - "Fill in your details ({ui:customize} → {ui:your_details}): the date, the place, your service position"
+      - "Test the internet and the sound: both video parts play from the committee's Google Drive"
+      - "Know where to pause the videos (Google Drive's player doesn't stop by itself): at 1:25 (Part 1) and at 4:39 (Part 5, which starts at 2:30 by itself); captions: CC in Drive's player"
+      - "For a bilingual room, turn on La Viña's own video ({ui:customize} → {ui:slides})"
+      - "Bring a printed Grapevine and a printed La Viña to pass around"
+      - "Keep names out: no member but Bill W., Dr. Bob and Lois W.; the presenter is a service position"
+      - "Print the key dates for the room (Prepare → Print), if you like"
+    notes: |
+      This page is for the presenter and is never shown in the slide show ({ui:customize} → {ui:prepare}).
+      THE VIDEOS: both parts of 'AA's Twelfth Step Tools' play from the committee's copy in its Google Drive, in Drive's own player, which opens on the slide when you press Play; nothing is fetched before. Drive's player doesn't stop by itself: each part's notes say where to pause it, and if you miss Part 1's pause, the slide takes the player away by itself at about 1:26, before the video names the Preamble's writer. Without internet, the slide shows a QR code and links to its Drive page and its YouTube copy; if Drive itself refuses, its player says so: use the YouTube link. The parts were chosen so the room hears no member named but Bill W.; the whole video names two early editors, and it ends with a Bill W. quotation whose issue is not known yet, so the second part stops just before it.
+      THE FACTS: every date comes from the committee's verified fact base (November 28, 2026). A few things are not known and should not be guessed: when the full audio edition began, the Daily Quote's first year, the Carry the Message project's first year, and the original issue of some Bill W. quotations. Where sources differ (the founders' meeting place, the cost of the first issue, the month of the digest size), the notes give the wording to use.
+      STAYS CURRENT BY ITSELF: the newest covers ({slide:newest-issues}), the story lines ({slide:audio}), the committee's meeting ({slide:thank-you}), the panel in the footer and the 'Current as of' date.
+      TIMING: about 60 minutes in the full version, 30 in the 30-minute version ({ui:customize} → {ui:version}).
+
+  # The key dates, printed upright for the participants (Prepare → Print).
+  - id: "key-dates"
+    layout: "text"
+    facilitator: true
+    handout: true
+    print: "portrait"
+    eyebrow: "To take home"
+    title: "Key dates: AA Grapevine and La Viña"
+    body: |
+      - June 1944: the first Grapevine, started by six AA members in the New York area, four women and two men
+      - 1945: at the groups' request, AA's national magazine
+      - 1946: incorporated; April 1946: the Twelve Traditions first appear, in a Grapevine article by Bill W.
+      - June 1947: the AA Preamble first appears, in the Grapevine
+      - 1948: today's pocket size; by January 1949, "the international journal of Alcoholics Anonymous"
+      - December 1950: "Your Third Legacy" proposes a General Service Conference; April 1951: the first Conference
+      - 1954–1955: a Grapevine committee at the Conference; a Grapevine reporter, then a representative, in each group
+      - 1960: the first Grapevine book, AA Today; 1962: Victor E.; 1965: the Responsibility Declaration
+      - 1973: an area Grapevine chair; 1978: a Grapevine table at every assembly
+      - 1986: the Conference recognizes AA Grapevine as the international journal of AA, which extends to La Viña
+      - 1988: The Language of the Heart, Bill W.'s Grapevine writings
+      - 1991: an article in Spanish in every Grapevine; 1995: the Conference approves a Spanish edition
+      - June 1996: the first La Viña (dated July/August 1996) comes off the press
+      - 1998: online; 2004: the Digital Archive; 2009: full color and staple-free
+      - 2001: La Viña continues, supported by the General Service Board; 2003: RLVs named in an Advisory Action
+      - 2012: members record their own stories; 2018: YouTube; 2021: Instagram and the podcast; 2023: the apps
+      - 2026: La Viña turns 30; weekly open meetings and their podcasts
+
+      Prepared by the NETA 65 Grapevine & La Viña Committee for local service use; not an official AA Grapevine, Inc. presentation. Sources: aagrapevine.org, aalavina.org, the Conference Advisory Actions (M-39) and the Service Manual. {live:site}
+    notes: |
+      A page for the participants, printed upright from {ui:customize} → {ui:prepare} → {ui:print}. Every line is a date from the slides, with the same wording; nothing on it changes by itself but the website's address.

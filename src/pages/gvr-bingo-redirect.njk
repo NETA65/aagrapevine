@@ -1,0 +1,43 @@
+---
+# The old /gvr/bingo/ address (and /es/gvr/bingo/) → the bingo cards' page under Games, /games/bingo/ (round 40: the
+# page moved from the GVR / RLV corner to Committee › Games; src/pages/games-bingo.njk). A tiny stand-alone page (the
+# same pattern as announcements-redirect.njk): JavaScript keeps any ?query and the #hash — a bingo link carries its
+# whole setup there (#grid=5x5&code=K7Q2&lang=es&…, GVBingo.encode; an event page's "Make a GVR/RLV Bingo card for
+# this event" link too, before round 40), so a link shared before the move still makes the very same cards; without
+# JavaScript the meta refresh goes to the page itself. Its canonical and its link previews are /games/bingo/'s
+# (partials/redirect-head.njk), and the stub is kept out of the sitemap, the search index and page lists.
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}gvr/bingo/index.html"
+layout: false
+sitemap: false
+eleventyExcludeFromCollections: true
+---
+{%- set target = "/games/bingo/" | lurl(lang) -%}
+{%- set headTitle = "bingo.title" | headTitleOf(lang) -%}
+{%- set headDesc = "bingo.meta_desc" | t(lang) -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+{#- the base plugin does not rewrite script text, so the url filter adds the path prefix -#}
+<script>location.replace({{ (target | url) | dump | safe }} + location.search + location.hash);</script>
+{% include "partials/redirect-head.njk" %}
+<style>
+  :root { color-scheme: light; --paper: #fbf8f2; --ink: #1d1a26; --muted: #57526a; --link: #0a5fa8; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box;
+         font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); }
+  main { max-width: 34rem; text-align: center; overflow-wrap: anywhere; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; margin: 0 0 .5rem; }
+  p { margin: .5rem 0; color: var(--muted); }
+  a { color: var(--link); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{ "read.subs.moved_title" | t(lang) }}</h1>
+  <p>{{ "games.moved_text" | t(lang) }}</p>
+  <p><a id="go" href="{{ target }}">{{ "bingo.title" | t(lang) }} →</a></p>
+</main>
+<script>document.getElementById("go").href += location.search + location.hash;</script>
+</body>
+</html>

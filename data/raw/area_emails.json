@@ -1,0 +1,400 @@
+{
+ "source": "area_emails",
+ "updated": "2026-12-11T00:27:43Z",
+ "attempted": "2026-12-11T00:27:43Z",
+ "ok": true,
+ "error": null,
+ "changes": {
+  "added": 0,
+  "removed": 0,
+  "held": 0
+ },
+ "stats": {
+  "listed": 20,
+  "new": 0,
+  "kept": 20
+ },
+ "items": [
+  {
+   "id": "mail:eepurl.com/MR2TxRrJNu",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/MR2TxRrJNu",
+   "title": "(Corrected times) 2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-03",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 0
+   }
+  },
+  {
+   "id": "mail:eepurl.com/NjLS4iIvO3",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/NjLS4iIvO3",
+   "title": "2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-03",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 1
+   }
+  },
+  {
+   "id": "mail:eepurl.com/Y4rDqpzxMW",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/Y4rDqpzxMW",
+   "title": "Notes and Notables 75-44",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 2
+   }
+  },
+  {
+   "id": "mail:eepurl.com/T5tOwhsbx7",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/T5tOwhsbx7",
+   "title": "Notes and Notables 75-43",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-11-16",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 3
+   }
+  },
+  {
+   "id": "mail:eepurl.com/3hfU3q_AfQ",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/3hfU3q_AfQ",
+   "title": "Proposed Agenda Items Update - November 2026",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-11-07",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 4
+   }
+  },
+  {
+   "id": "mail:eepurl.com/qbY8MvvIYQ",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/qbY8MvvIYQ",
+   "title": "Notes and Notables 75-42",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-11-01",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 5
+   }
+  },
+  {
+   "id": "mail:eepurl.com/WyZ9-GjmxJ",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/WyZ9-GjmxJ",
+   "title": "Misc Updates...",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-10-18",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 6
+   }
+  },
+  {
+   "id": "mail:eepurl.com/3eESCDEjHt",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/3eESCDEjHt",
+   "title": "Latest Proposed Agenda Items - October 2026",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-10-11",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 7
+   }
+  },
+  {
+   "id": "mail:eepurl.com/Wxf_G-2CSC",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/Wxf_G-2CSC",
+   "title": "Notes and Notables 75-41 - Panel 77 Officers and Committee Chairs, Meeting Guide and Everything AA App Updates",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-10-01",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 8
+   }
+  },
+  {
+   "id": "mail:eepurl.com/qicCQbVqRX",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/qicCQbVqRX",
+   "title": "All Sorts of GSB Updates...",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-09-24",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 9
+   }
+  },
+  {
+   "id": "mail:eepurl.com/EdkzJvcj0Y",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/EdkzJvcj0Y",
+   "title": "New and Awesome NETA65 Website!",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-09-20",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 10
+   }
+  },
+  {
+   "id": "mail:eepurl.com/LuX_3HZUBK",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/LuX_3HZUBK",
+   "title": "2nd Quarterly Financial Report – Alcoholics Anonymous (“AA”)",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-09-20",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 11
+   }
+  },
+  {
+   "id": "mail:eepurl.com/ehbOUbnuS-",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/ehbOUbnuS-",
+   "title": "Committee Chair Selection Process and Interest Form",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-09-17",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 12
+   }
+  },
+  {
+   "id": "mail:eepurl.com/bj55Pibc1d",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/bj55Pibc1d",
+   "title": "Notes and Notables 75-40 - Are we ready to Assemble?",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-09-16",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 13
+   }
+  },
+  {
+   "id": "mail:eepurl.com/4lT2nh3hS2",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/4lT2nh3hS2",
+   "title": "NETA65 UpWord Newsletter - Fall 2026",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-09-12",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 14
+   }
+  },
+  {
+   "id": "mail:eepurl.com/ch-I5RkiCY",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/ch-I5RkiCY",
+   "title": "Everything AA App Update",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-09-06",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 15
+   }
+  },
+  {
+   "id": "mail:eepurl.com/UK3bNj5sDH",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/UK3bNj5sDH",
+   "title": "Notes and Notables 75-39 - Happy September Everyone!",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-09-01",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 16
+   }
+  },
+  {
+   "id": "mail:eepurl.com/nKca8RlY43",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/nKca8RlY43",
+   "title": "PAIs submitted to date for the 77th GSC",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-08-28",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 17
+   }
+  },
+  {
+   "id": "mail:eepurl.com/UYbRkNVXfU",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/UYbRkNVXfU",
+   "title": "2026 Q3 GSB Board & Committee Meeting Reports (August 3, 2026)",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-08-21",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 18
+   }
+  },
+  {
+   "id": "mail:eepurl.com/_5mhgawb8J",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/_5mhgawb8J",
+   "title": "Notes and Notables 75-38 - Assembly Flyer, Proposed 2027 Budget, and More!",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-08-15",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "last_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 19
+   }
+  }
+ ],
+ "first_harvest": "2026-12-10T21:58:00Z"
+}

@@ -1,0 +1,9 @@
+/* /assets/css/missing-titles.css — Missing Titles (areas/missing-titles.css: the book covers game's sheets, cards and
+   answer keys, classes mtl-), only on its page: /games/missing-titles/ (pageStyles in src/pages/games-missing-titles.njk).
+   The builder frame, the paper and the print rules every game shares come first (areas/games.css, classes gm-), so the
+   page links this ONE page-area stylesheet (tests/test_page_weight.py AREA_INCLUDES). One of the page-area
+   stylesheets: see "Page-area styles" at the end of main.css. @reference reads main.css (theme, variants, utilities for
+   @apply) without writing any of it here. */
+@reference "./main.css";
+@import "./areas/games.css";
+@import "./areas/missing-titles.css";

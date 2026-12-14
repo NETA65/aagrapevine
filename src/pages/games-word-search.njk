@@ -1,0 +1,454 @@
+---
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}games/word-search/index.html"
+layout: layouts/base.njk
+pageKey: games
+titleKey: wordsearch.title
+descKey: wordsearch.meta_desc
+bodyClass: gm-page wds-page
+gamesWords: true
+pageScripts: ["/assets/js/games-core.js", "/assets/js/games-ui.js", "/assets/js/word-search-core.js", "/assets/js/word-search.js"]
+pageStyles: ["/assets/css/word-search.css"]
+---
+{#- /games/word-search/ — WORD SEARCH / SOPA DE LETRAS (Committee › Games, round 40; pageKey "games", so the menu marks
+    Committee › Games and the breadcrumb search engines read is Home › Games › Word Search). Grapevine and La Viña words
+    hidden in a grid, made for wherever a GVR, an RLV or the committee is going — a home group, a district meeting, an
+    assembly, a workshop, our table —, printed or saved as a PDF: easy to expert, every sheet different (or all the
+    same), with an answer key.
+    Flow (docs: ui.njk): hero → the committee bar and the games bar under it (gamesNav, round 43) → the builder
+    (#builder: the settings on the left, the live preview on the right and
+    sticky from 1024px — areas/games.css, the frame every new game shares; one column on phones and at larger text,
+    with links down to the preview, #wds-preview: the jump macro) → tips (#tips) → next steps (the Games hub first). No
+    page nav (three sections).
+    The words: content/games/word-search.csv (content/games/README.md "Word Search", the owner's guide), read and checked
+    at build by eleventy/filters/word-search.js → the `wordsearch` global (src/_data/wordsearch.js). The puzzles' logic:
+    src/assets/js/word-search-core.js (window.GVWordSearch: the settings, the pool, the seeded layout and filler, the
+    checks, the link), on games-core.js (window.GVGames); the builder: src/assets/js/word-search.js (Alpine
+    `wordSearchBuilder`: the form, the preview, fitting the list and the grid to the page, printing), with games-ui.js
+    (window.GVGamesUI: storage, the link, printing); the words: src/_i18n/word-search.json (wordsearch.*: the page's;
+    wordsearch.ui.*: the builder's; wordsearch.sheet.*: the SHEET's — both languages, a sheet's language is chosen
+    apart from the page's; wordsearch.theme.*: the themes) and games.json (games.ui.*, games.sheet.*: the words every
+    game shares, handed over by the layout: gamesWords); the look: src/assets/css/areas/word-search.css (wds-*) on
+    areas/games.css (gm-*), through /assets/css/word-search.css (a sheet is paper — white with dark ink in both themes
+    —, drawn in inches).
+    #wds-data hands the script the words (wordsearch.items), the themes and their names, the builder's words and the
+    sheet's words of both languages (the site's address for the small print: #gm-info, base.njk). #wds-print is the
+    print-only container (.gm-print, a child of <main>) the script fills with the sheets when printing
+    (html[data-print="word-search"]: only the sheets go on paper; the browser's own Print fills it too, on
+    beforeprint: GVGamesUI.watchPrint).
+    If word-search.js itself does not arrive, the notice before .wds-app (.gm-alert, x-show on
+    window.GVWordSearchBuilder) says so; the one inside the component covers the rest (the words, games-core.js or
+    word-search-core.js missing).
+    Without JavaScript: the builder says it needs it and shows a SAMPLE sheet the build drew with the very same core
+    (eleventy/filters/word-search.js wordSearchSample: Medium, the page's language, game code GV65), which prints as
+    it is (areas/games.css). Nothing on the page moves with the build's day but the year of its "© 2026 …"
+    (data-lastmod="skip") and, once a year, our meeting's first date in its strip. Every word from the CSV and
+    the builder goes in as text (autoescape here, textContent in the script), never as HTML.
+    The Meetings & contact strip (round 43: the switch in "On each sheet"; since round 44 greyed out and on, on every
+    printed page — answer keys too —, while config/site.yml games.contact_optional is false; with true on at first) is every game's
+    (macros/games.njk, games-ui.js contactStrip, areas/games.css .gm-sheet-info): its facts are config/site.yml's, as
+    on Bingo's cards. The instructions print on two lines at most (GVGamesUI.twoLines), however many are typed. -#}
+{% import "macros/ui.njk" as ui with context %}
+{% import "macros/games.njk" as gm with context %}
+{%- set sample = wordsearch | wordSearchSample(lang) -%}
+{%- set otherLang = "en" if lang == "es" else "es" -%}
+
+{#- ======== The sample sheet, as the build draws it: the same markup the script builds (word-search.js buildSheet), the
+    same stylesheet. Its grid is an SVG drawn in squares (viewBox: one unit a square) that fills what the head, the name
+    line, the list and the small print leave of the page (areas/word-search.css: .wds-gridbox, flex); each letter at
+    its square's middle, its baseline GVWordSearch.DROP of its size lower (the filter's cells), as the script draws them. ======== -#}
+{% macro sampleSheet(sm, L) %}
+{%- set p = sm.plan -%}
+<article class="gm-sheet wds-sheet" lang="{{ L }}" data-ink="color" data-list="{{ p.list }}" data-large="0" data-layout="below" style="--pw:{{ sm.box.page.w }}in;--ph:{{ sm.box.page.h }}in;--m:{{ sm.box.margin }}in">
+  <header class="gm-sheet-head">
+    <span class="gm-sheet-logo" aria-hidden="true">{% icon "grapes", "wds-logo-svg" %}</span>
+    <div class="gm-sheet-titles">
+      <p class="gm-sheet-title">{{ sm.title }}</p>
+      <p class="gm-sheet-intro gm-sheet-two wds-how">{{ sm.how }}</p>
+    </div>
+  </header>
+  <div class="gm-sheet-name"><p class="gm-sheet-field">{{ "games.sheet.name" | t(L) }}</p></div>
+  <div class="gm-sheet-body wds-body">
+    <div class="wds-gridbox">
+      <svg class="wds-grid" viewBox="0 0 {{ p.cols }} {{ p.rows }}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{{ sm.gridLabel }}">
+        <rect class="wds-frame" x="0.04" y="0.04" width="{{ p.cols - 0.08 }}" height="{{ p.rows - 0.08 }}" rx="0.32" vector-effect="non-scaling-stroke"></rect>
+        <g class="wds-letters" font-size="{{ sm.letter }}" aria-hidden="true">
+          {%- for c in sm.cells %}<text x="{{ c.x }}" y="{{ c.y }}">{{ c.ch }}</text>{% endfor %}
+        </g>
+      </svg>
+    </div>
+    <div class="wds-side"><div class="wds-list">
+      <p class="wds-list-h">{{ sm.listHead }}</p>
+      <ul class="wds-words" role="list">
+        {%- for e in sm.entries %}<li>{{ e.text }}</li>{% endfor %}
+      </ul>
+    </div></div>
+  </div>
+  {{ gm.contactStrip(bingo.info, L, sm.box.area.w) }}
+  {#- (data-lastmod="skip": the © line's year is the build's, eleventy/lastmod.js) #}
+  <footer class="gm-sheet-foot"><p class="gm-sheet-meta">{{ sm.foot }}</p>{% if games.copyright %}<p class="gm-sheet-copy" data-lastmod="skip">{{ games.copyright }}</p>{% endif %}</footer>
+</article>
+{% endmacro %}
+
+{#- The way down to the preview and Print where the builder is one column (a phone, a laptop at larger text): a link,
+    never a floating button. Hidden where the preview sits beside the settings (areas/games.css .gm-jump). -#}
+{% macro jump(L) %}<p class="gm-jump"><a class="btn-secondary btn-sm" href="#wds-preview">{% icon "arrow-down", "size-4" %} {{ "games.ui.jump" | t(L) }}</a></p>{% endmacro %}
+
+{#- A segmented control's buttons (exactly one of a few): [value, label key] each, the setting k. -#}
+{% macro seg(k, opts, L, labelId) %}
+<div class="gm-seg" role="group" aria-labelledby="{{ labelId }}">
+  {%- for o in opts %}
+  <button type="button" :aria-pressed="String(s.{{ k }} === '{{ o[0] }}')" @click="set('{{ k }}', '{{ o[0] }}')">{{ o[1] | t(L) }}</button>
+  {%- endfor %}
+</div>
+{% endmacro %}
+
+{#- Hero: the page's one task first (btn-light → the builder), then the ideas -#}
+{% call ui.pageHero(lang, "wordsearch.title" | t(lang), "wordsearch.hero_sub" | t(lang), "text-search", "wordsearch.eyebrow" | t(lang)) %}
+  <div class="hero-actions">
+    <a class="btn-light" href="#builder">{% icon "text-search", "size-4" %} {{ "games.list.word_search.cta" | t(lang) }}</a>
+    <a class="btn-on-dark" href="#tips">{% icon "lightbulb", "size-4" %} {{ "wordsearch.hero_tips" | t(lang) }}</a>
+  </div>
+{% endcall %}
+
+{% gamesNav lang, "word-search", games.shown %}
+
+{#- ================= The builder =================
+    One Alpine component (wordSearchBuilder, src/assets/js/word-search.js): the settings (GVWordSearch's, normalized on
+    every change, kept in this browser and in the address's #hash once a link is made), the preview sheet (the real
+    sheet, drawn in inches and scaled to its column) and the actions. Every control is a real button, input or select
+    with its label; a chip that is on says so (aria-pressed). The groups: 1 Words · 2 Puzzle · 3 On each sheet ·
+    4 Sheets and paper; the actions and the preview beside them. -#}
+<section id="builder" class="section container-page pt-10 sm:pt-12 gm-builder" aria-labelledby="builder-title">
+  {{ ui.sectionHead("wordsearch.builder_title" | t(lang), "wordsearch.builder_sub" | t(lang), "", "", "text-search", { eyebrow: "wordsearch.builder_eyebrow" | t(lang), tone: "text-grape", id: "builder-title", lang: lang }) }}
+
+  {#- without JavaScript: the sample sheet, which prints as it is -#}
+  <div class="gm-nojs" data-nojs-only>
+    <div class="panel-muted gm-nojs-note">
+      <p class="card-h"><span>{% icon "info", "size-5" %}</span>{{ "games.ui.nojs_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.nojs_sample" | t(lang) }}</p>
+    </div>
+    {%- if sample.ok %}
+    <div class="gm-sample" role="group" aria-label="{{ 'wordsearch.sample' | t(lang) }}">
+      <div class="gm-sample-stage">{{ sampleSheet(sample, lang) }}</div>
+    </div>
+    {%- else %}
+    <p class="mt-4 text-sm text-muted">{{ "wordsearch.nojs_short" | t(lang) }}</p>
+    {%- endif %}
+  </div>
+
+  {#- (outside the component: shown when word-search.js did not run, so there is no component to show the one below) -#}
+  <div class="card card-pad gm-alert" data-js-only x-data x-show="!window.GVWordSearchBuilder" x-cloak role="alert">
+    <div>
+      <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+      <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+    </div>
+  </div>
+
+  <div class="wds-app" data-js-only x-data="wordSearchBuilder('{{ lang }}')">
+    <div class="card card-pad gm-alert" x-show="broken" x-cloak role="alert">
+      <div>
+        <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+        <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+        <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+      </div>
+    </div>
+
+    <div class="gm-layout" x-show="!broken">
+      {#- ---------- the settings ---------- -#}
+      <div class="gm-settings">
+        {{ jump(lang) }}
+
+        {#- 1. Words -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">1</span><span>{{ "wordsearch.g_words" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <p class="gm-label" id="wds-lang-l">{{ "games.ui.sheet_lang" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="wds-lang-l">
+                {%- for l in ([lang, otherLang]) %}
+                <button type="button" class="chip" lang="{{ l }}" :aria-pressed="String(s.lang === '{{ l }}')" @click="set('lang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="wds-themes-l">{{ "games.ui.themes" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="wds-themes-l" aria-describedby="wds-themes-help">
+                {%- for th in wordsearch.themes or [] %}
+                <button type="button" class="chip wds-chip-theme" :aria-pressed="String(themeOn('{{ th }}'))" @click="toggleTheme('{{ th }}')"><span>{{ ("wordsearch.theme." + th) | t(lang) }}</span><span class="gm-chip-n" x-text="themeN('{{ th }}')"></span></button>
+                {%- endfor %}
+              </div>
+              <p id="wds-themes-help" class="gm-help">{{ "wordsearch.themes_help" | t(lang) }}</p>
+            </div>
+            <p class="gm-count" :class="poolOk() ? '' : 'is-short'" aria-live="polite" x-text="poolLine()"></p>
+            <div class="gm-field-row">
+              <label class="gm-label" for="wds-mine">{{ "wordsearch.f_mine" | t(lang) }}</label>
+              <textarea id="wds-mine" class="input gm-textarea" rows="4" maxlength="4000" spellcheck="true" aria-describedby="wds-mine-help wds-mine-notes" :lang="s.lang" placeholder="{{ 'wordsearch.f_mine_ph' | t(lang) }}" :value="s.mine" @input="set('mine', $event.target.value)"></textarea>
+              <p id="wds-mine-help" class="gm-help">{{ "wordsearch.f_mine_help" | t(lang) }}</p>
+              <div id="wds-mine-notes" aria-live="polite">
+                <template x-for="(m, i) in mineNotes()" :key="i"><p class="gm-help is-err" x-text="m"></p></template>
+                <p class="gm-help is-ok" x-show="mineCount()" x-text="ui('mine_n', { n: mineCount() })"></p>
+              </div>
+            </div>
+            <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.only" @change="set('only', $event.target.checked)"><span>{{ "wordsearch.f_only" | t(lang) }}</span></label>
+            {#- (anonymity: your own words print on every sheet — as the Crossword's own clues say) -#}
+            <p class="gm-anon-note">{% icon "shield-check", "size-4 shrink-0 text-vine" %}<span>{{ "wordsearch.f_anon" | t(lang) }}</span></p>
+            {{ jump(lang) }}
+          </div>
+        </fieldset>
+
+        {#- 2. Puzzle -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">2</span><span>{{ "wordsearch.g_puzzle" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <p class="gm-label" id="wds-level-l">{{ "games.ui.level" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="wds-level-l" aria-describedby="wds-level-line">
+                {%- for lv in ["easy", "medium", "hard", "expert", "custom"] %}
+                <button type="button" :aria-pressed="String(s.level === '{{ lv }}')" @click="setLevel('{{ lv }}')">{{ ("games.ui.level_" + lv) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+              <p id="wds-level-line" class="gm-help" x-text="levelLine()"></p>
+            </div>
+            <div class="gm-field-row" x-show="s.level === 'expert'" x-cloak>
+              <p class="gm-label" id="wds-xlist-l">{{ "wordsearch.f_list" | t(lang) }}</p>
+              {{ seg("list", [["clues", "wordsearch.list_clues"], ["lengths", "wordsearch.list_lengths"]], lang, "wds-xlist-l") }}
+            </div>
+
+            {#- Custom: the grid, the words, the directions, the list, the filler, the crossings -#}
+            <div id="wds-custom" class="wds-custom gm-fields" x-show="s.level === 'custom'" x-cloak>
+              <div class="wds-size">
+                <div class="gm-field-row">
+                  <label class="gm-label" for="wds-rows">{{ "wordsearch.f_rows" | t(lang) }}</label>
+                  <select id="wds-rows" class="input" @change="set('rows', +$event.target.value)">
+                    {%- for n in range(6, 26) %}<option value="{{ n }}" :selected="s.rows === {{ n }}">{{ n }}</option>{% endfor %}
+                  </select>
+                </div>
+                <span class="wds-times" aria-hidden="true">×</span>
+                <div class="gm-field-row">
+                  <label class="gm-label" for="wds-cols">{{ "wordsearch.f_cols" | t(lang) }}</label>
+                  <select id="wds-cols" class="input" @change="set('cols', +$event.target.value)">
+                    {%- for n in range(6, 26) %}<option value="{{ n }}" :selected="s.cols === {{ n }}">{{ n }}</option>{% endfor %}
+                  </select>
+                </div>
+              </div>
+              <div class="gm-field-row">
+                <label class="gm-label" for="wds-words">{{ "wordsearch.f_words" | t(lang) }}</label>
+                <div class="gm-stepper">
+                  <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.words <= 4)" @click="step('words', -1, 4, 40)">{% icon "minus", "size-4" %}<span class="sr-only">{{ "games.ui.less" | t(lang) }}</span></button>
+                  <input id="wds-words" class="input gm-num" type="number" inputmode="numeric" min="4" max="40" step="1" :value="s.words" @input="numInput('words', $event.target.value, 4, 40)" @change="$event.target.value = String(s.words)">
+                  <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.words >= 40)" @click="step('words', 1, 4, 40)">{% icon "plus", "size-4" %}<span class="sr-only">{{ "games.ui.more" | t(lang) }}</span></button>
+                </div>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="wds-dirs-l">{{ "wordsearch.f_dirs" | t(lang) }}</p>
+                <div class="gm-chips" role="group" aria-labelledby="wds-dirs-l">
+                  {%- for d in [["E", "→"], ["S", "↓"], ["SE", "↘"], ["NE", "↗"], ["W", "←"], ["N", "↑"], ["NW", "↖"], ["SW", "↙"]] %}
+                  <button type="button" class="chip wds-chip-dir" :aria-pressed="String(dirOn('{{ d[0] }}'))" :disabled="dirOn('{{ d[0] }}') && s.dirs.length < 2" @click="toggleDir('{{ d[0] }}')"><span class="wds-arrow" aria-hidden="true">{{ d[1] }}</span><span>{{ ("wordsearch.dir_" + d[0]) | t(lang) }}</span></button>
+                  {%- endfor %}
+                </div>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="wds-levels-l">{{ "wordsearch.f_levels" | t(lang) }}</p>
+                <div class="gm-chips" role="group" aria-labelledby="wds-levels-l">
+                  {%- for n in [1, 2, 3] %}
+                  <button type="button" class="chip" :aria-pressed="String(levelOn({{ n }}))" :disabled="levelOn({{ n }}) && s.levels.length < 2" @click="toggleLevelN({{ n }})">{{ ("wordsearch.lvl_" + n) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="wds-list-l">{{ "wordsearch.f_list" | t(lang) }}</p>
+                {{ seg("list", [["words", "wordsearch.list_words"], ["clues", "wordsearch.list_clues"], ["lengths", "wordsearch.list_lengths"], ["hidden", "wordsearch.list_hidden"]], lang, "wds-list-l") }}
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="wds-filler-l">{{ "wordsearch.f_filler" | t(lang) }}</p>
+                {{ seg("filler", [["random", "wordsearch.filler_random"], ["words", "wordsearch.filler_words"]], lang, "wds-filler-l") }}
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="wds-cross-l">{{ "wordsearch.f_cross" | t(lang) }}</p>
+                {{ seg("cross", [["allow", "wordsearch.cross_allow"], ["prefer", "wordsearch.cross_prefer"]], lang, "wds-cross-l") }}
+              </div>
+            </div>
+
+            <div class="gm-field-row">
+              <label class="gm-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="wds-large-help" :checked="s.large" @change="set('large', $event.target.checked)"><span>{{ "games.ui.large" | t(lang) }}</span></label>
+              <p id="wds-large-help" class="gm-help gm-indent">{{ "wordsearch.large_help" | t(lang) }}</p>
+            </div>
+            {{ jump(lang) }}
+          </div>
+        </fieldset>
+
+        {#- 3. On each sheet -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">3</span><span>{{ "wordsearch.g_sheet" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <label class="gm-label" for="wds-title">{{ "games.ui.title" | t(lang) }}</label>
+              <input id="wds-title" class="input" type="text" maxlength="60" autocomplete="off" :lang="s.lang" :placeholder="sw().title" :value="s.title" @input="set('title', $event.target.value)">
+            </div>
+            {{ gm.instructions("wds-intro", lang, "defaultHow()") }}
+            <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.name" @change="set('name', $event.target.checked)"><span>{{ "games.ui.name_line" | t(lang) }}</span></label>
+            <label class="gm-switch-row"><input type="checkbox" class="cm-switch" :checked="s.art" @change="set('art', $event.target.checked)"><span>{{ "wordsearch.f_art" | t(lang) }}</span></label>
+            {{ gm.infoSwitch(lang) }}
+          </div>
+        </fieldset>
+
+        {#- 4. Sheets and paper -#}
+        <fieldset class="card gm-group">
+          <legend class="gm-legend"><span class="step-num" aria-hidden="true">4</span><span>{{ "wordsearch.g_paper" | t(lang) }}</span></legend>
+          <div class="gm-fields">
+            <div class="gm-field-row">
+              <label class="gm-label" for="wds-sheets">{{ "games.ui.sheets" | t(lang) }}</label>
+              <div class="gm-stepper">
+                <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.sheets <= 1)" @click="step('sheets', -1, 1, 100)">{% icon "minus", "size-4" %}<span class="sr-only">{{ "games.ui.less" | t(lang) }}</span></button>
+                <input id="wds-sheets" class="input gm-num" type="number" inputmode="numeric" min="1" max="100" step="1" :value="s.sheets" @input="numInput('sheets', $event.target.value, 1, 100)" @change="$event.target.value = String(s.sheets)">
+                <button type="button" class="btn-secondary btn-sm gm-step" :aria-disabled="String(s.sheets >= 100)" @click="step('sheets', 1, 1, 100)">{% icon "plus", "size-4" %}<span class="sr-only">{{ "games.ui.more" | t(lang) }}</span></button>
+              </div>
+            </div>
+            <div class="gm-chips" role="group" aria-label="{{ 'games.ui.same_label' | t(lang) }}">
+              <button type="button" class="chip" :aria-pressed="String(!s.same)" @click="set('same', false)">{% icon "shuffle", "size-4" %}{{ "games.ui.diff" | t(lang) }}</button>
+              <button type="button" class="chip" :aria-pressed="String(s.same)" @click="set('same', true)">{% icon "copy", "size-4" %}{{ "games.ui.same" | t(lang) }}</button>
+            </div>
+            <div class="gm-field-row">
+              <label class="gm-label" for="wds-code">{{ "games.ui.code" | t(lang) }}</label>
+              <div class="gm-code-row">
+                <input id="wds-code" class="input gm-code" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="wds-code-help" :aria-invalid="codeErr ? 'true' : null" :value="codeDraft" @input="codeDraft = $event.target.value" @change="codeDone()" @keydown.enter.prevent="codeDone()">
+                <button type="button" class="btn-secondary btn-sm" @click="newCode()">{% icon "dices", "size-4" %} {{ "games.ui.new_code" | t(lang) }}</button>
+              </div>
+              <p id="wds-code-help" class="gm-help"><span x-show="!codeErr">{{ "games.ui.code_help" | t(lang) }}</span><span class="is-err" x-show="codeErr" x-cloak>{{ "games.ui.code_bad" | t(lang) }}</span></p>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="wds-key-l">{{ "games.ui.key" | t(lang) }}</p>
+              <div class="gm-seg" role="group" aria-labelledby="wds-key-l" aria-describedby="wds-key-help">
+                {%- for k in [["none", "games.ui.key_none"], ["end", "games.ui.key_end"], ["page", "wordsearch.key_page"]] %}
+                <button type="button" :aria-pressed="String(s.key === '{{ k[0] }}')" @click="set('key', '{{ k[0] }}')">{{ k[1] | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+              <p id="wds-key-help" class="gm-help">{{ "wordsearch.key_help" | t(lang) }}</p>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="wds-paper-l">{{ "games.ui.paper" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="wds-paper-l">
+                {%- for p in ["letter", "a4"] %}
+                <button type="button" class="chip" :aria-pressed="String(s.paper === '{{ p }}')" @click="set('paper', '{{ p }}')">{{ ("games.ui.paper_" + p) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="wds-orient-l">{{ "games.ui.orient" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="wds-orient-l">
+                {%- for o in ["portrait", "landscape"] %}
+                <button type="button" class="chip" :aria-pressed="String(s.orient === '{{ o }}')" @click="set('orient', '{{ o }}')"><span class="gm-orient-ic is-{{ o }}" aria-hidden="true"></span>{{ ("games.ui.orient_" + o) | t(lang) }}</button>
+                {%- endfor %}
+              </div>
+            </div>
+            <div class="gm-field-row">
+              <p class="gm-label" id="wds-ink-l">{{ "games.ui.ink" | t(lang) }}</p>
+              <div class="gm-chips" role="group" aria-labelledby="wds-ink-l">
+                <button type="button" class="chip" :aria-pressed="String(s.ink === 'color')" @click="set('ink', 'color')">{% icon "palette", "size-4" %}{{ "games.ui.ink_color" | t(lang) }}</button>
+                <button type="button" class="chip" :aria-pressed="String(s.ink === 'bw')" @click="set('ink', 'bw')">{% icon "droplet", "size-4" %}{{ "games.ui.ink_bw" | t(lang) }}</button>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      {#- ---------- the preview and the actions (sticky beside the settings from 1024px) ---------- -#}
+      <div class="gm-aside sticky-aside">
+        <div class="card gm-preview" id="wds-preview" x-ref="preview">
+          <h3 class="h-card">{{ "games.ui.preview" | t(lang) }}</h3>
+          <div class="gm-actions">
+            <button type="button" class="btn-primary gm-print-btn wds-print-btn" :disabled="busy || empty()" @click="printNow()">{% icon "printer", "size-4" %} {{ "games.ui.print" | t(lang) }}</button>
+            <button type="button" class="btn-secondary btn-sm wds-copy-btn" @click="copyLink($el)">{% icon "link", "size-4" %} {{ "games.ui.copy_link" | t(lang) }}</button>
+            <button type="button" class="btn-ghost btn-sm" x-ref="overBtn" @click="askStartOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.start_over" | t(lang) }}</button>
+          </div>
+          <label class="sr-only" for="wds-link">{{ "games.ui.link_field" | t(lang) }}</label>
+          <input id="wds-link" class="input gm-link-field" type="text" readonly hidden x-ref="linkField">
+          {#- Start over? (asked in the page; Escape or "Keep my settings" keeps them) -#}
+          <div class="gm-confirm" x-show="asking" x-cloak role="group" aria-labelledby="wds-over-q" @keydown.escape.prevent.stop="keepSettings()">
+            <p id="wds-over-q" class="gm-confirm-q">{{ "games.ui.over_q" | t(lang) }}</p>
+            <div class="gm-confirm-btns">
+              <button type="button" class="btn-ghost btn-sm text-danger" @click="startOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.over_yes" | t(lang) }}</button>
+              <button type="button" class="btn-secondary btn-sm" x-ref="overNo" @click="keepSettings()">{{ "games.ui.over_no" | t(lang) }}</button>
+            </div>
+          </div>
+          <div class="gm-pdf">
+            <p class="gm-help">{% icon "file-down", "size-4 shrink-0" %}<span>{{ "games.ui.print_help" | t(lang) }}</span></p>
+            <details class="gm-pdf-more">
+              <summary>{{ "games.ui.print_more" | t(lang) }}</summary>
+              <p class="gm-help">{{ "games.ui.print_help_more" | t(lang) }}</p>
+            </details>
+          </div>
+          <p class="gm-sheet-line" x-show="!empty()" x-text="pagesLine()"></p>
+          <p class="gm-busy" x-show="busy" x-cloak role="status" x-text="busyText()"></p>
+          <div class="gm-pager" x-show="!empty()">
+            <button type="button" class="btn-ghost btn-sm gm-pg" :aria-disabled="String(idx <= 0)" @click="go(-1)">{% icon "chevron-left", "size-4" %}<span class="sr-only">{{ "games.ui.prev" | t(lang) }}</span></button>
+            <p class="gm-pager-n" aria-live="polite" x-text="pagerLine()"></p>
+            <button type="button" class="btn-ghost btn-sm gm-pg" :aria-disabled="String(idx >= s.sheets - 1)" @click="go(1)">{% icon "chevron-right", "size-4" %}<span class="sr-only">{{ "games.ui.next" | t(lang) }}</span></button>
+            <button type="button" class="btn-ghost btn-sm gm-key-btn wds-key-btn" :aria-pressed="String(showKey)" @click="showKey = !showKey; draw()">{% icon "eye", "size-4" %} {{ "games.ui.show_key" | t(lang) }}</button>
+          </div>
+          {#- what the sheet shown (and the run) lacks: words that did not fit or had no room, the other puzzles with fewer
+              words, a crowded page — above the sheet, where the sticky column shows it, and a live region that is always
+              there (role="status"), so a screen reader hears each change -#}
+          <div class="wds-notes" role="status">
+            <div class="wds-notes-in" x-show="notes().length" x-cloak>
+              <template x-for="(n, i) in notes()" :key="i"><p class="gm-help is-err" x-text="n"></p></template>
+            </div>
+          </div>
+          {#- no words at all (every theme off, "Only my words" with none of yours): no sheet, nothing to print -#}
+          <div class="gm-short wds-empty" x-show="empty()" x-cloak role="status">
+            <p class="card-h"><span>{% icon "circle-alert", "size-5" %}</span><span>{{ "wordsearch.ui.empty_title" | t(lang) }}</span></p>
+            <p class="mt-2 text-sm leading-relaxed text-muted" x-text="emptyText()"></p>
+          </div>
+          {#- the sheet (word-search.js draws it here: the real sheet, in inches, scaled to the column) -#}
+          <div class="gm-stage wds-stage" x-ref="stage" x-show="!empty()" role="group" :aria-label="previewLabel()"></div>
+          <div class="gm-notes">
+            <p class="gm-saved">{% icon "lock", "size-3 inline -mt-0.5" %} {{ "games.ui.saved_note" | t(lang) }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- ================= Tips ================= -#}
+<section id="tips" class="section section-band" aria-labelledby="tips-title">
+  <div class="container-page">
+    {{ ui.sectionHead("wordsearch.tips_title" | t(lang), "wordsearch.tips_sub" | t(lang), "", "", "lightbulb", { eyebrow: "wordsearch.tips_eyebrow" | t(lang), tone: "text-lv", id: "tips-title", lang: lang }) }}
+    <ul class="grid-cards-4" role="list">
+      {%- for tip in [["list-checks", "bg-gv-soft text-gv"], ["shuffle", "bg-lv-soft text-lv"], ["spell-check", "bg-vine-soft text-vine"], ["key-round", "bg-grape-soft text-grape"]] %}
+      <li class="card card-pad">
+        <span class="grid size-11 place-items-center rounded-xl {{ tip[1] }}">{% icon tip[0], "size-5" %}</span>
+        <h3 class="h-card mt-3">{{ ("wordsearch.tip" + loop.index + "_t") | t(lang) }}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-muted">{{ ("wordsearch.tip" + loop.index) | t(lang) }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{#- ================= Next steps ================= -#}
+<section id="next" class="section container-page" aria-labelledby="next-title">
+  {{ ui.sectionHead("wordsearch.next_title" | t(lang), "wordsearch.next_sub" | t(lang), "", "", "compass", { eyebrow: "common.next_steps" | t(lang), id: "next-title", lang: lang }) }}
+  {#- (the Games hub first, its card naming the OTHER games whose pages are built — never this one, never a game that is
+      not there yet: games.shown, as Bingo's page does) -#}
+  {{ ui.nextSteps([
+    { href: "/games/" | lurl(lang), title: "games.more" | t(lang), text: ui.gamesMore("word-search", lang), cta: "games.more_cta" | t(lang), icon: "dices", tone: "grape" },
+    { href: ("/shop/" | lurl(lang)) + "#books", title: "nav.shop" | t(lang), text: "wordsearch.ns_shop" | t(lang), cta: "wordsearch.ns_shop_cta" | t(lang), icon: "book-open", tone: "lv" },
+    { href: "/gvr/" | lurl(lang), title: "nav.gvr" | t(lang), text: "nav.gvr_desc" | t(lang), cta: "wordsearch.ns_gvr_cta" | t(lang), icon: "badge-check", tone: "vine" }
+  ], lang) }}
+</section>
+
+{#- ================= For the script =================
+    The words and the sheets' words (#wds-data: no "<", ">" or "&" in it — jsonScript); the grapes the sheets draw
+    (#wds-icons: copied by the script, never written as HTML); the print-only container (#wds-print: a child of
+    <main>, so the print rules can leave out everything else). -#}
+<script type="application/json" id="wds-data">{{ {
+  items: wordsearch.items or [],
+  themes: wordsearch.themes or [],
+  ui: "wordsearch.ui." | tGroup(lang),
+  sheet: { en: "wordsearch.sheet." | tGroup("en"), es: "wordsearch.sheet." | tGroup("es") }
+} | jsonScript | safe }}</script>
+<template id="wds-icons"><span data-i="grapes">{% icon "grapes", "wds-logo-svg" %}</span></template>
+<div id="wds-print" class="gm-print wds-print" aria-hidden="true"></div>

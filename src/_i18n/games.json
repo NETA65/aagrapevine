@@ -1,0 +1,257 @@
+{
+  "games.meta_desc": {
+    "en": "Games for a home group, a district, an assembly or our table: bingo, word search, crossword and book covers to print; a prize wheel and a raffle on a screen.",
+    "es": "Juegos para el grupo base, el distrito, una asamblea o nuestra mesa: bingo, sopa de letras, crucigrama y portadas para imprimir; rueda y sorteo en pantalla."
+  },
+  "games.eyebrow": { "en": "Committee · Games", "es": "Comité · Juegos" },
+  "games.hero_sub": {
+    "en": "Games for a home group, a district, an assembly, a workshop or our table: print them or play them on a screen.",
+    "es": "Juegos para el grupo base, el distrito, una asamblea, un taller o nuestra mesa: imprímelos o juégalos en una pantalla."
+  },
+  "games.hero_sub_print": {
+    "en": "Games for a home group, a district, an assembly, a workshop or our table: print them or save them as a PDF.",
+    "es": "Juegos para el grupo base, el distrito, una asamblea, un taller o nuestra mesa: imprímelos o guárdalos como PDF."
+  },
+  "games.hero_print": { "en": "Printable games", "es": "Juegos para imprimir" },
+  "games.hero_event": { "en": "At the event", "es": "En el evento" },
+  "games.print_eyebrow": { "en": "On paper", "es": "En papel" },
+  "games.print_title": { "en": "Printable games", "es": "Juegos para imprimir" },
+  "games.print_sub": {
+    "en": "Make them for wherever you are going, then print them or save them as a PDF. Every sheet can be different.",
+    "es": "Hazlos para donde vayas y luego imprímelos o guárdalos como PDF. Cada hoja puede ser diferente."
+  },
+  "games.event_eyebrow": { "en": "On a screen", "es": "En pantalla" },
+  "games.event_title": { "en": "At the event", "es": "En el evento" },
+  "games.event_sub": {
+    "en": "On a phone, a tablet or a laptop at the table. Open the page once with a connection: it keeps working without one.",
+    "es": "En un teléfono, una tableta o una computadora en la mesa. Abre la página una vez con conexión: sigue funcionando sin ella."
+  },
+  "games.kind_print": { "en": "Print", "es": "Para imprimir" },
+  "games.kind_screen": { "en": "On screen", "es": "En pantalla" },
+  "games.kinds_label": { "en": "How you use it", "es": "Cómo se usa" },
+  "games.none": {
+    "en": "The games are on their way. In the meantime, write to us for ideas.",
+    "es": "Los juegos vienen en camino. Mientras tanto, escríbenos para pedir ideas."
+  },
+  "games.list.bingo.name": { "en": "Bingo", "es": "Bingo" },
+  "games.list.bingo.text": {
+    "en": "Cards that get people meeting, reading and talking — grids from 3×3 to 10×10, every card different.",
+    "es": "Tarjetas para que la gente se conozca, lea y converse: de 3×3 a 10×10, cada tarjeta diferente."
+  },
+  "games.list.bingo.cta": { "en": "Make bingo cards", "es": "Hacer tarjetas de bingo" },
+  "games.list.word_search.name": { "en": "Word Search", "es": "Sopa de letras" },
+  "games.list.word_search.text": {
+    "en": "Grapevine and La Viña words hidden in a grid — from easy to expert, with an answer key.",
+    "es": "Palabras de La Viña y Grapevine escondidas en una cuadrícula, de fácil a experto, con las respuestas."
+  },
+  "games.list.word_search.cta": { "en": "Make a word search", "es": "Hacer una sopa de letras" },
+  "games.list.crossword.name": { "en": "Crossword", "es": "Crucigrama" },
+  "games.list.crossword.text": {
+    "en": "Clues about Grapevine, La Viña, the books and our history — easy with a word bank, or hard without one.",
+    "es": "Pistas sobre La Viña, Grapevine, los libros y nuestra historia: fácil con banco de palabras, o difícil sin él."
+  },
+  "games.list.crossword.cta": { "en": "Make a crossword", "es": "Hacer un crucigrama" },
+  "games.list.missing_titles.name": { "en": "Missing Titles", "es": "Títulos escondidos" },
+  "games.list.missing_titles.text": {
+    "en": "Match Grapevine and La Viña book covers with their titles — as a sheet, memory cards or cards to show a group.",
+    "es": "Une las portadas de los libros de La Viña y Grapevine con sus títulos: en una hoja, en tarjetas de memoria o en tarjetas para mostrar a un grupo."
+  },
+  "games.list.missing_titles.cta": { "en": "Make a book covers game", "es": "Hacer un juego de portadas" },
+  "games.list.prize_wheel.name": { "en": "Prize Wheel", "es": "Rueda de premios" },
+  "games.list.prize_wheel.text": {
+    "en": "Spin for a small prize at our table — 2, 4 or 8 prizes, ready-made or your own. Print one to spin by hand, too.",
+    "es": "Gira por un premio pequeño en nuestra mesa: 2, 4 u 8 premios, ya listos o los tuyos. También puedes imprimirla para girarla a mano."
+  },
+  "games.list.prize_wheel.cta": { "en": "Spin the wheel", "es": "Girar la rueda" },
+  "games.list.raffle.name": { "en": "Raffle number picker", "es": "Sorteo de números" },
+  "games.list.raffle.text": {
+    "en": "A free door-prize drawing from the numbers on the registration badges — nothing to buy, no tickets to print.",
+    "es": "Un sorteo gratis de premios con los números de los gafetes de registro: nada que comprar, ningún boleto que imprimir."
+  },
+  "games.list.raffle.cta": { "en": "Draw numbers", "es": "Sacar números" },
+  "games.tips_eyebrow": { "en": "The AA way", "es": "Al estilo de AA" },
+  "games.tips_title": { "en": "Tips for games at AA events", "es": "Consejos para los juegos en eventos de AA" },
+  "games.tips_sub": {
+    "en": "A game is a way to welcome people and carry the message. Keep it simple.",
+    "es": "Un juego es una manera de dar la bienvenida y llevar el mensaje. Que sea sencillo."
+  },
+  "games.tip1_t": { "en": "First names only", "es": "Solo nombres de pila" },
+  "games.tip1": {
+    "en": "A game asks for first names only, and only with the person's OK. No photos of people.",
+    "es": "Un juego pide solo nombres de pila, y solo si la persona está de acuerdo. Nada de fotos de personas."
+  },
+  "games.tip2_t": { "en": "Small prizes", "es": "Premios pequeños" },
+  "games.tip2": {
+    "en": "Literature, a magazine, a bookmark, candy, a sticker — small things. Nobody pays to play, and nothing is sold.",
+    "es": "Literatura, una revista, un separador, dulces, una calcomanía: cosas pequeñas. Nadie paga por jugar y no se vende nada."
+  },
+  "games.tip3_t": { "en": "Ask first", "es": "Pregunta primero" },
+  "games.tip3": {
+    "en": "Check with the event's organizers before you bring a game, and keep it short — the meeting comes first.",
+    "es": "Consulta con los organizadores del evento antes de llevar un juego, y que sea breve: la reunión es primero."
+  },
+  "games.tip4_t": { "en": "A free drawing", "es": "Un sorteo gratis" },
+  "games.tip4": {
+    "en": "The Raffle number picker draws from the numbers already on the registration badges: a free door-prize drawing, never a ticket sale.",
+    "es": "El sorteo saca los números que ya están en los gafetes de registro: un sorteo gratis de premios, nunca una venta de boletos."
+  },
+  "games.tip5_t": { "en": "Save it as a PDF", "es": "Guárdalo como PDF" },
+  "games.tip5": {
+    "en": "In the print window, choose “Save as PDF” as the printer to keep a file you can e-mail or print later.",
+    "es": "En la ventana de impresión, elige «Guardar como PDF» como impresora para tener un archivo que puedes enviar o imprimir después."
+  },
+  "games.tip6_t": { "en": "No Wi-Fi at the table?", "es": "¿No hay wifi en la mesa?" },
+  "games.tip6": {
+    "en": "Open the Prize Wheel or the raffle page once before you go (or choose “Save key pages for offline” in the Aa menu): they keep working without a connection, and presentation mode keeps the screen on.",
+    "es": "Abre la Rueda de premios o el sorteo una vez antes de salir (o elige «Guardar páginas clave» en el menú Aa): siguen funcionando sin conexión, y el modo presentación mantiene la pantalla encendida."
+  },
+  "games.ask_eyebrow": { "en": "Questions?", "es": "¿Preguntas?" },
+  "games.ask_title": { "en": "An idea for a game, or a question?", "es": "¿Una idea para un juego, o una pregunta?" },
+  "games.ask_text": {
+    "en": "Write to the committee. Tell us how a game went at your group or event, too.",
+    "es": "Escríbele al comité. Cuéntanos también cómo salió un juego en tu grupo o evento."
+  },
+  "games.ask_btn": { "en": "Write to us", "es": "Escríbenos" },
+  "games.more": { "en": "More games", "es": "Más juegos" },
+  "games.more_cta": { "en": "See all the games", "es": "Ver todos los juegos" },
+  "games.subnav.aria": { "en": "Games", "es": "Juegos" },
+  "games.subnav.all": { "en": "All games", "es": "Todos" },
+  "games.subnav.raffle": { "en": "Raffle", "es": "Sorteo" },
+  "games.and": { "en": "and", "es": "y" },
+  "games.moved_text": {
+    "en": "The bingo cards are now part of our Games:",
+    "es": "Las tarjetas de bingo ahora están en nuestros Juegos:"
+  },
+  "search.kw.games": {
+    "en": "games game play bingo word search crossword puzzle missing titles prize wheel spin raffle door prize drawing print pdf icebreaker",
+    "es": "juegos juego jugar bingo sopa de letras crucigrama pasatiempo títulos escondidos rueda de premios girar sorteo premios imprimir pdf rompehielos"
+  },
+
+  "games.ui.print": { "en": "Print or save as PDF", "es": "Imprimir o guardar como PDF" },
+  "games.ui.print_help": {
+    "en": "In the print window, choose your printer — or “Save as PDF” to keep a file.",
+    "es": "En la ventana de impresión, elige tu impresora, o «Guardar como PDF» para tener un archivo."
+  },
+  "games.ui.print_more": { "en": "More help with printing", "es": "Más ayuda para imprimir" },
+  "games.ui.print_help_more": {
+    "en": "If the date or the page's address shows on the sheets, turn off “Headers and footers” in the print window. On an iPhone or iPad: tap the Share button in the print options, then Save to Files.",
+    "es": "Si en las hojas salen la fecha o la dirección de la página, desactiva «Encabezados y pies de página» en la ventana de impresión. En un iPhone o iPad: toca el botón Compartir en las opciones de impresión y luego Guardar en Archivos."
+  },
+  "games.ui.copy_link": { "en": "Copy a link to these settings", "es": "Copiar un enlace a esta configuración" },
+  "games.ui.link_copied": { "en": "Link copied", "es": "Enlace copiado" },
+  "games.ui.link_select": {
+    "en": "The link is in the box: select it and copy it.",
+    "es": "El enlace está en el recuadro: selecciónalo y cópialo."
+  },
+  "games.ui.link_field": { "en": "Link to these settings", "es": "Enlace a esta configuración" },
+  "games.ui.new_code": { "en": "New code", "es": "Código nuevo" },
+  "games.ui.code": { "en": "Game code", "es": "Código del juego" },
+  "games.ui.code_help": {
+    "en": "The same code and settings make the same sheets, on any device.",
+    "es": "El mismo código y la misma configuración dan las mismas hojas, en cualquier dispositivo."
+  },
+  "games.ui.code_bad": {
+    "en": "A game code is 4 to 6 letters or numbers (no I, L, O, 0 or 1).",
+    "es": "Un código de juego tiene de 4 a 6 letras o números (sin I, L, O, 0 ni 1)."
+  },
+  "games.ui.sheets": { "en": "How many sheets", "es": "Cuántas hojas" },
+  "games.ui.less": { "en": "One less", "es": "Una menos" },
+  "games.ui.more": { "en": "One more", "es": "Una más" },
+  "games.ui.same_label": { "en": "Different or the same", "es": "Diferentes o iguales" },
+  "games.ui.same": { "en": "All the same", "es": "Todas iguales" },
+  "games.ui.diff": { "en": "Every sheet different", "es": "Cada hoja diferente" },
+  "games.ui.key": { "en": "Answer key", "es": "Respuestas" },
+  "games.ui.key_none": { "en": "No answer key", "es": "Sin respuestas" },
+  "games.ui.key_end": { "en": "At the end", "es": "Al final" },
+  "games.ui.paper": { "en": "Paper", "es": "Papel" },
+  "games.ui.paper_letter": { "en": "Letter", "es": "Carta" },
+  "games.ui.paper_a4": { "en": "A4", "es": "A4" },
+  "games.ui.orient": { "en": "Orientation", "es": "Orientación" },
+  "games.ui.orient_portrait": { "en": "Portrait", "es": "Vertical" },
+  "games.ui.orient_landscape": { "en": "Landscape", "es": "Horizontal" },
+  "games.ui.ink": { "en": "Ink", "es": "Tinta" },
+  "games.ui.ink_color": { "en": "Color", "es": "A color" },
+  "games.ui.ink_bw": { "en": "Black & white (ink saver)", "es": "Blanco y negro (ahorra tinta)" },
+  "games.ui.sheet_lang": { "en": "Language of the sheet", "es": "Idioma de la hoja" },
+  "games.ui.lang_en": { "en": "English", "es": "English" },
+  "games.ui.lang_es": { "en": "Español", "es": "Español" },
+  "games.ui.title": { "en": "Title", "es": "Título" },
+  "games.ui.intro": { "en": "Instructions", "es": "Instrucciones" },
+  "games.ui.intro_help": {
+    "en": "Printed under the title, on two lines at most. Leave it empty for the usual words.",
+    "es": "Salen debajo del título, en dos líneas como máximo. Déjalo vacío para las palabras de siempre."
+  },
+  "games.ui.intro_fits": { "en": "Two lines on the sheet — it all fits.", "es": "Dos líneas en la hoja: cabe todo." },
+  "games.ui.intro_cut": {
+    "en": "Only two lines fit: “{words}” is left out.",
+    "es": "Solo caben dos líneas: queda fuera «{words}»."
+  },
+  "games.ui.info": { "en": "Meetings & contact", "es": "Reuniones y contacto" },
+  "games.ui.info_help": {
+    "en": "When and where we meet, how to write to us, and the QR code to our site.",
+    "es": "Cuándo y dónde nos reunimos, cómo escribirnos y el código QR de nuestro sitio."
+  },
+  "games.ui.info_always": { "en": "Always printed: every page carries it.", "es": "Siempre se imprime: va en cada página." },
+  "games.ui.name_line": { "en": "A line for a name", "es": "Una línea para el nombre" },
+  "games.ui.large": { "en": "Large print", "es": "Letra grande" },
+  "games.ui.level": { "en": "Difficulty", "es": "Dificultad" },
+  "games.ui.level_easy": { "en": "Easy", "es": "Fácil" },
+  "games.ui.level_medium": { "en": "Medium", "es": "Intermedio" },
+  "games.ui.level_hard": { "en": "Hard", "es": "Difícil" },
+  "games.ui.level_expert": { "en": "Expert", "es": "Experto" },
+  "games.ui.level_custom": { "en": "Custom", "es": "Personalizado" },
+  "games.ui.themes": { "en": "Themes", "es": "Temas" },
+  "games.ui.show_key": { "en": "Show the answers", "es": "Ver las respuestas" },
+  "games.ui.start_over": { "en": "Start over", "es": "Empezar de nuevo" },
+  "games.ui.over_q": {
+    "en": "Start over? Your settings here, and anything you typed, will be cleared.",
+    "es": "¿Empezar de nuevo? Se borrarán tu configuración y lo que escribiste aquí."
+  },
+  "games.ui.over_yes": { "en": "Yes, start over", "es": "Sí, empezar de nuevo" },
+  "games.ui.over_no": { "en": "Keep my settings", "es": "Conservar mi configuración" },
+  "games.ui.preview": { "en": "Preview", "es": "Vista previa" },
+  "games.ui.jump": { "en": "See the sheet and print it", "es": "Ver la hoja e imprimirla" },
+  "games.ui.prev": { "en": "Previous sheet", "es": "Hoja anterior" },
+  "games.ui.next": { "en": "Next sheet", "es": "Hoja siguiente" },
+  "games.ui.sheet_n": { "en": "Sheet {n} of {total}", "es": "Hoja {n} de {total}" },
+  "games.ui.pages_one": { "en": "1 page on {paper} paper", "es": "1 página en papel {paper}" },
+  "games.ui.pages_many": { "en": "{n} pages on {paper} paper", "es": "{n} páginas en papel {paper}" },
+  "games.ui.busy": { "en": "Getting the sheets ready…", "es": "Preparando las hojas…" },
+  "games.ui.saved_note": {
+    "en": "Your last settings stay in this browser only — nothing you type is sent anywhere.",
+    "es": "Tu última configuración se queda solo en este navegador: nada de lo que escribes se envía a ningún lado."
+  },
+  "games.ui.nojs_title": { "en": "This game needs JavaScript", "es": "Este juego necesita JavaScript" },
+  "games.ui.nojs_sample": {
+    "en": "Here is a sample sheet you can print as it is. Turn JavaScript on to choose the settings and how many sheets to print.",
+    "es": "Aquí tienes una hoja de muestra que puedes imprimir tal como está. Activa JavaScript para elegir la configuración y cuántas hojas imprimir."
+  },
+  "games.ui.nojs_screen": {
+    "en": "Turn JavaScript on to play it on this screen.",
+    "es": "Activa JavaScript para jugarlo en esta pantalla."
+  },
+  "games.ui.broken_title": { "en": "The game couldn't start", "es": "El juego no pudo iniciar" },
+  "games.ui.broken_text": {
+    "en": "Part of the page didn't load. Reload it with a better connection.",
+    "es": "Una parte de la página no se cargó. Vuelve a cargarla con una mejor conexión."
+  },
+  "games.ui.reload": { "en": "Reload the page", "es": "Volver a cargar la página" },
+  "games.ui.fullscreen": { "en": "Full screen", "es": "Pantalla completa" },
+  "games.ui.fullscreen_exit": { "en": "Leave full screen", "es": "Salir de pantalla completa" },
+  "games.ui.present": { "en": "Presentation mode", "es": "Modo presentación" },
+  "games.ui.present_exit": { "en": "Leave presentation mode", "es": "Salir del modo presentación" },
+  "games.ui.offline": {
+    "en": "Works without a connection once this page has opened.",
+    "es": "Funciona sin conexión una vez que se abrió esta página."
+  },
+
+  "games.sheet.name": { "en": "Name", "es": "Nombre" },
+  "games.sheet.group": { "en": "Group", "es": "Grupo" },
+  "games.sheet.date": { "en": "Date", "es": "Fecha" },
+  "games.sheet.puzzle_of": { "en": "Puzzle {n} of {total} · Code {code}", "es": "Juego {n} de {total} · Código {code}" },
+  "games.sheet.sheet_of": { "en": "Sheet {n} of {total} · Code {code}", "es": "Hoja {n} de {total} · Código {code}" },
+  "games.sheet.page_of": { "en": "Page {n} of {total}", "es": "Página {n} de {total}" },
+  "games.sheet.answer_key": { "en": "Answer key", "es": "Respuestas" },
+  "games.sheet.answers_for": { "en": "Answers · Puzzle {n} · Code {code}", "es": "Respuestas · Juego {n} · Código {code}" },
+  "games.sheet.anon": { "en": "First names only — and only with their OK.", "es": "Solo nombres de pila, y solo si la persona está de acuerdo." }
+}
