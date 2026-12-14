@@ -1,82 +1,95 @@
 {
  "source": "quote",
- "updated": "2026-12-13T08:31:48Z",
- "attempted": "2026-12-13T08:31:48Z",
+ "updated": "2026-12-14T08:42:53Z",
+ "attempted": "2026-12-14T08:42:53Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
-  "removed": 0,
+  "added": 2,
+  "removed": 2,
   "held": 0
  },
  "stats": {
   "fetched": 2,
   "parsed": 2,
   "requests": 2,
-  "today": "2026-12-13",
-  "new": 0
+  "today": "2026-12-14",
+  "new": 2
  },
  "items": [
   {
-   "id": "quote:gv:2026-12-13",
+   "id": "quote:gv:2026-12-14",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-   "title": "Grapevine Daily Quote December 13",
+   "title": "Grapevine Daily Quote December 14",
    "summary": "",
    "lang": "en",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T08:02:38Z",
-   "last_seen": "2026-12-13T08:02:38Z",
+   "date": "2026-12-14",
+   "first_seen": "2026-12-14T08:42:53Z",
+   "last_seen": "2026-12-14T08:42:53Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "gv",
-    "text": "Where before there was a gaping hole of emptiness, I seek within me that faint ember of self-love, self-worth, and desire for goodness.",
-    "attribution": "“The Faint Ember,” Westfield, Massachusetts, July 1997, AA Grapevine",
+    "text": "We are alcoholics. Even though now recovered, we are never too far removed from the possibility of fresh personal disaster. Each knows he must observe a high degree of honesty, humility, and tolerance, or else drink again.",
+    "attribution": "AA Co-Founder, Bill W., October 1947, “Why Can’t We Join AA, Too?”, The Language of the Heart",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "date_label": "December 13",
+    "date_label": "December 14",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84660"
+    "node": "node-84661"
    }
   },
   {
-   "id": "quote:lv:2026-12-13",
+   "id": "quote:lv:2026-12-14",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aalavina.org/#quote-of-the-day",
-   "title": "Cita Diaria con La Viña Diciembre 13",
+   "title": "Cita Diaria con La Viña Diciembre 14",
    "summary": "",
    "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T08:02:38Z",
-   "last_seen": "2026-12-13T08:02:38Z",
+   "date": "2026-12-14",
+   "first_seen": "2026-12-14T08:42:53Z",
+   "last_seen": "2026-12-14T08:42:53Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "lv",
-    "text": "Pude comprender mi enfermedad escuchando las experiencias de otras alcohólicas, el amadrinamiento y la práctica de los Doce Pasos. Pude saber que hay una salida de ese laberinto lúgubre, de esa oscuridad interminable. Pude sentir alivio a mi desesperación, mi amargura y desolación.",
-    "attribution": "LV enero/febrero 2024, ¿Alcohólica, yo?, Ana M., West Valley, UT",
+    "text": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me hubiera ido, pero la sutileza y delicadeza del programa me embargó desde el principio.",
+    "attribution": "LV enero/febrero 2024, El último vagón, Irma P., Midvale, UT",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "date_label": "13 de diciembre",
+    "date_label": "14 de diciembre",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84664"
+    "node": "node-84665"
    }
   }
  ],
  "first_harvest": "2026-09-25T14:14:34Z",
  "history": {
   "gv": [
+   {
+    "pub": "gv",
+    "lang": "en",
+    "date": "2026-12-14",
+    "heading": "Grapevine Daily Quote December 14",
+    "text": "We are alcoholics. Even though now recovered, we are never too far removed from the possibility of fresh personal disaster. Each knows he must observe a high degree of honesty, humility, and tolerance, or else drink again.",
+    "attribution": "AA Co-Founder, Bill W., October 1947, “Why Can’t We Join AA, Too?”, The Language of the Heart",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aagrapevine.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
+    "seen": "2026-12-14T08:42:42Z"
+   },
    {
     "pub": "gv",
     "lang": "en",
@@ -245,22 +258,22 @@
     "url": "https://www.aagrapevine.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
     "seen": "2026-12-01T09:02:52Z"
-   },
-   {
-    "pub": "gv",
-    "lang": "en",
-    "date": "2026-11-30",
-    "heading": "Grapevine Daily Quote November 30",
-    "text": "Truly transforming spiritual experiences are nearly always founded on calamity and collapse.",
-    "attribution": "AA Co-Founder, Bill W., August 1957, “The Physicians”, The Language of the Heart",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "seen": "2026-11-30T11:58:43Z"
    }
   ],
   "lv": [
+   {
+    "pub": "lv",
+    "lang": "es",
+    "date": "2026-12-14",
+    "heading": "Cita Diaria con La Viña Diciembre 14",
+    "text": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me hubiera ido, pero la sutileza y delicadeza del programa me embargó desde el principio.",
+    "attribution": "LV enero/febrero 2024, El último vagón, Irma P., Midvale, UT",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aalavina.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
+    "seen": "2026-12-14T08:42:53Z"
+   },
    {
     "pub": "lv",
     "lang": "es",
@@ -429,19 +442,6 @@
     "url": "https://www.aalavina.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
     "seen": "2026-12-01T09:03:03Z"
-   },
-   {
-    "pub": "lv",
-    "lang": "es",
-    "date": "2026-11-30",
-    "heading": "Cita Diaria con La Viña Noviembre 30",
-    "text": "Después de tantos años de ser un peligro, una molestia para la comunidad, sentí la obligación de hacer algo positivo.",
-    "attribution": "“No es culpa de nadie, sólo mía”. NIPAWIN, SASKATCHEWAN, NOVIEMBRE DE 2003",
-    "source": "Happy, Joyous and Free",
-    "source_lang": "en",
-    "url": "https://www.aalavina.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "seen": "2026-11-30T11:58:53Z"
    }
   ]
  }

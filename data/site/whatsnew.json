@@ -1,7 +1,109 @@
 {
- "updated": "2026-12-13T23:07:30Z",
+ "updated": "2026-12-14T08:43:02Z",
  "fixture": false,
  "items": [
+  {
+   "id": "pod:gv:35e37a4734e2",
+   "source": "podcast",
+   "kind": "episode",
+   "url": "https://player.captivate.fm/episode/29cce5e7-024f-41c5-831a-2409c082a8ca",
+   "title": "Back to AA [Season 11, Episode 24]",
+   "summary": "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…",
+   "lang": "en",
+   "date": "2026-12-14T05:15:00Z",
+   "first_seen": "2026-12-14T08:42:56Z",
+   "image": "https://artwork.captivate.fm/0ad84761-e27d-40a0-be3f-982e28f5cfed/NA7eDTnRxVFYjt4qJyGSFDog.jpeg",
+   "tags": [
+    "season-11"
+   ],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "audio_url": "https://episodes.captivate.fm/episode/29cce5e7-024f-41c5-831a-2409c082a8ca.mp3",
+    "audio_type": "audio/mpeg",
+    "audio_bytes": 39341453,
+    "duration_sec": 1967,
+    "season": 11,
+    "episode": 24,
+    "episode_type": "full",
+    "show": "gv",
+    "show_name": "AA Grapevine's Podcast",
+    "link": "https://www.aagrapevine.org/podcast",
+    "player_url": "https://player.captivate.fm/episode/29cce5e7-024f-41c5-831a-2409c082a8ca",
+    "show_web": "https://www.aagrapevine.org/podcasts",
+    "apple": "https://podcasts.apple.com/us/podcast/aa-grapevines-podcast/id1591924167",
+    "spotify": "https://open.spotify.com/show/714djcL57SFf0Nzf40CL8Q",
+    "amazon": "https://music.amazon.com/podcasts/de231bfa-837b-4a27-a331-a927019cb5d7",
+    "thumb": "/assets/cache/pod/345ae0651cb102a9.webp"
+   },
+   "i18n": {
+    "title": {
+     "en": "Back to AA [Season 11, Episode 24]",
+     "es": "Volver a AA [Temporada 11, Episodio 24]"
+    },
+    "summary": {
+     "en": "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…",
+     "es": "Robert está bebiendo se convirtió en mantenimiento, tratando de evitar los batidos y sentirse enfermo. Indefenso y agotado buscó ayuda médica y fue introducido suavemente a AA. Le dice a Olis y Sam que aunque \"se fue\" de la universidad, en sobriedad ha sido capaz de ganar un título maestro. Los tres hablan de la vida también enmienda. En Comentarios de los oyentes escuchamos de Brad, Trevor, Anne, Barbara y Don …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T05:15:00Z"
+  },
+  {
+   "id": "pod:lvo:9d990c74197e",
+   "source": "podcast",
+   "kind": "episode",
+   "url": "https://player.captivate.fm/episode/de7ea575-2f82-4722-b74b-663c52d11212",
+   "title": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña [Temporada 1, Episodio 6]",
+   "summary": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 10 de Diciembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…",
+   "lang": "es",
+   "date": "2026-12-14T05:15:00Z",
+   "first_seen": "2026-12-14T08:42:56Z",
+   "image": "https://artwork.captivate.fm/6e33ab9e-e4c7-40bf-ab3e-d19e4f5a4429/LV-Podcast-logo.jpg",
+   "tags": [
+    "season-1"
+   ],
+   "category": "lvo",
+   "status": "ok",
+   "extra": {
+    "audio_url": "https://episodes.captivate.fm/episode/de7ea575-2f82-4722-b74b-663c52d11212.mp3",
+    "audio_type": "audio/mpeg",
+    "audio_bytes": 72004775,
+    "duration_sec": 3000,
+    "season": 1,
+    "episode": 6,
+    "episode_type": "full",
+    "show": "lvo",
+    "show_name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
+    "link": "https://www.aalavina.org/podcast",
+    "player_url": "https://player.captivate.fm/episode/de7ea575-2f82-4722-b74b-663c52d11212",
+    "show_web": "https://www.aalavina.org/podcast",
+    "apple": "https://podcasts.apple.com/us/podcast/reuni%C3%B3n-abierta-semanal-de-alcoh%C3%B3licos-an%C3%B3nimos-de-la-vi%C3%B1a/id6832543655",
+    "spotify": "https://open.spotify.com/show/5LFFf4NfjdZni1TJcG4jZC",
+    "weekly_open": "lavina",
+    "meeting_date": "2026-12-10",
+    "generic_title": true,
+    "thumb": "/assets/cache/pod/3740d966d2cf9aaa.webp"
+   },
+   "i18n": {
+    "title": {
+     "en": "La Viña Weekly Open Meeting of Alcoholics Anonymous [Season 1, Episode 6]",
+     "es": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña [Temporada 1, Episodio 6]"
+    },
+    "summary": {
+     "en": "In this podcast of La Viña, you will listen to the recording of our open meeting of AA in Spanish of December 10, 2026. We meet every Thursday at 12:00 noon, Eastern time, and we hope you can join us. The Zoom code is 871 2036 8287 and the password is 238047. The meeting is recorded and will later be available on all podcast platforms. This …",
+     "es": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 10 de Diciembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T05:15:00Z"
+  },
   {
    "id": "drive:covers:gv:2026-12-13",
    "source": "drive",
@@ -3926,7 +4028,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-30T05:27:06Z"
   },
   {
@@ -3972,7 +4074,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-30T05:26:23Z"
   },
   {
@@ -4022,7 +4124,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-30T05:15:00Z"
   },
   {
@@ -4074,7 +4176,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-30T05:15:00Z"
   },
   {
@@ -7102,98 +7204,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-11-20T12:30:15Z"
-  },
-  {
-   "id": "ig:Df9cM-3gn5m",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/Df9cM-3gn5m/",
-   "title": "This week meeting leader Chris welcomes speakers Bill and Otis. Season 2, Episode 21",
-   "summary": "This week meeting leader Chris welcomes speakers Bill and Otis. Season 2, Episode 21",
-   "lang": "en",
-   "date": "2026-11-20T10:33:16Z",
-   "first_seen": "2026-11-20T16:17:25Z",
-   "image": "/assets/cache/ig/Df9cM-3gn5m.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "Df9cM-3gn5m",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/Df9cM-3gn5m.webp",
-    "embed_url": "https://www.instagram.com/p/Df9cM-3gn5m/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/Df9cM-3gn5m/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "This week meeting leader Chris welcomes speakers Bill and Otis. Season 2, Episode 21",
-     "es": "El líder de la reunión de esta semana Chris da la bienvenida a los oradores Bill y Otis. Temporada 2, Episodio 21"
-    },
-    "summary": {
-     "en": "This week meeting leader Chris welcomes speakers Bill and Otis. Season 2, Episode 21",
-     "es": "El líder de la reunión de esta semana Chris da la bienvenida a los oradores Bill y Otis. Temporada 2, Episodio 21"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-20T10:33:16Z"
-  },
-  {
-   "id": "yt:UBEXlU0vYE0",
-   "source": "youtube",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=UBEXlU0vYE0",
-   "title": "Grapevine Weekly Open AA Meeting, November 18, 2026 [Season 2, Episode 21]",
-   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on November 18, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Chris welcomes speakers Bill and Otis, who share their experience…",
-   "lang": "en",
-   "date": "2026-11-20T05:34:19Z",
-   "first_seen": "2026-11-20T16:17:06Z",
-   "image": "https://i.ytimg.com/vi/UBEXlU0vYE0/hqdefault.jpg",
-   "tags": [
-    "season-2",
-    "weekly-open",
-    "live"
-   ],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "video_id": "UBEXlU0vYE0",
-    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
-    "duration_sec": 3027,
-    "playlists": [
-     "Grapevine Weekly Open AA Meeting"
-    ],
-    "is_short": false,
-    "views": 244,
-    "is_live_recording": true,
-    "date_approx": false,
-    "season": 2,
-    "episode": 21
-   },
-   "i18n": {
-    "title": {
-     "en": "Grapevine Weekly Open AA Meeting, November 18, 2026 [Season 2, Episode 21]",
-     "es": "Grapevine Weekly Open AA Meeting, 18 de noviembre de 2026 [Temporada 2, Episodio 21]"
-    },
-    "summary": {
-     "en": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on November 18, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Chris welcomes speakers Bill and Otis, who share their experience…",
-     "es": "En este AA Grapevine Podcast, usted escuchará una grabación de la reunión abierta AA de Grapevine, celebrada el 18 de noviembre de 2026. Nos reunimos cada miércoles al mediodía (hora del Este) y esperamos que se una a nosotros. El código de Zoom es 871 2036 8287 y la contraseña es 238047. Cada reunión se graba y distribuye como podcast. Esta semana el líder de la reunión Chris da la bienvenida a los oradores Bill y Otis, que comparten su experiencia …"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-20T05:34:19Z"
   }
  ]
 }

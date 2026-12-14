@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T03:45:14Z",
+ "updated": "2026-12-14T08:42:56Z",
  "fixture": false,
  "shows": [
   {
@@ -16,7 +16,7 @@
    "apple": "https://podcasts.apple.com/us/podcast/aa-grapevines-podcast/id1591924167",
    "spotify": "https://open.spotify.com/show/714djcL57SFf0Nzf40CL8Q",
    "amazon": "https://music.amazon.com/podcasts/de231bfa-837b-4a27-a331-a927019cb5d7",
-   "episodes": 273,
+   "episodes": 274,
    "thumb": "/assets/cache/pod/345ae0651cb102a9.webp",
    "i18n": {
     "title": {
@@ -78,7 +78,7 @@
    "apple": "https://podcasts.apple.com/us/podcast/reuni%C3%B3n-abierta-semanal-de-alcoh%C3%B3licos-an%C3%B3nimos-de-la-vi%C3%B1a/id6832543655",
    "spotify": "https://open.spotify.com/show/5LFFf4NfjdZni1TJcG4jZC",
    "amazon": null,
-   "episodes": 5,
+   "episodes": 6,
    "thumb": "/assets/cache/pod/3740d966d2cf9aaa.webp",
    "i18n": {
     "description": {
@@ -95,6 +95,106 @@
   }
  ],
  "items": [
+  {
+   "id": "pod:gv:35e37a4734e2",
+   "source": "podcast",
+   "kind": "episode",
+   "url": "https://player.captivate.fm/episode/29cce5e7-024f-41c5-831a-2409c082a8ca",
+   "title": "Back to AA [Season 11, Episode 24]",
+   "summary": "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…",
+   "lang": "en",
+   "date": "2026-12-14T05:15:00Z",
+   "first_seen": "2026-12-14T08:42:56Z",
+   "image": "https://artwork.captivate.fm/0ad84761-e27d-40a0-be3f-982e28f5cfed/NA7eDTnRxVFYjt4qJyGSFDog.jpeg",
+   "tags": [
+    "season-11"
+   ],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "audio_url": "https://episodes.captivate.fm/episode/29cce5e7-024f-41c5-831a-2409c082a8ca.mp3",
+    "audio_type": "audio/mpeg",
+    "audio_bytes": 39341453,
+    "duration_sec": 1967,
+    "season": 11,
+    "episode": 24,
+    "episode_type": "full",
+    "show": "gv",
+    "show_name": "AA Grapevine's Podcast",
+    "link": "https://www.aagrapevine.org/podcast",
+    "player_url": "https://player.captivate.fm/episode/29cce5e7-024f-41c5-831a-2409c082a8ca",
+    "show_web": "https://www.aagrapevine.org/podcasts",
+    "apple": "https://podcasts.apple.com/us/podcast/aa-grapevines-podcast/id1591924167",
+    "spotify": "https://open.spotify.com/show/714djcL57SFf0Nzf40CL8Q",
+    "amazon": "https://music.amazon.com/podcasts/de231bfa-837b-4a27-a331-a927019cb5d7",
+    "thumb": "/assets/cache/pod/345ae0651cb102a9.webp"
+   },
+   "i18n": {
+    "title": {
+     "en": "Back to AA [Season 11, Episode 24]",
+     "es": "Volver a AA [Temporada 11, Episodio 24]"
+    },
+    "summary": {
+     "en": "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…",
+     "es": "Robert está bebiendo se convirtió en mantenimiento, tratando de evitar los batidos y sentirse enfermo. Indefenso y agotado buscó ayuda médica y fue introducido suavemente a AA. Le dice a Olis y Sam que aunque \"se fue\" de la universidad, en sobriedad ha sido capaz de ganar un título maestro. Los tres hablan de la vida también enmienda. En Comentarios de los oyentes escuchamos de Brad, Trevor, Anne, Barbara y Don …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "pod:lvo:9d990c74197e",
+   "source": "podcast",
+   "kind": "episode",
+   "url": "https://player.captivate.fm/episode/de7ea575-2f82-4722-b74b-663c52d11212",
+   "title": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña [Temporada 1, Episodio 6]",
+   "summary": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 10 de Diciembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…",
+   "lang": "es",
+   "date": "2026-12-14T05:15:00Z",
+   "first_seen": "2026-12-14T08:42:56Z",
+   "image": "https://artwork.captivate.fm/6e33ab9e-e4c7-40bf-ab3e-d19e4f5a4429/LV-Podcast-logo.jpg",
+   "tags": [
+    "season-1"
+   ],
+   "category": "lvo",
+   "status": "ok",
+   "extra": {
+    "audio_url": "https://episodes.captivate.fm/episode/de7ea575-2f82-4722-b74b-663c52d11212.mp3",
+    "audio_type": "audio/mpeg",
+    "audio_bytes": 72004775,
+    "duration_sec": 3000,
+    "season": 1,
+    "episode": 6,
+    "episode_type": "full",
+    "show": "lvo",
+    "show_name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
+    "link": "https://www.aalavina.org/podcast",
+    "player_url": "https://player.captivate.fm/episode/de7ea575-2f82-4722-b74b-663c52d11212",
+    "show_web": "https://www.aalavina.org/podcast",
+    "apple": "https://podcasts.apple.com/us/podcast/reuni%C3%B3n-abierta-semanal-de-alcoh%C3%B3licos-an%C3%B3nimos-de-la-vi%C3%B1a/id6832543655",
+    "spotify": "https://open.spotify.com/show/5LFFf4NfjdZni1TJcG4jZC",
+    "weekly_open": "lavina",
+    "meeting_date": "2026-12-10",
+    "generic_title": true,
+    "thumb": "/assets/cache/pod/3740d966d2cf9aaa.webp"
+   },
+   "i18n": {
+    "title": {
+     "en": "La Viña Weekly Open Meeting of Alcoholics Anonymous [Season 1, Episode 6]",
+     "es": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña [Temporada 1, Episodio 6]"
+    },
+    "summary": {
+     "en": "In this podcast of La Viña, you will listen to the recording of our open meeting of AA in Spanish of December 10, 2026. We meet every Thursday at 12:00 noon, Eastern time, and we hope you can join us. The Zoom code is 871 2036 8287 and the password is 238047. The meeting is recorded and will later be available on all podcast platforms. This …",
+     "es": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 10 de Diciembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "pod:wo:1812b45d2cb3",
    "source": "podcast",
@@ -346,7 +446,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "pod:lvo:070e796c1977",
@@ -397,7 +497,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "pod:wo:3448ce257a11",
