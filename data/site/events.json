@@ -1,127 +1,7 @@
 {
- "updated": "2026-12-13T23:07:30Z",
+ "updated": "2026-12-14T03:46:48Z",
  "fixture": false,
  "items": [
-  {
-   "id": "ev:recurring:citywide-dallas:2026-12-12",
-   "source": "committee",
-   "kind": "event",
-   "url": "https://citywidedallasaa.org",
-   "title": "GV/LV booth at CityWide Dallas",
-   "summary": "Stop by our Grapevine and La Viña literature table at CityWide Dallas, the monthly AA gathering at Lovers Lane United Methodist Church (potluck at 5:30 PM, speaker at 7:00 PM). Browse the magazines and ask us how to subscribe or how to become a GVR or RLV.",
-   "lang": "en",
-   "date": "2026-12-12T23:30:00Z",
-   "first_seen": null,
-   "image": null,
-   "tags": [
-    "recurring"
-   ],
-   "category": "recurring",
-   "status": "ok",
-   "extra": {
-    "start": "2026-12-12T23:30:00Z",
-    "end": "2026-12-13T01:30:00Z",
-    "all_day": false,
-    "location": "Lovers Lane United Methodist Church, 9200 Inwood Road, Dallas, TX 75220",
-    "online_url": null,
-    "flyer_url": null,
-    "flyer_thumb": null,
-    "city": "Dallas",
-    "state": "TX",
-    "recurring": true,
-    "series": "citywide-dallas",
-    "rule": {
-     "week_of_month": 2,
-     "weekday": "saturday",
-     "start": "17:30",
-     "end": "19:30"
-    },
-    "recurrence_label": "Every second Saturday of the month · 5:30 – 7:30 PM",
-    "host": "neta",
-    "online": false,
-    "platform": null,
-    "meeting_id": null,
-    "contact": null,
-    "past": false
-   },
-   "i18n": {
-    "title": {
-     "en": "GV/LV booth at CityWide Dallas",
-     "es": "Mesa de GV/LV en CityWide Dallas"
-    },
-    "summary": {
-     "en": "Stop by our Grapevine and La Viña literature table at CityWide Dallas, the monthly AA gathering at Lovers Lane United Methodist Church (potluck at 5:30 PM, speaker at 7:00 PM). Browse the magazines and ask us how to subscribe or how to become a GVR or RLV.",
-     "es": "Visita nuestra mesa de literatura de Grapevine y La Viña en CityWide Dallas, la reunión mensual de AA en la Iglesia Metodista Unida Lovers Lane (comida compartida a las 5:30 p. m. y orador a las 7:00 p. m.). Hojea las revistas y pregúntanos cómo suscribirte o ser RLV o GVR."
-    },
-    "recurrence_label": {
-     "en": "Every second Saturday of the month · 5:30 – 7:30 PM",
-     "es": "Cada segundo sábado del mes · 5:30–7:30 p. m."
-    }
-   },
-   "machine": [],
-   "is_new": false
-  },
-  {
-   "id": "ev:manual:2026-12-12-lv-writing-workshop-fort-worth",
-   "source": "committee",
-   "kind": "event",
-   "url": "/events/#2026-12-12-lv-writing-workshop-fort-worth",
-   "title": "La Viña Writing Workshop (in Spanish) — Fort Worth",
-   "summary": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth and organized by the District 90 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
-   "lang": "en",
-   "date": "2026-12-13T01:00:00Z",
-   "first_seen": "2026-10-27T06:15:45Z",
-   "image": null,
-   "tags": [
-    "workshop",
-    "la-vina"
-   ],
-   "category": "manual",
-   "status": "ok",
-   "extra": {
-    "start": "2026-12-13T01:00:00Z",
-    "end": "2026-12-13T03:00:00Z",
-    "all_day": false,
-    "location": "Grupo Nuevo Horizonte, 3302 N Main St, Fort Worth, TX 76106",
-    "online_url": null,
-    "flyer_url": "https://drive.google.com/file/d/1bQus_1upkr1-eI8v-22C3NLrSIv-3F5i/view",
-    "flyer_thumb": null,
-    "city": "Fort Worth",
-    "state": "TX",
-    "body_md": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth and organized by the District 90 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
-    "slug": "2026-12-12-lv-writing-workshop-fort-worth",
-    "file": "content/events/2026-12-12-lv-writing-workshop-fort-worth.md",
-    "organizer": "District 90 La Viña Committee",
-    "own_i18n": {
-     "title": {
-      "es": "Taller de Escritura de La Viña — Fort Worth"
-     },
-     "summary": {
-      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth. Lo organiza el Comité Permanente de La Viña del Distrito 90: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
-     },
-     "body_md": {
-      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth. Lo organiza el Comité Permanente de La Viña del Distrito 90: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
-     }
-    },
-    "past": false
-   },
-   "i18n": {
-    "title": {
-     "en": "La Viña Writing Workshop (in Spanish) — Fort Worth",
-     "es": "Taller de Escritura de La Viña — Fort Worth"
-    },
-    "summary": {
-     "en": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth and organized by the District 90 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
-     "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth. Lo organiza el Comité Permanente de La Viña del Distrito 90: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
-    },
-    "body_md": {
-     "en": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth and organized by the District 90 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
-     "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth. Lo organiza el Comité Permanente de La Viña del Distrito 90: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
-    }
-   },
-   "machine": [],
-   "is_new": false
-  },
   {
    "id": "ev:lvcal:2f32784442fd",
    "source": "calendar",
@@ -6559,6 +6439,126 @@
     "summary": {
      "en": "Our monthly committee meeting on Google Meet. All AA members are welcome to attend. No registration required.",
      "es": "Nuestra reunión mensual del comité por Google Meet. Todos los miembros de AA pueden asistir. No hace falta registrarse."
+    }
+   },
+   "machine": [],
+   "is_new": false
+  },
+  {
+   "id": "ev:manual:2026-12-12-lv-writing-workshop-fort-worth",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2026-12-12-lv-writing-workshop-fort-worth",
+   "title": "La Viña Writing Workshop (in Spanish) — Fort Worth",
+   "summary": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth and organized by the District 90 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
+   "lang": "en",
+   "date": "2026-12-13T01:00:00Z",
+   "first_seen": "2026-10-27T06:15:45Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-12-13T01:00:00Z",
+    "end": "2026-12-13T03:00:00Z",
+    "all_day": false,
+    "location": "Grupo Nuevo Horizonte, 3302 N Main St, Fort Worth, TX 76106",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1bQus_1upkr1-eI8v-22C3NLrSIv-3F5i/view",
+    "flyer_thumb": null,
+    "city": "Fort Worth",
+    "state": "TX",
+    "body_md": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth and organized by the District 90 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
+    "slug": "2026-12-12-lv-writing-workshop-fort-worth",
+    "file": "content/events/2026-12-12-lv-writing-workshop-fort-worth.md",
+    "organizer": "District 90 La Viña Committee",
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Escritura de La Viña — Fort Worth"
+     },
+     "summary": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth. Lo organiza el Comité Permanente de La Viña del Distrito 90: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
+     },
+     "body_md": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth. Lo organiza el Comité Permanente de La Viña del Distrito 90: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
+     }
+    },
+    "past": true
+   },
+   "i18n": {
+    "title": {
+     "en": "La Viña Writing Workshop (in Spanish) — Fort Worth",
+     "es": "Taller de Escritura de La Viña — Fort Worth"
+    },
+    "summary": {
+     "en": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth and organized by the District 90 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
+     "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth. Lo organiza el Comité Permanente de La Viña del Distrito 90: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
+    },
+    "body_md": {
+     "en": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth and organized by the District 90 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
+     "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth. Lo organiza el Comité Permanente de La Viña del Distrito 90: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
+    }
+   },
+   "machine": [],
+   "is_new": false
+  },
+  {
+   "id": "ev:recurring:citywide-dallas:2026-12-12",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://citywidedallasaa.org",
+   "title": "GV/LV booth at CityWide Dallas",
+   "summary": "Stop by our Grapevine and La Viña literature table at CityWide Dallas, the monthly AA gathering at Lovers Lane United Methodist Church (potluck at 5:30 PM, speaker at 7:00 PM). Browse the magazines and ask us how to subscribe or how to become a GVR or RLV.",
+   "lang": "en",
+   "date": "2026-12-12T23:30:00Z",
+   "first_seen": null,
+   "image": null,
+   "tags": [
+    "recurring"
+   ],
+   "category": "recurring",
+   "status": "ok",
+   "extra": {
+    "start": "2026-12-12T23:30:00Z",
+    "end": "2026-12-13T01:30:00Z",
+    "all_day": false,
+    "location": "Lovers Lane United Methodist Church, 9200 Inwood Road, Dallas, TX 75220",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": "Dallas",
+    "state": "TX",
+    "recurring": true,
+    "series": "citywide-dallas",
+    "rule": {
+     "week_of_month": 2,
+     "weekday": "saturday",
+     "start": "17:30",
+     "end": "19:30"
+    },
+    "recurrence_label": "Every second Saturday of the month · 5:30 – 7:30 PM",
+    "host": "neta",
+    "online": false,
+    "platform": null,
+    "meeting_id": null,
+    "contact": null,
+    "past": true
+   },
+   "i18n": {
+    "title": {
+     "en": "GV/LV booth at CityWide Dallas",
+     "es": "Mesa de GV/LV en CityWide Dallas"
+    },
+    "summary": {
+     "en": "Stop by our Grapevine and La Viña literature table at CityWide Dallas, the monthly AA gathering at Lovers Lane United Methodist Church (potluck at 5:30 PM, speaker at 7:00 PM). Browse the magazines and ask us how to subscribe or how to become a GVR or RLV.",
+     "es": "Visita nuestra mesa de literatura de Grapevine y La Viña en CityWide Dallas, la reunión mensual de AA en la Iglesia Metodista Unida Lovers Lane (comida compartida a las 5:30 p. m. y orador a las 7:00 p. m.). Hojea las revistas y pregúntanos cómo suscribirte o ser RLV o GVR."
+    },
+    "recurrence_label": {
+     "en": "Every second Saturday of the month · 5:30 – 7:30 PM",
+     "es": "Cada segundo sábado del mes · 5:30–7:30 p. m."
     }
    },
    "machine": [],
