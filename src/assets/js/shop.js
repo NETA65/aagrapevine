@@ -306,10 +306,23 @@
             .replace("{kind}", (cfg.kinds || {})[this.kind] || this.kind)
             .replace("{mag}", (cfg.mags || {})[this.pub] || this.pub);
           if (this.none) { this.said = this.none; return; }
-          // (since round 50) how many show is counted on the page once it is drawn: the fold is in whole rows, so it
-          // depends on the grid's width (shop.css — 5, 6, 7 or 8 titles a store), which only the browser knows
+          // nothing folded (a kind chosen, the fold off, or every store in view open): every matching title shows, so
+          // the count is known at once and the live line changes in the same moment as the list (round 50's
+          // integration: counting the drawn cards waits for Alpine's next tick, a timer — a reader, or a check, right
+          // after "Book sets" heard the number from before)
+          var folded = this.folding && this.kind === "all" && Object.keys(n).some(function (p) {
+            return (self.pub === "all" || self.pub === p) && !self.open[p];
+          });
+          if (!folded) { this.said = String(cfg.shown || "{n}").replace("{n}", total); return; }
+          // (since round 50) folded, how many show is counted on the page once it is drawn: the fold is in whole rows,
+          // so it depends on the grid's width (shop.css — 5, 6, 7 or 8 titles a store), which only the browser knows.
+          // Counted in a microtask, not $nextTick: Alpine puts the new data-pub / data-kind on the page in the
+          // microtask it queued when the choice changed (before this one), so the count reads the new list in the same
+          // task — $nextTick waits for a timer, and the line said the old number until then (round 50's integration)
           var root = this.$root;
-          this.$nextTick(function () {
+          var later = typeof window.queueMicrotask === "function" ? window.queueMicrotask.bind(window)
+            : function (f) { Promise.resolve().then(f); };
+          later(function () {
             var cards = root.querySelectorAll(".shop-bk"), shown = 0;
             for (var i = 0; i < cards.length; i++) if (cards[i].getClientRects().length) shown++;
             self.said = String(cfg.shown || "{n}").replace("{n}", shown);

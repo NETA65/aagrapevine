@@ -555,5 +555,46 @@ class ChairOnPaper(unittest.TestCase):
             ctx.close()
 
 
+class BooksLiveLine(unittest.TestCase):
+    """(round 50's integration) /shop/'s books: the polite live line ("N shown") says the new number right after a
+    choice, also when the browser's timers run late (a busy runner: GitHub's Code check of 7ba9978 read "10 shown"
+    right after "Book sets", 3). A kind shows whole, so its number is known at once; a folded store's is counted in a
+    microtask right after Alpine has put the choice on the page — never after a timer ($nextTick)."""
+
+    SLOW_TIMERS = """(() => { const st = window.setTimeout;
+      window.setTimeout = function (f, d) { var a = [].slice.call(arguments, 2);
+        return st.apply(window, [f, Math.max(Number(d) || 0, 600)].concat(a)); }; })();"""
+    SAID = """() => ({ said: (document.querySelector('#books [aria-live=polite]').textContent || '').trim(),
+                       shown: [...document.querySelectorAll('#books .shop-bk')].filter((c) => c.getClientRects().length).length })"""
+
+    def test_the_number_is_said_at_once(self):
+        for lang in ("en", "es"):
+            with self.subTest(lang=lang):
+                ctx = new_context(1280, 900, lang=lang)
+                ctx.add_init_script(self.SLOW_TIMERS)
+                try:
+                    page = open_page(ctx, ("es/" if lang == "es" else "") + "shop/#books")
+                    page.wait_for_selector("#books .shop-books-bar", state="visible", timeout=10_000)
+                    page.wait_for_timeout(1500)
+                    bar = page.locator("#books .shop-books-bar")
+                    # a store chosen (every kind: folded in whole rows) — counted on the drawn page
+                    bar.locator("button", has_text="La Viña").first.click()
+                    r = page.evaluate(self.SAID)
+                    self.assertGreater(r["shown"], 0)
+                    self.assertIn(str(r["shown"]), r["said"], r)
+                    # both stores again, then a kind (shown whole) by the keyboard
+                    bar.locator("button").first.click()
+                    kind = bar.locator("button", has_text="Book sets" if lang == "en" else "Juegos de libros")
+                    if not kind.count():
+                        continue
+                    kind.first.focus()
+                    page.keyboard.press("Space")
+                    r = page.evaluate(self.SAID)
+                    if r["shown"]:
+                        self.assertIn(str(r["shown"]), r["said"], r)
+                finally:
+                    ctx.close()
+
+
 if __name__ == "__main__":
     unittest.main()
