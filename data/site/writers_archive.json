@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T23:54:19Z",
+ "updated": "2026-12-15T10:27:22Z",
  "fixture": false,
  "files": {
   "gv": {
@@ -11997,7 +11997,7 @@
     },
     "summary": {
      "en": "He’s gotten through moves, loved one’s deaths, viral meningitis and age issues, and he hasn’t had a drink since 1970",
-     "es": "He’s got through moves, loved one’s deaths, viral meningitis and age issues, and he has not had a drink since 1970"
+     "es": "Ha pasado por mudanzas, la muerte de seres queridos, una meningitis viral y los achaques de la edad, y no se ha tomado un trago desde 1970"
     }
    },
    "machine": [
@@ -39575,12 +39575,10 @@
    "i18n": {
     "summary": {
      "en": "Sober and anonymous",
-     "es": "Sober y anónimo"
+     "es": "Sobrio y anónimo"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "2005-01",
    "issue_label": "January 2005",
    "year": 2005,
@@ -54670,12 +54668,10 @@
    "i18n": {
     "title": {
      "en": "Growing up Sober",
-     "es": "Creciendo Sober"
+     "es": "Crecer sobrio"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "1977-03",
    "issue_label": "March 1977",
    "year": 1977,
@@ -59325,12 +59321,10 @@
    "i18n": {
     "summary": {
      "en": "Sober today",
-     "es": "Sober hoy"
+     "es": "Sobrio hoy"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "1961-06",
    "issue_label": "June 1961",
    "year": 1961,
@@ -59658,7 +59652,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "PLAYING A VITAL PART",
@@ -59957,12 +59951,10 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "1959-09",
    "issue_label": "September 1959",
    "year": 1959,
@@ -60055,7 +60047,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "MAN THAT SAVED MY LIFE",
@@ -60110,7 +60102,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "Something for Old and New",
@@ -60213,7 +60205,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "Oh, What a Beautiful Morning",
@@ -60264,16 +60256,14 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "ON THE UP AND UP!",
-     "es": "¡ON THE UP Y UP!"
+     "es": "¡CON TODA HONESTIDAD!"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "1958-07",
    "issue_label": "July 1958",
    "year": 1958,
@@ -60614,7 +60604,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "IT GAVE ME A BELONGING FEELING",
@@ -60716,7 +60706,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "IT ALL DEPENDS. . .",
@@ -60822,7 +60812,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "FLAGGING A CYCLONE",
@@ -60928,16 +60918,14 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "MY HAT FITS NOW!",
-     "es": "¡MY HAT FITS NOW!"
+     "es": "¡AHORA SÍ ME QUEDA EL SOMBRERO!"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "1956-11",
    "issue_label": "November 1956",
    "year": 1956,
@@ -61287,12 +61275,10 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "1956-03",
    "issue_label": "March 1956",
    "year": 1956,
@@ -61334,12 +61320,10 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "1956-02",
    "issue_label": "February 1956",
    "year": 1956,
@@ -61539,7 +61523,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "THERE IS AN ANSWER",
@@ -61645,7 +61629,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "START FROM TODAY",
@@ -61696,7 +61680,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "WE LIKE TO ARGUE",
@@ -61896,7 +61880,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "GRATITUDE IN PRISON",
@@ -62055,7 +62039,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "IT REFRESHES",
@@ -62212,7 +62196,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "TOO MANY SUCCESS STORIES",
@@ -62362,7 +62346,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "DRINKING IS HARD WORK",
@@ -62711,12 +62695,10 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "issue_key": "1953-04",
    "issue_label": "April 1953",
    "year": 1953,
@@ -62965,7 +62947,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "LET'S MAKE AMENDS",
@@ -63112,7 +63094,7 @@
    "i18n": {
     "title": {
      "en": "From the Grass Roots",
-     "es": "De las raíces de la hierba"
+     "es": "Desde las bases"
     },
     "summary": {
      "en": "WHETHER YOU LIKE IT OR NOT",

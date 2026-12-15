@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T03:46:48Z",
+ "updated": "2026-12-15T10:27:22Z",
  "fixture": false,
  "items": [
   {
@@ -31,8 +31,8 @@
     "platform": "Zoom",
     "website": null,
     "organizer": null,
-    "flyer_url": "https://drive.google.com/file/d/16Tm35F7P7ynir3lH03wZBWmVE0MllVuR/view",
-    "flyer_thumb": "https://lh3.googleusercontent.com/d/16Tm35F7P7ynir3lH03wZBWmVE0MllVuR=w600",
+    "flyer_url": null,
+    "flyer_thumb": null,
     "scope": "online",
     "online": true,
     "site": "lavina",
@@ -138,13 +138,13 @@
       "es": "Reunión de Intergrupo de La Viña — Fort Worth"
      },
      "summary": {
-      "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal de Fort Worth (3224 W Seminary Dr): martes 22 de diciembre, de 6 a 9 p. m."
+      "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal Hispana de Fort Worth (3224 W Seminary Dr): martes 22 de diciembre, de 6 a 9 p. m."
      },
      "body_md": {
-      "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal de Fort Worth (3224 W Seminary Dr): martes 22 de diciembre, de 6 a 9 p. m."
+      "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal Hispana de Fort Worth (3224 W Seminary Dr): martes 22 de diciembre, de 6 a 9 p. m."
      },
      "location": {
-      "es": "Oficina Intergrupal, 3224 W Seminary Dr, Fort Worth, TX 76133"
+      "es": "Oficina Intergrupal Hispana de Fort Worth, 3224 W Seminary Dr, Fort Worth, TX 76133"
      }
     },
     "past": false
@@ -156,15 +156,15 @@
     },
     "summary": {
      "en": "A La Viña intergroup meeting, held in Spanish at the Spanish Intergroup office in Fort Worth (3224 W Seminary Dr): Tuesday, December 22, 6 to 9 PM.",
-     "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal de Fort Worth (3224 W Seminary Dr): martes 22 de diciembre, de 6 a 9 p. m."
+     "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal Hispana de Fort Worth (3224 W Seminary Dr): martes 22 de diciembre, de 6 a 9 p. m."
     },
     "body_md": {
      "en": "A La Viña intergroup meeting, held in Spanish at the Spanish Intergroup office in Fort Worth (3224 W Seminary Dr): Tuesday, December 22, 6 to 9 PM.",
-     "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal de Fort Worth (3224 W Seminary Dr): martes 22 de diciembre, de 6 a 9 p. m."
+     "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal Hispana de Fort Worth (3224 W Seminary Dr): martes 22 de diciembre, de 6 a 9 p. m."
     },
     "location": {
      "en": "Spanish Intergroup, 3224 W Seminary Dr, Fort Worth, TX 76133",
-     "es": "Oficina Intergrupal, 3224 W Seminary Dr, Fort Worth, TX 76133"
+     "es": "Oficina Intergrupal Hispana de Fort Worth, 3224 W Seminary Dr, Fort Worth, TX 76133"
     }
    },
    "machine": [],
@@ -649,55 +649,72 @@
    "is_new": false
   },
   {
-   "id": "ev:lvcal:38bd9dd925aa",
-   "source": "calendar",
+   "id": "ev:manual:2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino",
+   "source": "committee",
    "kind": "event",
    "url": "https://www.aalavina.org/get-involved/events/2027-01-29/xlii-reunion-de-aa-zona-norte-de-texas-aa-un-camino-la-vida",
-   "title": "XLII REUNIÓN DE A.A. ZONA NORTE DE TEXAS ( A.A. Un Camino a la vida )",
-   "summary": "",
-   "lang": "es",
+   "title": "XLII North Texas Zone A.A. Gathering (in Spanish) — Longview",
+   "summary": "The XLII North Texas Zone A.A. Gathering (XLII Reunión de A.A. Zona Norte de Texas), “A.A. un camino a la vida”, held in Spanish: Friday, January 29 to Sunday, January 31, 2027, at the Maude Cobb Convention & Activity Center (100 Grand Blvd, Longview, TX 75604). The times have not been announced yet; the gathering is on La Viña's events calendar.",
+   "lang": "en",
    "date": "2027-01-29",
-   "first_seen": "2026-10-02T22:31:32Z",
+   "first_seen": "2026-12-15T10:24:57Z",
    "image": null,
    "tags": [
-    "texas"
+    "la-vina",
+    "convention"
    ],
-   "category": "lv-calendar",
+   "category": "manual",
    "status": "ok",
    "extra": {
     "start": "2027-01-29",
     "end": "2027-01-31",
     "all_day": true,
-    "location": "Maude Cobb . Convenció center LONGVIEW TX 75604",
-    "city": "Longview",
-    "state": "TX",
-    "country": "USA",
-    "region": null,
+    "location": "Maude Cobb Convention & Activity Center, 100 Grand Blvd, Longview, TX 75604",
     "online_url": null,
-    "platform": null,
-    "website": null,
-    "organizer": null,
     "flyer_url": null,
     "flyer_thumb": null,
-    "scope": "texas",
-    "online": false,
-    "site": "lavina",
-    "date_text": "Enero 29, 2027 - Enero 31, 2027",
-    "past": false,
-    "slug": "2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino"
+    "city": "Longview",
+    "state": "TX",
+    "body_md": "The XLII North Texas Zone A.A. Gathering (XLII Reunión de A.A. Zona Norte de Texas), “A.A. un camino a la vida”, held in Spanish: Friday, January 29 to Sunday, January 31, 2027, at the Maude Cobb Convention & Activity Center (100 Grand Blvd, Longview, TX 75604). The times have not been announced yet; the gathering is on La Viña's events calendar.",
+    "slug": "2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino",
+    "file": "content/events/2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino.md",
+    "type": "calendar",
+    "language": "es",
+    "organizer": "A.A. Zona Norte de Texas",
+    "own_i18n": {
+     "title": {
+      "es": "XLII Reunión de A.A. Zona Norte de Texas — A.A. un camino a la vida"
+     },
+     "summary": {
+      "es": "La XLII Reunión de A.A. Zona Norte de Texas, «A.A. un camino a la vida», en español: del viernes 29 al domingo 31 de enero de 2027 en el Maude Cobb Convention & Activity Center (100 Grand Blvd, Longview, TX 75604). Los horarios aún no se han anunciado; la reunión está en el calendario de eventos de La Viña."
+     },
+     "body_md": {
+      "es": "La XLII Reunión de A.A. Zona Norte de Texas, «A.A. un camino a la vida», en español: del viernes 29 al domingo 31 de enero de 2027 en el Maude Cobb Convention & Activity Center (100 Grand Blvd, Longview, TX 75604). Los horarios aún no se han anunciado; la reunión está en el calendario de eventos de La Viña."
+     }
+    },
+    "also_on_calendar": "lv-calendar",
+    "calendar_match": "url",
+    "calendar_ids": [
+     "ev:lvcal:38bd9dd925aa"
+    ],
+    "past": false
    },
    "i18n": {
     "title": {
-     "en": "XLII North Texas Zone A.A. Gathering (A.A. A Way of Life)",
-     "es": "XLII Reunión de A.A. Zona Norte de Texas ( A.A. Un camino a la vida )"
+     "en": "XLII North Texas Zone A.A. Gathering (in Spanish) — Longview",
+     "es": "XLII Reunión de A.A. Zona Norte de Texas — A.A. un camino a la vida"
     },
     "summary": {
-     "en": "",
-     "es": ""
+     "en": "The XLII North Texas Zone A.A. Gathering (XLII Reunión de A.A. Zona Norte de Texas), “A.A. un camino a la vida”, held in Spanish: Friday, January 29 to Sunday, January 31, 2027, at the Maude Cobb Convention & Activity Center (100 Grand Blvd, Longview, TX 75604). The times have not been announced yet; the gathering is on La Viña's events calendar.",
+     "es": "La XLII Reunión de A.A. Zona Norte de Texas, «A.A. un camino a la vida», en español: del viernes 29 al domingo 31 de enero de 2027 en el Maude Cobb Convention & Activity Center (100 Grand Blvd, Longview, TX 75604). Los horarios aún no se han anunciado; la reunión está en el calendario de eventos de La Viña."
+    },
+    "body_md": {
+     "en": "The XLII North Texas Zone A.A. Gathering (XLII Reunión de A.A. Zona Norte de Texas), “A.A. un camino a la vida”, held in Spanish: Friday, January 29 to Sunday, January 31, 2027, at the Maude Cobb Convention & Activity Center (100 Grand Blvd, Longview, TX 75604). The times have not been announced yet; the gathering is on La Viña's events calendar.",
+     "es": "La XLII Reunión de A.A. Zona Norte de Texas, «A.A. un camino a la vida», en español: del viernes 29 al domingo 31 de enero de 2027 en el Maude Cobb Convention & Activity Center (100 Grand Blvd, Longview, TX 75604). Los horarios aún no se han anunciado; la reunión está en el calendario de eventos de La Viña."
     }
    },
    "machine": [],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "ev:manual:2027-01-31-neta65-gsr-dcm-orientation-east",

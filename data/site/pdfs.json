@@ -3152,7 +3152,8 @@
     "doc_lang": "es",
     "section": "Anuncio",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -3626,7 +3627,8 @@
     "doc_lang": "es",
     "section": "tarjetas postales",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -3680,7 +3682,8 @@
     "doc_lang": "en",
     "section": "Postcards",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -3782,7 +3785,8 @@
     "doc_lang": "en",
     "section": "Announcement",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -4808,7 +4812,8 @@
       ],
       "orphan": false
      }
-    ]
+    ],
+    "old_prices": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -5718,16 +5723,14 @@
    "i18n": {
     "title": {
      "en": "GV Plays: Victor E. and The Slogans",
-     "es": "Obras de GV: Victor E. and los lemas"
+     "es": "Obras de GV: Victor E. y los lemas"
     },
     "summary": {
      "en": "",
      "es": ""
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": false
   },
   {

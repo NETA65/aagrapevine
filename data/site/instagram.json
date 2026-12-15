@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:02:10Z",
+ "updated": "2026-12-15T10:26:13Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -10,7 +10,7 @@
    "followers": 17194,
    "posts": 4119,
    "owner_id": "48108439509",
-   "checked": "2026-12-15T10:01:00Z",
+   "checked": "2026-12-15T10:25:02Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -21,7 +21,7 @@
    "followers": 2441,
    "posts": 3146,
    "owner_id": "48275839129",
-   "checked": "2026-12-15T10:01:03Z",
+   "checked": "2026-12-15T10:25:05Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
@@ -1302,16 +1302,14 @@
    "i18n": {
     "title": {
      "en": "Through Someone Else’s Eyes",
-     "es": "A través de los ojos de alguien else"
+     "es": "A través de los ojos de otra persona"
     },
     "summary": {
      "en": "Through Someone Else’s Eyes",
-     "es": "A través de los ojos de alguien else"
+     "es": "A través de los ojos de otra persona"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": true
   },
   {
@@ -1321,7 +1319,7 @@
    "url": "https://www.instagram.com/p/DgnkHohDdux/",
    "title": "Important Update: 2027 Price Increase",
    "summary": "Important Update: 2027 Price Increase Effective January 4, 2027, AA Grapevine, Inc. will implement a price increase on Grapevine and La Viña books, as well as print and digital magazine subscriptions. This adjustment will help us remain self-supporting while addressing the rising costs of paper, printing, and shipping. We sincerely appreciate your continued support. Read more at the link in bio…",
-   "lang": "es",
+   "lang": "en",
    "date": "2026-12-06T19:05:30Z",
    "first_seen": "2026-12-06T20:25:39Z",
    "image": "/assets/cache/ig/DgnkHohDdux.webp",
@@ -1345,14 +1343,16 @@
    "i18n": {
     "title": {
      "en": "Important Update: 2027 Price Increase",
-     "es": "Important Update: 2027 Price Increase"
+     "es": "Actualización importante: 2027 aumento de precios"
     },
     "summary": {
      "en": "Important Update: 2027 Price Increase Effective January 4, 2027, AA Grapevine, Inc. will implement a price increase on Grapevine and La Viña books, as well as print and digital magazine subscriptions. This adjustment will help us remain self-supporting while addressing the rising costs of paper, printing, and shipping. We sincerely appreciate your continued support. Read more at the link in bio…",
-     "es": "Important Update: 2027 Price Increase Effective January 4, 2027, AA Grapevine, Inc. will implement a price increase on Grapevine and La Viña books, as well as print and digital magazine subscriptions. This adjustment will help us remain self-supporting while addressing the rising costs of paper, printing, and shipping. We sincerely appreciate your continued support. Read more at the link in bio…"
+     "es": "Actualización Importante: 2027 Precio Incremento Efectivo 4 de enero de 2027, AA Grapevine, Inc. implementará un aumento de precio en libros Grapevine y La Viña, así como suscripciones de revistas impresas y digitales. Este ajuste nos ayudará a mantenernos autoapoyos al abordar los costos crecientes del papel, la impresión y el envío. Agradecemos sinceramente su apoyo continuo. Leer más en el enlace en la biografía …"
     }
    },
-   "machine": [],
+   "machine": [
+    "es"
+   ],
    "is_new": true
   },
   {
@@ -1906,7 +1906,7 @@
     },
     "summary": {
      "en": "At Wit's End of December 2026 “Hello Rudolph? … I was wrong! I cannot do it alone!” —Tim O., La Jolla, Calif. Flex your funny bone If a great caption springs to mind when you look at our following cartoon pictures. www.aagrapevine.org/submit-caption",
-     "es": "At Wit's End de diciembre de 2026 “¿Hola Rudolph? … ¡Me equivoqué! ¡No puedo hacerlo solo!” -Tim O., La Jolla, Calif. Flexione su hueso gracioso Si una gran capción brota a la mente cuando usted mira nuestras siguientes imágenes de dibujos animados. www.aagrapevine.org/submit-caption"
+     "es": "¿At Wit's End de diciembre de 2026 “Hola Rudolph? … ¡Me equivoqué! ¡No puedo hacerlo solo!” -Tim O., La Jolla, Calif. Ejercita tu sentido del humor: si se te ocurre una buena leyenda al ver nuestras siguientes caricaturas, envíala en www.aagrapevine.org/submit-caption"
     }
    },
    "machine": [
@@ -2031,16 +2031,14 @@
    "i18n": {
     "title": {
      "en": "Beat the price increase. Free shipping in December.",
-     "es": "Golpea el aumento de precios. Envío gratis en diciembre."
+     "es": "Adelántate al aumento de precios. Envío gratis en diciembre."
     },
     "summary": {
      "en": "Beat the price increase. Free shipping in December.",
-     "es": "Golpea el aumento de precios. Envío gratis en diciembre."
+     "es": "Adelántate al aumento de precios. Envío gratis en diciembre."
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": true
   },
   {
@@ -2762,11 +2760,11 @@
    "i18n": {
     "title": {
      "en": "Beat the Price + Free Shipping on all products!",
-     "es": "¡Beat the Price + Envío gratis en todos los productos!"
+     "es": "¡Adelántate al aumento de precios y aprovecha el envío gratis en todos los productos!"
     },
     "summary": {
      "en": "Beat the Price + Free Shipping on all products! AA Grapevine will be making modest price increases to help offset rising production costs, including paper and printing expenses, writer and editor compensation, and ongoing technology investments. These changes help us continue bringing you the quality publications and products you've come to know and trust from AA Grapevine. To learn more…",
-     "es": "¡Beat the Price + Envío gratis en todos los productos! AA Grapevine hará modestos aumentos de precios para ayudar a compensar el aumento de los costos de producción, incluidos los gastos de papel e impresión, la compensación de escritores y editores, y las inversiones tecnológicas en curso. Estos cambios nos ayudan a seguir trayéndole las publicaciones y productos de calidad que ha venido a conocer y confiar en AA Grapevine. Para aprender más …"
+     "es": "¡Adelántate al aumento de precios y aprovecha el envío gratis en todos los productos! AA Grapevine hará modestos aumentos de precios para ayudar a compensar el aumento de los costos de producción, incluidos los gastos de papel e impresión, la compensación de escritores y editores, y las inversiones tecnológicas en curso. Estos cambios nos ayudan a seguir trayéndole las publicaciones y productos de calidad que ha venido a conocer y confiar en AA Grapevine. Para aprender más …"
     }
    },
    "machine": [
@@ -3927,16 +3925,14 @@
    "i18n": {
     "title": {
      "en": "God Shot—Make Mine a Double",
-     "es": "Dios disparó - hacer mi doble"
+     "es": "Un toque de Dios: ¡que sea doble!"
     },
     "summary": {
      "en": "God Shot—Make Mine a Double",
-     "es": "Dios disparó - hacer mi doble"
+     "es": "Un toque de Dios: ¡que sea doble!"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": false
   },
   {
@@ -7504,7 +7500,7 @@
     },
     "summary": {
      "en": "At Wit's End of November 2026 “We better get these Steps done before Thanksgiving!” —Joe H., Powell River, British Columbia Flex your funny bone If a great caption springs to mind when you look at our following cartoon pictures. www.aagrapevine.org/submit-caption",
-     "es": "¡At Wit's End de noviembre de 2026 “Es mejor que hagamos estos pasos antes de Acción de Gracias!” —Joe H., Powell River, British Columbia Flex your gracioso bone Si una gran capción brota a la mente cuando miras nuestras siguientes imágenes de dibujos animados. www.aagrapevine.org/submit-caption"
+     "es": "At Wit's End de noviembre de 2026 “¡Más vale que hagamos estos pasos antes de Acción de Gracias!” —Joe H., Powell River, British Columbia Flex your gracioso bone Si una gran capción brota a la mente cuando miras nuestras siguientes imágenes de dibujos animados. www.aagrapevine.org/submit-caption"
     }
    },
    "machine": [
@@ -9089,16 +9085,14 @@
    "i18n": {
     "title": {
      "en": "Don reports from the Southeast Regional Forum and Sam visits the National AA Technology…",
-     "es": "Don reportes del Foro Regional del Sudeste y Sam visitan la Tecnología AA nacional …"
+     "es": "Don informa desde el Foro Regional del Sudeste y Sam visita el Taller Nacional de Tecnología…"
     },
     "summary": {
      "en": "Don reports from the Southeast Regional Forum and Sam visits the National AA Technology Workshop.",
-     "es": "Don reports from the Foro Regional del Sudeste and Sam visits the National AA Technology Workshop."
+     "es": "Don informa desde el Foro Regional del Sudeste y Sam visita el Taller Nacional de Tecnología de AA."
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": false
   },
   {

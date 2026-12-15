@@ -1,7 +1,7 @@
 {
  "source": "events_external",
- "updated": "2026-12-15T03:59:13Z",
- "attempted": "2026-12-15T03:59:13Z",
+ "updated": "2026-12-15T10:27:04Z",
+ "attempted": "2026-12-15T10:27:04Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -24,7 +24,7 @@
   "online_es": 1,
   "items": 4,
   "new": 0,
-  "requests": 81
+  "requests": 1
  },
  "items": [
   {
@@ -86,7 +86,7 @@
     "start": "2027-01-29",
     "end": "2027-01-31",
     "all_day": true,
-    "location": "Maude Cobb . Convenció center LONGVIEW TX 75604",
+    "location": "Maude Cobb Convention Center, Longview, TX 75604",
     "city": "Longview",
     "state": "TX",
     "country": "USA",
