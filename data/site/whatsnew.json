@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-15T13:30:11Z",
+ "updated": "2026-12-15T15:01:30Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:Dg-CCeujkUW",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg-CCeujkUW/",
+   "title": "“The power in these rooms is greater than the sum total of those of us present.”",
+   "summary": "“The power in these rooms is greater than the sum total of those of us present.” “The Beat Goes On,” Lodi, California, March 1987, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-15T12:30:18Z",
+   "first_seen": "2026-12-15T15:01:06Z",
+   "image": "/assets/cache/ig/Dg-CCeujkUW.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg-CCeujkUW",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg-CCeujkUW.webp",
+    "embed_url": "https://www.instagram.com/p/Dg-CCeujkUW/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg-CCeujkUW/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“The power in these rooms is greater than the sum total of those of us present.”",
+     "es": "“El poder en estas habitaciones es mayor que la suma total de los presentes”."
+    },
+    "summary": {
+     "en": "“The power in these rooms is greater than the sum total of those of us present.” “The Beat Goes On,” Lodi, California, March 1987, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+     "es": "“El poder en estas habitaciones es mayor que la suma total de los presentes”. “El ritmo continúa”, Lodi, California, marzo de 1987, el grupo base: latido del corazón de AA Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-15T12:30:18Z"
+  },
+  {
+   "id": "ig:Dg-CCatDsBj",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg-CCatDsBj/",
+   "title": "Uno de los servicios que otorga mayor sobriedad emocional es llevar el mensaje a las…",
+   "summary": "Uno de los servicios que otorga mayor sobriedad emocional es llevar el mensaje a las instituciones, ya sea un hospital o una prisión. LV enero/febrero 2024, Milagros en las Institutiones, Luis Noe R., Veracruz, MX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-15T12:30:15Z",
+   "first_seen": "2026-12-15T15:01:06Z",
+   "image": "/assets/cache/ig/Dg-CCatDsBj.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg-CCatDsBj",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg-CCatDsBj.webp",
+    "embed_url": "https://www.instagram.com/p/Dg-CCatDsBj/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg-CCatDsBj/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "One of the services offered by the largest Emotional Sobriety is to carry the message to the …",
+     "es": "Uno de los servicios que otorga mayor sobriedad emocional es llevar el mensaje a las…"
+    },
+    "summary": {
+     "en": "One of the services offered by the largest Emotional Sobriety is to bring the message to institutions, either a hospital or a prison. LV January / February 2024, Miracles in the Institutions, Luis Noe R., Veracruz, MX Daily Quote in www.aalavina.org",
+     "es": "Uno de los servicios que otorga mayor sobriedad emocional es llevar el mensaje a las instituciones, ya sea un hospital o una prisión. LV enero/febrero 2024, Milagros en las Institutiones, Luis Noe R., Veracruz, MX Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-15T12:30:15Z"
+  },
   {
    "id": "ev:manual:2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino",
    "source": "committee",
@@ -7229,102 +7317,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-11-23T05:29:16Z"
-  },
-  {
-   "id": "yt:0y4fLU2-X-4",
-   "source": "youtube",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=0y4fLU2-X-4",
-   "title": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña [Temporada 1, Episodio 3]",
-   "summary": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 19 de noviembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…",
-   "lang": "es",
-   "date": "2026-11-23T05:27:09Z",
-   "first_seen": "2026-11-23T19:21:04Z",
-   "image": "https://i.ytimg.com/vi/0y4fLU2-X-4/hqdefault.jpg",
-   "tags": [
-    "season-1"
-   ],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "video_id": "0y4fLU2-X-4",
-    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
-    "duration_sec": 3506,
-    "playlists": [
-     "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
-    ],
-    "is_short": false,
-    "views": 122,
-    "is_live_recording": false,
-    "date_approx": false,
-    "season": 1,
-    "episode": 3
-   },
-   "i18n": {
-    "title": {
-     "en": "La Viña Weekly Open Meeting of Alcoholics Anonymous [Season 1, Episode 3]",
-     "es": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña [Temporada 1, Episodio 3]"
-    },
-    "summary": {
-     "en": "In this podcast of La Viña, you will listen to the recording of our open meeting of AA in Spanish of November 19, 2026. We meet every Thursday at 12:00 noon, Eastern time, and we hope you can join us. The Zoom code is 871 2036 8287 and the password is 238047. The meeting is recorded and will later be available on all podcast platforms. This …",
-     "es": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 19 de noviembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-23T05:27:09Z"
-  },
-  {
-   "id": "pod:gv:650bd496579c",
-   "source": "podcast",
-   "kind": "episode",
-   "url": "https://player.captivate.fm/episode/4892ce7a-b7f4-4096-8747-58f5d7fed99a",
-   "title": "God Shot—Make Mine a Double [Season 11, Episode 21]",
-   "summary": "Darla expresses her gratitude for the tiny window of willingness that allowed her to find her way into AA. She tells Olis and Don that she knows she can't repay the people who helped her early on, so she instead carries the message to others. Darla, Olis and Don also discuss the Daily Quote on Sponsorship, and Sean shares his love for Grapevine. If you enjoy this podcast, please tell at least one…",
-   "lang": "en",
-   "date": "2026-11-23T05:15:00Z",
-   "first_seen": "2026-11-23T10:57:15Z",
-   "image": "https://artwork.captivate.fm/0ad84761-e27d-40a0-be3f-982e28f5cfed/NA7eDTnRxVFYjt4qJyGSFDog.jpeg",
-   "tags": [
-    "season-11"
-   ],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "audio_url": "https://episodes.captivate.fm/episode/4892ce7a-b7f4-4096-8747-58f5d7fed99a.mp3",
-    "audio_type": "audio/mpeg",
-    "audio_bytes": 38381714,
-    "duration_sec": 1919,
-    "season": 11,
-    "episode": 21,
-    "episode_type": "full",
-    "show": "gv",
-    "show_name": "AA Grapevine's Podcast",
-    "link": "https://www.aagrapevine.org/podcast",
-    "player_url": "https://player.captivate.fm/episode/4892ce7a-b7f4-4096-8747-58f5d7fed99a",
-    "show_web": "https://www.aagrapevine.org/podcasts",
-    "apple": "https://podcasts.apple.com/us/podcast/aa-grapevines-podcast/id1591924167",
-    "spotify": "https://open.spotify.com/show/714djcL57SFf0Nzf40CL8Q",
-    "amazon": "https://music.amazon.com/podcasts/de231bfa-837b-4a27-a331-a927019cb5d7",
-    "thumb": "/assets/cache/pod/345ae0651cb102a9.webp"
-   },
-   "i18n": {
-    "title": {
-     "en": "God Shot—Make Mine a Double [Season 11, Episode 21]",
-     "es": "Un toque de Dios: ¡que sea doble! [Temporada 11, Episodio 21]"
-    },
-    "summary": {
-     "en": "Darla expresses her gratitude for the tiny window of willingness that allowed her to find her way into AA. She tells Olis and Don that she knows she can't repay the people who helped her early on, so she instead carries the message to others. Darla, Olis and Don also discuss the Daily Quote on Sponsorship, and Sean shares his love for Grapevine. If you enjoy this podcast, please tell at least one…",
-     "es": "Darla expresa su gratitud por la pequeña ventana de voluntad que le permitió encontrar su camino hacia AA. Le dice a Olis y a Don que sabe que no puede pagar a las personas que la ayudaron temprano, por lo que lleva el mensaje a otros. Darla, Olis y Don también discuten la Cita diaria en padrinazgo, y Sean comparte su amor por Grapevine. Si usted disfruta de este podcast, por favor dígale al menos un …"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-23T05:15:00Z"
   }
  ]
 }
