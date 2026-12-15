@@ -261,8 +261,10 @@ for (const lang of ["en", "es"]) {
       tags: (e.item && e.item.tags) || [], tone: filters.eventTone(e), city: (e.item && e.item.extra && e.item.extra.city) || "",
       scope: (e.item && e.item.extra && e.item.extra.scope) || "",
       leaf: eventLeaf(e, site),
-      organizer: (e.category === "manual" && e.item && e.item.extra && e.item.extra.organizer) || "",
-      organizerUrl: (e.category === "manual" && e.item && e.item.extra && e.item.extra.organizer_url) || "",
+      // (round 50) the record's own category: a hand-written file for a magazine's calendar listing is shown with that
+      // calendar's (calendarOf) and still says the organizer its file names — the XLII Reunión in Longview
+      organizer: (((e.item && e.item.category) || e.category) === "manual" && e.item && e.item.extra && e.item.extra.organizer) || "",
+      organizerUrl: (((e.item && e.item.category) || e.category) === "manual" && e.item && e.item.extra && e.item.extra.organizer_url) || "",
       address: e.location ? ((eventPlace(e.location, e.item && e.item.extra) || {}).address || {}) : {} })),
   };
 }
@@ -753,7 +755,8 @@ class RealData(unittest.TestCase):
                     self.assertEqual(set(e) - EVENT_KEYS, set())
                     self.assertEqual(e["location"]["address"]["@type"], "PostalAddress")
                     self.assertEqual(e["eventAttendanceMode"], MODE("Mixed" if ev["online"] else "Offline"))
-                    outside = ev["group"] == "calendar" and not ev["host"]
+                    # (an outside calendar's own listing; a hand-written file shown with a calendar's names its organizer)
+                    outside = ev["group"] == "calendar" and not ev["host"] and not ev["organizer"]
                     org = e.get("organizer")
                     if ev["host"] == "lv":
                         self.assertEqual(org, {"@type": "Organization", "name": "La Viña", "url": site["lv_home"]})
