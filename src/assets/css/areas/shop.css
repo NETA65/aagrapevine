@@ -43,13 +43,16 @@
 /* The discount sticker (dark text on warm yellow: AA contrast in both themes) */
 .shop-sticker {
   position: absolute; top: 1rem; right: 1rem; z-index: 1;
-  display: grid; place-content: center; justify-items: center; width: 5rem; height: 5rem; border-radius: 9999px;
+  display: grid; place-content: center; justify-items: center; width: 6rem; height: 6rem; border-radius: 9999px;
   background: #fcd34d; color: #1d1a26; text-align: center; transform: rotate(10deg);
   box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.5);
   outline: 2px dashed rgb(29 26 38 / 0.35); outline-offset: -6px;
 }
 .shop-sticker-n { display: block; font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; line-height: 1; }
-.shop-sticker-w { display: block; margin-top: 0.15rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1; }
+/* (since round 50) its word ("off" / "descuento") at 0.6875rem (11px; it was 0.6rem — 9.6px) — the sticker 6rem
+   across (it was 5rem) and no extra space between the letters, so "DESCUENTO" (about 69px wide, below the middle,
+   where the circle is narrower) stays inside the dashed ring (84px across: its farthest letter ~4px short of it) */
+.shop-sticker-w { display: block; margin-top: 0.15rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0; text-transform: uppercase; line-height: 1.1; }
 @media (prefers-reduced-motion: no-preference) {
   .shop-sticker { animation: shop-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
 }
@@ -83,7 +86,7 @@
 .shop-seg-field { min-width: 0; margin: 0; padding: 0; border: 0; }
 .shop-seg-legend {
   margin-bottom: 0.4rem; padding: 0;
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-muted);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted);
 }
 .shop-seg {
   display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: 1.5rem;
@@ -198,7 +201,8 @@
 .shop-table th, .shop-table td { padding: 0.5rem 0.375rem; border-bottom: 1px solid var(--c-line); vertical-align: top; }
 .shop-table tr > :first-child { padding-left: 0; }
 .shop-table tr > :last-child { padding-right: 0; }
-.shop-table thead th { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-muted); text-align: left; }
+/* (the column heads at 0.75rem since round 50, uiux-11 — 12px at least —, a little less letter-spacing) */
+.shop-table thead th { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); text-align: left; }
 .shop-table thead th.text-right { text-align: right; }
 .shop-table tbody th { font-weight: 500; color: var(--c-ink); text-align: left; }
 .shop-table tbody tr:last-child > * { border-bottom: 0; }
@@ -245,7 +249,7 @@
 .ctm-btn-name { display: block; font-size: 0.9375rem; line-height: 1.35; }
 .ctm-btn-sub { display: block; margin-top: 0.125rem; font-size: 0.75rem; font-weight: 500; line-height: 1.35; opacity: 0.9; }
 .ctm-btn-tag { display: inline-block; margin-inline-start: 0.25rem; border: 1px solid currentColor; border-radius: 9999px;
-  padding: 0 0.45rem; font-size: 0.6875rem; font-weight: 600; line-height: 1.15rem; vertical-align: 0.1em; white-space: nowrap; }
+  padding: 0 0.45rem; font-size: 0.75rem; font-weight: 600; line-height: 1.15rem; vertical-align: 0.1em; white-space: nowrap; }
 
 /* ---------- Catalogs + customer service (one band) ----------
    Stacked below 1024px (catalogs, then customer service); from 1024px two equal columns, so customer
@@ -499,6 +503,15 @@ a.shop-offer-art:hover img { opacity: 0.92; }
 /* The fold (shop.js shopBooks, set only by its script: without it every book shows): while every kind shows, a store
    not opened shows its first 8 titles — eleventy/filters/shop.js BOOKS_FOLD; change both together. */
 .shop-books[data-folding][data-kind="all"] .shop-books-pub:not([data-open]) .shop-bk:nth-child(n + 9) { display: none; }
+/* (since round 50) …in whole rows: where 8 titles leave a part row (3 columns: 3 + 3 + 2; 5: 5 + 3; 6: 6 + 2; 7: 7 + 1)
+   a store that has more than 8 (data-fold: the one with a "Show all" button) shows the most whole rows that are not
+   more than 8 — 6, 5, 6, 7 titles; 1, 2, 4 and 8 columns keep 8. The columns: cards of at least 12.5rem with 1rem
+   between them (below), so n columns from a grid (n × 13.5 − 1)rem wide. Never more than 8: a store with 8 titles or
+   fewer has no button, and shows every one. */
+@container shop-books (39.5rem <= width < 53rem) { .shop-books[data-folding][data-kind="all"] .shop-books-pub[data-fold]:not([data-open]) .shop-bk:nth-child(n + 7) { display: none; } }
+@container shop-books (66.5rem <= width < 80rem) { .shop-books[data-folding][data-kind="all"] .shop-books-pub[data-fold]:not([data-open]) .shop-bk:nth-child(n + 6) { display: none; } }
+@container shop-books (80rem <= width < 93.5rem) { .shop-books[data-folding][data-kind="all"] .shop-books-pub[data-fold]:not([data-open]) .shop-bk:nth-child(n + 7) { display: none; } }
+@container shop-books (93.5rem <= width < 107rem) { .shop-books[data-folding][data-kind="all"] .shop-books-pub[data-fold]:not([data-open]) .shop-bk:nth-child(n + 8) { display: none; } }
 .shop-books-more { margin-top: 1rem; }
 .shop-books-chev { display: inline-flex; transition: transform 0.2s; }
 .shop-books-chev.is-open { transform: rotate(180deg); }
@@ -533,3 +546,68 @@ a.shop-offer-art:hover img { opacity: 0.92; }
   .shop-bk-buy { flex-direction: column; align-items: flex-start; }
 }
 @media print { .shop-bk { break-inside: avoid; box-shadow: none; } }
+
+/* ---------- (since round 50) The long page drawn as it is reached (shop.njk .shop-cv) ----------
+   /shop/ is 15–26 screens long (5,000 elements): every section was laid out and painted before the page settled — one
+   1.3 s layout on a slow phone. The sections from the Book of the Month down (never the offers above them: the first
+   banner is the page's largest picture, LCP) are drawn only when they come near the screen (content-visibility), each
+   kept meanwhile at about its own height (contain-intrinsic-block-size: the height of its CONTENT — the property sizes
+   the content box, the section's own padding and borders come on top —, the median of /shop/ and /es/shop/ over the
+   widths of each step, 360–414 / 640–700 / 768–900 / 1024–1150 / 1280–1920px, measured in December 2026: a guess,
+   tens of pixels off at some widths; "auto" remembers a section once it has been drawn), as the /events/ cards are
+   (committee.css .cm-event). Their words still count for find-in-page, the keyboard, screen readers and search
+   engines. Drawn whole: while a jump to a place below crosses them (html.shop-cv-all — a link on the page, an address
+   with #…: shop.njk's script before the offers, shop.js cvJump / cvSettle) — with guessed heights a smooth scroll
+   ended above or below its section; the class goes once the page has settled, and each section keeps the height it
+   was drawn at —, and on paper. Nothing in these sections hangs outside them (content-visibility clips at a section's
+   edge): their disclosures open inside, the selects are the browser's own. Anything put there later that does (a
+   menu, a pop-up) needs an exception, like the /events/ cards' open menu. */
+.shop-cv { content-visibility: auto; }
+.shop-cv-botm { contain-intrinsic-block-size: auto 223rem; }
+.shop-cv-books { contain-intrinsic-block-size: auto 193rem; }
+.shop-cv-mags { contain-intrinsic-block-size: auto 61.5rem; }
+.shop-cv-subs { contain-intrinsic-block-size: auto 188.5rem; }
+.shop-cv-special { contain-intrinsic-block-size: auto 137.5rem; }
+.shop-cv-carry { contain-intrinsic-block-size: auto 99.5rem; }
+.shop-cv-group { contain-intrinsic-block-size: auto 163.5rem; }
+.shop-cv-band { contain-intrinsic-block-size: auto 61rem; }
+@media (width >= 40rem) {
+  .shop-cv-botm { contain-intrinsic-block-size: auto 173.5rem; }
+  .shop-cv-books { contain-intrinsic-block-size: auto 184.5rem; }
+  .shop-cv-mags { contain-intrinsic-block-size: auto 53rem; }
+  .shop-cv-subs { contain-intrinsic-block-size: auto 136.5rem; }
+  .shop-cv-special { contain-intrinsic-block-size: auto 81.5rem; }
+  .shop-cv-carry { contain-intrinsic-block-size: auto 74rem; }
+  .shop-cv-group { contain-intrinsic-block-size: auto 142rem; }
+  .shop-cv-band { contain-intrinsic-block-size: auto 44.5rem; }
+}
+@media (width >= 48rem) {
+  .shop-cv-botm { contain-intrinsic-block-size: auto 142.5rem; }
+  .shop-cv-books { contain-intrinsic-block-size: auto 135rem; }
+  .shop-cv-subs { contain-intrinsic-block-size: auto 115rem; }
+  .shop-cv-special { contain-intrinsic-block-size: auto 75rem; }
+  .shop-cv-carry { contain-intrinsic-block-size: auto 70rem; }
+  .shop-cv-group { contain-intrinsic-block-size: auto 115.5rem; }
+  .shop-cv-band { contain-intrinsic-block-size: auto 44rem; }
+}
+@media (width >= 64rem) {
+  .shop-cv-botm { contain-intrinsic-block-size: auto 103.5rem; }
+  .shop-cv-books { contain-intrinsic-block-size: auto 111rem; }
+  .shop-cv-mags { contain-intrinsic-block-size: auto 31rem; }
+  .shop-cv-subs { contain-intrinsic-block-size: auto 105rem; }
+  .shop-cv-special { contain-intrinsic-block-size: auto 58.5rem; }
+  .shop-cv-carry { contain-intrinsic-block-size: auto 45.5rem; }
+  .shop-cv-group { contain-intrinsic-block-size: auto 90.5rem; }
+  .shop-cv-band { contain-intrinsic-block-size: auto 25.5rem; }
+}
+@media (width >= 80rem) {
+  .shop-cv-botm { contain-intrinsic-block-size: auto 90rem; }
+  .shop-cv-books { contain-intrinsic-block-size: auto 84rem; }
+  .shop-cv-mags { contain-intrinsic-block-size: auto 30.5rem; }
+  .shop-cv-subs { contain-intrinsic-block-size: auto 80rem; }
+  .shop-cv-special { contain-intrinsic-block-size: auto 47.5rem; }
+  .shop-cv-carry { contain-intrinsic-block-size: auto 42rem; }
+  .shop-cv-group { contain-intrinsic-block-size: auto 84rem; }
+}
+.shop-cv-all .shop-cv { content-visibility: visible; }
+@media print { .shop-cv { content-visibility: visible; } }

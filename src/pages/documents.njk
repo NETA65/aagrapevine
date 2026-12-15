@@ -26,13 +26,15 @@ pageStyles: ["/assets/css/library.css"]
     the results (status, sort, view, active filters, the cards, Load more); "How it works"; for committee members,
     how to add documents (#how-docs); the preview dialog.
     The newest SSR_COUNT cards are rendered here (no-JS / SEO), and in the <noscript> every committee file by type
-    (#lib-all); /assets/js/library.js then loads /library-index.json (see library-index.11ty.js) and takes over search,
+    (#lib-all), then — since round 50 — the magazines' other documents by type (#lib-others; no old price sheet);
+    /assets/js/library.js then loads /library-index.json (see library-index.11ty.js) and takes over search,
     filters, collections, sorting and paging (the controls that need it are data-js-only).
     A card (docCard below — mirrored in library.js → renderCard(); keep them in sync): the Library's card plus the
     Portfolio's extras — "Pinned" (a pinned flyer), "Present on the web" with its fixed-copy note (a deck that is also
     a web presentation: /orientation/?present=<id>, matched by the Drive file's own title), ONE "Sign up" button for
     a Google Form (no preview, no download), "Added <date>" for a committee file with no date of its own, the panel
-    once there are two, a deck's first slide shown whole. -#}
+    once there are two, a deck's first slide shown whole; since round 50 "Earlier prices" on a price sheet from before the
+    newest price change (extra.old_prices — listed after the current documents: eleventy/filters/library.js). -#}
 {% import "macros/ui.njk" as ui with context %}
 {%- set SSR_COUNT = 30 -%}
 {%- set docs = db | libDocs(lang, site, presentations) -%}
@@ -65,13 +67,22 @@ pageStyles: ["/assets/css/library.css"]
     <div class="lib-tile" data-tone="{{ d.s }}" aria-hidden="true">
       <span class="lib-sheet"><span class="lib-sheet-icon">{% icon catIcon, "size-6" %}</span><span class="lib-sheet-lines"></span>{% if d.ft != "pdf" %}<span class="lib-sheet-ft">{{ ("library.ft." + d.ft) | t(lang) }}</span>{% endif %}</span>
     </div>
-    {%- if d.th %}{% if d.tf %}<img class="lib-th-blur" src="{{ d.th }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}<img{% if d.tf %} class="lib-th-fit"{% endif %} src="{{ d.th }}" alt="{{ d.t }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
-    {%- if d.n and not d.or %}<span class="badge-new lib-new">{{ "common.new" | t(lang) }}</span>{% endif %}
+    {#- (round 50) a Drive picture's smaller files too (libThumbSet: =w240 / =w400 / =w600) — sizes="auto": the width the
+        card really draws it, 76 px in the phone's list view (a browser without "auto": as before, the 600-pixel file);
+        the blurred copy names the same files, so the two stay one download -#}
+    {%- set thSet = d.th | libThumbSet %}
+    {%- if d.th %}{% if d.tf %}<img class="lib-th-blur" src="{{ d.th }}"{% if thSet %} srcset="{{ thSet }}" sizes="auto, (min-width: 40rem) 300px, 100vw"{% endif %} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}<img{% if d.tf %} class="lib-th-fit"{% endif %} src="{{ d.th }}"{% if thSet %} srcset="{{ thSet }}" sizes="auto, (min-width: 40rem) 300px, 100vw"{% endif %} alt="{{ d.t }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}
+    {%- if d.n and not d.or and not d.op %}<span class="badge-new lib-new">{{ "common.new" | t(lang) }}</span>{% endif %}
   </div>
   <div class="lib-body">
     {#- the type: a General Service Conference's by its short name ("77th GSC" — round 46), its whole name for screen readers -#}
     {%- set catShort = d.c | libCatShort(lang) %}
-    <div class="lib-badges">{{ srcBadge(d.s, lang) }}<span class="badge-muted">{% if catShort %}<span aria-hidden="true">{{ catShort }}</span><span class="sr-only">{{ d.c | libCatLabel(lang) }}</span>{% else %}{{ d.cn or (d.c | libCatLabel(lang)) }}{% endif %}</span>{% if d.l != lang %}<span class="badge-muted uppercase" title="{{ ('library.lang_title.' + d.l) | t(lang) }}">{{ d.l }}</span>{% endif %}
+    {#- (round 50) the document's language: its code to the eye, its words to a screen reader ("es" read aloud is a word,
+        on a Spanish page "en" is "in" — the words were in the title alone, which touch and most screen readers never
+        give); an old price sheet (d.op): "Earlier prices", the day they were replaced in its title and for screen readers -#}
+    {%- set langHelp = ('library.lang_title.' + d.l) | t(lang) if d.l != lang else "" %}
+    <div class="lib-badges">{{ srcBadge(d.s, lang) }}<span class="badge-muted">{% if catShort %}<span aria-hidden="true">{{ catShort }}</span><span class="sr-only">{{ d.c | libCatLabel(lang) }}</span>{% else %}{{ d.cn or (d.c | libCatLabel(lang)) }}{% endif %}</span>{% if d.l != lang %}<span class="badge-muted" title="{{ langHelp }}"><span class="uppercase" aria-hidden="true">{{ d.l }}</span><span class="sr-only">{{ langHelp }}</span></span>{% endif %}
+      {%- if d.op %}{% set opHelp = "library.old_prices_help" | t(lang, { date: d.op | fmtDate(lang, "medium") }) %}<span class="badge-muted lib-old" title="{{ opHelp }}">{% icon "history", "size-3" %} {{ "library.old_prices" | t(lang) }}<span class="sr-only">: {{ opHelp }}</span></span>{% endif %}
       {%- if d.pin %}<span class="badge-lv">{% icon "pin", "size-3" %} {{ "committee.docs.pinned" | t(lang) }}</span>{% endif %}
       {%- if o.multiPanel and d.panel %}<span class="badge-muted">{% icon "layers", "size-3" %} {{ d.panel }}</span>{% endif %}</div>
     {#- d.o is set only when d.t is a translation; otherwise d.t IS the original title, in language d.tl. -#}
@@ -90,10 +101,13 @@ pageStyles: ["/assets/css/library.css"]
     {%- if d.m %}<p class="lib-auto"><span class="auto-note" title="{{ 'common.auto_translated_help' | t(lang) }}">{% icon "languages", "size-3" %} {{ "common.auto_translated" | t(lang) }}</span></p>{% endif %}
     {%- if d.wd %}
     {#- a committee deck that is also a web presentation (GVR / RLV 101): this file is a fixed copy; the web one stays
-        current — on a line of its own over the file's buttons (a fourth button in their row left Download alone) -#}
+        current — on a line of its own over the file's buttons (a fourth button in their row left Download alone). Since
+        round 50 a secondary button (thirteen filled primary ones, one a card, pulled the eye off the documents: main.css
+        keeps btn-primary to one a section), and the "fixed copy" note is its title — no longer a line in every card —
+        and its description (aria-describedby: the page's one #lib-present-note, since the review of round 50: a title alone
+        is read by no screen reader for sure, and seen with a mouse only) -#}
     <div class="lib-web">
-      <p class="lib-web-note">{% icon "refresh-cw", "size-3.5" %}<span>{{ "committee.docs.present_web_note" | t(lang) }}</span></p>
-      <a class="btn-primary btn-sm lib-web-btn" href="{{ o.present }}?present={{ d.wd }}">{% icon "presentation", "size-4" %} {{ "committee.docs.present_web" | t(lang) }}<span class="sr-only">: {{ d.t }}</span></a>
+      <a class="btn-secondary btn-sm lib-web-btn" href="{{ o.present }}?present={{ d.wd }}" title="{{ 'committee.docs.present_web_note' | t(lang) }}" aria-describedby="lib-present-note">{% icon "presentation", "size-4" %} {{ "committee.docs.present_web" | t(lang) }}<span class="sr-only">: {{ d.t }}</span></a>
     </div>
     {%- endif %}
     <div class="lib-actions">
@@ -155,7 +169,12 @@ pageStyles: ["/assets/css/library.css"]
   <ul class="hero-aside-{{ haLayout }}" role="list">
     {%- for ld in teaser.docs %}
     <li><a class="hero-aside-item" href="{{ ld.view }}" target="_blank" rel="noopener"{% if ld.preview %} data-lib-preview="{{ ld.preview }}" data-title="{{ ld.title }}" data-open="{{ ld.view }}" data-dl="{{ ld.download }}"{% endif %}>
-      <span class="hero-aside-thumb {{ 'is-square' if many else 'is-portrait' }} cm-ha-doc">{% icon ld.type.icon, "size-7" %}{% if ld.thumb %}<img src="{{ ld.thumb }}" alt="{{ ld.title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
+      {#- (round 50) a Drive picture's smaller files here too — on a wide screen with the 300-pixel width the cards' hint
+          names, never "auto" (review of round 50): the tile is 48 to 200 px, and "auto" took another file of a picture
+          a card below shows too (=w240 here, =w400 or =w600 there: two downloads of one picture); with the same width
+          both take the same file. A narrower screen: 160 px -#}
+      {%- set ldSet = ld.thumb | libThumbSet %}
+      <span class="hero-aside-thumb {{ 'is-square' if many else 'is-portrait' }} cm-ha-doc">{% icon ld.type.icon, "size-7" %}{% if ld.thumb %}<img src="{{ ld.thumb }}"{% if ldSet %} srcset="{{ ldSet }}" sizes="(min-width: 40rem) 300px, 160px"{% endif %} alt="{{ ld.title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
       <span class="hero-aside-item-body">
         <span class="hero-aside-item-title">{{ ld.title }}</span>
         {%- if not many %}
@@ -219,7 +238,9 @@ pageStyles: ["/assets/css/library.css"]
     {{ ui.freshness(updated, lang, { note: true, class: "lib-find-note" }) }}
   </div>
 
-  {#- quick collections — only the ones that have documents (an empty one is left out) -#}
+  {#- quick collections — only the ones that have documents (an empty one is left out). Their numbers here are the whole
+      list's; since round 50 library.js keeps each one to what the tile would show under the search and filters of the
+      moment ("price": Flyers & postcards 3, not 72), a tile with none of them dimmed (data-zero) -#}
   {%- set liveCols = cols | selectattr("count") %}
   {% if docs.length and liveCols.length %}
   <section class="mt-4" aria-labelledby="lib-cols-h" data-js-only>
@@ -320,6 +341,8 @@ pageStyles: ["/assets/css/library.css"]
         <button type="button" id="lib-older-retry" class="btn-secondary btn-sm">{% icon "refresh-cw", "size-4" %} {{ "library.retry" | t(lang) }}</button>
       </div>
 
+      {#- (since the review of round 50) "Present on the web"'s note, once for the page: every such button's description -#}
+      <p id="lib-present-note" class="sr-only">{{ 'committee.docs.present_web_note' | t(lang) }}</p>
       <div id="lib-results" class="lib-results mt-6 sm:mt-8" data-view="grid">
         {#- Pick the saved / URL / phone-default layout before the cards paint (no flash). Removed by library.js on re-render. -#}
         <script>(function(e){try{var v=new URLSearchParams(location.search).get("view");try{v=v||localStorage.getItem("lib-view")}catch(x){}v=v||(innerWidth<640?"list":"grid");e.parentNode.setAttribute("data-view",v==="list"?"list":"grid")}catch(x){}})(document.currentScript)</script>
@@ -349,13 +372,31 @@ pageStyles: ["/assets/css/library.css"]
           #lib-all is where the Meetings page's "Agendas and past reports" link and the hero's "Committee files" land
           without JavaScript (with it, the link's ?col=reports / ?src=neta filters the list, and library.js reads the
           anchor, which the live page has not got, as "the list": in view, the anchor left out of the address). -#}
+      {#- (round 50) …and after them the magazines' other documents past the first SSR_COUNT cards, by type, with their
+          dates (libNoscriptGroups): 96 of ~160 documents were not linked here without JavaScript (and for a crawler
+          that runs none), 73 of them on no page at all. Never an old price sheet (extra.old_prices: the list with
+          JavaScript shows it last, with its "Earlier prices" badge). -#}
       {%- set nsGroups = docs | libCommitteeGroups(lang) %}
+      {%- set nsOthers = docs | libNoscriptGroups(lang, SSR_COUNT) %}
       <noscript>
         <p class="mt-6 rounded-xl bg-surface-2 px-4 py-3 text-center text-sm text-muted">{{ "library.noscript" | t(lang, {shown: ssrShown | libNum(lang), n: docs.length | libNum(lang)}) }}</p>
         {%- if nsGroups.length %}
         <section id="lib-all" class="mt-8" aria-labelledby="lib-all-h">
           <h3 id="lib-all-h" class="font-display text-xl font-semibold">{{ "library.noscript_committee" | t(lang) }}</h3>
           {%- for g in nsGroups %}
+          <h4 class="eyebrow mt-6 mb-2 font-sans">{{ g.label }} · {{ g.docs.length | libNum(lang) }}</h4>
+          <ul class="space-y-1.5 text-sm" role="list">
+            {%- for d in g.docs %}
+            <li><a class="link" href="{{ d.u }}" target="_blank" rel="noopener"{% if not d.o and d.tl != lang %} lang="{{ d.tl }}"{% endif %}>{{ d.t }}</a>{% if d.d %} <span class="text-faint">· <time datetime="{{ d.d }}">{{ d.d | fmtDate(lang, "month" if d.dp == "m" else "medium") }}</time></span>{% endif %}</li>
+            {%- endfor %}
+          </ul>
+          {%- endfor %}
+        </section>
+        {%- endif %}
+        {%- if nsOthers.length %}
+        <section id="lib-others" class="mt-8" aria-labelledby="lib-others-h">
+          <h3 id="lib-others-h" class="font-display text-xl font-semibold">{{ "library.noscript_others" | t(lang) }}</h3>
+          {%- for g in nsOthers %}
           <h4 class="eyebrow mt-6 mb-2 font-sans">{{ g.label }} · {{ g.docs.length | libNum(lang) }}</h4>
           <ul class="space-y-1.5 text-sm" role="list">
             {%- for d in g.docs %}
@@ -454,7 +495,11 @@ pageStyles: ["/assets/css/library.css"]
       <button type="button" class="grid size-11 shrink-0 place-items-center rounded-full hover:bg-surface-2" data-lib-close aria-label="{{ 'common.close' | t(lang) }}">{% icon "x", "size-5" %}</button>
     </div>
     <div class="relative flex-1 bg-surface-2">
-      <iframe id="lib-preview-frame" title="{{ 'common.preview' | t(lang) }}" class="absolute inset-0 size-full border-0" loading="lazy" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
+      {#- (round 50) tabindex="-1": out of the Tab order. Drive's viewer keeps a keyboard that Tabs into it: Tab and Shift+Tab
+          only went round its own controls, and Escape went to it, never to the dialog — a keyboard user could not leave
+          (WCAG 2.1.2). Now Tab goes round Open, Download and Close, and Escape closes; "Open" is the keyboard's way to
+          Drive's whole viewer. A mouse or a finger still uses the viewer in place. -#}
+      <iframe id="lib-preview-frame" tabindex="-1" title="{{ 'common.preview' | t(lang) }}" class="absolute inset-0 size-full border-0" loading="lazy" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
     </div>
     <div class="flex items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-xs text-faint sm:px-5">
       <span>{{ "library.preview_hint" | t(lang) }}</span>
@@ -468,7 +513,7 @@ pageStyles: ["/assets/css/library.css"]
 {#- ---------- icons + strings for library.js ---------- (`list`: which list the page was built with, its data's time —
      data-lastmod: that moves with every sync, no change of the page: eleventy/lastmod.js) -#}
 <template id="lib-icons">
-  {%- for name in ["grapes", "users", "external-link", "download", "link", "share-2", "eye", "check", "x", "languages", "badge-check", "book-open", "newspaper", "megaphone", "mail", "list-checks", "notebook-pen", "clipboard-list", "hand-heart", "book-marked", "file-chart-column", "notepad-text", "presentation", "graduation-cap", "file-pen-line", "landmark", "file-text", "folder", "folder-open", "calendar-days", "unlink", "search-x", "pin", "layers", "refresh-cw", "clipboard-pen-line"] %}
+  {%- for name in ["grapes", "users", "external-link", "download", "link", "share-2", "eye", "check", "x", "languages", "badge-check", "book-open", "newspaper", "megaphone", "mail", "list-checks", "notebook-pen", "clipboard-list", "hand-heart", "book-marked", "file-chart-column", "notepad-text", "presentation", "graduation-cap", "file-pen-line", "landmark", "file-text", "folder", "folder-open", "calendar-days", "unlink", "search-x", "pin", "layers", "refresh-cw", "clipboard-pen-line", "history"] %}
   <i data-icon="{{ name }}">{% icon name, "size-4" %}</i>
   {%- endfor %}
 </template>
@@ -509,6 +554,7 @@ pageStyles: ["/assets/css/library.css"]
     typeEmptyDrive: "library.type_empty_drive" | t(lang),
     showN: "library.show_n" | t(lang), showOne: "library.show_one" | t(lang), showNone: "library.show_none" | t(lang),
     pinned: "committee.docs.pinned" | t(lang), added: "committee.docs.added" | t(lang), signUp: "committee.docs.sign_up" | t(lang),
-    presentWeb: "committee.docs.present_web" | t(lang), presentNote: "committee.docs.present_web_note" | t(lang)
+    presentWeb: "committee.docs.present_web" | t(lang), presentNote: "committee.docs.present_web_note" | t(lang),
+    oldPrices: "library.old_prices" | t(lang), oldPricesHelp: "library.old_prices_help" | t(lang)
   }
 } | jsonScript | safe }}</script>

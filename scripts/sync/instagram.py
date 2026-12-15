@@ -346,6 +346,39 @@ def summary_from_caption(caption: str) -> str:
     return truncate(re.sub(r"\s*\n\s*", " ", caption or ""), 400)
 
 
+def shown_lang(title: str | None, summary: str | None, prior: str) -> str:
+    """The language of a post as the site shows it: of its summary — the caption's first 400 characters
+    (summary_from_caption), which start with its title —, else of its title; `prior` (the account's: La Viña's
+    "es", Grapevine's "en") when the words don't tell. (Since round 50, audit content-4: AA Grapevine writes some
+    captions in three languages, "Important Update: 2027 Price Increase … /// Aviso importante: incremento de
+    precios en 2027 … /// Avis important : …"; judged on the WHOLE caption, the Spanish part's accents outweighed
+    the English the post shows, so ig:DgnkHohDdux was stored as Spanish and /es/whats-new/ showed its English
+    words as if they were Spanish.)"""
+    return detect_lang(clean_text(summary) or clean_text(title), prior)
+
+
+def rejudge_langs(items: list[dict]) -> list[str]:
+    """Every kept post's language judged again on the words the site shows of it (shown_lang), in place → the ids
+    that changed. build_item judges only this run's posts (each account's newest few, and the ones that still miss
+    something); merge_items carries every other post over as an earlier run stored it — so a post stored with the
+    language of its WHOLE caption (ig:DgnkHohDdux, "es", before round 50) would have kept it until it was pruned.
+    Only a post whose caption is known and gave words (a summary: an empty caption's post keeps its account's
+    language, as build_item gives it); the stored language is the prior, so words that tell nothing never change
+    it, and a post already judged this way stays as it is."""
+    changed = []
+    for it in items:
+        ex = it.get("extra") or {}
+        if not ex.get("caption_known") or not clean_text(it.get("summary")):
+            continue
+        key = str(it.get("category") or ex.get("account") or "gv")
+        stored = it.get("lang") or ("es" if key == "lv" else "en")
+        lang = shown_lang(it.get("title"), it.get("summary"), stored)
+        if lang != it.get("lang"):
+            it["lang"] = lang
+            changed.append(it["id"])
+    return changed
+
+
 # --------------------------------------------------------------------------- post records
 def new_post(shortcode: str, account: str | None, strategy: str, **kw) -> dict:
     """Normalized in-memory record, independent of where it came from."""
@@ -1062,12 +1095,14 @@ def build_item(rec: dict, accounts_by_key: dict, prev: dict | None) -> dict:
     permalink = post_url(sc, is_reel)
 
     if caption is None and prev and pe.get("caption_known"):
-        # keep what an earlier run learned instead of falling back to a generic title
-        title, summary, lang, tags = prev.get("title"), prev.get("summary"), prev.get("lang"), prev.get("tags")
+        # keep what an earlier run learned instead of falling back to a generic title — the language judged again
+        # on those words (shown_lang), so an item an older run judged on its whole caption is put right
+        title, summary, tags = prev.get("title"), prev.get("summary"), prev.get("tags")
+        lang = shown_lang(title, summary, prev.get("lang") or prior) if clean_text(summary) else prev.get("lang")
     else:
         title = title_from_caption(cap_clean, fallback)
         summary = summary_from_caption(cap_clean)
-        lang = detect_lang(cap_clean, prior) if cap_clean else prior
+        lang = shown_lang(title, summary, prior) if cap_clean else prior
         tags = hashtags(caption)
 
     item = make_item(
@@ -1596,6 +1631,9 @@ def main(argv: list[str] | None = None) -> None:
         stats["retired_accounts"] = dict(Counter(str(i.get("category") or "?") for i in retired))
         log.info("%d post(s) of accounts no longer in sources.instagram.accounts leave the site", len(retired))
     kept, removed = prune(merged, keep)
+    relanged = rejudge_langs(kept)                 # the posts this run did not rebuild too (merge_items kept them)
+    if relanged:
+        log.info("%d post(s) now carry the language of the words the site shows: %s", len(relanged), ", ".join(relanged))
     stats["pruned"] = len(removed) + len(dropped_manual)
     stats["thumbs_deleted"] = cleanup_thumbs(kept, removed + dropped_manual + gone_items + retired, args.dry_run)
     made = small_thumbs(kept, args.dry_run)        # after the sweep: no copy of a thumbnail that is going

@@ -16,7 +16,7 @@ import { safeUrl, TZ, langPath, pickLang } from "../../eleventy.config.js";
 // from the data (toDate) and its Central day (ymdOf): the build's one reading
 import { spansDays, toDate as centralDate, ymdOf } from "../central-time.js";
 // The monthly digest groups the committee's photos into the albums of /photos/ (the same anchors).
-import { ownLangs, chicagoDayEndMs, isPhotoItem, photoAlbumKey, photoAlbumSlugs, COMMITTEE_MEETING_PATH, tidyBrackets } from "./committee.js";
+import { ownLangs, chicagoDayEndMs, isPhotoItem, photoAlbumKey, photoAlbumSlugs, COMMITTEE_MEETING_PATH, tidyBrackets, driveImageWidth } from "./committee.js";
 // The monthly digest names its months like /monthly/ (monthLabel), finds the committee meeting of the
 // month it covers by the same rule (meetingByRule) and gives an issue the toolkit's theme (issueTheme).
 // (monthly.js imports from this file too: the cycle is safe, both only call each other's functions.)
@@ -228,13 +228,21 @@ export function teaser(summary, title) {
  *    256 px wide and at most 384 tall — the widest box, 128 px, on a 2x screen; the boxes crop
  *    (object-fit: cover), so a portrait picture needs its full width too. A picture already that small
  *    gets no copy. (pdf/ first pages have none yet: they stay the original.)
+ *  - (since round 50, audit perf-1) A committee Drive picture, Google's "https://lh3.googleusercontent.com/…=w600"
+ *    (a flyer, an album's or a cover's tile on What's New) → the same picture at LIST_THUMB_W (256) px wide: the
+ *    same contract as the cached copies (the widest box on a 2x screen), about a quarter of the bytes (a 600 px PNG
+ *    flyer of 137 KB shown 48×64). A narrower one ("=w120") is never made wider.
  */
 const smallThumbSeen = new Map();
+const LIST_THUMB_W = 256;
+const DRIVE_PICTURE = /^https:\/\/lh3\.googleusercontent\.com\/[^?#\s]+=w(\d+)$/;
 export function listThumb(src) {
   const u = String(src || "");
   if (!u) return "";
   const yt = u.match(/^(https:\/\/i\d?\.ytimg\.com\/vi(?:_webp)?\/[\w-]+\/)(?:hq|sd|maxres)default(\.jpg|\.webp)$/);
   if (yt) return `${yt[1]}mqdefault${yt[2]}`;
+  const dr = u.match(DRIVE_PICTURE);
+  if (dr) return Number(dr[1]) > LIST_THUMB_W ? driveImageWidth(u, LIST_THUMB_W) : u;
   const m = u.match(/^\/assets\/cache\/([\w-]+\/[\w-]+)\.webp$/);
   if (!m) return u;
   if (!smallThumbSeen.has(m[1])) smallThumbSeen.set(m[1], fs.existsSync(path.join("src", "assets", "cache", `${m[1]}.sm.webp`)));
@@ -747,6 +755,20 @@ export const isCover = (it) => it?.source === "drive" && ["gv", "lv"].includes(i
 /** A cover's news date: the day the site first had it (first_seen) — the day it was added, whatever issue it is of
  *  (a cover's `date` is its issue's first day: the back catalogue would land in 2015). send_digest.py cover_when. */
 const coverWhen = (it) => it.first_seen || it.date || null;
+/** (since round 50) A cover added in an edition's month is NEWS only when its issue is a recent one: the issue of
+ *  the month the edition covers, of the COVER_NEWS_MONTHS - 1 months before it, or a later one (next month's cover,
+ *  added early). An older issue's cover is an ARCHIVE addition — the one-time import of 1,051 covers of the 1940s
+ *  to 2026 in November 2026 made the edition say "new in November: 1,276", 82% of them old covers. The covers row
+ *  still lists them all ("Grapevine covers: 1,051 added"); the headline count and the intro count only the news
+ *  (buildMonthlyDigest `archive`). A cover with no issue month is news. */
+const COVER_NEWS_MONTHS = 3;
+function coverIsArchive(it, ed) {
+  const c = it?.extra?.cover || {};
+  const key = /^\d{4}-\d{2}$/.test(String(c.key || "")) ? String(c.key)
+    : Number.isInteger(Number(c.year)) && Number(c.year) > 0
+      ? `${c.year}-${String(Number(c.month) || (Array.isArray(c.months) && Number(c.months[0])) || 1).padStart(2, "0")}` : "";
+  return !!key && key < addMonths(ed.key, -(COVER_NEWS_MONTHS - 1));
+}
 // The full source lists read by their own date (the magazine stories by extra.pub_date, below).
 const MONTH_SOURCES = ["announcements", "episodes", "videos", "instagram", "pdfs", "drive"];
 // How many of an Instagram account's posts of the month the edition shows (the rest: /instagram/).
@@ -806,8 +828,9 @@ const digestStories = (db) => (db?.articles?.items || [])
  *   { id: "album:<key>", kind: "album", _album: true, _count: photos, _when: the newest photo's date,
  *     url: "/photos/#<album>", title: the album's folder (or ""), i18n: { album } }
  * and the magazine covers added in P one entry per magazine (isCover; counted on first_seen — coverWhen):
- *   { id: "covers:<gv|lv>", kind: "album", _album: true, _covers: "gv" | "lv", _count: covers, _when: the newest
- *     first_seen, url: "/photos/?mag=<gv|lv>#covers" } — "Grapevine covers: 131 added" (albumTitle)
+ *   { id: "covers:<gv|lv>", kind: "album", _album: true, _covers: "gv" | "lv", _count: covers, _archive: those of
+ *     an older issue (coverIsArchive), _when: the newest first_seen, url: "/photos/?mag=<gv|lv>#covers" } —
+ *     "Grapevine covers: 131 added" (albumTitle)
  * `_when` is the date an item counts on (a scheduled post's `publish` day, a post's or an upload's
  * first_seen …); the item keeps its own `date` (a committee file's row shows the date in its name).
  */
@@ -855,7 +878,9 @@ export function monthNews(db, ed, now = Date.now()) {
     const newest = members.reduce((a, b) => (ms(b._when) > ms(a._when) ? b : a));
     found.set(`covers:${pub}`, {
       id: `covers:${pub}`, kind: "album", source: "drive", category: "photos", _group: "drive", _album: true, _covers: pub,
-      _count: members.length, _when: newest._when, _tone: "vine", _icon: "images", _ext: false,
+      // (_archive: how many of them are an older issue's cover — coverIsArchive)
+      _count: members.length, _archive: members.filter((p) => coverIsArchive(p, ed)).length,
+      _when: newest._when, _tone: "vine", _icon: "images", _ext: false,
       url: `/photos/?mag=${pub}#covers`, title: "", i18n: {}, machine: [], extra: {},
     });
   }
@@ -1037,7 +1062,11 @@ export function buildMonthlyDigest(db, opts = {}) {
     announcement: news.announcement.length,
   };
   const instagram = monthInstagram(news.post, db?.instagram?.profiles);
-  const total = COUNT_ORDER.reduce((n, k) => n + counts[k], 0);
+  // (since round 50) the covers of older issues added in P — an archive import, not the month's news: the covers
+  // rows list them, `counts.cover` counts them (send_digest.py's twin counts the same), the headline `total` and the
+  // intro's list do not (coverIsArchive)
+  const archive = { cover: news.drive.filter((i) => i._covers).reduce((n, i) => n + (i._archive || 0), 0) };
+  const total = COUNT_ORDER.reduce((n, k) => n + counts[k], 0) - archive.cover;
   const writers = writersPick(spotlightOf(db), 0, now, { since: ed.first, until: ed.last });
   // the writers' stories have their own section: never again among an issue's highlights
   const skip = new Set([...writers.neta65, ...writers.texas].flatMap((w) => [w.id, w.url]).filter(Boolean));
@@ -1055,6 +1084,7 @@ export function buildMonthlyDigest(db, opts = {}) {
     perSection,
     news,
     counts,
+    archive,
     total,
     issues,
     // the page language's magazine first: La Viña on /es/ (stable: the newest issue key first within each)
@@ -1117,11 +1147,14 @@ function digestPrice(db, now) {
 }
 
 /** "89 magazine stories, 8 podcast episodes, 38 Instagram posts, 1 photo album and 1 bulletin post" (zero counts
- *  left out), in `lang`. */
+ *  left out), in `lang`. Since round 50 the covers counted are the month's news only (an older issue's cover is an
+ *  archive addition: md.archive), and every number is written the language's way ("1,051"). */
+const countText = (n, lang) => new Intl.NumberFormat(LOCALES[lang] || "en-US").format(n);
 export function digestCountList(md, lang, t) {
+  const count = (k) => md.counts[k] - (k === "cover" ? md.archive?.cover || 0 : 0);
   const parts = COUNT_ORDER
-    .filter((k) => md.counts[k] > 0)
-    .map((k) => t(`community.digest.n_${k}${md.counts[k] === 1 ? "_one" : ""}`, lang, { n: md.counts[k] }));
+    .filter((k) => count(k) > 0)
+    .map((k) => t(`community.digest.n_${k}${count(k) === 1 ? "_one" : ""}`, lang, { n: countText(count(k), lang) }));
   if (parts.length < 2) return parts[0] || "";
   return `${parts.slice(0, -1).join(", ")} ${t("community.digest.and", lang)} ${parts[parts.length - 1]}`;
 }
@@ -1148,7 +1181,7 @@ export function postLine(it, lang, t, name) {
 export function albumTitle(it, lang, t) {
   if (it?._covers) {
     const name = t(it._covers === "lv" ? "community.digest.covers_lv" : "community.digest.covers_gv", lang);
-    return t(it._count === 1 ? "community.digest.covers_row_one" : "community.digest.covers_row", lang, { name, n: it._count });
+    return t(it._count === 1 ? "community.digest.covers_row_one" : "community.digest.covers_row", lang, { name, n: countText(it._count, lang) });
   }
   const name = clean(it?.i18n?.album?.[lang] || it?.title);
   return name ? t("community.digest.album", lang, { name }) : t("community.digest.album_plain", lang);
@@ -1315,7 +1348,8 @@ export function monthlyDigestText(md, langs, style, site, t, media = {}) {
     if (items.length > per) out.push(more(items.length - per, GROUPS[key].page));
     out.push("");
   }
-  if (!md.total && !(W && W.total)) {
+  // (a month whose only additions were archive covers lists them above: not a quiet month)
+  if (!md.total && !md.archive?.cover && !(W && W.total)) {
     out.push(both("community.digest.text_quiet", prevW));
     out.push("");
   }

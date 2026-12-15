@@ -337,7 +337,7 @@ slides:
       {only:no-speaker} SAY: We have no guest speaker tonight, so we'll share on a topic until 7:30. Then coming events and workshop requests, special offers, the magazines' topics, and your sharing until eight. After we close, the parking lot: stay on for whatever is on your mind.
       {not:no-speaker} SAY: The housekeeping is on the screen: your first name, district and service position in the chat, please, and no photos, screenshots or recordings. We aren't recording tonight either.
       {only:no-speaker} SAY: A few housekeeping notes so the hour runs smoothly. If you haven't yet, please type your first name, district and service position in the chat: on Google Meet your name is the one your Google account shows. Cameras are up to you. Please stay muted unless you're speaking, and use the chat or the raise-hand button when you'd like a turn. Out of respect for everyone's anonymity, please don't take photos or screenshots while people are on camera, and please don't record. We aren't recording tonight either.
-      {only:no-speaker} SAY: One more thing: this is our Area committee's meeting. We share what we learn from AA Grapevine and La Viña, but we don't speak for them, and this isn't an official AA Grapevine, Inc. presentation.
+      {only:no-speaker} SAY: One more thing: this is our Area's Grapevine and La Viña committee's meeting. We share what we learn from AA Grapevine and La Viña, but we don't speak for them, and this isn't an official AA Grapevine, Inc. presentation.
       DO: Before you say 'we aren't recording', make sure nobody is recording. If Spanish-speaking members are present, ask a bilingual volunteer ahead of time to give a short summary in Spanish in the chat, and post the key links (the chat message in {ui:customize} → {ui:prepare} has them, in English).
       TRANSITION: Let's begin the way we always do.
 
@@ -619,13 +619,13 @@ slides:
           - "{fill:volunteer_1_event}: {fill:volunteer_1_helpers}"
           - "{fill:volunteer_2_event}: {fill:volunteer_2_helpers}"
           - "To help: say so in the chat, or write to [grapevine@neta65.org](grapevine@neta65.org)"
-    takeaway: "Presented by our Area committee, not by AA Grapevine, Inc."
+    takeaway: "Presented by our Area's Grapevine and La Viña committee, not by AA Grapevine, Inc."
     minutes: 2
     notes: |
       TIP (timekeeping): about 2 minutes: the requests in a sentence, the room's own requests, then the volunteer lines.
       SAY: Any group or district can ask the committee for a workshop: a writing workshop for Grapevine or La Viña, a session on recording your story by phone, an orientation for new reps, or a short talk at a group or district meeting. Just e-mail the committee with the date, the place and the language. Does anyone have a workshop request tonight? And here's where we could use some help. (Read the volunteer lines.)
       DO: Write down each request with a contact by service position, and follow up by e-mail (BCC when you write to several people): it goes in the follow-ups of your notes. For events, the Grapevine office can send free printed materials: write to gvrc@aagrapevine.org four to six weeks ahead with your name, Area, service position and contact details, and the event's name, date and expected attendance. The office may reserve printed materials for larger events (about 100+, as reported on the May 2026 Area Chair call), so ask early.
-      TIP: Say plainly at every workshop that our Area committee presents it, not AA Grapevine, Inc. If you invite Grapevine office staff to speak, the committee that invites them pays their expenses. And never promise anyone that their story will be published.
+      TIP: Say plainly at every workshop that our Area's Grapevine and La Viña committee presents it, not AA Grapevine, Inc. If you invite Grapevine office staff to speak, the committee that invites them pays their expenses. And never promise anyone that their story will be published.
       UPDATE ({ui:customize} → {ui:your_details}): the volunteer lines, every month, from the events on the 'Coming up' slide that need help.
 
   # ================================================================== 2027 PRICE FOLLOW-UP (a block of its own)
@@ -933,7 +933,7 @@ slides:
       This presentation was prepared by the NETA 65 Grapevine & La Viña Committee for local service use. It is not AA Conference-approved literature and does not speak for AA as a whole or for AA Grapevine, Inc.
     notes: |
       NOT PRESENTED: this page keeps the record of where the words and facts come from.
-      SAY (if someone asks): This presentation is a local service piece from our Area committee. It isn't Conference-approved literature, and it doesn't speak for AA as a whole or for AA Grapevine, Inc.
+      SAY (if someone asks): This presentation is a local service piece from our Area's Grapevine and La Viña committee. It isn't Conference-approved literature, and it doesn't speak for AA as a whole or for AA Grapevine, Inc.
       DO: When you add a fact or a quotation, add its source here. Quote A.A.W.S. literature only briefly and word for word, with 'Reprinted from (publication, page), with permission of Alcoholics Anonymous World Services, Inc.' Grapevine and La Viña stories and other AA Grapevine material need AA Grapevine's permission (licensing@aagrapevine.org), so paraphrase and link instead.
       NO LOGO: since October 2026 the committee's decks carry no NETA 65 Area logo on any slide, by decision. The Area's logo is the Area's own, so please don't add it back, and never add Grapevine or La Viña logos or artwork either. The only covers are the newest issues', which 'Magazine topics: this month' shows by itself with their credit (since November 28, 2026, by decision): don't add others.
       AS OF: the facts in these notes were checked in November 2026; the dates and the other facts on the slides come from the committee website, which reads the official sites every day, so they are current as of the date on the title slide.

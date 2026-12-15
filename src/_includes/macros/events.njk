@@ -34,8 +34,8 @@
   {#- phones: the short visible label ("Calendar"), the full one for screen readers -#}
   <summary class="{{ 'btn-on-dark' if dark else 'btn-secondary' }} btn-sm">{% icon "calendar-plus", "size-4" %} <span class="sm:hidden" aria-hidden="true">{{ "committee.events.cal_short" | t(lang) }}</span><span class="max-sm:sr-only">{{ "common.add_to_calendar" | t(lang) }}</span></summary>
   <div class="cm-menu-panel">
-    <a href="{{ ev.gcalBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar</a>
-    <a href="{{ ev.outlookBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com</a>
+    <a href="{{ ev.gcalBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+    <a href="{{ ev.outlookBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
     <button type="button" data-cm-ics="{{ ev.icsData | json }}" data-cm-js>{% icon "download", "size-4" %} {{ "committee.cal.ics_file" | t(lang) }}</button>
     <p class="cm-menu-note" data-cm-js data-cm-note="{{ 'day' if ev.allDay else 'timed' }}"></p>
   </div>

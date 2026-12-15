@@ -746,7 +746,9 @@ class BuiltPages(unittest.TestCase):
             html = p[f"{prefix}/meetings/"]
             empty = html[html.index('class="empty-state"'):]
             empty = empty[:empty.index("</ul>")]
-            for f in CFG["meetings"]["feeds"]:
+            # (the offices whose lists the robot reads — since round 50 a link-only office, `enabled: false`, is never
+            # one of the synced sources this list comes from: the "New to AA?" card names it)
+            for f in [f for f in CFG["meetings"]["feeds"] if f.get("enabled", True) is not False]:
                 with self.subTest(lang=lang, office=f["id"]):
                     self.assertRegex(empty, re.compile(r'href="' + re.escape(f["site"]) + r'"[^>]*>(?:(?!</a>).)*'
                                                        + re.escape(f["name"].replace("&", "&amp;")) + "</a>", re.S))

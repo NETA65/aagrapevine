@@ -233,13 +233,20 @@ def _words(parts) -> str:
     return h + " " + h.replace("ñ", "n") if "ñ" in h else h
 
 
-def search_text(v: dict, names: list[str]) -> tuple[str, ...]:
-    """A video's words, a space at each end of each part: its own (titles, playlist names) with its season and
+def pl_names(v: dict, names: list[str], alt: list[str] | None = None) -> list[str]:
+    """A video's playlists' names — since round 50 in both languages (finders-6): the page's (the index's playlists),
+    then the other language's where it differs (its pa; "" where the same)."""
+    ps = [i for i in v.get("p") or [] if 0 <= i < len(names)]
+    return [names[i] for i in ps] + [alt[i] for i in ps if alt and i < len(alt) and alt[i]]
+
+
+def search_text(v: dict, names: list[str], alt: list[str] | None = None) -> tuple[str, ...]:
+    """A video's words, a space at each end of each part: its own (titles, playlist names in both languages) with its season and
     episode as whole words; the words the page adds — its kind's, and "season temporada" / "episode episodio"
     when it has a season / an episode (each word alone finds every numbered one: the placeholder promises a search
     by season) —; its titles' dates as whole words; its kind's official names' words; its kind's chip's (four letters
     or more, "podcasts", and for La Viña's meeting "La Viña's"); its dates' months in both languages."""
-    own = _words([v.get("t"), v.get("o")] + [names[i] if 0 <= i < len(names) else None for i in v.get("p") or []])
+    own = _words([v.get("t"), v.get("o")] + pl_names(v, names, alt))
     se, ep = v.get("se"), v.get("ep")
     has_se, has_ep = se not in (None, ""), ep not in (None, "")
     read_ = [title_dates(t) for t in (v.get("t"), v.get("o")) if t]
@@ -327,8 +334,8 @@ class Model:
     featured one (skip: its id) only while there is a search: without one it is at the top of the page, not in the
     list or a count — written from the spec (SPEC §2.1), not from media.js."""
 
-    def __init__(self, items: list[dict], names: list[str], skip: str = ""):
-        self.every, self.names = items, names
+    def __init__(self, items: list[dict], names: list[str], skip: str = "", alt: list[str] | None = None):
+        self.every, self.names, self.alt = items, names, alt or []
         self.items = [v for v in items if v["id"] != skip]
 
     def fails(self, v: dict, st: State) -> list[str]:
@@ -343,7 +350,7 @@ class Model:
             out.append("len")
         if st.pl is not None and st.pl not in (v.get("p") or []):
             out.append("p")
-        h, terms = search_text(v, self.names), query_terms(st.q.strip())
+        h, terms = search_text(v, self.names, self.alt), query_terms(st.q.strip())
         if not all(found(t, h, terms) for t in terms):
             out.append("q")
         return out
@@ -1053,7 +1060,7 @@ class _Client:
     @staticmethod
     def model(r: dict, lang: str) -> Model:
         idx = r["server"][lang]["index"]
-        return Model(idx["items"], idx["playlists"], r["server"][lang]["featured"])
+        return Model(idx["items"], idx["playlists"], r["server"][lang]["featured"], idx.get("pa"))
 
     @staticmethod
     def pl_index(r: dict, key: str) -> str:
@@ -1360,7 +1367,7 @@ class ClientState(unittest.TestCase):
             s, m = self.r["states"][lang], _Client.model(self.r, lang)
 
             def holding(w):
-                return {v["id"] for v in m.every if w in norm(" ".join([v.get("t") or "", v.get("o") or ""] + [m.names[i] for i in v.get("p") or []]))}
+                return {v["id"] for v in m.every if w in norm(" ".join([v.get("t") or "", v.get("o") or ""] + pl_names(v, m.names, m.alt)))}
             with self.subTest(lang=lang):
                 for w in ("set", "ago"):
                     self.assertEqual(set(s[f"q_month_{w}"]["ids"]), holding(w), w)
@@ -1395,7 +1402,7 @@ class ClientState(unittest.TestCase):
             s, m = self.r["states"][lang], _Client.model(self.r, lang)
 
             def holding(w):
-                return {v["id"] for v in m.every if w in norm(" ".join([v.get("t") or "", v.get("o") or ""] + [m.names[i] for i in v.get("p") or []]))}
+                return {v["id"] for v in m.every if w in norm(" ".join([v.get("t") or "", v.get("o") or ""] + pl_names(v, m.names, m.alt)))}
             with self.subTest(lang=lang):
                 for w in ("aa", "the", "alcoholics", "el", "recordings", "on", "en", "virtual", "youtube"):
                     self.assertEqual(set(s[f"q_alone_{w}"]["ids"]), holding(w), w)
@@ -1447,7 +1454,7 @@ class ClientState(unittest.TestCase):
             for lang in ("en", "es"):
                 a = self.r["misc"]["alone"][name][lang]
                 idx, wc, states = a["index"], a["wc"], a["states"]
-                m = Model(idx["items"], idx["playlists"], a["featured"])
+                m = Model(idx["items"], idx["playlists"], a["featured"], idx.get("pa"))
                 with self.subTest(list=name, lang=lang):
                     self.assertEqual(wc["years"][0], "2027")
                     self.assertNotIn("2027", wc["y"], "without a search it is in no count")
@@ -1519,7 +1526,7 @@ class ClientState(unittest.TestCase):
             def holding(w, kinds=KINDS):
                 """the videos whose titles or playlists' names hold w (written here, not by the model)"""
                 return [v["id"] for v in m.every if v["k"] in kinds and w in norm(" ".join(
-                    [v.get("t") or "", v.get("o") or ""] + [m.names[i] for i in v.get("p") or []]))]
+                    [v.get("t") or "", v.get("o") or ""] + pl_names(v, m.names, m.alt)))]
             with self.subTest(lang=lang):
                 self.assertEqual(s["q_dios_podcast"]["ids"], holding("dios", ("podcast",)), "dios: the titles that hold it")
                 self.assertEqual(s["q_dios_podcast"]["ids"], [], "(none in the fixture: it found all three)")
@@ -1878,8 +1885,8 @@ class BuiltPage(unittest.TestCase):
                                      (word(f"media.kind_{k}", lang), word(f"media.kind_{k}_short", lang)), k)
 
     def test_every_option_with_its_count(self):
-        m = Model([dict(v) for v in json.loads(self.b["fixture"]["/videos-index.json"])["items"] if v["id"] != FEATURED],
-                  json.loads(self.b["fixture"]["/videos-index.json"])["playlists"])
+        idx = json.loads(self.b["fixture"]["/videos-index.json"])
+        m = Model([dict(v) for v in idx["items"] if v["id"] != FEATURED], idx["playlists"], alt=idx.get("pa"))
         _, f = m.view(State())
         html = self.b["fixture"]["/watch/"]
         self.assertEqual(options(html, "year"), [(y, y, f["y"].get(y, 0), not f["y"].get(y)) for y in ("2026", "2025", "2024", "2023", "2017")])
@@ -2057,7 +2064,7 @@ else {
     const dios = { podcast: snap(dp).ids, hidden: snap(dd).hidden, facets: snap(dd).facets };
     res[lang] = { wc: sv.wc, total: sv.total, featured: sv.featured, initial: sv.initial.items.map((v) => v.id),
                   kinds_in: sv.initial.items.map((v) => v.k), start, fetched, kinds, words, pieces, dios, typed, titles, latest,
-                  index: { items: sv.index.items, playlists: sv.index.playlists } };
+                  index: { items: sv.index.items, playlists: sv.index.playlists, pa: sv.index.pa } };
   }
   out(res);
 }
@@ -2123,7 +2130,7 @@ class RealData(unittest.TestCase):
                 if not s["q"]:
                     continue        # (a title of no word)
                 self.assertIn(r["featured"], s["ids"], s["q"])
-                m = Model(r["index"]["items"], r["index"]["playlists"], r["featured"])
+                m = Model(r["index"]["items"], r["index"]["playlists"], r["featured"], r["index"].get("pa"))
                 shown, facets = m.view(State.of(s))
                 self.assertEqual((s["ids"], facet_view(s["facets"])), ([v["id"] for v in shown], facets))
 
@@ -2133,7 +2140,7 @@ class RealData(unittest.TestCase):
         for lang, r in RealData.r.items():
             with self.subTest(lang=lang):
                 items = r["index"]["items"]
-                m = Model(items, r["index"]["playlists"], r["featured"])
+                m = Model(items, r["index"]["playlists"], r["featured"], r["index"].get("pa"))
                 for q, got in r["typed"].items():
                     self.assertEqual(got["ids"], [v["id"] for v in m.view(State.of({**got, "vlang": "", "pl": "", "year": "",
                                                                                     "len": "", "sort": "new"}))[0]], q)
@@ -2162,10 +2169,10 @@ class RealData(unittest.TestCase):
                 items = idx["items"]        # (a search lists the featured video too)
                 names = idx["playlists"]
                 holding = [v["id"] for v in items if v["k"] == "podcast" and "dios" in norm(" ".join(
-                    [v.get("t") or "", v.get("o") or ""] + [names[i] for i in v.get("p") or []]))]
+                    [v.get("t") or "", v.get("o") or ""] + pl_names(v, names, idx.get("pa"))))]
                 self.assertEqual(r["dios"]["podcast"], holding, "dios among the podcast episodes: the ones that hold it")
                 self.assertEqual(r["dios"]["facets"]["k"].get("podcast", 0), len(holding), "…and the default view counts those")
-                m = Model(items, names, r["featured"])
+                m = Model(items, names, r["featured"], idx.get("pa"))
                 st = State(q="dios")
                 self.assertEqual(r["dios"]["hidden"], m.hidden(st, m.view(st)[1], lang), "the default view's hidden line")
                 for q, got in r["pieces"].items():

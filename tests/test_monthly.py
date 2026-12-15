@@ -306,8 +306,10 @@ class Model(unittest.TestCase):
         self.assertEqual(en["gv"]["url"], "https://example.com/issue/gv-2026-10")
         # La Viña's September / October issue, from its stories (issues[] only has November / December now) — named
         # from its key in the site's one style for La Viña's issues (the stories' own label is "September / October")
+        # (round 50: `out` — its stories are on the site)
         self.assertEqual(en["lv"], {"key": "2026-09", "theme": "Service in AA", "themeLang": "en", "machine": False, "orig": "",
-                                    "label": "September–October 2026", "url": "https://example.com/issue/lv-2026-09", "cover": ""})
+                                    "label": "September–October 2026", "url": "https://example.com/issue/lv-2026-09", "cover": "",
+                                    "out": True})
         self.assertEqual((es["lv"]["theme"], es["lv"]["themeLang"], es["lv"]["label"]), ("Servicio en AA", "es", "Septiembre–Octubre 2026"))
 
 
@@ -667,8 +669,9 @@ class LaVinaThemes(unittest.TestCase):
         self.assertEqual(self.r["dec"]["mm"]["en"]["lv"]["theme"], "A sober Christmas")
         # January 2027: nothing synced yet — the yearly themes name it (Spanish until it has English words)
         jan_en, jan_es = self.r["jan"]["mm"]["en"]["lv"], self.r["jan"]["mm"]["es"]["lv"]
+        # (round 50: not `out` — none of its stories yet: an event's page says "Coming soon" under it)
         self.assertEqual(jan_en, {"key": "2027-01", "theme": "Nuevos", "themeLang": "es", "machine": False, "orig": "",
-                                  "label": "January–February 2027", "url": "", "cover": ""})
+                                  "label": "January–February 2027", "url": "", "cover": "", "out": False})
         self.assertEqual((jan_es["theme"], jan_es["themeLang"], jan_es["label"]), ("Nuevos", "es", "Enero–Febrero 2027"))
 
     def test_the_message(self):

@@ -133,6 +133,7 @@
     "es": "Cada programa está en su propio idioma (lo indica su tarjeta); los títulos y las descripciones en el otro idioma se traducen automáticamente."
   },
   "media.full_archive": { "en": "Full archive on the AA Grapevine website", "es": "Archivo completo en el sitio de AA Grapevine" },
+  "media.noscript_listen": { "en": "The search, the filters and the list's play buttons need JavaScript. Without it, this page lists the {n} newest episodes, and the latest one plays in its own player. All the episodes:", "es": "La búsqueda, los filtros y los botones para reproducir de la lista necesitan JavaScript. Sin él, esta página muestra los {n} episodios más recientes, y el último se escucha en su propio reproductor. Todos los episodios:" },
   "media.full_archive_lv": { "en": "La Viña's page for the meeting and its recordings (in Spanish)", "es": "La página de la reunión y sus grabaciones en el sitio de La Viña" },
 
   "media.apple": { "en": "Apple Podcasts", "es": "Apple Podcasts" },
@@ -194,8 +195,10 @@
   "media.short_lv_app": { "en": "La Viña app", "es": "App de La Viña" },
   "media.watch_on_yt": { "en": "Watch on YouTube", "es": "Ver en YouTube" },
   "media.open_drive": { "en": "Open in Google Drive", "es": "Abrir en Google Drive" },
-  "media.drive_play_video": { "en": "Play the video “{title}”", "es": "Reproducir el video «{title}»" },
-  "media.drive_play_audio": { "en": "Play the recording: {title}", "es": "Reproducir la grabación: {title}" },
+  "media.drive_play_video": { "en": "{play} — the video “{title}”", "es": "{play} — el video «{title}»" },
+  "media.drive_play_audio": { "en": "{play} — the recording: {title}", "es": "{play} — la grabación: {title}" },
+  "media.drive_stop_video": { "en": "Stop the video", "es": "Detener el video" },
+  "media.drive_stop_audio": { "en": "Stop the recording", "es": "Detener la grabación" },
   "media.drive_frame": { "en": "{title} — Google Drive’s player", "es": "{title} — reproductor de Google Drive" },
   "media.drive_help": { "en": "If the player doesn't load,", "es": "Si el reproductor no carga," },
   "media.drive_help_link": { "en": "open it in Google Drive", "es": "ábrelo en Google Drive" },

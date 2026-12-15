@@ -21,6 +21,8 @@ const pageScripts = ["/assets/js/committee.js"];
 const eleventyComputed = {
   lang: (data) => data.share.lang,
   title: (data) => data.share.head.title,
+  // (round 50's acceptance: its name alone in the tab when its title and rule are long — committee.js seriesHeadTitle)
+  headTitle: (data) => data.share.head.headTitle,
   titleTail: (data) => data.share.head.titleTail,
   description: (data) => data.share.head.description,
   ogImage: (data) => data.share.head.ogImage,

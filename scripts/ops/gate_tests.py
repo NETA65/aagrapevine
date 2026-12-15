@@ -419,6 +419,19 @@ CONTENT_TESTS: dict[str, str] = {
     "test_r47_bulletin.Docs.":
         "content/bulletin/README.md, how-to/bulletin.md and README.md (documentation): they say what Print / save "
         "does (Imprimir / guardar in the guide)",
+    # (round 50) the committee's files the round's tests read — their code is tested on copies of its own
+    "test_r50_events.Pass2SyncFile.":
+        "content/events: the XLII Reunión's file as the owner gave it (Friday to Sunday, January 29–31, 2027, all day, "
+        "its place, La Viña's calendar, its organizer, its Spanish title) while the committee keeps it; Pass2Sync tests "
+        "the sync on a copy",
+    "test_r50_events.Pass2Files.":
+        "content/events and config/site.yml: Fort Worth's Spanish intergroup office never \"Oficina Intergrupal\" without "
+        "\"Hispana\" (the Dec 22 meeting's file while the committee keeps it)",
+    "test_r50_content.PriceReleaseOverrides.":
+        "data/translations/overrides.yml: the 2027 price release's English and Spanish titles each the other's translation",
+    "test_r50_content.FortWorthOffice.":
+        "config/site.yml, content/events and the code: the office's card (meetings.feeds aaftworthhispano) and the Dec 22 "
+        "meeting's Spanish words say \"Oficina Intergrupal Hispana de Fort Worth\", the old name nowhere",
 }
 
 # test id prefix → what it checks (these lists; slow: .github/workflows/gate-lists.yml runs them — on every pull

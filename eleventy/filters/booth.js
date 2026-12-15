@@ -83,6 +83,7 @@ import { qrSvg } from "./community.js";
 import { normalizeEvents, chicagoDayEndMs, announcementList, weeklyOpenAll, meetingTitle, recurrenceText, meetingJoin, meetingDates,
   meetingSpeaker, photoAlbums, photoAlbumKey, coverShelf, coverIssueLabel } from "./committee.js";
 import { editorialFor, issueName, aboutVideos } from "./read.js";
+import { COUNTRY_ES, SEASONS } from "./photo-alt.js";
 import { nowDate, chicagoYmd } from "./monthly.js";
 import { shopBotm, shopPlanPrice, shopNextChange, money, dayLabel } from "./shop.js";
 import { isAssembly } from "./event-tone.js";
@@ -1843,22 +1844,8 @@ function liveBulletin(c) {
 /* ------------------------------------------------------------------ */
 // The month as the site's cover labels name it (coverIssueLabel: "August" / "Agosto")
 const monthName = (m, lang) => coverIssueLabel({ pub: "gv", key: `2000-${pad2(m)}` }, lang).replace(/\s*\d{4}$/, "");
-// The Spanish names of the countries in the album of other countries' AA magazines (a country not here keeps its
-// English name on the Spanish slides): every one of its files today, and a few more that may come
-const COUNTRY_ES = {
-  "australia": "Australia", "austria": "Austria", "belgium": "Bélgica", "brazil": "Brasil", "canada": "Canadá",
-  "colombia": "Colombia", "denmark": "Dinamarca", "el salvador": "El Salvador", "germany": "Alemania", "iceland": "Islandia",
-  "india": "India", "ireland": "Irlanda", "italy": "Italia", "japan": "Japón", "mexico": "México", "netherlands": "Países Bajos",
-  "new zealand": "Nueva Zelanda", "norway": "Noruega", "poland": "Polonia", "portugal": "Portugal", "russia": "Rusia",
-  "scotland": "Escocia", "south africa": "Sudáfrica", "spain": "España", "sweden": "Suecia", "switzerland": "Suiza",
-  "uk": "Reino Unido", "uruguay": "Uruguay",
-  "argentina": "Argentina", "chile": "Chile", "costa rica": "Costa Rica", "england": "Inglaterra", "finland": "Finlandia",
-  "france": "Francia", "guatemala": "Guatemala", "peru": "Perú", "united kingdom": "Reino Unido", "wales": "Gales",
-};
-const SEASONS = {
-  spring: { en: "Spring", es: "primavera" }, summer: { en: "Summer", es: "verano" }, fall: { en: "Fall", es: "otoño" },
-  autumn: { en: "Autumn", es: "otoño" }, winter: { en: "Winter", es: "invierno" },
-};
+// The Spanish names of the countries in the album of other countries' AA magazines, and the seasons' words: shared with
+// /photos/' alt text (eleventy/filters/photo-alt.js worldAlt, since round 50)
 // A file name's words: a hyphen between them is a space ("New-Zealand" → "New Zealand")
 const nameWords = (s) => oneLine(String(s).replace(/-+/g, " "));
 

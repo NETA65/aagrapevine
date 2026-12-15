@@ -31,10 +31,11 @@ monthly series (zz-booth) and the build's clock stopped on Sunday, November 22, 
   * LlmsTxt — "## Upcoming events" just before "## Optional": the series' pages first (since round 38b the committee
     meeting's dates page, /events/series/committee-meeting/, before them), then the one-off events still to come
     whose page may be indexed, soonest first — each a page of the build in the sitemap, its line "- [<its title>](<its
-    address>): <its meta description>" (in one line: every space a plain one); never a series' date, an event that is
-    over, one from the magazines' calendars, a cancelled one or a single committee meeting, never a meeting ID, code
-    or link; at most 20 lines, and none that would take the file past 14 KB (src/pages/llms-txt.11ty.js render, on
-    many events).
+    address>): <its meta description>" (in one line: every space a plain one; since round 50 a description its head
+    cut at 160 characters is there uncut, never ending in "…"); never a series' date, an event that is over, one from
+    the magazines' calendars, a cancelled one or a single committee meeting, never a meeting ID, code or link; at most
+    20 lines, and none that would take the file past 24 KB (14 KB until round 50; src/pages/llms-txt.11ty.js render,
+    on many events).
 
 Runs Eleventy with Node.js (tests/nodejs.py); skipped without Node.js or the site's npm packages.
 
@@ -474,8 +475,25 @@ class LlmsTxt(unittest.TestCase):
                     self.assertNotIn("noindex", page.split("</head>")[0])
                     # (its words — in one line, every space a plain one: llms-txt.11ty.js oneLine; the committee
                     # meeting's dates page writes "7:00 – 8:00 PM" with thin spaces)
-                    self.assertEqual(desc, " ".join(html.unescape(re.search(r'<meta name="description" content="([^"]*)"', page).group(1)).split()))
-                    self.assertEqual(title, html.unescape(re.search(r"<title>(.*?)</title>", page).group(1)).split(" · ")[0])
+                    meta = " ".join(html.unescape(re.search(r'<meta name="description" content="([^"]*)"', page).group(1)).split())
+                    if meta.endswith("…"):
+                        # (round 50) a description its head had to cut (160 characters) is here UNCUT: what the head
+                        # kept, then the rest of it — never "…on Zoom. 4–5…"
+                        self.assertTrue(desc.startswith(meta[:-1].rstrip()), (desc, meta))
+                        self.assertGreater(len(desc), len(meta) - 1)
+                    elif desc != meta:
+                        # (round 50's acceptance) one its head cut after a whole sentence, with no "…", too — and a
+                        # series' line made from its parts (its rule with its usual time; a moved next date first): every
+                        # word the description gives, and more
+                        words = lambda s: set(re.findall(r"[\w'’]+", s.lower()))  # noqa: E731
+                        self.assertTrue(desc.startswith(meta) or words(meta) <= words(desc), (desc, meta))
+                        self.assertGreater(len(desc), len(meta))
+                    # (round 50) never cut inside a sentence
+                    self.assertNotRegex(desc, r"…$")
+                    # (its page's title — since round 50's acceptance a series' tab may show its name alone, without
+                    # its rule: the line keeps the whole title, the rule a reader needs)
+                    tab = html.unescape(re.search(r"<title>(.*?)</title>", page).group(1)).split(" · ")[0]
+                    self.assertTrue(title == tab or title.startswith(tab + " — "), (title, tab))
                 # the series' pages first — (round 38b) the committee meeting's dates page, then the test's series (once
                 # U2 writes it) —, then the one-off events to come, soonest first — each whose page this build lets
                 # search engines list
@@ -504,15 +522,16 @@ class LlmsTxt(unittest.TestCase):
                 hit = JOIN.search("\n".join(lines))
                 self.assertIsNone(hit, hit and hit.group(0))
 
-    def test_at_most_20_lines_and_14_kb(self):
+    def test_at_most_20_lines_and_24_kb(self):
         r = run_js(self, RENDER_JS, data={"short": 25, "long": 25}, now=NOW, env={"SITE_URL": BASE})
         for case, want_all in (("short", True), ("long", False)):
             text, events = r[case]["text"], r[case]["events"]
             lines = self.section(text, "Upcoming events")
             with self.subTest(case=case):
                 self.assertTrue(all(LINE.match(ln) for ln in lines))
-                self.assertLessEqual(len(text.encode("utf-8")), 14 * 1024)
-                # the first ones, soonest first: 20 of them — or as many as 14 KB hold
+                # (24 KB since round 50: its lines are their pages' descriptions uncut)
+                self.assertLessEqual(len(text.encode("utf-8")), 24 * 1024)
+                # the first ones, soonest first: 20 of them — or as many as 24 KB hold
                 self.assertEqual([LINE.match(ln).group(2) for ln in lines], [BASE + e for e in events[:len(lines)]])
                 if want_all:
                     self.assertEqual(len(lines), 20)
@@ -520,10 +539,11 @@ class LlmsTxt(unittest.TestCase):
                     self.assertTrue(0 < len(lines) < 20, len(lines))
                     # (the next line, as long as the last one, would not have fitted: it stopped only when full)
                     nxt = len(lines[-1].encode("utf-8")) + 1
-                    self.assertGreater(len(text.encode("utf-8")) + nxt, 14 * 1024)
+                    self.assertGreater(len(text.encode("utf-8")) + nxt, 24 * 1024)
 
 
-# The guide's render() on many events still to come: 25 with short titles, 25 with long ones (each line ~ 900 bytes)
+# The guide's render() on many events still to come: 25 with short titles, 25 with long ones (each line ~ 1.4 KB: a
+# long title, and its long summary cut after a whole sentence — llms-txt.11ty.js LINE_TEXT_MAX)
 RENDER_JS = r"""
 const T = await imp("src/pages/llms-txt.11ty.js");
 const site = (await imp("src/_data/site.js")).default();

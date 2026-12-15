@@ -436,10 +436,12 @@ class OnPaper(unittest.TestCase):
                         self.assertFalse(p["months"], "nor Events' month jumps")
                         self.assertEqual(p["cut"], [], "no link chip cut off at the sheet's edge")
                         self.assertLessEqual(p["wide"], 0, "nothing wider than the sheet (the browser would shrink the page)")
-                        # (when the page ends with a section — Meetings; Events and Photos end with a fold)
-                        self.assertIn(p["lastPad"], (None, "16px"), "the last section ends 1rem above the footer's notice")
+                        # (when the page ends with a section — Meetings; Events and Photos end with a fold) — since round 50
+                        # with no bottom padding: the footer's notice prints at the top, and padding that does not fit a
+                        # sheet's foot was a sheet of its own
+                        self.assertIn(p["lastPad"], (None, "0px"), "the last section ends with its last lines")
                         if path == "meetings/":
-                            self.assertEqual(p["lastPad"], "16px")
+                            self.assertEqual(p["lastPad"], "0px")
                     finally:
                         ctx.close()
 

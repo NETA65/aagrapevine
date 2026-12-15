@@ -301,7 +301,8 @@ class EventsPage(unittest.TestCase):
                 self.assertEqual(groups["committee neta"], 1, "one card for every committee meeting")
                 card = page[page.index('<li data-group="committee neta"'):]
                 card = card[:card.index("</article>")]
-                self.assertIn('data-kind="committee"', card)
+                # (round 50, the owner: "Online" holds every event one can join online — the committee meeting too)
+                self.assertIn('data-kind="committee online"', card)
                 self.assertGreaterEqual(len(re.findall(r'<span id="ev-committee-[0-9-]+"></span>', card)), 12)
                 self.assertNotRegex(page, r'<li id="ev-committee-')
                 # the kind chips count the cards (no "All" count)

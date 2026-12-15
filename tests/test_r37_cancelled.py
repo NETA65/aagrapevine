@@ -776,6 +776,8 @@ class TheNoticePage(unittest.TestCase):
             words = text_of(main)
             with self.subTest(lang=lang):
                 title = re.search(r"<title>(.*?)</title>", p).group(1)
+                # (round 50: the whole tab title with "— NETA 65" is over 65 characters — committee.js eventsTitleTail —, but
+                # it names none of ours, so since round 50's acceptance it keeps "— NETA 65": whose event it is)
                 self.assertEqual(html.unescape(title), "Cancelled: Test LV Workshop — Garland, November 28, 2099 · AA events — NETA 65"
                                  if not lang else "Cancelado: Taller LV — Garland, 28 de noviembre de 2099 · Eventos de AA — NETA 65")
                 desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', p).group(1))

@@ -171,7 +171,7 @@ slides:
     notes: |
       SAY: A few things so we can all relax and take part. First, anonymity. Some of us are new to service, and some of us are private about being in AA, so please take no photos, no screenshots and no recordings of the people here, online or in the room. We are not recording this workshop. If you want to keep a slide, don't worry: the slides will be shared afterward, and there are no names or faces in them.
       SAY: Online, please show your first name and last initial, your group, your district and your service position (rename yourself, or type them in the chat), so we know who's here. Cameras are optional. Stay muted unless you're speaking, and use the raised hand or the chat for questions. Spanish speakers, you're welcome to ask in Spanish; someone will help.
-      SAY: One more thing. This workshop is put together by our Area committee. It is not an official AA Grapevine, Inc. presentation, and it doesn't speak for AA as a whole. We'll share experience and point you to the official sources for everything else.
+      SAY: One more thing. This workshop is put together by our Area's Grapevine and La Viña committee. It is not an official AA Grapevine, Inc. presentation, and it doesn't speak for AA as a whole. We'll share experience and point you to the official sources for everything else.
       DO: Online, show how to put a first name on screen: on Zoom, Participants, then More, then Rename; on Google Meet a signed-in member can't rename themselves in the call, so they type it in the chat. In a room, ask people to silence phones and not to photograph the room or the people in it.
       TIP: If someone takes a screenshot, a gentle general reminder to the whole room is enough. Never single anyone out.
     version_notes:
@@ -526,7 +526,7 @@ slides:
         text: "Report at business meetings; the group conscience decides."
       - heading: "2 · Your district"
         text: "If your district invites GV/LV reports, give a short one."
-      - heading: "3 · The Area committee"
+      - heading: "3 · Our Grapevine & La Viña committee"
         text: "Monthly on Google Meet. Every AA member is welcome."
       - heading: "4 · The magazine offices"
         text: "Register, ask questions, order, and send stories."
@@ -601,7 +601,7 @@ slides:
       - ["The 1st", "Grapevine story deadline", "Name the next theme"]
       - ["1st Wednesday", "Our Grapevine Meeting (Google Meet)", "Invite your group"]
       - ["Mid-month", "Book of the Month", "Mention this month's book"]
-      - ["3rd Wednesday", "Area committee meeting (Google Meet), with a guest speaker from January 2027", "Come and ask questions"]
+      - ["3rd Wednesday", "Our committee's meeting (Google Meet), with a guest speaker from January 2027", "Come and ask questions"]
       - ["{fill:district_day}", "District meeting", "Ask your DCM if there's a GV/LV report"]
       - ["Usually the 4th Thursday", "La Viña's monthly workshop", "Invite Spanish speakers"]
     widths: [3.75, 4.45, 3.63]
@@ -611,7 +611,7 @@ slides:
     version_minutes: { short: 2.5 }
     notes: |
       SAY: Here's the rhythm of a month. Around the first, there's a new issue to hold up. Grapevine comes every month; La Viña every two months. On the first, our committee's website also puts out the monthly digest and refreshes the Monthly toolkit, so your news is ready for you. The first of the month is also Grapevine's story deadline: each month the editors close one theme, several months before that issue's cover date. On the first Wednesday, our committee holds the Grapevine Meeting, an online AA meeting in English: a story from Grapevine read aloud, then sharing on its topic.
-      SAY: Around the middle of the month, the Book of the Month changes: each store features one older title at a discount for a set time. Grapevine's changes every month; La Viña's sometimes runs for two months. On the third Wednesday, our Area committee meets on Google Meet, {live:meeting_time}, and from January 2027 each meeting opens with a guest speaker. Then there's your district meeting: ask your DCM whether the district takes a GV/LV report, and who gives it. And usually on the fourth Thursday, La Viña's office holds its monthly virtual workshop in Spanish on Zoom, the {lang:es}Taller Mensual y Virtual de La Viña{/lang}, {live:lv_workshop_time}: Zoom ID {live:lv_workshop_zoom_id}.
+      SAY: Around the middle of the month, the Book of the Month changes: each store features one older title at a discount for a set time. Grapevine's changes every month; La Viña's sometimes runs for two months. On the third Wednesday, our Area's Grapevine and La Viña committee meets on Google Meet, {live:meeting_time}, and from January 2027 each meeting opens with a guest speaker. Then there's your district meeting: ask your DCM whether the district takes a GV/LV report, and who gives it. And usually on the fourth Thursday, La Viña's office holds its monthly virtual workshop in Spanish on Zoom, the {lang:es}Taller Mensual y Virtual de La Viña{/lang}, {live:lv_workshop_time}: Zoom ID {live:lv_workshop_zoom_id}.
       SAY: Don't forget your own group's business meeting: that's where you report, and where any proposal of yours goes to the group conscience.
       TIP: La Viña's workshop is usually on the fourth Thursday; La Viña's own calendar has kept the fourth Thursday even in months with five Thursdays. In November and December La Viña has held it on the Thursday before Thanksgiving and before Christmas. It starts at 3:00 p.m. Eastern, La Viña's own time; La Viña publishes no end time, so we list it as one hour. Check the date at aalavina.org/calendario-de-eventos each month before you announce it.
       UPDATE: if you're presenting to a single district, replace the district-day fill-in with its real meeting day: {ui:customize} → {ui:your_details}.
@@ -1195,7 +1195,7 @@ slides:
         items:
           - "Ask your DCM how GV/LV news reaches the district"
           - "Plan a workshop together"
-      - heading: "The Area committee"
+      - heading: "Our Grapevine & La Viña committee"
         items:
           - "3rd Wednesday, {live:meeting_time}"
           - "Google Meet: {live:meeting_link}"
@@ -1211,7 +1211,7 @@ slides:
     version_minutes: { short: 2 }
     notes: |
       SAY: Here's how to stay connected. In your district, ask your DCM how Grapevine and La Viña news reaches the district meeting. If your district takes a GV/LV report, the ready-made report on our Monthly toolkit does most of the work: choose the sections your district wants, add one thing your group did, and read it in two minutes. If your district would like a writing workshop or an information workshop, plan it with your DCM; our committee is glad to help.
-      SAY: Our Area committee meets on Google Meet every third Wednesday, {live:meeting_time}. Every AA member is welcome, no registration needed. It isn't a business meeting. We open with a moment of silence and the Serenity Prayer; from January 2027 a guest speaker talks and takes questions until 7:30 (on a night without a speaker, like November and December 2026, we share on a topic). Then come events and workshop requests, the stores' special offers and the magazines' topics; then GVRs and RLVs share what's working. We close at 8:00 with the Responsibility Statement, and after the close the parking lot: stay on for whatever is on your mind. The first Wednesday, same link, is our Grapevine Meeting: an online AA meeting in English around a Grapevine story.
+      SAY: Our Area's Grapevine and La Viña committee meets on Google Meet every third Wednesday, {live:meeting_time}. Every AA member is welcome, no registration needed. It isn't a business meeting. We open with a moment of silence and the Serenity Prayer; from January 2027 a guest speaker talks and takes questions until 7:30 (on a night without a speaker, like November and December 2026, we share on a topic). Then come events and workshop requests, the stores' special offers and the magazines' topics; then GVRs and RLVs share what's working. We close at 8:00 with the Responsibility Statement, and after the close the parking lot: stay on for whatever is on your mind. The first Wednesday, same link, is our Grapevine Meeting: an online AA meeting in English around a Grapevine story.
       SAY: And we keep a Grapevine and La Viña table at Area assemblies and at CityWide Dallas on the second Saturday of each month. Volunteers are always welcome; it's a lovely, easy way to serve.
       TIP: The committee meeting is on Google Meet, which has no number to call for it; members without internet can still join the weekly open meetings by phone (our /accessibility/#phone page).
       SOURCE: the committee website ({live:site}/meetings/ and /events/); neta65.org/trusted-servants/grapevine-la-vina; Panel 75 committee reports.
@@ -1555,7 +1555,7 @@ slides:
       This presentation was prepared by the NETA 65 Grapevine & La Viña Committee for local service use. It is not AA Conference-approved literature and does not speak for AA as a whole or for AA Grapevine, Inc.
     minutes: 0.25
     notes: |
-      SAY: These are the sources for today's facts. Every quotation is credited, and everything else is in our own words. This workshop is a local service piece from our Area committee: it isn't Conference-approved literature, and it doesn't speak for AA as a whole or for AA Grapevine, Inc.
+      SAY: These are the sources for today's facts. Every quotation is credited, and everything else is in our own words. This workshop is a local service piece from our Area's Grapevine and La Viña committee: it isn't Conference-approved literature, and it doesn't speak for AA as a whole or for AA Grapevine, Inc.
       TIP: Page numbers refer to the 2024-2026 Service Manual. A new edition is coming; check the page numbers when it's out. No Grapevine or La Viña logos or artwork are used in this presentation, on purpose; the only covers are the newest issues' on 'Your one-minute announcement', with their credit, which show by themselves.
     version_notes:
       short: "CUT TO 60: show for a few seconds."

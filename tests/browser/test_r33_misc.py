@@ -67,7 +67,7 @@ class Layout(unittest.TestCase):
             try:
                 page = open_page(ctx, "about/")
                 # the grape app icon since round 37 (the NETA 65 wordmark is the header's only): a 44px square
-                img = page.locator(".site-footer img[src*='app-icon-192']")
+                img = page.locator(".site-footer img[src*='favicon-96']")   # (the 96 px file since round 50)
                 img.scroll_into_view_if_needed()
                 box = img.bounding_box()
                 self.assertAlmostEqual(box["width"] / box["height"], 1, delta=0.03, msg=f"{width}px: {box}")

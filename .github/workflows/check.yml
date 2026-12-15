@@ -73,9 +73,10 @@ jobs:
     # (not "Build the website": that is the name of Website update's own build step)
     name: Test build of the website
     runs-on: ubuntu-latest
-    # the browser checks' 85 minutes, then about 5 for checkout, the build and the set-up, and the offline checks of
-    # the build (about a minute with their packages) — 95 (60 until round 43: about 55 minutes in all now)
-    timeout-minutes: 95
+    # the browser checks' 110 minutes, then about 5 for checkout, the build and the set-up, and the offline checks of
+    # the build (1–2 minutes with their packages) — 120 (60 until round 43, 95 until round 50: about 85 minutes in all
+    # now)
+    timeout-minutes: 120
     steps:
       - name: Check out the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -143,7 +144,11 @@ jobs:
       # here 1.19 times as long: about 1,630 s (27 minutes), past 65 % of 40: 50 (about 46 % room), the job 60. On
       # December 3, 2026 the 446 checks of then took 2,442 s here (41 of the 50 minutes). Round 43's seven files bring
       # 526: 2,069 s on one quiet Windows PC with Chrome, the new ones about 415 s of it, so the 446 about 1,650 s — here
-      # 1.48 times as long: about 3,060 s (51 minutes). The step may take 85 (40 % room) and the job 95.
+      # 1.48 times as long: about 3,060 s (51 minutes). The step may take 85 (40 % room) and the job 95. Rounds 44–49
+      # brought about 70 more (596) and round 50 84 (680): the whole set took 3,170 s on one Windows PC with Chrome on
+      # December 15, 2026 (the offline tests running beside it for its first half hour) — at round 43's 1.48 about
+      # 4,700 s (78 minutes) here, 92 % of 85 — so the step may take 110 (about 29 % room) and the job 120. Read the
+      # step's time on the first Code check of round 50's push and write it here and in docs/OPERATIONS.md.
       - name: Set up Python (for the browser checks)
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -155,7 +160,7 @@ jobs:
         run: python -m pip install -r scripts/ops/requirements-browser.txt
 
       - name: Browser checks (focus ring, sticky bar, large text, offline update, script errors)
-        timeout-minutes: 85
+        timeout-minutes: 110
         env:
           GV_BROWSER_SITE: _site
           GV_BROWSER_CHANNEL: chrome
@@ -166,12 +171,16 @@ jobs:
       # The offline checks that read a build (tests/built_site.py): the Shop's specialty section and Home's Book of
       # the Month card (tests/test_shop.py BuiltSpecialtySection, BuiltHomeTeaser), the booth display's section,
       # dialog and settings on About (tests/test_booth_page.py Built), the December 12 workshop's Spanish deck
-      # (tests/test_presentations_spanish.py) and — since round 43 — what search engines read of the whole site
-      # (tests/test_r43_seo.py Built: no noindex, every page reached by plain links, the stubs' heads …). The Python tests job below builds no site, so until November 2026 they
+      # (tests/test_presentations_spanish.py), since round 43 what search engines read of the whole site
+      # (tests/test_r43_seo.py Built: no noindex, every page reached by plain links, the stubs' heads …) and — since
+      # round 50 — every round-50 check that reads a build (tests/test_r50_*.py: first visit light, the site frame,
+      # the 404 page, printouts, forced colours, the RSS feeds' event items, /llms.txt, the event pages' dates, facts
+      # and structured data, the search pages and Documents, the content pages). The Python tests job below builds no site, so until November 2026 they
       # ran only after a build on a computer. Here they read this build (its /<repository>/ prefix included) with
       # only the five packages they import (requirements.txt's versions — the Morning check's set); a build missing or
       # older than its sources is a failure (GV_BUILT_REQUIRED), while a skip for the day's data (no Book of the
-      # Month, the workshop over) stays a skip. About half a minute.
+      # Month, the workshop over) stays a skip. About 1–2 minutes since round 50 (its 22 classes: 112 tests in 74 s on
+      # a loaded PC; half a minute before it).
       - name: Install the Python packages the checks of the build read with
         run: |
           set -euo pipefail
@@ -187,6 +196,14 @@ jobs:
           python -m unittest -v tests.test_shop.BuiltSpecialtySection tests.test_shop.BuiltHomeTeaser
           tests.test_booth_page.Built tests.test_presentations_spanish.SpanishEvents.test_the_built_pages
           tests.test_r43_seo.Built
+          tests.test_r50_chrome.FirstVisitLight tests.test_r50_chrome.Chrome tests.test_r50_chrome.Styles
+          tests.test_r50_chrome.Arrival tests.test_r50_chrome.NotFound tests.test_r50_chrome.FutureParts
+          tests.test_r50_chrome.PaperAddress tests.test_r50_chrome.HeaderLine tests.test_r50_chrome.ForcedColours
+          tests.test_r50_chrome.LanguageWords tests.test_r50_chrome.DriveButtons tests.test_r50_chrome.WorkerBuilt
+          tests.test_r50_content.Feeds
+          tests.test_r50_content.LlmsTxt tests.test_r50_content.Pages tests.test_r50_content.Pass2Built
+          tests.test_r50_events.Built tests.test_r50_events.Pass2Built tests.test_r50_pages.Built
+          tests.test_r50_pages.Pass2Built tests.test_r50_print.Built tests.test_r50_search.Built
 
   tests:
     name: Python tests (offline)

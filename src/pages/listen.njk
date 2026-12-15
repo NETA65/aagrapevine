@@ -84,13 +84,17 @@ eleventyComputed:
   {%- set summary = e | tx("summary", lang) -%}
   {%- set se = e | mediaSE(lang) -%}
   {%- set mins = e.extra.duration_sec | mediaMinutes(lang) -%}
-  {%- set art = (e.extra.thumb or e.image) | mediaSafeUrl("") -%}
+  {#- (its 256px copy when the sync made one — cmListThumb: the row shows it at 64–80px) -#}
+  {%- set art = (e.extra.thumb or e.image) | mediaSafeUrl("") | cmListThumb -%}
   {%- set sh = e | mediaShowOf(shows) -%}
 {%- endif %}
 <li class="ep-row" x-data="{ open: false{% if srv %}, ep: epAt({{ i }}){% endif %} }" :class="rowCls(ep)"{% if srv %} x-show="keep(ep)" data-ep="{{ e.id }}"{% else %} :data-ep="ep.id"{% endif %}>
-  <button type="button" class="ep-art" @click="tog(ep)" {% if srv %}aria-label="{{ 'media.play' | t(lang) }}: {{ title }}" {% endif %}:aria-label="playLabel(ep)">
+  {#- (since round 50, finders-10) a server row's play button is written disabled — without JavaScript it plays
+      nothing, and a disabled button is out of the Tab order and says it is unavailable —, its cover still shown;
+      Alpine lifts it (:disabled) -#}
+  <button type="button" class="ep-art" @click="tog(ep)" {% if srv %}aria-label="{{ 'media.play' | t(lang) }}: {{ title }}" disabled :disabled="false" {% endif %}:aria-label="playLabel(ep)">
     {%- if srv %}{% if art %}<img src="{{ art }}" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">{% else %}<span class="ep-art-ph">{% micon "headphones", "size-7" %}</span>{% endif %}
-    {%- else %}<img :src="art(ep)" x-show="art(ep)" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" @error="$el.style.visibility = 'hidden'"><span class="ep-art-ph" x-show="!art(ep)">{% micon "headphones", "size-7" %}</span>{% endif %}
+    {%- else %}<img :src="artSm(ep)" x-show="artSm(ep)" alt="" width="80" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" @error="$el.style.visibility = 'hidden'"><span class="ep-art-ph" x-show="!artSm(ep)">{% micon "headphones", "size-7" %}</span>{% endif %}
     <span class="ep-art-overlay" aria-hidden="true">
       <span class="ep-eq" x-show="isOn(ep) && !isBusy(ep)" x-cloak><i></i><i></i><i></i></span>
       <span x-show="isBusy(ep)" x-cloak>{% micon "loader-circle", "size-6 animate-spin" %}</span>
@@ -113,7 +117,8 @@ eleventyComputed:
       <time x-show="ep.d" :datetime="ep.d" x-text="date(ep.d)"></time>
       <span class="inline-flex items-center gap-1" x-show="ep.du">{% micon "clock-3", "size-3.5" %}<span x-text="mins(ep.du)"></span></span>
       <span class="badge-new" x-show="ep.n">{{ "common.new" | t(lang) }}</span>
-      <span class="badge-muted uppercase" x-show="foreign(ep)" x-text="ep.l" :title="langTitle(ep.l)"></span>
+      {#- (since round 50, a11y-7) the code is for the eyes; a screen reader hears the words ("Originally in Spanish") -#}
+      <span class="badge-muted" x-show="foreign(ep)" :title="langTitle(ep.l)"><span class="uppercase" aria-hidden="true" x-text="ep.l"></span><span class="sr-only" x-text="langTitle(ep.l)"></span></span>
       {%- endif %}
       {#- the audio file's size — only while Data saver is on (areas/pwa.css .pwa-saver-only; pwa.js GV.fileSize) -#}
       <span class="pwa-saver-only" x-show="ep.b" x-cloak><span class="sr-only">{{ "pwa.audio_size" | t(lang) }} </span><span x-text="ep.b ? GV.fileSize(ep.b) : ''"></span></span>
@@ -124,7 +129,7 @@ eleventyComputed:
     <h3 class="mt-1 font-display text-[1.05rem] font-semibold leading-snug text-ink sm:text-lg"{% if not srv %} x-text="ep.t"{% endif %}>{% if srv %}{{ title }}{% endif %}</h3>
     <p class="measure mt-1 line-clamp-2 text-sm leading-relaxed text-muted" :class="open && 'line-clamp-none!'"{% if not srv %} x-text="ep.s"{% endif %}>{% if srv %}{{ summary }}{% endif %}</p>
     <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-      <button type="button" class="-my-1.5 hidden min-h-11 items-center gap-1 text-xs font-semibold text-gv hover:underline sm:inline-flex" x-show="long(ep)" x-cloak @click="open = !open" :aria-expanded="open"><span x-text="open ? T.show_less : T.show_more"></span>{% micon "chevron-down", "size-3.5" %}</button>
+      <button type="button" class="-my-1.5 hidden min-h-11 items-center gap-1 text-xs font-semibold text-gv hover:underline sm:inline-flex" x-show="long(ep)" x-cloak @click="open = !open" :aria-expanded="open"><span x-text="open ? T.show_less : T.show_more"></span><span class="sr-only" x-text="': ' + (ep.t || '')"></span>{% micon "chevron-down", "size-3.5" %}</button>
       {%- if srv %}{% if e | machineFor(lang) %}<span class="auto-note" title="{{ 'common.auto_translated_help' | t(lang) }}">{% micon "languages", "size-3" %} {{ "common.auto_translated" | t(lang) }}</span>{% endif %}
       {%- else %}<span class="auto-note" x-show="ep.m" title="{{ 'common.auto_translated_help' | t(lang) }}">{% micon "languages", "size-3" %} {{ "common.auto_translated" | t(lang) }}</span>{% endif %}
       {#- Share ONE episode: the link opens this page on it (/listen/?ep=…, media.js openLinked); Web Share, or
@@ -133,7 +138,7 @@ eleventyComputed:
               {% if srv %}data-share="{{ shareBase }}?ep={{ e.id }}" data-share-title="{{ title }}" aria-label="{{ 'common.share' | t(lang) }}: {{ title }}"{% else %}:data-share="shareUrl(ep)" :data-share-title="ep.t" :aria-label="shareLabel(ep)"{% endif %}>{% micon "share-2", "size-3.5" %}{{ "common.share" | t(lang) }}</button>
     </div>
   </div>
-  <div class="hidden shrink-0 self-center sm:block">
+  <div class="hidden shrink-0 self-center sm:block" data-js-only>
     <button type="button" class="ep-pill" @click="tog(ep)" tabindex="-1" aria-hidden="true">
       <span x-show="isOn(ep)" x-cloak>{% micon "pause", "size-4" %}</span><span x-show="!isOn(ep)">{% micon "play", "size-4 translate-x-px" %}</span>
       <span x-text="pillText(ep)">{% if srv %}{{ mins or ("media.play" | t(lang)) }}{% endif %}</span>
@@ -234,6 +239,15 @@ eleventyComputed:
 
 {% if eps.length %}
 <script type="application/json" id="media-initial">{{ ssr | mediaInitialJson("episodes", lang, shows) | safe }}</script>
+{#- (since round 50) the small copy of each podcast cover the sync made ("<name>.sm.webp", 256px, ~9 KB — cmListThumb), as
+    [480px file, small copy] pairs: media.js artSm shows it wherever a cover is 100px or smaller — the list's rows
+    (64–80px), the "Now playing" 88px, "Continue listening", the mini-player —, as this page's own rows, the latest
+    episode's 88px picture and the show cards do (cmListThumb below). The 480px file (~28 KB) stays for the 304px
+    picture of the latest episode (768–1439px) and the phone's lock screen (the player's Media Session artwork). -#}
+{%- set artSeen = [] -%}{%- set artPairs = [] -%}
+{%- for e in eps %}{% set a = e.extra.thumb or e.image %}{% if a and not (a in artSeen) %}{% set _n = artSeen.push(a) %}{% set sm = a | cmListThumb %}{% if sm != a %}{% set _n = artPairs.push([a, sm]) %}{% endif %}{% endif %}{% endfor -%}
+{%- for sh in shows %}{% set a = sh.image %}{% if a and not (a in artSeen) %}{% set _n = artSeen.push(a) %}{% set sm = a | cmListThumb %}{% if sm != a %}{% set _n = artPairs.push([a, sm]) %}{% endif %}{% endif %}{% endfor %}
+<script type="application/json" id="media-art-sm">{{ artPairs | dump | safe }}</script>
 <script type="application/json" id="media-i18n">{{ ["media.play", "media.play_latest", "media.pause", "media.resume", "media.played", "media.playing", "media.showing", "media.se_short", "media.ep_short", "media.left", "media.time_of", "media.speed", "common.show_more", "common.show_less", "common.loading", "common.share", "lang.en", "lang.es", "media.from_link", "media.link_fail"] | mediaI18n(lang) | safe }}</script>
 
 <div x-data="podcastPage" data-index="{{ '/episodes-index.json' | lurl(lang) }}" data-total="{{ eps.length }}" data-mixed="{{ 'true' if mixedLangs else 'false' }}" data-share-base="{{ shareBase }}">
@@ -282,8 +296,9 @@ eleventyComputed:
             in the first row of the episode list), a slimmer player and the keyboard hint alone. -#}
         <div class="flex min-w-0 flex-col gap-3 p-4 min-[400px]:p-5 sm:p-7 min-[90rem]:p-5">
           <div class="flex items-start gap-4">
-            {% if fArt %}<img src="{{ fArt }}" alt="" width="88" height="88" loading="lazy" class="size-[5.5rem] shrink-0 rounded-xl object-cover shadow-md ring-1 ring-black/5 md:hidden min-[90rem]:block" x-show="!alt" decoding="async" referrerpolicy="no-referrer">{% endif %}
-            <img :src="alt ? art(alt) : ''" alt="" width="88" height="88" class="size-[5.5rem] shrink-0 rounded-xl object-cover shadow-md ring-1 ring-black/5" x-show="alt && art(alt)" x-cloak referrerpolicy="no-referrer">
+            {#- (the 88px picture: the cover's 256px copy, as the rows below — the 304px one above keeps the 480px file) -#}
+            {% if fArt %}<img src="{{ fArt | cmListThumb }}" alt="" width="88" height="88" loading="lazy" class="size-[5.5rem] shrink-0 rounded-xl object-cover shadow-md ring-1 ring-black/5 md:hidden min-[90rem]:block" x-show="!alt" decoding="async" referrerpolicy="no-referrer">{% endif %}
+            <img :src="(alt && artSm(alt)) || null" alt="" width="88" height="88" class="size-[5.5rem] shrink-0 rounded-xl object-cover shadow-md ring-1 ring-black/5" x-show="alt && artSm(alt)" x-cloak referrerpolicy="no-referrer">
             <div class="min-w-0">
               <p class="flex flex-wrap items-center gap-2" x-show="!alt">
                 <span class="eyebrow text-gv">{{ "media.latest_episode" | t(lang) }}</span>
@@ -316,7 +331,8 @@ eleventyComputed:
           <div x-data="{ more: false }" x-show="!alt">
             <p class="line-clamp-3 leading-relaxed text-muted min-[90rem]:line-clamp-2" :class="more && 'line-clamp-none!'">{{ fSum }}</p>
             <div class="mt-1 flex flex-wrap items-center gap-x-4">
-              {% if fSum.length > 180 %}<button type="button" class="-my-1.5 inline-flex min-h-11 items-center text-xs font-semibold text-gv hover:underline min-[90rem]:hidden" data-js-only @click="more = !more" :aria-expanded="more" x-text="more ? T.show_less : T.show_more">{{ "common.show_more" | t(lang) }}</button>{% endif %}
+              {#- (its name says which episode — round 50, a11y-14: a screen reader's list of buttons had 25 "Show more") -#}
+              {% if fSum.length > 180 %}<button type="button" class="-my-1.5 inline-flex min-h-11 items-center text-xs font-semibold text-gv hover:underline min-[90rem]:hidden" data-js-only @click="more = !more" :aria-expanded="more"><span x-text="more ? T.show_less : T.show_more">{{ "common.show_more" | t(lang) }}</span><span class="sr-only">: {{ fTitle }}</span></button>{% endif %}
               {{ ui.autoNote(f, lang) }}
             </div>
           </div>
@@ -327,7 +343,9 @@ eleventyComputed:
                data-label="{{ 'media.player_label' | t(lang) }}: " data-latest="{{ 'media.player_label' | t(lang) }}: {{ fTitle }}"
                :aria-label="alt ? $el.dataset.label + alt.t : $el.dataset.latest"
                x-init="$store.audio.watchFeatured($el, ep)" @keydown="$store.audio.onKey($event, ep)">
-            <div class="flex items-center gap-3 text-xs font-medium tabular-nums text-muted">
+            {#- (since round 50, finders-10) the bar, the speed, skip and play buttons need JavaScript (data-js-only):
+                without it the <noscript> player below plays the episode -#}
+            <div class="flex items-center gap-3 text-xs font-medium tabular-nums text-muted" data-js-only>
               <span class="w-12 text-right" x-text="clock($store.audio.timeFor(ep))">0:00</span>
               <input type="range" class="media-range flex-1" min="0" step="1" value="0"
                      :max="Math.max(1, Math.round($store.audio.durFor(ep)))" :value="Math.round($store.audio.timeFor(ep))"
@@ -337,8 +355,8 @@ eleventyComputed:
               <span class="w-12" x-text="clock($store.audio.durFor(ep))">{{ f.extra.duration_sec | duration }}</span>
             </div>
             <div class="mt-3 flex items-center justify-between gap-2">
-              <button type="button" class="media-rate max-sm:min-w-12 max-sm:px-2 max-[359px]:hidden" @click="$store.audio.cycleRate()" aria-label="{{ 'media.speed' | t(lang) }}" :aria-label="T.speed + ': ' + $store.audio.rate + '×'" title="{{ 'media.speed' | t(lang) }}"><span x-text="$store.audio.rate + '×'">1×</span></button>
-              <div class="flex items-center gap-1 sm:gap-3">
+              <button type="button" class="media-rate max-sm:min-w-12 max-sm:px-2 max-[359px]:hidden" data-js-only @click="$store.audio.cycleRate()" aria-label="{{ 'media.speed' | t(lang) }}" :aria-label="T.speed + ': ' + $store.audio.rate + '×'" title="{{ 'media.speed' | t(lang) }}"><span x-text="$store.audio.rate + '×'">1×</span></button>
+              <div class="flex items-center gap-1 sm:gap-3" data-js-only>
                 <button type="button" class="media-pbtn media-skip" @click="$store.audio.skipFor(ep, -15)" aria-label="{{ 'media.back_15' | t(lang) }}" title="{{ 'media.back_15' | t(lang) }}">{% icon "rotate-ccw", "size-6" %}<span>15</span></button>
                 <button type="button" class="media-play max-sm:size-14 min-[90rem]:size-14" @click="$store.audio.toggleEp(ep)"
                         aria-label="{{ 'media.play' | t(lang) }}: {{ fTitle }}" :aria-label="playLabel(ep)">
@@ -361,7 +379,7 @@ eleventyComputed:
             <noscript><audio class="mt-3 w-full" controls preload="none" src="{{ f.extra.audio_url | mediaSafeUrl('') }}"></audio></noscript>
           </div>
           {#- (from 1440px without "your place is saved" — the hero's lead already says so) -#}
-          <p class="hidden text-xs text-faint lg:block">{% icon "keyboard", "mr-1 inline size-3.5 align-[-2px]" %}{{ "media.keys_hint" | t(lang) }}<span class="min-[90rem]:hidden"> · {{ "media.remembers" | t(lang) }}</span></p>
+          <p class="hidden text-xs text-faint lg:block" data-js-only>{% icon "keyboard", "mr-1 inline size-3.5 align-[-2px]" %}{{ "media.keys_hint" | t(lang) }}<span class="min-[90rem]:hidden"> · {{ "media.remembers" | t(lang) }}</span></p>
         </div>
       </div>
     </div>
@@ -387,7 +405,7 @@ eleventyComputed:
       <article class="card show-card {{ 'is-weekly' if s.weekly else 'is-podcast' }}{{ ' is-lv' if isLvShow }} flex flex-col overflow-hidden{{ ' lg:col-span-2' if wide }}" aria-labelledby="show-{{ s.key }}-title"
                x-data="{ ep: latestOf('{{ s.key }}') }">
         <div class="show-card-head flex items-start gap-4 p-5 sm:gap-5 sm:p-6">
-          {% if s.thumb or s.image %}<img src="{{ s.thumb or s.image }}" alt="{{ s.name }}" aria-hidden="true" width="112" height="112" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="show-card-art" onerror="this.style.visibility='hidden'">
+          {% if s.thumb or s.image %}<img src="{{ (s.thumb or s.image) | cmListThumb }}" alt="{{ s.name }}" aria-hidden="true" width="112" height="112" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="show-card-art" onerror="this.style.visibility='hidden'">
           {% else %}<span class="show-card-art ep-art-ph">{% micon "headphones", "size-10" %}</span>{% endif %}
           <div class="min-w-0 flex-1">
             {#- what the show is — a weekly open meeting's recordings, or a podcast — and, with shows in both languages, its language -#}
@@ -451,7 +469,7 @@ eleventyComputed:
 
     {#- Continue listening (from this device's history) -#}
     <div class="card mb-5 flex items-center gap-4 border-lv/40 bg-lv-soft/50 p-3 sm:p-4" x-show="resumeEp && !$store.audio.cur" x-cloak>
-      <img :src="resumeEp && art(resumeEp)" alt="" width="56" height="56" class="size-14 shrink-0 rounded-xl object-cover" x-show="resumeEp && art(resumeEp)" referrerpolicy="no-referrer" @load="$el.style.visibility = ''" @error="$el.style.visibility = 'hidden'">
+      <img :src="resumeEp && artSm(resumeEp)" alt="" width="56" height="56" class="size-14 shrink-0 rounded-xl object-cover" x-show="resumeEp && artSm(resumeEp)" referrerpolicy="no-referrer" @load="$el.style.visibility = ''" @error="$el.style.visibility = 'hidden'">
       <div class="min-w-0 flex-1">
         <p class="eyebrow text-lv">{{ "media.continue_listening" | t(lang) }}</p>
         <p class="truncate font-display font-semibold" x-text="resumeEp && resumeEp.t"></p>
@@ -462,8 +480,9 @@ eleventyComputed:
 
     {#- Toolbar: search, sort, show / season / language chips. Chip counts use text-faint
         (≥ 5.3:1 in both themes) and the chip's own colour when pressed — not opacity,
-        which took them below WCAG AA contrast. -#}
-    <div class="card mb-4 flex flex-col gap-3 p-3 sm:p-4">
+        which took them below WCAG AA contrast. JavaScript only (data-js-only, since round 50: without it they did
+        nothing) — the <noscript> line below says so, as on Watch. -#}
+    <div class="card mb-4 flex flex-col gap-3 p-3 sm:p-4" data-js-only>
       <div class="flex flex-col gap-3 sm:flex-row">
         <label class="relative block flex-1">
           <span class="sr-only">{{ "media.search_episodes" | t(lang) }}</span>
@@ -515,6 +534,7 @@ eleventyComputed:
       {% endif %}
     </div>
 
+    <noscript><p class="mb-4 rounded-xl bg-surface-2 px-4 py-3 text-sm text-muted">{{ "media.noscript_listen" | t(lang, { n: ssr.length }) }}{% if site.links.podcasts_page %} <a class="link" href="{{ site.links.podcasts_page }}" target="_blank" rel="noopener">{{ "media.full_archive" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>{% endif %}</p></noscript>
     <div class="mb-3 flex min-h-6 flex-wrap items-center justify-between gap-2 text-sm text-muted">
       <p aria-live="polite" aria-atomic="true"><span x-text="statusText">{{ "media.showing" | t(lang, { n: ssr.length, total: eps.length }) }}</span><span x-show="loading" x-cloak x-text="(statusText ? ' · ' : '') + T.loading"> · {{ "common.loading" | t(lang) }}</span></p>
       <button type="button" class="-my-1.5 inline-flex min-h-11 items-center gap-1 font-semibold text-gv hover:underline" x-show="filtering" x-cloak @click="clear()">{% icon "x", "size-4" %}{{ "media.clear_filters" | t(lang) }}</button>
@@ -540,7 +560,7 @@ eleventyComputed:
 
     <div class="mt-6 flex flex-col items-center gap-3" x-ref="more">
       {% if eps.length > ssr.length %}
-      <button type="button" class="btn-secondary" x-show="hasMore" @click="more()" :aria-busy="loading.toString()">
+      <button type="button" class="btn-secondary" x-show="hasMore" data-js-only @click="more()" :aria-busy="loading.toString()">
         <span x-show="loading" x-cloak>{% icon "loader-circle", "size-4 animate-spin" %}</span>
         <span x-show="!loading">{% icon "arrow-down", "size-4" %}</span>
         {{ "media.load_more" | t(lang) }}
@@ -575,7 +595,7 @@ eleventyComputed:
              @input="$store.audio.scrub(ep, $event.target.value)" @change="$store.audio.seekTo(ep, $event.target.value)"
              aria-label="{{ 'media.seek' | t(lang) }}" :aria-valuetext="valueText(ep)">
       <div class="flex items-center gap-2 px-2.5 pt-1 pb-2.5 sm:gap-3 sm:px-3.5">
-        <img :src="art(ep)" alt="" width="48" height="48" class="size-11 shrink-0 rounded-lg object-cover sm:size-12" x-show="art(ep)" referrerpolicy="no-referrer" @load="$el.style.visibility = ''" @error="$el.style.visibility = 'hidden'">
+        <img :src="artSm(ep) || null" alt="" width="48" height="48" class="size-11 shrink-0 rounded-lg object-cover sm:size-12" x-show="artSm(ep)" referrerpolicy="no-referrer" @load="$el.style.visibility = ''" @error="$el.style.visibility = 'hidden'">
         <div class="min-w-0 flex-1">
           <p class="media-mini-title truncate text-sm font-semibold text-ink" x-text="ep.t" :title="ep.t"></p>
           <p class="truncate text-xs tabular-nums text-muted">

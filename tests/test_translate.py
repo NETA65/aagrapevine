@@ -758,6 +758,31 @@ class RealGlossary(unittest.TestCase):
             self.assertEqual(seen.setdefault(folded, v), v, f"two different fixes for {k!r}")
         self.assertEqual(len(T.Overrides(data).exact), len({T._norm_key(k) for k in data}), "an unusable entry")
 
+    def test_the_titles_the_machine_garbled_have_spanish_of_their_own(self):
+        """(round 50, audit content-4) The machine's Spanish of these left English words in or read as nonsense
+        ("A través de los ojos de alguien else", "Dios disparó - hacer mi doble", "Mantenerse conectado abajo",
+        "¡ON THE UP Y UP!", "Creciendo Sober", "Flexione su hueso gracioso", "De las raíces de la hierba"): each
+        has a hand-written Spanish line — whatever its words, none of the English the machine left (a better wording
+        never fails this)."""
+        ov = T.Overrides(self.load("overrides.yml"))
+        caption_end = ("Flex your funny bone If a great caption springs to mind when you look at our following cartoon "
+                       "pictures. www.aagrapevine.org/submit-caption")
+        for en in ("Through Someone Else’s Eyes", "Through Someone Else's Eyes", "God Shot—Make Mine a Double",
+                   "Meeting Makers Make it", "Staying Connected Down Under", "ON THE UP AND UP!", "Growing up Sober",
+                   "From the Grass Roots",
+                   "Beat the price increase. Free shipping in December.", "Beat the Price + Free Shipping on all products!",
+                   "While heading home from a meeting on a snowy Christmas Eve, a mom is gifted an unexpected burst of "
+                   "gratitude", caption_end):
+            with self.subTest(en=en):
+                es = ov.get(en, "es")
+                self.assertTrue(es and es.strip())
+                words = re.sub(r"\S+\.org\S*", "", es)              # (an address stays as written)
+                self.assertNotRegex(words, r"(?i)\b(?:else|the|up|and|my|sober|beat|flex|your|bone|caption|shot)\b")
+                self.assertNotIn("hierba", es)                     # ("De las raíces de la hierba": roots of the grass)
+        # (the caption's last sentence is what the sync cuts each month's post into: translate.units)
+        caption = "At Wit's End of December 2026 “Hello? … I was wrong!” —A. B., Somewhere. " + caption_end
+        self.assertEqual([u for ok, u in T.units(caption) if ok][-1], caption_end)
+
 
 class GlossaryRules(unittest.TestCase):
     """How glossary terms and overrides are applied (a small glossary written here)."""

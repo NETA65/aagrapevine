@@ -50,7 +50,7 @@
 /* filter-chip counts (solid colors: AA contrast in both chip states and themes) */
 .cm-wn-count {
   display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 0.35rem; border-radius: 9999px;
-  font-size: 0.7rem; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--c-surface-2); color: var(--c-ink);
+  font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--c-surface-2); color: var(--c-ink);
 }
 [aria-pressed="true"] > .cm-wn-count { background: var(--c-surface); color: var(--c-gv); }
 .cm-rel:empty { display: none; }
@@ -207,7 +207,7 @@
 .cm-pre {
   margin: 0; padding: 0.25rem 1rem 1rem; max-height: 24rem; overflow: auto;
   white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
-  font-size: 0.74rem; line-height: 1.55; color: var(--c-muted);
+  font-size: 0.75rem; line-height: 1.55; color: var(--c-muted);
 }
 .cm-preview > summary { list-style: none; }
 .cm-preview > summary::-webkit-details-marker { display: none; }
@@ -417,6 +417,14 @@
   .cm-page-digest .cm-dg-body a::after { content: none; }
   .cm-page-digest .cm-dg-body .cm-thumb > img { display: block; }
   .cm-page-digest .cm-dg-intro { break-inside: avoid; }
+  /* (since round 50, content-15) an edition that also added covers of older issues to the archive says so under its
+     sentence (.cm-dg-arc): that line may go to the next page — the intro is no longer one box then, each paragraph
+     stays whole and the sentence keeps its line in Chrome —, so the masthead and the sentence keep the first sheet as
+     before (November "Both languages" at 150 % + relaxed on Letter: the sentence went to sheet 2 whole, sheet 1 held
+     only the masthead) */
+  .cm-page-digest .cm-dg-intro:has(> .cm-dg-arc) { break-inside: auto; }
+  .cm-page-digest .cm-dg-intro:has(> .cm-dg-arc) > p { break-inside: avoid; }
+  .cm-page-digest .cm-dg-intro:has(> .cm-dg-arc) > p:not(.cm-dg-arc) { break-after: avoid; }
   .cm-page-digest .cm-dg-intro > p:first-child { font-size: 0.9375rem; }
   /* a section: its title, the rows (smaller type, less air), the lines under a list in the text's colour */
   /* (:is(…, .cm-dg-pk): a title's copy in community.js digestPaper's box, below, looks the same) */

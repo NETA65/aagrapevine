@@ -9,17 +9,28 @@
       e-mail. The other site pages of group "site" (Accessibility, Saved pages & app, Search, Update
       status) sit on the right of the bottom bar with "Last updated", the disclaimer on its left, and the
       copyright / reprint-permission notice runs under both, across the whole bar.
-      Phones: the groups sit two per row and every link is a 44px touch target; sm: four across;
+      Phones: the groups sit two per row and every link is a 44px touch target — on any touch screen (since round 50:
+      a tablet, a phone held sideways), a mouse's are compact from 640px (sm:pointer-fine:min-h-0); sm: four across;
       lg+: the about blurb joins the row (the wrapper becomes display:contents so the groups are
-      items of the outer grid). Print: only the copyright / reprint-permission notice (main.css, .site-footer). -#}
-  <div class="site-footer-main container-page grid gap-8 py-10 md:py-12 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))] lg:gap-6 xl:gap-12">
+      items of the outer grid). Print: only the copyright / reprint-permission notice, once, at the top of the first
+      sheet under the site's name (main.css, .site-footer — since round 50: under the page it could go alone onto a last
+      sheet).
+      First of all, "Back to top" (since round 50): a plain link to the page's start (#main: focus goes there too, and the
+      header's room is kept by html's scroll-padding-top) — the long pages are 19–27 phone screens, Android has no
+      tap-the-status-bar, and the site has no floating buttons (main.css "Sticky rules"). Not on paper. -#}
+  <p class="site-footer-top container-page pt-6 print:hidden md:pt-8"><a class="tap-link inline-flex items-center gap-1.5 font-medium hover:text-gv" href="#main">{% icon "arrow-up", "size-4 shrink-0" %} {{ "footer.back_to_top" | t(L) }}</a></p>
+  <div class="site-footer-main container-page grid gap-8 pt-6 pb-10 md:pt-8 md:pb-12 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))] lg:gap-6 xl:gap-12">
     <div>
-      {#- the site's grape app icon (its own rounded navy tile, app-icon-192.png — already in the service worker's
-          shell): the NETA 65 logo is the header's wordmark only (the owner's rule, round 37; the white tile with
-          logo-wide.png was here before). It never shrinks (shrink-0, like the header's logo): in the narrow first lg
-          column (1024–1095px) a picture got squashed; the name wraps instead. alt="": the name beside it says it #}
+      {#- the site's grape icon (its own rounded navy tile — favicon-96.png since round 50, 9.6 KB: the 192 px app icon,
+          23 KB, was shown at 44px on every page; both are in the service worker's shell. A trade-off kept on purpose:
+          the favicons' drawing of the cluster is a little simpler than the app icon's — no stem — and on a 3x phone
+          the 96 px file is drawn at 132 device px, a touch soft; a srcset with the 192 px file at 3x would load the
+          23 KB again on most phones and show the other drawing there): the NETA 65 logo is the header's
+          wordmark only (the owner's rule, round 37; the white tile with logo-wide.png was here before). It never shrinks
+          (shrink-0, like the header's logo): in the narrow first lg column (1024–1095px) a picture got squashed; the name
+          wraps instead. alt="": the name beside it says it #}
       <a href="{{ '/' | lurl(L) }}" class="inline-flex items-center gap-3 no-underline">
-        <img src="/assets/img/app-icon-192.png" alt="" width="192" height="192" class="size-11 shrink-0" loading="lazy">
+        <img src="/assets/img/favicon-96.png" alt="" width="96" height="96" class="size-11 shrink-0" loading="lazy">
         <span class="font-display text-lg font-semibold text-ink">Grapevine / <span class="whitespace-nowrap">La&nbsp;Viña</span></span>
       </a>
       <p class="mt-4 max-w-sm leading-relaxed">{{ "footer.about" | t(L) }}</p>
@@ -37,30 +48,30 @@
     <div class="site-footer-groups grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 lg:contents">
       <div>
         <h2 class="eyebrow mb-2 font-sans sm:mb-3">{{ "footer.explore" | t(L) }}</h2>
-        <ul class="grid gap-y-0 sm:gap-y-2">
+        <ul class="grid gap-y-0 sm:pointer-fine:gap-y-2">
           {%- for item in nav.primary %}{% if not item.children %}
-          <li class="flex"><a class="inline-flex min-h-11 min-w-11 items-center hover:text-gv sm:min-h-0 sm:min-w-0" href="{{ item.url | lurl(L) }}"{% if pageKey == item.page %} aria-current="page"{% endif %}>{{ item.key | t(L) }}</a></li>
+          <li class="flex"><a class="inline-flex min-h-11 min-w-11 items-center hover:text-gv sm:pointer-fine:min-h-0 sm:pointer-fine:min-w-0" href="{{ item.url | lurl(L) }}"{% if pageKey == item.page %} aria-current="page"{% endif %}>{{ item.key | t(L) }}</a></li>
           {%- endif %}{% endfor %}
         </ul>
       </div>
       {%- for item in nav.primary %}{% if item.children %}
       <div>
         <h2 class="eyebrow mb-2 font-sans sm:mb-3">{{ item.key | t(L) }}</h2>
-        <ul class="grid gap-y-0 sm:gap-y-2">
+        <ul class="grid gap-y-0 sm:pointer-fine:gap-y-2">
           {%- for c in item.children %}
-          <li class="flex"><a class="inline-flex min-h-11 items-center hover:text-gv sm:min-h-0" href="{{ c.url | lurl(L) }}"{% if pageKey == c.page %} aria-current="{{ 'page' if page.url == (c.url | lurl(L)).split('#')[0] else 'true' }}"{% endif %}>{{ (c.menuKey or c.key) | t(L) }}</a></li>
+          <li class="flex"><a class="inline-flex min-h-11 items-center hover:text-gv sm:pointer-fine:min-h-0" href="{{ c.url | lurl(L) }}"{% if pageKey == c.page %} aria-current="{{ 'page' if page.url == (c.url | lurl(L)).split('#')[0] else 'true' }}"{% endif %}>{{ (c.menuKey or c.key) | t(L) }}</a></li>
           {%- endfor %}
         </ul>
       </div>
       {%- endif %}{% endfor %}
       <div>
         <h2 class="eyebrow mb-2 font-sans sm:mb-3">{{ "footer.stay_updated" | t(L) }}</h2>
-        <ul class="grid gap-y-0 sm:gap-y-2">
+        <ul class="grid gap-y-0 sm:pointer-fine:gap-y-2">
           {#- First the page that gathers every way to keep up (nav.js group "hub": /stay-updated/ — the e-mail digest,
               the calendar files, RSS, Instagram, the app, WhatsApp), in the column's own words. Its icon steps aside
               where the column is narrowest for its words (site-footer-hub: areas/access.css, the footer at larger text). -#}
           {%- for f in nav.footer %}{% if f.group == "hub" %}
-          <li class="flex"><a class="site-footer-hub inline-flex min-h-11 items-center gap-2 font-semibold text-ink hover:text-gv sm:min-h-0" href="{{ f.url | lurl(L) }}"{% if pageKey == f.page %} aria-current="page"{% endif %}>{% icon f.icon, "size-4 shrink-0" %} <span class="min-w-0">{{ "nav.stay_updated_all" | t(L) }}</span></a></li>
+          <li class="flex"><a class="site-footer-hub inline-flex min-h-11 items-center gap-2 font-semibold text-ink hover:text-gv sm:pointer-fine:min-h-0" href="{{ f.url | lurl(L) }}"{% if pageKey == f.page %} aria-current="page"{% endif %}>{% icon f.icon, "size-4 shrink-0" %} <span class="min-w-0">{{ "nav.stay_updated_all" | t(L) }}</span></a></li>
           {%- endif %}{% endfor %}
           {#- The official sites next (La Viña first on the Spanish pages). They leave this site, among
               links that stay on it, so they carry a small arrow as well as the screen-reader note (not
@@ -69,13 +80,13 @@
               step aside (site-footer-official, a size container: areas/access.css, the footer at larger text). -#}
           {%- set officialSites = [site.links.lv_home, site.links.gv_home] if L == "es" else [site.links.gv_home, site.links.lv_home] %}
           {%- for u in officialSites %}{% if u %}
-          <li class="site-footer-official flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:min-h-0" href="{{ u }}" target="_blank" rel="noopener">{% icon "grapes", "size-4 shrink-0" %} <span class="min-w-0">{{ u | hostname | replace(".", "<wbr>.") | safe }}</span>{% icon "arrow-up-right", "size-3.5 shrink-0 -ml-1 text-faint max-[359px]:hidden" %}<span class="sr-only"> ({{ 'common.external' | t(L) }})</span></a></li>
+          <li class="site-footer-official flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:pointer-fine:min-h-0" href="{{ u }}" target="_blank" rel="noopener">{% icon "grapes", "size-4 shrink-0" %} <span class="min-w-0">{{ u | hostname | replace(".", "<wbr>.") | safe }}</span>{% icon "arrow-up-right", "size-3.5 shrink-0 -ml-1 text-faint max-[359px]:hidden" %}<span class="sr-only"> ({{ 'common.external' | t(L) }})</span></a></li>
           {%- endif %}{% endfor %}
           {%- for f in nav.footer %}{% if f.group == "stay" %}
-          <li class="flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:min-h-0" href="{{ f.url | lurl(L) }}"{% if pageKey == f.page %} aria-current="page"{% endif %}>{% icon f.icon, "size-4" %} {{ f.key | t(L) }}</a></li>
+          <li class="flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:pointer-fine:min-h-0" href="{{ f.url | lurl(L) }}"{% if pageKey == f.page %} aria-current="page"{% endif %}>{% icon f.icon, "size-4" %} {{ f.key | t(L) }}</a></li>
           {%- endif %}{% endfor %}
-          <li class="flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:min-h-0" href="{{ '/feed.xml' | lurl(L) }}">{% icon "rss", "size-4" %} {{ "feeds.rss" | t(L) }}</a></li>
-          <li class="flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:min-h-0" href="{{ '/events.ics' | lurl(L) }}">{% icon "calendar-plus", "size-4" %} {{ "feeds.ics" | t(L) }}</a></li>
+          <li class="flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:pointer-fine:min-h-0" href="{{ '/feed.xml' | lurl(L) }}">{% icon "rss", "size-4" %} {{ "feeds.rss" | t(L) }}</a></li>
+          <li class="flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:pointer-fine:min-h-0" href="{{ '/events.ics' | lurl(L) }}">{% icon "calendar-plus", "size-4" %} {{ "feeds.ics" | t(L) }}</a></li>
         </ul>
       </div>
     </div>
@@ -101,7 +112,7 @@
       <div class="md:col-start-2 md:row-start-1 md:text-right">
         <ul class="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap sm:gap-y-2 md:-mt-1 md:block md:text-balance">
           {%- for f in nav.footer %}{% if f.group == "site" and f.page != "about" %}
-          <li class="flex md:ml-5 md:inline-flex md:py-1 md:align-top"><a class="inline-flex min-h-11 items-center gap-1.5 font-medium hover:text-gv sm:min-h-0" href="{{ f.url | lurl(L) }}"{% if pageKey == f.page %} aria-current="page"{% endif %}>
+          <li class="flex md:ml-5 md:inline-flex md:py-1 md:align-top"><a class="inline-flex min-h-11 items-center gap-1.5 font-medium hover:text-gv sm:pointer-fine:min-h-0" href="{{ f.url | lurl(L) }}"{% if pageKey == f.page %} aria-current="page"{% endif %}>
             {%- if f.page == "status" %}<span class="relative flex size-2 shrink-0" aria-hidden="true"><span class="absolute inline-flex size-full animate-ping rounded-full bg-vine opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-vine"></span></span>
             {%- else %}{% icon f.icon, "size-3.5 shrink-0" %}{% endif %} {{ f.key | t(L) }}</a></li>
           {%- endif %}{% endfor %}

@@ -23,6 +23,12 @@ pageScripts: ["/assets/js/read.js"]
 {%- set gvIssues = db.articles | readIssues("gv") -%}
 {%- set lvIssues = db.articles | readIssues("lv") -%}
 {%- set archive = db.articles | readArchive -%}
+{#- (since round 50) For an earlier issue whose page at the magazine gave no cover (Grapevine's July–September 2026 had
+    only a coloured bar), the cover the committee keeps in its Drive covers album (the /photos/ covers: a picture whose
+    extra.cover is { pub, key } — scripts/sync's cover pickup), as Google's small picture of it (…=w120: the row shows it
+    36px wide): eleventy/filters/committee.js driveCovers, the filter cmDriveCovers — the rule read-archive.11ty.js
+    uses for the older issues "Load older issues" adds. "<pub>:<key>" → its address. -#}
+{%- set driveCoverOf = db.drive | cmDriveCovers -%}
 {%- set since = db.articles | readArchiveSince -%}
 {%- set stories = db.articles | readItems | where("kind", "article") -%}
 {%- set gvCur = (gvIssues[0] | readIssueView(lang)) if gvIssues.length else null -%}
@@ -42,7 +48,7 @@ pageScripts: ["/assets/js/read.js"]
 {% macro articleRow(a, lang, compact=false, showSection=false, showNew=true, cls="", iss=null) %}
 <li class="read-article{{ ' ' + cls if cls }}">
   <a href="{{ a.url }}" target="_blank" rel="noopener" class="group flex h-full min-w-0 flex-1 flex-col gap-1 rounded-xl px-3 py-3 no-underline transition hover:bg-surface-2">
-    {% if showSection and a.section %}<span class="text-[0.68rem] font-semibold uppercase tracking-[0.12em] {{ 'text-lv' if a.pub == 'lv' else 'text-gv' }}" lang="{{ a.sectionLang }}">{{ a.section }}</span>{% endif %}
+    {% if showSection and a.section %}<span class="text-xs font-semibold uppercase tracking-[0.1em] {{ 'text-lv' if a.pub == 'lv' else 'text-gv' }}" lang="{{ a.sectionLang }}">{{ a.section }}</span>{% endif %}
     <span class="flex items-start justify-between gap-2">
       <span class="font-display {{ 'text-[0.98rem]' if compact else 'text-[1.05rem]' }} font-semibold leading-snug text-ink transition {{ 'group-hover:text-lv' if a.pub == 'lv' else 'group-hover:text-gv' }}" lang="{{ a.titleLang }}">{{ a.title }}</span>
       {% ricon "arrow-up-right", "mt-1 size-4 shrink-0 text-faint transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" %}
@@ -89,7 +95,9 @@ pageScripts: ["/assets/js/read.js"]
     <header class="read-cover {{ 'read-cover--lv' if isLv else 'read-cover--gv' }} {{ 'has-cover' if v.cover else 'has-drawn-cover' }} relative isolate overflow-hidden p-6 text-white @lg:p-8">
       {% if v.cover %}<img class="read-cover-blur" src="{{ v.cover }}" alt="" aria-hidden="true" loading="lazy">{% endif %}
       <p class="flex items-center gap-2 text-sm font-semibold tracking-wide text-white/90">{% icon "grapes", "size-5" %} {{ "La Viña" if isLv else "AA Grapevine" }}
-        <span class="rounded-full bg-white/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider ring-1 ring-white/20" title="{{ ('lang.es' if isLv else 'lang.en') | t(lang) }}">{{ "ES" if isLv else "EN" }}</span></p>
+        {#- (the code for the eyes, the words for a screen reader: round 50, a11y-7 — "In Spanish", not the
+            articles' "Originally in …": the magazine is no translation) -#}
+        <span class="rounded-full bg-white/15 px-2 py-0.5 text-xs font-bold uppercase tracking-wider ring-1 ring-white/20" title="{{ ('read.subs.f_spanish' if isLv else 'read.subs.f_english') | t(lang) }}"><span aria-hidden="true">{{ "ES" if isLv else "EN" }}</span><span class="sr-only normal-case tracking-normal">{{ ('read.subs.f_spanish' if isLv else 'read.subs.f_english') | t(lang) }}</span></span></p>
 
       <div class="mt-6 flex items-start gap-5 @lg:gap-6 @4xl:flex-col @4xl:items-stretch @4xl:gap-0">
         {% if v.cover %}
@@ -118,10 +126,10 @@ pageScripts: ["/assets/js/read.js"]
 
       {% if v.count %}
       <dl class="mt-6 flex flex-wrap gap-x-7 gap-y-3">
-        <div><dt class="text-[0.7rem] font-semibold uppercase tracking-wider text-white/80">{{ "read.stat_stories" | t(lang) }}</dt><dd class="font-display text-3xl font-semibold">{{ v.count }}</dd></div>
-        {% if v.featuredCount and v.featuredCount < v.count %}<div><dt class="text-[0.7rem] font-semibold uppercase tracking-wider text-white/80">{{ "read.stat_featured" | t(lang) }}</dt><dd class="font-display text-3xl font-semibold">{{ v.featuredCount }}</dd></div>{% endif %}
-        {% if v.newCount and not v.isNewIssue %}<div><dt class="text-[0.7rem] font-semibold uppercase tracking-wider text-white/80">{{ "read.stat_new" | t(lang) }}</dt><dd class="font-display text-3xl font-semibold">{{ v.newCount }}</dd></div>{% endif %}
-        {% if v.freeCount %}<div><dt class="text-[0.7rem] font-semibold uppercase tracking-wider text-white/80">{{ "read.stat_free" | t(lang) }}</dt><dd class="font-display text-3xl font-semibold">{{ v.freeCount }}</dd></div>{% endif %}
+        <div><dt class="text-xs font-semibold uppercase tracking-wider text-white/80">{{ "read.stat_stories" | t(lang) }}</dt><dd class="font-display text-3xl font-semibold">{{ v.count }}</dd></div>
+        {% if v.featuredCount and v.featuredCount < v.count %}<div><dt class="text-xs font-semibold uppercase tracking-wider text-white/80">{{ "read.stat_featured" | t(lang) }}</dt><dd class="font-display text-3xl font-semibold">{{ v.featuredCount }}</dd></div>{% endif %}
+        {% if v.newCount and not v.isNewIssue %}<div><dt class="text-xs font-semibold uppercase tracking-wider text-white/80">{{ "read.stat_new" | t(lang) }}</dt><dd class="font-display text-3xl font-semibold">{{ v.newCount }}</dd></div>{% endif %}
+        {% if v.freeCount %}<div><dt class="text-xs font-semibold uppercase tracking-wider text-white/80">{{ "read.stat_free" | t(lang) }}</dt><dd class="font-display text-3xl font-semibold">{{ v.freeCount }}</dd></div>{% endif %}
       </dl>
       {% endif %}
       {#- (the web address moves onto a line of its own whole, and only when even that line is too narrow — a phone
@@ -201,10 +209,14 @@ pageScripts: ["/assets/js/read.js"]
 
 {#- Small cover thumbnail for an archive row (read.css .read-mini-cover: 36 px wide): the sync's 256 px list copy of
     the cover when there is one (cmListThumb: "<name>.sm.webp" next to the 480 px file, else that file, unchanged).
-    (The older issues' rows that "Load older issues" adds take their cover from /read-archive.json: the 480 px file.) Its
+    (The older issues' rows that "Load older issues" adds take their cover from /read-archive.json: the 480 px file, or
+    the committee's Drive copy at 120 px — the same cmDriveCovers —, which hides itself as below if it fails.) Its
     words are for image searches: the row's name is beside it, so it is aria-hidden. -#}
-{% macro miniCover(v, lang) %}
+{% macro miniCover(v, lang, driveSrc="") %}
 {% if v.cover %}<img src="{{ v.cover | cmListThumb }}" width="48" height="69" alt="{{ 'read.cover_alt' | t(lang, { pub: 'La Viña' if v.pub == 'lv' else 'Grapevine', issue: v.label | readInSentence(lang, v.pub) }) }}" aria-hidden="true" loading="lazy" decoding="async" class="read-mini-cover" onerror="this.alt=''">
+{#- (since round 50) no cover from the magazine's page: the committee's Drive copy (driveCoverOf, above) — Google's
+    picture, so no referrer is sent, as on /photos/ -#}
+{% elif driveSrc %}<img src="{{ driveSrc }}" width="48" height="69" alt="{{ 'read.cover_alt' | t(lang, { pub: 'La Viña' if v.pub == 'lv' else 'Grapevine', issue: v.label | readInSentence(lang, v.pub) }) }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="read-mini-cover" onerror="this.alt='';this.style.visibility='hidden'">
 {% else %}<span class="read-past-bar {{ 'bg-lv' if v.pub == 'lv' else 'bg-gv' }}" aria-hidden="true"></span>{% endif %}
 {% endmacro %}
 
@@ -285,7 +297,8 @@ pageScripts: ["/assets/js/read.js"]
   <section class="container-page page-start" aria-labelledby="current-title">
     {% call ui.sectionHead("read.current_title" | t(lang), "read.current_sub" | t(lang), "", "", "sparkles", { eyebrow: "read.current_eyebrow" | t(lang), tone: "text-gv", id: "current-title", lang: lang }) %}
       {% if gvCur and lvCur %}
-      <div class="flex flex-wrap gap-2" role="group" aria-label="{{ 'read.filter_label' | t(lang) }}">
+      {#- (JavaScript only — data-js-only, since round 50: without it the chips did nothing; both magazines show) -#}
+      <div class="flex flex-wrap gap-2" role="group" aria-label="{{ 'read.filter_label' | t(lang) }}" data-js-only>
         <button type="button" class="chip" aria-pressed="true" :aria-pressed="(pub === 'all').toString()" @click="setPub('all')">{{ "common.all" | t(lang) }}</button>
         {% for p in order %}
         <button type="button" class="chip {{ 'read-chip-lv' if p == 'lv' }}" aria-pressed="false" :aria-pressed="(pub === '{{ p }}').toString()" @click="setPub('{{ p }}')">{% icon "grapes", "size-4" %} {{ "La Viña" if p == "lv" else "Grapevine" }}</button>
@@ -341,7 +354,7 @@ pageScripts: ["/assets/js/read.js"]
       {% for is in archive | limit(SSR_ARCHIVE) %}{% set v = is | readIssueView(lang) %}
       <details class="read-past card @container group/past" data-pub="{{ v.pub }}" x-show="show('{{ v.pub }}')">
         <summary class="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 sm:px-5">
-          {{ miniCover(v, lang) }}
+          {{ miniCover(v, lang, "" if v.cover else (driveCoverOf[v.pub + ":" + v.key] or "")) }}
           <span class="min-w-0 flex-1">
             <span class="flex flex-wrap items-center gap-x-2 gap-y-1">{% if v.pub == "lv" %}<span class="badge-lv">La Viña</span>{% else %}<span class="badge-gv">Grapevine</span>{% endif %}<span class="font-display text-lg font-semibold text-ink">{{ v.label or ("read.undated" | t(lang)) }}</span></span>
             <span class="meta-row mt-0.5 text-sm text-muted">{% if v.topic %}<span lang="{{ v.topicLang }}" class="whitespace-normal!">{{ v.topic }}</span>{% endif %}<span>{{ ("read.n_stories_one" if v.count == 1 else "read.n_stories") | t(lang, {n: v.count}) }}</span></span>
@@ -385,7 +398,7 @@ pageScripts: ["/assets/js/read.js"]
       <template x-for="is in older" :key="is.id">
         <details class="read-past card @container group/past" x-show="show(is.pub)">
           <summary class="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 sm:px-5">
-            <template x-if="is.c"><img :src="assetUrl(is.c)" width="48" height="69" :alt="(is.pub === 'lv' ? 'La Viña' : 'Grapevine') + ' — ' + is.label" aria-hidden="true" loading="lazy" decoding="async" class="read-mini-cover" @error="$el.alt = ''"></template>
+            <template x-if="is.c"><img :src="assetUrl(is.c)" width="48" height="69" :alt="(is.pub === 'lv' ? 'La Viña' : 'Grapevine') + ' — ' + is.label" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="read-mini-cover" @error="$el.alt = ''; if (/^https:/.test(is.c)) $el.style.visibility = 'hidden'"></template>
             <template x-if="!is.c"><span class="read-past-bar" :class="is.pub === 'lv' ? 'bg-lv' : 'bg-gv'" aria-hidden="true"></span></template>
             <span class="min-w-0 flex-1">
               <span class="flex flex-wrap items-center gap-x-2 gap-y-1"><span :class="is.pub === 'lv' ? 'badge-lv' : 'badge-gv'" x-text="is.pub === 'lv' ? 'La Viña' : 'Grapevine'"></span><span class="font-display text-lg font-semibold text-ink" x-text="is.label"></span></span>

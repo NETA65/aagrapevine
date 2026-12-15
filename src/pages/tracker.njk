@@ -52,17 +52,21 @@ pageStyles: ["/assets/css/expenses.css"]
   {% call ui.heroAside("expenses.aside.title" | t(lang), lang, { id: "xp-aside-title", icon: "hard-drive" }) %}
     <p class="hero-aside-text" data-nojs-only>{{ "expenses.aside.nojs" | t(lang) }}</p>
     <p class="hero-aside-text" x-show="broken" x-cloak>{{ "expenses.aside.nojs" | t(lang) }}</p>
-    <div x-show="ready" x-cloak>
+    {#- (since round 50) drawn from the first paint with JavaScript (data-js-only — "—" until the app has read this
+        device), not only once the app is ready (x-show="ready" x-cloak): the card grew from its heading alone to its
+        full height as the app started, and moved the page (a layout shift of 0.18 at 1280–1440px). Hidden only if
+        the app can't start (broken). -#}
+    <div data-js-only x-show="!broken">
       <dl class="xp-aside-facts">
-        <div><dt class="hero-aside-note">{{ "expenses.aside.entries" | t(lang) }}</dt><dd class="hero-aside-title" x-text="count(E().length)"></dd></div>
-        <div><dt class="hero-aside-note">{{ "expenses.aside.last_backup" | t(lang) }}</dt><dd class="hero-aside-title" x-text="lastBackupText()"></dd></div>
-        <div class="col-span-2"><dt class="hero-aside-note">{{ "expenses.aside.protected" | t(lang) }}</dt><dd class="hero-aside-title" x-text="persisted ? t(sevenDays ? 'aside.yes_seven' : 'aside.yes') : t('aside.no')"></dd></div>
+        <div><dt class="hero-aside-note">{{ "expenses.aside.entries" | t(lang) }}</dt><dd class="hero-aside-title" x-text="ready ? count(E().length) : '—'">—</dd></div>
+        <div><dt class="hero-aside-note">{{ "expenses.aside.last_backup" | t(lang) }}</dt><dd class="hero-aside-title" x-text="ready ? lastBackupText() : '—'">—</dd></div>
+        <div class="col-span-2"><dt class="hero-aside-note">{{ "expenses.aside.protected" | t(lang) }}</dt><dd class="hero-aside-title" x-text="!ready ? '—' : persisted ? t(sevenDays ? 'aside.yes_seven' : 'aside.yes') : t('aside.no')">—</dd></div>
       </dl>
       {#- Safari's 7-day rule (a Safari tab, any browser on an iPhone or iPad — not a Home Screen app: expenses.js
           sevenKind, as on /monthly/ and in the story recorder), whether or not the browser agreed to keep the data -#}
       <p class="hero-aside-text" x-show="sevenDays" x-cloak><span x-show="sevenDays === 'safari'" x-cloak>{{ "expenses.aside.seven_safari" | t(lang) }}</span><span x-show="sevenDays === 'browser'" x-cloak>{{ "expenses.aside.seven_browser" | t(lang) }}</span><span x-show="sevenDays === 'mac'" x-cloak>{{ "expenses.aside.seven_mac" | t(lang) }}</span></p>
       <div class="hero-aside-foot">
-        <button type="button" class="hero-aside-cta" @click="exportBackup()">{% icon "hard-drive-download", "size-4" %} {{ "expenses.aside.backup_now" | t(lang) }}</button>
+        <button type="button" class="hero-aside-cta" @click="ready && exportBackup()">{% icon "hard-drive-download", "size-4" %} {{ "expenses.aside.backup_now" | t(lang) }}</button>
       </div>
     </div>
   {% endcall %}
@@ -78,7 +82,10 @@ pageStyles: ["/assets/css/expenses.css"]
 
 {#- ============ The app: a card under the committee sub-nav ============ -#}
 <section id="app" class="container-page pt-10 sm:pt-12" aria-labelledby="xp-app-title">
-  <div class="card xp-app">
+  {#- (since round 50) is-wait: until the app is ready (its whole content is the x-if below) the card keeps about the
+      height it will have (areas/expenses.css), so the section under it does not jump down as the app starts (a layout
+      shift of 0.35 on a phone, 0.18 at 1440px — "Privacy" was drawn in the first screen, then pushed out of it) -#}
+  <div class="card xp-app is-wait" :class="{ 'is-wait': !ready && !broken }">
     <h2 id="xp-app-title" class="sr-only">{{ "expenses.app_title" | t(lang) }}</h2>
 
     {#- without JavaScript / when the app can't start -#}
@@ -1301,11 +1308,14 @@ pageStyles: ["/assets/css/expenses.css"]
           <div class="xp-set">
             <h3 class="card-h"><span>{% icon "user-round", "size-5" %}</span>{{ "expenses.set.profile" | t(lang) }}</h3>
             <p class="xp-set-intro">{{ "expenses.prof.intro" | t(lang) }}</p>
+            {#- (since round 50, WCAG 1.3.5) the e-mail field says what it is (autocomplete="email": the browser can fill in
+                the person's own address, which stays on this device and is printed on their own requests). The name stays
+                "off" on purpose: first name and last initial only (anonymity), never the browser's full saved name. -#}
             <div class="xp-form-grid mt-4">
               {%- for p in ["name", "position", "district", "email"] %}
               <div class="xp-f">
                 <label class="xp-label" for="xp-p-{{ p }}">{{ ("expenses.prof." + p) | t(lang) }}</label>
-                <input id="xp-p-{{ p }}" class="input" type="{{ 'email' if p == 'email' else 'text' }}" autocomplete="off" maxlength="80" :value="prof('{{ p }}')" @change="setProf('{{ p }}', $event.target.value)" aria-describedby="xp-p-{{ p }}-hint">
+                <input id="xp-p-{{ p }}" class="input" type="{{ 'email' if p == 'email' else 'text' }}" autocomplete="{{ 'email' if p == 'email' else 'off' }}" maxlength="80" :value="prof('{{ p }}')" @change="setProf('{{ p }}', $event.target.value)" aria-describedby="xp-p-{{ p }}-hint">
                 <p id="xp-p-{{ p }}-hint" class="xp-hint">{{ ("expenses.prof." + p + "_hint") | t(lang) }}</p>
               </div>
               {%- endfor %}

@@ -15,6 +15,9 @@
 //   * libFacets(docs, lang)    → facet values + counts (source, document type, format, language, year, panel, new)
 //   * libCollections(docs,lang)→ quick "collections" (GVR kit, RLV kit, catalogs …)
 //   * libStats(docs)           → hero counters
+//   * libCommitteeGroups(docs, lang) / libNoscriptGroups(docs, lang, shown) → the list without JavaScript: every
+//                                 committee file by type, then (round 50) the magazines' other documents past the first
+//                                 `shown` cards, by type (no old price sheet)
 //   * libIndexJson(db, lang, site, presentations) → compact JSON for /library-index.json (client search)
 //   * libIndexStamp(db, lang, site, presentations) → { h, at } of that JSON: its content version and its data's time —
 //                                 the page says which list is its own (library.js shows an older one only when it
@@ -24,11 +27,14 @@
 //                                 Published Writers page lists the Texas writers' names/cities;
 //                                 since round 37 every event's own page, the series' pages, the
 //                                 month toolkits, the presentations, the current issues, the
-//                                 flyers, the shop's offers and the long pages' sections too —
+//                                 flyers, the shop's offers and the long pages' sections too;
+//                                 since round 50 each bulletin post's sections (postSections) —
 //                                 searchIndex below)
 //   * searchSpotlightTile(view, db) → the "Published Writers" browse tile on /search/: the
 //                                 count of the view it links to (normally the /published/
 //                                 default: Area 65 writers, first list_days window), + ?query
+//   * libThumbSet(url)         → (round 50) a Drive thumbnail's srcset, =w240 / =w400 / =w600 ("" for another picture):
+//                                 the Documents page's cards (thumbSrcset)
 //   * libNum(n, lang)          → 3,100 (same locales as the rest of the site: en-US / es-US)
 //   * jsonScript               → JSON safe to embed inside <script type="application/json">
 //
@@ -41,6 +47,8 @@
 //              so an untranslated title gets the right lang="" for screen readers);
 //   date     = upload month ("2026-02-01", day unknown) or the exact day; may be null;
 //   extra.orphan = no page links to the file any more (kept, but de-emphasized here);
+//   extra.old_prices = (round 50, pdf_curate.py rule e) a price sheet from before the newest price change: `op`, the
+//              "Old prices" badge, listed after the current documents (libraryTier), never in the no-JS list;
 //   extra.versions = the language editions of ONE document (scripts/sync/pdf_curate.py merges an
 //              English and a Spanish/French edition into one entry): each page shows the edition in
 //              its own language (else the entry's), with links to every edition (`vs`), and the
@@ -75,6 +83,8 @@ import historyData from "../../src/_data/history.js"; // the history's milestone
 import siteLanguages from "../../src/_data/languages.js"; // the site's languages (the event pages' plan pairs them)
 import { SEARCH_SECTIONS } from "../search-sections.js"; // the long pages' sections the search finds on their own (round 37)
 import { gscType, gscWords, gscRank, isGscType } from "../conference.js"; // the General Service Conference's types (round 46)
+import markdownIt from "markdown-it"; // a bulletin post's text, read as the Bulletin reads it (its sections: postSections)
+import { MD_OPTIONS, mdHeadingPlan, mdInlineWords, mdSections } from "../md-headings.js"; // …with the page's own heading rules
 
 const EMPTY = () => !!process.env.LIB_EMPTY;
 // Only real web links (or site-relative paths) ever reach an href/src.
@@ -453,6 +463,10 @@ function normalizeDoc(item, lang, helpers, more = null) {
     dl = SAFE_URL.test(ex.download_url || "") && !(native && /export=download/.test(ex.download_url)) ? ex.download_url : "";
   }
   const pn = isDrive ? Number(ex.panel) || 0 : 0;
+  // (round 50) a price sheet from before AA Grapevine's newest price change (extra.old_prices: that change's day,
+  // "2027-01-01" — scripts/sync/pdf_curate.py rule e): the "Old prices" badge, and after the current documents in every
+  // order of the page but A–Z (libraryDocs; library.js); left out of the list without JavaScript (libraryNoscriptGroups)
+  const op = !isDrive && /^\d{4}-\d{2}-\d{2}$/.test(String(ex.old_prices || "")) ? ex.old_prices : "";
 
   const doc = {
     id: item.id,
@@ -482,7 +496,10 @@ function normalizeDoc(item, lang, helpers, more = null) {
     r: ref ? { url: ref.url, title: squish(safeDecode(ref.title || "")) || hostOf(ref.url).replace(/^www\./, "") } : null,
     hx: !isDrive && host && !OFFICIAL_HOST.test(host) ? host.replace(/^www\./, "") : "", // opens on another site (aa.org)
     or: !isDrive && ex.orphan === true, // no page links to it any more
-    n: !!item.is_new,
+    // first found this month — never an old price sheet (since the review of round 50's second pass: a sheet first
+    // crawled this month said "New" and "Old prices" together, and counted under "Only new"), as never a file no page
+    // links (`or`: isNew, the cards, the site search's `n`)
+    n: !!item.is_new && !op,
     fname: fileTitle,
     ks: Array.isArray(ex.kits) ? ex.kits.filter((k) => KITS.has(k)) : [],
     // a committee file: its panel (the Panel facet, and a line on its card once the files span two panels or more)
@@ -499,6 +516,7 @@ function normalizeDoc(item, lang, helpers, more = null) {
     // Undated crawled PDFs sort last ("first found today" says nothing about their age).
     ts: date ? date.getTime() : isDrive ? fs : 0,
     fs,
+    op, // an old price sheet (above)
   };
   doc.co = collectionsFor(doc);
   return doc;
@@ -555,6 +573,10 @@ function docMore(drive, lang, extras) {
   return { pins, decks };
 }
 
+/** A document's place in the list's default order (and the page's "Oldest first": library.js tier, the same rule): the
+ *  current documents (0), the files no page links any more (1), the old price sheets (2; one that is both: 3). */
+export function libraryTier(d) { return (d && d.op ? 2 : 0) + (d && d.or ? 1 : 0); }
+
 export function libraryDocs(db, lang, helpers, extras = null) {
   if (EMPTY() || !db) return [];
   const pdfs = (db.pdfs && db.pdfs.items) || [];
@@ -600,8 +622,9 @@ export function libraryDocs(db, lang, helpers, extras = null) {
     if (it.extra && it.extra.form_closed === true) continue;
     add(it);
   }
-  // Newest first; files no page links to any more go last.
-  out.sort((a, b) => (a.or - b.or) || b.ts - a.ts || b.fs - a.fs || a.t.localeCompare(b.t, lang));
+  // Newest first; files no page links to any more go last — and after them (since round 50) the old price sheets
+  // (`op`: replaced, while a file no page links may still be its document's only copy): libraryTier.
+  out.sort((a, b) => libraryTier(a) - libraryTier(b) || b.ts - a.ts || b.fs - a.fs || a.t.localeCompare(b.t, lang));
   // (round 46) the quick collection "gsc": the newest General Service Conference that has files — the highest number; a
   // Conference folder without one only while no numbered Conference has files
   const conf = out.map((d) => d.c).filter(isGscType).sort((a, b) => gscRank(a) - gscRank(b))[0];
@@ -668,6 +691,21 @@ export function libraryCommitteeGroups(docs, lang, helpers) {
   }
   return [...groups].map(([key, items]) => ({ key, label: items[0].cn || catLabel(helpers, key, lang), docs: items }))
     .sort((a, b) => rank(a.key) - rank(b.key) || a.label.localeCompare(b.label, lang));
+}
+
+// (round 50) …and after them, the magazines' other documents: every one the page's first `shown` cards are not, by type
+// (the Type filter's order: catRank), newest first in each — before, 96 of 159 documents were on the page without
+// JavaScript only as the list's search data, 73 of them linked from no page at all. Never an old price sheet (`op`):
+// the page lists it after the current ones, with its badge, and here there is no badge to say so.
+export function libraryNoscriptGroups(docs, lang, helpers, shown = 0) {
+  const groups = new Map();
+  (docs || []).forEach((d, i) => {
+    if (i < shown || d.s === "neta" || d.op) return;
+    if (!groups.has(d.c)) groups.set(d.c, []);
+    groups.get(d.c).push(d);
+  });
+  return [...groups].map(([key, items]) => ({ key, label: items[0].cn || catLabel(helpers, key, lang), docs: items }))
+    .sort((a, b) => catRank(a.key) - catRank(b.key) || a.label.localeCompare(b.label, lang));
 }
 
 export function libraryCollections(docs, lang, helpers) {
@@ -737,6 +775,7 @@ export function libraryIndex(db, lang, helpers, extras = null) {
     if (d.ad) o.ad = 1; // `d` is the day it was added (no date of its own)
     if (d.pin) o.pin = d.pin; // a pinned flyer's place
     if (d.wd) o.wd = d.wd; // a deck's web presentation (/orientation/?present=<wd>)
+    if (d.op) o.op = d.op; // (round 50) an old price sheet: the day the prices it gives were replaced ("Old prices")
     if (d.ls && d.ls.length > 1) o.ls = d.ls; // languages of all its editions (language facet)
     if (d.vs && d.vs.length > 1) o.vs = d.vs.map((v) => [v.l, v.u]); // edition links, this page's language first
     // Extra search words: the file name, when it adds words the titles don't have; other editions' titles; a General
@@ -779,11 +818,44 @@ function snippet(s, n = 170) {
   return s.slice(0, n).replace(/\s+\S*$/, "").replace(/[,;:.\-–—\s]+$/, "") + "…";
 }
 
+/* (since round 50) A bulletin post's text as the Bulletin shows it — its words, and its sections, each with the id the
+   page gives its heading — so the search finds a post by any word of it, and a section ("What groups can do") on its
+   own, opening at its heading (/bulletin/#<post>--what-groups-can-do). Before, only a post's title and first ~170
+   characters were searched: "seventh tradition", "183 challenge", "treasurer" and "group subscription" missed the
+   5,000-character "Ways to Support" post that says them all.
+   The rules are the page's own — since the review of round 50 the very same code (eleventy/md-headings.js: the `md`
+   filter's heading ids and levels, `mdToc`'s choice of the "In this post" sections; a copy of them here could drift):
+   a heading's id is "<post>--<its words, slugged>" ("-2" for the same words again), the words of the post's ORIGINAL
+   heading at the same place when the original has as many headings (a translated post's ids are the original's); the
+   sections are its top headings — or, under a single top heading, the ones right below it — when there are two or more.
+   A section's text runs to the next section's heading. (The [search] check, eleventy/seo-check.js, finds any id the
+   page would not have.) */
+const postMd = markdownIt(MD_OPTIONS);
+// (the level the Bulletin gives a post's own top headings: bulletin.njk's md({ h: 3 }) — under the post's h2 title)
+const POST_H = 3;
+/** → { text: the post's words in one line, sections: [{ id, title, text }] } of its markdown `body`; `anchor` the post's
+ *  card id, `original` its text in its own language (the ids' words). */
+export function postSections(body, anchor, original) {
+  const tokens = postMd.parse(String(body || ""), {});
+  const text = squish(tokens.map((t) => (t.type === "inline" ? mdInlineWords(t) : "")).join(" "));
+  if (!anchor) return { text, sections: [] };
+  const top = mdSections(mdHeadingPlan(tokens, { h: POST_H, ids: anchor, idsFrom: original || "" }));
+  const sections = top.map((h, k) => {
+    const end = k + 1 < top.length ? top[k + 1].at : tokens.length;
+    const words = tokens.slice(h.at + 3, end).map((t) => (t.type === "inline" ? mdInlineWords(t) : "")).join(" ");
+    return { id: h.id, title: h.text, text: squish(words) };
+  });
+  return { text, sections };
+}
+
 // Anchors on the committee pages (#album-…, bulletin post / event cards) are made by
 // eleventy/filters/committee.js. Reuse its helpers so search results land on the
 // exact card; if that file ever changes or goes away, fall back to the same rules.
 let committee = {};
 try { committee = await import("./committee.js"); } catch { /* optional */ }
+// an event's magazine calendar ("lv-calendar" / "gv-calendar", "" for none): committee.js calendarOf, else its category
+const calOf = (it) => (typeof committee.calendarOf === "function" ? committee.calendarOf(it)
+  : ["lv-calendar", "gv-calendar"].includes(it?.category) ? it.category : "");
 // Since round 37 an event's result opens its own page, a monthly series' its series' page: the pages the build writes
 // (eleventy/event-pages.js eventPagePlan — the one answer the event pages' templates paginate over, so a result never
 // links a page that was not written) and the cancelled events' notice pages (eleventy/cancelled-pages.js). Without
@@ -1244,7 +1316,9 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
         // behind every podcast, post and 1996 article with the word in its title, past the 20 results the page draws
         // first; as words of `x` it is among the first few for "conference" / "conferencia" on both language pages.
         x: [d.fname && !fold(d.t + d.o).includes(fold(d.fname)) ? d.fname : "", d.alt || "", kitWords, fmtWords, gscWordsBoth(helpers, d.c, true)].filter(Boolean).join(" "),
-        u: d.u, d: d.d, dp: d.dp, l: d.l, src: d.s, im: d.th && (d.s === "neta" || d.th.startsWith("/")) ? d.th : "", m: d.m, n: d.n && !d.or, z: d.or,
+        // (z: a file no page links any more — and since round 50 an old price sheet, `op` — ranks as something over:
+        // search.js PAST_RANK; "price" lists the current price notices first here too)
+        u: d.u, d: d.d, dp: d.dp, l: d.l, src: d.s, im: d.th && (d.s === "neta" || d.th.startsWith("/")) ? d.th : "", m: d.m, n: d.n && !d.or, z: d.or || !!d.op,
       });
     }
   });
@@ -1388,11 +1462,29 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       // it); older records: the bulletin page's own anchor.
       const u = isInternal(it.url) && it.url.includes("#") ? it.url
         : "/bulletin/#" + (it._anchor || "ann-" + slug(String(it.id).replace(/^ann:/, ""), 70));
+      // (since round 50) its whole text, as the Bulletin shows it in this language (bulletin.njk: its body_md, else its
+      // summary) — its headings and first words on the post (`x`), and each section an entry of its own (postSections)
+      const body = String(helpers.pickLang(it, "body_md", lang) || helpers.pickLang(it, "summary", lang) || "");
+      const anchor = /^\/bulletin\/#/.test(u) ? u.slice(u.indexOf("#") + 1) : "";
+      const original = String((it.extra && it.extra.body_md) || it.summary || "");
+      const post = postSections(body, anchor, original);
+      const title = P(it, "title");
       push({
-        id: it.id, k: "announcement", t: P(it, "title"), o: it.title,
+        id: it.id, k: "announcement", t: title, o: it.title,
         s: snippet(P(it, "summary") || P(it, "body_md")),
+        x: uniq([post.sections.map((sec) => sec.title).join(" "), snippet(post.text, 600), squish(helpers.pickLang(it, "title", other))], " "),
         u, d: ymd(helpers, it.date), l: it.lang, src: "neta", m: mach(it), n: it.is_new,
       });
+      // …and its sections ("What groups can do"): found by all their words, opening at their heading — the post's
+      // title first in the line under it
+      for (const sec of post.sections) {
+        push({
+          // (its heading's words are the text's shown here: the post's own language when that is its original)
+          id: `${it.id}#${sec.id.slice(anchor.length + 2)}`, k: "announcement", t: sec.title, tl: body === original ? it.lang : lang,
+          s: uniq([title, snippet(sec.text, 150)]), x: snippet(sec.text, 1500),
+          u: `/bulletin/#${sec.id}`, d: ymd(helpers, it.date), l: it.lang, src: "neta", m: mach(it),
+        });
+      }
     }
   });
 
@@ -1476,6 +1568,15 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
     add(ev.startMs, ev.startYmd, !!ev.allDay);
     if (ev.multiDay) add(ev.allDay ? NaN : ev.endMs - 1, ev.endYmd, !!ev.allDay);
     return uniq(days, " ");
+  };
+  /** (since round 50) An event's day in short, in the page language, as a card says it ("Sun, Jan 17", "Dom, 17 de ene"). */
+  const shortDay = (ev) => {
+    const d = ev.allDay ? new Date(`${ev.startYmd}T12:00:00Z`) : new Date(ev.startMs);
+    if (Number.isNaN(d.getTime())) return "";
+    let s;
+    try { s = new Intl.DateTimeFormat(LOC_OF[lang] || "en-US", { weekday: "short", month: "short", day: "numeric", timeZone: ev.allDay ? "UTC" : TZ }).format(d); } catch { return ""; }
+    s = s.replace(/\.(?=[\s,]|$)/g, "");
+    return s.charAt(0).toUpperCase() + s.slice(1);
   };
   /** (round 37's fixer) An event over several days, its first and last day in full in both languages ("March 19, 2027
    *  March 21, 2027 19 de marzo de 2027 21 de marzo de 2027"): the line it shows gives them in short ("Fri, Mar 19 – Sun,
@@ -1585,8 +1686,18 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       // English line stops at "PM Central…"), but the place can still be cut there ("· Online on…" / "· En línea
       // por…"): the whole line fits in two lines from about 412px. (Its date is still searched: see `x` below.)
       const when = ev.multiDay && ev.rangeLabel ? ev.rangeLabel : helpers.fmtDate(start, lang, "medium");
+      // (since round 50) a one-day event's line says its day of the week and its time, as its page's quick facts do:
+      // "Sun, Jan 17 · 1:00 – 5:30 PM CST · Lewisville Group, …" — before, "January 17, 2027 · …", no day and no time,
+      // while only the monthly series said their time. The year is in the result's meta line (`d`); the whole date is
+      // still searched (`x`). A day whose time is not listed says its day alone. (An event over several days keeps its
+      // range, whose times are in it when it has them: "Fri, Mar 19, 6:00 PM CDT – Sun, Mar 21, …".)
+      const oneDay = anchored && !recurring && !ev.multiDay && ev.startYmd ? [shortDay(ev), ev.allDay ? "" : ev.timeLabel].filter(Boolean).join(" · ") : "";
       const online = ev.isOnline || !!ex.online_url;
       const platform = ev.platform || ex.platform || "";
+      // (since round 50) in person AND online (the GSR/DCM orientations: "come in person … or join on Zoom") — its line
+      // shows the place alone, so "hybrid", "online", "in person" and the platform's name ("zoom") are its words. A place
+      // is one in a town (cityOf: not a "location" that only names the platform, La Viña's workshop's "Zoom")
+      const hybrid = online && anchored && !!cityOf(ev);
       // (a place that only says how to join — an outside calendar's "Zoom ID: … Código: …" — is none: placeWords)
       const where = placeSaid(ev.location || P(it, "location") || ex.location) || [ex.city, ex.state].filter(Boolean).join(", ")
         || (online ? (platform ? T("committee.events.online_on", { platform }) : T("committee.events.online")) : "");
@@ -1603,12 +1714,13 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       const ownOnline = recurring && !host && online && !(ev.location || ex.location);
       push({
         id: it.id, k: "event", t: tidyTitle(P(it, "title") || ev.title, lang), o: tidyTitle(it.title, lang), ol: it.lang,
-        s: [recurring ? (ev.recurrence || P(it, "recurrence_label")) : when, where].filter(Boolean).join(" · "),
-        // A series' next date left the line shown above (for a phone's sake), but it must still find the series —
-        // "october", "oct 22", "22 octubre" find a one-off event by the date in its line. The meta line's `d` is
-        // only shown, never searched (search.js), so the date goes with the keywords: searched, never shown.
-        x: uniq([snippet(safeSummary(ev, P(it, "summary")), 120), recurring ? when : "", recurring ? both("search.kw.recurring") : "",
+        s: [recurring ? (ev.recurrence || P(it, "recurrence_label")) : oneDay || when, where].filter(Boolean).join(" · "),
+        // A series' next date left the line shown above (for a phone's sake), and a one-day event's line says it in
+        // short since round 50, but each must still be found by it — "october", "oct 22", "22 octubre". The meta line's
+        // `d` is only shown, never searched (search.js), so the date goes with the keywords: searched, never shown.
+        x: uniq([snippet(safeSummary(ev, P(it, "summary")), 120), recurring || oneDay ? when : "", recurring ? both("search.kw.recurring") : "",
           booth ? both("search.kw.booth") : "", ownOnline ? both("search.kw.own_online") : "",
+          hybrid ? squish(`${both("search.kw.hybrid")} ${platform}`) : "",
           tentative ? both("committee.events.tentative") : "",
           anchored ? weekdays(ev) : "", anchored ? cityOf(ev) : "", anchored ? organizerOf(ev) : "",
           ev.flyer ? both("search.kw.flyer") : "", anchored ? kindWords(ev, ctx) : "", anchored ? fullDays(ev) : "",
@@ -1616,7 +1728,9 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
           // magazines' calendars' and ours alike —, "upcoming" only the ones still to come
           both("search.kw.event"), ev.past ? "" : both("search.kw.upcoming")].map(squish), " "),
         u, d: ymd(helpers, start), l: own ? lang : it.lang,
-        src: host || (it.category === "lv-calendar" ? "lv" : it.category === "gv-calendar" ? "gv" : "neta"), m: mach(it), z: ev.past,
+        // (round 50: a content/events file written up for a magazine's listing, `type: calendar`, is still that
+        // calendar's event — committee.js calendarOf —, never "NETA 65")
+        src: host || (calOf(it) === "lv-calendar" ? "lv" : calOf(it) === "gv-calendar" ? "gv" : "neta"), m: mach(it), z: ev.past,
         // tb = "Details to be confirmed" (content/events `tentative: true`): search.js shows the badge
         ...(tentative && !ev.past ? { tb: 1 } : {}),
       });
@@ -1920,6 +2034,21 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
 }
 
 /* ------------------------------------------------------------------ */
+/* (since round 50) A Drive picture's smaller files, for a card's srcset: "<…>=w240 240w, <…>=w400 400w, <…>=w600 600w"
+   of a Drive thumbnail (lh3.googleusercontent.com/…=w600, scripts/sync/drive.py thumb_url) — "" for any other
+   picture. The Documents page's cards draw a document's first page 76 px wide in the list view on a phone, and the
+   600-pixel file (a PNG of up to 430 KB) came for it: three of them, a megabyte, before the first scroll. With these
+   (and sizes="auto, …": the width the card really has) a phone takes the 240-pixel file in the list view, the
+   600-pixel one in the grid view. The page's script draws its cards the same way (src/assets/js/library.js
+   thumbSet). */
+export const THUMB_WIDTHS = Object.freeze([240, 400, 600]);
+export function thumbSrcset(url) {
+  const u = String(url || "");
+  if (!/^https:\/\/lh3\.googleusercontent\.com\/[\w./-]+=w\d+$/.test(u)) return "";
+  return THUMB_WIDTHS.map((w) => `${u.replace(/=w\d+$/, `=w${w}`)} ${w}w`).join(", ");
+}
+
+/* ------------------------------------------------------------------ */
 // What the Documents page's cards know besides the file (libraryDocs `extras`): the committee's pinned flyers
 // (config/site.yml drive.pinned_flyers) and the decks (config/presentations/: their drive_title). null without either.
 function docExtras(site, presentations) {
@@ -1935,6 +2064,8 @@ export default function (eleventyConfig, helpers) {
   eleventyConfig.addFilter("libCollections", (docs, lang) => libraryCollections(docs || [], lang, helpers));
   eleventyConfig.addFilter("libStats", (docs) => libraryStats(docs || []));
   eleventyConfig.addFilter("libCatLabel", (key, lang) => catLabel(helpers, key, lang));
+  // (round 50) a Drive thumbnail's smaller files for a card's srcset ("" for another picture): thumbSrcset
+  eleventyConfig.addFilter("libThumbSet", (url) => thumbSrcset(url));
   // a type's short name, "" when it has none (a card's badge: "77th GSC" — round 46) — and the map of them the page's
   // script draws its cards' badges with (lib-config catShort: a General Service Conference's types)
   eleventyConfig.addFilter("libCatShort", (key, lang) => catShort(helpers, key, lang));
@@ -1948,6 +2079,8 @@ export default function (eleventyConfig, helpers) {
   eleventyConfig.addFilter("libCatIconMap", (cats) => Object.fromEntries([...CATEGORIES, ...(cats || []).map((c) => [c.key, c.icon])]));
   eleventyConfig.addFilter("libKnown", (facets, lang) => libraryKnown(facets, lang, helpers));
   eleventyConfig.addFilter("libCommitteeGroups", (docs, lang) => libraryCommitteeGroups(docs, lang, helpers));
+  // (round 50) the list without JavaScript, after the committee's files: the magazines' other documents, by type
+  eleventyConfig.addFilter("libNoscriptGroups", (docs, lang, shown) => libraryNoscriptGroups(docs, lang, helpers, Number(shown) || 0));
   eleventyConfig.addFilter("libColsConfig", (cols) => (cols || []).map((c) => ({ key: c.key, code: c.code, label: c.label, icon: c.icon, tone: c.tone })));
   eleventyConfig.addFilter("libNum", (n, lang) => fmtNum(n, lang));
   // JSON for <script type="application/json"> blocks: "<" escaped so data can never close the tag.

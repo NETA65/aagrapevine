@@ -104,8 +104,13 @@ self.addEventListener("install", (event) => {
     // a circle go (keptCopy).
     await dropCircles().catch(() => {});
     const cache = await caches.open(CACHE.shell);
+    // (with the browser's data saver or on 2G — dataSaver(), below — only the required part comes now, since round 50: the
+    // rest — Home's stylesheet, the fonts, the icons, the optional scripts — is kept when a page first uses it, as any file
+    // is, instead of ~160 KB the visitor's page may never use)
+    const lean = dataSaver();
     await Promise.all(CONFIG.shell.map(async (u) => {
       const required = CONFIG.required.includes(u);
+      if (lean && !required) return;
       try {
         // Versioned files (?v=) and fonts are the same bytes the page just loaded: the browser's HTTP
         // cache may answer (no second download on a first visit). Everything else is checked with the
@@ -744,13 +749,29 @@ async function boothJson(event, url) {
 }
 
 /* ------------------------------------------------------------------ caps (oldest first) */
+/* The data cache's cap counts only the indexes a visit keeps, never the files "Save key pages for offline" keeps there
+   (CONFIG.files: the workshop presentations, the Texas writers archive — saveFiles, below; since round 50): they shared
+   the 24 places with every index a visitor opened (search, documents, videos, episodes … in both languages), so a GVR
+   who saved the pages for a meeting without Wi-Fi and then browsed a little lost the oldest presentations first. The
+   files are a fixed, short list (one copy each, whatever its ?query), so they need no cap of their own. */
+function savedFileKeys() {
+  const keys = new Set();
+  for (const p of CONFIG.files || []) {
+    try { const u = new URL(BASE + p, self.location.origin); keys.add(u.origin + u.pathname); } catch (e) { /* not an address */ }
+  }
+  return keys;
+}
 const trimming = {};
 function trim(which) {
   const max = LIMIT[which];
   if (!max) return Promise.resolve();
   trimming[which] = (trimming[which] || Promise.resolve()).then(async () => {
     const c = await caches.open(CACHE[which]);
-    const keys = await c.keys();
+    let keys = await c.keys();
+    if (which === "data") {
+      const saved = savedFileKeys();
+      keys = keys.filter((k) => !saved.has(String(k.url).split("?")[0]));
+    }
     for (let i = 0; i < keys.length - max; i++) await c.delete(keys[i]);
   }).catch(() => {});
   return trimming[which];

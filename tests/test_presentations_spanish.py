@@ -21,9 +21,12 @@ Spanish history of the two magazines (historia-grapevine-la-vina.yml, round 39):
                       deck's links to the site's pages open the Spanish pages, while a link to a FILE of the site (a
                       flyer under /assets/, a calendar or a feed: /events.ics) or to an address already under /es/ is
                       opened and shown as written (round 38b: never /es/assets/…, never /es/es/…).
-  * SpanishEvents   — a writing workshop held in Spanish (La Viña's: the Fort Worth workshop of December 12, 2026)
-                      links taller-de-escritura, an orientation held in Spanish orientacion-rlv; an English one keeps
-                      the English deck; without the Spanish deck the English one stands in. On a build: every event
+  * SpanishEvents   — a writing workshop held in Spanish (La Viña's, as the Fort Worth workshop of December 12, 2026
+                      was: one of the test's own in 2099, so the check never depends on the calendar — that real
+                      workshop's record, while the data still has it, is judged the same, and its pages too while it
+                      is to come) links taller-de-escritura, an orientation held in Spanish orientacion-rlv; an
+                      English one keeps the English deck; without the Spanish deck the English one stands in. On a
+                      build: every event
                       page that offers a Spanish deck (the December 12 workshop's while it is to come) says so on its
                       card, in both languages — and when the build has none (no workshop in Spanish ahead), the page
                       of a workshop of the test's own, built from the real templates, so the check never goes quiet.
@@ -455,8 +458,8 @@ class SpanishPlayer(unittest.TestCase):
         self.assertNotIn('{% if lang == "es" %} <span class="gvp-top-lang">', macro, "never '(en inglés)' for every deck")
 
 
-# The Fort Worth workshop of December 12, 2026 (content/events), as data/site/events.json holds it — or, once a sync
-# has dropped it, the same record made from its file's own words — on its event pages, with the site's decks.
+# Workshops (the test's own, FIXTURE_WS among them, and the real one of December 12, 2026 while the data has it) on
+# their event pages, with the site's decks.
 EVENTS_JS = r"""
 const M = await imp("eleventy/event-page-model.js");
 const E = await imp("eleventy/event-pages.js");
@@ -489,13 +492,17 @@ def event_item(slug: str, title: str, start: str, end: str, tags: list, title_es
     return it
 
 
-def dec12() -> dict:
-    """The December 12 workshop's record: the synced one, else one made from its content/events file."""
+def dec12() -> dict | None:
+    """The December 12 workshop's record: the synced one, else one made from its content/events file — None once
+    neither is left (a workshop that is over leaves the data)."""
     items = json.loads((ROOT / "data" / "site" / "events.json").read_text(encoding="utf-8")).get("items") or []
     hit = next((it for it in items if it.get("id") == f"ev:manual:{DEC12}"), None)
     if hit:
         return hit
-    text = (ROOT / "content" / "events" / f"{DEC12}.md").read_text(encoding="utf-8")
+    file = ROOT / "content" / "events" / f"{DEC12}.md"
+    if not file.exists():
+        return None
+    text = file.read_text(encoding="utf-8")
     fm = yaml.safe_load(text.split("---")[1])
     return event_item(DEC12, fm["title"], str(fm["start"]).replace(" ", "T"), str(fm["end"]).replace(" ", "T"), fm["tags"],
                       fm.get("title_es", ""), fm.get("location", ""))
@@ -505,6 +512,15 @@ def dec12() -> dict:
 # in 2099), built from the real templates and settings with only that event (SITE_DATA) — for SpanishEvents'
 # test_the_built_pages when the day's build has no event page that offers a Spanish deck (no workshop in Spanish ahead)
 FIXTURE_WS = "2099-02-06-lv-writing-workshop-tyler"
+
+
+def fixture_ws() -> dict:
+    """FIXTURE_WS's record: a La Viña writing workshop held in Spanish, as the Fort Worth workshop of December 12, 2026
+    (DEC12) was — "La Viña Writing Workshop (in Spanish) — <city>", its Spanish title, the tags workshop and la-vina —
+    in 2099, at a fictional group and address."""
+    return event_item(FIXTURE_WS, "La Viña Writing Workshop (in Spanish) — Tyler", "2099-02-06T19:00:00-06:00",
+                      "2099-02-06T21:00:00-06:00", ["workshop", "la-vina"], title_es="Taller de Escritura de La Viña — Tyler",
+                      location="Grupo Seis, 600 Test St, Tyler, TX 75702")
 FIXTURE_JS = r"""
 process.env.ONLY = "event-share";
 const os = await import("node:os");
@@ -537,9 +553,7 @@ def spanish_deck_cards(site: Path) -> dict:
 def fixture_cards(case: unittest.TestCase) -> dict:
     """spanish_deck_cards' answer for the pages of FIXTURE_WS, built as FIXTURE_JS says (a stopped clock: November 26,
     2026)."""
-    it = event_item(FIXTURE_WS, "La Viña Writing Workshop (in Spanish) — Tyler", "2099-02-06T19:00:00-06:00",
-                    "2099-02-06T21:00:00-06:00", ["workshop", "la-vina"], title_es="Taller de Escritura de La Viña — Tyler",
-                    location="Grupo Seis, 600 Test St, Tyler, TX 75702")
+    it = fixture_ws()
     want = [f"/events/{FIXTURE_WS}/", f"/es/events/{FIXTURE_WS}/"]
     with tempfile.TemporaryDirectory(prefix="gv-es-deck-data-") as tmp:
         Path(tmp, "events.json").write_text(json.dumps({"updated": "2026-11-26T18:00:00Z", "items": [it], "cancelled": []}),
@@ -558,8 +572,12 @@ def fixture_cards(case: unittest.TestCase) -> dict:
 
 class SpanishEvents(unittest.TestCase):
     def test_spanish_workshops_link_the_spanish_decks(self):
+        # (since round 50) the workshop held in Spanish is one of the test's own (FIXTURE_WS, shaped as the December 12
+        # workshop was): that real one is over, and an event that is over offers no deck — the check never depends on
+        # the calendar. The real record is judged too while the data has it (its kind: words and tags only).
+        real = dec12()
         items = [
-            dec12(),
+            fixture_ws(),
             event_item("2099-01-09-gv-writing-workshop-plano", "Grapevine Writing Workshop — Plano", "2099-01-09T14:00:00-06:00",
                        "2099-01-09T17:00:00-06:00", ["workshop", "grapevine"], location="Grupo Dos, 2 Elm St, Plano, TX 75074"),
             event_item("2099-01-16-rlv-orientation-dallas", "GVR/RLV Orientation Workshop (in Spanish) — Dallas",
@@ -573,27 +591,32 @@ class SpanishEvents(unittest.TestCase):
             event_item("2099-01-30-gv-lv-writing-workshop-garland", "Grapevine & La Viña Writing Workshop (in Spanish) — Garland",
                        "2099-01-30T10:00:00-06:00", "2099-01-30T13:00:00-06:00", ["workshop", "grapevine", "la-vina"],
                        location="Grupo Cinco, 5 Ash St, Garland, TX 75040"),
-        ]
+        ] + ([real] if real else [])
         anchors = [it["extra"]["slug"] for it in items]
         r = run_js(self, EVENTS_JS, data={"items": items, "anchors": anchors, "now": "2026-11-26T18:00:00Z"},
                    now="2026-11-26T18:00:00Z")
         self.assertLessEqual(set(SPANISH), set(r["decks"]))
         k = r["kinds"]
-        self.assertEqual(k[DEC12], ["writing-workshop", True, "writing-workshop", "taller-de-escritura"])
+        self.assertEqual(k[FIXTURE_WS], ["writing-workshop", True, "writing-workshop", "taller-de-escritura"])
+        if real:
+            self.assertEqual(k[DEC12], ["writing-workshop", True, "writing-workshop", "taller-de-escritura"])
         self.assertEqual(k["2099-01-09-gv-writing-workshop-plano"], ["writing-workshop", False, "writing-workshop", ""])
         self.assertEqual(k["2099-01-16-rlv-orientation-dallas"], ["gvr-orientation", True, "orientation-workshop", "orientacion-rlv"])
         self.assertEqual(k["2099-01-23-gv-lv-writing-workshop-irving"][2:], ["writing-workshop", ""])
         self.assertEqual(k["2099-01-30-gv-lv-writing-workshop-garland"][2:], ["writing-workshop", "taller-de-escritura"])
-        w = r["withSpanish"]
+        w, wo = r["withSpanish"], r["withoutSpanish"]
+        # the real workshop's pages while it is to come (the sync marks it past once it is over: no deck then)
+        ahead = [FIXTURE_WS] + ([DEC12] if real and not (real.get("extra") or {}).get("past") else [])
         for lang, pre in (("en", ""), ("es", "/es")):
+            for ws in ahead:
+                with self.subTest(lang=lang, workshop=ws):
+                    # a La Viña workshop held in Spanish: "Start the presentation" opens taller-de-escritura, on both pages
+                    self.assertEqual(w[f"{ws}:{lang}"], ["taller-de-escritura", "es", f"{pre}/orientation/?present=taller-de-escritura"])
+                    # without the Spanish decks, the English one stands in
+                    self.assertEqual(wo[f"{ws}:{lang}"][:2], ["writing-workshop", "en"])
             with self.subTest(lang=lang):
-                # the December 12 workshop: "Start the presentation" opens taller-de-escritura, on both pages
-                self.assertEqual(w[f"{DEC12}:{lang}"], ["taller-de-escritura", "es", f"{pre}/orientation/?present=taller-de-escritura"])
                 self.assertEqual(w[f"2099-01-09-gv-writing-workshop-plano:{lang}"][:2], ["writing-workshop", "en"])
                 self.assertEqual(w[f"2099-01-16-rlv-orientation-dallas:{lang}"][:2], ["orientacion-rlv", "es"])
-                # without the Spanish decks, the English ones stand in
-                wo = r["withoutSpanish"]
-                self.assertEqual(wo[f"{DEC12}:{lang}"][:2], ["writing-workshop", "en"])
                 self.assertEqual(wo[f"2099-01-16-rlv-orientation-dallas:{lang}"][:2], ["orientation-workshop", "en"])
 
     def test_the_built_pages(self):

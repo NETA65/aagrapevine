@@ -11,7 +11,8 @@
 //
 // The filters of the page (src/assets/js/committee.js cmEvents) read the attributes; without JavaScript every card
 // shows. A card's facets:
-//   kind      what it is, from its kind (eleventy/event-pages.js eventKind): "workshop" (writing, recording,
+//   kind      what it is, from its kind (eleventy/event-pages.js eventKind) — and (round 50) "online" beside it for every
+//             card that can be joined online (facetsOf): "workshop" (writing, recording,
 //             information workshops, GVR/RLV orientations, La Viña's monthly workshop), "area" (assemblies, ACMs, the
 //             Area's town hall, its GSR/DCM orientations), "booth", "online" (an online meeting: the Grapevine
 //             Meeting, the weekly open meetings), "committee" (our committee meeting), "calendar" (an event from
@@ -143,12 +144,18 @@ export function modesOf(ev) {
 }
 
 /** Every facet of a card → { kind, kinds (its kind, and "calendar" for a card of the GV & LV calendars' group of
- *  another kind: see the top of this file), lang, modes, city, citySlug, district }. */
+ *  another kind: see the top of this file; since round 50 also "online" for every card that can be joined online —
+ *  its modes say "online": the committee meeting, the Area Chairs' Zoom meetings, La Viña's workshop on Zoom, a hybrid
+ *  event —, so the "Online" chip shows every event one can join from home, as the owner asked on 2026-12-14; it
+ *  showed only the online meetings' kind), lang, modes, city, citySlug, district }. */
 export function facetsOf(ev, site) {
   const city = cityOf(ev);
   const kind = kindFacet(ev, site);
-  const kinds = kind !== "calendar" && ev && ev.group === "calendar" ? [kind, "calendar"] : [kind];
-  return { kind, kinds, lang: heldIn(ev, site), modes: modesOf(ev), city, citySlug: city ? slugify(city, 40) : "", district: districtOf(ev) };
+  const modes = modesOf(ev);
+  const kinds = [kind];
+  if (kind !== "calendar" && ev && ev.group === "calendar") kinds.push("calendar");
+  if (kind !== "online" && modes.includes("online")) kinds.push("online");
+  return { kind, kinds, lang: heldIn(ev, site), modes, city, citySlug: city ? slugify(city, 40) : "", district: districtOf(ev) };
 }
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -312,7 +319,11 @@ function buildList(upcoming, db, site, lang, weekly) {
       dates: dates.map((d) => Object.assign(d, { href: pageOf(d) })), shown: SERIES_DATES_SHOWN,
       more: Math.max(0, dates.length - SERIES_DATES_SHOWN), href,
       datesHref: committee ? (lang === "en" ? "" : `/${lang}`) + COMMITTEE_DATES_PATH : "",
-      every: committee ? next.recurrenceDay : (sn?.recurrenceDay || next.recurrenceDay || ""), time: next.timeLabel,
+      every: committee ? next.recurrenceDay : (sn?.recurrenceDay || next.recurrenceDay || ""),
+      // (round 50) the rule's time beside the rule ("Every fourth Thursday of the month · 2:00 – 3:00 PM Central time")
+      // when its next date has none of its own — a date the host moved, a day only from its calendar: the line read
+      // "Every fourth Thursday of the month · Time not listed — see event details" for the whole series
+      time: !committee && next.timeNotListed && sn?.recurrence?.includes(" · ") ? sn.recurrence.split(" · ").slice(1).join(" · ") : next.timeLabel,
       notes, facets: (next.facets = facetsOf(next, site)), tone: eventTone(next), expireIso: dates[dates.length - 1].expireIso,
     });
   }

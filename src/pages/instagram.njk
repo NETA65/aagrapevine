@@ -42,12 +42,18 @@ pageScripts: ["/assets/js/media.js"]
 {% macro igCard(p, lang, acc, idx) %}
 {%- set img = p | mediaIgImage -%}
 {%- set cap = p | mediaIgCaption(lang) -%}
+{#- (since round 50) capLang: a caption shown as the account wrote it — no translation for this page (the translation
+    left it as it was) — is marked with the account's own language (AA Grapevine's English, La Viña's Spanish), so a
+    screen reader on /es/ reads AA Grapevine's English caption as English ("Important Update: 2027 Price Increase…"
+    had only the page's lang="es"). A translated caption has the page's language: no mark. -#}
+{%- set accLang = "es" if acc.key == "lv" else "en" -%}
+{%- set capLang = accLang if (cap and accLang != lang and cap == (p | mediaIgCaption(accLang))) else "" -%}
 {%- set href = p.url | mediaSafeUrl("https://www.instagram.com/" + acc.username + "/") -%}
 {%- set embed = p | mediaIgEmbed -%}
 {%- set mt = p.extra.media_type -%}
 {%- set fromLabel = "media.ig_post_from" | t(lang, { u: acc.username }) -%}
 {%- set fromDated = (fromLabel + ", " + (p.date | fmtDate(lang, "medium"))) if p.date else fromLabel -%}
-<article class="card flex flex-col overflow-hidden" x-data="{ embed: false }" :class="embed && 'col-span-2'"
+<article class="ig-card card flex flex-col overflow-hidden" x-data="{ embed: false }" :class="embed && 'col-span-2'"
          {% if idx >= 12 %}x-show="shown.{{ acc.key }} > {{ idx }}"{% endif %}>
   {% if embed %}
   <template x-if="embed">
@@ -77,7 +83,7 @@ pageScripts: ["/assets/js/media.js"]
       {% if mt == "video" %}{% micon "clapperboard", "size-5 opacity-90", "media.ig_type_video" | t(lang) %}{% elif mt == "carousel" %}{% micon "gallery-horizontal-end", "size-5 opacity-90", "media.ig_type_carousel" | t(lang) %}{% endif %}
     </span>
     {% if cap %}
-    <span class="relative line-clamp-4 font-display text-sm leading-snug sm:line-clamp-5 sm:text-base">“{{ cap | excerpt(200) }}”</span>
+    <span class="relative line-clamp-4 font-display text-sm leading-snug sm:line-clamp-5 sm:text-base"{% if capLang %} lang="{{ capLang }}"{% endif %}>“{{ cap | excerpt(200) }}”</span>
     {% else %}
     <span class="relative">
       <span class="sr-only">{{ fromLabel }}</span>
@@ -85,11 +91,11 @@ pageScripts: ["/assets/js/media.js"]
       {% if p.date %}<span class="mt-1 block text-xs text-white/75 sm:text-sm" aria-hidden="true">{{ p.date | fmtDate(lang, "short") }}</span>{% endif %}
     </span>
     {% endif %}
-    <span class="relative inline-flex items-center gap-1 text-[0.7rem] font-semibold text-white/85 group-hover:text-white sm:text-xs">{{ "media.ig_view" | t(lang) }} {% micon "arrow-up-right", "size-3.5" %}</span>
+    <span class="relative inline-flex items-center gap-1 text-xs font-semibold text-white/85 group-hover:text-white">{{ "media.ig_view" | t(lang) }} {% micon "arrow-up-right", "size-3.5" %}</span>
   </a>
   {% endif %}
   <div class="flex flex-1 flex-col gap-2 p-3">
-    {% if img and cap %}<p class="line-clamp-3 text-sm leading-relaxed text-ink">{{ cap }}</p>{% endif %}
+    {% if img and cap %}<p class="line-clamp-3 text-sm leading-relaxed text-ink"{% if capLang %} lang="{{ capLang }}"{% endif %}>{{ cap }}</p>{% endif %}
     {#- Meta: the date on the left, the badges grouped on the right; the translation note on its own line -#}
     {%- set showDate = p.date and (img or cap) -%}
     {%- set showAuto = cap and (p | machineFor(lang)) -%}
@@ -105,8 +111,11 @@ pageScripts: ["/assets/js/media.js"]
     </div>
     {% endif %}
     {% if embed %}
-    <button type="button" class="-mx-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1 text-xs font-semibold text-gv hover:underline" x-cloak x-show="!embed" @click="embed = true" aria-label="{{ 'media.ig_load_embed_aria' | t(lang) }}">{% micon "square-play", "size-4" %} {{ "media.ig_load_embed" | t(lang) }}</button>
-    <button type="button" class="-mx-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1 text-xs font-semibold text-muted hover:underline" x-cloak x-show="embed" @click="embed = false">{% micon "x", "size-4" %} {{ "media.ig_hide_embed" | t(lang) }}</button>
+    {#- (each names its post — whose, its day and its time: an account posts several times a day — round 50, a11y-14: a
+        screen reader's list of buttons had 24 "Show post here" of one name) -#}
+    {%- set igName = (fromLabel + ", " + (p.date | fmtDate(lang, "datetime"))) if p.date else fromLabel -%}
+    <button type="button" class="-mx-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1 text-xs font-semibold text-gv hover:underline" x-cloak x-show="!embed" @click="embed = true" aria-label="{{ 'media.ig_load_embed_aria' | t(lang) }} ({{ igName }})">{% micon "square-play", "size-4" %} {{ "media.ig_load_embed" | t(lang) }}</button>
+    <button type="button" class="-mx-1 inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1 text-xs font-semibold text-muted hover:underline" x-cloak x-show="embed" @click="embed = false" aria-label="{{ 'media.ig_hide_embed' | t(lang) }} ({{ igName }})">{% micon "x", "size-4" %} {{ "media.ig_hide_embed" | t(lang) }}</button>
     {% endif %}
   </div>
 </article>

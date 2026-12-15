@@ -80,9 +80,11 @@
 //                                     titleSuffix.
 //   uniqueHeads(list, headOf)         → [{ head, suffix }]: the heads of one language's pages, no two with one title or
 //                                     one description (the plan's, and the cancelled events' notices': cancelled-pages.js)
-//   relatedEvents(planOrList, page, { sameKind, n, past, site, lang })
+//   relatedEvents(planOrList, page, { sameKind, n, past, site, lang, after })
 //                                     → [pages]: the next `n` (3) upcoming events — of the page's kind (sameKind),
-//                                     or of any kind —, or (past) the last `n` that are over, newest first. Never the
+//                                     or of any kind; since round 50 only those starting after `after` (ms), when
+//                                     given: "Next <kind>" on a later event's page —, or (past) the last `n` that are
+//                                     over, newest first. Never the
 //                                     page's own event, a date of its own series, a committee meeting or a cancelled
 //                                     event; one date per series. planOrList: a plan (its pages in the page's
 //                                     language), a list of plan pages, or a list of /events/ events. page: a plan's
@@ -492,7 +494,7 @@ const eventsPath = (lang) => (lang && lang !== "en" ? `/${lang}/events/` : "/eve
 const plans = new WeakMap();          // items → [{ key, cancelled, plan }]
 const NO_ITEMS = [];
 
-/** The head of an event's page or a series' page (a plan's page / hub) → { title, headTitle (an event's only), titleTail,
+/** The head of an event's page or a series' page (a plan's page / hub) → { title, headTitle, titleTail,
  *  description, ogImage }:
  *  committee.js eventPageMeta (an event's title with its day) or seriesPageMeta (a series' title with its rule), and
  *  the title (and the tab's) with its titleSuffix (" — Tyler": eventPagePlan's, when two pages of a language would
@@ -511,7 +513,9 @@ function withSuffix(head, suffix, lang) {
   if (!suffix) return head;
   const more = (title) => `${title} — ${suffix}`;
   const title = more(head.title);
-  return { ...head, title, ...(head.headTitle ? { headTitle: more(head.headTitle) } : {}), titleTail: eventsTitleTail(title, lang) };
+  const headTitle = head.headTitle ? more(head.headTitle) : "";
+  // (round 50: the tail from the name the tab shows — eventsTitleTail)
+  return { ...head, title, ...(headTitle ? { headTitle } : {}), titleTail: eventsTitleTail(headTitle || title, lang) };
 }
 
 // A /events/ event whose summary gives none of its own ways in (withoutJoinValues: its meeting ID or code, its online
@@ -726,7 +730,10 @@ function buildPlan(items, site, langs, cancelled) {
  * (one of the plan's own, p.ev, or any with opt.lang: a /events/ event does not say its language);
  * opt: { sameKind (false) — only the page's kind (eventKind), n (3), past (false) — the events that are over, newest
  * first, instead of the next ones, soonest first; site — for the kind of a /events/ event (eventKind's `type:` of a
- * series); lang — the page's language when `page` does not say it }. Never the page's own event, another date of its
+ * series); lang — the page's language when `page` does not say it; after (since round 50) — a moment (ms): only the
+ * events still to come that START after it — an event's page asks its "Next <kind>" after its own start: counted from
+ * the build day alone, the Fall Assembly's page named March's Spring Assembly as the "Next Area assembly" (24 pages
+ * pointed back in time); "Coming up" keeps counting from today (it says so) }. Never the page's own event, another date of its
  * own series (the page lists those itself), a committee meeting or a cancelled event; one date per series (its
  * soonest — or, past, its latest); only pages in the page's language. A list of pages in several languages with no
  * language known for the page throws (the caller's mistake: it would link both twins of an event, and pages in the
@@ -758,6 +765,7 @@ export function relatedEvents(planOrList, page, opt = {}) {
     if (lang && x.lang && x.lang !== lang) return false;
     if (myAnchor && ev.anchor === myAnchor) return false;
     if (!!ev.past !== past) return false;
+    if (!past && Number.isFinite(o.after) && !(ev.startMs > o.after)) return false;
     const s = seriesKeyOf(ev);
     if (mySeries && s === mySeries) return false;
     return !o.sameKind || kindOf(x).kind === myKind;

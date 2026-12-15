@@ -119,6 +119,9 @@
 @media (width >= 64rem) { .o101-pres-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* five decks: in two columns the odd last card takes the row (2 + 2 + 1), never a card beside a blank */
 .o101-pres-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* (since round 50) …and its words keep a readable line there (72 characters: the site's measure) — the summary ran
+   ~190 characters a line at 1440px across the whole row */
+.o101-pres-grid > :last-child:nth-child(odd) > :is(p, .o101-pres-facts) { max-width: 72ch; }
 /* at 130 % text two columns from 1280px, at 150 % from 1440px (a card keeps ≈ 430px of 100 % text) */
 @media (64rem <= width < 80rem) { :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .o101-pres-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (80rem <= width < 90rem) { :root:where(.gv-prefs)[data-text="150"] .o101-pres-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -133,7 +136,8 @@
 .o101-pres-head > .min-w-0 { flex: 1 1 12rem; padding-top: 0.15rem; }
 /* Who it's for · Stays current (the live facts it keeps up to date) */
 .o101-pres-facts { display: grid; gap: 0.875rem; margin-top: 1rem; }
-.o101-pres-facts dt { display: flex; align-items: center; gap: 0.375rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+/* (labels at 0.75rem since round 50, uiux-11: 12px at least; letter-spacing 0.1em keeps their width) */
+.o101-pres-facts dt { display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--c-ink); }
 .o101-pres-facts dd { margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.55; color: var(--c-muted); }
 .o101-pres-kinds { display: flex; flex-wrap: wrap; gap: 0.375rem; }
@@ -163,8 +167,8 @@
    narrower layout sooner) — 4 in a row, 2 × 2 below 26rem, one under the other below 13.5rem (two "Diapositivas"
    no longer fit side by side). Never 3 + 1: that left "Script" / "Guion" alone on a line, 1920px included. */
 .o101-pres-print { display: grid; gap: 0.5rem; margin-top: 0.75rem; container-type: inline-size; }
-.o101-pres-print-label { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
+.o101-pres-print-label { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-muted); }
 .o101-pres-print-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
 .o101-pres-print-btns > .btn-sm { padding-inline: 0.5rem; }
 @container (width < 26rem) { .o101-pres-print-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

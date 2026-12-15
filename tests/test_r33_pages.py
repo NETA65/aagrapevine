@@ -84,7 +84,9 @@ class FocusRings(unittest.TestCase):
 class SmallText(unittest.TestCase):
     def test_the_writer_guide_badges_are_white_on_a_dark_chip(self):
         page = read("src", "pages", "contribute.njk")
-        badge = re.search(r'<span class="rounded-md ([^"]*) px-1\.5 py-0\.5 text-\[0\.65rem\] font-bold uppercase ([^"]*)"', page)
+        # (its size 12px — text-xs — since round 50: screens-9 took 0.65rem, 10.4px, to 11px, the integration pass
+        # (uiux-11) to 12px)
+        badge = re.search(r'<span class="rounded-md ([^"]*) px-1\.5 py-0\.5 text-xs font-bold uppercase ([^"]*)"', page)
         self.assertIsNotNone(badge)
         self.assertEqual((badge.group(1), badge.group(2)), ("bg-black/25", "text-white"))
 

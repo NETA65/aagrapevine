@@ -936,14 +936,34 @@ def _flyer_matches(pattern: re.Pattern, d: dict) -> bool:
     return False
 
 
-def pick_flyer(flyers: list[dict], ymd: str) -> dict | None:
+def pick_flyer(flyers: list[dict], ymd: str, regular: bool = True) -> dict | None:
     """The flyer of one date of a series: a file dated that very day, else one for its month, else the series'
-    own (undated) flyer — the newest of each (series_flyers lists them newest first)."""
+    own (undated) flyer — the newest of each (series_flyers lists them newest first). `regular` False: never that
+    undated flyer — a date the host moved to another weekday or time (series_moved_dates, _keeps_rule_time), which
+    the regular flyer's "jueves, 3 p. m." would contradict (since round 50: La Viña's Wednesday, Dec 16, 2026 workshop
+    carried the Thursday flyer)."""
     for reach in (("day", ymd), ("month", ymd[:7])):
         f = next((f for f in flyers if f["reach"] == reach), None)
         if f:
             return f
-    return next((f for f in flyers if f["reach"][0] == "all"), None)
+    return next((f for f in flyers if f["reach"][0] == "all"), None) if regular else None
+
+
+def _keeps_rule_time(ctx: Ctx, ev: dict, rule: MonthlyRule) -> bool:
+    """Does a calendar's listing keep the series' weekday and its usual start time (the site's time zone)? A listing
+    of the day only ("Time not listed": La Viña's calendar gives no times) on the series' weekday does — nothing
+    says its time changed (La Viña's Thursday, Nov 19, 2026, the week before Thanksgiving); one on another weekday,
+    or at another time, does not: its date takes no regular flyer (pick_flyer regular=False)."""
+    day = _event_day(ctx, ev)
+    if not day or date.fromisoformat(day).weekday() != rule.weekday:
+        return False
+    if _is_all_day(ev):
+        return True
+    t = ts((ev.get("extra") or {}).get("start") or ev.get("date"))
+    if t is None:
+        return True
+    d = datetime.fromtimestamp(t, ctx.tz)
+    return (d.hour, d.minute) == rule.span()[0]
 
 
 def recurring_events(ctx: Ctx) -> list[dict]:
@@ -1915,7 +1935,9 @@ def merge_calendar_duplicates(ctx: Ctx, primary: list[dict], listings: list[dict
     left out: ours wins, with its own time, words, links and flyer, and nothing is copied from the listing
     (those pages give little more than the day). The same test as the .ics feeds (same_event); the event kept
     is named in extra.also_on_calendar (the listing's category, "lv-calendar" / "gv-calendar") and
-    extra.calendar_match ("url" / "online" / "title")."""
+    extra.calendar_match ("url" / "online" / "title"), and (round 50) the listings' ids in extra.calendar_ids: the
+    addresses a listing had on this site before it was written up by hand (its "ev-lvcal-…" one, and its readable one
+    when the file's name is another — pin_event_slugs) send people on to the file's page (eleventy/event-redirects.js)."""
     kept: list[dict] = []
     dups = 0
     for ev in listings:
@@ -1926,6 +1948,8 @@ def merge_calendar_duplicates(ctx: Ctx, primary: list[dict], listings: list[dict
         px = match[0].setdefault("extra", {})
         px.setdefault("also_on_calendar", ev.get("category"))
         px.setdefault("calendar_match", match[1])
+        if match[0].get("category") == "manual" and ev.get("id") and ev["id"] not in px.setdefault("calendar_ids", []):
+            px["calendar_ids"].append(str(ev["id"]))
         dups += 1
     if dups:
         log.info("GV/LV calendars: %d event(s) already on the calendar (content/events, a flyer, the committee's "
@@ -2131,9 +2155,11 @@ def series_moved_dates(ctx: Ctx, listings: list[dict], recurring: list[dict]) ->
     skipped — stays the calendar's event (its own day, its link, "Time not listed", as La Viña gives no time),
     but takes the series' words in both languages (title and summary, as written in config/site.yml — never
     "Monthly Workshop" machine-translated from "Taller Mensual": _take_series_words), who holds it (`host`), the
-    meeting ID, the contact, the platform and the date's flyer. `extra.series_of` names the series, so /events/
-    shows the day as that month's card of the series (every date is a card of its own since round 30), and the
-    visitor sees ONE workshop with a moved date, not two events with different schedules. (A dated Drive flyer of
+    meeting ID, the contact, the platform and the date's flyer (one dated that day or month; the series' undated
+    flyer only when the date keeps the series' weekday and time, a day-only listing on that weekday included —
+    _keeps_rule_time). `extra.series_of` names the series, so /events/ shows the day as that month's card of the
+    series (every date is a card of its own since round 30), and the visitor sees ONE workshop with a moved date,
+    not two events with different schedules. (A dated Drive flyer of
     the series on another day is taken in the same way, earlier: series_dated_flyers — and the host's listing of
     that day is then matched to it, merge_calendar_duplicates, and never reaches this step.) A month whose rule
     date is not skipped is the chair's to settle
@@ -2164,7 +2190,7 @@ def series_moved_dates(ctx: Ctx, listings: list[dict], recurring: list[dict]) ->
             for k in ("online_url", "platform", "meeting_id", "contact"):
                 if sp[k] and not ex.get(k):
                     ex[k] = sp[k]
-            fly = pick_flyer(flyers, day)
+            fly = pick_flyer(flyers, day, regular=_keeps_rule_time(ctx, ev, rule))
             if fly and not ex.get("flyer_url"):
                 ex.update(flyer_url=fly["url"], flyer_thumb=fly["thumb"])
             log.info("%s: %s lists it on %s, a month its rule skips — shown as that month's date",
@@ -2518,6 +2544,29 @@ def pin_event_slugs(ctx: Ctx, events: list[dict], previous: Any) -> list[dict]:
     for ev in events:
         ev.setdefault("extra", {})
         if ev.get("category") in _OWN_ADDRESS:
+            # (round 50) a content/events file written up for a calendar listing (merge_calendar_duplicates: its
+            # calendar_ids) keeps its file's name as its address; the listing's readable address of the last file, when
+            # it is another, sends people on to it (its aliases, as a moved listing's), and so does its "ev-…" one
+            # (eleventy/event-redirects.js oldAnchors reads calendar_ids)
+            ex = ev["extra"]
+            own = str(ex.get("slug") or "")
+            # (and what the last file gave this event: once merged away, its listing is in no later file — and the
+            # magazine may drop the listing —, so its old addresses come from the event's own last record, every
+            # sync after the first; the last READABLE_ALIASES_KEEP of each)
+            mine = before.get(str(ev.get("id")), {}) if ev.get("id") else {}
+            ids = [str(i) for i in [*(mine.get("calendar_ids") or []), *(ex.get("calendar_ids") or [])] if i]
+            ids = list(dict.fromkeys(ids))[-READABLE_ALIASES_KEEP:]
+            if ids:
+                ex["calendar_ids"] = ids
+            kept = [a for a in [*(mine.get("slug_aliases") or []), *(ex.get("slug_aliases") or [])] if isinstance(a, str) and a]
+            for lid in ids:
+                gx = before.get(lid, {})
+                kept += [a for a in [*(gx.get("slug_aliases") or []), gx.get("slug")] if isinstance(a, str) and a]
+            kept = [a for a in dict.fromkeys(kept) if a != own][-READABLE_ALIASES_KEEP:]
+            if kept:
+                ex["slug_aliases"] = kept
+                for a in kept:                  # (reserved: a new event of that day and title ends in "-2")
+                    owner.setdefault(a, "")
             continue
         day = _event_day(ctx, ev)
         if not day:
@@ -4931,8 +4980,11 @@ def main(argv: list[str] | None = None) -> int:
                     log.warning("skipped %s: %s: %s", it.get("id"), type(e).__name__, e)
             cols[name] = kept
         # The Documents page's official documents: each once (same file / superseded / language editions → one entry);
-        # What's New follows (an entry of a merged document points at the entry that took it over).
-        cols["pdfs"], pdf_swaps = PDF.curate(cols["pdfs"])
+        # What's New follows (an entry of a merged document points at the entry that took it over). Since round 50 the
+        # price sheets older than the newest announced price change carry extra.old_prices (rule e: the settings'
+        # price_changes, checked — their problems are reported by price_change_specs —, on the build's own day).
+        cols["pdfs"], pdf_swaps = PDF.curate(cols["pdfs"], price_changes=PC.specs(ctx.cfg)[0],
+                                             today=ctx.today_local.isoformat())
         wn_plan = PDF.remap_plan(wn_plan, pdf_swaps)
         finish_meta(meta, meta_wanted, i18n)
         if not shop_kept:       # (a kept shop.json is the last build's, already finished)

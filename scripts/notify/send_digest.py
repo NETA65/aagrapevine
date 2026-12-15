@@ -21,7 +21,8 @@ day being its Central calendar day:
     (first_seen) — a file named after an earlier meeting is in the edition of the month it was added —,
     each file with its own date (a dated flyer is an event, not an upload), the photos ONE row per album
     and the magazine covers added in P ONE row per magazine ("Grapevine covers: 131 added" — counted on the
-    day the site first had them, whatever issue they are of)
+    day the site first had them, whatever issue they are of; since round 50 the intro counts only the covers of
+    recent issues, an older issue's being the archive's: cover_is_archive)
   * the magazine issues whose stories came out online in P (articles.json extra.pub_date; a story without
     one: the day its issue came out online, never first_seen), each with a few highlights — free to read
     first, then members' stories (the writers' stories are in their own section) — and a link to all its
@@ -1301,6 +1302,36 @@ def cover_when(item: dict) -> str | None:
     return item.get("first_seen") or item.get("date") or None
 
 
+# (since round 50) community.js COVER_NEWS_MONTHS: the issues whose covers are the month's news
+COVER_NEWS_MONTHS = 3
+
+
+def cover_is_archive(item: dict, ed: dict) -> bool:
+    """A cover added in the edition's month that is an ARCHIVE addition, not news (community.js coverIsArchive —
+    keep them equal): its issue is older than the month the edition covers and the COVER_NEWS_MONTHS - 1 months
+    before it (next month's cover, added early, is news). The one-time import of 1,051 covers of the 1940s to 2026
+    in November 2026 made the edition say "new in November: 1,276", 82% of them old covers. The covers row still
+    lists them all ("Grapevine covers: 1,051 added"); the intro counts only the news (archive_counts). A cover with
+    no issue month is news."""
+    c = (item.get("extra") or {}).get("cover") or {}
+    key = str(c.get("key") or "")
+    if not re.fullmatch(r"\d{4}-\d{2}", key):
+        try:
+            year = int(c.get("year"))
+        except (TypeError, ValueError):
+            year = 0
+        months = c.get("months") if isinstance(c.get("months"), list) else []
+
+        def num(v: Any) -> int:
+            try:
+                return int(v)
+            except (TypeError, ValueError):
+                return 0
+        month = num(c.get("month")) or (num(months[0]) if months else 0) or 1
+        key = f"{year}-{month:02d}" if year > 0 else ""
+    return bool(key) and key < month_add(ed["key"], -(COVER_NEWS_MONTHS - 1))
+
+
 def is_album_media(item: dict) -> bool:
     """A photo or video of an album on /photos/ (committee.js isPhotoItem) — not a flyer or a slide."""
     return item.get("kind") in PHOTO_KINDS and (item.get("category") in ("photos", "other") or not item.get("category"))
@@ -1352,8 +1383,9 @@ def month_news(now: datetime, ed: dict) -> dict[str, list[dict]]:
     {"id": "album:<key>", "kind": "album", "_album": True, "_count": photos, "_when": the newest photo's
     date, "_names": {"en", "es"}} (the e-mail links /photos/; the page, the album's own anchor), and the magazine
     covers added in the month one entry per magazine (is_cover; counted on first_seen — cover_when):
-    {"id": "covers:<gv|lv>", "kind": "album", "_album": True, "_covers": "gv" | "lv", "_count": covers, "_when": the
-    newest first_seen, "url": "/photos/?mag=<gv|lv>#covers"} — "Grapevine covers: 131 added" (build_rows).
+    {"id": "covers:<gv|lv>", "kind": "album", "_album": True, "_covers": "gv" | "lv", "_count": covers, "_archive":
+    those of an older issue (cover_is_archive), "_when": the newest first_seen, "url": "/photos/?mag=<gv|lv>#covers"}
+    — "Grapevine covers: 131 added" (build_rows).
     `_when` is the date an item counts on (a scheduled post's `publish` day, a post's or an upload's
     first_seen …); the item keeps its own `date` (a committee file's row shows the date in its name)."""
     today = to_central(now).date().isoformat()
@@ -1406,8 +1438,10 @@ def month_news(now: datetime, ed: dict) -> dict[str, list[dict]]:
         for p in members[1:]:
             if parse_dt(p["_when"]) > parse_dt(newest["_when"]):
                 newest = p
+        # (_archive: how many of them are an older issue's cover — cover_is_archive)
         found[f"covers:{pub}"] = {"id": f"covers:{pub}", "kind": "album", "source": "drive", "category": "photos",
                                   "_group": "drive", "_album": True, "_covers": pub, "_count": len(members),
+                                  "_archive": sum(1 for p in members if cover_is_archive(p, ed)),
                                   "_when": newest["_when"], "title": "", "url": f"/photos/?mag={pub}#covers", "extra": {},
                                   "machine": []}
     # the committee's photos: one entry per album
@@ -1784,20 +1818,40 @@ def counts(data: dict) -> dict[str, int]:
             "announcement": len(g.get("announcement") or [])}
 
 
+def archive_counts(data: dict) -> dict[str, int]:
+    """(since round 50) The covers of older issues added in the month — an archive import, not the month's news
+    (cover_is_archive; community.js buildMonthlyDigest `archive`): `counts` counts them, the intro does not."""
+    return {"cover": sum(i.get("_archive") or 0 for i in data["groups"].get("drive") or [] if i.get("_covers"))}
+
+
+def news_count(data: dict) -> int:
+    """How many new things the month brought — the page's "149 new in September" (community.js buildMonthlyDigest
+    `total`): every count but the archive's covers (since round 50)."""
+    return sum(counts(data).values()) - archive_counts(data)["cover"]
+
+
 def total_count(data: dict) -> int:
     """How much the edition has to tell about its month — nothing means no e-mail. Events that took
     place come round every month (the booth, the committee meeting), so on their own they never turn a
-    quiet month (or a site whose updates stopped) into an e-mail."""
+    quiet month (or a site whose updates stopped) into an e-mail. The covers of older issues count here (their
+    rows are in the e-mail: the page's quiet check, `md.archive.cover`, is the same)."""
     return sum(counts(data).values()) + sum(len(v) for v in data["writers"].values())
 
 
+def count_text(n: int) -> str:
+    """A count the way /digest/ writes it (community.js countText: Intl.NumberFormat en-US / es-US): "1,051"."""
+    return f"{n:,}"
+
+
 def count_list(data: dict, lang: str) -> str:
-    """"89 magazine stories, 8 podcast episodes … and 1 bulletin post" (community.js digestCountList)."""
+    """"89 magazine stories, 8 podcast episodes … and 1 bulletin post" (community.js digestCountList). Since round
+    50 the covers counted are the month's news only (archive_counts), and every number is written "1,051"."""
     parts = []
-    for g, n in ((g, counts(data)[g]) for g in COUNT_ORDER):
-        if n:
+    archive = archive_counts(data)
+    for g, n in ((g, counts(data)[g] - archive.get(g, 0)) for g in COUNT_ORDER):
+        if n > 0:
             many, one = T[lang]["n"][g]
-            parts.append(one if n == 1 else many.format(n=n))
+            parts.append(one if n == 1 else many.format(n=count_text(n)))
     if len(parts) < 2:
         return parts[0] if parts else ""
     return f"{', '.join(parts[:-1])} {T[lang]['and']} {parts[-1]}"
@@ -1824,7 +1878,7 @@ def build_rows(group: str, items: list[dict], lang: str, links: Links, page: str
             many, one = t["covers_row"]
             name = t["covers"].get(it["_covers"], "")
             rows.append({"label": DRIVE_CATEGORIES["photos"][1 if lang == "es" else 0], "fg": C["vine"], "bg": C["vine_soft"],
-                         "title": one.format(name=name) if n == 1 else many.format(name=name, n=n),
+                         "title": one.format(name=name) if n == 1 else many.format(name=name, n=count_text(n)),
                          "url": links.page(it.get("url") or "/photos/", lang), "meta": "", "twin": ""})
             continue
         if it.get("_album"):
@@ -2646,13 +2700,16 @@ def main(argv: list[str] | None = None) -> int:
     links = Links(site_url)
 
     data = collect(now, ed["key"], max_per, highlights)
-    # the edition's own count — the page's "149 new in September", the e-mail's intro; total_count (the
-    # writers too, whose stories are among the magazine stories) only decides whether there is anything to send
-    items = sum(counts(data).values())
+    # the edition's own count — the page's "149 new in September", the e-mail's intro (since round 50 without the
+    # covers of older issues: news_count); total_count (the writers too, whose stories are among the magazine
+    # stories) only decides whether there is anything to send
+    items = news_count(data)
     shown = {k: v for k, v in counts(data).items() if v}
     writers = sum(len(v) for v in data["writers"].values())
+    archived = archive_counts(data)["cover"]
     log(f"the {name_en} digest ({ed['first']} to {ed['last']}): {items} item(s) {shown} writers={writers} "
-        f"· issues={len(data['issues'])} events={len(data['events'])}")
+        f"· issues={len(data['issues'])} events={len(data['events'])}"
+        + (f" · {archived} cover(s) of older issues (the archive's, not counted as news)" if archived else ""))
 
     subject = subject_of(data, cfg)
     html_body = render_html(data, cfg, links, max_per, subject)

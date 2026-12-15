@@ -99,6 +99,8 @@ class Contract(unittest.TestCase):
         base = read("src", "_includes", "layouts", "base.njk")
         head = base.split("<title>")[0]
         self.assertIn('localStorage.getItem("gvlv-prefs")', head)
+        # (contrast "Follow my device", the default: the device's own setting before the first paint too — round 50)
+        self.assertIn('matchMedia("(prefers-contrast: more)").matches', head)
         for attr in ("data-text", "data-spacing", "data-contrast", "data-motion", "data-saver"):
             self.assertIn(f'setAttribute("{attr}"', head, attr)
         self.assertIn("try {", head)
@@ -143,6 +145,10 @@ class Contract(unittest.TestCase):
         self.assertIn('"gvlv:prefs"', app)
         self.assertRegex(app, r"text: \[100, 115, 130, 150\]")
         self.assertRegex(app, r'saver: \["off", "on", "auto"\]')
+        # contrast: Normal / High / Follow my device — the default since round 50 (prefers-contrast: more → high)
+        self.assertRegex(app, r'contrast: \["normal", "high", "auto"\]')
+        self.assertIn('contrast: "auto", motion: "auto"', app)
+        self.assertIn('window.matchMedia("(prefers-contrast: more)")', app)
         # every storage access is guarded
         for m in re.finditer(r"localStorage\.(getItem|setItem|removeItem)", app):
             window = app[max(0, m.start() - 200):m.start()]

@@ -36,8 +36,9 @@
 @source "../js";
 @source "../../../eleventy";
 
-/* Dark mode is driven by <html data-theme="dark"> (set by app.js from
-   the saved choice or the OS preference). */
+/* Dark mode is driven by <html data-theme="dark"> (set before the first paint by base.njk's theme script, and by
+   app.js's moon / sun button, from the visitor's saved choice only — never the device's setting: a first visit is
+   always light). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 /* Wide AND tall screens (from 1536 × 896px): where a third column can stick beside taller ones
    (the home page's "Write for the magazines"); on shorter windows the layout keeps the 2xl-less
@@ -125,7 +126,12 @@
 
 :root {
   /* Layout (same in both themes) */
-  --gutter: clamp(1rem, 3.5vw, 4.5rem);  /* container-page side padding: 16px phone → 72px max */
+  /* container-page side padding: 16px phone → 72px max — and never less than the screen's safe area at the sides
+     (since round 50: an iPhone held sideways has its notch / Dynamic Island and rounded corners in a ~47px strip
+     on the left or right, and the page asks for the whole screen, base.njk viewport-fit=cover: the logo, headings
+     and the Menu button sat under them). iOS reports the same inset on both sides, so one value serves both; every
+     user of --gutter (the full-bleed rails, the Aa panel's offset, the media bars) follows. 0 elsewhere. */
+  --gutter: max(clamp(1rem, 3.5vw, 4.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --header-h: 4rem;                        /* the fixed site header (partials/header.njk, h-16) */
   --sticky-top: calc(var(--header-h) + 1.5rem); /* where sticky asides stop (sticky-aside), = the anchor offset */
 
@@ -150,7 +156,11 @@
   --c-vine: #2f6e2c;
   --c-vine-soft: #e7f3e3;
   --c-danger: #b42318;
-  color-scheme: light;
+  /* "only light" (since round 50), not plain "light": a browser that darkens sites by itself (Chromium's "Auto Dark
+     Mode for Web Contents", Android Chrome's "darken websites") ignores plain "light" and drew an inverted page on a
+     first visit — the owner's rule is light on a first visit, whatever the device. The site's own dark theme (below,
+     a saved choice) keeps "dark", and print keeps light (@media print at the end). */
+  color-scheme: only light;
 }
 :root[data-theme="dark"] {
   --c-paper: #121019;
@@ -183,6 +193,27 @@
 @layer base {
   /* font-synthesis-style: Inter's italic text is the upright face slanted (no Inter italic file: "Fonts" above) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1.5rem); font-synthesis-style: auto; }
+  /* A modal dialog (showModal: the Documents preview, the Watch player, a flyer's preview, the tracker's) locks the page
+     behind it (since round 50): a swipe or the mouse wheel on its backdrop scrolled the long list behind it by a
+     thousand pixels or more, and the opener that gets focus back on close was left off screen. One rule for every
+     modal dialog; committee.js keeps its own lock for browsers without :has() / :modal. A dialog's own scrolling never
+     chains into the page. */
+  :root:has(dialog:modal) { overflow: hidden; }
+  dialog:modal { overscroll-behavior: contain; }
+  /* Form fields on a touch screen are at least 16px (since round 50): iPhone Safari zooms the page into a field set
+     smaller when it gets focus (a 14px dropdown — Documents' and Listen's sort, the story recorder's), and the visitor
+     has to pinch back out. A field that inherits its size gets the larger of 16px and its parent's; one set small with a
+     utility (text-sm, text-xs) is raised by the unlayered rule after this layer. Checkboxes, radios, ranges and buttons
+     are not text fields. */
+  @media (pointer: coarse) {
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]), select, textarea) { font-size: max(1rem, 1em); }
+  }
+  /* Headings wrap in even lines, never with their last word alone on a line ("…de / 2026", "Orientation / Workshop";
+     since round 50): every heading in the page (a card's, a list's — library, episodes, events), as card-h and the hero
+     title already did. balance, not pretty: Chrome's "pretty" left two-line titles as they were. A rule of an area that
+     sets its own keeps it. The longhand, text-wrap-style: the shorthand would also set text-wrap-mode to "wrap" and undo
+     a no-wrap the heading inherits. */
+  main :is(h2, h3, h4) { text-wrap-style: balance; }
   body { @apply bg-paper text-ink font-sans antialiased; font-feature-settings: "cv11", "ss01"; }
   h1, h2, h3, .font-display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.01em; }
   a { color: inherit; }
@@ -437,8 +468,10 @@
 
 @utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-muted; }
 @utility h-display { @apply font-display text-4xl font-semibold leading-[1.05] sm:text-5xl; }
-@utility h-section { @apply font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl; }
-@utility h-card { @apply font-display text-lg font-semibold leading-snug text-ink; }
+/* (h-section, h-card: text-wrap-style balance since round 50 — no title ends with one word alone on its last line, on
+   a <p> or a link too; the longhand keeps a no-wrap the title is given) */
+@utility h-section { @apply font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl; text-wrap-style: balance; }
+@utility h-card { @apply font-display text-lg font-semibold leading-snug text-ink; text-wrap-style: balance; }
 @utility lead { @apply text-lg leading-relaxed text-muted; }
 
 @utility card { @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)]; }
@@ -447,7 +480,10 @@
 @utility card-media { @apply relative aspect-video overflow-hidden rounded-t-[var(--radius-card)] bg-surface-2;
   & > img { @apply absolute inset-0 size-full object-cover; } }
 
-@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold no-underline transition disabled:opacity-50; }
+/* (text-center + text-wrap-style balance since round 50: a label that wraps — a long Spanish one on a 320px phone,
+   larger text — is centred in its pill in even lines, like the one-line buttons beside it; it was flush left. A
+   button that must stay left-aligned sets its own text-align, a later utility or an area rule) */
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-sm font-semibold no-underline transition disabled:opacity-50; text-wrap-style: balance; }
 @utility btn-primary { @apply btn bg-gv text-white hover:bg-gv-strong dark:text-paper; }
 @utility btn-lv { @apply btn bg-lv text-white hover:bg-lv-strong dark:text-paper; }
 @utility btn-secondary { @apply btn border border-line bg-surface text-ink hover:border-gv hover:text-gv; }
@@ -459,7 +495,9 @@
 @utility btn-on-dark { @apply btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20; }
 @utility btn-light { @apply btn bg-white text-[#07457c] hover:bg-white/90; }
 
-@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.7rem] leading-5 font-semibold; }
+/* (12px — text-xs — since round 50, the site's floor for small print a visitor reads: "In English", "New", a magazine's
+   name; it was 11.2px) */
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs leading-5 font-semibold; }
 @utility badge-gv { @apply badge bg-gv-soft text-gv; }
 @utility badge-lv { @apply badge bg-lv-soft text-lv; }
 @utility badge-grape { @apply badge bg-grape-soft text-grape; }
@@ -484,7 +522,12 @@
    The row keeps 0.25rem of room around the chips (focus rings, the 2px lift) and 2rem at the
    right end for the fade, so the last chip is never hidden under it when everything fits.
    scroll-padding-inline 2rem: a chip the row snaps to starts where the left fade ends, not under it — where app.js
-   also brings a chip that gets keyboard focus (the browser left it under a fade or out of sight). */
+   also brings a chip that gets keyboard focus (the browser left it under a fade or out of sight).
+   With a mouse (since round 50) a row that scrolls shows a thin scrollbar under the chips — from 640 to 1023px a row
+   hid up to half its chips and only Shift + wheel or Tab reached them. A row that fits shows none and is no taller (no
+   extra room below it: the bar takes its own room under the 0.25rem, or floats over it). Safari's older
+   ::-webkit-scrollbar needs its thumb drawn: a styled bar without one is invisible. Touch screens keep no bar (a
+   swipe). */
 @utility chip-row { display: flex; gap: 0.5rem; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x proximity; scroll-padding-inline: 2rem; scrollbar-width: none; margin: -0.25rem; padding: 0.25rem 2rem 0.25rem 0.25rem;
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
@@ -493,6 +536,8 @@
   & > * { flex-shrink: 0; scroll-snap-align: start; }
   &.is-scrolled { -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
                           mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent); }
+  @media (pointer: fine) { scrollbar-width: thin; &::-webkit-scrollbar { display: block; height: 6px; }
+    &::-webkit-scrollbar-thumb { border-radius: 9999px; background: var(--c-faint); } }
   @media (width >= 64rem) { flex-wrap: wrap; overflow: visible; padding-right: 0.25rem;
     &, &.is-scrolled { -webkit-mask-image: none; mask-image: none; } } }
 @utility chip-row-nowrap { display: flex; gap: 0.5rem; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain;
@@ -502,7 +547,9 @@
   &::-webkit-scrollbar { display: none; }
   & > * { flex-shrink: 0; scroll-snap-align: start; }
   &.is-scrolled { -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
-                          mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent); } }
+                          mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent); }
+  @media (pointer: fine) { scrollbar-width: thin; &::-webkit-scrollbar { display: block; height: 6px; }
+    &::-webkit-scrollbar-thumb { border-radius: 9999px; background: var(--c-faint); } } }
 
 /* ---------- Meta row: date · show · time · language ----------
    <p class="meta-row text-xs text-faint"><time …>Sep 24</time><span>Grapevine</span><span>7 p.m.</span></p>
@@ -662,7 +709,7 @@
             mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent); } }
 
 @utility empty-state { @apply rounded-[var(--radius-card)] border border-dashed border-line bg-surface/60 p-8 text-center text-muted; }
-@utility auto-note { @apply inline-flex items-center gap-1 text-[0.7rem] text-faint; }
+@utility auto-note { @apply inline-flex items-center gap-1 text-xs text-faint; }
 
 /* ---------- Small shared components ----------
    section-head / section-head-actions  the layout of ui.sectionHead (text left, actions right,
@@ -755,6 +802,12 @@
   @media (width >= 40rem) { .gv-hero, .page-hero { --hero-fade: 3.75rem; } }
   @media (width >= 48rem) { .gv-hero, .page-hero { --hero-min: 28rem; --hero-pad-top: 1.375rem; } }
   @media (width >= 64rem) { .gv-hero, .page-hero { --hero-min: 30rem; --hero-pad-top: 2.25rem; } }
+  /* …but on a SHORT screen (since round 50: below 32rem = 512px tall — a phone held sideways, a laptop at 200 % zoom,
+     1280 × 800 → 640 × 400) the hero is only as tall as its content: its 24–30rem filled the whole first screen with
+     the art, and /search/'s and /documents/' search box were below it. A tighter top too. The bottom fade stays, so the
+     page-overlap card under the hero keeps its room below the hero's last line. (After the width steps, so it wins;
+     the larger-text rule's min-height above uses the same variable.) */
+  @media (height < 32rem) { .gv-hero, .page-hero { --hero-min: 0px; --hero-pad-top: 0.75rem; } }
 
   /* Art layer (z 0) → scrim (z 1) → bottom fade (z 2) → content (z 3+) */
   .gv-hero-canvas { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
@@ -831,8 +884,8 @@
   /* head: small eyebrow h2 · the card's one link on its right · optional lead line */
   .hero-aside-h {
     display: flex; align-items: center; gap: 0.5rem; min-width: 0;
-    font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; line-height: 1.35;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ha-eyebrow);
+    font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ha-eyebrow);
   }
   .hero-aside-more {
     display: inline-flex; align-items: center; gap: 0.25rem; min-height: 2rem; margin-block: -0.25rem;
@@ -982,7 +1035,7 @@
   .gv-hero-eyebrow {
     display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%;
     margin-bottom: 0.875rem; padding: 0.3rem 0.8rem; border-radius: 9999px;
-    font-size: 0.7rem; font-weight: 600; line-height: 1.35; letter-spacing: 0.14em; text-transform: uppercase;
+    font-size: 0.75rem; font-weight: 600; line-height: 1.35; letter-spacing: 0.12em; text-transform: uppercase;
     color: rgb(255 255 255 / 0.92); background: rgb(255 255 255 / 0.1);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
@@ -1057,7 +1110,7 @@
 
   .page-nav { display: flex; align-items: center; gap: 0.75rem 1rem; padding: 0.5rem 0.75rem; }
   .page-nav-label { display: none; align-items: center; gap: 0.5rem; flex-shrink: 0; padding-left: 0.25rem;
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-muted); }
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
   @media (width >= 80rem) { .page-nav-label { display: inline-flex; } }
 
   @media print {
@@ -1129,6 +1182,22 @@ main > :is(.section, .section-tight, .page-start):not(.section-band):not(:has(~ 
 main > :not(script, template, dialog, style):not(:has(~ :not(script, template, dialog, style)))
   > :is(.section, .section-tight, .page-start):not(.section-band):not(:has(~ :not(script, template, dialog, style))) { padding-bottom: 0; }
 
+/* While an overlay locks the page (the menu drawer, a preview dialog, the photo lightbox: overflow hidden on <html>), the
+   room of the scrollbar it hides is kept (since round 50): with the classic 15–17px scrollbar of Windows (Chrome, Edge,
+   Firefox) the page and the fixed header's buttons jumped sideways as it opened and back as it closed. app.js measures
+   the scrollbar before the lock and sets --gv-sbw with class gv-sbw while the page is locked: the page gets that much
+   padding on the right and the header ends where it did; GLightbox's own fix (a margin on <body>) is not added on top.
+   Where scrollbars overlay the page (phones, macOS) the width is 0 and nothing happens. (Not scrollbar-gutter: stable —
+   a browser that hides its scrollbars, as the test browsers do, still kept 15px blank beside every page.) */
+:root.gv-sbw { padding-right: var(--gv-sbw); }
+:root.gv-sbw .site-header { right: var(--gv-sbw); }
+:root.gv-sbw .gscrollbar-fixer { margin-right: 0 !important; }
+
+/* A form field set small with a utility (text-sm, text-xs: Documents' sort, the story recorder's dropdowns) is 16px on a
+   touch screen too (since round 50; the fields that inherit their size: "Form fields on a touch screen" in Base) —
+   unlayered, so it wins over the utility: iPhone Safari zooms into a field under 16px. */
+@media (pointer: coarse) { :is(input, select, textarea):is(.text-xs, .text-sm) { font-size: max(1rem, 1em); } }
+
 /* A control that only works with JavaScript: hidden without it (html.js is set in <head>), shown
    from the first paint with it — unlike x-cloak, which pops it in when Alpine starts. */
 :root:not(.js) [data-js-only] { display: none !important; }
@@ -1163,6 +1232,94 @@ main > :not(script, template, dialog, style):not(:has(~ :not(script, template, d
      the one line that scrolls sideways on a screen was cut off at the sheet's edge, with its fade */
   :is(.chip-row, .chip-row-nowrap) { flex-wrap: wrap !important; overflow: visible !important; padding-right: 0.25rem !important;
     -webkit-mask-image: none !important; mask-image: none !important; }
+}
+
+/* Print, since round 50: on paper a page is its content, in ink — not the screen's controls, and no card cut in two.
+   (Measured with Chrome's own PDF of 26 key pages, Letter and A4, background graphics off and on.)
+   · Dark cards — the next committee meeting on /events/ (.cm-pinned), the countdowns on /meetings/ (.cm-count), the
+     magazines' cover panels (Contribute, About, Shop, Read): browsers leave backgrounds off paper by default, and their
+     white words printed pale grey (1.9–2.3:1 — the committee meeting's date and time among them), or white on a big
+     block of ink with background graphics on. On paper both ways: ink on white in a thin frame. The countdown's
+     tiles, the "Live" dot and the panels' drawings and blurred covers stay off. So do the solid fills under white
+     words elsewhere — a step's number, "New", a solid button's label, the next date's tile and day count, the price
+     switch's choice, "Meets today", a document's type on its drawn sheet (Documents: "Image", "Slides"): ink in a
+     ring of ink. A label laid over a picture — a video's length (Watch: .vid-dur, and "Short"), a story's "Area 65"
+     or "Texas" (Published: .pw-scope) — keeps its own small pill on paper (print-color-adjust: exact, as the
+     digest's badges): over a photo neither white nor ink words read without it.
+   · An event's page (partials/event-page.njk, events-committee.njk) prints the event — its card with how to join, its
+     quick facts, its dates — not the site around it: no breadcrumb, no buttons (Add to calendar, View flyer,
+     Organizer's page, Share, Make the Bingo cards — nor the links beside its sections' headings: "All dates", "See all
+     events"), no flyer thumbnails (stamp-sized on paper: 25 on the committee meeting's dates), no "Get ready",
+     "Next …", "Coming up", past events, flyers, magazines of the month or calendar subscription (GSR/DCM Central
+     5 → 2 Letter sheets, the committee meeting's dates 8 → 6). How to join and the addresses of an event's flyer and
+     organizer's page print from the templates' own print-only lines (hidden print:block), never from these buttons —
+     so a print-only line goes outside what this block hides (tests/browser/test_r50_print.py PrintOnly); a link in an
+     event's own text prints its address after its words (the md filter's data-paper: areas/committee.css .cm-md).
+   · /events/ and /meetings/: no filters, colour key, "Next 5 weeks" calendar, calendar subscription, countdown tiles
+     (nor the countdown's "this button turns green" hint: the button is off), buttons of the event cards and of the
+     groups ("Directions" / "Details" are words without their address on paper; the office's name under them stays),
+     and, closed, no "Past events" or "Add an event" fold — the AA offices' chips stay (they wrap: above). Closed, the
+     committee members' help (ui.memberHelp: Bulletin, Documents, Photos) is left off too: a bare heading. Every other
+     fold prints as before (Read's previous issues: their month, theme and number of stories). The "Add to calendar" and
+     "More" menus (details.cm-menu) and a closed "Set up in …" (details.cm-howto) are left off wherever they are —
+     Contribute's deadlines and the orientation's presentations too: a menu's word without its menu.
+   · Breaks: an event's card, a small date card, the quick facts and Meetings' countdowns, How to join, guest speakers,
+     steps and group cards are never cut, nor a small grey panel, a question with its answer, Contribute's closing "Send
+     it" box or Shop's customer-service numbers with their heading (each of those last three was alone, cut from its
+     words, on a last sheet); a year or month heading stays with what follows (break-after: avoid —
+     Chrome, Edge; Safari and Firefox ignore it there, so the year's box reaches 4rem further down, an empty ::after
+     taken back by its own margin, as the bulletin's headings). The cards print a little tighter and without their
+     shadow, and a GVR 101 lesson's three review questions closer together (its 4th sheet held question 3 alone).
+   · Folded answers print: Contribute's questions and "Show all …" lists, Shop's volume prices and older catalogs,
+     About's booth how-to — the details' content shown (::details-content: today's Chrome, Edge, Safari and Firefox; an
+     older browser prints the question alone, as before) without the "Show all" toggle. */
+@media print {
+  :is(.cm-pinned, .cm-count, .read-cover--gv, .read-cover--lv) {
+    background: none !important; box-shadow: none !important; border: 1px solid var(--c-line) !important; color: var(--c-ink) !important; }
+  :is(.cm-pinned, .cm-count, .read-cover--gv, .read-cover--lv) * { color: var(--c-ink) !important; text-shadow: none !important; }
+  :is(.cm-pinned, .cm-count) .cm-date-tile { background: none !important; border-color: var(--c-line) !important; }
+  .cm-tiles, .cm-count-art, .cm-live-dot, .read-cover-art, .read-cover-blur, .read-cover.has-cover::after, .drive-title { display: none !important; }
+  :is(.step-num, .badge-new, .cm-gvg-today, .is-next .cm-mini-tile, .read-num.text-white, .shop-seg-opt input:checked + span, .lib-sheet-ft) {
+    background: none !important; color: var(--c-ink) !important; border: 1.5px solid currentColor !important; }
+  :is(.is-next .cm-mini-tile, .read-num.text-white) * { color: var(--c-ink) !important; }
+  main :is(.btn-primary, .btn-lv) { background: none !important; color: var(--c-ink) !important; border: 1px solid currentColor; }
+  :is(.vid-dur, .vid-thumb > .badge, .pw-scope) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  :is(.cm-ev-btns, .evp-btns) > :is(a, details), .ev-org-btn, [data-evp-bingo], .evp-crumbs,
+  section[aria-labelledby^="evp-"] .section-head-actions > a, main details.cm-menu, a.cm-flyer-thumb, .evp-flyers,
+  :is(.cm-event, .cm-pinned) :is(a, summary):is(.btn, .btn-primary, .btn-secondary, .btn-ghost, .btn-lv, .btn-light, .btn-on-dark),
+  section:is([aria-labelledby="evp-prep-h"], [aria-labelledby="evp-past-h"], [aria-labelledby="evp-flyers-h"], [aria-labelledby="evp-flyer-h"], [aria-labelledby="evp-month-h"]),
+  div[data-lastmod="skip"]:has(#evp-next-h, #evp-coming-h), div#subscribe, div#subscribe + p,
+  #evp-all-dates ~ div:has(> .cm-subscribe), #evp-all-dates ~ div:has(> .cm-subscribe) + p { display: none !important; }
+
+  #ev-filters, .ev-legend, .ev-side-cal, .ev-side-sub, .cm-gvm-filters, .cm-gvg-btns, .cm-count-actions, .cm-count-actions + p,
+  details:is([data-cm-past], #how-events, #how-to-post, #how-docs, #share-photos):not([open]), details.cm-howto:not([open]) { display: none !important; }
+
+  :is(.cm-event, .cm-mini-card, .evp-facts-card, .cm-count, .cm-join, .cm-gvg, .cm-speaker, .cm-step) { break-inside: avoid; }
+  :is(.panel-muted, details.read-faq, .read-cta, #help) { break-inside: avoid; }
+  /* (round 50's acceptance) /contribute/'s cards — Why write?, the published writers' box, What you can send, How to
+     submit, the tips — and /meetings/' New to AA? and its two weekly open meetings' cards, whole on one sheet (Chrome
+     cut them at a sheet's foot: "See who from our Area got published", "Letters & opinions" | "Humor", "New to AA?",
+     "Send to La Viña"). The taller ones (the story lines' cards, the deadlines) still run on: a box taller than what is
+     left of a sheet would leave it half empty. */
+  :is(#why, #what, #submit, #tips) .card, .read-spot, #new-to-aa,
+  section[aria-labelledby="weekly-title"] article.card { break-inside: avoid; }
+  :is(.evp-facts-card .card-h, .evp-all-year, .cm-month-title) { break-after: avoid; }
+  .evp-all-year { break-inside: avoid; }
+  .evp-all-year::after { content: ""; display: block; height: 4rem; margin-bottom: -4rem; }
+  :is(.card, .cm-mini-card) { box-shadow: none !important; }
+  .cm-event { gap: 1rem !important; padding: 0.75rem 1rem !important; }
+  :is(.cm-event, .cm-pinned) .cm-date-tile { width: 4rem !important; height: 4.4rem !important; }
+  .cm-month + .cm-month { margin-top: 1.75rem; }
+  .cm-month-title { margin-bottom: 0.75rem; }
+  :is(.cm-month, #evp-all-dates) > ol.grid { gap: 0.75rem; }
+  body.o101-page .o101-q { padding: 0.75rem 1rem !important; }
+  body.o101-page .o101-opts { gap: 0.25rem; margin-top: 0.5rem; }
+  body.o101-page .o101-opt { min-height: 0; padding: 0.2rem 0.5rem; }
+  body.o101-page .o101-opt-letter { width: 1.35rem; height: 1.35rem; }
+
+  details:is(.read-faq, .read-more, .gvb-how, .shop-vol)::details-content { content-visibility: visible !important; display: block !important; }
+  details:is(.read-faq, .read-more, .gvb-how, .shop-vol) > summary:is(.btn, .btn-primary, .btn-secondary, .btn-ghost) { display: none !important; }
 }
 
 /* The menu's "Dark mode" switch (partials/header.njk, the drawer's first row): the row is the button
@@ -1224,8 +1381,8 @@ main > :not(script, template, dialog, style):not(:has(~ :not(script, template, d
   /* The phone menu lives at the end of <body> (x-teleport), outside .site-header */
   #mobile-drawer { display: none !important; }
   /* …and of the site footer only its copyright / reprint-permission notice (both its runs: the credits for the
-     publishers' text and graphics, and what the permission does not mean), in small type right under the page:
-     the publishers' credit lines go with their material on paper too (the covers, …; Home's daily quote also has
+     publishers' text and graphics, and what the permission does not mean), in small type (under the site's name
+     since round 50, below): the publishers' credit lines go with their material on paper too (the covers, …; Home's daily quote also has
      its own credit line in its card), while the link lists, buttons, "Last updated" and the disclaimer were an
      extra sheet under every page. (The digest and the share kit print without the footer: areas/community.css;
      the digest's edition prints the same notice at its foot instead — digest.njk .cm-dg-notice. So does one
@@ -1235,11 +1392,23 @@ main > :not(script, template, dialog, style):not(:has(~ :not(script, template, d
   .site-footer > :has(.site-footer-notice) { border: 0 !important; }
   .site-footer :has(> .site-footer-notice) { display: block !important; padding-block: 0 !important; }
   .site-footer-notice { font-size: 0.6875rem; line-height: 1.35; break-inside: avoid; }
-  /* (the page's last section ends 1rem above it, not the 4rem a coloured band keeps on the screen — on paper
-     that is only white, and it pushed the notice onto a sheet of its own: /es/shop/'s 14th) */
-  main > :is(.section, .section-tight, .page-start, .section-band):not(:has(~ :not(script, template, dialog, style))),
-  main > :not(script, template, dialog, style):not(:has(~ :not(script, template, dialog, style)))
-    > :is(.section, .section-tight, .page-start, .section-band):not(:has(~ :not(script, template, dialog, style))) { padding-bottom: 1rem !important; }
+  /* …printed ONCE, at the top of the first sheet, under the site's name (since round 50; body is a flex column: order
+     moves it there, in every browser). Under the page it went alone onto a last sheet of its own whenever the page's
+     last lines filled the sheet before — 8 of the round-50 audit's printouts (Shop, Contribute in Spanish, the
+     Arlington workshop, two GVR 101 lessons in Spanish; on A4 the GSR/DCM orientation, the Grapevine Meeting, the
+     committee meeting's dates): "break-before: avoid" on it moved nothing in Chrome, which looks for an earlier break
+     only among the boxes beside the one that asks — never inside the page's last grid or size container (the date
+     cards, a lesson's questions, Shop's phone numbers) — and is ignored there by Safari and Firefox. */
+  body > .site-header { order: -2; }
+  body > .site-footer { order: -1; margin-bottom: 1.25rem !important; }
+  /* (and nothing blank after the page's last lines — a padding or border that does not fit the sheet's foot is a sheet
+     of its own: the page's last section ends without its bottom padding and border (the 4rem a section or a coloured
+     band keeps on the screen; the lines after it that never print — an event page's flyer viewer, a lesson's
+     Previous / Next — don't count), and the room kept for the language banner goes too) */
+  body { padding-bottom: 0 !important; }
+  main > :is(.section, .section-tight, .page-start, .section-band):not(:has(~ :not(script, template, dialog, style, div[data-nosnippet], nav.section))),
+  main > :not(script, template, dialog, style, div[data-nosnippet], nav.section):not(:has(~ :not(script, template, dialog, style, div[data-nosnippet], nav.section)))
+    > :is(.section, .section-tight, .page-start, .section-band):not(:has(~ :not(script, template, dialog, style))) { padding-bottom: 0 !important; border-bottom-width: 0 !important; }
 }
 
 /* Utility: hide scrollbar on horizontal scrollers */

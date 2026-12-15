@@ -757,7 +757,8 @@ class TheirPages(unittest.TestCase):
                 with self.subTest(lang=lang, file=f.name):
                     start = c[:c.index(">")]
                     self.assertIn('data-group="calendar"', start)
-                    self.assertIn('data-kind="other calendar"', start, "the Grapevine & La Viña calendars' chip")
+                    # (round 50, the owner: and "Online" — every event one can join online)
+                    self.assertIn('data-kind="other calendar online"', start, "the Grapevine & La Viña calendars' chip")
                     self.assertIn('data-mode="online"', start)
                     self.assertIn('data-lang="en"', start)
                     self.assertIn("ev-tone-gv", c)

@@ -459,8 +459,34 @@ def _inline_city(part: str, state: str | None) -> str | None:
     return _title(run[0]) if len(run) == 1 else None
 
 
+# (round 50) Words La Viña's calendar writes half in Spanish, half in English, or cut short — fixed in a place's venue
+# when its display is tidied (_tidy_venue): "Convenció center" → "Convention Center" (the XLII Reunión's Maude Cobb
+# Convention Center in Longview). Only words, never an address: nothing here adds a street.
+_VENUE_WORDS = [(re.compile(r"(?i)\bconvenci[oó]n?\s+center\b"), "Convention Center")]
+# (round 50 review) the words that only END a venue's name: a part after a lone dot that starts with one is the rest of
+# that name ("Maude Cobb . Convention Center"); any other part is the next part of the place ("Iglesia San Juan . Salon
+# 2" → "Iglesia San Juan, Salon 2" — La Viña writes the dot as a separator)
+_NAME_ENDS = re.compile(r"(?i)^(?:convention\s+)?(?:center|centre|hall|auditorium|arena|pavilion|coliseum|building)\b")
+
+
+def _tidy_venue(s: str) -> str:
+    """A venue's words as people read them: _VENUE_WORDS fixed ("Convenció center" → "Convention Center"), and each
+    lone dot between words a comma — or a space before the words that end a name (_NAME_ENDS: "Maude Cobb . Convention
+    Center" → "Maude Cobb Convention Center")."""
+    for rx, rep in _VENUE_WORDS:
+        s = rx.sub(rep, s)
+    parts = [x for x in (p.strip(" ,") for p in re.split(r"\s+[.·]\s+", s.strip(" .,·"))) if x]
+    out = parts[:1]
+    for part in parts[1:]:
+        out[-1] += (" " if _NAME_ENDS.match(part) else ", ") + part
+    return out[0] if out else ""
+
+
 def parse_location(loc: str, title: str = "", website: str | None = None) -> dict:
-    """→ {display, city, state, country, online_url, platform}. `state` is a 2-letter US code."""
+    """→ {display, city, state, country, online_url, platform}. `state` is a 2-letter US code. Since round 50 a place
+    written with no comma before its state, its city run into the venue's name ("Maude Cobb . Convenció center
+    LONGVIEW TX 75604") is displayed as "<venue>, <City>, <ST> <ZIP>" ("Maude Cobb Convention Center, Longview, TX
+    75604": _tidy_venue) — the words that were read, nothing added; any other place as written."""
     loc = clean_text(re.sub(r"[*_]{1,3}", " ", loc or ""))      # "*Zoom ID: …*" markdown leftovers
     out: dict = {"display": loc or None, "city": None, "state": None, "country": None,
                  "online_url": None, "platform": None}
@@ -523,6 +549,13 @@ def parse_location(loc: str, title: str = "", website: str | None = None) -> dic
         cand = parts[state_idx - 1]
         if inline:
             out["city"] = _inline_city(cand, out["state"])
+            # (round 50) the display: the venue, the city as a name, then the state and ZIP code as written — the city
+            # only when it ends the venue's part (what _inline_city read), else the place stays as written
+            city = out["city"]
+            words, n = cand.split(), len(city.split()) if city else 0
+            if city and len(words) >= n and _fold(" ".join(words[-n:])) == _fold(city):
+                venue = _tidy_venue(" ".join(words[:-n]))
+                out["display"] = ", ".join(parts[:state_idx - 1] + ([venue] if venue else []) + [city] + parts[state_idx:])
         elif not re.search(r"\d", cand) and len(cand.split()) <= 4:
             if cand.isupper() and re.search(r"\w{2}", cand):
                 out["city"] = _title(cand)

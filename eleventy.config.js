@@ -13,10 +13,11 @@ import { iconSvg, iconSprite } from "./eleventy/icons.js";
 import { buildWarning, finishBuild } from "./eleventy/build-warnings.js";
 import { seoCheck } from "./eleventy/seo-check.js";
 import { updateLastmod } from "./eleventy/lastmod.js";
+import { MD_OPTIONS, mdHeadingPlan, mdSections } from "./eleventy/md-headings.js";
 import { offlineMedia, publishedFile } from "./scripts/build/booth-media-core.mjs";
 
 const require = createRequire(import.meta.url);
-const md = markdownIt({ html: false, linkify: true, breaks: true });
+const md = markdownIt(MD_OPTIONS);
 // Markdown written by the committee (bulletin posts, event descriptions) — the `md` filter. Raw HTML is
 // shown as text (html: false), so a post can never put a script on the page. Options, for text that
 // sits under a heading of its own: {{ body | md({ h: 3, lang: lang, name: title }) | safe }}
@@ -45,69 +46,19 @@ const md = markdownIt({ html: false, linkify: true, breaks: true });
 //         "(current prices [grapevine.neta65.org/shop/])", never "(current prices (…))").
 // A table comes in a box of its own that scrolls sideways on a phone (a named, focusable region, so a
 // keyboard can scroll it too); pictures load lazily.
-const mdSlug = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-  .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50).replace(/-+$/, "") || "section";
-// A heading's words as plain text ("Why it **matters**" → "Why it matters"; a link keeps its words):
-// tokens[i] is its heading_open, tokens[i + 1] the inline content.
-const mdHeadingWords = (tokens, i) => (tokens[i + 1]?.type === "inline" ? tokens[i + 1].children || [] : [])
-  .map((c) => (c.type === "text" || c.type === "code_inline" ? c.content : c.type === "softbreak" || c.type === "hardbreak" ? " " : ""))
-  .join("").replace(/\s+/g, " ").trim();
-// Every heading of the text at once (env is new for each render, so this runs once per text): its level
-// on the page — with option h, its depth among the headings above it that are bigger (a stack of the
-// text's own levels), never more than one step deeper — its words, and with option ids its id (from the
-// words of idsFrom's headings when it has as many). Sets the tokens' tags and ids; returns
-// [{ id, text, level }] in order.
-function mdHeadingPlan(tokens, env) {
-  const h = Math.min(6, Math.max(1, Number(env?.h) || 1));
-  const open = [], used = new Map(), list = [];
-  const heads = tokens.map((t, i) => (t.type === "heading_open" ? i : -1)).filter((i) => i >= 0);
-  let named = null;
-  if (env?.ids && env.idsFrom) {
-    const other = md.parse(String(env.idsFrom), {});
-    const words = other.map((t, i) => (t.type === "heading_open" ? mdHeadingWords(other, i) : null)).filter((w) => w !== null);
-    if (words.length === heads.length) named = words;
-  }
-  heads.forEach((i, k) => {
-    const t = tokens[i];
-    const lv = Number(t.tag.slice(1));
-    let tag = t.tag;
-    if (h > 1) {
-      while (open.length && open[open.length - 1] >= lv) open.pop();
-      tag = "h" + Math.min(6, h + open.length);
-      open.push(lv);
-    }
-    t.tag = tag;
-    const close = tokens.findIndex((c, j) => j > i && c.type === "heading_close");
-    if (close > 0) tokens[close].tag = tag;
-    const text = mdHeadingWords(tokens, i);
-    let id = "";
-    if (env?.ids) {
-      const base = `${env.ids}--${mdSlug(named ? named[k] : text)}`;
-      const n = (used.get(base) || 0) + 1;
-      used.set(base, n);
-      id = n > 1 ? `${base}-${n}` : base;
-      t.attrSet("id", id);
-    }
-    list.push({ id, text, level: Number(tag.slice(1)) });
-  });
-  return list;
-}
+// The headings' rules (ids, levels, words — mdSlug, mdHeadingPlan) live in eleventy/md-headings.js since the review of
+// round 50: the search index (eleventy/filters/library.js postSections) reads a post's sections with the same ones.
 const mdHeading = (tokens, idx, options, env, self) => {
   if (env && !env.hDone) { env.hDone = true; mdHeadingPlan(tokens, env); }
   return self.renderToken(tokens, idx, options);
 };
 // The sections of a text, for an "In this post" list: { h, ids, idsFrom } as given to `md` (the same ids). Its
 // top-level headings — or, when there is only one of them, the headings right under it ("# Details"
-// over "## Parking", "## Food" …). Fewer than two sections: [] (a list of one says nothing).
+// over "## Parking", "## Food" …). Fewer than two sections: [] (a list of one says nothing). (mdSections)
 const mdToc = (s, opts) => {
   if (!s) return [];
   const env = { ...(opts || {}) };
-  const list = mdHeadingPlan(md.parse(String(s), env), env).filter((x) => x.id && x.text);
-  if (!list.length) return [];
-  const top = Math.min(...list.map((x) => x.level));
-  let out = list.filter((x) => x.level === top);
-  if (out.length === 1) out = list.filter((x) => x.level === top + 1);
-  return out.length >= 2 ? out.map(({ id, text }) => ({ id, text })) : [];
+  return mdSections(mdHeadingPlan(md.parse(String(s), env), env)).map(({ id, text }) => ({ id, text }));
 };
 md.renderer.rules.heading_open = mdHeading;
 md.renderer.rules.heading_close = mdHeading;

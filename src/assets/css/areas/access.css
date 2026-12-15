@@ -13,7 +13,8 @@
 .gvlv-panel {
   position: fixed; z-index: 50;
   top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 0.5rem);
-  right: max(0.5rem, calc(max(0px, (100% - var(--container-page)) / 2) + var(--gutter) - 0.5rem));
+  /* (never in the screen's safe area at the right: an iPhone held sideways — since round 50) */
+  right: max(calc(0.5rem + env(safe-area-inset-right, 0px)), calc(max(0px, (100% - var(--container-page)) / 2) + var(--gutter) - 0.5rem));
   width: min(25rem, calc(100% - 1rem));
   max-height: calc(100dvh - var(--header-h) - env(safe-area-inset-top, 0px) - 1rem);
   overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
@@ -208,35 +209,48 @@ html:root.tts-bar-on {
 /*    normal spacing   100% 1248px · 115% 1440 · 130% 1616 · 150% 1872 */
 /*    relaxed spacing  100% 1408px · 115% 1632 · 130% 1840 · 150% 2112 */
 /*  → shown from (rem):     80 · 92 · 104 · 120  /  90 · 104 · 116 · 134 */
+/*  While the nav waits, the header's buttons (.site-actions: search,  */
+/*  ES / EN, Aa, theme, Menu) keep to the right edge (since round 50): */
+/*  their xl:ml-2 counts on the nav's auto margin to push them there,  */
+/*  and without the nav they sat right after the logo, Menu in the     */
+/*  middle of the header. Each block that shows the nav again gives    */
+/*  them back their 0.5rem.                                            */
 /* ------------------------------------------------------------------ */
 @media (width >= 80rem) {
   :root:where(.gv-prefs):is([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .site-nav { display: none; }
   :root:where(.gv-prefs):is([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .site-menu-btn { display: grid; }
   :root:where(.gv-prefs):is([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .site-drawer { display: block; }
+  :root:where(.gv-prefs):is([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .site-actions { margin-left: auto; }
 }
 @media (width >= 90rem) {
   :root:where(.gv-prefs)[data-text="100"][data-spacing="relaxed"] .site-nav { display: flex; }
   :root:where(.gv-prefs)[data-text="100"][data-spacing="relaxed"] :is(.site-menu-btn, .site-drawer) { display: none; }
+  :root:where(.gv-prefs)[data-text="100"][data-spacing="relaxed"] .site-actions { margin-left: 0.5rem; }
 }
 @media (width >= 92rem) {
   :root:where(.gv-prefs)[data-text="115"]:not([data-spacing="relaxed"]) .site-nav { display: flex; }
   :root:where(.gv-prefs)[data-text="115"]:not([data-spacing="relaxed"]) :is(.site-menu-btn, .site-drawer) { display: none; }
+  :root:where(.gv-prefs)[data-text="115"]:not([data-spacing="relaxed"]) .site-actions { margin-left: 0.5rem; }
 }
 @media (width >= 104rem) {
   :root:where(.gv-prefs):is([data-text="130"]:not([data-spacing="relaxed"]), [data-text="115"][data-spacing="relaxed"]) .site-nav { display: flex; }
   :root:where(.gv-prefs):is([data-text="130"]:not([data-spacing="relaxed"]), [data-text="115"][data-spacing="relaxed"]) :is(.site-menu-btn, .site-drawer) { display: none; }
+  :root:where(.gv-prefs):is([data-text="130"]:not([data-spacing="relaxed"]), [data-text="115"][data-spacing="relaxed"]) .site-actions { margin-left: 0.5rem; }
 }
 @media (width >= 116rem) {
   :root:where(.gv-prefs)[data-text="130"][data-spacing="relaxed"] .site-nav { display: flex; }
   :root:where(.gv-prefs)[data-text="130"][data-spacing="relaxed"] :is(.site-menu-btn, .site-drawer) { display: none; }
+  :root:where(.gv-prefs)[data-text="130"][data-spacing="relaxed"] .site-actions { margin-left: 0.5rem; }
 }
 @media (width >= 120rem) {
   :root:where(.gv-prefs)[data-text="150"]:not([data-spacing="relaxed"]) .site-nav { display: flex; }
   :root:where(.gv-prefs)[data-text="150"]:not([data-spacing="relaxed"]) :is(.site-menu-btn, .site-drawer) { display: none; }
+  :root:where(.gv-prefs)[data-text="150"]:not([data-spacing="relaxed"]) .site-actions { margin-left: 0.5rem; }
 }
 @media (width >= 134rem) {
   :root:where(.gv-prefs)[data-text="150"][data-spacing="relaxed"] .site-nav { display: flex; }
   :root:where(.gv-prefs)[data-text="150"][data-spacing="relaxed"] :is(.site-menu-btn, .site-drawer) { display: none; }
+  :root:where(.gv-prefs)[data-text="150"][data-spacing="relaxed"] .site-actions { margin-left: 0.5rem; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -600,4 +614,21 @@ kbd.ax-kbd, .ax-list kbd { display: inline-flex; min-width: 2.25rem; align-items
 .ax-quick-cta[aria-pressed="true"] { background: var(--ha-link); border-color: var(--ha-link); color: var(--ha-on-state); }
 @media (forced-colors: active) {
   .ax-quick-opt:has(:checked) > span, .ax-quick-cta[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Forced colours (Windows High Contrast) outside the panel — since   */
+/*  round 50. The current page in the phone drawer's lists and in the */
+/*  desktop dropdowns (Committee, Get involved) is marked by a pale    */
+/*  fill (and the GV blue in the drawer), both of which forced colours */
+/*  drop: there it gets an outline in the system's Highlight colour    */
+/*  (the top links and the committee's own bar keep their underline). */
+/*  Not while it holds the keyboard's focus: the focus ring shows.     */
+/*  The Watch page's video dialog (areas/media.css .media-dialog, no   */
+/*  border on the screen) gets an edge, as the flyer and Documents     */
+/*  dialogs have.                                                      */
+/* ------------------------------------------------------------------ */
+@media (forced-colors: active) {
+  :is(#mobile-drawer, [id^="nav-menu-"]) a[aria-current]:not(:focus-visible) { outline: 2px solid Highlight; outline-offset: -2px; }
+  .media-dialog { border: 1px solid CanvasText; }
 }

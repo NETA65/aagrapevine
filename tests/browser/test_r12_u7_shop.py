@@ -54,6 +54,9 @@ def open_shop(ctx, lang: str, errors: list):
     answered(page.goto(url(path), wait_until="load", timeout=60_000), path)
     page.wait_for_selector("#group-cost .shop-cost-grid:not([x-cloak])", state="visible", timeout=10_000)
     page.locator("#group-cost").scroll_into_view_if_needed()
+    # (round 50) the section is drawn as it comes near the screen (shop.css .shop-cv: content-visibility) — in the next
+    # frame, as a person sees it; until then the browser's innerText of its words is empty
+    page.evaluate("() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))")
     return page
 
 

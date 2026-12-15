@@ -69,6 +69,12 @@ TITLE_OVERRIDES: dict[str, str] = {
     "Formulario Pedido de Materiales Gratuitos .pdf": "Formulario de pedido de materiales gratuitos",
     # the page names only the edition ("The 30th Anniversary Edition!"), the file "2023_HG_Heartbeat…"
     "2023_HG_Heartbeat_of_AA_AVAILABLE-NOW.pdf": "The Home Group: Heartbeat of AA (30th Anniversary Edition)",
+    # (since round 50, audit content-12) the link says only "Announces A Price Increase" / "AA Grapevine, Inc. Anuncia un
+    # incremento de precio": no year, no publisher on the Documents page, next to the price sheets of 2022–2025; the
+    # file is AA Grapevine's news release of 2026-12-04 about its 2027 prices. The two titles are each other's
+    # translation (data/translations/overrides.yml), never machine-made.
+    "2027-Price-Increase-Release_anncmt.pdf": "AA Grapevine 2027 price increase (news release)",
+    "ESPANOL__2027-Price-Increase-Release_anncmt.pdf": "Aumento de precios de AA Grapevine en 2027 (comunicado de prensa)",
 }
 
 # Referrer page → category for the representative kits (these win over every other rule).

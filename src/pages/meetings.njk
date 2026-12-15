@@ -381,8 +381,8 @@ pageScripts: ["/assets/js/committee.js"]
       <details class="cm-menu">
         <summary class="btn-on-dark">{% icon "calendar-plus", "size-4" %} {{ "common.add_to_calendar" | t(lang) }} {% icon "chevron-down", "size-4 opacity-70" %}</summary>
         <div class="cm-menu-panel">
-          <a :href="gcal" href="{{ o.ev.gcal }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar</a>
-          <a :href="outlook" href="{{ o.ev.outlook }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com</a>
+          <a :href="gcal" href="{{ o.ev.gcal }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+          <a :href="outlook" href="{{ o.ev.outlook }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
           <button type="button" @click="downloadIcs()" data-cm-js>{% icon "download", "size-4" %} {{ "committee.cal.ics_file" | t(lang) }}</button>
           <p class="cm-menu-note" data-cm-js>{{ "committee.cal.reminder_timed" | t(lang) }}</p>
         </div>
@@ -535,7 +535,10 @@ pageScripts: ["/assets/js/committee.js"]
             <span class="block font-semibold text-ink">{{ d.start | fmtDate(lang, "long") }}</span>
             {#- with its end: "7:00 – 8:00 PM CDT" -#}
             <span class="block text-sm text-muted">{{ d.start | cmTimeSpan(d.end, lang) }}</span>
-            {% if d.speaker %}<span class="mt-0.5 flex items-center gap-1 text-sm text-muted">{% icon "mic", "size-3.5 shrink-0 text-faint" %}<span class="min-w-0 truncate">{{ "committee.meeting.speaker" | t(lang, { name: d.speaker.name }) }}</span></span>{% endif %}
+            {#- (since round 50) the guest speaker's line wraps — it was cut with "…" ("Orador(a) invitado(a): Ri…" in the
+                three-column rows at 1024px, no name at all on a 320px phone), and the name is its one useful part. The mic
+                stays by the first line (items-start, nudged to the text's middle). -#}
+            {% if d.speaker %}<span class="mt-0.5 flex items-start gap-1 text-sm text-muted">{% icon "mic", "mt-0.5 size-3.5 shrink-0 text-faint" %}<span class="min-w-0 break-words">{{ "committee.meeting.speaker" | t(lang, { name: d.speaker.name }) }}</span></span>{% endif %}
           </span>
           <span class="cm-next-badge badge-vine">{{ "committee.meeting.next_badge" | t(lang) }}</span>
         </li>
@@ -575,6 +578,9 @@ pageScripts: ["/assets/js/committee.js"]
         <button type="button" class="btn-secondary max-w-full" data-js-only data-copy="{{ m.chair_email or site.contact_email }}" aria-label="{{ 'common.copy' | t(lang) }} {{ m.chair_email or site.contact_email }}">{% icon "copy", "size-4 shrink-0" %} <span class="min-w-0 truncate">{{ (m.chair_email or site.contact_email) | replace("@", "@<wbr>") | safe }}</span></button>
         {#- without JavaScript: the address as text, to select and copy -#}
         <span class="self-center font-mono text-sm text-ink select-all break-all" data-nojs-only>{{ m.chair_email or site.contact_email }}</span>
+        {#- on paper (since round 50, print-5): the address beside "Email the chair", which prints as words only (the
+            Copy button is screen-only; without JavaScript the line above already shows it) -#}
+        <span class="hidden self-center font-mono text-sm text-ink break-all print:inline" data-js-only translate="no">{{ m.chair_email or site.contact_email }}</span>
       </div>
     </div>
 
@@ -910,7 +916,7 @@ pageScripts: ["/assets/js/committee.js"]
 <section class="section section-band" aria-labelledby="gvm-title"
   x-data="cmGvMeetings()" data-total="{{ gvm.total }}"
   data-count-label="{{ 'committee.gvm.showing' | t(lang, { total: gvm.total }) }}" data-count-label-one="{{ 'committee.gvm.showing_one' | t(lang, { total: gvm.total }) }}"
-  data-groups-one="{{ groupTpl.one }}" data-groups-many="{{ groupTpl.many }}" data-meetings-one="{{ countTpl.one }}" data-meetings-many="{{ countTpl.many }}" data-today-label="{{ 'committee.gvm.day_today' | t(lang) }}">
+  data-groups-one="{{ groupTpl.one }}" data-groups-many="{{ groupTpl.many }}" data-meetings-one="{{ countTpl.one }}" data-meetings-many="{{ countTpl.many }}" data-today-label="{{ 'committee.gvm.day_today' | t(lang) }}" data-partial="{{ 'committee.gvm.partial' | t(lang) }}">
   <div class="container-page">
     {#- /es/ with no Spanish-speaking group on these lists (computed: gvm.spanish): one line pointing to
         La Viña's weekly open meeting, at the top of this page -#}
@@ -1025,10 +1031,19 @@ pageScripts: ["/assets/js/committee.js"]
     </div>
     {% endif %}
 
-    {#- nothing matches the filters: its words only while that is true (Alpine x-text — never in the HTML, since round 35) -#}
+    {#- nothing matches the filters: its words only while that is true (Alpine x-text — never in the HTML, since round 35).
+        (since round 50, finders-4) Then a second line says what this list is — the groups that read Grapevine or La
+        Viña — and where any AA meeting is: the Area's AA offices (the "New to AA?" card at the top of this page) and,
+        on /es/ or for a search in Spanish words ("español", "spanish", "viña"…), La Viña's weekly open meeting —
+        "Longview", "Denton" or "español" ended at a bare "No meetings match". -#}
     <div class="empty-state mt-8" x-show="shown === 0" x-cloak>
       <span class="mx-auto mb-3 grid size-12 place-items-center rounded-full bg-surface-2 text-faint">{% icon "search", "size-6" %}</span>
       <p class="font-semibold text-ink" data-gv-say="{{ 'committee.gvm.none' | t(lang) }}" x-text="shown === 0 ? $el.dataset.gvSay : ''"></p>
+      <p class="mx-auto mt-2 max-w-xl text-sm" data-gv-say="{{ 'committee.gvm.none_any' | t(lang) }}" x-text="shown === 0 ? $el.dataset.gvSay : ''"></p>
+      <p class="mt-1 flex flex-wrap justify-center gap-x-5 text-sm font-semibold">
+        <a class="link tap-link" href="#weekly-open"{% if lang != "es" %} x-show="/spanish|espa[nñ]ol|vi[nñ]a|hispan|latin/i.test(q)"{% endif %}>{{ "committee.gvm.no_spanish_link" | t(lang) }}<span aria-hidden="true"> ↑</span></a>
+        <a class="link tap-link" href="#new-to-aa">{{ "newcomer.offices" | t(lang) }}<span aria-hidden="true"> ↑</span></a>
+      </p>
       <button type="button" class="btn-secondary btn-sm mt-4" @click="reset()">{% icon "rotate-ccw", "size-4" %} {{ "committee.gvm.f_reset" | t(lang) }}</button>
     </div>
     {% else %}

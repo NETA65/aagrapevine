@@ -553,7 +553,52 @@
 
     El [Kit del mes](/monthly/) tiene las revistas de este mes, las fechas límite para enviar historias y más formas de ponerlas a trabajar. Habla con tu RLV o GVR, lleva una idea a la próxima reunión de trabajo de tu grupo y comparte lo que funcione en la [reunión del comité](/meetings/#committee-meeting).
 
+# Reviewed 2026-12-14 (round 50 audit, content-4): machine translations shown on the Spanish pages (Home's newest
+# episode, /es/listen/, /es/read/, /es/published/, /es/instagram/, What's New, the digest) that left English words in
+# ("alguien else", "¡ON THE UP Y UP!", "Creciendo Sober") or read as nonsense ("Dios disparó", "una madre está
+# obsesionada una inesperada explosión", "Flexione su hueso gracioso", "experiencia humectante"). A title's fix also
+# fixes it with its " [Season …]" tail; a sentence's fix also fixes the longer texts it is part of (the next update
+# translates the rest of them again). The only names here are those AA Grapevine's own texts give (its podcast's
+# hosts and guests, by first name, as in the episode lines above); a caption's sentence that names a member is left to
+# the machine.
+# --- titles (magazine stories, podcast episodes and videos, Instagram posts, the published writers' list)
+"Through Someone Else’s Eyes": { es: "A través de los ojos de otra persona" }
+"Through Someone Else's Eyes": { es: "A través de los ojos de otra persona" }
+# a "God shot": a moment where a member sees a Higher Power at work; "make mine a double" is a bar order
+"God Shot—Make Mine a Double": { es: "Un toque de Dios: ¡que sea doble!" }
+"Meeting Makers Make it": { es: "Los que van a las reuniones lo logran" }
+# a longtimer in Tasmania ("Down Under": Australia)
+"Staying Connected Down Under": { es: "Seguir conectado en Australia" }
+"ON THE UP AND UP!": { es: "¡CON TODA HONESTIDAD!" }
+"MY HAT FITS NOW!": { es: "¡AHORA SÍ ME QUEDA EL SOMBRERO!" }
+# the 1950s column whose stories the two lines above sum up (14 times on /es/published/): "grass roots" are the
+# groups and their members; the machine wrote "De las raíces de la hierba" (since round 50, review)
+"From the Grass Roots": { es: "Desde las bases" }
+"Growing up Sober": { es: "Crecer sobrio" }
+"Sober today": { es: "Sobrio hoy" }
+"Sober and anonymous": { es: "Sobrio y anónimo" }
+"GV Plays: Victor E. and The Slogans": { es: "Obras de GV: Victor E. y los lemas" }
+# --- the stores' December offer (Instagram, What's New): "Golpea el aumento de precios", "¡Beat the Price + …"
+"Beat the price increase. Free shipping in December.": { es: "Adelántate al aumento de precios. Envío gratis en diciembre." }
+"Beat the Price + Free Shipping on all products!": { es: "¡Adelántate al aumento de precios y aprovecha el envío gratis en todos los productos!" }
+# --- AA Grapevine's monthly cartoon caption contest (Instagram): the sentence every month's post ends with
+"Flex your funny bone If a great caption springs to mind when you look at our following cartoon pictures. www.aagrapevine.org/submit-caption": { es: "Ejercita tu sentido del humor: si se te ocurre una buena leyenda al ver nuestras siguientes caricaturas, envíala en www.aagrapevine.org/submit-caption" }
+# --- story and episode summaries
+"While heading home from a meeting on a snowy Christmas Eve, a mom is gifted an unexpected burst of gratitude": { es: "De regreso a casa después de una reunión, en una Nochebuena nevada, una madre recibe de regalo un inesperado arranque de gratitud" }
+"He’s gotten through moves, loved one’s deaths, viral meningitis and age issues, and he hasn’t had a drink since 1970": { es: "Ha pasado por mudanzas, la muerte de seres queridos, una meningitis viral y los achaques de la edad, y no se ha tomado un trago desde 1970" }
+"Don and Sam interview Josh E., a General Service Board Trustee and current Chair of the AA Grapevine Board of Directors.": { es: "Don y Sam entrevistan a Josh E., custodio de la Junta de Servicios Generales y actual presidente de la Junta Directiva de AA Grapevine." }
+"Don reports from the Southeast Regional Forum and Sam visits the National AA Technology Workshop.": { es: "Don informa desde el Foro Regional del Sudeste y Sam visita el Taller Nacional de Tecnología de AA." }
+"Don reports from the Southeast Regional Forum and Sam visits the National AA Technology…": { es: "Don informa desde el Foro Regional del Sudeste y Sam visita el Taller Nacional de Tecnología…" }
+"Don and Sam share information about the AA Armed Services Interview Project.": { es: "Don y Sam comparten información sobre el Proyecto de Entrevistas de AA en las Fuerzas Armadas." }
+"Raised in a religion he came to despise, Chris was a “full blown alcoholic” by the time he was 14.": { es: "Criado en una religión que llegó a despreciar, Chris ya era un «alcohólico hecho y derecho» a los 14 años." }
+"Crystal shares with Sam and Olis about the humbling experience of reading the Big Book outloud with her sponsor, and how learning humility led to good relationships, improved self esteem and a newfound ability to not hold others to unreasonable expectations.": { es: "Crystal les cuenta a Sam y Olis la lección de humildad que vivió al leer en voz alta el Libro Grande con su madrina, y cómo aprender la humildad la llevó a tener buenas relaciones, una mejor autoestima y una nueva capacidad de no exigirles a los demás lo que no es razonable." }
+# --- the Documents page (since round 50, content-12): AA Grapevine's 2027 price release, titled in
+# scripts/sync/crawl_rules.py TITLE_OVERRIDES (its link said only "Announces A Price Increase")
+"AA Grapevine 2027 price increase (news release)": { es: "Aumento de precios de AA Grapevine en 2027 (comunicado de prensa)" }
+
 # --- Spanish → English ------------------------------------------------
+# The Spanish edition of AA Grapevine's 2027 price release (since round 50, content-12: crawl_rules.py TITLE_OVERRIDES)
+"Aumento de precios de AA Grapevine en 2027 (comunicado de prensa)": { en: "AA Grapevine 2027 price increase (news release)" }
 # Committee files (Google Drive; the Documents page): La Viña's flyer is in Spanish, so is its file name
 "Nueva reunión abierta de La Viña - jueves a las 12 p. m. (hora del Este) por Zoom": { en: "New La Viña Open Meeting - Thursdays at 12 PM Eastern on Zoom" }
 # …and its newest flyer without a month (Drive flyers/, 2026-11-12; the edition of 2026-11-07 went to the Drive's

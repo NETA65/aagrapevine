@@ -554,8 +554,11 @@ What the newer pages do:
   speakers — [Changing settings](#the-committee-meeting-google-meet-and-the-guest-speakers)),
   our own **Grapevine Meeting** (`#grapevine-meeting`: the 1st Wednesday, online, in English), the **Grapevine
   meetings** of local groups (`#grapevine-meetings`: our Area first, then each nearby area — filters for place,
-  day, in person / online and "include nearby areas"; each card links to the meeting's page on the office's site, which has the
-  joining details and any changes), and the weekly open meetings (`#weekly-open`: each has **Add to calendar**, a
+  day, in person / online and "include nearby areas"; since round 50 the place box finds a group by the start of any word
+  of its card, its state's whole name ("Oklahoma"), its region ("East Texas") and how it meets ("online", "en persona"),
+  shows the groups with any of two words when none has both — and says so —, and the filters stay in the address,
+  `/meetings/?q=tyler&day=3`, through a reload, the language switch and a shared link; each card links to the meeting's
+  page on the office's site, which has the joining details and any changes), and the weekly open meetings (`#weekly-open`: each has **Add to calendar**, a
   weekly repeating entry for Google Calendar or as a calendar file for Apple and Outlook). On the page the weekly
   open meetings come first, right under *New to AA?* (open meetings: anyone interested in AA is welcome), then the
   committee meeting and the rest of the page, the Grapevine meetings of local groups last; the hero's jump links
@@ -699,12 +702,12 @@ breaks while you decide.
   stop the publish until it is changed too — and the Code check's browser check
   `tests/browser/test_r12_u4_aa_browser.py` checks the rate), and how the Accessibility page's settings cards look
   now.
-- **Pass it on (GVR / RLV corner):** La Viña's address for rep-list changes — the draft is
-  `preguntas@aagrapevine.org`; if La Viña names its own, put it in `config/site.yml` → `links:` →
-  `rlv_office_email`. Read the announcement, the welcome message and the two *Tell the office* e-mails (do the
-  offices want other details?), and say if the handover sheet needs a field added or dropped. The question of the
-  day now links a booth row's `source_url` when it is on an AA site or this site (two rows today link pages of
-  this site) — OK?
+- **Pass it on (GVR / RLV corner):** La Viña's address for rep-list changes — since round 50 (the owner's decision,
+  2026-12-14) `gvrc@aagrapevine.org`, the address La Viña's own *Manual del RLV* gives for an RLV's details
+  (`config/site.yml` → `links:` → `rlv_office_email`; before, the draft `preguntas@aagrapevine.org`). Read the
+  announcement, the welcome message and the two *Tell the office* e-mails (do the offices want other details?), and
+  say if the handover sheet needs a field added or dropped. The question of the day now links a booth row's
+  `source_url` when it is on an AA site or this site (two rows today link pages of this site) — OK?
 - **New to AA?:** all the card's words; "¿Eres nuevo en AA?" (masculine — "¿Llegas por primera vez a AA?" is an
   option); "tú" (the site's voice) where aa.org says "usted"; whether District 71 AA (a district site) stays in
   the office list; whether the card stays first on Meetings (on a phone it adds about one screen; with the weekly
@@ -1020,7 +1023,7 @@ Common changes:
 | Our Grapevine Meeting (1st Wednesday, Google Meet) | `recurring_events:` → the `grapevine-meeting` block — see [below](#our-grapevine-meeting-the-1st-wednesday-on-google-meet) |
 | Joining the weekly open meetings by phone (Zoom's dial-in numbers) | `phone_access:` — see [below](#joining-by-phone-the-weekly-open-meetings) |
 | Contact e-mail (also where the story recorder's *Email it to the committee* device report is addressed) | `site:` → `contact_email` and `meeting:` → `chair_email` |
-| The offices' addresses for *Tell the office* (GVR / RLV corner → Pass it on, and its handover sheet) | `links:` → `gvr_office_email`, `rlv_office_email` (any e-mail address; La Viña's is a draft — see [the GVR / RLV corner](#the-gvr--rlv-corner-pass-it-on-and-the-question-of-the-day)) |
+| The offices' addresses for *Tell the office* (GVR / RLV corner → Pass it on, and its handover sheet) | `links:` → `gvr_office_email`, `rlv_office_email` (any e-mail address; both `gvrc@aagrapevine.org` since round 50 — see [the GVR / RLV corner](#the-gvr--rlv-corner-pass-it-on-and-the-question-of-the-day)) |
 | The *New to AA?* card's aa.org links (Meetings, the 404 page) | `links:` → `aa_find`, `aa_is_aa_for_you`, `aa_meeting_guide` (each with its `_es` twin for `/es/`); its AA offices are the `meetings:` → `feeds` with `in_area: true` |
 | Which Drive panels are shown | `drive:` → `min_panel` |
 | The offices whose Grapevine meetings are listed (our Area and nearby) | `meetings:` → `feeds` (each with `region_label`; `enabled: false` hides the list) |
@@ -2232,7 +2235,10 @@ Nothing to do here: every update writes all of it, in both languages.
   Worth, Dec 12, 2026"; " — <city>" or " — <time>" when two would be the same), the year only once — a title that
   already has it says "Winter ACM 2027, February 21" — and then a short tail, which since round 43 says what kind of
   events these are: "· AA events — NETA 65", just "· AA events" when the title names NETA 65 ("NETA 65 Spring Assembly
-  2027, March 19 – 21 · AA events") or has more than 60 characters (about what a search result shows). Its description is
+  2027, March 19 – 21 · AA events") or — naming Grapevine, La Viña or GV/LV — would be over 65 characters with it (about
+  what a search result shows; a series' dates all take the tail of its longest, so one series never mixes them; since
+  round 50's acceptance a title that names none of ours keeps "— NETA 65" however long: every Area holds a GSR/DCM
+  orientation). A series' own page shows its name alone in the tab when its name and rule would be over 65 characters. Its description is
   its day, time, venue and city (an online one: "Online on Google Meet") and the start of its summary (at most 160
   characters, never how to join); its heading is its title. Once the event is over the next update says "This event is
   over" on its page and takes its Event out; the page stays while the site lists the event (the 12 newest past events, a
@@ -2811,11 +2817,14 @@ under "Committee", committee shorthand in the menus and about 250 KB of fonts on
 ### Reading & display settings and the Accessibility page
 
 The **Aa** button at the top of every page (in the Menu on phones) opens **Reading & display**: text size
-(100 / 115 / 130 / 150%), spacing (relaxed = the WCAG 1.4.12 text spacing), contrast (high, in light and
-dark mode), motion (follow the device / reduce: the vineyard art stops), **Read aloud** (the device's
+(100 / 115 / 130 / 150%), spacing (relaxed = the WCAG 1.4.12 text spacing), contrast (normal / high, in light and
+dark mode / follow the device — the default since round 50: high while the device asks for more contrast, as iOS's
+"Increase contrast" does), motion (follow the device / reduce: the vineyard art stops), **Read aloud** (the device's
 own voice reads the page, paragraph by paragraph, in the page's language), **Video captions**, then Data saver
 and the "Offline & app" part (above). The choices are saved on that device only (`localStorage "gvlv-prefs"`) and
-applied before the page is drawn; nothing is sent anywhere. **Reset to defaults** clears them.
+applied before the page is drawn; nothing is sent anywhere. **Reset to defaults** clears them. (Saved with `v: 2` since
+round 50: a "normal" contrast saved before then was only the old default every save carried, so it reads as "follow the
+device". The Accessibility page's one-tap **High contrast** shows the contrast in effect, the device's included.)
 
 - **Read aloud** starts from the part of the page on the screen: at the top of the page it starts at the
   beginning; scrolled down, at the first paragraph on the screen (in the page's main column, not a side column that
@@ -3433,8 +3442,10 @@ Nothing to set up: everything here builds itself from the podcast and YouTube sy
   monitor is wide it leaves a empty box … calculated dynamically from anywhere between 15 to 24"): as many videos as fill
   the rows of the columns the screen has — 24 in one to four columns, 20 in five —, **Load more** adds as many, and only
   the end of the list can be a short row, whatever the window's width or the text size. Details: [how-to/automatic-sources.md → YouTube](how-to/automatic-sources.md).
-- **Addresses that open a filtered list**, to copy and send: Listen `?show=…` / `?season=…` (as before) and
-  `?ep=<episode id>` (one episode, below); Watch `?type=` (the kinds shown, a comma list — `?type=short` the Shorts
+- **Addresses that open a filtered list**, to copy and send: Listen `?show=…` / `?season=…` (as before),
+  `?ep=<episode id>` (one episode, below) and, since round 50, `?q=<search>`, `?lang=en|es` (while the list has both
+  languages) and `?sort=old` — Listen's search reads a season and an episode as Watch's does ("season 2", "temporada 2",
+  "s2e5") and a word's plural finds its singular ("holidays" → "holiday"); Watch `?type=` (the kinds shown, a comma list — `?type=short` the Shorts
   alone, `?type=weekly` the weekly open meetings' recordings, `?type=weekly,podcast` both; written only when it is
   not the default), `?lang=es` or `?lang=en`, `?pl=<YouTube playlist id>` (every kind in that playlist — choosing
   **All playlists** then goes back to videos and Shorts unless a chip was changed; kinds chosen beside a playlist
@@ -3612,10 +3623,12 @@ meeting, our committee meeting (from the settings), where the new rep registers,
 for notes, with a QR code to the corner. No names anywhere (no name fields, no names in the messages); the words
 invite and never press — each group chooses its own rep. The browser's own Print still prints the page as before;
 the two sheets print only from their buttons. **Settings:** `config/site.yml` → `links:` → `gvr_office_email`
-(`gvrc@aagrapevine.org`) and `rlv_office_email` — **a draft:** `preguntas@aagrapevine.org` is AA Grapevine's
-Spanish help address, not one La Viña names for RLV changes; put La Viña's own address there if it names one (any
-valid e-mail address works; the Code check alone checks these two, so a change never stops the site from
-publishing). It also uses `meeting:` and `links:` → `gvr_register`, `rlv_register`.
+(`gvrc@aagrapevine.org`) and `rlv_office_email` — since round 50 `gvrc@aagrapevine.org` too, the address La Viña's
+own *Manual del RLV* (2025) gives for an RLV's details ("especificando en el asunto: Registro de RLV"; the owner's
+decision, 2026-12-14 — before, a draft: `preguntas@aagrapevine.org`, AA Grapevine's Spanish help address, which the
+decks still give for general questions in Spanish); put another there if La Viña names one (any valid e-mail
+address works; the Code check alone checks these two, so a change never stops the site from publishing). It also
+uses `meeting:` and `links:` → `gvr_register`, `rlv_register`.
 
 **Did you know? / ¿Sabías que…?** — one question a day from the booth display (the quiz, true-or-false and fill-in
 rows of `content/booth/booth.csv` that are on, inside their `from` / `until` dates and complete in the page's
@@ -3772,14 +3785,25 @@ round in a circle.)
   of file, beside the type: the committee's decks are the type *Presentations* / *Presentaciones* and the format
   *Slides* / *Diapositivas*), *Language*, *Year*,
   *Panel* (only once the Drive has two panels or more) and **Only new**. Each choice shows how many documents it
-  leaves; several in one filter add up. Sort: newest first, oldest first, title A–Z (best match while searching);
+  leaves; several in one filter add up — and (since round 50) so does each collection: its number is what it would show
+  under the search and filters of the moment ("price": *Flyers & postcards 3*), a collection with none dimmed. The
+  search finds a word's other forms (plurals; since round 50 an English -e word's -ing form and back: "price" finds the
+  *Pricing Update* — counted far below the word as typed, so "give" still lists *Give a Gift Subscription* before
+  *Giving Back*; never inside one of AA's phrases: "general service" is no "general servicing") and, among documents
+  of the same words, lists the newer first. Sort: newest first, oldest first,
+  title A–Z (best match while searching);
   cards or a list. On a phone the filters fold behind one button, and *Show 12 documents* at their end folds them
   again and brings the list into view. A filter with nothing left to show under the others hides with its heading.
 - **Cards:** a preview in the page's one dialog, Download (none for a Google Form or a file Drive cannot hand over),
   **Pinned** on a pinned flyer (pinned flyers come first whenever the list shows flyers only, newest first, with no
   search), **Present on the web** on a committee deck that is also one of the site's presentations, ONE **Sign up**
   button on a Google Form, "Added <date>" on a committee file whose name has no date, and a Panel badge when there
-  are two panels. A deck's first slide is shown whole; in the list (a phone's view) its column takes what the card
+  are two panels; since round 50 **Earlier prices** / **Precios anteriores** on a price sheet from before AA Grapevine's
+  newest price change (`extra.old_prices`, set by the sync — `scripts/sync/pdf_curate.py`), which comes after every
+  current document in every order but A–Z and in a search, and is never **New** (nor counted under *Only new*). A document in the other language says so with its code
+  ("ES") and, for screen readers, in words ("Document in Spanish"). The preview's Drive frame is out of the Tab order
+  (Drive's viewer kept a keyboard that Tabbed in): Tab goes round *Open*, *Download* and *Close*, and Escape closes it.
+  A deck's first slide is shown whole; in the list (a phone's view) its column takes what the card
   can spare beside the text, up to the Portfolio's phone thumbnail (128 × 72 px).
 - **Addresses** (each choice is kept in the address, so a filtered list can be shared or bookmarked):
   `q` (search), `src`, `cat` (type), `fmt`, `lang`, `year`, `panel`, `col` (collection), `new=1`, `sort`, `view` —
@@ -3794,7 +3818,9 @@ round in a circle.)
   with the members' how-to for a committee type. Links to places on the page (*Browse documents*, *How to add
   documents*) add no history entry: Back always leaves the page.
 - **Without JavaScript:** the 30 newest cards, then **every committee file by type** (the `<noscript>` list,
-  `#lib-all` — where the Meetings page's agendas link and *Committee files* land without JavaScript); the search box, collections, filters,
+  `#lib-all` — where the Meetings page's agendas link and *Committee files* land without JavaScript) and, since round
+  50, **the other documents by type** with their dates (`#lib-others`: every document is linked; never an old price
+  sheet); the search box, collections, filters,
   sort, view, *Load more* and the cards' Preview / Copy / Share need JavaScript and are not shown.
 - **For committee members · How to add documents** (`#how-docs`, folded at the bottom): the Drive path, the folder
   names in both languages and the two Drive buttons ([how-to/drive-panel-folder.md](how-to/drive-panel-folder.md)).

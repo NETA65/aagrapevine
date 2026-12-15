@@ -1,6 +1,6 @@
 # =====================================================================
 #  "Welcome to Panel 77" — the committee's welcome for new GVRs and RLVs in January 2027, at the start of Panel 77
-#  (2027–2028): the service position and registering, what the Area committee is and does, its monthly meeting
+#  (2027–2028): the service position and registering, what the Area's Grapevine and La Viña committee is and does, its monthly meeting
 #  (3rd Wednesday) and its new format with a guest speaker from January 20, 2027, our new Grapevine Meeting (1st
 #  Wednesday, from January 6, 2027), the weekly open meetings of Grapevine and La Viña, the Area's GSR/DCM
 #  orientations (January 17, 24 and 31, 2027), the yearly prices of 2027, the tools on the committee website, and
@@ -47,8 +47,8 @@ card:
     en: "Welcome to Panel 77: New GVRs and RLVs"
     es: "Bienvenida al Panel 77: nuevos RLV y GVR"
   summary:
-    en: "For January 2027: the GVR and RLV service position and how to register, what our Area committee does, its monthly meeting with a guest speaker from January 20, our new Grapevine Meeting, the weekly open meetings, the Area's GSR/DCM orientations, the 2027 prices, the tools on our website and how to reach us."
-    es: "Para enero de 2027: el puesto de servicio de RLV y GVR y cómo registrarte, lo que hace nuestro comité de Área, su reunión mensual con un(a) orador(a) invitado(a) desde el 20 de enero, nuestra nueva Reunión de Grapevine, las reuniones abiertas semanales, las orientaciones del Área para RSG y MCD, los precios de 2027, las herramientas de nuestro sitio web y cómo comunicarte con nosotros."
+    en: "For January 2027: the GVR and RLV service position and how to register, what our Area's Grapevine and La Viña committee does, its monthly meeting with a guest speaker from January 20, our new Grapevine Meeting, the weekly open meetings, the Area's GSR/DCM orientations, the 2027 prices, the tools on our website and how to reach us."
+    es: "Para enero de 2027: el puesto de servicio de RLV y GVR y cómo registrarte, lo que hace el comité de La Viña y Grapevine de nuestra Área, su reunión mensual con un(a) orador(a) invitado(a) desde el 20 de enero, nuestra nueva Reunión de Grapevine, las reuniones abiertas semanales, las orientaciones del Área para RSG y MCD, los precios de 2027, las herramientas de nuestro sitio web y cómo comunicarte con nosotros."
   audience:
     en: "For new GVRs and RLVs of Panel 77 (2027–2028), and the GSRs and DCMs who work with them: at the committee meeting, a district meeting or an orientation, online or in person."
     es: "Para los nuevos RLV y GVR del Panel 77 (2027–2028), y los RSG y MCD que trabajan con ellos: en la reunión del comité, en una reunión de distrito o en una orientación, en línea o en persona."
@@ -102,8 +102,8 @@ slides:
     notes: |
       WHEN: up while people arrive.
       SAY: Welcome, everyone, and congratulations: whether your group just elected you or you volunteered, you're now the link between your home group and AA's meeting in print. My name is {fill:first_name}, I'm an alcoholic, and I serve as {fill:presenter} for Northeast Texas Area 65.
-      {not:short} SAY: In about half an hour I'll share what the service position is, how our Area committee can help you, the dates to know this month, and where to find everything on our website.
-      {only:short} SAY: In about fifteen minutes I'll share how to get started, how our Area committee can help you, the dates to know this month, and where to find everything on our website.
+      {not:short} SAY: In about half an hour I'll share what the service position is, how our Area's Grapevine and La Viña committee can help you, the dates to know this month, and where to find everything on our website.
+      {only:short} SAY: In about fifteen minutes I'll share how to get started, how our Area's Grapevine and La Viña committee can help you, the dates to know this month, and where to find everything on our website.
       DO: Fill in the date and the place ({ui:customize} → {ui:your_details}), and choose the version: about 30 minutes, or the short one of about 15 ({ui:customize} → {ui:version}). Have the newest Grapevine and La Viña within reach to hold up. The only covers on the slides are the newest issues', on 'Your first month', and they show by themselves.
       TIP: This presentation and its notes are public on the committee's website. What you type in {ui:customize} stays on this device, but it shows on the screen: use service positions, not names.
 
@@ -121,7 +121,7 @@ slides:
     notes: |
       SAY: A GVR is a Grapevine representative, and an RLV is a La Viña representative, {lang:es}representante de La Viña{/lang}; some of us serve both magazines. Panel 77 is our Area's two years of service in 2027 and 2028, so many of us are starting a new term together, in our groups, our districts and the Area.
       SAY: Two housekeeping notes. Questions are welcome at any time; I'll also leave a few minutes at the end. And please don't take photos, screenshots or recordings of anyone: you're welcome to the slides, which are on our website.
-      SAY: One more thing: this is our Area committee's presentation. We share what we've learned from AA Grapevine and La Viña, but we don't speak for them.
+      SAY: One more thing: this is our Area's Grapevine and La Viña committee's presentation. We share what we've learned from AA Grapevine and La Viña, but we don't speak for them.
       DO: Online, paste the no-screenshot reminder in the chat, and make sure nobody is recording.
       {not:short} TRANSITION: Here's what we'll cover.
       {only:short} TRANSITION: Your first step, if you'd like: register.
@@ -133,12 +133,12 @@ slides:
     numbered: true
     items:
       - "Your service position, and registering"
-      - "Your Area committee: our two monthly meetings, and the guest speakers"
+      - "Your Area's Grapevine and La Viña committee: our two monthly meetings, and the guest speakers"
       - "In the Area this month, the 2027 prices and the tools on our website"
       - "How to reach us, and your questions"
     minutes: 0.5
     notes: |
-      SAY: Here's our half hour. First, what the service position is, and the first step most reps take: registering. Then who we are, your Area committee, with our two monthly meetings and the guest speakers who start in January. Then the Area's dates, the prices for 2027 and the tools on our website. And we'll finish with how to reach us, and your questions.
+      SAY: Here's our half hour. First, what the service position is, and the first step most reps take: registering. Then who we are, your Area's Grapevine and La Viña committee, with our two monthly meetings and the guest speakers who start in January. Then the Area's dates, the prices for 2027 and the tools on our website. And we'll finish with how to reach us, and your questions.
       TIP: Keep a steady pace: most of what's here is also on the committee website, so new reps can find it again.
       TRANSITION: Let's start with you.
 
@@ -203,19 +203,19 @@ slides:
       DO: If there's time and a connection, open one of the forms on the screen so people see how short it is. Never fill it in on the screen with anyone's details.
       TIP: The office asks for your own contact information; that's how it reaches you, and the magazines never print it. Registering is your choice, not a requirement. Our committee's GVR / RLV corner ({live:site}/gvr/#kits) links the same kits.
       SOURCES: aagrapevine.org/get-involved/become-grapevine-rep; aalavina.org/servicio/conviertete-en-rlv; aagrapevine.org/gvr-resources; aalavina.org/recursos; RLV Manual (2025), p. 7.
-      {not:short} TRANSITION: Now, who we are: your Area committee.
+      {not:short} TRANSITION: Now, who we are: your Area's Grapevine and La Viña committee.
       {only:short} TRANSITION: Now, who we are.
 
-  # ------------------------------------------------------------------ 2. YOUR AREA COMMITTEE
+  # ------------------------------------------------------------------ 2. YOUR AREA'S GRAPEVINE AND LA VIÑA COMMITTEE
   - id: "part-2"
     layout: "section"
     number: 2
-    title: "Your Area committee"
+    title: "Your Grapevine & La Viña committee"
     subtitle: "Two monthly meetings online, workshops, our table, and the website"
     accent: "grape"
     minutes: 0.25
     notes: |
-      SAY: Part two: your Area committee, the NETA 65 Grapevine and La Viña Committee, and how it can help you.
+      SAY: Part two: your committee, the NETA 65 Grapevine and La Viña Committee, and how it can help you.
       TIP: Say it warmly: the committee exists for the GVRs and RLVs. Every one of them is welcome at every meeting.
       TRANSITION: Here's what we do.
 
@@ -594,5 +594,5 @@ slides:
       This presentation was prepared by the NETA 65 Grapevine & La Viña Committee for local service use. It is not an official AA Grapevine, Inc. presentation, it is not AA Conference-approved literature, and it does not speak for AA as a whole or for AA Grapevine, Inc.
     notes: |
       NOT PRESENTED: this page keeps the record of where the words and facts come from.
-      SAY (if someone asks): This is our Area committee's welcome, for local service. It isn't Conference-approved literature or an official AA Grapevine, Inc. presentation, and it doesn't speak for AA as a whole.
+      SAY (if someone asks): This is our Area's Grapevine and La Viña committee's welcome, for local service. It isn't Conference-approved literature or an official AA Grapevine, Inc. presentation, and it doesn't speak for AA as a whole.
       UPDATE: nothing for the dates, the speakers and the prices: they come from the committee website. The orientations' slide leaves the show by itself after January 31, 2027.

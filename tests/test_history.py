@@ -80,6 +80,32 @@ class HistoryFileTest(unittest.TestCase):
                         if part == "title":
                             self.assertNotRegex(v, r"[a-z]{4,}\.$", "headings have no full stop")
 
+    def test_the_rows_the_checked_history_deck_settles(self):
+        """(round 50, audit content-5) The rows the committee's checked history deck (config/presentations/
+        history-grapevine-la-vina.yml) and the booth's quiz settle: Victor E. in July 1962 (the quiz's answer), "AA
+        Today" in 1960 (A.A.'s 25th anniversary), "Your Third Legacy" never "Bill W. and Dr. Bob use the Grapevine" (Dr.
+        Bob died in November 1950), the 1962 action's "retiring" delegates, La Viña "continues" (never "permanent"), and
+        no "spiritual streaks" — the facts, whatever the wording around them."""
+        by_title = {m["title"]["en"]: m for m in self.ms}
+        victor = next(m for m in self.ms if "Victor E." in m["title"]["en"])
+        self.assertEqual(victor["year"], "July 1962")
+        book = next(m for m in self.ms if "AA Today" in m["desc"]["en"])
+        self.assertEqual(book["year"], "1960")
+        legacy = next(m for m in self.ms if m["year"] == "December 1950")
+        self.assertNotRegex(legacy["desc"]["en"], r"Bill W\. and Dr\. Bob (use|introduce)")
+        self.assertNotRegex(legacy["desc"]["es"], r"Bill W\. y el Dr\. Bob (usan|presentan)")
+        gvr = next(m for m in self.ms if m["year"] == "1962")
+        self.assertNotIn("rotating", gvr["desc"]["en"])
+        self.assertNotIn("rotativos", gvr["desc"]["es"])
+        rows = json.dumps(self.ms, ensure_ascii=False)
+        self.assertNotRegex(rows, r"(?i)spiritual streaks|rachas espirituales|permanen")
+        self.assertIn("2001", {m["year"] for m in self.ms if m["type"] == "lavina"})
+        self.assertTrue(by_title)
+        # the booth's quiz says the same (content/booth/booth.csv)
+        quiz = next(ln for ln in (ROOT / "content" / "booth" / "booth.csv").read_text(encoding="utf-8").splitlines()
+                    if ln.startswith("quiz-gvhist-victor-e-debut,"))
+        self.assertIn("July 1962", quiz)
+
     def test_official_links(self):
         off = self.cfg["official"]
         self.assertEqual(set(off), {"grapevine", "lavina"})

@@ -426,5 +426,5 @@ slides:
       This presentation was prepared by the NETA 65 Grapevine & La Viña Committee for local service use. It is not an official AA Grapevine, Inc. presentation, it is not AA Conference-approved literature, and it does not speak for AA as a whole or for AA Grapevine, Inc.
     notes: |
       NOT PRESENTED: this page keeps the record of where the words and the addresses come from.
-      SAY (if someone asks): This is a short talk by our Area committee for local service. It isn't Conference-approved literature or an official AA Grapevine, Inc. presentation, and it doesn't speak for AA as a whole.
+      SAY (if someone asks): This is a short talk by our Area's Grapevine and La Viña committee for local service. It isn't Conference-approved literature or an official AA Grapevine, Inc. presentation, and it doesn't speak for AA as a whole.
       UPDATE: if an official address changes, change it on its slide ({ui:customize} → {ui:edit}) and tell whoever looks after the website, so config/site.yml `links:` follows.

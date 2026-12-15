@@ -7,13 +7,14 @@
 //             has no window.SITE, and "this month's page" ({month} below) is the month there
 //   shell     what is saved on install: styles (main.css, and Home's own home.css — the app's start page), scripts,
 //             the two main fonts and Fraunces' italic (Home's hero and quotes: Inter's italic is its upright face
-//             slanted), the header's logo, the favicons and the app icon,
+//             slanted), the header's logo, the favicons (the 96 px one is the footer's grape icon since round 50),
 //             and the two offline pages (/offline/, /es/offline/ — "Saved pages & app", also the
 //             stand-in for a page not saved; the worker keeps them up to date with the daily content,
 //             which doesn't change the version: sw-core.js refreshOffline); `required` is the part
 //             without which the worker does not install (the browser tries again later) —
 //             install-core.js (which phone, the "Install as an app" notice's rules) is optional:
-//             without it pwa.js links to the steps (/offline/#steps) instead
+//             without it pwa.js links to the steps (/offline/#steps) instead. With the browser's data saver on (or 2G)
+//             only `required` is fetched at install (sw-core.js; the rest is kept as pages use it)
 //   save      the pages "Save key pages for offline" keeps, in the visitor's language: home, Meetings,
 //             the Monthly toolkit hub (with the district report editor) and this month's page ({month},
 //             worked out in the worker — skipped when it is missing), Contribute, Shop, Published writers
@@ -36,8 +37,15 @@
 //             (BOOTH_SAVE), into its own cache, gvlv-booth-v1 — not by "Save key pages for offline".
 // Registered by src/assets/js/pwa.js with scope = base. Served from the base path, so its scope
 // can cover the whole site.
+// sw-core.js goes out without its comments (since round 50): they were more than half of the file, and the browser
+// downloads sw.js again whenever it changes — every deploy. esbuild reprints the code as it is (no minifying: names,
+// lines and syntax stay; a number may be written shorter, 6000 → 6e3) and drops every comment; the CONFIG line above
+// it is plain JSON, never passed through it (tests read it with a JSON parser). esbuild is loaded with require, so
+// render() stays synchronous (the tests build workers with it); without the site's npm packages (a test run without
+// `npm ci` — a build needs esbuild anyway, eleventy.config.js minifyScripts) the file goes out as it is.
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 
 export const data = {
   permalink: "/sw.js",
@@ -113,13 +121,14 @@ export function render(data) {
     // file (main.css "Fonts": its italic is the upright face slanted, offline too)
     a("assets/fonts/fraunces-latin-opsz-italic.woff2"),
     // the header's NETA 65 wordmark; the grape icon the pages name in their <head> (partials/icon-links.njk): a tab's
-    // favicon (the ICO, the SVG) and the 48 px one; the 192 px app icon (the footer, the install notice, the share
-    // posters)
+    // favicon (the ICO, the SVG) and the 48 px one; the 96 px one, the footer's grape icon on every page and the offline
+    // page's "the app's icon" (since round 50, 9.6 KB: it was the 23 KB 192 px app icon, shown at 44px; that one — the
+    // install notice's, the share posters' — is kept when a page uses it, like any picture)
     a("assets/img/logo-wide.png"),
     a("favicon.ico"),
     a("favicon.svg"),
     a("assets/img/favicon-48.png"),
-    a("assets/img/app-icon-192.png"),
+    a("assets/img/favicon-96.png"),
   ];
 
   // (relative to the base, like `save` and `files`; one show and one media folder for both languages)
@@ -129,7 +138,21 @@ export function render(data) {
   // ({month} in `save`) is the month there, as on the pages
   const tz = String(data.site?.timezone || "America/Chicago");
   const config = { version: v, base, tz, shell, required, offline, save, files, booth };
-  const core = fs.readFileSync(path.join("src", "_includes", "pwa", "sw-core.js"), "utf8");
   return `/* NETA 65 Grapevine / La Viña — service worker, version ${v}. Generated from src/pages/sw.11ty.js. */\n` +
-    `const CONFIG = ${JSON.stringify(config, null, 2)};\n\n${core}`;
+    `const CONFIG = ${JSON.stringify(config, null, 2)};\n\n${coreCode()}`;
+}
+
+/* sw-core.js without its comments (see the top of this file), made once per text of the file (tests build many
+   workers; `npm start` re-reads it when it changes). */
+let coreMemo = { src: null, code: "" };
+let esbuild;
+function coreCode() {
+  const src = fs.readFileSync(path.join("src", "_includes", "pwa", "sw-core.js"), "utf8");
+  if (coreMemo.src === src) return coreMemo.code;
+  if (esbuild === undefined) {
+    try { esbuild = createRequire(import.meta.url)("esbuild"); } catch (e) { esbuild = null; }
+  }
+  const code = esbuild ? esbuild.transformSync(src, { loader: "js", legalComments: "none", sourcefile: "sw-core.js" }).code : src;
+  coreMemo = { src, code };
+  return code;
 }

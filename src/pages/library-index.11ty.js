@@ -17,7 +17,8 @@
 //   links to each language edition, this page's first),
 //   pn (a committee file's panel number: the Panel facet; its name in the top-level `panels`),
 //   pin (one of the committee's pinned flyers — config/site.yml drive.pinned_flyers — its place from 1: "Pinned", and
-//   first whenever the list shows flyers only), wd (a deck's web presentation: /orientation/?present=<wd>).
+//   first whenever the list shows flyers only), wd (a deck's web presentation: /orientation/?present=<wd>),
+//   op (round 50: an old price sheet — extra.old_prices, the day the newest prices apply: "Earlier prices", listed last).
 // Top level beside them: lang, count, updated (the data's time) and h — the list's content version (round 41b): the page names
 // the one it was built with (lib-config `list`, the libIndexStamp filter), asks for it (?v=<h>) and draws an older one only
 // when that cannot be had, with a line that says so (one without `h`, from before: never).

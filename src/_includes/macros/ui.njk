@@ -108,9 +108,10 @@
                  { src: post2.image, href: post2.url, title: "La Viña" } ], lang,
                  { icon: "instagram", href: "/instagram/" | lurl(lang), linkLabel: "See all posts" }) }}
             items: src (as stored: "/assets/cache/ig/….webp" or an https address — NOT | url, the
-            build adds the site prefix itself), href, title, text (optional), alt (default: the title, for
-            image searches only — it names the link already, so the picture is aria-hidden; `quiet: true`:
-            an alt of its own, aria-hidden too), titleLang (e.g. "en" on a Spanish page). 1 item → a row
+            build adds the site prefix itself), href, title, text (optional), alt (default: the title; for
+            image searches only — the title names the link already, so the picture is always aria-hidden, an alt
+            of its own too: since round 50 a screen reader no longer hears a cover's words before the link's;
+            `quiet: true` is still accepted), titleLang (e.g. "en" on a Spanish page). 1 item → a row
             (picture left, title + text right) · 2 → two tiles side by side · 3–4 → compact rows (a small
             picture, the title and one line each). opts.ratio "square" (default) |
             "portrait" (3:4, covers and documents) | "video" (16:9). Pictures are loading="lazy"
@@ -344,7 +345,7 @@
   <ul class="hero-aside-main hero-aside-{{ layout }}" role="list">
     {%- for it in list %}{%- set ext = it.href.startsWith("http") -%}
     <li><a class="hero-aside-item" href="{{ it.href }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>
-      <span class="hero-aside-thumb is-{{ o.ratio or 'square' }}">{% if it.src %}<img src="{{ it.src }}" alt="{{ it.alt or it.title }}"{% if it.quiet or not it.alt %} aria-hidden="true"{% endif %} loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
+      <span class="hero-aside-thumb is-{{ o.ratio or 'square' }}">{% if it.src %}<img src="{{ it.src }}" alt="{{ it.alt or it.title }}" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
       <span class="hero-aside-item-body">
         <span class="hero-aside-item-title"{% if it.titleLang and it.titleLang != lang %} lang="{{ it.titleLang }}"{% endif %}>{{ it.title }}</span>
         {%- if it.text and layout != "tiles" %}<span class="hero-aside-item-text">{{ it.text }}</span>{% endif -%}
@@ -475,8 +476,15 @@
     A part with two states: write the new one ({ from: at, hidden: true }) right after the old one
     ({ until: at }) — GV.expire swaps such a pair together (the new one waits while the old one holds
     keyboard focus). A null window writes nothing (shopWindow gives null for a part that is over:
-    leave it out). -#}
-{% macro when(w) %}{% if w and (w.from or w.until) %} data-gv-when{% if w.from %} data-gv-from="{{ w.from }}"{% endif %}{% if w.until %} data-gv-expire="{{ w.until }}"{% endif %}{% endif %}{% if w and w.hidden %} hidden{% endif %}{% endmacro %}
+    leave it out).
+    A part still hidden (the state to come: "Book prices changed on January 1, 2027 …") is data-nosnippet too (since round
+    50): search engines must never quote it in a result as if it were in effect now. (The daily builds write the new
+    state as the current one once its moment has passed.) Its limits: Google honours data-nosnippet only on a span, a
+    div or a section — on a <p>, <ul>, <li> or <details> (most of these parts: the shop's price notes are <p>) it is a
+    hint at most; there the call site can put the words in a <span data-nosnippet> of their own. And a reader that takes
+    the page's raw HTML as its text ignores it whatever the element; only writing the part to come close to its moment
+    would keep it out of that (the owner's call: an offline copy then misses the change). -#}
+{% macro when(w) %}{% if w and (w.from or w.until) %} data-gv-when{% if w.from %} data-gv-from="{{ w.from }}"{% endif %}{% if w.until %} data-gv-expire="{{ w.until }}"{% endif %}{% endif %}{% if w and w.hidden %} data-nosnippet hidden{% endif %}{% endmacro %}
 
 {#- Closing "Next steps": up to 4 link cards (grid only — put ui.sectionHead above it).
     items = [{ href, title, text, cta, icon, tone: "gv"|"lv"|"grape"|"vine" }, …]
@@ -637,9 +645,12 @@
 <span class="badge-tbc" title="{{ 'committee.events.tentative_help' | t(lang) }}">{% icon "calendar-clock", "size-3" %} {{ "committee.events.tentative" | t(lang) }}<span class="sr-only">: {{ "committee.events.tentative_help" | t(lang) }}</span></span>
 {%- endmacro %}
 
-{#- Language pill (shows the ORIGINAL language of content when it differs from the page) -#}
+{#- Language pill (shows the ORIGINAL language of content when it differs from the page): the code ("ES" / "EN") is
+    for the eye only — a screen reader said "es", or on a Spanish page "en" ("in") —, the words ("Originally in
+    Spanish" / "Original en inglés") are its tooltip and, for screen readers, the hidden words after it (since round
+    50; the pattern of whats-new.njk and the related-links chips above). -#}
 {% macro langPill(item, lang) %}
-{%- if item.lang and item.lang != lang and item.lang != "und" %}<span class="badge-muted uppercase" title="{{ ('lang.' + item.lang) | t(lang) }}">{{ item.lang }}</span>{% endif -%}
+{%- if item.lang and item.lang != lang and item.lang != "und" %}{% set words = ('lang.' + item.lang) | t(lang) %}<span class="badge-muted uppercase" title="{{ words }}" aria-hidden="true">{{ item.lang }}</span><span class="sr-only"> ({{ words }})</span>{% endif -%}
 {% endmacro %}
 
 {#- ── A FLYER ON A CARD ── the same two ways to it on every card that has one: the events of /events/ (their

@@ -146,7 +146,7 @@ slides:
     notes: |
       DI: Unas cosas para que todos podamos estar tranquilos y participar. Primero, el anonimato. Algunos somos nuevos en el servicio, y algunos preferimos que no se sepa que estamos en AA, así que por favor no tomen fotos, capturas de pantalla ni grabaciones de la gente que está aquí, en línea o en la sala. Este taller no se está grabando. Si quieren guardar una diapositiva, no se preocupen: las diapositivas se comparten después, y no traen nombres ni caras.
       DI: En línea, por favor muestren su nombre de pila y la inicial de su apellido, su grupo, su distrito y su puesto de servicio (cambien su nombre en pantalla, o escríbanlo en el chat), para saber quién está. La cámara es opcional. Quédense en silencio cuando no hablen, y usen la mano levantada o el chat para preguntar. Si alguien prefiere preguntar en inglés, también está bien; alguien le ayuda.
-      DI: Una cosa más. Este taller lo prepara nuestro comité de Área. No es una presentación oficial de AA Grapevine, Inc., y no habla en nombre de AA en su conjunto. Vamos a compartir experiencia y a señalarles las fuentes oficiales para todo lo demás.
+      DI: Una cosa más. Este taller lo prepara el comité de La Viña y Grapevine de nuestra Área. No es una presentación oficial de AA Grapevine, Inc., y no habla en nombre de AA en su conjunto. Vamos a compartir experiencia y a señalarles las fuentes oficiales para todo lo demás.
       HAZ: En línea, muestra cómo poner un nombre de pila en pantalla: en Zoom, Participantes, luego Más, luego Cambiar nombre; en Google Meet, un miembro que entró con su cuenta no puede cambiar su nombre en la llamada, así que lo escribe en el chat. En una sala, pide que silencien los teléfonos y que no fotografíen la sala ni a la gente.
       CONSEJO: Si alguien toma una captura de pantalla, basta con un recordatorio amable y general para toda la sala. Nunca señales a nadie.
     version_notes:
@@ -493,7 +493,7 @@ slides:
         text: "Informa en las juntas de trabajo; la conciencia de grupo decide."
       - heading: "2 · Tu distrito"
         text: "Si tu distrito pide informes de GV/LV, da uno breve."
-      - heading: "3 · El comité de Área"
+      - heading: "3 · Nuestro comité de La Viña y Grapevine"
         text: "Cada mes por Google Meet. Todos los miembros de AA son bienvenidos."
       - heading: "4 · La oficina de la revista"
         text: "Regístrate, pregunta, haz pedidos y manda historias."
@@ -566,7 +566,7 @@ slides:
       - ["El día 1.º", "El resumen mensual y el Kit del mes del comité", "Toma de ahí tus noticias"]
       - ["Mitad de mes", "El Libro del mes de La Viña", "Menciona el libro"]
       - ["Cada jueves", "La Reunión Abierta de La Viña (Zoom)", "Invita a tu grupo"]
-      - ["3.er miércoles", "Reunión del comité de Área (Google Meet), con orador(a) invitado(a) desde enero de 2027", "Ven y pregunta"]
+      - ["3.er miércoles", "Reunión de nuestro comité (Google Meet), con orador(a) invitado(a) desde enero de 2027", "Ven y pregunta"]
       - ["{fill:district_day}", "Reunión del distrito", "Pregúntale a tu MCD si hay informe de GV/LV"]
       - ["Por lo general el 4.º jueves", "El Taller Mensual y Virtual de La Viña", "Invita a tu grupo"]
     widths: [3.75, 4.45, 3.63]
@@ -576,7 +576,7 @@ slides:
     version_minutes: { short: 2.5 }
     notes: |
       DI: Este es el ritmo de un mes. Cada dos meses hay una edición nueva de La Viña para levantar. El día primero, el sitio de nuestro comité saca el resumen mensual y renueva el Kit del mes, así que sus noticias ya están listas. A mitad de mes cambia el Libro del mes: la tienda de La Viña pone un libro con descuento por un tiempo; a veces el de La Viña dura dos meses. Cada jueves está la Reunión Abierta de La Viña, en español, por Zoom.
-      DI: El tercer miércoles se reúne nuestro comité de Área por Google Meet, {live:meeting_time}, y desde enero de 2027 cada reunión empieza con un(a) orador(a) invitado(a). Luego está la reunión de su distrito: pregúntenle a su MCD si el distrito recibe un informe de GV/LV, y quién lo da. Y por lo general el cuarto jueves, la oficina de La Viña tiene su Taller Mensual y Virtual, en español, por Zoom, {live:lv_workshop_time}: ID de Zoom {live:lv_workshop_zoom_id}. Es abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG.
+      DI: El tercer miércoles se reúne el comité de La Viña y Grapevine de nuestra Área por Google Meet, {live:meeting_time}, y desde enero de 2027 cada reunión empieza con un(a) orador(a) invitado(a). Luego está la reunión de su distrito: pregúntenle a su MCD si el distrito recibe un informe de GV/LV, y quién lo da. Y por lo general el cuarto jueves, la oficina de La Viña tiene su Taller Mensual y Virtual, en español, por Zoom, {live:lv_workshop_time}: ID de Zoom {live:lv_workshop_zoom_id}. Es abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG.
       DI: No olviden la junta de trabajo de su propio grupo: ahí informan, y ahí va a la conciencia de grupo cualquier propuesta suya.
       CONSEJO: El taller de La Viña es por lo general el cuarto jueves; el calendario de La Viña lo ha mantenido en el cuarto jueves aun en los meses con cinco jueves. En noviembre y diciembre La Viña lo ha hecho el jueves antes de Acción de Gracias y antes de Navidad. Empieza a las 3:00 p. m. hora del Este, la hora de La Viña; La Viña no publica una hora de término, así que lo ponemos de una hora. Revisa la fecha cada mes en aalavina.org/calendario-de-eventos antes de anunciarla. El primer miércoles nuestro comité tiene también la Reunión de Grapevine, una reunión de AA en línea en inglés; invita a ella a quien lea en inglés.
       ACTUALIZA: si presentas para un solo distrito, cambia el espacio del día del distrito por su día de reunión: {ui:customize} → {ui:your_details}.
@@ -1091,7 +1091,7 @@ slides:
         items:
           - "Pregúntale a tu MCD cómo llegan al distrito las noticias de GV/LV"
           - "Planeen un taller juntos"
-      - heading: "El comité de Área"
+      - heading: "Nuestro comité de La Viña y Grapevine"
         items:
           - "3.er miércoles, {live:meeting_time}"
           - "{live:meeting_platform}: {live:meeting_link}"
@@ -1106,7 +1106,7 @@ slides:
     version_minutes: { short: 2 }
     notes: |
       DI: Así se mantienen conectados. En su distrito, pregúntenle a su MCD cómo llegan a la reunión del distrito las noticias de Grapevine y La Viña. Si su distrito recibe un informe de GV/LV, el informe listo del Kit del mes hace casi todo el trabajo: escojan las secciones que quiere su distrito, agreguen una cosa que hizo su grupo, y léanlo en dos minutos. Si su distrito quiere un taller de escritura o de información, planéenlo con su MCD; nuestro comité ayuda con gusto.
-      DI: Nuestro comité de Área se reúne por {live:meeting_platform} cada tercer miércoles, {live:meeting_time}. Todos los miembros de AA son bienvenidos y no hace falta registrarse. No es una junta de trabajo. Abrimos con un momento de silencio y la Oración de la Serenidad; desde enero de 2027, un(a) orador(a) invitado(a) habla y contesta preguntas hasta las 7:30 (en una noche sin orador, como en noviembre y diciembre de 2026, compartimos sobre un tema). Luego vienen los eventos y las solicitudes de talleres, las ofertas especiales de las tiendas y los temas de las revistas; después los RLV y GVR comparten lo que les funciona. Cerramos a las 8:00 con la Declaración de la Responsabilidad, y después del cierre, la reunión después de la reunión: quédense para lo que tengan en mente. El primer miércoles, con el mismo enlace, está nuestra Reunión de Grapevine, una reunión de AA en línea en inglés alrededor de una historia del Grapevine.
+      DI: El comité de La Viña y Grapevine de nuestra Área se reúne por {live:meeting_platform} cada tercer miércoles, {live:meeting_time}. Todos los miembros de AA son bienvenidos y no hace falta registrarse. No es una junta de trabajo. Abrimos con un momento de silencio y la Oración de la Serenidad; desde enero de 2027, un(a) orador(a) invitado(a) habla y contesta preguntas hasta las 7:30 (en una noche sin orador, como en noviembre y diciembre de 2026, compartimos sobre un tema). Luego vienen los eventos y las solicitudes de talleres, las ofertas especiales de las tiendas y los temas de las revistas; después los RLV y GVR comparten lo que les funciona. Cerramos a las 8:00 con la Declaración de la Responsabilidad, y después del cierre, la reunión después de la reunión: quédense para lo que tengan en mente. El primer miércoles, con el mismo enlace, está nuestra Reunión de Grapevine, una reunión de AA en línea en inglés alrededor de una historia del Grapevine.
       DI: Y tenemos una mesa de Grapevine y La Viña en las asambleas de Área y en CityWide Dallas, el segundo sábado de cada mes. Siempre son bienvenidos los voluntarios; es una manera bonita y sencilla de servir.
       CONSEJO: La reunión del comité es por Google Meet, que no tiene un número para llamar; los miembros sin internet pueden entrar por teléfono a las reuniones abiertas semanales (nuestra página /es/accessibility/#phone).
       FUENTE: el sitio web del comité ({live:site}/es/meetings/ y /es/events/); neta65.org/trusted-servants/grapevine-la-vina; informes del comité, Panel 75.
@@ -1169,7 +1169,7 @@ slides:
     version_minutes: { short: 1.75 }
     notes: |
       DI: Este es el patrón más común, pero su grupo, su distrito y el Área deciden cada uno el suyo. Una suscripción del grupo y las revistas para la mesa salen de la tesorería del grupo, cuando la conciencia de grupo está de acuerdo. Su propia suscripción es suya, y nunca es un requisito para este servicio. Los regalos y los certificados de Lleva el Mensaje los paga quien decide regalar: un miembro, un grupo, o un distrito por su propia decisión.
-      DI: Los talleres y materiales del distrito siguen el presupuesto y las guías del distrito; las mesas, los materiales y los viajes del comité de Área siguen los del Área. Para eventos grandes, la oficina de AA Grapevine puede mandar materiales impresos gratis si se piden con tiempo.
+      DI: Los talleres y materiales del distrito siguen el presupuesto y las guías del distrito; las mesas, los materiales y los viajes del comité de La Viña y Grapevine del Área siguen los del Área. Para eventos grandes, la oficina de AA Grapevine puede mandar materiales impresos gratis si se piden con tiempo.
       DI: Tres costumbres mantienen a todos tranquilos: preguntar antes de gastar, guardar el recibo, e informar. Los servidores de confianza no gobiernan; el grupo, el distrito y el Área deciden.
       CONSEJO: Para una tesorería que planea su presupuesto, los precios por año de AA Grapevine: La Viña impresa, {live:price_lv_print}; digital, {live:price_lv_digital}. {live:price_change_note} Los otros planes y la lista al día están en la tienda oficial y en nuestra página /es/shop/; no des otros precios de memoria. Nunca pidas dinero, premios ni descuentos a negocios ni a nadie fuera de AA (Séptima Tradición).
       FUENTE: F-3 (junio de 2026), pp. 7, 12-13; Manual del RLV (2025), p. 15; GV News, oct. de 2026, p. 4.
@@ -1430,7 +1430,7 @@ slides:
       Esta presentación la preparó el Comité de Grapevine y La Viña de NETA 65 para el servicio local. No es una presentación oficial de AA Grapevine, Inc., no es literatura aprobada por la Conferencia de AA y no habla en nombre de AA en su conjunto ni de AA Grapevine, Inc.
     minutes: 0.25
     notes: |
-      DI: Estas son las fuentes de los datos de hoy. Cada cita está acreditada, y todo lo demás está en nuestras palabras. Este taller es una pieza de servicio local de nuestro comité de Área: no es literatura aprobada por la Conferencia, y no habla en nombre de AA en su conjunto ni de AA Grapevine, Inc.
+      DI: Estas son las fuentes de los datos de hoy. Cada cita está acreditada, y todo lo demás está en nuestras palabras. Este taller es una pieza de servicio local del comité de La Viña y Grapevine de nuestra Área: no es literatura aprobada por la Conferencia, y no habla en nombre de AA en su conjunto ni de AA Grapevine, Inc.
       CONSEJO: Los números de página son los del Manual de Servicio 2024-2026. Viene una edición nueva; revisa los números de página cuando salga. En esta presentación no se usan logotipos ni ilustraciones de Grapevine o La Viña, a propósito; la única portada es la de la edición más reciente de La Viña, en «Tu anuncio de un minuto», con su crédito, y aparece sola.
     version_notes:
       short: "RECORTE A 60: muéstrala unos segundos."

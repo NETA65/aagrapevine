@@ -384,6 +384,18 @@ class ListThumb(Temp):
         self.assertEqual(got, ["/assets/cache/ig/A.sm.webp", "/assets/cache/ig/B.webp", "/assets/cache/ig/A.sm.webp",
                                "https://i.ytimg.com/vi/x/mqdefault.jpg"])
 
+    def test_a_drive_picture_at_the_lists_width(self):
+        # (round 50, audit perf-1) a committee Drive picture (What's New's flyers and albums): Google's copy 256 px wide,
+        # the cached copies' contract — never a wider one, never another address
+        d = "https://lh3.googleusercontent.com/d/1acOl8UN-n8EzJtQktT-yl2FPWMUM1MUd"
+        got = run_js(self, """
+            const m = await imp("eleventy/filters/community.js");
+            out(input.map((s) => m.listThumb(s)));
+        """, data=[d + "=w600", d + "=w1600", d + "=w256", d + "=w120", d, "https://drive.google.com/file/d/x/view=w600",
+                   "https://example.org/lh3.googleusercontent.com/d/x=w600"])
+        self.assertEqual(got, [d + "=w256", d + "=w256", d + "=w256", d + "=w120", d,
+                               "https://drive.google.com/file/d/x/view=w600", "https://example.org/lh3.googleusercontent.com/d/x=w600"])
+
 
 if __name__ == "__main__":
     unittest.main()

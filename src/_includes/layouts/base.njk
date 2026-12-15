@@ -53,8 +53,12 @@
     ever written into the head script below — anything else is left out, so no other address (and no quote) can
     reach it. -#}
 {%- set lcpOk = lcpImage and r/^https:\/\/i\.ytimg\.com\/[\w.\/-]+$/.test(lcpImage) -%}
+{#- No class="scroll-smooth" here since round 50: a link from another page to a #part of this one (394 such targets,
+    "See all events" on every event page) made the browser's own jump on load an animation from the top — up to 11,000px
+    in 1.5–2 s, and whatever was drawn meanwhile moved the target. app.js turns smooth scrolling on at the visitor's
+    first tap, click or key, so a jump within the page is still smooth (never with reduced motion: main.css). -#}
 <!doctype html>
-<html lang="{{ L }}" data-theme="light" class="scroll-smooth"{% if noInstall %} data-no-install{% endif %}>
+<html lang="{{ L }}" data-theme="light"{% if noInstall %} data-no-install{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -63,8 +67,12 @@
 
       Reading & display settings before the first paint (the "Aa" panel, app.js GV.prefs):
       localStorage "gvlv-prefs" = {text: 100|115|130|150, spacing: "normal"|"relaxed",
-      contrast: "normal"|"high", motion: "auto"|"reduce", saver: "off"|"on"|"auto"} → data-text,
+      contrast: "auto"|"normal"|"high", motion: "auto"|"reduce", saver: "off"|"on"|"auto"} → data-text,
       data-spacing, data-contrast, data-motion and data-saver on <html> (main.css reacts to them).
+      data-contrast is "high" for contrast "high", or for "auto" ("Follow my device", the default since
+      round 50: nothing saved, or anything but "normal") when the device asks for more contrast
+      (prefers-contrast: more), else "normal". A "normal" counts as chosen only when saved with v: 2 (since
+      round 50): before, every save carried the old default "normal" (app.js readPrefs, the same rule).
       data-saver is "on" for saver "on", or for "auto" (the default) when the browser asks to save
       data, the connection is 2G or the device is offline. Blocked storage or bad JSON → the
       defaults; the page works either way.
@@ -82,7 +90,9 @@
       d.setAttribute("data-text", /^(115|130|150)$/.test(txt) ? txt : "100");
       d.setAttribute("data-spacing", p.spacing === "relaxed" ? "relaxed" : "normal");
       if (d.getAttribute("data-text") !== "100" || d.getAttribute("data-spacing") === "relaxed") d.classList.add("gv-prefs");
-      d.setAttribute("data-contrast", p.contrast === "high" ? "high" : "normal");
+      var hc = p.contrast === "high";
+      if (p.contrast !== "high" && !(p.contrast === "normal" && p.v === 2)) { try { hc = matchMedia("(prefers-contrast: more)").matches; } catch (e) {} }
+      d.setAttribute("data-contrast", hc ? "high" : "normal");
       d.setAttribute("data-motion", p.motion === "reduce" ? "reduce" : "auto");
       d.setAttribute("data-saver", p.saver === "on" || (p.saver !== "off" && (c.saveData === true || /^(slow-2g|2g)$/.test(c.effectiveType || "") || navigator.onLine === false)) ? "on" : "off");
       {#- The body font, early (a preload competes with the stylesheet, so only this one: the display

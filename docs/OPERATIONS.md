@@ -121,7 +121,7 @@ the backup, and any past day can be inspected or restored.
 | `src/pages/build-info.11ty.js` | `/build.json`: this build's Central day, the days of its two quotes and when the last full update ran (read by the Morning check) | — |
 | `eleventy/seo-check.js`, `eleventy/lastmod.js` | After the pages are written (`eleventy.after`): the `[seo]` build check (the sitemap against the pages' heads — since round 43 a `noindex` on ANY page, two pages of a language with one description, and a redirect stub that does not name its target; since round 39 each tag's attributes in any order, a page outside the sitemap without a canonical, and the hreflang pairs of the sitemap's pages: each leads to a built page that links back; since round 35 also a sitemap page over 1.8 MB of HTML, structured data (`ld+json`) that ends past 1.5 MB — Googlebot reads only the first 2 MB —, and an `ai_training` setting that is neither `allow` nor `disallow`; since round 37 also the `[search]` check, `searchProblems`: a sitemap page no search entry links (a series' date by its series' page), a link to a page or `#anchor` the build lacks, a search index of 4,000,000 bytes or more — since round 39 also a plain `[search] note:` heads-up, never a warning, from 3,200,000 bytes: [The site search's index](#the-site-searchs-index)), and — Website update only, `LASTMOD=1` — the sitemap's `<lastmod>` per page from content fingerprints against the last publish's `lastmod.json` (`LASTMOD_STORE`, from the Actions cache; else the live `/lastmod.json` — the store: [DATA_SCHEMA.md](DATA_SCHEMA.md#lastmodjson--the-sitemaps-dates-a-site-output-not-a-data-file)) and the IndexNow list | — |
 | `src/pages/indexnow-key.11ty.js`, `src/pages/opensearch.11ty.js` | `/<key>.txt` (IndexNow, `site.search_engines.indexnow_key`) and `/opensearch.xml` + `/es/opensearch.xml` (the site search as a browser search engine) | — |
-| `src/pages/llms-txt.11ty.js` | Since round 35: `/llms.txt` + `/es/llms.txt`, a plain-text guide to the site for AI tools (llmstxt.org layout: the site's name, who runs it, the committee's monthly online meetings as rules only, the menu pages with their meta descriptions, since round 37 the upcoming events — the series' pages (since round 38b the committee meeting's dates page first), then the indexable one-off events' pages, at most 20, never a cancelled one, from the event pages' plan —, the sitemap and the other language's file; never a join link, ID, passcode or name), written at every build from `config/site.yml`, `src/_data/nav.js`, the events and the i18n strings — about 11 KB in each language on November 22, 2026 (never past 14 KB). Out of the collections (not in the sitemap, IndexNow, the search index or the offline worker's list); no `[seo]` check (it reads `.html` pages only) | — |
+| `src/pages/llms-txt.11ty.js` | Since round 35: `/llms.txt` + `/es/llms.txt`, a plain-text guide to the site for AI tools (llmstxt.org layout: the site's name, who runs it, the committee's monthly online meetings as rules only, since round 50 AA Grapevine's and La Viña's weekly open meetings — day, time in Central, language and platform, from `data/site/weekly_open.json` —, the menu pages with their meta descriptions, since round 37 the upcoming events — the series' pages (since round 38b the committee meeting's dates page first), then the indexable one-off events' pages, at most 20, never a cancelled one, from the event pages' plan; since round 50 each line its page's description UNCUT, ending at a whole sentence —, the sitemap and the other language's file; never a join link, ID, passcode or name), written at every build from `config/site.yml`, `src/_data/nav.js`, the events and the i18n strings — about 15 KB in English and 17 KB in Spanish on December 14, 2026 (never past 24 KB since round 50; 14 KB before). Out of the collections (not in the sitemap, IndexNow, the search index or the offline worker's list); no `[seo]` check (it reads `.html` pages only) | — |
 | `src/robots.njk` | `/robots.txt`: everything allowed + the sitemap; since round 35 `site.search_engines.ai_training: "disallow"` adds the AI-training groups (README → "Search engines", step D) | — |
 | `eleventy/event-pages.js`, `eleventy/event-page-model.js`; `src/pages/event-share-leaf.njk`, `event-share-series.njk`, `event-share-cancelled.njk` (+ `src/_includes/partials/event-page.njk`, `macros/event-page.njk`) | Since round 37 (the small share pages of `event-share.11ty.js` are gone): a full page for every event of `/events/` but the committee meeting, `/events/<card anchor>/` + `/es/…`, and for every monthly series, `/events/series/<key>/` — one plan (`eventPagePlan`, read at `site.built`, once per build) gives each its kind, address and tier — all of them indexable and in the sitemap since round 43 (until then a series' date, an outside calendar's event and one that is over were `noindex`) —: with its Event (a *leaf*: to come, at a real street address — `committee.js` `eventLeaf`) or without (online only, a place to be announced, over; a series' page); a cancelled event's notice until its day (`eleventy/cancelled-pages.js`). The next build after an event says "This event is over" on its page and takes its Event out (and IndexNow reports the change). `src/_data/db.js` also prints the plain log line `[events] N cancelled event(s) left out of the lists — the next sync moves them…` on a build made before the sync has moved a newly cancelled event (`eleventy/cancelled-events.js`): normal, never a warning | — |
 | `scripts/ops/run_summary.py`, `scripts/ops/sync_steps.py`, `scripts/ops/report_issues.py` | Since November 2026 the Python that used to be written inside `update.yml` (moved out line for line, each step's former script a function): *Write run summary* (`python -m scripts.ops.run_summary`), the translation models' cache key and the data commit's message words (`python -m scripts.ops.sync_steps model-key | archive-taken | quote-words`), and the report job's four issues (`python3 -m scripts.ops.report_issues sources | updates | mornings | covers` — `covers` since round 49; standard library only, after a sparse checkout of `scripts/`). `tests/workflow_steps.py` lets the tests run and read a step's script the same way whether it is inline or a module; `tests/test_ops_scripts.py` tests the modules themselves. (`monthly-digest.yml`'s first step keeps its short script: it runs before the checkout on purpose, so that the many tries that only find it is not time yet stay a few seconds.) | — |
@@ -372,8 +372,9 @@ reader as the fallback) builds the same **edition** as the `/digest/` page (`ele
 
 `tests/test_digest_parity.py` builds the same editions with `buildMonthlyDigest` (Node.js) and
 `send_digest.collect`, on a small data set with the edge cases and on the repository's own data. It fails on
-any difference in what they pick (news, albums, twins, Instagram accounts, issues, writers, events), so a rule
-changed on one side only is caught by the Code check.
+any difference in what they pick (news, albums, twins, Instagram accounts, issues, writers, events — and, since round
+50, the covers of older issues the intro leaves out and the count without them; the e-mail's intro sentence must be
+the page's, word for word), so a rule changed on one side only is caught by the Code check.
 
 ```bash
 python -m scripts.notify.send_digest --dry-run                                     # last month → .tmp/digest.html + .tmp/digest.txt
@@ -477,10 +478,20 @@ Then (since round 39) the **offline checks of the build** — the Python tests t
 `tests/test_booth_page.py` `Built`, `tests/test_presentations_spanish.py`
 `SpanishEvents.test_the_built_pages` and, since round 43, `tests/test_r43_seo.py` `Built` (no page `noindex`, every page
 the sitemap lists reached by plain links, no link to a forwarding page, each forwarding page's head its target's, sound
-structured data). Step *Install the Python packages the checks of the build read with* installs
+structured data) and, since round 50, `tests/test_r50_content.py` `Feeds`, `LlmsTxt` and `Pages` (the RSS feeds' event
+items say when and where, `/llms.txt`'s weekly meetings and uncut event lines, the pages built from the committee's
+settings) and, since round 50's second pass, `Pass2Built` (What's New asks for its Drive pictures at 256 px, and
+`/read-archive.json` gives an older issue without a cover of its own the committee's Drive copy), and every other
+round-50 class that reads a build: `tests/test_r50_chrome.py` `FirstVisitLight`, `Chrome`, `Styles`, `Arrival`,
+`NotFound`, `FutureParts`, `PaperAddress`, `HeaderLine`, `ForcedColours`, `LanguageWords`, `DriveButtons`, `WorkerBuilt`
+(first visit light on every stub, the site frame, the 404 page, printouts' page address, forced colours, language badges,
+the Drive players' buttons, the offline worker's `sw.js` without its comments), `tests/test_r50_events.py` `Built` and `Pass2Built` (event dates, facts and structured data),
+`tests/test_r50_pages.py` `Built` and `Pass2Built`, `tests/test_r50_print.py` `Built` and `tests/test_r50_search.py`
+`Built`. Step *Install the Python packages the checks of the build read with* installs
 only `requests`, `beautifulsoup4`, `lxml`, `protego` and `PyYAML` at the versions `requirements.txt` allows (the
-Morning check's set), and *Offline checks of this build (Shop, booth display, a Spanish deck, what search engines read)* runs those five with
-`GV_BUILT_SITE=_site` and `GV_BUILT_REQUIRED=1` (5 min; about half a minute). They read the build through
+Morning check's set), and *Offline checks of this build (Shop, booth display, a Spanish deck, what search engines read)* runs those 27 with
+`GV_BUILT_SITE=_site` and `GV_BUILT_REQUIRED=1` (5 min; about 1–2 minutes since round 50 — 112 tests in 74 s on a loaded
+PC —, half a minute before). They read the build through
 `tests/built_site.py`: `GV_BUILT_SITE` is the folder (default `./_site`), and under `GV_BUILT_REQUIRED=1` a build that
 is missing or older than its sources fails them instead of skipping them; a skip for the day's data (no Book of the
 Month on Home) stays a skip. The Spanish-deck check reads every event page of the build that offers a Spanish deck
@@ -608,9 +619,13 @@ on one quiet Windows PC with Chrome (December 1, 2026) all of them took 1,366 s,
 317 about 1,233 s — GitHub's runner took 1.19 times as long, so about 1,630 s (27 minutes) then. On December 3, 2026 the
 446 checks of then took 2,442 s there (41 minutes); round 43 makes them 526, which took 2,069 s on one quiet Windows PC with
 Chrome (the 80 new ones about 415 s of it, so the 446 about 1,650 s: GitHub's runner took 1.48 times as long) — about
-3,060 s (51 minutes) there. The step's limit is 85 minutes and the job's 95 (`check.yml`; the step's was 10 until October
-16, 2026, 15 until November 19, 2026, 25 until round 38b, 40 until round 40 and 50 until round 43; the job's 20, then 30,
-then 45 until round 39 added the offline checks of the build, then 50 until round 40 and 60 until round 43). Since November 17, 2026 `test_r32_booth.py` adds 12
+3,060 s (51 minutes) there. Rounds 44–49 brought about 70 more checks (596) and round 50 84 (680): the whole set took
+3,170 s on one Windows PC with Chrome on December 15, 2026 (the offline tests running beside it for its first half hour),
+so at round 43's 1.48 about 4,700 s (78 minutes) on the runner — not yet timed on GitHub: read the step's time on the
+first Code check of round 50's push and write it here. The step's limit is 110 minutes and the job's 120 (`check.yml`;
+the step's was 10 until October 16, 2026, 15 until November 19, 2026, 25 until round 38b, 40 until round 40, 50 until
+round 43 and 85 until round 50; the job's 20, then 30, then 45 until round 39 added the offline checks of the build, then
+50 until round 40, 60 until round 43 and 95 until round 50). Since November 17, 2026 `test_r32_booth.py` adds 12
 checks: 18 files.
 Round 39 (November 2026) adds `test_r39_a11y.py`, 12 checks (about 3 minutes on one busy Windows PC with Chrome,
 the longest `ChipFocus`, a minute: Tab and Shift+Tab through the scrolling chip rows of four pages), and
@@ -769,6 +784,100 @@ document*'s, the *Auto-translated* note beside the date; the three buttons at 32
 desktop's panel, the button's name, no button without JavaScript, and none of the paper's parts on a screen. About 45
 seconds. (Its offline twin, `tests/test_r47_bulletin.py`: `paperUrl`, the `md` filter's `paper` option, `cmQrBits`
 against `qrSvg` and `committee.js` `annQr`, the built page, the rules and the script.)
+
+Round 50 (December 2026) also adds, in its second pass, `test_r50_content.py`: on `/read/` and `/es/read/`, **Load
+older issues** draws an older issue's cover from the committee's Drive (an `https://` address in `/read-archive.json`)
+from that address as it is — never with the site's folder before it — and sends no referrer, while a cover kept on the
+site gets the site's folder; the file is the build's own, one of its issues given a Drive cover when it has none (a
+route), so the check never goes quiet; a Drive cover that does not load hides itself, as on the rows the page holds
+itself (a site cover that does not load only loses its words). A few seconds. (Its offline twin,
+`tests/test_r50_content.py` `OlderIssueCovers` and `Pass2Built`.)
+
+Round 50 (December 2026) adds `test_r50_chrome.py`, the site's chrome after the round-50 audit: on a DARK device with
+nothing saved, the old Library and Portfolio addresses paint light from their first frame and the site's pages compute
+"light only" (a saved dark still paints dark); with larger text on a wide screen the header's buttons stay at its right
+edge, and the Menu button shows its word from 1024px; a phone held sideways (844 × 390, 667 × 375, 640 × 400) sees
+/search/'s box on its first screen; with an iPhone's 47px side insets (Chrome's own safe-area emulation) the logo, the
+heading, the Menu button and the drawer's Close button clear them; on a touch tablet the footer's links are 44px tall
+(compact with a mouse) and Documents' and Listen's dropdowns are 16px; a modal dialog locks the page behind it; in a
+Chrome that draws its classic scrollbar (started without `--hide-scrollbars`) the header's buttons stay put as a dialog, a
+flyer's preview or the menu drawer locks the page; a `#part` opened from another page is reached at once (smooth
+scrolling from the first tap); Back's close request (a CloseWatcher) closes the drawer, with no history entry; a chip
+row that hides chips shows a mouse its thin scrollbar while the vertical wheel over it still scrolls the page; "Back to
+top" goes to the top and focuses the page; a missing `/es/…` address gets the 404 page in Spanish first, its search going
+to the site's own `/es/search/` (with the build's path prefix); a wrapped button label is centred. Since its second
+pass (same files): with every animation frame held 30 ms behind a timer (Safari's order) a click on "Aa" still puts the
+focus in the panel; About's and the corner's Drive players give the focus to the site's own "Stop the video", never to
+Drive's frame (Tab ×15 / Shift+Tab ×15 never go in; Stop and Escape bring Play back); a device asking for more contrast
+gets High contrast (still light), its change is followed, a "normal" saved before round 50 (no `v: 2`) does not stop it,
+and the Accessibility page's "High contrast" button shows the contrast in effect; in forced colours the current page in
+the drawer and a dropdown is outlined and the Watch dialog has an edge; on paper the header prints the page's own
+address, the logo and name whole beside the build's longest addresses at A4's and Letter's width, and a browser without
+`::details-content` opens /contribute/'s answers for the printout; the header's committee line is 12px — offline too,
+in the built pages and in the pretend page (`SiteMediaScript`, `ContrastAuto`, `PrintFolds`, `AaPanelScript` need no
+build). About a minute. (Its
+offline twin, `tests/test_r50_chrome.py`: the built stubs, styles, header, footer and 404 page — every address against
+the build's own prefix, read from its `window.SITE`, so it holds on a `/` and an `/aagrapevine/` build —, the swap
+scripts in the pretend page, the worker's trim and lean install in Node; `test_pwa_worker.ThePage` runs Safari's order of
+a first install.) And `test_r50_search.py`, the site search and the Documents page: `/search/`'s index built a chunk at a
+time on a phone at 4× CPU (no task longer than 0.7 of building it in one go, measured in the same page), a word typed
+while the index loads, the search's note without JavaScript, the Drive pictures' smaller files in a phone's list view;
+since round 50's second pass a focused result's outline in forced colours (Windows High Contrast), the Documents
+preview's Tab and Shift+Tab going round its own controls (never into Drive's frame, made up here with a keyboard trap of
+its own) and Escape closing it, each quick collection's number what it shows under a search and then a filter too, and
+two documents marked as old price sheets (`op`, as the next sync writes it) listed last with their *Earlier prices* /
+*Precios anteriores* badge and never *New* (even with a list that says so). About a minute. (Its offline twin, `tests/test_r50_search.py`: the search kit on made-up
+sites, the index, the templates, the Documents page built on made-up price sheets with its script in the pretend page,
+and a build.)
+
+Round 50 also adds `test_r50_events.py`, the events' pages, /events/, /meetings/' finder and /photos/ after the audit: an
+event page's body starts where the hero's title does; Share stays in the card's text column; on a phone the hero's "Add
+to calendar" fills its row; Back to /events/ without the back/forward cache puts the card back; (the second pass) the
+flyer viewer keeps Tab on its own buttons — a page of the site stands in for Google Drive's frame, which kept the
+keyboard — and Escape closes it; the photo slideshow's picture has its tile's words in every album (a later one and a
+covers block too, and the next slide) and Back's close request (a CloseWatcher) closes it, with no history entry; no
+album leaves one photo alone on its last row at 2, 3, 4 and 6 columns, folded and after "Show all"; /meetings/' box
+matches word starts, shows the groups with any of two words when none has both (and says so) and keeps the filters in
+the address through a reload (on a phone a link that sets them opens "Filters"); with motion reduced the countdowns have no seconds tile (three tiles on one
+row from 320px), four otherwise; /events/' "Next up" titles are never cut at 768px. About 2 minutes. (Its offline twin,
+`tests/test_r50_events.py`: the events' JavaScript on made-up events — the "Online" chip's cards, a content/events file
+written for a magazine's calendar listing, the photos' words, the meeting finder's words —, the sync's merge of that file
+with La Viña's listing, the rules, and the build: `Built` and `Pass2Built`.)
+
+Round 50 also adds `test_r50_print.py`, the printouts after the round-50 audit (print media at a Letter sheet's width):
+no printed word paler than 4.5:1 on white paper — the dark cards (the next committee meeting, Meetings' countdowns, the
+magazines' cover panels) print ink on white in a thin frame, with no dark block even with background graphics on, and a
+video's length and a story's "Area 65" keep their own small pill over the picture; an event's page prints the event
+(title, card, quick facts) without its breadcrumb, card buttons, flyer thumbnail, "Get ready", "Coming up" and calendar
+subscription, and the committee meeting's dates page every date's card; /events/ and /meetings/ print no filters,
+colour key, side calendar, closed "Past events" / "Add an event" folds, countdown tiles (nor their "this button turns
+green" hint) or card and group buttons (every card and group still prints, and the office under each group), while
+Read's previous issues still print their summaries; a template's print-only line (`hidden print:block` — how to join,
+an event's flyer and organizer's page) is never inside what the print rules hide; cards, quick facts and Meetings'
+boxes are never cut, a month or year heading keeps with what follows; Contribute's closed questions print their
+answers, not its "Show all" toggles; the footer's notice prints once, under the site's name above the page, and the
+last section keeps no bottom padding. About 30 seconds. (Its offline twin, `tests/test_r50_print.py`: the rules in
+`main.css`, the footer's print rules, the Accessibility page's words, and the build's styles and event pages.)
+
+Round 50 also adds `test_r50_pages.py`, the content pages after the audit: /tracker/ starts without a layout shift;
+/published/'s "How we find writers" and /shop/'s and /contribute/'s jumps land on their sections (drawn as they are
+reached, content-visibility — a trade-off: their words stay in the HTML and the DOM that search engines, find-in-page,
+the keyboard and screen readers read, but a tool that reads the page's *rendered* text, `innerText` — some AI browsing
+agents —, gets only the sections near the screen: /shop/ about 800 of its 4,100 words on opening, without the new prices'
+date until it scrolls; kept for the speed it gives — take a section's `shop-cv` / `ct-cv` class off if that matters more); the Shop's books fold in whole rows and the live line follows the columns; no guest
+speaker's line is cut; a phone's /listen/ asks only for the 256px covers; the Bulletin's "On this page". Its second
+pass: /listen/'s "Close player" hands the keyboard to the episode's own play button (with a search hiding it, to the
+episode list's heading; hiding itself, to the latest episode's card), never to `<body>`; `/listen/?q=season 2` lists Season 2 only and the search and the order survive a
+reload; What's New's status for screen readers says "Showing N of M updates" with N what shows; without JavaScript
+/listen/ shows no control that does nothing and says why (/read/'s chips are hidden too); with reduced motion — the
+device's or the Aa panel's — Home's countdown has no seconds tile (three in a row; two to a row and the minutes a whole
+row at 130/150 % text on a phone), and without it the seconds still tick; a /meetings/
+search with no Grapevine group (a made-up word, so the day's lists never change the answer) points to the Area's AA
+offices and, in Spanish, La Viña's weekly open meeting; the chair's address prints. About two minutes (85–105 s on this computer). (Its offline twin, `tests/test_r50_pages.py`: `Built` and
+`Pass2Built` read the build — the RLV e-mail's subject, the tracker's `autocomplete="email"`, the language badges' words,
+controls named by their item, the words still to come inside `<span data-nosnippet>`, 12px labels (the integration pass's too: /read/, /contribute/, the digest's month box, the Drive path, the tracker), the digest's archive
+line that may go to the next sheet …; `Pass2Scripts`
+runs `media.js`, `community.js` and `home.js` in the pretend page and the media filters in Node.)
 
 Job `tests` (45 min since round 40 — about 4,400 tests, 32–33 minutes on a slow runner —, 35 from November 2026, 25 from October 2026, 15 before; about 6 minutes on a quiet runner, 25 on a slow one before round 40, since `GateLists` moved to its own workflow,
 `gate-lists.yml`, in November 2026): Python 3.12,

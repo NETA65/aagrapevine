@@ -185,9 +185,10 @@ class CityAndState(unittest.TestCase):
         self.assertEqual(self.place("DALLAS TX"), ("Dallas", "TX", "USA"))
         self.assertEqual(self.place("FORT WORTH, TX 76102"), ("Fort Worth", "TX", "USA"))
         self.assertEqual(self.place("TULSA OK 74103"), ("Tulsa", "OK", "USA"))
-        # the place as written stays the event's place: only its parts are read
+        # (round 50) displayed as a place reads: the venue (a lone dot gone, "Convenció center" → "Convention Center"),
+        # the city as a name, the state and ZIP code as written — no word added (it was shown as written, garbled)
         self.assertEqual(E.parse_location("Maude Cobb . Convenció center LONGVIEW TX 75604")["display"],
-                         "Maude Cobb . Convenció center LONGVIEW TX 75604")
+                         "Maude Cobb Convention Center, Longview, TX 75604")
 
     def test_a_bare_zip(self):
         self.assertEqual(self.place("Dallas TX 75247"), ("Dallas", "TX", "USA"))
@@ -405,7 +406,8 @@ class SavedPages(unittest.TestCase):
         ev = E.parse_event(fx("lv-event-longview.html"), LONGVIEW)
         self.assertEqual(ev["title"], "XLII REUNIÓN DE A.A. ZONA NORTE DE TEXAS ( A.A. Un Camino a la vida )")
         self.assertEqual((ev["start"], ev["end"], ev["all_day"]), ("2027-01-29", "2027-01-31", True))
-        self.assertEqual(ev["location"], "Maude Cobb . Convenció center LONGVIEW TX 75604")
+        # (round 50: displayed as a place reads — parse_location's tidy display; nothing added)
+        self.assertEqual(ev["location"], "Maude Cobb Convention Center, Longview, TX 75604")
         self.assertEqual((ev["city"], ev["state"], ev["country"]), ("Longview", "TX", "USA"))
         self.assertTrue(ev["texas"])
         self.assertEqual(ev["lang"], "es")

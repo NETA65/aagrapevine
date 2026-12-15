@@ -446,7 +446,9 @@ export function issueTheme(db, pub, key, lang) {
    the site's one name for a La Viña issue, from its key (read.js issueName: "September–October 2026" /
    "Septiembre–Octubre 2026", as /contribute/, Home and the presentations write it); the data's own label only
    without a key. themeLang: the language the theme is in ("es" on an English page while a theme has no English
-   words yet); machine: the theme is a machine translation (themeOf) — the pages mark it as one. */
+   words yet); machine: the theme is a machine translation (themeOf) — the pages mark it as one. out (since round
+   50): the issue is out — the site has its stories —, even while it has no page of its own yet (url ""): an event's
+   page then never says "Coming soon" under it (eleventy/event-page-model.js). */
 function lvIssueOf(db, key, L) {
   const meta = ((db.articles && db.articles.issues) || []).find((i) => i && i.publication === "lv" && i.key && (i.key === key || addMonths(i.key, 1) === key)) || null;
   const lvTheme = (k) => {
@@ -457,17 +459,18 @@ function lvIssueOf(db, key, L) {
     // orig: the theme in La Viña's own Spanish words, beside a machine translation (the pages, the poster)
     return { theme, themeLang, machine, orig: machine ? issueTheme(db, "lv", k, "es") : "" };
   };
-  if (meta) return { key: meta.key, ...lvTheme(meta.key), label: issueName(meta.key, "lv", L) || tr(meta, "label", L), url: meta.url || "", cover: meta.cover || "" };
   const lvStories = storiesOf(db).filter((a) => storyPub(a) === "lv");
+  if (meta) return { key: meta.key, ...lvTheme(meta.key), label: issueName(meta.key, "lv", L) || tr(meta, "label", L), url: meta.url || "", cover: meta.cover || "",
+    out: lvStories.some((a) => a.extra.issue_key === meta.key) };
   const k = [key, addMonths(key, -1)].find((x) => lvStories.some((a) => a.extra.issue_key === x));
   if (k) {
     const first = lvStories.find((a) => a.extra.issue_key === k);
-    return { key: k, ...lvTheme(k), label: issueName(k, "lv", L), url: first.extra.issue_url || "", cover: "" };
+    return { key: k, ...lvTheme(k), label: issueName(k, "lv", L), url: first.extra.issue_url || "", cover: "", out: true };
   }
   const cal = ((db.editorial && db.editorial.items) || []).find((i) => i && i.status !== "gone" && i.extra && i.extra.publication === "lv"
     && /^\d{4}-\d{2}$/.test(i.extra.issue_key || "") && (i.extra.issue_key === key || addMonths(i.extra.issue_key, 1) === key));
   if (!cal) return null;
-  return { key: cal.extra.issue_key, ...lvTheme(cal.extra.issue_key), label: issueName(cal.extra.issue_key, "lv", L), url: "", cover: "" };
+  return { key: cal.extra.issue_key, ...lvTheme(cal.extra.issue_key), label: issueName(cal.extra.issue_key, "lv", L), url: "", cover: "", out: false };
 }
 
 /** The price change AA Grapevine announced to mention in a month (first–last, YYYY-MM-DD): { kind, effective } or
@@ -566,7 +569,7 @@ export function monthTopics(editorial, pub, key, lang = "en", dated = []) {
 // What an events.json date of a series says about that date alone, never about a later month's (seriesTemplate):
 // that it is over (build_data.order_events: extra.past), and that an outside calendar or feed listed that day too
 // (merge_calendar_duplicates, fill_from_feed)
-const DATE_ONLY = ["past", "also_on_calendar", "calendar_match", "also_in_feed", "feed_match"];
+const DATE_ONLY = ["past", "also_on_calendar", "calendar_match", "calendar_ids", "also_in_feed", "feed_match"];
 
 /**
  * The record a later month's date of a monthly series is written from (monthModel): the series' LATEST date in
@@ -623,6 +626,9 @@ export function monthModel(key, db = {}, carry = {}, site = {}, lang = "en", now
     key, theme: gvTheme.text, themes: gvTheme.themes, label: monthLabel(key, L),
     summary: gvTheme.from === "issue" ? tr(gvIssue, "description", L) : tr(themed[0], "summary", L),
     url: (gvIssue && gvIssue.url) || (gvStory && gvStory.extra.issue_url) || "", cover: gvIssue ? gvIssue.cover || "" : "",
+    // (round 50) out: the site has its stories, even before its issue page is known (url "": the January 2027 issue,
+    // 25 stories on Home and /read/, read "Coming soon" on 76 event pages)
+    out: !!gvStory,
     // a machine translation (a Spanish page): marked as one, with the theme in Grapevine's own English words (orig)
     machine: gvTheme.machine, orig: gvTheme.machine ? themeOf(db, "gv", key, "en").text : "",
   } : null;

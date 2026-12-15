@@ -40,7 +40,7 @@ pageScripts: ["/assets/js/community.js"]
 {%- if slot == "side" %}
   {% call ui.heroAside("community.nf.search_label" | t(lang), lang, { id: "nf-search-title", icon: "search" }) %}
   <form action="{{ '/search/' | lurl(lang) }}" method="get" role="search" aria-labelledby="nf-search-title">
-    <p class="hero-aside-text" lang="{{ other }}">{{ "community.nf.search_label" | t(other) }}</p>
+    <p class="hero-aside-text" lang="{{ other }}" data-nf-other-line>{{ "community.nf.search_label" | t(other) }}</p>
     <div class="nf-search-row mt-2.5 flex flex-nowrap gap-2">
       <input id="nf-q" name="q" type="search" class="input nf-q" aria-labelledby="nf-search-title" placeholder="{{ 'community.nf.search_ph' | t(lang) }}" data-nf-query autocomplete="off" enterkeyhint="search">
       <button type="submit" class="btn-primary size-11 shrink-0 p-0" aria-label="{{ 'community.nf.search_btn' | t(lang) }}">{% icon "search", "size-5" %}</button>
@@ -53,8 +53,8 @@ pageScripts: ["/assets/js/community.js"]
   {% endcall %}
 {%- else %}
 <div class="hero-actions cm-hero-tight">
-  <a class="btn-light" href="{{ '/' | lurl(lang) }}">{% icon "house", "size-4" %} {{ "community.nf.home" | t(lang) }}</a>
-  <a class="btn-on-dark max-sm:hidden" href="#nf-popular">{% icon "arrow-down", "size-4" %} {{ "community.nf.popular" | t(lang) }}</a>
+  <a class="btn-light" href="{{ '/' | lurl(lang) }}" data-nf-home>{% icon "house", "size-4" %} <span>{{ "community.nf.home" | t(lang) }}</span></a>
+  <a class="btn-on-dark max-sm:hidden" href="#nf-popular" data-nf-jump>{% icon "arrow-down", "size-4" %} <span>{{ "community.nf.popular" | t(lang) }}</span></a>
 </div>
 {%- endif %}
 {% endcall %}
@@ -62,14 +62,71 @@ pageScripts: ["/assets/js/community.js"]
 {#- ============ The same message in the other language | still lost? (tucks into the hero's edge) ============ -#}
 <section class="container-page page-overlap" data-nf aria-labelledby="nf-other-h">
   <div class="card grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-12">
-    <div lang="{{ other }}">
+    <div lang="{{ other }}" data-nf-other>
       <p id="nf-other-h" class="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">{{ "community.nf.title" | t(other) }}</p>
       <p class="mt-2 max-w-xl leading-relaxed text-muted">{{ "community.nf.text" | t(other) }}</p>
-      <p class="mt-4"><a class="btn-secondary btn-sm" href="{{ '/' | lurl(other) }}" hreflang="{{ other }}">{% icon "house", "size-4" %} {{ "community.nf.home" | t(other) }}</a></p>
+      <p class="mt-4"><a class="btn-secondary btn-sm" href="{{ '/' | lurl(other) }}" hreflang="{{ other }}">{% icon "house", "size-4" %} <span>{{ "community.nf.home" | t(other) }}</span></a></p>
     </div>
-    <p class="flex flex-wrap items-center gap-x-1.5 border-t border-line pt-5 text-sm text-muted lg:border-t-0 lg:pt-0">{% icon "mail", "size-4 shrink-0" %} <span>{{ "community.nf.still_lost" | t(lang) }}</span> <a class="link tap-link" href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+    <p class="flex flex-wrap items-center gap-x-1.5 border-t border-line pt-5 text-sm text-muted lg:border-t-0 lg:pt-0">{% icon "mail", "size-4 shrink-0" %} <span data-nf-lost>{{ "community.nf.still_lost" | t(lang) }}</span> <a class="link tap-link" href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
   </div>
 </section>
+{%- if lang == "en" %}
+{#- (since round 50) A broken Spanish link (/aagrapevine/es/…) gets this root page too: there the page starts in Spanish
+    — the tab's title, the hero (its heading, its words, "Ir a la página de inicio" to the Spanish home page), the search
+    card (it searches /es/search/, its words in Spanish) — and the card under the hero says it in English instead, so the
+    Spanish message is not shown twice (on a phone they are one under the other). Each part that changes language gets
+    its lang; <html lang> stays "en": the header, the menu and the footer stay English in this file. Right after these
+    parts, so before the first paint; without JavaScript, or on any other address, the page stays as built. The popular
+    pages follow after their list (below). The words are the build's, in both languages (nothing is fetched). Every
+    address in them goes through `url` (here and in the popular pages' list): the HTML base plugin puts the site's path
+    prefix (/aagrapevine/ on a github.io copy and in the browser checks' build) in front of the addresses in the tags'
+    attributes only, never in a script's text — without it a project-path copy sent Spanish visitors to /es/…, off the
+    site. -#}
+{%- set nfEs = {
+  title: ("community.nf.page_title" | headTitleOf("es")) | tabTitle(site, "es"),
+  h1: "community.nf.title" | t("es"), text: "community.nf.text" | t("es"),
+  home: "community.nf.home" | t("es"), homeHref: ("/" | lurl("es")) | url, popular: "community.nf.popular" | t("es"),
+  search: "community.nf.search_label" | t("es"), ph: "community.nf.search_ph" | t("es"), btn: "community.nf.search_btn" | t("es"),
+  action: ("/search/" | lurl("es")) | url, saved: "community.nf.saved" | t("es"), savedText: "community.nf.saved_text" | t("es"),
+  savedHref: ("/offline/" | lurl("es")) | url, lost: "community.nf.still_lost" | t("es") } -%}
+{%- set nfEn = { h1: "community.nf.title" | t("en"), text: "community.nf.text" | t("en"), home: "community.nf.home" | t("en"),
+  homeHref: ("/" | lurl("en")) | url, search: "community.nf.search_label" | t("en") } -%}
+<script>(function (S, b) {
+  if (!b || location.pathname.indexOf(b + "es/") !== 0) return;
+  var d = document, es = S.es, en = S.en;
+  var q = function (s) { return d.querySelector(s); };
+  var put = function (el, text, lang) { if (!el) return; el.textContent = text; if (lang) el.setAttribute("lang", lang); };
+  var link = function (a, href, text, lang) { if (!a) return; a.setAttribute("href", href); a.setAttribute("lang", lang); put(a.querySelector("span"), text); };
+  d.title = es.title;
+  var h = q(".gv-hero-title");
+  if (h) { h.setAttribute("lang", "es"); put(h.lastElementChild, es.h1); }
+  put(q(".gv-hero-sub"), es.text, "es");
+  link(q("[data-nf-home]"), es.homeHref, es.home, "es");
+  var j = q("[data-nf-jump]");
+  if (j) { j.setAttribute("lang", "es"); put(j.querySelector("span"), es.popular); }
+  var t = q("#nf-search-title");
+  if (t) { t.setAttribute("lang", "es"); put(t.querySelector("span"), es.search); }
+  put(q("[data-nf-other-line]"), en.search, "en");
+  var f = t && t.closest("section") && t.closest("section").querySelector("form[role=search]");
+  if (f) {
+    f.setAttribute("action", es.action);
+    var i = f.querySelector("input[name=q]"), s = f.querySelector("button[type=submit]");
+    if (i) { i.setAttribute("placeholder", es.ph); i.setAttribute("lang", "es"); }
+    if (s) s.setAttribute("aria-label", es.btn);
+  }
+  var sv = q(".hero-aside-link[href$='offline/']");
+  if (sv) { sv.setAttribute("href", es.savedHref); sv.setAttribute("lang", "es"); put(sv.querySelector(".hero-aside-link-label"), es.saved); put(sv.querySelector(".hero-aside-link-text"), es.savedText); }
+  var o = q("[data-nf-other]");
+  if (o) {
+    o.setAttribute("lang", "en");
+    put(q("#nf-other-h"), en.h1);
+    put(q("#nf-other-h + p"), en.text);
+    var a = o.querySelector("a[hreflang]");
+    if (a) { a.setAttribute("hreflang", "en"); link(a, en.homeHref, en.home, "en"); }
+  }
+  put(q("[data-nf-lost]"), es.lost, "es");
+})({{ { es: nfEs, en: nfEn } | jsonScript | safe }}, window.SITE && window.SITE.base);</script>
+{%- endif %}
 
 {#- ============ New to AA? — in both languages (the page's first), side by side from 1024px: a broken link on a
     poster or in a search can bring someone looking for help here. The compact card: aa.org's three links and one
@@ -87,7 +144,7 @@ pageScripts: ["/assets/js/community.js"]
 {%- endif %}
 
 <section class="section container-page pb-0" aria-labelledby="nf-popular-h">
-  <div id="nf-popular">{{ ui.sectionHead("community.nf.popular" | t(lang), '<span lang="' + other + '">' + ("community.nf.popular" | t(other)) + '</span>', "", "", "compass", { eyebrow: "Grapevine · La Viña", id: "nf-popular-h", lang: lang }) }}</div>
+  <div id="nf-popular">{{ ui.sectionHead("community.nf.popular" | t(lang), '<span lang="' + other + '" data-nf-popular-other>' + ("community.nf.popular" | t(other)) + '</span>', "", "", "compass", { eyebrow: "Grapevine · La Viña", id: "nf-popular-h", lang: lang }) }}</div>
   {#- 9 links: three even rows of 3 on every wide screen; where only two fit (tablets, larger text) the 9th takes the
       whole row instead of sitting alone beside an empty half (community.css .nf-popular) -#}
   <div class="nf-popular-wrap">
@@ -96,7 +153,7 @@ pageScripts: ["/assets/js/community.js"]
     <li class="card card-link relative flex items-center gap-4 p-4">
       <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-gv-soft text-gv">{% icon p.icon, "size-5" %}</span>
       <span class="min-w-0 flex-1">
-        <a class="block font-semibold text-ink no-underline after:absolute after:inset-0 hover:text-gv" href="{{ p.url | lurl(lang) }}">{{ p.key | t(lang) }}</a>
+        <a class="block font-semibold text-ink no-underline after:absolute after:inset-0 hover:text-gv" href="{{ p.url | lurl(lang) }}" data-nf-page>{{ p.key | t(lang) }}</a>
         {#- the page in the other language: a small link of its own from 640px; on a phone (too small to
             tap) just the name — the whole card opens the page -#}
         <a class="relative z-10 text-sm text-muted hover:text-gv hover:underline max-sm:hidden" href="{{ p.url | lurl(other) }}" hreflang="{{ other }}" lang="{{ other }}">{{ p.key | t(other) }}</a>
@@ -108,6 +165,28 @@ pageScripts: ["/assets/js/community.js"]
   </ul>
   </div>
 </section>
+{%- if lang == "en" %}
+{#- (since round 50) …and on a broken Spanish link the popular pages lead to the Spanish pages first: each card's main
+    link (the whole card) goes to the Spanish page, in Spanish, and the small line under it is the English one — as on
+    /es/404.html. Right after the list, before the first paint. (The addresses with the site's path prefix: `url`, as
+    above.) -#}
+{%- set nfPages = [] -%}
+{%- for p in popular %}{% set _n = nfPages.push({ es: p.key | t("es"), esHref: (p.url | lurl("es")) | url, en: p.key | t("en"), enHref: (p.url | lurl("en")) | url }) %}{% endfor -%}
+<script>(function (P, h, b) {
+  if (!b || location.pathname.indexOf(b + "es/") !== 0) return;
+  var d = document, set = function (el, text, lang) { if (el) { el.textContent = text; el.setAttribute("lang", lang); } };
+  var head = d.getElementById("nf-popular-h");
+  if (head) set(head, h.es, "es");
+  set(d.querySelector("[data-nf-popular-other]"), h.en, "en");
+  var cards = d.querySelectorAll(".nf-popular > li");
+  for (var i = 0; i < cards.length && i < P.length; i++) {
+    var main = cards[i].querySelector("[data-nf-page]"), small = cards[i].querySelector("a[hreflang]"), line = cards[i].querySelector("span[lang]");
+    if (main) { main.setAttribute("href", P[i].esHref); set(main, P[i].es, "es"); }
+    if (small) { small.setAttribute("href", P[i].enHref); small.setAttribute("hreflang", "en"); set(small, P[i].en, "en"); }
+    set(line, P[i].en, "en");
+  }
+})({{ nfPages | jsonScript | safe }}, {{ { es: "community.nf.popular" | t("es"), en: "community.nf.popular" | t("en") } | jsonScript | safe }}, window.SITE && window.SITE.base);</script>
+{%- endif %}
 
 {#- ============ Carry the Message · Lleva el Mensaje: for anyone who wants to help financially (macros/ctm.njk card)
     — under the popular pages, a whole row of its own (never a 10th card beside them): both programs, the page

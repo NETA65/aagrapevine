@@ -75,9 +75,11 @@ descKey: pwa.offline.meta_desc
   { icon: "gauge", tone: "bg-lv-soft text-lv", h: "pwa.offline.how3_h", t: "pwa.offline.how3_t" }
 ] -%}
 {#- The button to look for, drawn in a small tile before a step's words: a Lucide icon (or the local
-    safari-menu, Safari 27's Page Menu), or "app" = the app's own icon (open it from the home screen). -#}
+    safari-menu, Safari 27's Page Menu), or "app" = the app's own icon (open it from the home screen) — drawn from the
+    96 px grape icon (since round 50: the one the offline worker keeps with the shell, sw.11ty.js, so it shows offline
+    too; the 192 px app icon was 23 KB for a 20px tile). -#}
 {% macro key(name) -%}
-<span class="pwa-guide-key" aria-hidden="true">{% if name == "app" %}<img src="/assets/img/app-icon-192.png" alt="" width="20" height="20">{% else %}{% icon name, "size-4" %}{% endif %}</span>
+<span class="pwa-guide-key" aria-hidden="true">{% if name == "app" %}<img src="/assets/img/favicon-96.png" alt="" width="20" height="20">{% else %}{% icon name, "size-4" %}{% endif %}</span>
 {%- endmacro %}
 {#- A guide: steps (numbered; key + words k + an optional tip — or v, Safari's step-1 versions
     [variant, key, words, tip]) or list (the browsers of a group, not numbered); lead (a line before

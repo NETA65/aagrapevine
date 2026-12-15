@@ -201,7 +201,9 @@ class WebPresentations(unittest.TestCase):
         self.assertIn('href="{{ o.present }}?present={{ d.wd }}"', read("src", "pages", "documents.njk"))
         self.assertIn('{%- set cardOpts = { multiPanel: multiPanel, present: "/orientation/" | lurl(lang) } -%}',
                       read("src", "pages", "documents.njk"))
-        self.assertIn("""'<a class="btn-primary btn-sm lib-web-btn" href="' + esc(kit.href(CFG.present)) + "?present=" + encodeURIComponent(d.wd)""",
+        # (round 50) a secondary button — thirteen filled primary ones pulled the eye off the documents —, the "fixed copy"
+        # note its title
+        self.assertIn("""'<a class="btn-secondary btn-sm lib-web-btn" href="' + esc(kit.href(CFG.present)) + "?present=" + encodeURIComponent(d.wd)""",
                       read("src", "assets", "js", "library.js"))
 
 

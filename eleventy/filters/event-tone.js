@@ -51,7 +51,8 @@
 //                 says NETA 65
 //   6. lv / gv    the title names La Viña ("La Viña", "La Vina", "LV") or Grapevine ("Grapevine", "GV");
 //                 a title that names both gets the one it names first
-//   7. an event from La Viña's or Grapevine's own calendar (category lv-calendar / gv-calendar)
+//   7. an event from La Viña's or Grapevine's own calendar (category lv-calendar / gv-calendar; since round 50 also a
+//      content/events file written for such a listing, `type: calendar`: writtenUpCalendar)
 //   8. other      anything else (neutral)
 //
 // It reads a raw data item (db.events.items), a /events/ event (cmEvents: .committee, .host, .item) and a
@@ -161,9 +162,21 @@ export function eventTone(ev) {
     const lv = firstAt(RE.lv, t), gv = firstAt(RE.gv, t);
     if (lv !== Infinity || gv !== Infinity) return lv < gv ? "lv" : "gv";
   }
-  if (category === "lv-calendar") return "lv";
-  if (category === "gv-calendar") return "gv";
+  const cal = category === "manual" ? writtenUpCalendar(rec || ev) : category;
+  if (cal === "lv-calendar") return "lv";
+  if (cal === "gv-calendar") return "gv";
   return "other";
+}
+
+/* (round 50) A content/events file written for a listing of a magazine's calendar (`type: calendar`): that calendar —
+   the one the sync matched it with (extra.also_on_calendar), else the magazine its tags name — as committee.js
+   calendarOf says it (the same rule, here without importing committee.js, which imports this file); "" otherwise. */
+function writtenUpCalendar(rec) {
+  const x = (rec && rec.extra) || {};
+  if (String(x.type || "") !== "calendar") return "";
+  if (x.also_on_calendar === "lv-calendar" || x.also_on_calendar === "gv-calendar") return x.also_on_calendar;
+  const tags = rec && Array.isArray(rec.tags) ? rec.tags.map((t) => String(t).toLowerCase()) : [];
+  return tags.includes("la-vina") ? "lv-calendar" : tags.includes("grapevine") ? "gv-calendar" : "";
 }
 
 /** An Area ASSEMBLY itself: an event of the "assembly" kind whose title says assembly / asamblea (rule 4's own

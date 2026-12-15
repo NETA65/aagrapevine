@@ -24,6 +24,7 @@ const headOf = (data, k) => (cdOf(data).head || {})[k] || "";
 const eleventyComputed = {
   cd: (data) => cdOf(data),
   title: (data) => headOf(data, "title"),
+  headTitle: (data) => headOf(data, "headTitle"),
   titleTail: (data) => headOf(data, "titleTail"),
   description: (data) => headOf(data, "description"),
   ogImage: (data) => headOf(data, "ogImage") || null,
@@ -42,7 +43,10 @@ const eleventyComputed = {
     hero's, once; /meetings/#committee-meeting says the rest (how it runs, who can come, the chair). A date over
     between two builds goes from the page by itself (committee.js expire: data-cm-expire).
     Indexable, in the sitemap with its twin, in the site search (eleventy/filters/library.js) — the rules of a series'
-    page; no Event markup (a monthly meeting online: /events/ gives none either). -#}
+    page; no Event markup (a monthly meeting online: /events/ gives none either) — since round 50 each date's day for
+    machines all the same (<time datetime>: its start, the site's wall time with its offset), and Quick facts as the
+    other series' pages have them (what, when, where, language, who organizes it, cost, who to write to: the page said
+    none of these — /meetings/#committee-meeting says them too). -#}
 {% import "macros/ui.njk" as ui with context %}
 {% import "macros/events.njk" as evm with context %}
 {% import "macros/event-page.njk" as evp with context %}
@@ -61,12 +65,35 @@ const eleventyComputed = {
   </div>
 {% endcall %}
 
+{#- (round 50: the body's column starts where the hero's title does, as on every other page — event-page.njk) -#}
 <div class="container-page section pt-6 sm:pt-8">
-<div class="mx-auto max-w-5xl">
+<div class="max-w-5xl">
   {{ evp.crumbs([{ key: "nav.home", href: "/" | lurl(lang) }, { key: "nav.events", href: "/events/" | lurl(lang) }], title) }}
-  {#- what the page is, and who may come (config/site.yml meeting.note) -#}
+  {#- what the page is, and who may come (config/site.yml meeting.note) — since round 50 with /meetings/' own line on
+      its languages, "English and Spanish speakers are welcome." (a sentence, not a Quick fact: it says who is welcome,
+      not that the meeting is held in both languages — evpage.lang_both would) -#}
   {%- set mNote = m | pick(lang, "note") -%}
-  <p class="evp-lede">{{ "evlist.cm_dates_lede" | t(lang, pf) }}{% if mNote %} {{ mNote }}{% endif %}</p>
+  <p class="evp-lede">{{ "evlist.cm_dates_lede" | t(lang, pf) }}{% if mNote %} {{ mNote }}{% endif %} {{ "committee.meeting.tip_lang" | t(lang) }}</p>
+  {#- (round 50, print-1) on paper, how to join — the room's address and its code, which the screen gives only as the
+      hero's "Join on Google Meet" button (the print stylesheet leaves the hero's buttons off the sheet): 8 sheets of
+      dates printed no way in. Hidden on every screen; never quoted by search engines (data-nosnippet), as the other
+      places that print it (/meetings/) -#}
+  {%- set join = m | cmJoin(lang) -%}
+  {%- if next.online %}
+  <p class="evp-paper-join hidden print:block mt-3 font-semibold text-ink" data-nosnippet>{{ "committee.meeting.join" | t(lang, pf) }}: <span translate="no">{{ next.online | paperUrl(site) }}</span>{% if join.id %} · {{ join.idLabel }} <span translate="no">{{ join.id }}</span>{% endif %}</p>
+  {%- endif %}
+
+  {#- (round 50) Quick facts, as on the other series' pages (macros/event-page.njk facts): the meeting's own words from
+      /meetings/ — who may come and its languages are the lede's -#}
+  {%- set cmFacts = [
+    { k: "what", vKey: "evkind.committee-meeting.label" },
+    { k: "when", v: cd.rule },
+    { k: "where", v: "", vOnline: cd.platform },
+    { k: "organizer", v: (site.committee_es if (lang == "es" and site.committee_es) else site.committee), href: "/about/" | lurl(lang) },
+    { k: "cost", vKey: "evpage.free" },
+    { k: "contact", v: site.contact_email, mail: true }
+  ] -%}
+  <div class="mt-8 max-w-xl">{{ evp.facts(cmFacts) }}</div>
 
   {#- every date, by year: a card each (committee.css .cm-event — the cards of /events/). The cards' "Add to calendar"
       note: ONE copy of its words, on the list (data-cm-note-timed; evm.calMenu). The page comes with every card drawn
@@ -95,7 +122,7 @@ const eleventyComputed = {
               <p class="cm-date-strip" aria-hidden="true">{% icon "calendar", "size-3.5" %}<span>{{ ev.tile.wd }} · {{ ev.tile.mon }} {{ ev.tile.day }}</span></p>
               <button type="button" class="btn-ghost -my-1 -mr-2 size-11 shrink-0 p-0" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}" aria-label="{{ 'common.share' | t(lang) }}: {{ ev.dateLabel }}">{% icon "share-2", "size-4" %}</button>
             </div>
-            <h4 class="h-card text-lg sm:text-xl">{{ ev.dateLabel }}</h4>
+            <h4 class="h-card text-lg sm:text-xl"><time datetime="{{ ev.startMs | cmLocalIso }}">{{ ev.dateLabel }}</time></h4>
             <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
               <li class="inline-flex items-center gap-1.5">{% icon "clock-3", "size-4 text-faint" %} {{ ev.timeLabel }}</li>
               <li class="inline-flex items-center gap-1.5">{% icon "video", "size-4 text-faint" %} {{ cd.platform }}</li>
@@ -110,7 +137,7 @@ const eleventyComputed = {
               {{ evm.calMenu(ev) }}
               {{ ui.flyerButton(ev.flyer, ev.title + " — " + ev.dateLabel, lang) }}
               </div>
-              <button type="button" class="btn-ghost btn-sm max-xl:px-2.5 max-sm:hidden" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}">{% icon "share-2", "size-4" %}<span class="max-xl:sr-only">{{ "common.share" | t(lang) }}</span></button>
+              <button type="button" class="btn-ghost btn-sm max-xl:px-2.5 max-sm:hidden" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}">{% icon "share-2", "size-4" %}<span class="max-xl:sr-only">{{ "common.share" | t(lang) }}</span><span class="sr-only">: {{ ev.dateLabel }}</span></button>
             </div>
           </div>
           {{ ui.flyerThumb(ev.flyer, ev.title + " — " + ev.dateLabel, lang) }}

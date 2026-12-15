@@ -28,7 +28,15 @@ the GVR and Shop pages) sees the same list:
      count + a "found on" page in common + one title's words inside the other's once the publication
      names are dropped ("Privacy Policy" ⊆ "Privacy and Security Policy") — become
      ONE entry: the English edition (else the Spanish one) is the item, `extra.versions` lists every
-     edition, and the item's i18n title for each page language is that language's edition's title.
+     edition, and the item's i18n title for each page language is that language's edition's title;
+  e) old prices (since round 50): a document about prices — "2023 AAGV Price Increase Release", "AAGV 2024
+     Pricing", "LV Aumento-Precios enero2025", "Precios de la Suscripción a LV": a title (any language's, any
+     edition's) with "price(s)" / "pricing" / "precio(s)" — dated before AA Grapevine announced its newest price
+     change (config/site.yml `price_changes`, which build_data.py passes in — price_changes.specs: the newest
+     `announced` day that has come) gets `extra.old_prices`:
+     that change's `effective` day ("2027-01-01"). They are not left out (a member may still look up an old price
+     sheet); the Documents page marks them and lists them after the current ones. A title that names the year the
+     change takes effect, or a later one, is never "old" (a "2027 price list" posted before the announcement).
 
 Every collapse is logged. Pure functions (no network); build_data.py passes a thumbnail reader.
 Contract: docs/DATA_SCHEMA.md (pdfs).
@@ -43,7 +51,7 @@ from typing import Any, Callable, Iterable
 from urllib.parse import unquote, urlsplit
 
 from . import crawl_rules as R
-from .common import ROOT, get_logger
+from .common import ROOT, get_logger, site_day
 
 log = get_logger("pdf_curate")
 
@@ -70,6 +78,9 @@ _EDITION_RE = re.compile(r"\s+(?:EE|[Rr]ev\.?\s*\d*|REV\s*\d*|v\d+(?:\.\d+)?)\s*
 _LEAD_PUB_RE = re.compile(r"(?i)^\s*(?:(?:the\s+)?aa\s+grapevine|(?:the\s+)?grapevine|aagv)\b[\s:,\-–—]*")
 # publication names dropped when comparing titles that only overlap (rule d fallback)
 _PUB_WORDS = frozenset("grapevine la vina aa aagv gv lv".split())
+# rule e: a title about prices — "Price Increase", "Pricing", "Annual Prices", "Aumento-Precios", "Precios de …"
+# (accents and case ignored: matched on fold(); "-" and "_" count as spaces)
+_PRICE_RE = re.compile(r"(?<![a-z])(?:prices?|pricing|precios?)(?![a-z])")
 
 
 # =========================================================================== small helpers
@@ -498,11 +509,71 @@ def _merge_versions(members: list[dict], same_file: bool) -> dict:
     return primary
 
 
+# =========================================================================== e) old prices
+def newest_price_change(price_changes: Any, today: str) -> dict | None:
+    """The price change AA Grapevine announced last, by `today` ("YYYY-MM-DD", Central): the config/site.yml
+    `price_changes` block with the newest `announced` day that is not after today, and an `effective` day →
+    {announced, effective} (ISO days), or None (none announced yet, or no usable block)."""
+    best = None
+    for c in price_changes if isinstance(price_changes, (list, tuple)) else []:
+        if not isinstance(c, dict):
+            continue
+        ann, eff = str(c.get("announced") or "")[:10], str(c.get("effective") or "")[:10]
+        if not (re.fullmatch(r"\d{4}-\d{2}-\d{2}", ann) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", eff)) or ann > today:
+            continue
+        if best is None or ann > best["announced"]:
+            best = {"announced": ann, "effective": eff}
+    return best
+
+
+def _titles(it: dict) -> list[str]:
+    """Every title a document goes by: its own, its i18n titles and its language editions'."""
+    i18n = it.get("i18n") if isinstance(it.get("i18n"), dict) else {}
+    tt = i18n.get("title") if isinstance(i18n.get("title"), dict) else {}
+    vs = extra(it).get("versions")
+    return [str(t) for t in [it.get("title"), *tt.values(), *((v.get("title") for v in vs if isinstance(v, dict))
+                                                              if isinstance(vs, list) else [])] if t]
+
+
+def is_price_document(it: dict) -> bool:
+    """Is a document about prices (rule e)? One of its titles says "price(s)", "pricing" or "precio(s)"."""
+    return any(_PRICE_RE.search(re.sub(r"[-_]+", " ", fold(t))) for t in _titles(it))
+
+
+def mark_old_prices(items: list[dict], price_changes: Any, today: str | None = None) -> int:
+    """Rule e on the curated entries: `extra.old_prices` = the newest announced change's `effective` day on each
+    document about prices dated before that announcement; any older mark is cleared first (a run decides alone).
+    `today`: "YYYY-MM-DD" (default: today in the site's time zone, site_day). → how many were marked."""
+    if today is None:
+        today = site_day()               # the site's zone (config site.timezone), as every sync script
+    change = newest_price_change(price_changes, today)
+    marked = 0
+    for it in items:
+        if not isinstance(it, dict) or not isinstance(it.get("extra"), dict):
+            continue
+        it["extra"].pop("old_prices", None)
+        day = day_of(it)
+        if not change or not day or day.isoformat() >= change["announced"] or not is_price_document(it):
+            continue
+        # (a title naming the year the change takes effect, or later, is about the new prices)
+        years = [int(y) for t in _titles(it) for y in re.findall(r"(?<!\d)(20\d{2})(?!\d)", t)]
+        if any(y >= int(change["effective"][:4]) for y in years):
+            continue
+        it["extra"]["old_prices"] = change["effective"]
+        marked += 1
+        log.info("library: old prices (before the change announced %s) — %s", change["announced"], _label(it))
+    return marked
+
+
 # =========================================================================== main entry
 def curate(items: list[dict], *, thumb_digest: Callable[[str], str | None] | None = None,
-           pair_days: int = PAIR_DAYS) -> tuple[list[dict], dict[int, dict]]:
-    """Rules b–d on the translated pdf items (newest first). → (items, {id(dropped item): kept item})
-    so What's New can point a dropped item's entry at the entry that absorbed it."""
+           pair_days: int = PAIR_DAYS, price_changes: Any = None,
+           today: str | None = None) -> tuple[list[dict], dict[int, dict]]:
+    """Rules b–e on the translated pdf items (newest first). → (items, {id(dropped item): kept item})
+    so What's New can point a dropped item's entry at the entry that absorbed it. `price_changes` (rule e): the
+    announced changes — build_data.py passes config/site.yml's, checked (price_changes.specs); None (the default)
+    leaves rule e out, so the function reads no file and no clock of its own (the round-50 review); `today`: rule
+    e's day, "YYYY-MM-DD" (default: today, Central)."""
     digest = thumb_digest or _thumb_digest_default
     swaps: dict[int, dict] = {}
     items = [it for it in items if isinstance(it, dict)]
@@ -638,6 +709,9 @@ def curate(items: list[dict], *, thumb_digest: Callable[[str], str | None] | Non
         swaps[k] = v
     log.info("library: %d document(s) in, %d entries out (%d same file, %d superseded, %d merged as language editions)",
              n, len(out), len(dropped), len(gone), n - len(dropped) - len(gone) - len(out))
+    # ---- e) old prices (on the entries as the Documents page shows them: their editions' titles count too)
+    if price_changes is not None:
+        mark_old_prices(out, price_changes, today)
     return out, swaps
 
 

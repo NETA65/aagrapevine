@@ -117,7 +117,8 @@ eleventyComputed:
         <span class="badge-grape" x-show="v.k === 'weekly' && v.w === 'lv'">{% micon "users", "size-3" %} {{ "media.show_short_weekly_lv" | t(lang) }}</span>
         <span class="badge-grape" x-show="v.k === 'podcast'">{% micon "headphones", "size-3" %} {{ "media.kind_podcast_badge" | t(lang) }}</span>
         <span class="badge-new" x-show="v.n">{{ "common.new" | t(lang) }}</span>
-        <span class="badge-muted uppercase" x-show="v.l && v.l !== LANG && v.l !== 'und'" x-text="v.l"></span>
+        {#- (the code for the eyes, the words for a screen reader — "Originally in Spanish": round 50, a11y-7; it said "es") -#}
+        <span class="badge-muted" x-show="v.l && v.l !== LANG && v.l !== 'und'" :title="langTitle(v.l)"><span class="uppercase" aria-hidden="true" x-text="v.l"></span><span class="sr-only" x-text="langTitle(v.l)"></span></span>
       {% endif %}
     </div>
     <h3 class="font-display text-base leading-snug font-semibold text-ink sm:text-[1.05rem]">
@@ -192,7 +193,7 @@ eleventyComputed:
 
 {% if vids.length %}
 <script type="application/json" id="media-initial">{{ ssr | mediaInitialJson("videos", lang, pls, wc, featured) | safe }}</script>
-<script type="application/json" id="media-i18n">{{ ["media.showing", "media.se_short", "media.ep_short", "common.share", "media.hidden_both", "media.hidden_weekly", "media.hidden_podcast", "media.hidden_both_short", "media.hidden_weekly_short", "media.hidden_podcast_short", "media.filter_year", "media.filter_length", "media.len_short", "media.len_medium", "media.len_long", "media.sort", "media.sort_old", "media.sort_az", "media.sort_long", "media.sort_short", "media.filter_playlist", "library.remove_filter"] | mediaI18n(lang) | safe }}</script>
+<script type="application/json" id="media-i18n">{{ ["lang.en", "lang.es", "media.showing", "media.se_short", "media.ep_short", "common.share", "media.hidden_both", "media.hidden_weekly", "media.hidden_podcast", "media.hidden_both_short", "media.hidden_weekly_short", "media.hidden_podcast_short", "media.filter_year", "media.filter_length", "media.len_short", "media.len_medium", "media.len_long", "media.sort", "media.sort_old", "media.sort_az", "media.sort_long", "media.sort_short", "media.filter_playlist", "library.remove_filter"] | mediaI18n(lang) | safe }}</script>
 
 <div x-data="videoPage" data-index="{{ '/videos-index.json' | lurl(lang) }}" data-total="{{ defVids.length }}" data-skip="{{ fid0 }}">
 

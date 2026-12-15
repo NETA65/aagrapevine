@@ -9,7 +9,13 @@
 // A feed is a copy made for machines (feed readers, aggregators, AI tools): since round 37's fixer an item's summary
 // never says how to join a meeting — its sentences with a meeting ID, code, passcode or a meeting app's link are left
 // out (committee.js withoutJoinDetails, as for the search's snippets); the item's page gives them to people.
-import { prepareWhatsNew, hrefOf, escapeXml as x, itemIssueName } from "../../eleventy/filters/community.js";
+// Since round 50 an event's item says WHEN and WHERE, as What's New's entry does (whats-new.njk: "Event: Wed, Jan 13,
+// 2027 · 3:00 PM CST · Online" — the same community.js eventWhen / eventWhere, so the feed and the page agree): its
+// title ends with its day(s) ("Grapevine Area Chairs Service Meeting — Wed, Jan 13, 2027": the four dates of one
+// meeting were four items with one title and one description, only their links apart) and its description starts
+// with that line (an outside calendar's event had no other words: "Events"). Its place is readable; how to join
+// never is (its place goes through withoutJoinDetails: since the round-50 review the place alone, never its day).
+import { prepareWhatsNew, hrefOf, escapeXml as x, itemIssueName, eventWhen, eventWhere } from "../../eleventy/filters/community.js";
 import { eventLinkPlan } from "../../eleventy/filters/event-links.js";
 import { meetingTitleParts } from "../../eleventy/filters/media.js";
 import { tidyBrackets, withoutJoinDetails } from "../../eleventy/filters/committee.js";
@@ -49,6 +55,9 @@ export function render(data) {
   const items = prepareWhatsNew(db?.whatsnew?.items || []).slice(0, MAX_ITEMS);
   const links = eventLinkPlan(db, site, data.languages);
   const newest = items.find((i) => i._when)?._when || site.built;
+  // the build's moment (an event's day carries its year when it is another year's or far ahead: eventWhen)
+  const now = Date.parse(site.built || "") || Date.now();
+  const tl = (key, l, vars) => this.t(key, l, vars);
 
   const out = [];
   out.push('<?xml version="1.0" encoding="UTF-8"?>');
@@ -81,9 +90,12 @@ export function render(data) {
     // An event's title as /events/ shows it (committee.js tidyBrackets: no spaces a calendar left inside its brackets).
     const mt = meetingTitleParts(it);
     const raw = String(pick(it, "title", lang) || it.title || "");
-    const title = (mt ? `${t(mt.label)}, ${this.fmtDate(mt.date, lang, "medium")}`
+    // (an event: its day(s) after its title — never its time, which the description gives)
+    const day = it.kind === "event" ? eventWhen(it, lang, now, { time: false }) : "";
+    const name = (mt ? `${t(mt.label)}, ${this.fmtDate(mt.date, lang, "medium")}`
       : it.kind === "event" ? tidyBrackets(raw, lang) : raw).replace(/\s+/g, " ").trim();
-    if (!title) continue;
+    if (!name) continue;
+    const title = day ? `${name} — ${day}` : name;
     const link = abs(site, hrefOf(it, lang, links)) || home;
     const summary = withoutJoinDetails(String(pick(it, "summary", lang) || "")).trim();
     // (the magazine covers added on a day — build_data.cover_news — are the magazines' work, not a committee upload)
@@ -92,6 +104,14 @@ export function render(data) {
 
     // Description: HTML (escaped) — summary, a context line, auto-translation note.
     const bits = [];
+    // an event: "Event: Wed, Jan 13, 2027 · 3:00 PM CST · Online" (What's New's line), before its summary — its place
+    // without how to join (a place typed as "Zoom ID 858 8611 9524" or a Zoom link goes; since the round-50 review its
+    // day stays then: the whole line through withoutJoinDetails lost the day with it)
+    if (it.kind === "event") {
+      const when = eventWhen(it, lang, now);
+      const place = withoutJoinDetails(eventWhere(it, lang, tl)).replace(/\s+/g, " ").trim();
+      if (when) bits.push(`<p>${esc(t("community.wn.event_on", { date: when }) + (place ? ` · ${place}` : ""))}</p>`);
+    }
     if (summary) bits.push(`<p>${esc(summary)}</p>`);
     const ctx = [source, groupLabel];
     if (it.kind === "article" && it.extra?.issue_label) ctx.push(itemIssueName(it, lang)); // La Viña's: "September–October 2026"

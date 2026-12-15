@@ -5,15 +5,20 @@
      - accent- and case-insensitive terms ("catálogo" = "catalogo"), except that ñ is
        a letter of its own: "año" never finds "anónimo"; typed without its tilde a
        word still finds the ñ one ("vina" finds "Viña", "ano" finds "año")
-     - English + Spanish stop words ignored (so "libro de trabajo" works)
-     - prefix + light fuzzy matching; AND first, falls back to OR ("partial"); a word's other number where those
-       can't reach it ("assemblies" finds "assembly", "veces" finds "vez": numberForms)
+     - English + Spanish stop words ignored (so "libro de trabajo" works), and in a query its question words too
+       ("how to subscribe" looks for "subscribe": QSTOP); "A.A." is the word "AA" (INITIALS)
+     - prefix + light fuzzy matching (from six letters); AND first, falls back to OR ("partial"); a word's other number
+       where those can't reach it ("assemblies" finds "assembly", "veces" finds "vez": numberForms), a plural's
+       singular ("meetings" finds "meeting", "big books" the "Big Book": singulars), an English -e word's -ing form and
+       back, far lower than the word typed ("price" finds "pricing": ingForms); a number finds its word ("12" finds
+       "twelve"), a number's word its digit in a title, after its own matches (NUMBERS)
      - AA's own words in the other language too (BILINGUAL: "sobriety" also finds
        "sobriedad", "padrino" finds "sponsor" — those words exactly, or in the plural: no
-       prefix or fuzzy matching on them); those matches come after the others
+       prefix or fuzzy matching on them); those matches come after the others, which the words typed alone rank
      - highlight(text, terms) → safe HTML with <mark> around matches
      - fetchJson(url, opts): an index's JSON; a server that doesn't answer within 20 s counts as failed
-     - siteIndex(items): the /search/ page's MiniSearch index of /search-index.json's entries (fields, weights, ranking)
+     - siteIndex(items) / siteIndexAsync(items): the /search/ page's MiniSearch index of /search-index.json's entries
+       (fields, weights, ranking; the page builds it a chunk at a time), suggest(ms, q): "Did you mean …?"
    The /search/ page part only runs when #site-search exists. Its search box sits in the
    block below the hero; #ss-layout (type filters + results) shows only while there is a
    query, #ss-start (tips + browse) only while there is none. A visit that ARRIVES with ?q=
@@ -33,6 +38,13 @@
   ("a an and are as at be by for from in is it of on or the to with " +
     "al con de del el en es la las lo los o para por que se su sus un una uno y e")
     .split(" ").forEach(function (w) { STOP[w] = 1; });
+  /* (since round 50) Question and filler words, left out of a QUERY only — never of the index ("What's new" and "My First
+     Step" keep their words): "how to subscribe" looks for "subscribe", "dónde es la reunión" for "reunión". Before, "how"
+     had to match too, so "how to subscribe" found one 2020 video and no fallback ran. (Accents are off by then: "cómo"
+     is "como".) A query of nothing else ("what is") still looks for its words (kit.search). */
+  var QSTOP = {};
+  ("how what where when which why do does can i my como donde cuando cual puedo hay mi")
+    .split(" ").forEach(function (w) { QSTOP[w] = 1; });
 
   /* Unicode classes in a regular expression (\p{…}) are missing in some older browsers, where one written out
      would stop this whole file: each is made inside try, with a plainer stand-in (Latin letters, the usual
@@ -41,6 +53,16 @@
   var MARKS = re("\\p{M}", "gu", /[\u0300-\u036f]/g);
   var WORDCH = re("[\\p{L}\\p{N}]", "u", /[0-9A-Za-z\u00aa\u00b5\u00ba\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f]/);
   var SPLIT = re("[\\s\\p{P}]+", "u", /[\s!-\/:-@\[-`{-~\u00a1\u00ab\u00b7\u00bb\u00bf\u2010-\u2027\u2030-\u205e]+/);
+  /* (since round 50) Letters each followed by a dot, two or more, are one word without their dots: "A.A." → "AA" (how AA
+     writes its own name, in titles such as "XLII North Texas Zone A.A. Gathering"), "U.S." → "US". The splitting on
+     punctuation made "A.A." two "a"s — stop words, never in the index — so "a.a." found nothing, and the titles that
+     say "A.A." were not found by "AA". The same in the index and in a query (kit.create's tokenize, kit.search,
+     queryWords); never inside a longer word ("A.A.World" stays as it is). */
+  var INITIALS = re("(^|[^\\p{L}\\p{N}])((?:\\p{L}\\.){2,})(?![\\p{L}\\p{N}])", "gu",
+    /(^|[^0-9A-Za-z\u00c0-\u024f])((?:[A-Za-z\u00c0-\u024f]\.){2,})(?![0-9A-Za-z\u00c0-\u024f])/g);
+  function initials(s) {
+    return String(s == null ? "" : s).replace(INITIALS, function (m, before, dotted) { return before + dotted.replace(/\./g, ""); });
+  }
 
   // Lower case, accents off — but ñ stays ñ: n and its tilde are put back together before the other marks go.
   function norm(s) {
@@ -57,13 +79,36 @@
   }
   function processTerm(term) { var t = norm(term); return !t || STOP[t] ? null : t; }
   function processTermKeep(term) { var t = norm(term); return t || null; }
+  /* (since round 50) A number from 1 to 12 and its word in both languages: the index has a number's word under its digit
+     too (indexTerm), so a number typed finds its words — "12 traditions" finds the "Twelve Traditions" and "Tradición
+     Doce" (it found one story), and an entry that says "Doce" and "Twelve" is one match on "12", not two added up (it
+     came before "Our 12 Steps" so). A number's WORD typed is looked for as itself, a start of a word as any word typed
+     ("four" finds "fourth"), and its digit only in a title (an entry's t and o) and only after: what the digit alone
+     finds comes after the matches on the word, as the other language's words do (expand: `num`; kit.search). Looked for
+     as its bare digit (this round's first fix), "eleven" found every "11 AM", "Season 11, Episode 11" and November 11
+     first, and "step four" lost "The Fourth Step Is Private". (No "once": the Spanish 11 is an English word; "uno" is a
+     stop word.) */
+  var NUMBERS = {}, NUMBER_WORDS = {};
+  ["1 one", "2 two dos", "3 three tres", "4 four cuatro", "5 five cinco", "6 six seis", "7 seven siete", "8 eight ocho",
+    "9 nine nueve", "10 ten diez", "11 eleven", "12 twelve doce"].forEach(function (line) {
+    var ws = line.split(" ");
+    ws.slice(1).forEach(function (w) { NUMBERS[w] = ws[0]; });
+    NUMBER_WORDS[ws[0]] = ws.slice(1);
+  });
+  function digit(t) { return Object.prototype.hasOwnProperty.call(NUMBERS, t) ? NUMBERS[t] : t; }
+  // (the fields a number word's digit is looked for in: the titles — never the dates, times and seasons of the lines)
+  var TITLE_FIELDS = ["t", "o"];
+  // A query's word: neither a stop word nor a question word (QSTOP — a query's only)
+  function queryTerm(term) { var t = processTerm(term); return t && !QSTOP[t] ? t : null; }
   // Indexing: a word with ñ goes in under both spellings, so a query typed without the tilde still finds it; a
   // query keeps the spelling it was typed with (processTerm): "año" finds "año" and "años", never "anónimo".
   function indexTerm(term) {
     var t = processTerm(term);
     if (!t) return null;
-    var p = plainN(t);
-    return p === t ? t : [t, p];
+    var out = [t], p = plainN(t), n = digit(t);
+    if (p !== t) out.push(p);
+    if (n !== t) out.push(n); // (a number's word under its digit too: NUMBERS)
+    return out.length === 1 ? t : out;
   }
 
   /* ---------- AA's words in the other language ----------
@@ -100,20 +145,59 @@
   var ALT_BOOST = 0.5;
   // A flyer's rank on any other word than these (kit.siteIndex): below the event it is the flyer of
   var FLYER_TERM = /^(?:flyers?|volantes?|folletos?)$/, FLYER_RANK = 0.5;
-  // (round 37's fixer) A month or a day of the month, in either language ("december", "dic", "19"): an event still to
-  // come ranks well up on it (DATE_RANK) — "december" lists December's events before the many posts and articles that
-  // name the month in their titles, "march 19" the Spring Assembly before a year of covers. And an entry that is the
-  // place to go itself (`pr`: a weekly open meeting's section — when and how to join) ranks above the many dated
-  // recordings that share its title's words (PRIME_RANK).
-  var DATE_TERM = /^(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|ene(?:ro)?|febrero|marzo|abr(?:il)?|mayo|jun(?:io)?|jul(?:io)?|ago(?:sto)?|septiembre|setiembre|octubre|noviembre|dic(?:iembre)?|\d{1,2})$/;
+  /* (since round 50) A presentation ranks higher (KIND_RANK) on the words that name it ("presentation", "slides",
+     "diapositivas"): they are in its keywords only, a long field, and "presentation" listed a 2018 video first once the
+     other language's "presentación" no longer added to them (kit.search: the words typed alone rank). */
+  var PRES_TERM = /^(?:presentations?|presentacion(?:es)?|slides?|slideshows?|diapositivas?|decks?)$/, KIND_RANK = 2;
+  /* (since round 50) A game's page (/games/…: the Bingo, the Crossword …) ranks far lower (GAME_RANK) on any other word
+     than a game's: its title carries both magazines' names ("Grapevine & La Viña Crossword", weighted as a title), so
+     "grapevine", "la viña" and "vina" put the Crossword and the Bingo first among the "Jump to" pages, before Read, the
+     magazines' lesson and Home. "bingo", "crossword", "juegos" … still find them first. */
+  var GAME_TERM = /^(?:games?|juegos?|jugar|play|bingo|crosswords?|crucigramas?|word|wordsearch|sopas?|letras|puzzles?|pasatiempos?|missing|titles?|titulos?|escondidos|prizes?|premios?|wheel|rueda|ruleta|spin|girar|raffles?|sorteos?|rifas?|drawing|icebreaker|rompehielos|quiz|trivia)$/;
+  var GAME_RANK = 0.1;
+  /* (round 37's fixer) A month or a day of the month, in either language ("december", "dic", "march 19"): an event still
+     to come ranks well up on it (DATE_RANK) — "december" lists December's events before the many posts and articles that
+     name the month in their titles, "march 19" the Spring Assembly before a year of covers. Since round 50 a day's
+     number counts only beside a month's name in the same query ("march 19", "19 de marzo", "dec 16"): AA's own numbers
+     ("12 steps", "12 and 12", "step 4") put whichever event to come had a 12 or a 4 in its date or time first (the El
+     Paso Jamboree on February 12, the Area Chairs' "4–5 PM"). And an entry that is the place to go itself (`pr`: a weekly
+     open meeting's section — when and how to join) ranks above the many dated recordings that share its title's words
+     (PRIME_RANK; and as new as today: boostDocument). */
+  var DATE_TERM = /^(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|ene(?:ro)?|febrero|marzo|abr(?:il)?|mayo|jun(?:io)?|jul(?:io)?|ago(?:sto)?|septiembre|setiembre|octubre|noviembre|dic(?:iembre)?|0?[1-9]|[12]\d|3[01])$/;
   var DATE_RANK = 10, PRIME_RANK = 1.8;
+  /* (since round 50) …and without a month's name, a day's number found in an event's, a flyer's or a meeting's date
+     counts for little (DAY_ALONE): "12 pasos" listed the El Paso Jamboree first — "12" in its date, February 12, and
+     "paso" in its town. Only a number that can be a day, 1 to 31 (DAY; since the review of round 50): the Area's own
+     name, "NETA 65" / "Area 65", put the posts that mention an assembly before the assemblies. (Any day of the month,
+     not only the entry's own: an hour of its time, "4–5 PM", is as little the number of "step 4".) */
+  var DAY_ALONE = 0.2, DATED_KINDS = { event: 1, flyer: 1, meeting: 1 }, DAY = /^(?:0?[1-9]|[12]\d|3[01])$/;
+  // (a number beside "am" / "pm" — "7 PM", "11 a.m.", "7 p. m." — is a time, not a day: never DAY_ALONE)
+  var TIME_TERM = /^(?:am|pm|p)$/;
+  /* (since round 50) Something over — a past event, its flyer, a cancelled one, a PDF no page links any more ("z") — ranks
+     at PAST_RANK (0.6 until round 50): a past event never comes before one still to come of the same words. And a query
+     of nothing but "events" / "eventos" / "upcoming" / "próximos" lists the events still to come soonest first
+     (EVENT_TERM, kit.search) — before, the order among them was their keywords' length, a past one at #4. */
+  var PAST_RANK = 0.35;
+  var EVENT_TERM = /^(?:events?|eventos?|upcoming|proxim[oa]s?)$/;
+  /* (kit.search) The entries that say their words in both languages and keep what the other language's add: an event, a
+     meeting or a flyer still to come — dated (an event, its flyer, the next committee meeting) or the place to go (`pr`:
+     a weekly open meeting). (A flyer as its event: else "flyer" lists the events with a flyer, whose words say "flyer"
+     and "volante", before the flyers themselves.) Not the groups' cards on /meetings/ (undated: sixteen that each say
+     "group" and "grupo" — "grupo" would list them all before the book "El Grupo Base"). And how few results found only
+     with a plural's singular also bring the partial ones (FEW). */
+  var BOTH_KINDS = { meeting: 1, event: 1, flyer: 1 }, FEW = 2;
+  function saysBoth(h) { return !!BOTH_KINDS[h.k] && !h.z && !!(h.d || h.pr); }
   function wordsOf(s) { return String(s || "").split(SPLIT).map(processTerm).filter(Boolean); }
+  // A query's own words (since round 50): its initials made words ("A.A." → "aa"), without its stop and question words
+  function queryWords(q) { return initials(q).split(SPLIT).map(queryTerm).filter(Boolean); }
   var DICT = null; // "<words, ñ as n>" → [the other language's phrases, each a list of words]
   function dict() {
     if (DICT) return DICT;
     DICT = {};
     BILINGUAL.forEach(function (line) {
-      var sides = line.split("|").map(function (side) { return side.split("/").map(wordsOf).filter(function (w) { return w.length; }); });
+      var sides = line.split("|").map(function (side) {
+        return side.split("/").map(function (ph) { return wordsOf(ph); }).filter(function (w) { return w.length; });
+      });
       [0, 1].forEach(function (i) {
         sides[i].forEach(function (ws) {
           var key = plainN(ws.join(" "));
@@ -134,6 +218,51 @@
     else if (w.length > 3 && /[^aeiou]y$/.test(w)) out.push(w.slice(0, -1) + "ies");
     if (w.length > 4 && /ces$/.test(w)) out.push(w.slice(0, -3) + "z");
     else if (w.length > 2 && /z$/.test(w)) out.push(w.slice(0, -1) + "ces");
+    return out;
+  }
+  /* (since round 50, pass 2) An English word in -e and its form in -ing, both ways, where prefix matching can't reach the
+     one from the other ("price" is no start of "pricing"): "price" finds the "Pricing Update - Effective January 1, 2027"
+     (the Documents page's "price" never did), "pricing" the "price" notices, "writing" "write". A plural's singular
+     has it too ("prices" → "pricing": expand). Looked for exactly: a guess that is no word ("meeting" → "meete") finds
+     nothing. Not after a vowel ("free", "true", "see" keep their e: "seeing"). A list of its own (`ing`, never `vars`)
+     that counts for far less than the word typed (ING_BOOST, since the review of round 50's second pass): searched at
+     full weight, the rarer -ing word outranked the word typed all over the site — "give" listed "Giving Back" before
+     "Give a Gift Subscription", "change" "Truly Life-Changing" before "Prices change on January 1, 2027", "price" the
+     2024 "AAGV 2024 Pricing" second. */
+  function ingForms(w) {
+    var out = [];
+    if (w.length > 3 && /[^aeiouy]e$/.test(w)) out.push(w.slice(0, -1) + "ing");
+    else if (w.length > 5 && /[^aeiouy]ing$/.test(w)) { var stem = w.slice(0, -3); out.push(stem + "e", stem + "es"); }
+    return out;
+  }
+  /* (since round 50) A plural typed finds its singular as well, nearly as high (SING_BOOST): "meetings" → "meeting",
+     "steps" → "step", "reuniones" → "reunion" (the index's "reunión"). Before, only the dictionary's lookup knew a plural
+     (forms) — "meetings" reached "meeting" only as a near spelling, counted at less than half, so the committee meeting
+     came 43rd, after the 18 groups whose words say "meetings". Never a word that only looks plural (-ss, -us, -is:
+     "class", "status", "crisis"; NOT_PLURAL); -es comes off only where a plural takes it (after s, x, z, ch, sh, and a
+     Spanish -n, -r, -l, -d, -j — with the -s off too, since "lines" is "line"), never after a t ("notes" is "note", not
+     "not"). Looked for exactly: a guess that is no word ("reunione") finds nothing. Since the review of round 50: the
+     Spanish -es comes off only when four letters or more are left ("reuniones" → "reunion", "mujeres" → "mujer",
+     "flores" → "flor"; "jones" is no "jon", "lines" no "lin"), and a word typed with its stress on an accented last
+     syllable is no plural at all ("francés", "cortés", "inglés", "país": `stressed`, expand). */
+  var SING_BOOST = 0.9, ING_BOOST = 0.4;
+  var NOT_PLURAL = { news: 1, always: 1, perhaps: 1, dios: 1, menos: 1, lunes: 1, martes: 1, miercoles: 1, jueves: 1, viernes: 1 };
+  function singulars(w, stressed) {
+    var out = [];
+    var add = function (f) { if (f.length > 2 && out.indexOf(f) === -1) out.push(f); };
+    if (w.length < 4 || !/s$/.test(w) || /(?:ss|us|is|ies)$/.test(w) || NOT_PLURAL[plainN(w)] || (stressed && stressed[w])) return out;
+    add(w.slice(0, -1));
+    if (/(?:[sxz]|ch|sh)es$/.test(w) || (/[nrldj]es$/.test(w) && w.length > 5)) add(w.slice(0, -2));
+    return out;
+  }
+  // The words of a query typed with an accent on their last syllable before an -s ("francés", "país"): never plurals
+  var STRESSED_END = /[\u00e1\u00e9\u00ed\u00f3\u00fa]s$/;
+  function stressedOf(q) {
+    var out = {};
+    initials(q).split(SPLIT).forEach(function (w) {
+      w = String(w || "");
+      if (STRESSED_END.test((w.normalize ? w.normalize("NFC") : w).toLowerCase())) out[norm(w)] = 1;
+    });
     return out;
   }
   // A word as typed, then without a plural's -s or -es ("meetings" → "meeting", "reuniones" → "reunion"), then in its
@@ -158,21 +287,58 @@
     return null;
   }
   /* A query's words in groups: AA's words (and phrases, the longest first) with the other language's for them, and a
-     word on its own with its other number (numberForms: `vars`, looked for exactly; a match on one counts as on the
-     word typed). null when none of its words is one of them or has another number (then the query runs as it is). */
+     word on its own with its other number (numberForms: `vars`), a plural's singular (singulars: `sing`) and its -e /
+     -ing form (ingForms: `ing`, far lower) — each looked for exactly; a match on one counts as on the word typed. A phrase's words
+     each have theirs too (since the review of round 50: `each`, a list beside its words — "big books" finds the "Big
+     Book", "libros grandes" the "Libro Grande": fuzzy matching starts at six letters, so "books" no longer reached "book"
+     by a near spelling). A number's word on its own has its digit (`num`: NUMBERS). null when none of its words is one
+     of them or has another form (then the query runs as it is). Its words are the query's own (queryWords: no stop or
+     question word). */
   function expand(q) {
-    var words = wordsOf(q), groups = [], any = false;
+    var words = queryWords(q), groups = [], any = false, stressed = stressedOf(q);
+    var formsOf = function (w, alone) {
+      // (a word stressed on its last syllable has no other number either: "francés" is no "franz")
+      if (stressed[w]) return { vars: [], sing: [], ing: [] };
+      var sing = singulars(w, stressed), vars = numberForms(w), ing = [];
+      // (since round 50, pass 2) a word on its own: its -e / -ing form, and its singular's — "price" → "pricing", "prices"
+      // → "pricing" (ingForms); never a word of one of AA's phrases ("home group" is no "homing group", "general
+      // service" no "general servicing": `alone` is true only for a word on its own — never Array.map's index)
+      if (alone === true) [w].concat(sing).forEach(function (f) {
+        ingForms(f).forEach(function (g) { if (g !== w && vars.indexOf(g) === -1 && sing.indexOf(g) === -1 && ing.indexOf(g) === -1) ing.push(g); });
+      });
+      return { vars: vars, sing: sing.filter(function (f) { return vars.indexOf(f) === -1; }), ing: ing };
+    };
     for (var i = 0, n; i < words.length; i += n) {
       var alts = null;
       for (n = Math.min(4, words.length - i); n > 0; n--) if ((alts = lookup(words.slice(i, i + n)))) break;
       if (!alts) n = 1;
-      var vars = n === 1 ? numberForms(words[i]) : [];
       var g = { words: words.slice(i, i + n), alts: alts || [] };
-      if (vars.length) g.vars = vars;
+      if (n === 1) {
+        var f = formsOf(words[i], true);
+        if (f.vars.length) g.vars = f.vars;
+        if (f.sing.length) g.sing = f.sing;
+        if (f.ing.length) g.ing = f.ing;
+        if (Object.prototype.hasOwnProperty.call(NUMBERS, words[i])) g.num = NUMBERS[words[i]];
+      } else {
+        var each = g.words.map(function (w) { var e = formsOf(w, false); return { vars: e.vars, sing: e.sing }; });
+        if (each.some(function (e) { return e.vars.length || e.sing.length; })) g.each = each;
+      }
       groups.push(g);
-      if (alts || vars.length) any = true;
+      if (alts || g.vars || g.sing || g.ing || g.num || g.each) any = true;
     }
     return any ? { words: words, groups: groups } : null;
+  }
+  // The same groups without a plural's singular (kit.search: did the words as typed find it all?)
+  function bare(ex) {
+    return { words: ex.words, groups: ex.groups.map(function (g) {
+      var b = Object.assign({}, g);
+      delete b.sing;
+      if (g.each) b.each = g.each.map(function (e) { return { vars: e.vars, sing: [] }; });
+      return b;
+    }) };
+  }
+  function hasSing(ex) {
+    return ex.groups.some(function (g) { return (g.sing && g.sing.length) || (g.each || []).some(function (e) { return e.sing.length; }); });
   }
   /* An other-language word as the dictionary writes it, or in the plural (-s, -es; -ies for a -y: "stories",
      "pasos", "reuniones") — never as the start of a longer word or a near spelling: the visitor didn't type it and
@@ -185,31 +351,45 @@
     return { combineWith: "OR", queries: out };
   }
   // The query for MiniSearch: every group must match (combine: AND, or OR for "partial") — a group by its own
-  // words (or a word's other number, exactly: vars) or by one of its other-language phrases (each word exactly:
-  // exactForms), which counts for less (ALT_BOOST)
-  function treeOf(ex, combine) {
-    var lower = function () { return ALT_BOOST; };
+  // words (or a word's other number, exactly: vars; a plural's singular, exactly and a little lower:
+  // sing; its -e / -ing form, exactly and far lower: ing; a phrase's words each so: each) or — unless ownOnly — by one
+  // of its other-language phrases (each word exactly:
+  // exactForms), or a number word's digit in a title (num), which count for less (ALT_BOOST)
+  function treeOf(ex, combine, ownOnly, noNum) {
+    var lower = function () { return ALT_BOOST; }, singly = function () { return SING_BOOST; }, ingly = function () { return ING_BOOST; };
+    var withForms = function (w, vars, sing, ing) {
+      var more = [];
+      if (vars && vars.length) more.push({ combineWith: "OR", queries: vars, prefix: false, fuzzy: false });
+      if (sing && sing.length) more.push({ combineWith: "OR", queries: sing, prefix: false, fuzzy: false, boostTerm: singly });
+      if (ing && ing.length) more.push({ combineWith: "OR", queries: ing, prefix: false, fuzzy: false, boostTerm: ingly });
+      return more.length ? { combineWith: "OR", queries: [w].concat(more) } : w;
+    };
     return {
       combineWith: combine,
       queries: ex.groups.map(function (g) {
-        var own = g.words.join(" ");
-        if (g.vars && g.vars.length) own = { combineWith: "OR", queries: [own, { combineWith: "OR", queries: g.vars, prefix: false, fuzzy: false }] };
-        if (!g.alts.length) return own;
-        return {
-          combineWith: "OR",
-          queries: [{ combineWith: "AND", queries: [own] }].concat(g.alts.map(function (a) {
-            return { combineWith: "AND", queries: a.map(exactForms), prefix: false, fuzzy: false, boostTerm: lower };
-          })),
-        };
+        // (a phrase's words combine as its text would: the query's way when alone, all of them beside its alternatives)
+        var own = g.each
+          ? { combineWith: ownOnly ? combine : "AND", queries: g.words.map(function (w, k) { return withForms(w, g.each[k].vars, g.each[k].sing); }) }
+          : withForms(g.words.join(" "), g.vars, g.sing, g.ing);
+        var more = [];
+        if (!ownOnly && !noNum && g.num) more.push({ combineWith: "OR", queries: [g.num], fields: TITLE_FIELDS, prefix: false, fuzzy: false, boostTerm: lower });
+        if (!ownOnly) g.alts.forEach(function (a) {
+          more.push({ combineWith: "AND", queries: a.map(exactForms), prefix: false, fuzzy: false, boostTerm: lower });
+        });
+        if (!more.length) return own;
+        return { combineWith: "OR", queries: [{ combineWith: "AND", queries: [own] }].concat(more) };
       }),
     };
   }
-  // The matches on the words typed (or their other number) first, then the ones found only through the other
+  // The matches on the words typed (or their other forms) first, then the ones found only through the other
   // language's words (alt: true)
   function ranked(hits, ex) {
     var typed = {}, own = [], other = [];
     ex.words.forEach(function (w) { typed[w] = 1; });
-    ex.groups.forEach(function (g) { (g.vars || []).forEach(function (w) { typed[w] = 1; }); });
+    ex.groups.forEach(function (g) {
+      (g.vars || []).concat(g.sing || [], g.ing || []).forEach(function (w) { typed[w] = 1; });
+      (g.each || []).forEach(function (e) { e.vars.concat(e.sing).forEach(function (w) { typed[w] = 1; }); });
+    });
     hits.forEach(function (h) {
       if ((h.queryTerms || []).some(function (t) { return typed[t]; })) own.push(h);
       else { h.alt = true; other.push(h); }
@@ -240,6 +420,251 @@
     });
   }
 
+  // (since round 50) Light fuzzy matching from six letters (five until round 50: "price" found the Prize Wheel's "prize"
+  // first, "plano" posts about a "plan" or a "plane", "booth" "both" and "tooth"); a longer word keeps it ("grapvine",
+  // "orientaton", "asambela")
+  function fuzzy(term) { return term.length > 5 ? 0.2 : false; }
+  // …and from five letters only for a query that finds nothing otherwise (kit.search): "la vinya" finds La Viña, while
+  // "price", "Plano" and "steps" keep to their own words
+  function looseFuzzy(term) { return term.length > 4 ? 0.2 : false; }
+  /* (since round 50) A near spelling counts for less than a word that starts with what was typed (MiniSearch's own
+     weights: 0.45 and 0.375): a word the index has as it was typed is the word meant. "treasurer" put five "Treasure"
+     stories (near spellings, but in a title) before the bulletin's sections about treasurers. A query of typos only
+     ("orientaton") still finds its words, in the same order. */
+  var WEIGHTS = { fuzzy: 0.3, prefix: 0.375 };
+  // MiniSearch's own splitting into words, after the initials are made words (INITIALS); kit.create's, for both indexing
+  // and queries
+  var splitWords = null;
+  function tokenize(text, field) {
+    if (!splitWords) splitWords = window.MiniSearch.getDefault ? window.MiniSearch.getDefault("tokenize") : function (t) { return t.split(SPLIT); };
+    return splitWords(initials(text), field);
+  }
+  /* (round 50's acceptance) Indexing only: a word with an apostrophe inside also goes in whole, without it — "What's"
+     is "what" and "s" (SPLIT) and also "whats", so "whats new", typed without the apostrophe, finds the What's new page
+     (it found it through a near spelling from five letters until round 50 — fuzzy — and then only "WhatsApp" posts).
+     A query keeps tokenize: "what's new" is still "what" and "new". */
+  var APOS_WORD = re("\\p{L}+['\u2019]\\p{L}+", "gu", /[A-Za-z\u00c0-\u024f]+['\u2019][A-Za-z\u00c0-\u024f]+/g);
+  function indexTokenize(text, field) {
+    var words = tokenize(text, field), joined = String(text == null ? "" : text).match(APOS_WORD);
+    return joined ? words.concat(joined.map(function (w) { return w.replace(/['\u2019]/g, ""); })) : words;
+  }
+
+  // kit.siteIndex's MiniSearch (its options, ranking and `gv`: what kit.search and kit.suggest ask of it) and its documents
+  var GAME_PAGE = /^(?:\/[a-z]{2})?\/games\//;
+  function siteMs(items) {
+    var boost = { t: 3, o: 2, x: 1.3, s: 0.8, a: 1.3 };
+    var asked = { month: false, time: false }; // the query being run: a month's name, a time in it (kit.search → gv.query)
+    var vocab = null;
+    var ms = kit.create(["t", "o", "x", "s", "a"], boost, {
+      storeFields: ["k", "d", "z", "lw", "pr", "gm", "tw"],
+      searchOptions: {
+        boost: boost,
+        combineWith: "AND",
+        prefix: function (term) { return term.length > 1; },
+        fuzzy: fuzzy,
+        weights: WEIGHTS,
+        boostDocument: function (id, term, stored) {
+          if (!stored) return 1;
+          if (stored.k === "page") return stored.gm && !GAME_TERM.test(term) ? 1.6 * GAME_RANK : 1.6;
+          var z = (stored.z ? PAST_RANK : 1) * (stored.lw ? 0.7 : 1) * (stored.pr ? PRIME_RANK : 1)
+            * (stored.k === "flyer" && !FLYER_TERM.test(term) ? FLYER_RANK : 1) * (stored.k === "presentation" && PRES_TERM.test(term) ? KIND_RANK : 1);
+          // (since the review of round 50 a weekly open meeting's section — `pr`, no date — is as new as today: it meets
+          // every week, and its recordings of last week, as new as they come, no longer pass it on "reunión")
+          if (!stored.d) return stored.pr ? z * 1.25 : z;
+          var age = (Date.now() - new Date(stored.d + "T12:00:00Z").getTime()) / 864e5;
+          // (a day's number only beside a month's name: DATE_TERM; alone it is hardly a match: DAY_ALONE)
+          if (age < 0 && stored.k === "event" && !stored.z && DATE_TERM.test(term) && (asked.month || /\D/.test(term))) z *= DATE_RANK;
+          else if (DATED_KINDS[stored.k] && !asked.month && !asked.time && DAY.test(term)) z *= DAY_ALONE;
+          // (the newer, the higher; since round 50 a date still to come counts as today — ×1.05 until then, below last
+          // week's video of the same words)
+          return z * (1 + 0.25 * Math.max(0, Math.min(1, 1 - age / 730)));
+        },
+      },
+    });
+    ms.gv = {
+      query: function (words) {
+        asked.month = words.some(function (w) { return /\D/.test(w) && DATE_TERM.test(w); });
+        asked.time = words.some(function (w) { return TIME_TERM.test(w); });
+      },
+      vocab: function () { return vocab || (vocab = vocabOf(items)); },
+    };
+    return ms;
+  }
+  function siteDocs(items) {
+    return (items || []).map(function (e, i) {
+      return { id: i, t: e.t, o: e.o || "", x: e.x || "", s: e.s || "", a: e.a || "", k: e.k, d: e.d || "", z: e.z ? 1 : 0, lw: e.lw ? 1 : 0, pr: e.pr ? 1 : 0,
+        gm: e.k === "page" && GAME_PAGE.test(e.u || "") ? 1 : 0,
+        // (an event's title words, as a query has them: NAME_RANK; a post's too: eventsBeforeTheirPosts)
+        tw: e.k === "event" || e.k === "post" ? queryWords(e.t).map(plainN).join(" ") : "" };
+    });
+  }
+  /* (since round 50) A query that names an event still to come — every word of it in the event's title, and two words or
+     more ("Grapevine Meeting", "Area Chairs", "La Viña Monthly Virtual Workshop"; one word only for a title of one
+     word) — ranks that event NAME_RANK higher. Its page is the place to go; the posts, flyers, reports and recordings
+     that repeat its name came first (the Grapevine Meeting's series 77th, behind a year of the weekly meeting's
+     recordings). Not one word of a longer title (since the review of round 50: "meeting", half of "Grapevine Meeting",
+     put that monthly meeting before the weekly open meetings). */
+  var NAME_RANK = 1.5;
+  function namesEvent(h, words) {
+    if (h.k !== "event" || h.z || !h.tw || !h.d || !words.length) return false;
+    if ((Date.now() - new Date(h.d + "T12:00:00Z").getTime()) / 864e5 >= 1) return false; // (still to come, or today)
+    var title = h.tw.split(" ");
+    var named = words.filter(function (w) {
+      var forms = [w].concat(singulars(w)).map(plainN);
+      return title.some(function (t) { return forms.some(function (f) { return t.indexOf(f) === 0; }); });
+    }).length;
+    return named === words.length && (words.length > 1 || title.length === 1);
+  }
+  function namedFirst(hits, words) {
+    var any = false;
+    hits.forEach(function (h) { if (!h.alt && namesEvent(h, words)) { h.score *= NAME_RANK; any = true; } });
+    if (!any) return hits;
+    var own = hits.filter(function (h) { return !h.alt; }), alt = hits.filter(function (h) { return h.alt; });
+    return own.sort(function (a, b) { return b.score - a.score; }).concat(alt);
+  }
+  /* (round 50's acceptance) What is over never ranks above what is still to come among the events and their flyers: in
+     the places the events and flyers hold in the list (the other kinds keep theirs), those still to come first, then
+     those over (`z`), each in its order — the found-by-its-own-words ones and the other language's apart (`alt`, last).
+     A past event with the town in its title (×PAST_RANK) still came before one to come that has it in its place only:
+     "Tyler" listed October's Tyler workshop above the GSR/DCM Orientation held in Tyler on January 31. */
+  function datedKind(h) { return h.k === "event" || h.k === "flyer"; }
+  function upcomingFirst(hits) {
+    [false, true].forEach(function (alt) {
+      var at = [], items = [];
+      hits.forEach(function (h, i) { if (!!h.alt === alt && datedKind(h)) { at.push(i); items.push(h); } });
+      var sorted = items.filter(function (h) { return !h.z; }).concat(items.filter(function (h) { return h.z; }));
+      at.forEach(function (i, n) { hits[i] = sorted[n]; });
+    });
+    return hits;
+  }
+  /* (round 50's acceptance) An event still to come above the posts that only repeat its name: a post whose title's words
+     (two or more) are all words of the event's title ("La Viña Monthly and Virtual Workshop!" — Instagram's for each
+     month's session) is about it, and the event's own page is the place to go. "virtual" and "workshop" listed three
+     such posts of past sessions first, the December 16 workshop 18th and 4th. */
+  function eventsBeforeTheirPosts(hits) {
+    var now = Date.now();
+    var soon = hits.filter(function (h) {
+      return !h.alt && h.k === "event" && !h.z && h.tw && h.d && (now - new Date(h.d + "T12:00:00Z").getTime()) / 864e5 < 1;
+    });
+    if (!soon.length) return hits;
+    soon.forEach(function (ev) {
+      var mine = ev.tw.split(" ");
+      var at = hits.indexOf(ev), first = -1;
+      for (var i = 0; i < at; i++) {
+        var h = hits[i];
+        if (h.alt || h.k !== "post" || !h.tw) continue;
+        var words = h.tw.split(" ");
+        if (words.length > 1 && words.every(function (w) { return mine.indexOf(w) >= 0; })) { first = i; break; }
+      }
+      if (first >= 0) { hits.splice(at, 1); hits.splice(first, 0, ev); }
+    });
+    return hits;
+  }
+  /* (round 50's acceptance, search-7) A date typed in figures — "12/16", "1/17", "2026-12-16" ("16/12" on a Spanish
+     page, as Spanish writes a day first) — as its month's name and its day ("december 16"), the words the events'
+     entries have: "12/16" found the episodes of September 16 ("12" a number, "16" their day), never December 16's
+     workshop. A figure that is no date ("24/7" on an English page, "12/12") stays as typed. */
+  var MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  function datesInWords(q) {
+    var es = !!(window.GV && window.GV.lang === "es");
+    var day = function (m, d) {
+      m = Number(m); d = Number(d);
+      return m >= 1 && m <= 12 && d >= 1 && d <= 31 ? (es ? d + " " + MESES[m - 1] : MONTHS[m - 1] + " " + d) : "";
+    };
+    return q.replace(/(^|[^\d\/-])(?:(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?)(?![\d\/-])/g,
+      function (m, before, y, im, id, a, b, y2) {
+        if (y) { var iso = day(im, id); return iso ? before + iso + " " + y : m; }
+        if (a === b) return m;
+        var w = (es ? day(b, a) : "") || day(a, b);
+        return w ? before + w + (y2 && y2.length === 4 ? " " + y2 : "") : m;
+      });
+  }
+  // The events still to come first, soonest first, then the rest in their order (kit.search: a query of EVENT_TERM words)
+  function soonestFirst(hits) {
+    var soon = [], rest = [];
+    hits.forEach(function (h) { (h.k === "event" && !h.z && h.d ? soon : rest).push(h); });
+    soon.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : b.score - a.score; });
+    return soon.concat(rest);
+  }
+
+  /* (since round 50) The words "Did you mean …?" may offer: the site's own — the titles of its pages, sections, events,
+     meetings, presentations, month toolkits and issues, the pages' and sections' keywords, the dictionary's words
+     (BILINGUAL) — and a word of the other titles only when two entries or more have it. Never a byline's, nor a word
+     of one story or post only: a first name or a rare word ("donate" offered "nate", "cancelled" "janelle", "zom" "mom").
+     → { w: {word: weight}, plain: {word without its ñ's tilde: word} } */
+  var VOCAB_OWN = { page: 1, section: 1, event: 1, meeting: 1, presentation: 1, month: 1, issue: 1 };
+  function vocabOf(items) {
+    var own = {}, other = {};
+    var add = function (to, text) {
+      String(text || "").split(SPLIT).forEach(function (w) {
+        w = norm(w);
+        if (w.length > 2 && !STOP[w] && !QSTOP[w] && !/\d/.test(w)) to[w] = (to[w] || 0) + 1;
+      });
+    };
+    (items || []).forEach(function (e) {
+      var to = VOCAB_OWN[e.k] ? own : other;
+      add(to, e.t);
+      add(to, e.o);
+      if (e.k === "page" || e.k === "section") add(own, e.x);
+    });
+    BILINGUAL.forEach(function (line) { add(own, line.replace(/[|/]/g, " ")); });
+    var v = { w: {}, plain: {} };
+    Object.keys(other).forEach(function (w) { if (other[w] > 1) v.w[w] = other[w]; });
+    Object.keys(own).forEach(function (w) { v.w[w] = (v.w[w] || 0) + 10 * own[w]; });
+    Object.keys(v.w).forEach(function (w) { v.plain[plainN(w)] = w; });
+    return v;
+  }
+  // Letters apart (insertions, deletions, changes and two letters swapped), or more than `max` as soon as it is clear
+  function distance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev2 = null, prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      var low = i;
+      for (j = 1; j <= b.length; j++) {
+        var c = a[i - 1] === b[j - 1] ? 0 : 1;
+        var d = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + c);
+        if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2] + 1);
+        cur[j] = d;
+        if (d < low) low = d;
+      }
+      if (low > max) return max + 1;
+      prev2 = prev;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  /* A query that found nothing → the same query with each word the site doesn't know (in the vocabulary or, exactly, in
+     the index) changed to the site's word nearest to it (one letter apart up to 7 letters, two beyond — a typo, not
+     another word: "donate" is no "date"; the nearest, then one with its first letter, then the one more entries say) —
+     "" when no word changed or the new query finds nothing either. ("zom" → "zoom"; "mtg", "xyzzy": nothing.) */
+  function vocabSuggest(ms, voc, q) {
+    var changed = false;
+    var words = initials(q).split(SPLIT).filter(Boolean).map(function (w) {
+      var n = norm(w), p = plainN(n);
+      if (n.length < 3 || !processTerm(n) || QSTOP[n] || /\d/.test(n) || voc.plain[p]) return w;
+      if (ms.search(n, { prefix: false, fuzzy: false, processTerm: processTerm }).length) return w;
+      var max = p.length <= 7 ? 1 : 2, best = null, bestKey = null;
+      Object.keys(voc.plain).forEach(function (k) {
+        var dist = distance(p, k, max);
+        if (dist > max) return;
+        var key = [dist, k[0] === p[0] ? 0 : 1, -voc.w[voc.plain[k]]];
+        if (!bestKey || key[0] < bestKey[0] || (key[0] === bestKey[0] && (key[1] < bestKey[1] || (key[1] === bestKey[1] && key[2] < bestKey[2])))) {
+          best = voc.plain[k];
+          bestKey = key;
+        }
+      });
+      if (!best) return w;
+      changed = true;
+      return best;
+    });
+    if (!changed) return "";
+    var s = words.join(" ");
+    return kit.search(ms, s).hits.length ? s : "";
+  }
+
   var kit = {
     norm: norm,
     esc: esc,
@@ -258,87 +683,155 @@
           boost: boost || {},
           combineWith: "AND",
           prefix: function (term) { return term.length > 1; },
-          fuzzy: function (term) { return term.length > 4 ? 0.2 : false; },
+          fuzzy: fuzzy,
+          weights: WEIGHTS,
         },
       }, extra || {});
-      // (always these two: indexing keeps both spellings of a ñ word, a query only its own — see indexTerm)
+      // (always these: indexing keeps both spellings of a ñ word, a query only its own — see indexTerm; and initials are
+      // one word in both — INITIALS)
       opts.processTerm = indexTerm;
-      opts.searchOptions = Object.assign({}, opts.searchOptions, { processTerm: processTerm });
+      opts.tokenize = indexTokenize;
+      opts.searchOptions = Object.assign({}, opts.searchOptions, { processTerm: processTerm, tokenize: tokenize });
       return new window.MiniSearch(opts);
     },
 
     /* The /search/ page's index of /search-index.json's entries (items, in their order: an entry's id is its place in
        the list) — its fields and their weights (a story's byline `a` too: a writer or a city finds their stories) and
-       its ranking (boostDocument): the site's pages first; then a gentle boost for recent content; a PDF no page links
-       to any more, a past or cancelled event and a past event's flyer ("z") and a year of magazine covers ("lw": its
-       keywords name every month) rank lower; an event still to come ranks higher on a month or a day (DATE_TERM,
-       DATE_RANK), a weekly open meeting's section above its recordings (`pr`, PRIME_RANK). So does a flyer rank lower
+       its ranking (boostDocument): the site's pages first (a game's below the rest on any word but a game's: GAME_TERM,
+       GAME_RANK); then a gentle boost for recent content; a PDF no page links to any more, a past or cancelled event
+       and a past event's flyer ("z": PAST_RANK) and a year of magazine covers ("lw": its keywords name every month)
+       rank lower; an event still to come ranks higher on a month, or on a day beside its month (DATE_TERM, DATE_RANK),
+       a weekly open meeting's section above its recordings (`pr`, PRIME_RANK). So does a flyer rank lower
        (FLYER_RANK), on every word but "flyer" / "volante"
        (FLYER_TERM, the word as the index has it): a flyer repeats its event's title in a short entry, and would come
        before the event, its presentation and its section — "writing workshop" lists the next workshop first, while
-       "volante" still lists the flyers first. The page's load() and the tests (tests/test_r37_search.py) build it the
-       same way. */
+       "volante" still lists the flyers first. The tests (tests/test_r37_search.py, test_r50_search.py) build it this
+       way; the page's load() the same index without blocking the page (siteIndexAsync). */
     siteIndex: function (items) {
-      var boost = { t: 3, o: 2, x: 1.3, s: 0.8, a: 1.3 };
-      var ms = kit.create(["t", "o", "x", "s", "a"], boost, {
-        storeFields: ["k", "d", "z", "lw", "pr"],
-        searchOptions: {
-          boost: boost,
-          combineWith: "AND",
-          prefix: function (term) { return term.length > 1; },
-          fuzzy: function (term) { return term.length > 4 ? 0.2 : false; },
-          boostDocument: function (id, term, stored) {
-            if (!stored) return 1;
-            if (stored.k === "page") return 1.6;
-            var z = (stored.z ? 0.6 : 1) * (stored.lw ? 0.7 : 1) * (stored.pr ? PRIME_RANK : 1)
-              * (stored.k === "flyer" && !FLYER_TERM.test(term) ? FLYER_RANK : 1);
-            if (!stored.d) return z;
-            var age = (Date.now() - new Date(stored.d + "T12:00:00Z").getTime()) / 864e5;
-            if (age < 0 && stored.k === "event" && !stored.z && DATE_TERM.test(term)) z *= DATE_RANK;
-            return z * (age < 0 ? 1.05 : 1 + 0.25 * Math.max(0, 1 - age / 730));
-          },
-        },
-      });
-      ms.addAll((items || []).map(function (e, i) {
-        return { id: i, t: e.t, o: e.o || "", x: e.x || "", s: e.s || "", a: e.a || "", k: e.k, d: e.d || "", z: e.z ? 1 : 0, lw: e.lw ? 1 : 0, pr: e.pr ? 1 : 0 };
-      }));
+      var ms = siteMs(items);
+      ms.addAll(siteDocs(items));
       return ms;
+    },
+    /* (since round 50) The same index, built a chunk at a time (MiniSearch's addAllAsync): the page stays free between
+       chunks. Built in one go, the ~3,300 entries kept a phone's page from answering a tap or a keystroke for about a
+       second (two on a slow one) — at 4× CPU one long task of 0.8–2 s, and the results came after it. → a promise of
+       the index. */
+    siteIndexAsync: function (items) {
+      var ms = siteMs(items);
+      // (and once more after the last chunk: the first results are drawn in a task of their own)
+      return ms.addAllAsync(siteDocs(items), { chunkSize: 200 }).then(function () {
+        return new Promise(function (done) { setTimeout(function () { done(ms); }, 0); });
+      });
     },
 
     /* Run a query. Returns {hits:[{id,score,terms,queryTerms,alt}], partial:bool} — alt: found only through
        the other language's words (they come last). */
     search: function (ms, q, opts) {
-      q = String(q || "").trim();
+      q = datesInWords(initials(String(q || ""))).trim();
       if (!q) return { hits: [], partial: false };
       opts = opts || {};
-      // Query made only of stop words ("la", "the") → search them literally.
-      var keep = !q.split(SPLIT).some(function (w) { return processTerm(w); });
-      var base = keep ? { processTerm: processTermKeep } : {};
-      var ex = keep ? null : expand(q);
-      var run = function (or) {
-        var o = Object.assign({}, opts, base, or ? { combineWith: "OR" } : {});
-        return ex ? ranked(ms.search(treeOf(ex, o.combineWith || "AND"), o), ex) : ms.search(q, o);
+      // A query of words that say what is looked for (the usual): without its stop and question words (queryTerm). One
+      // of question words and the like only ("what is"): those. One of stop words only ("la", "the"): searched literally.
+      var raw = q.split(SPLIT);
+      var content = raw.some(queryTerm), questionsOnly = !content && raw.some(processTerm);
+      var base = content ? { processTerm: queryTerm } : questionsOnly ? {} : { processTerm: processTermKeep };
+      var ex = content ? expand(q) : null;
+      var words = content ? queryWords(q) : [];
+      if (ms.gv) ms.gv.query(words);
+      var alts = !!ex && ex.groups.some(function (g) { return g.alts.length > 0 || !!g.num; });
+      var bilingual = !!ex && ex.groups.some(function (g) { return g.alts.length > 0; });
+      var numbers = !!ex && ex.groups.some(function (g) { return !!g.num; });
+      var run = function (or, loose, plain) {
+        var o = Object.assign({}, opts, base, or ? { combineWith: "OR" } : {}, loose ? { fuzzy: looseFuzzy } : {});
+        if (!ex) return ms.search(q, o);
+        var e = plain ? bare(ex) : ex;
+        var combine = o.combineWith || "AND";
+        /* (since round 50) The words typed (and their other forms) alone decide the order of everything they find; the
+           other language's words (and a number word's digit) only add, after it, what is found with their help. In one
+           query their scores added up: "El Paso" listed three articles about a "step" (the English for "paso") before
+           the El Paso Jamboree. */
+        var own = ms.search(treeOf(e, combine, true), o);
+        if (!alts) return own;
+        var full = ms.search(treeOf(e, combine), o);
+        /* (since the review of round 50) …except for the site's own meetings and events still to come (saysBoth): their
+           entries say their words in both languages on purpose (since round 37: "reunión" in a meeting's keywords,
+           "meeting" in its Spanish title's original), and keep what the other language's words add to them. Without it
+           the Spanish "reunión" listed five recordings of La Viña's open meeting before the meeting itself (`pr`), and
+           "meeting" the committee's meeting dates 119th. (Their score with the other language's words only — never with
+           a number word's digit; never one that is over: "workshop" would list last October's before January's. And
+           those words' score is added, not multiplied: MiniSearch multiplies a score by the number of the query's words
+           an entry has, and a "volante" counted as a second word put every event with a flyer before the flyers on
+           "flyer".) */
+        if (bilingual) {
+          var withAlts = {};
+          (numbers ? ms.search(treeOf(e, combine, false, true), o) : full).forEach(function (h) {
+            withAlts[h.id] = h.score / Math.max(1, (h.queryTerms || []).length);
+          });
+          var lifted = false;
+          own.forEach(function (h) {
+            var more = withAlts[h.id] * Math.max(1, (h.queryTerms || []).length);
+            if (saysBoth(h) && more > h.score) { h.score = more; lifted = true; }
+          });
+          if (lifted) own.sort(function (a, b) { return b.score - a.score; });
+        }
+        var seen = {};
+        own.forEach(function (h) { seen[h.id] = 1; });
+        return own.concat(ranked(full, e).filter(function (h) {
+          if (seen[h.id]) return false;
+          h.alt = true;
+          return true;
+        }));
       };
       var hits = run(false);
       var partial = false;
+      /* (since the review of round 50) A query of several words that all of them found only with a plural's singular,
+         and in FEW entries at most, also lists what some of its words find (as "partial" does): "as bill sees it" found
+         one story ("bill" and "see") and none of the books "The Best of Bill", "Lo Mejor de Bill" — the fallback to
+         some of the words never ran. */
+      if (hits.length && hits.length <= FEW && /\s/.test(q) && ex && hasSing(ex) && !run(false, false, true).length) {
+        var had = {};
+        hits.forEach(function (h) { had[h.id] = 1; });
+        var some = run(true).filter(function (h) { return !had[h.id]; });
+        if (some.length) {
+          hits = hits.concat(some);
+          partial = true;
+        }
+      }
       if (!hits.length && /\s/.test(q)) {
         hits = run(true);
         partial = hits.length > 0;
       }
+      // (since round 50) nothing at all: once more with a near spelling from five letters (looseFuzzy)
+      if (!hits.length) {
+        hits = run(false, true);
+        if (!hits.length && /\s/.test(q)) {
+          hits = run(true, true);
+          partial = hits.length > 0;
+        }
+      }
+      // (since round 50) a query that names an event still to come: that event higher (NAME_RANK); "events", "upcoming
+      // events", "próximos eventos": the events still to come, soonest first
+      hits = eventsBeforeTheirPosts(upcomingFirst(namedFirst(hits, words)));
+      if (words.length && words.every(function (w) { return EVENT_TERM.test(w); })) hits = soonestFirst(hits);
       return { hits: hits, partial: partial };
     },
 
-    /* "Did you mean …?" — best fuzzy suggestion that differs from the query. A word with ñ is in the index
-       under both spellings (indexTerm): it is suggested once, with its ñ ("español", not "español espanol"). */
+    /* "Did you mean …?" — a query that found nothing, with its unknown words in the site's own words (since round 50:
+       the /search/ page's index, vocabSuggest), else the best fuzzy suggestion that differs from the query and has as
+       many words. A word with ñ is in the index under both spellings (indexTerm): it is suggested once, with its ñ
+       ("español", not "español espanol"). */
     suggest: function (ms, q) {
       try {
+        var voc = ms.gv ? ms.gv.vocab() : null;
+        if (voc) return vocabSuggest(ms, voc, q);
         var s = ms.autoSuggest(q, { fuzzy: 0.34, prefix: false, combineWith: "AND" });
-        var nq = norm(q).trim();
+        var nq = norm(q).trim(), count = q.split(SPLIT).filter(function (w) { return processTerm(w); }).length;
         for (var i = 0; i < s.length && i < 5; i++) {
           var ws = s[i].suggestion.split(" "), enye = {};
           ws.forEach(function (w) { if (plainN(w) !== w) enye[plainN(w)] = 1; });
-          var one = ws.filter(function (w, k) { return !enye[w] && ws.indexOf(w) === k; }).join(" ");
-          if (norm(one) !== nq) return one;
+          var one = ws.filter(function (w, k) { return !enye[w] && ws.indexOf(w) === k; });
+          // (never more words than the query: "canceled" offered "wandered called")
+          if (norm(one.join(" ")) !== nq && one.length === count) return one.join(" ");
         }
       } catch (e) {}
       return "";
@@ -346,7 +839,8 @@
 
     /* Escape text and wrap every word that STARTS with one of `terms`
        (already normalized index terms) in <mark>. Accent-insensitive; a term
-       without ñ marks the ñ word too (the index's "ano" for "Año"). */
+       without ñ marks the ñ word too (the index's "ano" for "Año"); a number's digit its words too ("12": "Twelve",
+       "Doce" — NUMBERS). */
     highlight: function (text, terms) {
       text = String(text == null ? "" : text);
       if (text.normalize) text = text.normalize("NFC");
@@ -359,13 +853,21 @@
       }
       var np = plainN(ns); // (one letter for one: the positions stay the same)
       var ranges = [];
+      // (a digit's words, whole: "12" marks "Twelve", never "Ten" in "Tennessee" for "10" — since the review of round 50)
+      var marks = [];
       terms.forEach(function (t) {
+        marks.push([t, false]);
+        if (Object.prototype.hasOwnProperty.call(NUMBER_WORDS, t)) NUMBER_WORDS[t].forEach(function (w) { marks.push([w, true]); });
+      });
+      marks.forEach(function (m) {
+        var t = m[0], whole = m[1];
         if (!t || t.length < 1) return;
         var hay = t.indexOf("\u00f1") === -1 ? np : ns;
         var from = 0, idx;
         while ((idx = hay.indexOf(t, from)) !== -1) {
-          if (idx === 0 || !WORDCH.test(ns[idx - 1])) ranges.push([st[idx], en[idx + t.length - 1]]);
-          from = idx + t.length;
+          var end = idx + t.length;
+          if ((idx === 0 || !WORDCH.test(ns[idx - 1])) && (!whole || end >= ns.length || !WORDCH.test(ns[end]))) ranges.push([st[idx], en[end - 1]]);
+          from = end;
         }
       });
       if (!ranges.length) return esc(text);
@@ -460,10 +962,25 @@
       episode: "headphones", video: "circle-play", video_file: "circle-play", post: "instagram", album: "images", announcement: "megaphone",
       event: "calendar-days", meeting: "video", page: "file-text", section: "bookmark", month: "calendar-range",
       presentation: "presentation", issue: "newspaper", flyer: "megaphone" };
+    /* (the kinds whose language badge says "Document in …": the Documents page's files; "Originally in …": what the
+       page it opens shows in a translation — a story, an episode, a video, a post, a call for stories' topic, and a
+       bulletin post (the bulletin's own "Show original · Originally in English" says the same: lang.*); anything else
+       "In …" — an event or a meeting is held in its language, a magazine issue or a flyer published in it. Since the
+       review of round 50's second pass: "Originally in Spanish" for La Viña's Spanish meeting said it had been
+       something else.) */
+    var DOC_KINDS = { pdf: 1, document: 1, slides: 1, form: 1 };
+    var ORIG_KINDS = { article: 1, episode: 1, video: 1, video_file: 1, post: 1, topic: 1, announcement: 1 };
     var PAGE = 20;
 
     var state = { q: "", kind: "all", shown: PAGE };
     var items = null, ms = null, loading = false, lastHits = [], lastView = [];
+
+    /* (since round 50) A Drive picture (a flyer, a deck's first slide, an album's cover: lh3.googleusercontent.com/…=w600,
+       the size the Documents page's cards draw) at the width a result's thumbnail needs — 88 to 120 CSS px
+       (areas/library.css .ss-thumb), three device pixels each on a phone: =w320, a quarter of the bytes */
+    function smallThumb(u) {
+      return /^https:\/\/lh3\.googleusercontent\.com\/[^?#]*=w\d+$/.test(u) ? u.replace(/=w\d+$/, "=w320") : u;
+    }
 
     function tone(e) {
       if (e.src === "lv") return "lv";
@@ -497,13 +1014,18 @@
       if (state.q.trim()) loadingEl.hidden = false;
       kit.fetchJson(kit.href(CFG.index), { credentials: "same-origin" })
         .then(function (json) {
-          items = (json.items || []).map(function (e, i) { e._i = i; return e; });
-          // (its fields, weights and ranking: kit.siteIndex — an entry's id is its place in the list, e._i)
-          ms = kit.siteIndex(items);
-          loading = false;
-          loadingEl.hidden = true;
-          run();
-          revealChip();
+          var list = (json.items || []).map(function (e, i) { e._i = i; return e; });
+          // (its fields, weights and ranking: kit.siteIndex — an entry's id is its place in the list, e._i. Since round 50
+          // built a chunk at a time, siteIndexAsync: the page answers taps and keys meanwhile; "Loading…" stays up for a
+          // query, and `loading` stays true, so a word typed meanwhile waits for it)
+          return kit.siteIndexAsync(list).then(function (built) {
+            items = list;
+            ms = built;
+            loading = false;
+            loadingEl.hidden = true;
+            run();
+            revealChip();
+          });
         })
         .catch(function () {   // (an error, or no answer within 20 s: kit.fetchJson)
           loading = false;
@@ -520,13 +1042,20 @@
       var e = items[h.id], terms = h.terms;
       var ext = !(e.u && e.u.charAt(0) === "/");
       var t = tone(e);
-      var img = e.yt ? "https://i.ytimg.com/vi/" + encodeURIComponent(e.yt) + "/mqdefault.jpg" : e.im ? kit.href(e.im) : "";
+      var img = e.yt ? "https://i.ytimg.com/vi/" + encodeURIComponent(e.yt) + "/mqdefault.jpg" : e.im ? kit.href(smallThumb(e.im)) : "";
       var kindLabel = CFG.kinds[e.k] || e.k;
       var ic = (e.k === "page" || e.k === "meeting" || e.k === "section") && e.ic ? e.ic : KIND_ICON[e.k] || "file-text";
       var meta = '<span class="ss-kind">' + icon(ic, "size-3.5") + esc(kindLabel) + "</span>";
       if (e.src && e.src !== "site" && CFG.src[e.src] && CFG.src[e.src] !== kindLabel) meta += "<span>" + esc(CFG.src[e.src]) + "</span>";
       if (e.d && e.k !== "page") meta += '<time datetime="' + esc(e.d) + '">' + esc(kit.fmtYmd(e.d, e.dp === "m" ? "month" : "medium")) + "</time>";
-      if (e.l && e.l !== CFG.lang && e.l !== "und") meta += '<span class="badge-muted uppercase" title="' + esc(CFG.langTitle[e.l] || "") + '">' + esc(e.l) + "</span>";
+      // (the entry's language: its code to the eye, its words to a screen reader — since round 50; "es" read aloud is a
+      // word, on a Spanish page "en" is "in", and the words were in the title alone. A document's "Document in Spanish",
+      // a story's, a video's or a post's "Originally in Spanish", an event's or a meeting's "In Spanish": ORIG_KINDS)
+      if (e.l && e.l !== CFG.lang && e.l !== "und") {
+        var words = DOC_KINDS[e.k] ? CFG.langTitle : ORIG_KINDS[e.k] ? CFG.langOrig : CFG.langIn;
+        var lt = (words && words[e.l]) || (CFG.langTitle && CFG.langTitle[e.l]) || e.l;
+        meta += '<span class="badge-muted" title="' + esc(lt) + '"><span class="uppercase" aria-hidden="true">' + esc(e.l) + '</span><span class="sr-only">' + esc(lt) + "</span></span>";
+      }
       if (e.n) meta += '<span class="badge-new">' + esc(S.isNew) + "</span>";
       if (e.pw) meta += '<span class="badge-muted" title="' + esc(S.subscriberTitle) + '">' + esc(S.subscriber) + "</span>";
       // e.tb: an event whose details are not final yet (content/events `tentative: true`)

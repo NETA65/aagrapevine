@@ -237,6 +237,12 @@ pageScripts: ["/assets/js/community.js"]
         <div class="cm-dg-intro">
           <p class="text-[1.05rem] leading-relaxed text-ink">{{ md | cmDigestIntro(lang) }}</p>
           <p class="mt-1 text-sm leading-relaxed text-muted" x-show="bi" x-cloak lang="{{ other }}">{{ md | cmDigestIntro(other) }}</p>
+          {#- (since round 50, content-15) covers of older issues added to the archive in P are no news of the month: the
+              headline and its count leave them out (md.total, cmDigestIntro); one line says so, under it (.cm-dg-arc: on paper it
+              may go to the next page, community.css) -#}
+          {%- set arc = md.archive.cover if md.archive else 0 -%}
+          {% if arc %}<p class="cm-dg-arc mt-2 text-sm leading-relaxed text-muted">{{ ("community.digest.archive_covers_one" if arc == 1 else "community.digest.archive_covers") | t(lang, { n: arc | cmNum(lang) }) }}</p>
+          <p class="cm-dg-arc mt-1 text-sm leading-relaxed text-muted" x-show="bi" x-cloak lang="{{ other }}">{{ ("community.digest.archive_covers_one" if arc == 1 else "community.digest.archive_covers") | t(other, { n: arc | cmNum(other) }) }}</p>{% endif %}
           {% if md.since %}<p class="cm-no-print mt-2 text-sm"><a class="link tap-link inline-flex items-center gap-1" href="{{ '/whats-new/' | lurl(lang) }}">{{ ("community.digest.since_one" if md.since == 1 else "community.digest.since") | t(lang, { n: md.since | cmNum(lang), date: ed.outFirst | fmtDate(lang, "medium") }) }} {% icon "arrow-right", "size-4 shrink-0" %}</a></p>{% endif %}
         </div>
 
@@ -278,9 +284,10 @@ pageScripts: ["/assets/js/community.js"]
             {%- set otherTitle = ("community.digest.committee_meeting" | t(other)) if ev._committee else (ev | tx("title", other) | cmTidyTitle(other)) -%}
             <li class="cm-avoid-break relative flex items-start gap-4 py-3">
               <span class="cm-datebox ev-tile ev-tone-{{ ev | eventTone }} grid w-12 shrink-0 place-items-center rounded-lg py-1.5 text-center" aria-hidden="true">
-                {#- "APR–MAY" / "30–2" for an event over several days that ends in another month -#}
+                {#- "APR–MAY" / "30–2" for an event over several days that ends in another month (one month's word is
+                    12px since round 50 — uiux-11; "SEPT–OCT" keeps its smaller size: at 12px it is wider than the box) -#}
                 {%- set monthBox = ev | cmEventMonthBox(lang) -%}
-                <span class="whitespace-nowrap {{ 'text-[0.55rem] tracking-normal' if '–' in monthBox else 'text-[0.62rem] tracking-wider' }} font-bold uppercase">{{ monthBox }}</span>
+                <span class="whitespace-nowrap {{ 'text-[0.55rem] tracking-normal' if '–' in monthBox else 'text-xs leading-tight tracking-wide' }} font-bold uppercase">{{ monthBox }}</span>
                 {%- set dayBox = ev | cmEventDayBox(lang) -%}
                 <span class="font-display {{ 'text-sm' if '–' in dayBox else 'text-lg' }} whitespace-nowrap font-semibold leading-none">{{ dayBox }}</span>
               </span>
@@ -444,7 +451,9 @@ pageScripts: ["/assets/js/community.js"]
 
         {{ dgList("pdf", "file-text", "bg-gv-soft text-gv", "/documents/") }}
 
-        {% if not md.total and not W.total %}{{ ui.emptyState("coffee", "community.digest.quiet_title" | t(lang), "community.digest.quiet_text" | t(lang, { prev: prevW }), "/whats-new/" | lurl(lang), "nav.whats_new" | t(lang)) }}{% endif %}
+        {#- (a month whose only additions were covers of older issues lists them above: not a quiet month — the page
+            says what the copy-ready texts say: cmDigestText) -#}
+        {% if not md.total and not (md.archive and md.archive.cover) and not W.total %}{{ ui.emptyState("coffee", "community.digest.quiet_title" | t(lang), "community.digest.quiet_text" | t(lang, { prev: prevW }), "/whats-new/" | lurl(lang), "nav.whats_new" | t(lang)) }}{% endif %}
 
         {#- The ONE pointer to what is current: this month's toolkit — the committee meeting (it links to the
             meeting's link and code on /meetings/#committee-meeting), events not over yet, the story deadlines, this

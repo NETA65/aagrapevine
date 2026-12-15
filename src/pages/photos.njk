@@ -98,11 +98,11 @@ eleventyComputed:
     <li>
       <a href="#{{ a.slug }}" class="card card-link group block overflow-hidden no-underline">
         <div class="cm-mosaic cm-mosaic-{{ a.cover | length }}" aria-hidden="true">
-          {% for c in a.cover %}<span>{% icon "image", "size-7 cm-mosaic-ph" %}<img src="{{ c.thumb }}" alt="{{ a.title }}" loading="lazy" decoding="async" width="600" height="600" referrerpolicy="no-referrer" onerror="this.remove()"></span>{% else %}<span class="grid place-items-center text-faint">{% icon "images", "size-10" %}</span>{% endfor %}
+          {% for c in a.cover %}<span>{% icon "image", "size-7 cm-mosaic-ph" %}<img src="{{ c.thumb }}" alt="{{ a.title | cmHumanFolder }}" loading="lazy" decoding="async" width="600" height="600" referrerpolicy="no-referrer" onerror="this.remove()"></span>{% else %}<span class="grid place-items-center text-faint">{% icon "images", "size-10" %}</span>{% endfor %}
         </div>
         <div class="flex items-start justify-between gap-3 p-5">
           <div class="min-w-0">
-            <h3 class="h-card truncate group-hover:text-gv"{% if a.titleLang != lang %} lang="{{ a.titleLang }}"{% endif %}>{{ a.title }}</h3>
+            <h3 class="h-card truncate group-hover:text-gv"{% if a.titleLang != lang %} lang="{{ a.titleLang }}"{% endif %}>{{ a.title | cmHumanFolder }}</h3>
             <p class="meta-row mt-1 text-sm text-muted">
               <span>{{ ("committee.photos.count_one" if a.photos == 1 else "committee.photos.count") | t(lang, { n: a.photos }) }}</span>
               {%- if a.videos %}<span>{{ ("committee.photos.count_videos_one" if a.videos == 1 else "committee.photos.count_videos") | t(lang, { n: a.videos }) }}</span>{% endif %}
@@ -146,9 +146,10 @@ eleventyComputed:
 <section id="{{ a.slug }}" class="container-page cm-album" x-data="cmAlbum()" aria-labelledby="{{ a.slug }}-h">
   <div class="border-t border-line pt-8">
   {#- (Full screen and Share work through committee.js: without JavaScript they are not there — data-js-only) -#}
-  {% call ui.sectionHead(a.title, "", "", "", "images", { eyebrow: a.panelLabel + ((" · " + (a.newest | fmtDate(lang, "month"))) if a.newest else ""), id: a.slug + "-h", lang: lang, titleLang: a.titleLang }) %}
+  {#- (round 50, a11y-8: a folder named in one hyphenated word read with spaces, "International Equivalent") -#}
+  {% call ui.sectionHead(a.title | cmHumanFolder, "", "", "", "images", { eyebrow: a.panelLabel + ((" · " + (a.newest | fmtDate(lang, "month"))) if a.newest else ""), id: a.slug + "-h", lang: lang, titleLang: a.titleLang }) %}
     <button type="button" class="btn-secondary btn-sm" data-cm-open-gallery="{{ a.slug }}" data-js-only>{% icon "maximize", "size-4" %} {{ "committee.photos.slideshow" | t(lang) }}</button>
-    <button type="button" class="btn-ghost btn-sm" data-share="{{ page.url | siteUrl(site) }}#{{ a.slug }}" data-share-title="{{ a.title }} — {{ 'nav.photos' | t(lang) }} NETA 65" data-js-only>{% icon "share-2", "size-4" %} {{ "common.share" | t(lang) }}</button>
+    <button type="button" class="btn-ghost btn-sm" data-share="{{ page.url | siteUrl(site) }}#{{ a.slug }}" data-share-title="{{ a.title | cmHumanFolder }} — {{ 'nav.photos' | t(lang) }} NETA 65" data-js-only>{% icon "share-2", "size-4" %} {{ "common.share" | t(lang) }}<span class="sr-only">: <span{% if a.titleLang != lang %} lang="{{ a.titleLang }}"{% endif %}>{{ a.title | cmHumanFolder }}</span></span></button>
     <a class="btn-ghost btn-sm" href="#albums" aria-label="{{ 'committee.photos.back_to_albums' | t(lang) }}">{% icon "arrow-up", "size-4" %}</a>
   {% endcall %}
   </div>
@@ -156,21 +157,35 @@ eleventyComputed:
       fill whole rows at the current column count (committee.css, "photo grid"); "Show all"
       reveals the rest. Without JavaScript every photo shows. -#}
   {%- set feat = a.count >= 5 -%}
-  <ul class="cm-photo-grid{{ ' has-feature' if feat }}" :class="all && 'is-all'">
+  {#- (round 50, uiux-15) a lone photo on the last row (the Historical Archive's 10 at 3, 4 and 6 columns): at each column
+      count C (3–6) where the photos shown would leave one alone — C · rows + 1 cells, the big photo counting as 4 —, the
+      big photo takes two more cells (committee.css: three rows tall at 3 columns, three columns wide from 4), so the last
+      row is full (3 columns) or has three photos. cm-lone-C: every photo shows at C columns (the album is no longer than
+      that count's fold); cm-lone-C-all: only once "Show all" was pressed (or without JavaScript) — the fold itself
+      always fills whole rows. At 2 columns (a phone) the big photo always covers whole rows, so there the LAST photo
+      takes the whole row instead (cm-lone-2 / cm-lone-2-all, the fold 11: a wide tile). -#}
+  {%- set lone = [] -%}
+  {%- if feat -%}
+  {%- for c in [[2, 11], [3, 12], [4, 13], [5, 12], [6, 15]] %}{% if (a.count + 3) % c[0] == 1 and lone.push("cm-lone-" ~ c[0] ~ ("" if a.count <= c[1] else "-all")) %}{% endif %}{% endfor -%}
+  {%- endif %}
+  <ul class="cm-photo-grid{{ ' has-feature' if feat }}{{ (' ' + lone | join(' ')) if lone | length }}" :class="all && 'is-all'">
     {#- data-title / data-description go through cmLbText: GLightbox inserts them with
         innerHTML, so a Drive file or folder name must be escaped twice (XSS).
         The picture's alt text and the link's "Open photo: …" are the photo's title — or, for a title that is a
         file name ("1951-10-Gv-Report-00"), the magazine or the album and the month, in the page's language
         ("Grapevine, October 1951"), and, when several photos of the album have the same words, its place among
-        them ("Panel 75 Displays (12 of 66)"): photoAlts, eleventy/filters/photo-alt.js — since round 35. The
+        them ("Panel 75 Displays (12 of 66)"): photoAlts, eleventy/filters/photo-alt.js — since round 35; since round
+        50 a cover of another country's AA magazine (an album config/site.yml booth.photos.world names: booth.config) is said from its
+        file name in the page's language, "La Vigne AA, Canadá, abril–mayo de 1993" (worldAlt), not "Canada
+        La-Vigne-AA 1993-04-05". The
         caption and the slideshow's title keep the file's name (in its own language, lang: p.titleLang — never a
         machine translation of it, round 39; nor of the album's folder name: photoAlbums). -#}
-    {%- set alts = a.items | photoAlts(a.title, lang) %}
+    {%- set alts = a.items | photoAlts(a.title, lang, (booth.config.photos.world if (booth and booth.config and booth.config.photos) else [])) %}
     {% for p in a.items %}
     {%- set pAlt = alts[loop.index0] %}
     <li class="{{ 'cm-photo-feature' if loop.first and feat }}">
       <a href="{{ p.full }}" class="cm-photo glightbox-cm" data-gallery="{{ a.slug }}" data-type="{{ 'external' if p.isVideo else 'image' }}"{% if p.isVideo %} data-width="960px" data-height="540px"{% endif %}
-         data-title="{{ p.title | cmLbText }}" data-description="{{ (a.title + ((' · ' + (p.date | fmtDate(lang, 'medium'))) if p.date else '')) | cmLbText }}"
+         data-title="{{ p.title | cmLbText }}" data-description="{{ ((a.title | cmHumanFolder) + ((' · ' + (p.date | fmtDate(lang, 'medium'))) if p.date else '')) | cmLbText }}"
          aria-label="{{ ('committee.photos.open_video' if p.isVideo else 'committee.photos.open_photo') | t(lang, { title: pAlt }) }}">
         {% if p.thumb %}<img src="{{ p.thumb }}" alt="{{ pAlt }}" loading="lazy" decoding="async" width="600" height="600" referrerpolicy="no-referrer" onerror="this.closest('.cm-photo').classList.add('is-broken')">{% endif %}
         <span class="cm-photo-fallback" aria-hidden="true">{% icon "image", "size-8" %}</span>
@@ -327,7 +342,7 @@ eleventyComputed:
     {#- Full screen and Share work through committee.js (data-js-only); ↑ back to the filter, as an event album's to #albums -#}
     {% call ui.sectionHead(cv.heading, "", "", "", "book-open", { eyebrow: ("committee.photos.covers_count_one" if a.count == 1 else "committee.photos.covers_count") | t(lang, { n: a.count }), tone: ("text-lv-strong" if cv.pub == "lv" else "text-gv"), level: 3, id: cv.id + "-h", lang: lang }) %}
       <button type="button" class="btn-secondary btn-sm" data-cm-open-gallery="{{ cv.id }}" data-js-only>{% icon "maximize", "size-4" %} {{ "committee.photos.slideshow" | t(lang) }}</button>
-      <button type="button" class="btn-ghost btn-sm" data-share="{{ page.url | siteUrl(site) }}#{{ cv.id }}" data-share-title="{{ a.title }} — {{ 'nav.photos' | t(lang) }} NETA 65" data-js-only>{% icon "share-2", "size-4" %} {{ "common.share" | t(lang) }}</button>
+      <button type="button" class="btn-ghost btn-sm" data-share="{{ page.url | siteUrl(site) }}#{{ cv.id }}" data-share-title="{{ a.title }} — {{ 'nav.photos' | t(lang) }} NETA 65" data-js-only>{% icon "share-2", "size-4" %} {{ "common.share" | t(lang) }}<span class="sr-only">: {{ a.title }}</span></button>
       <a class="btn-ghost btn-sm" href="#covers" @click="up($event)" aria-label="{{ 'committee.photos.back_to_covers' | t(lang) }}">{% icon "arrow-up", "size-4" %}</a>
     {% endcall %}
     {#- data-title / data-description go through cmLbText (GLightbox inserts them with innerHTML: escaped twice);

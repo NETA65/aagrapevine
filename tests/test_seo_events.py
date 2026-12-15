@@ -8,7 +8,7 @@ eventListLd, the `evListLd` filter): "The event experience on Google only suppor
     may attend (its Event rules, 2026-09-08). An online-only event — the committee meeting's monthly dates, La
     Viña's workshop on Zoom, an event with only an online link — gets no Event, nor does a place "to be announced" or
     (round 43) one without a street ("El Paso, Texas": Google asks for "the venue's detailed street address"); a hybrid
-    one is "Mixed", at its Place, which has a name only when a venue is named.
+    one is "Mixed", at its Place, which has a name only when a venue is named (no VirtualLocation: round 50 kept it so).
   * The place → a schema.org Place with a PostalAddress: "<venue>, <street>, <city>, <ST> <zip>", the data's own
     city and state first, a country at the end, a place written without commas (La Viña's calendar: "… center
     LONGVIEW TX 75604"), a text that cannot be split (the street address as a whole) — and every place in
@@ -19,7 +19,9 @@ eventListLd, the `evListLd` filter): "The event experience on Google only suppor
     `organizer_url:` — a district's La Viña workshop; never the words the calendars' pages give), the Area for its
     own events (an assembly; since round 30 its committee meeting, the ACM, too — event-tone.js gives them one kind),
     else the committee — by the site's "#committee" @id;
-    isAccessibleForFree only for the committee's own events; inLanguage "es" only for an event held in Spanish.
+    isAccessibleForFree only for the committee's own events — since round 50 with its offers (price 0, USD) —;
+    inLanguage "es" only for an event held in Spanish (an event's page gives the language its Quick facts say: round 50,
+    tests/test_r50_events.py).
     description = the summary as one plain line (≤ 300 characters; none for the calendars' events: their words),
     image = the flyer (else the committee's card in the page's language), sameAs = the event's own page on another
     site (never a Drive / Docs flyer, a site's home page or our own site). No performer, no person, no other keys.
@@ -67,7 +69,13 @@ DRIVE_ID = "1AbCdEfGhIjKlMnOpQ"
 LONG = ("<p>An <b>afternoon</b> workshop&nbsp;on writing &amp; recording your story.</p>\n"
         + " ".join(["Bring a notebook and a friend."] * 15))
 EVENT_KEYS = {"@type", "@id", "mainEntityOfPage", "name", "description", "startDate", "endDate", "eventStatus", "eventAttendanceMode", "location",
-              "image", "organizer", "isAccessibleForFree", "inLanguage", "sameAs", "url"}
+              "image", "organizer", "isAccessibleForFree", "offers", "inLanguage", "sameAs", "url"}
+
+
+# (round 50) the groups with a name of their own in Spanish (committee.js ORGANIZER_NAMES)
+ORGANIZER_ES = {"District 90 La Viña Committee": "Comité Permanente de La Viña del Distrito 90",
+                "Fort Worth Spanish Intergroup": "Oficina Intergrupal Hispana de Fort Worth"}
+
 MODE = "https://schema.org/{}EventAttendanceMode".format
 
 
@@ -350,6 +358,12 @@ class EventsOnly(unittest.TestCase):
                     self.assertEqual(e["location"]["address"]["@type"], "PostalAddress")
                     self.assertEqual(e["location"]["address"]["addressCountry"], "US")
                     self.assertEqual(e["eventAttendanceMode"], MODE("Mixed" if anchor in ("zz-hybrid", "zz-hybrid-codes") else "Offline"))
+                    # (round 50) offers exactly for the committee's own events (free), price 0
+                    self.assertEqual("offers" in e, e.get("isAccessibleForFree") is True, anchor)
+                    if "offers" in e:
+                        self.assertEqual({k: e["offers"][k] for k in ("@type", "price", "priceCurrency", "availability", "url")},
+                                         {"@type": "Offer", "price": 0, "priceCurrency": "USD",
+                                          "availability": "https://schema.org/InStock", "url": e["url"]}, anchor)
                 # Since round 37 the same events, cancelled — as a cancelled event's notice page gives its one: every
                 # value kept (Google: "don't remove startDate or location"), EventCancelled, and no picture (its flyer
                 # advertises an event that will not take place)
@@ -359,8 +373,10 @@ class EventsOnly(unittest.TestCase):
                 for anchor, e in off.items():
                     self.assertEqual(e["eventStatus"], "https://schema.org/EventCancelled", anchor)
                     self.assertNotIn("image", e, anchor)
+                    # (round 50: no offer for an event that will not take place)
+                    self.assertNotIn("offers", e, anchor)
                     self.assertEqual({k: v for k, v in e.items() if k != "eventStatus"},
-                                     {k: v for k, v in by[anchor].items() if k not in ("eventStatus", "image")}, anchor)
+                                     {k: v for k, v in by[anchor].items() if k not in ("eventStatus", "image", "offers")}, anchor)
                 # the page's own address by default, and at most `max` of them; every url one address when given
                 self.assertEqual(EventsOnly.res[lang]["byDefault"], [e["url"] for e in EventsOnly.res[lang]["ld"]])
                 self.assertEqual(EventsOnly.res[lang]["capped"], 2)
@@ -505,22 +521,25 @@ class EventsOnly(unittest.TestCase):
         self.assertEqual(en["zz-district"]["meta"]["description"],
                          "Saturday, November 28, 2026 · 7:00 – 9:00 PM CST · Grupo Cinco, Garland — "
                          "Organized by the District 99 La Viña committee.")
+        # (round 50: a hybrid event says both ways in — "· also on Zoom")
         self.assertEqual(en["zz-hybrid-codes"]["meta"]["description"],
-                         "Saturday, November 7, 2026 · 1:00 – 3:00 PM CST · Grupo Seis, Tyler — "
+                         "Saturday, November 7, 2026 · 1:00 – 3:00 PM CST · Grupo Seis, Tyler · also on Zoom — "
                          "Share your story with us. Coffee at 1 PM.")
         # (a venue that names its city: the venue alone)
-        self.assertIn(" · Primary Purpose Group – Arlington — Come in person or join on Zoom.", en["zz-hybrid"]["meta"]["description"])
+        self.assertIn(" · Primary Purpose Group – Arlington · also on Zoom — Come in person or join on Zoom.", en["zz-hybrid"]["meta"]["description"])
         # no summary (round 43): its name and whose calendar it is from — the committee's, the magazines' own for theirs;
         # a long one cut at a word, "…" (the HTML and its entities read)
         self.assertEqual(en["zz-own-link"]["meta"]["description"],
                          "Monday, November 2, 2026 · 1:00 – 3:00 PM CST · Grupo Cuatro, Tyler — Workshop With Our Page, on the "
                          "events calendar of the Test Committee of Alcoholics…")
-        self.assertIn(" — Workshop With Our Page, en el calendario de eventos del Comité de prueba de", es["zz-own-link"]["meta"]["description"])
+        # (round 50: never ending on a little word — "…del Comité de prueba de…" ends "…del Comité de prueba…")
+        self.assertIn(" — Workshop With Our Page, en el calendario de eventos del Comité de prueba…", es["zz-own-link"]["meta"]["description"])
+        # (round 50) a long one ends at the last whole sentence that fits — no "…" — (else at a word, "…": test_r50_events)
         cut = en["zz-doc-link"]["meta"]["description"]
         head = "Sunday, November 1, 2026 · 1:00 – 3:00 PM CST · Grupo Tres, Tyler — An afternoon workshop on "
-        self.assertTrue(cut.startswith(head) and cut.endswith("…") and len(cut) <= 160, cut)
+        self.assertTrue(cut.startswith(head) and cut.endswith(".") and len(cut) <= 160, cut)
         self.assertTrue((head + "writing & recording your story. " + " ".join(["Bring a notebook and a friend."] * 15))
-                        .startswith(cut[:-1] + " "), cut)
+                        .startswith(cut + " "), cut)
         # the flyer (Google's 1200-px picture of the Drive file, as a JPEG: round 43) as the share picture, its words; else none (the card)
         flyer = en[f"ev-flyer-{DRIVE_ID.lower()}"]["meta"]["ogImage"]
         self.assertEqual(flyer, {"src": f"https://lh3.googleusercontent.com/d/{DRIVE_ID}=w1200-rj", "alt": "Flyer: Committee Visit"})
@@ -532,13 +551,15 @@ class EventsOnly(unittest.TestCase):
         for lang, card in (("en", "og-default.png?v=3"), ("es", "og-default-es.png?v=3")):
             by = self.ld(lang)
             with self.subTest(lang=lang):
-                # the summary as one plain line (no HTML, its entities read), cut at a word: ≤ 300 characters + "…"
+                # the summary as one plain line (no HTML, its entities read), at most 300 characters — since round 50's
+                # acceptance ending at its last whole sentence within them (plainLine; at a word with "…" only when
+                # none ends there)
                 full = ("An afternoon workshop on writing & recording your story. "
                         + " ".join(["Bring a notebook and a friend."] * 15))
                 d = by["zz-workshop"]["description"]
-                self.assertLessEqual(len(d), 301)
-                self.assertTrue(d.endswith("…"), d)
-                self.assertTrue(full.startswith(d[:-1]) and full[len(d) - 1] == " ", d)
+                self.assertLessEqual(len(d), 300)
+                self.assertTrue(d.endswith("a friend."), d)
+                self.assertTrue(full.startswith(d) and full[len(d)] == " " and len(d) > 300 - 32, d)
                 self.assertNotRegex(d, r"\s{2}|[<>]")
                 self.assertEqual(by["zz-hybrid"]["description"], "Come in person or join on Zoom.")
                 # how to join online (meeting ID, passcode, the Zoom link) never goes into the search engines' copy
@@ -724,7 +745,7 @@ class RealData(unittest.TestCase):
                       and e["scope"] != "online" and real(e["address"])]
             self.assertEqual(list(by), placed, lang)
             text = json.dumps(L["ld"], ensure_ascii=False)
-            for word in ("VirtualLocation", "OnlineEventAttendanceMode", "performer", '"Person"'):
+            for word in ("VirtualLocation", "OnlineEventAttendanceMode", "performer", '"Person"', "zoom.us", "meet.google.com"):
                 self.assertNotIn(word, text)
             for anchor, e in by.items():
                 ev = evs[anchor]
@@ -741,7 +762,9 @@ class RealData(unittest.TestCase):
                     elif outside:
                         self.assertIsNone(org)
                     elif ev["organizer"]:
-                        self.assertEqual(org, {"@type": "Organization", "name": ev["organizer"],
+                        # (round 50: a group's own Spanish name on a Spanish page — committee.js ORGANIZER_NAMES)
+                        name = ORGANIZER_ES.get(ev["organizer"], ev["organizer"]) if lang == "es" else ev["organizer"]
+                        self.assertEqual(org, {"@type": "Organization", "name": name,
                                                **({"url": ev["organizerUrl"]} if ev["organizerUrl"] else {})})
                     elif ev["tone"] == "assembly":
                         self.assertEqual(org, {"@type": "Organization", "url": site["area_website"],

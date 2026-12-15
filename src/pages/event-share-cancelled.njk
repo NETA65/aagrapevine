@@ -64,8 +64,9 @@ const eleventyComputed = {
   </div>
 {% endcall %}
 
+{#- (round 50: the body's column starts where the hero's title does, as on an event's own page) -#}
 <div class="container-page section pt-6 sm:pt-8">
-<div class="mx-auto max-w-3xl">
+<div class="max-w-3xl">
   {{ evp.crumbs([{ key: "nav.home", href: "/" | lurl(lang) }, { key: "nav.events", href: "/events/" | lurl(lang) }], m.title) }}
   <article class="card card-pad mt-6 border-l-4 border-l-danger" data-ev-cancelled>
     <div class="flex flex-wrap items-center gap-1.5">

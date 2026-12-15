@@ -49,7 +49,9 @@ descKey: access.meta_desc
       </div>
     </fieldset>
     <div class="ax-quick-btns">
-      <button type="button" class="hero-aside-cta ax-quick-cta" aria-pressed="false" :aria-pressed="String(p.contrast === 'high')" @click="GV.prefs.set({ contrast: p.contrast === 'high' ? 'normal' : 'high' })">{% icon "contrast", "size-4 shrink-0" %}<span>{{ "access.quick_contrast" | t(lang) }}</span></button>
+      {#- Pressed while the page IS in high contrast — also with "Follow my device" (the default since round 50) on a
+          device that asks for more contrast; a press gives the other one (app.js GV.prefs.contrastNow / toggleContrast). -#}
+      <button type="button" class="hero-aside-cta ax-quick-cta" aria-pressed="false" :aria-pressed="String(GV.prefs.contrastNow(p) === 'high')" @click="GV.prefs.toggleContrast()">{% icon "contrast", "size-4 shrink-0" %}<span>{{ "access.quick_contrast" | t(lang) }}</span></button>
       <button type="button" class="hero-aside-cta ax-quick-cta" x-show="tts.supported" x-cloak @click="GV.tts.toggle()">
         <span x-show="tts.state !== 'playing'">{% icon "play", "size-4 shrink-0" %}</span><span x-show="tts.state === 'playing'" x-cloak>{% icon "pause", "size-4 shrink-0" %}</span>
         <span x-show="tts.state === 'idle'">{{ "comfort.read_play" | t(lang) }}</span><span x-show="tts.state === 'playing'" x-cloak>{{ "comfort.read_pause" | t(lang) }}</span><span x-show="tts.state === 'paused'" x-cloak>{{ "comfort.read_resume" | t(lang) }}</span>
@@ -102,7 +104,8 @@ descKey: access.meta_desc
       <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-vine-soft text-vine">{% icon "hard-drive-download", "size-5" %}</span>
       <div class="min-w-0 flex-1">
         <h3 class="h-card">{{ "access.f_offline_t" | t(lang) }}</h3>
-        <p class="mt-1 text-sm leading-relaxed text-muted">{{ "access.f_offline" | t(lang) }}</p>
+        {#- (since round 50) measure: this card spans the row from 1024px — its line was ~160 characters long at 1920px -#}
+        <p class="measure mt-1 text-sm leading-relaxed text-muted">{{ "access.f_offline" | t(lang) }}</p>
         <p class="mt-3 text-sm">
           <a class="tap-link inline-flex items-center gap-1.5 font-semibold text-gv hover:underline" href="{{ '/offline/' | lurl(lang) }}">{{ "nav.offline" | t(lang) }} {% icon "arrow-right", "size-4 shrink-0" %}</a>
         </p>
@@ -114,7 +117,7 @@ descKey: access.meta_desc
     <h3 class="card-h"><span>{% icon "monitor-smartphone", "size-5" %}</span>{{ "access.dev_title" | t(lang) }}</h3>
     <ul class="mt-4 grid gap-x-10 gap-y-3 text-sm leading-relaxed lg:grid-cols-2" role="list">
       {% for k in ["zoom", "size", "reader", "sr", "dark"] %}
-      <li class="flex gap-2.5"><span class="mt-0.5 shrink-0 text-gv">{% icon "circle-check", "size-4" %}</span><span class="min-w-0 text-ink">{{ ("access.dev_" + k) | t(lang) | safe }}</span></li>
+      <li class="measure flex gap-2.5"><span class="mt-0.5 shrink-0 text-gv">{% icon "circle-check", "size-4" %}</span><span class="min-w-0 text-ink">{{ ("access.dev_" + k) | t(lang) | safe }}</span></li>
       {% endfor %}
     </ul>
   </div>
@@ -134,9 +137,10 @@ descKey: access.meta_desc
     <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-grape-soft text-grape">{% icon "captions", "size-5" %}</span>
     <div class="ax-cc-text">
       <h3 class="h-card">{{ "access.cc_all_t" | t(lang) }}</h3>
-      <p class="mt-1 leading-relaxed text-ink" x-show="!on">{{ "access.cc_all_off" | t(lang) }}</p>
-      <p class="mt-1 leading-relaxed text-ink" x-show="on" x-cloak>{{ "access.cc_all_on" | t(lang) }}</p>
-      <p class="mt-2 text-sm leading-relaxed text-muted">{{ "access.cc_all_note" | t(lang) }}</p>
+      {#- (since round 50) measure: a readable line in the full-width card (130–180 characters at 1440–1920px before) -#}
+      <p class="measure mt-1 leading-relaxed text-ink" x-show="!on">{{ "access.cc_all_off" | t(lang) }}</p>
+      <p class="measure mt-1 leading-relaxed text-ink" x-show="on" x-cloak>{{ "access.cc_all_on" | t(lang) }}</p>
+      <p class="measure mt-2 text-sm leading-relaxed text-muted">{{ "access.cc_all_note" | t(lang) }}</p>
     </div>
     <button type="button" class="btn-primary ax-cc-btn" :class="{ 'btn-primary': !on, 'btn-secondary': on }"
             @click="GV.prefs.set({ captions: on ? 'off' : 'on' }); GV.announce(on ? $el.dataset.saidOn : $el.dataset.saidOff)"
@@ -170,7 +174,7 @@ descKey: access.meta_desc
     <div class="card card-pad flex flex-col">
       <h3 class="card-h"><span class="text-grape">{% icon "youtube", "size-5" %}</span>{{ "access.asl_gv_t" | t(lang) }}</h3>
       <p class="mt-2 leading-relaxed text-muted">{{ ("access.asl_gv_n" | t(lang, { n: asl.count })) if asl.count else ("access.asl_gv" | t(lang)) }}</p>
-      {% if asl.title %}<p class="mt-3 text-sm leading-relaxed text-ink">{{ "access.asl_watch_tip" | t(lang, { title: asl.title }) }} <a class="link" href="{{ '/watch/' | lurl(lang) }}">{{ "access.asl_watch_link" | t(lang) }}</a></p>{% endif %}
+      {% if asl.title %}<p class="measure mt-3 text-sm leading-relaxed text-ink">{{ "access.asl_watch_tip" | t(lang, { title: asl.title }) }} <a class="link" href="{{ '/watch/' | lurl(lang) }}">{{ "access.asl_watch_link" | t(lang) }}</a></p>{% endif %}
       <div class="mt-5">
         <a class="btn-primary" href="{{ asl.url }}" target="_blank" rel="noopener">{% icon "circle-play", "size-4" %} {{ "access.asl_gv_btn" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
       </div>

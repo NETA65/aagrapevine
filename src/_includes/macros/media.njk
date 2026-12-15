@@ -21,11 +21,15 @@
           page plays in an <iframe> on any site). Until the visitor asks, a click-to-load facade [data-gv-media] that
           asks NOTHING of Drive (nor of YouTube): the site's own poster (/assets/img/media/…, an <img>), the title
           (a band over its top, aria-hidden: the button says it), and a real <button> [data-gv-media-play] — "Play"
-          and the length, its name "Play the video “…” (5:16)" in the page language; it needs JavaScript
-          (data-js-only). Play → app.js (GV.siteMedia) puts <iframe src="m.embed?autoplay=1" allow="autoplay;
-          fullscreen" allowfullscreen loading="eager" title="… — Google Drive's player"> in the same box (16:9 for a
-          video, a short box for audio: data-gv-media-kind) and moves the focus to it; with autoplay=1 the one click
-          starts Drive's video player (checked in Chrome, 2026-11-29; Drive's audio player waits for its own Play).
+          and the length, its name starting with those words, "Play 5:16 — the video “…”" in the page language (since
+          round 50: voice control finds it by what it shows, WCAG 2.5.3); it needs JavaScript (data-js-only). Play →
+          app.js (GV.siteMedia) puts <iframe src="m.embed?autoplay=1" allow="autoplay; fullscreen" allowfullscreen
+          loading="eager" tabindex="-1" title="… — Google Drive's player"> in the same box (16:9 for a video, a short
+          box for audio: data-gv-media-kind), shows the line under the box with the site's own "Stop the video" button
+          [data-gv-media-stop] and moves the focus to it — never into Drive's frame, which keeps the keyboard and never
+          lets it out (WCAG 2.1.2; since round 50; "Open in Google Drive" is the keyboard's way to Drive's own
+          controls); with autoplay=1 the one click starts Drive's video player (checked in Chrome, 2026-11-29; Drive's
+          audio player waits for its own Play).
           The poster stays under it for print (paper shows the poster and the Drive link, never the player). Under
           the box, one plain line: "If the player doesn't load, open it in Google Drive." (m.view). With Data saver
           on, a line says how much data the file can use (site.media `mb`). Our caption files (.vtt) are not shown
@@ -94,7 +98,8 @@
 {%- set player -%}
 {%- if m %}
 {%- set mlen = m.seconds | duration if m.seconds else "" -%}
-{%- set mlabel = ("media.drive_play_" + m.kind) | t(lang, { title: m.title }) ~ ((" (" ~ mlen ~ ")") if mlen else "") -%}
+{#- (the button's name starts with the words on it — "Play 5:16" —, then what it plays) -#}
+{%- set mlabel = ("media.drive_play_" + m.kind) | t(lang, { play: ("media.play" | t(lang)) ~ ((" " ~ mlen) if mlen else ""), title: m.title }) -%}
         <div class="media-native" data-gv-media data-gv-media-kind="{{ m.kind }}">
           <div class="drive-box" data-gv-media-box>
             <div class="drive-facade" data-gv-media-facade>
@@ -104,10 +109,13 @@
               <p class="drive-title" aria-hidden="true">{{ m.title }}</p>
               <button type="button" class="drive-play" data-js-only data-gv-media-play data-gv-embed="{{ m.embed }}?autoplay=1"
                       data-gv-frame-title="{{ 'media.drive_frame' | t(lang, { title: m.title }) }}" aria-label="{{ mlabel }}">
-                <span class="drive-pill">{% icon "play", "drive-ic" %}<span>{{ "media.play" | t(lang) }}</span>{% if mlen %}<span class="drive-len">{{ mlen }}</span>{% endif %}</span>
+                <span class="drive-pill">{% icon "play", "drive-ic" %}<span>{{ "media.play" | t(lang) }}</span>{% if mlen %} <span class="drive-len">{{ mlen }}</span>{% endif %}</span>
               </button>
             </div>
           </div>
+          {#- while Drive's player is in the box (app.js GV.siteMedia shows it and gives it the focus): the site's own Stop —
+              takes the player out, the poster and Play come back; Escape does the same from it -#}
+          <p class="drive-stop {{ 'px-3 pt-2' if o.compact else 'px-5 pt-3' }} print:hidden" data-gv-media-stopline hidden><button type="button" class="btn-secondary btn-sm" data-gv-media-stop>{% icon "square", "size-4" %} {{ ("media.drive_stop_" + m.kind) | t(lang) }}</button></p>
           <p class="drive-help">{{ "media.drive_help" | t(lang) }} <a class="link" href="{{ m.view }}" target="_blank" rel="noopener">{{ "media.drive_help_link" | t(lang) }}{{ ext | safe }}</a>.</p>
           {%- if m.mb %}
           {#- the file's size — only while Data saver is on (areas/pwa.css .pwa-saver-only) -#}
@@ -151,7 +159,8 @@
         {%- endif %}
         {#- the two links, small — with or without JavaScript, as About's full card has them (as buttons): the file's
             Drive page and the official channel's copy on YouTube -#}
-        <p class="mt-1 flex flex-wrap gap-x-3 text-sm"><a class="link" href="{{ m.view }}" target="_blank" rel="noopener">{{ "media.open_drive" | t(lang) }}{{ ext | safe }}</a>{% if m.youtubeUrl %}<a class="link" href="{{ m.youtubeUrl }}" target="_blank" rel="noopener">{{ "media.watch_on_yt" | t(lang) }}{{ ext | safe }}</a>{% endif %}</p>
+        {#- (each at least 24px tall, a row's gap between two rows: WCAG 2.5.8 with a mouse — since round 50) -#}
+        <p class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm"><a class="link inline-flex min-h-6 items-center" href="{{ m.view }}" target="_blank" rel="noopener">{{ "media.open_drive" | t(lang) }}{{ ext | safe }}</a>{% if m.youtubeUrl %}<a class="link inline-flex min-h-6 items-center" href="{{ m.youtubeUrl }}" target="_blank" rel="noopener">{{ "media.watch_on_yt" | t(lang) }}{{ ext | safe }}</a>{% endif %}</p>
         {%- endif %}
       </div>
     </article>

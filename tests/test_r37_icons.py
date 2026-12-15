@@ -309,9 +309,12 @@ class Templates(unittest.TestCase):
         self.assertNotIn('"/assets/img/logo-180x180.png"', digest)
         sw = read("src", "pages", "sw.11ty.js")
         shell = re.search(r"const shell = \[(.*?)\];", sw, re.S).group(1)
-        for f in ("favicon.ico", "favicon.svg", "assets/img/favicon-48.png", "assets/img/app-icon-192.png",
+        # (the 96 px icon — the footer's on every page, the offline page's "app" key — since round 50, in the place of the
+        # 192 px app icon: 9.6 KB, not 23)
+        for f in ("favicon.ico", "favicon.svg", "assets/img/favicon-48.png", "assets/img/favicon-96.png",
                   "assets/img/logo-wide.png"):
             self.assertIn(f'a("{f}")', shell)
+        self.assertNotIn("app-icon-192", shell)
         self.assertNotIn("logo-32x32", shell)
 
 

@@ -557,6 +557,10 @@ export default function (eleventyConfig, helpers) {
     if (Number(x.audio_bytes) > 0) o.b = Math.round(Number(x.audio_bytes)); // audio file size — shown while Data saver is on (pwa.js)
     if (item.is_new) o.n = 1;
     if (machine(item, lang)) o.m = 1;
+    // (since round 50, finders-6) the title as its show published it, where the row shows ours (a translation:
+    // "Serenidad en la calamidad" on /es/listen/) — what the podcast apps show, so Listen's search finds it too
+    const ot = origTitle(item, lang);
+    if (ot && ot !== o.t) o.o = ot;
     return o;
   }
 
@@ -564,7 +568,9 @@ export default function (eleventyConfig, helpers) {
 
   /** Channel playlists (videos.json `playlists`, channel order) with display titles in
       the page language + item counts. Names used by items but missing from the
-      envelope are appended so every item's playlist resolves. */
+      envelope are appended so every item's playlist resolves. `alt` (since round 50, finders-6): its title in the
+      other language where that differs ("American Sign Language" on /es/watch/, "Lengua de señas americana" on
+      /watch/), "" where it is the same — Watch's search finds a video by either (the index's `pa`). */
   function playlistList(vidFile, items, lang) {
     const f = fileOf(vidFile, "videos");
     const env = Array.isArray(f.playlists) ? f.playlists : [];
@@ -576,12 +582,15 @@ export default function (eleventyConfig, helpers) {
       seen.add(orig);
       const plang = p && (p.lang === "es" || p.lang === "en") ? p.lang : "en";
       const title = softCaps((p && p.i18n ? tx(p, "title", lang) : "") || orig, lang);
+      const other = lang === "es" ? "en" : "es";
+      const alt = softCaps((p && p.i18n ? tx(p, "title", other) : "") || orig, other);
       out.push({
         i: out.length,
         // the YouTube playlist id ("PL32…"): what a Watch address names (/watch/?pl=PL32…#videos, media.js)
         id: p && /^[\w-]{10,64}$/.test(String(p.id || "")) ? String(p.id) : "",
         orig,
         title,
+        alt: alt.toLowerCase() !== title.toLowerCase() ? alt : "",
         lang: plang,
         count: counts.get(orig) || 0,
         url: safeUrl(p && p.url, ""),
@@ -929,6 +938,8 @@ export default function (eleventyConfig, helpers) {
     const plKinds = {};
     for (const p of pls) if (p.kind && p.id && playlistKind(p.orig)) plKinds[p.id] = playlistKind(p.orig);
     const out = { playlists: pls.map((p) => p.title), plIds: pls.map((p) => p.id), plKinds };
+    // pa: each playlist's title in the other language ("" where the same — playlistList alt): searched, never shown
+    if (pls.some((p) => p.alt)) out.pa = pls.map((p) => p.alt);
     // counts (the server's, of the default view: { k, c, y, len, p }), years (the Year menu's), dur (lengths known),
     // byKind (each kind's own counts: how many cards a filtered list can have, media.js holdSlots)
     if (counts && typeof counts === "object") Object.assign(out, { counts: { k: counts.k, c: counts.c, y: counts.y, len: counts.len, p: counts.p }, years: counts.years, dur: !!counts.dur, byKind: counts.byKind });
@@ -948,7 +959,8 @@ export default function (eleventyConfig, helpers) {
     }
     const items = mediaItems(db && db.videos, "videos");
     const pls = playlistList(db && db.videos, items, lang);
-    return JSON.stringify({ v: 2, kind, lang, updated, total: items.length, playlists: pls.map((p) => p.title), items: items.map((i) => videoCompact(i, lang, pls)) });
+    const pa = pls.some((p) => p.alt) ? { pa: pls.map((p) => p.alt) } : {};
+    return JSON.stringify({ v: 2, kind, lang, updated, total: items.length, playlists: pls.map((p) => p.title), ...pa, items: items.map((i) => videoCompact(i, lang, pls)) });
   });
 
   /** A small dictionary of UI strings for media.js in the page language:

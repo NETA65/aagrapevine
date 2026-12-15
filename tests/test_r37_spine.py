@@ -721,21 +721,33 @@ class ThePlan(Spine):
 
     def test_titles_and_descriptions(self):
         for lang in ("en", "es"):
-            heads = [p["head"] for p in self.pages(lang)] + [h["head"] for h in self.run_spine()["hubs"] if h["lang"] == lang]
-            titles = [h["title"] for h in heads]
+            dated = [(p["head"], p["anchor"].startswith("ev-recurring-")) for p in self.pages(lang)]
+            heads = dated + [(h["head"], False) for h in self.run_spine()["hubs"] if h["lang"] == lang]
+            titles = [h["title"] for h, _ in heads]
             self.assertEqual(len(titles), len(set(titles)), f"{lang}: no two pages share a title")
-            for h in heads:
+            for h, series_date in heads:
                 with self.subTest(lang=lang, title=h["title"]):
                     self.assertNotIn(" · ", h["title"])
                     self.assertLessEqual(len(h["description"]), 160)
                     self.assertTrue(h["description"])
                     # (round 37's fixer) never "NETA 65" twice; after a long title "AA events" alone (round 43: the tail says AA)
+                    # — since round 50 "long" is the whole tab title, the name the tab shows and the full tail, over 65;
+                    # since round 50's acceptance only a title that names Grapevine, La Viña or GV/LV drops "— NETA 65"
+                    # (a series' date: as its series' longest — a shorter one may drop it too)
                     events = "AA events" if lang == "en" else "Eventos de AA"
-                    tail = events if re.search(r"\bNETA\s*65\b", h["title"]) or len(h["title"]) > 60 else f"{events} — NETA 65"
-                    self.assertEqual(h["titleTail"], tail)
-                    # (round 43) the tab's own name: a long title's month in short; a series' page has none
+                    name = h.get("headTitle") or h["title"]
+                    full = f"{events} — NETA 65"
+                    ours = re.search(r"Grapevine|La Vi[ñn]a|GV/LV", name)
+                    tail = events if re.search(r"\bNETA\s*65\b", name) or (ours and len(f"{name} · {full}") > 65) else full
+                    if series_date and ours and tail == full:
+                        self.assertIn(h["titleTail"], (events, full))
+                    else:
+                        self.assertEqual(h["titleTail"], tail)
+                    # (round 43) the tab's own name: a long title's month in short; a series' page has none — since round
+                    # 50's acceptance its name alone when its title and rule are long
                     if len(h["title"]) <= 60:
-                        self.assertIn(h.get("headTitle"), (None, h["title"]))
+                        self.assertTrue(h.get("headTitle") in (None, h["title"]) or h["title"].startswith(h["headTitle"] + " — "),
+                                        h.get("headTitle"))
                     elif "headTitle" in h:
                         self.assertLessEqual(len(h["headTitle"]), len(h["title"]))
                     for secret in ("abc-defg-hij", "123 4567 8901", "zoom.us", "meet.google.com"):
@@ -752,6 +764,8 @@ class ThePlan(Spine):
     def test_the_year_and_the_name_once(self):
         t = json.loads(re.sub(r"[   ]", " ", json.dumps(self.run_spine()["titles"], ensure_ascii=False)))
         self.assertEqual((t["yearEn"]["title"], t["yearEn"]["titleTail"]), ("NETA 65 Spring Assembly 2099, March 19 – 21", "AA events"))
+        # (round 50: "Asamblea de Primavera 2099, 19–21 de marzo · Eventos de AA — NETA 65" is 69 characters — but since
+        # round 50's acceptance a title that names none of ours keeps "— NETA 65": whose assembly it is)
         self.assertEqual((t["yearEs"]["title"], t["yearEs"]["titleTail"]), ("Asamblea de Primavera 2099, 19–21 de marzo", "Eventos de AA — NETA 65"))
         self.assertEqual(t["otherYear"], "Spring Assembly 2098 follow-up, March 19 – 21, 2099", "another year in the title: the day's year stays")
         self.assertEqual(t["noYear"], "Test Spring Assembly, March 19 – 21, 2099")
@@ -787,10 +801,10 @@ class TheSeriesPages(Spine):
         self.assertEqual(cw["datePages"][2:], [None] * 4, "dates the data does not have yet: no page to link")
         self.assertEqual(cw["head"]["title"], "GV/LV booth at CityWide Test — Every second Saturday of the month")
         # (round 37's fixer) its next date, before its summary: the rule alone lets a reader work out a date that
-        # does not happen (a month it skips, a date the host moved)
-        self.assertTrue(cw["head"]["description"].startswith("Every second Saturday of the month · 5:30 – 7:30 PM Central time · Church Uno, Dallas — "
-                                                             f"Next: Saturday, {cw1:%B} {cw1.day}, {cw1.year}. Our literature table"),
-                        cw["head"]["description"])
+        # does not happen (a month it skips, a date the host moved) — (round 50) the summary's first sentence does not
+        # fit whole in the 160 characters: the description ends with the whole sentence before it
+        self.assertEqual(cw["head"]["description"], "Every second Saturday of the month · 5:30 – 7:30 PM Central time · Church Uno, Dallas — "
+                                                    f"Next: Saturday, {cw1:%B} {cw1.day}, {cw1.year}.")
         self.assertEqual(cw["head"]["nextText"], f"Next: Saturday, {cw1:%B} {cw1.day}, {cw1.year}.")
         es = hubs[("es", "citywide-dallas")]
         self.assertEqual(es["head"]["title"], "Mesa de GV/LV en CityWide Test — Cada segundo sábado del mes")
@@ -800,7 +814,11 @@ class TheSeriesPages(Spine):
         self.assertIn(". Online AA meeting in English.", gvm["head"]["description"])
         self.assertEqual(gvm["datePages"][0], f"/events/ev-recurring-grapevine-meeting-{gvm1}/")
         lvw = hubs[("es", "lv-monthly-workshop")]
-        self.assertIn("En línea por Zoom", lvw["head"]["description"])
+        # (round 50: its next date is one the host moved — it comes first, whole; the rule's line after it is cut, the
+        # platform's name among what the cut takes)
+        self.assertTrue(lvw["head"]["description"].startswith("Próxima fecha: miércoles, 21 de enero de 2099 (en lugar del jueves, "
+                                                              "22 de enero). Cada cuarto jueves del mes"), lvw["head"]["description"])
+        self.assertIn("En línea", lvw["head"]["description"])
         self.assertNotIn("123 4567 8901", json.dumps(lvw["head"]))
         self.assertEqual(hubs[("en", "typed-series")]["kind"], "information-workshop")
         self.assertEqual(hubs[("en", "test-table-series")]["kind"], "booth")
@@ -928,7 +946,9 @@ class TheHeadsKeepJoinDetailsOut(Spine):
         self.assertRegex(j["meetCode"], r"Online on Google Meet — Next: [^.]+\. Online AA meeting\.$")
         self.assertRegex(j["codigo"], r"— Próxima fecha: [^.]+\. Reunión en línea\.$")
         self.assertRegex(j["bare"], r"— Próxima fecha: [^.]+\. Reunión en línea\.$")
-        self.assertRegex(j["bareZoom"], r"— Next: [^.]+\. In Spanish\.$")
+        # (round 50) its next date is one the host moved (a dated flyer of January 21, a Wednesday): it comes first and
+        # says so, whole — the summary after it is cut off rather than the moved date
+        self.assertRegex(j["bareZoom"], r"^Next: Wednesday, January 21, 2099 \(instead of Thursday, January 22\)\. Every fourth Thursday")
         self.assertTrue(j["eventHead"].endswith("— Bring a friend."), j["eventHead"])
         self.assertEqual(j["ld"], "Come early.")
         self.assertEqual(j["ldBare"], "Come early.", "the Event's description: its own meeting ID, bare")

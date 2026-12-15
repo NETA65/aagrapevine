@@ -409,3 +409,77 @@
     if (JSON.stringify(cutoff) !== before) render({ keepUrl: true });
   });
 })();
+
+/* ---------- (since round 50) a jump past the archive lands on its section ----------
+   The Texas writers archive (published-archive.js) draws its rows only near the screen (published.css .pw-arc-row:
+   content-visibility), each kept meanwhile at a guessed height. A SMOOTH scroll to a place below them — the hero's "How
+   we find writers" (#pw-how), the page being smooth-scrolling (<html class="scroll-smooth">) — crossed the rows, which
+   were drawn at their real heights on the way, so the page got ~1,400px shorter (desktop) or ~1,000px longer (phone)
+   under it: the browser kept its first goal and ended on the footer, or short of the section. So a link to anything
+   below the first archive row jumps there at once (the place is right the moment it is reached; the browser's scroll
+   anchoring then keeps the section where it is while the rows above it are drawn), the address gets its #… (one
+   history entry, as a link gives), and the keyboard goes on from the section's heading. The same for the address the
+   page was opened with (a shared /published/#pw-how) — unless the reader has scrolled, tapped or typed by then. */
+(function () {
+  "use strict";
+  if (!document.querySelector || !document.addEventListener || !window.addEventListener) return;
+  var FOLLOWING = 4;   // Node.DOCUMENT_POSITION_FOLLOWING
+  function below(target) {
+    var row = document.querySelector(".pw-arc-row");
+    return !!(row && target && typeof row.compareDocumentPosition === "function" && (row.compareDocumentPosition(target) & FOLLOWING));
+  }
+  function byHash(hash) {
+    var id = "";
+    try { id = decodeURIComponent(String(hash || "").slice(1)); } catch (e) { return null; }
+    return id ? document.getElementById(id) : null;
+  }
+  // at once, whatever the page's smooth scrolling says (an inline style beats the class), then as it was
+  function jump(target) {
+    var root = document.documentElement, was = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    target.scrollIntoView({ block: "start" });
+    var at = target.getBoundingClientRect().top;
+    // once more if the rows drawn around the landing moved it (scroll anchoring normally keeps it still)
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (Math.abs(target.getBoundingClientRect().top - at) > 2) target.scrollIntoView({ block: "start" });
+        root.style.scrollBehavior = was;
+      });
+    });
+  }
+  function focusIn(target) {
+    var h = target.querySelector("h2, h3") || target;
+    if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+    try { h.focus({ preventScroll: true }); } catch (e) { /* an old browser: the place is right, the focus stays */ }
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var target = byHash(a.getAttribute("href"));
+    if (!target || !below(target)) return;
+    e.preventDefault();
+    var hash = a.getAttribute("href");
+    try { if (location.hash !== hash) history.pushState(history.state, "", hash); } catch (err) { /* a sandboxed frame */ }
+    jump(target);
+    focusIn(target);
+  });
+  // the address the page was opened with (and one typed in later)
+  var moved = false;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function () { moved = true; }, { passive: true, once: true, capture: true });
+  });
+  function arrive() {
+    var target = byHash(location.hash);
+    if (target && below(target) && !moved) jump(target);
+  }
+  if (location.hash.length > 1) {
+    if (document.readyState === "complete") arrive();
+    else window.addEventListener("load", function () { requestAnimationFrame(arrive); });
+    arrive();
+  }
+  window.addEventListener("hashchange", function () {
+    var target = byHash(location.hash);
+    if (target && below(target)) jump(target);
+  });
+})();

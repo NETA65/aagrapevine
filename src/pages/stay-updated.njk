@@ -51,6 +51,8 @@ ldType: CollectionPage
 {% macro subRow(key, path, howto, lang, site) %}
 {%- set feed = path | lurl(lang) | siteUrl(site) -%}
 {%- set webcal = feed | cmWebcal -%}
+{#- (the three ways name their calendar for screen readers — round 50, a11y-14: "Google Calendar" ×4 of one name) -#}
+{%- set calName -%}<span class="sr-only">: {{ ("stay.cal_" ~ key) | t(lang) }}</span>{%- endset -%}
 <li class="stay-row card card-pad">
   <div class="flex items-start gap-3">
     <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-gv-soft text-gv" aria-hidden="true">{% icon "calendar-sync", "size-5" %}</span>
@@ -60,9 +62,9 @@ ldType: CollectionPage
     </div>
   </div>
   <div class="mt-4 flex flex-wrap gap-2">
-    <a class="btn-primary btn-sm" href="https://calendar.google.com/calendar/r?cid={{ webcal | urlencode }}" target="_blank" rel="noopener">{% icon "calendar-plus", "size-4" %} Google Calendar<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
-    <a class="btn-secondary btn-sm" href="{{ webcal }}">{% icon "smartphone", "size-4" %} {{ "committee.sub.apple" | t(lang) }}</a>
-    <button type="button" class="btn-secondary btn-sm" data-js-only data-copy="{{ feed }}">{% icon "copy", "size-4" %} {{ "committee.sub.copy_aria" | t(lang) }}</button>
+    <a class="btn-primary btn-sm" href="https://calendar.google.com/calendar/r?cid={{ webcal | urlencode }}" target="_blank" rel="noopener">{% icon "calendar-plus", "size-4" %} Google Calendar{{ calName | safe }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+    <a class="btn-secondary btn-sm" href="{{ webcal }}">{% icon "smartphone", "size-4" %} {{ "committee.sub.apple" | t(lang) }}{{ calName | safe }}</a>
+    <button type="button" class="btn-secondary btn-sm" data-js-only data-copy="{{ feed }}">{% icon "copy", "size-4" %} {{ "committee.sub.copy_aria" | t(lang) }}{{ calName | safe }}</button>
   </div>
   {% if howto %}
   <p class="mt-3 text-sm"><a class="link tap-link inline-flex items-center gap-1.5" href="{{ howto | lurl(lang) }}">{{ "stay.cal_howto" | t(lang) }} <span aria-hidden="true">→</span></a></p>
@@ -70,10 +72,14 @@ ldType: CollectionPage
 </li>
 {% endmacro %}
 
+{#- (since round 50) The hero's buttons go to the two things most people come for — the monthly digest (/digest/: last
+    month at a glance) and the events calendar's step-by-step page for every calendar app (/events/#subscribe) —, not
+    to #email and #calendar: those were the page nav's first two chips right below, the same choice twice in the first
+    screen. Short labels (the site's own names for them), so both share one row on a phone, each one line. -#}
 {% call(slot) ui.pageHero(lang, "nav.stay_updated" | t(lang), "stay.subtitle" | t(lang), "bell-ring", "stay.eyebrow" | t(lang)) %}
   <div class="hero-actions">
-    <a class="btn-light" href="#email">{% icon "mail", "size-4" %} {{ "stay.email_title" | t(lang) }}</a>
-    <a class="btn-on-dark" href="#calendar">{% icon "calendar-sync", "size-4" %} {{ "stay.cal_title" | t(lang) }}</a>
+    <a class="btn-light" href="{{ '/digest/' | lurl(lang) }}">{% icon "newspaper", "size-4" %} {{ "stay.hero_digest" | t(lang) }}</a>
+    <a class="btn-on-dark" href="{{ '/events/' | lurl(lang) }}#subscribe">{% icon "calendar-sync", "size-4" %} {{ "stay.hero_calendar" | t(lang) }}</a>
   </div>
 {% endcall %}
 
@@ -156,7 +162,8 @@ ldType: CollectionPage
           {#- (w.titleLang: the language the title is in — La Viña's English title on /en/ carries no lang="es") -#}
           <span class="block font-semibold text-ink"{% if w.title and w.titleLang != lang %} lang="{{ w.titleLang }}"{% endif %}>{{ wTitle }}</span>
           <span class="mt-0.5 block text-sm text-muted">{{ "stay.cal_weekly_text" | t(lang) }}</span>
-          <span class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm"><a class="link tap-link inline-flex items-center gap-1.5" href="{{ wc.gcal }}" target="_blank" rel="noopener">Google Calendar<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a><a class="link tap-link inline-flex items-center gap-1.5" href="{{ wc.ics }}" download="weekly-open-{{ wc.key }}.ics" type="text/calendar">{% icon "download", "size-4 shrink-0" %} {{ "committee.cal.ics_file" | t(lang) }}</a></span>
+          {%- set wName -%}<span class="sr-only">: <span{% if w.title and w.titleLang != lang %} lang="{{ w.titleLang }}"{% endif %}>{{ wTitle }}</span></span>{%- endset -%}
+          <span class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm"><a class="link tap-link inline-flex items-center gap-1.5" href="{{ wc.gcal }}" target="_blank" rel="noopener">Google Calendar{{ wName | safe }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a><a class="link tap-link inline-flex items-center gap-1.5" href="{{ wc.ics }}" download="weekly-open-{{ wc.key }}.ics" type="text/calendar">{% icon "download", "size-4 shrink-0" %} {{ "committee.cal.ics_file" | t(lang) }}{{ wName | safe }}</a></span>
         </span>
       </li>
       {% endif %}

@@ -141,6 +141,19 @@ class RealSettings(unittest.TestCase):
             if not f.get("in_area"):
                 self.assertNotIn(f["name"], names_en)              # nearby areas (Arkansas, Oklahoma City …) are not "ours"
 
+    def test_the_fort_worth_spanish_intergroup_is_a_link_only(self):
+        # (round 50, audit content-10) Fort Worth's Spanish-speaking intergroup: on the card (/es/meetings/ — after
+        # Dallas's Spanish office), and never asked for meetings (its site has no list to read: enabled: false)
+        from scripts.sync import meetings as M
+        fw = next(f for f in self.cfg["meetings"]["feeds"] if f.get("site") == "https://aaftworthhispano.org")
+        self.assertEqual((fw["lang"], fw["in_area"], fw.get("enabled")), ("es", True, False))
+        # its one name everywhere on the site (the owner, 2026-12-14; the events' organizer name follows it)
+        self.assertEqual(fw["name"], "Oficina Intergrupal Hispana de Fort Worth")
+        self.assertNotIn(fw["id"], [f["id"] for f in M.settings(self.cfg)["feeds"]])
+        _en, es = run_js(self, REAL_JS, data=self.cfg)
+        self.assertEqual([o["lang"] for o in es][:2], ["es", "es"])
+        self.assertIn("aaftworthhispano.org", [o["host"] for o in es[:2]])
+
 
 # --------------------------------------------------------------------------------------------- the words
 PHONE = re.compile(r"\d{3}\D{0,2}\d{3}\D?\d{4}|\b800\b|tel:")

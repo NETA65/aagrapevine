@@ -181,7 +181,9 @@ pageScripts: ["/assets/js/read.js"]
               <div class="read-check-body">
                 {#- (s_meeting names where the committee meets: config/site.yml meeting.platform) -#}
                 <p class="text-sm leading-relaxed text-muted">{{ ("read.gvr.s_" + s.id) | t(lang, { platform: site.meeting.platform or "Zoom" }) }}</p>
-                <p class="mt-1 flex flex-wrap gap-x-4 text-sm">
+                {#- (gap-y-2 since round 50, a11y-6: with a mouse the links are 20px tall; wrapped onto two rows they
+                    were 21px apart — now 28, so each keeps a 24px target of its own, WCAG 2.5.8) -#}
+                <p class="mt-1 flex flex-wrap gap-x-4 gap-y-2 text-sm">
                   {% if s.id == "register" %}
                     {% for k in (["rlv", "gvr"] if lang == "es" else ["gvr", "rlv"]) %}
                     <a class="link tap-link" href="{{ L.rlv_register if k == 'rlv' else L.gvr_register }}" target="_blank" rel="noopener">{{ ("read.gvr.register_" + k) | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
@@ -275,7 +277,7 @@ pageScripts: ["/assets/js/read.js"]
         {% endif %}
       </div>
     </div>
-    <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-4 text-sm">
+    <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 text-sm">
       {% for k in kitOrder %}
       <a class="link tap-link inline-flex items-center gap-1.5" href="{{ L.rlv_resources if k == 'rlv' else L.gvr_resources }}" target="_blank" rel="noopener">{{ ("read.subs.all_rlv" if k == "rlv" else "read.subs.all_gvr") | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span>{% icon "arrow-up-right", "size-4 shrink-0" %}</a>
       {% endfor %}

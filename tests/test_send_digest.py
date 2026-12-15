@@ -391,7 +391,8 @@ class Sections(DigestCase):
         """The magazine covers added in the month (drive.py extra.cover) are ONE row per magazine — "Grapevine
         covers: 2 added" / "Portadas de Grapevine: 2 agregadas", linking to that magazine's covers on /photos/ —
         counted on the day the site first had them (the back catalogue's 2015 cover too), never one row per cover
-        album; the intro counts them one by one. tests/test_digest_parity.py CoverParity: the page's rule is the same."""
+        album; the intro counts them one by one — since round 50 only those of recent issues (the 2015 cover is the
+        archive's: cover_is_archive). tests/test_digest_parity.py CoverParity: the page's rule is the same."""
         def cover(iid: str, pub: str, key: str, first_seen: str) -> dict:
             y, m = int(key[:4]), int(key[5:])
             c = {"pub": pub, "year": y, "month": m if pub == "gv" else None, "issue": (m + 1) // 2 if pub == "lv" else None,
@@ -408,8 +409,10 @@ class Sections(DigestCase):
         self.assertEqual([(i["id"], i["_count"], i["url"]) for i in rows],
                          [("covers:gv", 2, "/photos/?mag=gv#covers"), ("covers:lv", 1, "/photos/?mag=lv#covers")])
         self.assertEqual((D.counts(data)["cover"], D.counts(data)["album"]), (3, 1))
+        self.assertEqual([i["_archive"] for i in rows], [1, 0])
+        self.assertEqual((D.archive_counts(data), D.news_count(data)), ({"cover": 1}, sum(D.counts(data).values()) - 1))
         self.assertEqual(D.count_list(data, "en"), "8 magazine stories, 1 podcast episode, 2 videos, 5 Instagram posts, 1 document, "
-                                                   "2 committee files, 1 photo album, 3 magazine covers and 2 bulletin posts")
+                                                   "2 committee files, 1 photo album, 2 magazine covers and 2 bulletin posts")
         html, text = self.preview()
         en, es = self.halves(text)
         self.assertIn(f"* [Photos] Grapevine covers: 2 added\n  {SITE}/photos/?mag=gv#covers\n", en)

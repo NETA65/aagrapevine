@@ -2,8 +2,9 @@
 browser are test_site_in_browser's) — round 40, the stores' books listings on the Shop page.
 
   * BooksSection — English and Spanish: the section draws its two groups (the page language's store first), each
-                   folded to its first FOLD titles with a "Show all" button (aria-expanded) that shows the rest (review
-                   of round 40: 59 cards before the subscription prices), the covers in view load, and the filter works
+                   folded to its first FOLD titles (since round 50 in whole rows: 5 to 8 by the grid's columns) with
+                   a "Show all" button (aria-expanded) that shows the rest (review of round 40: 59 cards before the
+                   subscription prices), the covers in view load, and the filter works
                    with the mouse and the keyboard: a publication chip shows that store's group alone, a kind chip only
                    that kind's cards — every one of them (a store without one hides its group) —, each chip says it is
                    on (aria-pressed) and the live line says how many show; a choice with nothing in it (La Viña's book
@@ -26,6 +27,14 @@ from browser.test_site_in_browser import (S, SIDEWAYS, new_context, open_page, s
 SHOWN = """() => [...document.querySelectorAll('#books li.shop-bk')].filter((li) => li.offsetParent !== null)
   .map((li) => li.closest('.shop-books-pub').dataset.pub + ':' + li.dataset.kind)"""
 FOLD = 8                    # eleventy/filters/shop.js BOOKS_FOLD
+# (round 50) …in whole rows (shop.css): of a store with more than FOLD titles, the most whole rows of the grid's columns
+# that are not more than FOLD — 6, 5, 6, 7 titles at 3, 5, 6, 7 columns; FOLD itself at 1, 2, 4 and 8
+COLS = """() => getComputedStyle(document.querySelector('#books .shop-books-grid')).gridTemplateColumns.split(' ').length"""
+
+
+def fold_at(page) -> int:
+    cols = page.evaluate(COLS)
+    return FOLD if cols <= 1 else cols * (FOLD // cols)
 
 
 def built_books() -> list[dict]:
@@ -51,10 +60,11 @@ class BooksSection(unittest.TestCase):
                 page.wait_for_selector("#books .shop-books-bar", state="visible", timeout=10_000)
                 order = page.eval_on_selector_all("#books .shop-books-pub", "(els) => els.map((e) => e.dataset.pub)")
                 self.assertEqual(order, ["lv", "gv"] if lang == "es" else ["gv", "lv"])
-                # the fold: each store's first FOLD titles, and a button for the rest
+                # the fold: each store's first titles (FOLD, in whole rows: fold_at), and a button for the rest
                 shown = page.evaluate(SHOWN)
+                fold = fold_at(page)
                 for p in ("gv", "lv"):
-                    self.assertEqual(sum(1 for x in shown if x.startswith(p + ":")), min(FOLD, n[p]), p)
+                    self.assertEqual(sum(1 for x in shown if x.startswith(p + ":")), fold if n[p] > FOLD else n[p], p)
                 more = page.locator("#books .shop-books-pub[data-pub=gv] .shop-books-more button")
                 if n["gv"] > FOLD:
                     self.assertEqual(more.get_attribute("aria-expanded"), "false")
@@ -63,7 +73,7 @@ class BooksSection(unittest.TestCase):
                     self.assertEqual(more.get_attribute("aria-expanded"), "true")
                     self.assertEqual(sum(1 for x in page.evaluate(SHOWN) if x.startswith("gv:")), n["gv"], "all of them")
                     more.click()
-                    self.assertEqual(sum(1 for x in page.evaluate(SHOWN) if x.startswith("gv:")), FOLD, "folded again")
+                    self.assertEqual(sum(1 for x in page.evaluate(SHOWN) if x.startswith("gv:")), fold, "folded again")
                 # the covers in view load (the repository's own copies: no other site is reached)
                 page.locator("#books li.shop-bk").first.scroll_into_view_if_needed()
                 page.wait_for_function("""() => { const imgs = [...document.querySelectorAll('#books li.shop-bk img')].slice(0, 4);
@@ -74,10 +84,10 @@ class BooksSection(unittest.TestCase):
                 self.assertEqual(lv_chip.get_attribute("aria-pressed"), "true")
                 shown = page.evaluate(SHOWN)
                 self.assertTrue(all(s.startswith("lv:") for s in shown), shown[:5])
-                self.assertEqual(len(shown), min(FOLD, n["lv"]))
+                self.assertEqual(len(shown), fold if n["lv"] > FOLD else n["lv"])
                 self.assertFalse(page.locator("#books .shop-books-pub[data-pub=gv]").is_visible())
                 said = page.locator("#books [aria-live=polite]").text_content()
-                self.assertIn(str(min(FOLD, n["lv"])), said)
+                self.assertIn(str(fold if n["lv"] > FOLD else n["lv"]), said)
                 lv_sets = any(b["kind"] == "set" and b["pub"] == "lv" for b in books)
                 if sets and not lv_sets:
                     # La Viña's book sets: none — the page says so, and its button brings every kind back

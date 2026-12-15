@@ -493,16 +493,20 @@
   },
   "library.results_eyebrow": { "en": "Browse documents", "es": "Explora los documentos" },
   "search.meta_desc": {
-    "en": "Search the NETA 65 Grapevine / La Viña site — articles, documents, podcasts, videos, Instagram posts and committee files — in English and Spanish.",
-    "es": "Busca en el sitio de La Viña / Grapevine de NETA 65: artículos, documentos, podcasts, videos, Instagram y archivos del comité, en español e inglés."
+    "en": "Search events, meetings, orientations, articles, documents, podcasts and videos of the NETA 65 Grapevine / La Viña committee — in English and Spanish.",
+    "es": "Busca eventos, reuniones, orientaciones, artículos, documentos, podcasts y videos del comité de La Viña / Grapevine de NETA 65, en español e inglés."
   },
   "search.eyebrow": {
     "en": "Site · Search",
     "es": "Sitio · Búsqueda"
   },
   "search.subtitle": {
-    "en": "Articles, documents, podcasts, videos, Instagram posts, committee files and pages — in English and Spanish.",
-    "es": "Artículos, documentos, podcasts, videos, publicaciones de Instagram, archivos del comité y páginas — en español e inglés."
+    "en": "Events, meetings, orientations, articles, documents, podcasts, videos and pages — in English and Spanish.",
+    "es": "Eventos, reuniones, orientaciones, artículos, documentos, podcasts, videos y páginas, en español e inglés."
+  },
+  "search.noscript": {
+    "en": "The search needs JavaScript, which is off in this browser. Browse the site's sections below, or search it with your search engine: site:{host} and your words.",
+    "es": "La búsqueda necesita JavaScript, que está desactivado en este navegador. Explora las secciones del sitio aquí abajo, o búscalo con tu buscador: site:{host} y tus palabras."
   },
   "search.label": {
     "en": "Search the site",
@@ -574,6 +578,10 @@
   "search.kind_label.flyer": { "en": "Flyer", "es": "Volante" },
   "search.kind_label.section": { "en": "Section", "es": "Sección" },
   "search.kind_label.month": { "en": "Monthly toolkit", "es": "Kit del mes" },
+  "search.lang_in.en": { "en": "In English", "es": "En inglés" },
+  "search.lang_in.es": { "en": "In Spanish", "es": "En español" },
+  "search.lang_in.fr": { "en": "In French", "es": "En francés" },
+  "search.lang_orig_fr": { "en": "Originally in French", "es": "Original en francés" },
   "search.present": { "en": "Start the presentation", "es": "Iniciar la presentación" },
   "search.next_meeting": { "en": "Next committee meeting: {date}", "es": "Próxima reunión del comité: {date}" },
   "search.src.gv": {
@@ -736,7 +744,7 @@
   },
   "search.page_desc.status": { "en": "When each source was last updated.", "es": "Cuándo se actualizó cada fuente por última vez." },
   "search.kw.home": {
-    "en": "home start welcome grapevine la vina committee neta 65 area",
+    "en": "home start welcome grapevine la viña committee neta 65 area",
     "es": "inicio bienvenida comité área"
   },
   "search.kw.whats-new": {
@@ -869,7 +877,8 @@
   "search.kw.month_kit": { "en": "monthly toolkit kit month poster calendar dates", "es": "kit del mes mensual cartel fechas del mes calendario" },
   "search.kw.issue": { "en": "current issue this month's issue new issue magazine theme", "es": "edición actual número actual número del mes revista tema" },
   "search.kw.presentation": { "en": "presentation slides slideshow deck present projector workshop", "es": "presentación diapositivas presentar proyector taller" },
-  "search.kw.next_meeting": { "en": "next meeting committee meeting monthly meeting google meet", "es": "próxima reunión reunión del comité reunión mensual google meet" },
+  "search.kw.next_meeting": { "en": "next meeting committee meeting meetings monthly meeting google meet", "es": "próxima reunión reunión del comité reuniones reunión mensual google meet" },
+  "search.kw.hybrid": { "en": "hybrid in person online", "es": "híbrido híbrida en persona en línea" },
   "search.kw.botm": { "en": "book of the month books discount sale", "es": "libro del mes libros descuento oferta" },
   "search.kw.price_change": { "en": "price change new prices subscription prices increase", "es": "cambio de precios nuevos precios precios de suscripción aumento" },
   "search.sec.about-magazines.x": { "en": "grapevine la viña what they are magazines aa grapevine inc", "es": "la viña grapevine qué son revistas aa grapevine inc" },
@@ -880,7 +889,7 @@
   "search.sec.accessibility-audio.x": { "en": "listen audio podcasts read aloud blind low vision", "es": "escuchar audio podcasts lectura en voz alta ciegos baja visión" },
   "search.sec.accessibility-feedback.x": { "en": "accessibility statement wcag feedback contact", "es": "declaración de accesibilidad wcag comentarios contacto" },
   "search.sec.orientation-presenting.x": { "en": "presenting presenter view keys touch screen versions reset", "es": "presentar vista de presentador teclas pantalla táctil versiones restablecer" },
-  "search.sec.shop-carry.x": { "en": "carry the message gift subscription sponsor", "es": "lleva el mensaje suscripción de regalo patrocinar" },
+  "search.sec.shop-carry.x": { "en": "carry the message gift subscription sponsor donate donation contribute contribution give support", "es": "lleva el mensaje suscripción de regalo patrocinar donar donación contribuir contribución regalar apoyar" },
   "search.sec.shop-help.x": { "en": "customer service help phone orders renewals address change", "es": "servicio al cliente ayuda teléfono pedidos renovaciones cambio de dirección" },
   "search.sec.about-booth.x": { "en": "booth display screen tv tablet slideshow kiosk literature table", "es": "pantalla exhibidor mesa de literatura televisor tableta presentación" },
   "search.sec.about-history.s": { "en": "The milestones of Grapevine and La Viña, from the first issue to today.", "es": "Los hitos de La Viña y Grapevine, desde el primer número hasta hoy." },
@@ -896,13 +905,19 @@
   "search.sec.contribute-anonymity.x": { "en": "anonymity byline first name last initial", "es": "anonimato firma nombre de pila inicial" },
   "search.sec.contribute-workshop.x": { "en": "writing workshop host plan group district", "es": "taller de escritura organizar planear grupo distrito" },
   "search.sec.faq.x": { "en": "faq common questions answers", "es": "faq preguntas frecuentes respuestas" },
-  "search.sec.meetings-new-to-aa.x": { "en": "newcomer new to aa find a meeting help is aa for me", "es": "recién llegado nuevo en aa encontrar una reunión ayuda es aa para mí" },
+  "search.sec.meetings-new-to-aa.x": { "en": "newcomer new to aa find a meeting help is aa for me hotline help line help now need help", "es": "recién llegado nuevo en aa encontrar una reunión ayuda es aa para mí línea de ayuda ayuda ahora necesito ayuda" },
   "search.sec.accessibility-asl.x": { "en": "asl american sign language deaf signed videos", "es": "asl lengua de señas americana sordos videos en señas" },
   "search.sec.accessibility-captions.x": { "en": "captions subtitles videos youtube", "es": "subtítulos videos youtube" },
   "search.sec.accessibility-phone.x": { "en": "phone call in dial in no internet zoom by phone", "es": "teléfono llamar marcar sin internet zoom por teléfono" },
   "search.sec.accessibility-print.x": { "en": "print large print letter paper", "es": "imprimir letra grande papel carta" },
   "search.sec.orientation-facilitators.x": { "en": "facilitator district orientation plan host trainer", "es": "facilitador orientación del distrito plan organizar capacitador" },
-  "search.sec.shop-subscriptions.x": { "en": "subscription subscribe prices plans print digital complete", "es": "precios de suscripción suscribirse suscríbete planes impresa digital completa" },
+  "search.sec.shop-subscriptions.x": { "en": "subscription subscribe price prices cost how much plans print digital complete", "es": "precio precios de suscripción costo cuánto cuesta suscribirse suscríbete planes impresa digital completa" },
+  "search.sec.about-contact.x": { "en": "contact contact us email e-mail write to us get in touch questions committee email address", "es": "contacto contáctanos correo correo electrónico escríbenos escribir preguntas dirección de correo del comité" },
+  "search.sec.stay-calendar.x": { "en": "calendar subscribe ics google calendar apple calendar outlook add to calendar events dates", "es": "calendario suscribirse ics google calendar calendario de apple outlook agregar al calendario eventos fechas" },
+  "search.sec.stay-email.s": { "en": "Our monthly digest and the Area's own e-mails, in your inbox.", "es": "Nuestro resumen mensual y los correos del Área, en tu buzón." },
+  "search.sec.stay-email.x": { "en": "email e-mail newsletter digest mailing list subscribe sign up inbox", "es": "correo correo electrónico boletín resumen lista de correo suscribirse inscribirse buzón" },
+  "search.sec.offline-install.x": { "en": "install app add to home screen offline iphone android pwa", "es": "instalar app aplicación agregar a la pantalla de inicio sin conexión iphone android pwa" },
+  "search.sec.gvr-glossary.x": { "en": "glossary service words what is a gsr dcm gvr delegate assembly area district terms", "es": "glosario palabras de servicio qué es un rsg mcd rlv delegado asamblea área distrito términos" },
   "search.sec.bulletin-area-emails.x": { "en": "area email e-mail emails newsletter Notes and Notables mailing list Mailchimp subscribe sign up NETA 65 agenda items", "es": "correo correos electrónicos del Área boletín Notes and Notables lista de correo Mailchimp suscribirse inscribirse NETA 65 puntos de agenda" },
   "search.sec.shop-group.x": { "en": "group subscription subscribe home group literature table what it would cost calculator", "es": "suscripción del grupo suscribirse grupo base mesa de literatura lo que costaría calculadora" },
   "search.sec.shop-catalogs.x": { "en": "catalog catalogs books audio", "es": "catálogo catálogos libros audio" },
@@ -917,6 +932,18 @@
   "library.orphan": {
     "en": "No longer linked on the official site — it may be out of date.",
     "es": "Ya no aparece enlazado en el sitio oficial; puede estar desactualizado."
+  },
+  "library.old_prices": {
+    "en": "Earlier prices",
+    "es": "Precios anteriores"
+  },
+  "library.old_prices_help": {
+    "en": "AA Grapevine's newest prices apply from {date}",
+    "es": "Los precios más recientes de AA Grapevine rigen a partir del {date}"
+  },
+  "library.noscript_others": {
+    "en": "The other documents, by type",
+    "es": "Los demás documentos, por tipo"
   },
   "library.event_on": {
     "en": "Event: {date}",

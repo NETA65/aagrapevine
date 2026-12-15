@@ -641,6 +641,12 @@ class OfficeAddresses(unittest.TestCase):
             # any e-mail address (an aalavina.org one too), as a mailto: link takes it
             self.assertRegex(links[k], r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$", k)
 
+    def test_la_vinas_is_the_address_its_rlv_manual_names(self):
+        # (round 50, audit content-8; the owner's decision of 2026-12-14) the "Manual del RLV" (2025): "Puede enviar sus
+        # datos a: gvrc@aagrapevine.org" — no longer the Spanish help desk (preguntas@), the decks' address for questions
+        links = yaml.safe_load(read("config", "site.yml"))["links"]
+        self.assertEqual(links["rlv_office_email"], "gvrc@aagrapevine.org")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -150,5 +150,13 @@
   "evkind.series_next": {
     "en": "Next: {next}.",
     "es": "Próxima fecha: {next}."
+  },
+  "evkind.series_moved_from": {
+    "en": "instead of {day}",
+    "es": "en lugar del {day}"
+  },
+  "evkind.series_no_time": {
+    "en": "time not announced",
+    "es": "sin hora anunciada"
   }
 }

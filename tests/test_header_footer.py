@@ -74,14 +74,22 @@ class Menu(unittest.TestCase):
         head = read("src", "_includes", "layouts", "base.njk").split("</head>")[0]
         self.assertIn('<html lang="{{ L }}" data-theme="light"', head)
         self.assertNotIn("prefers-color-scheme", head)
-        self.assertNotIn("matchMedia", head)
+        # (the head's one device question is the Aa panel's contrast "Follow my device" — since round 50 —, never the
+        # colour scheme)
+        self.assertEqual(re.findall(r"matchMedia\(([^\n]*?)\)\.matches", head), ['"(prefers-contrast: more)"'])
         self.assertIn('if (t !== "dark") t = "light";', head)
         # the small forwarding pages (no layout) are light too (since round 37 every event has a full page in the
-        # site's layout: src/pages/event-share.11ty.js is gone)
-        for name in ("app-redirect.njk", "meeting.njk", "monthly-past.njk"):
+        # site's layout: src/pages/event-share.11ty.js is gone) — all of them since round 50: the Library's and the
+        # Portfolio's old addresses followed a dark device until then. "only light" (since round 50, as main.css): a
+        # browser that darkens sites by itself ignores a plain "light"
+        stubs = sorted(p.name for p in (ROOT / "src" / "pages").glob("*-redirect.njk"))
+        self.assertGreaterEqual(len(stubs), 9)
+        for name in stubs + ["meeting.njk", "monthly-past.njk"]:
             stub = read("src", "pages", name)
             self.assertNotIn("prefers-color-scheme", stub, name)
-            self.assertIn("color-scheme: light;", stub, name)
+            self.assertNotIn("light dark", stub, name)
+            self.assertIn(":root { color-scheme: only light;", stub, name)     # (meeting/monthly-past too: round 50 pass 2)
+        self.assertIn("color-scheme: only light;", read("src", "assets", "css", "main.css"))
         # the Accessibility page says so
         dev = json.loads(read("src", "_i18n", "access.json"))["access.dev_dark"]
         self.assertIn("starts in light mode", dev["en"])

@@ -331,7 +331,10 @@ class HeaderAria(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertTrue(media["media.ig_load_embed_aria"][lang].startswith(media["media.ig_load_embed"][lang]))
         ig = read("src", "pages", "instagram.njk")
-        self.assertIn("""aria-label="{{ 'media.ig_load_embed_aria' | t(lang) }}">{% micon "square-play", "size-4" %} {{ "media.ig_load_embed" | t(lang) }}""", ig)
+        # (since round 50 each name ends with its post — "(A post from @…, Dec 13, 2026, 9:00 AM CST)", a11y-14 —; it
+        # still starts with the visible words, and so does "Hide post"'s, which then got a name of its own)
+        self.assertIn("""aria-label="{{ 'media.ig_load_embed_aria' | t(lang) }} ({{ igName }})">{% micon "square-play", "size-4" %} {{ "media.ig_load_embed" | t(lang) }}""", ig)
+        self.assertIn("""aria-label="{{ 'media.ig_hide_embed' | t(lang) }} ({{ igName }})">{% micon "x", "size-4" %} {{ "media.ig_hide_embed" | t(lang) }}""", ig)
 
 
 class LabelInName(unittest.TestCase):
@@ -483,8 +486,9 @@ class Smaller(unittest.TestCase):
         self.assertEqual(tpl.count("site-footer-notice"), 1)
         # the Accessibility page says so
         pr = json.loads(read("src", "_i18n", "access.json"))["access.pr_page2"]
-        self.assertIn("footer (all but its copyright notice)", pr["en"])
-        self.assertIn("pie de página (salvo su aviso de derechos de autor)", pr["es"])
+        # (since round 50 the notice prints once, at the top of the first sheet: main.css, tests/test_r50_print.py)
+        self.assertIn("the footer's copyright notice prints once, in small type at the top of the first page", pr["en"])
+        self.assertIn("el aviso de derechos de autor del pie de página sale una sola vez, en letra pequeña, al principio de la primera página", pr["es"])
 
     def test_no_hero_art_in_windows_high_contrast(self):
         self.assertIn("@media (forced-colors: active) { .gv-hero-canvas { display: none !important; } }", read("src", "assets", "css", "main.css"))

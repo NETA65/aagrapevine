@@ -669,7 +669,7 @@ const de = [{ id: "ev", k: "event", t: "Spring gathering", s: "March 19, 2999", 
   { id: "post", k: "post", t: "Spring gathering", s: "March 19, 2999", d: "2999-03-19" },
   { id: "over", k: "event", t: "Spring gathering", s: "March 19, 2999", d: "2999-03-19", z: 1 }];
 const dms = K.siteIndex(de);
-const dated = Object.fromEntries(["march", "19", "marzo", "spring"].map((q) => [q, Object.fromEntries(K.search(dms, q).hits.map((h) => [de[h.id].id, h.score]))]));
+const dated = Object.fromEntries(["march", "19", "march 19", "marzo", "spring", "spring gathering", "2999"].map((q) => [q, Object.fromEntries(K.search(dms, q).hits.map((h) => [de[h.id].id, h.score]))]));
 const pe = [{ id: "m", k: "meeting", t: "Weekly Open Meeting", pr: 1 }, { id: "r", k: "video", t: "Weekly Open Meeting" }];
 const prime = K.search(K.siteIndex(pe), "weekly open meeting").hits.map((h) => ({ id: pe[h.id].id, score: h.score }));
 out({ res, lw, flyer, dated, prime });
@@ -730,16 +730,28 @@ class TheKit(unittest.TestCase):
 
     def test_a_month_or_a_day_ranks_an_event_to_come_first(self):
         d = TheKit.r["dated"]
-        for q in ("march", "19"):
+        # (round 50) a day's number counts only beside a month's name — "march 19", not a bare "19" (AA's "12 steps" put
+        # whichever event had a 12 in its date first) —, and something over ranks at 0.35 (PAST_RANK; 0.6 before)
+        for q in ("march", "march 19"):
             self.assertAlmostEqual(d[q]["ev"] / d[q]["post"], 10, places=3, msg=q)
-            self.assertAlmostEqual(d[q]["over"] / d[q]["post"], 0.6, places=3, msg=f"{q}: one over ranks low")
+            self.assertAlmostEqual(d[q]["over"] / d[q]["post"], 0.35, places=3, msg=f"{q}: one over ranks low")
+        # a bare day's number found in an event's date is hardly a match (DAY_ALONE): no boost, 0.2 of a post's
+        self.assertAlmostEqual(d["19"]["ev"] / d["19"]["post"], 0.2, places=3, msg="19 alone is no date")
         self.assertEqual(d["marzo"], {}, "a word the entries do not have")
-        self.assertAlmostEqual(d["spring"]["ev"] / d["spring"]["post"], 1, places=6, msg="any other word: as before")
+        self.assertAlmostEqual(d["2999"]["ev"] / d["2999"]["post"], 1, places=6, msg="any other word: as before")
+        # (round 50) a query that names an event to come (all its title's words: "spring gathering") ranks it ×1.5
+        # (NAME_RANK) — not the one that is over; since the review of round 50 one word of a title of two names none
+        # ("meeting" of "Grapevine Meeting" put that monthly meeting before the weekly open meetings)
+        self.assertAlmostEqual(d["spring gathering"]["ev"] / d["spring gathering"]["post"], 1.5, places=6, msg="its name")
+        self.assertAlmostEqual(d["spring gathering"]["over"] / d["spring gathering"]["post"], 0.35, places=6, msg="its name, but over")
+        self.assertAlmostEqual(d["spring"]["ev"] / d["spring"]["post"], 1, places=6, msg="one word of its two")
 
     def test_the_place_to_go_ranks_above_entries_alike(self):
         p = TheKit.r["prime"]
         self.assertEqual([h["id"] for h in p], ["m", "r"])
-        self.assertAlmostEqual(p[0]["score"] / p[1]["score"], 1.8, places=3)
+        # (PRIME_RANK 1.8; since the review of round 50 the place to go is as new as today too, ×1.25: its recordings of
+        # last week no longer pass it)
+        self.assertAlmostEqual(p[0]["score"] / p[1]["score"], 1.8 * 1.25, places=3)
 
     def test_a_presentation_starts_from_its_result(self):
         r = run_js(self, PAGE_JS + r"""
@@ -1034,7 +1046,7 @@ class TheSectionsOnThePages(unittest.TestCase):
     the entry's title — a heading renamed or moved, or the facilitators' minutes counted differently, fails here."""
 
     def test_every_section_is_on_its_page(self):
-        r = run_js(self, SECTIONS_JS, data={"only": "about,gvr,contribute,meetings,accessibility,orientation.njk,shop,read.njk,bulletin.njk"},
+        r = run_js(self, SECTIONS_JS, data={"only": "about,gvr,contribute,meetings,accessibility,orientation.njk,shop,read.njk,bulletin.njk,stay-updated,offline.njk"},
                    timeout=600, env={"MONTHLY_NOW": BUILT, "STRICT_BUILD": "", "ONLY": ""})
         self.assertTrue(r)
         for row in r:
@@ -1089,6 +1101,9 @@ const botm = ((db.shop && db.shop.botm) || []).find((b) => b && b.pub === "gv" &
 const res = { bytes: { en: Buffer.byteLength(json.en, "utf8"), es: Buffer.byteLength(json.es, "utf8") }, decks: (presentations.decks || []).length,
   kinds: Object.fromEntries(["en", "es"].map((l) => [l, [...new Set(index[l].map((e) => e.k))]])),
   hubs: index.en.filter((e) => /^\/events\/series\//.test(e.u)).map((e) => e.u),
+  // (round 50's acceptance) Book of the Month's entry, when the day's index has one: an offer that is over (its ends
+  // day past) has none, though data/site/shop.json still lists the book until the next sync
+  botmIndexed: index.en.some((e) => e.id === "botm:gv"),
   months: index.es.filter((e) => e.k === "month").map((e) => e.u),
   q: {
     presentation: find("en", "presentation").filter((e) => e.k !== "page").slice(0, (presentations.decks || []).length).map((e) => e.k),
@@ -1195,7 +1210,7 @@ class RealIndex(unittest.TestCase):
         self.assertLess(q["december"], 30)
         if "/events/series/citywide-dallas/" in self.r["hubs"]:
             self.assertEqual(q["citywide"], ["/events/series/citywide-dallas/"])
-        if q["botm"] is not None:
+        if q["botm"] is not None and self.r["botmIndexed"]:
             self.assertIn("botm:gv", q["botm"])
         self.assertEqual(len(self.r["months"]), 13)
         if q["writing"]["next"] >= 0 and q["writing"]["pastFlyer"] >= 0:

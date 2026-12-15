@@ -375,6 +375,33 @@ class SameTab(Fixture):
         self.assertEqual(errors, [])
 
 
+class Arrival(Fixture):
+    """(round 50's acceptance) A link from another page to an old anchor of the list (#docs-flyers, #lib-all) lands at
+    once, as every other arrival on the site — it glided there for 0.4–0.8 s (35 frames) with motion allowed."""
+
+    def test_an_old_anchor_lands_at_once(self):
+        errors: list[str] = []
+        for anchor in ("#docs-flyers", "#lib-all"):
+            with self.subTest(anchor=anchor):
+                # (motion allowed: new_context asks for reduced motion, under which it never glided)
+                ctx = S["browser"].new_context(viewport={"width": 1280, "height": 900}, reduced_motion="no-preference",
+                                               service_workers="block", timezone_id="America/Chicago", locale="en-US")
+                ctx.add_init_script("""(() => { window.__ys = []; const tick = () => { window.__ys.push(Math.round(scrollY));
+                  if (window.__ys.length < 600) requestAnimationFrame(tick); }; requestAnimationFrame(tick); })();""")
+                try:
+                    page = self.open(ctx, "documents/" + anchor, errors)
+                    page.wait_for_function(HEADING_IN_VIEW, timeout=10_000)
+                    page.wait_for_timeout(1500)
+                    ys = page.evaluate("window.__ys")
+                    moved = [y for y in ys if y > 0]
+                    self.assertTrue(moved, "the list brought into view")
+                    # at once: the first place it moved to is where it ends (a layout change after it may move it once)
+                    self.assertLessEqual(len(set(moved)), 2, sorted(set(moved))[:12])
+                finally:
+                    ctx.close()
+        self.assertEqual(errors, [])
+
+
 class Preview(Fixture):
     def test_the_one_dialog_and_the_hero_card(self):
         errors: list[str] = []
@@ -964,7 +991,8 @@ class QuickForward(unittest.TestCase):
 
     def test_a_normal_forward_paints_nothing_of_the_page(self):
         delay = {S["server"].prefix + pre(lang) + "documents/": 350 for lang in ("en", "es")}
-        for device, theme, paper in (("dark", None, DARK_PAPER), ("light", "dark", DARK_PAPER), ("dark", "light", LIGHT_PAPER)):
+        # (since round 50 a first visit is light on a dark device too: the owner's rule — until then its paper was dark)
+        for device, theme, paper in (("dark", None, LIGHT_PAPER), ("light", "dark", DARK_PAPER), ("dark", "light", LIGHT_PAPER)):
             with self.subTest(device=device, theme=theme):
                 # the device's colours for the whole profile (round 48)
                 ctx = new_context(1280, 800, theme=theme, service_workers="allow", color_scheme=device)
@@ -1164,9 +1192,10 @@ class FreshList(unittest.TestCase):
         0.6 here; its kept list lacks the newest documents, so the cards above the one being read come back."""
         sw = (S["site"] / "sw.js").read_text(encoding="utf-8")
         rule = re.search(r"async function networkFirst\(event\) \{\n.*?\n\}\n", sw, re.S)
-        self.assertEqual((bool(rule), sw.count("const DATA_TIMEOUT = 6000;")), (True, 1), "sw.js")
+        # (sw.js carries sw-core.js reprinted without its comments since round 50: 6000 is written 6e3)
+        self.assertEqual((bool(rule), sw.count("const DATA_TIMEOUT = 6e3;")), (True, 1), "sw.js")
         f = S["tmp"] / "sw-older-quick.js"
-        f.write_text(sw.replace(rule.group(0), OLDER_RULE).replace("const DATA_TIMEOUT = 6000;", "const DATA_TIMEOUT = 600;"), encoding="utf-8")
+        f.write_text(sw.replace(rule.group(0), OLDER_RULE).replace("const DATA_TIMEOUT = 6e3;", "const DATA_TIMEOUT = 600;"), encoding="utf-8")
         older = {"files": {S["server"].prefix + "sw.js": str(f)}}
         full = self.list_of("en")
         self.assertGreater(len(full["items"]), 40)

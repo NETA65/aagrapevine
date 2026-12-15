@@ -25,7 +25,10 @@
       below it is brought back into view if the page was still on its way there.
    5. shopBooks — the books' filter (#books: publication × kind, chips with aria-pressed) and fold (each store's first
       titles, then "Show all"); the cards are shown by shop.css from the wrapper's data-pub / data-kind / data-folding
-      and each group's data-open. Without JavaScript the chips and buttons stay hidden and every book shows. */
+      and each group's data-open. Without JavaScript the chips and buttons stay hidden and every book shows.
+   6. (since round 50) cvJump / cvSettle — the sections from the Book of the Month down are drawn only near the screen
+      (shop.css .shop-cv, content-visibility), each at a guessed height until then; a jump to a place among or below
+      them draws them all for the jump (html.shop-cv-all), and the class goes once the page has settled. */
 (function () {
   "use strict";
   var TZ = (window.SITE && window.SITE.tz) || "America/Chicago";
@@ -95,9 +98,66 @@
     var below = target && (art.compareDocumentPosition(target) & 4);   // Node.DOCUMENT_POSITION_FOLLOWING
     art.remove();
     if (!below || readerMoved) return;
+    cvJump(target);
     var behavior = GV.reducedMotion && GV.reducedMotion() ? "auto" : "smooth";
     try { target.scrollIntoView({ behavior: behavior, block: "start" }); } catch (e) { target.scrollIntoView(); }
   };
+
+  /* ---------------- 6. The sections drawn as they are reached (since round 50) ----------------
+     shop.css .shop-cv: from the Book of the Month down, a section far from the screen is skipped (content-visibility)
+     and counts a guessed height until it is drawn. A smooth scroll to a place among or below them crossed them and
+     ended above or below it as they were drawn on the way at their real heights. So, for a jump there, every section is
+     drawn (html.shop-cv-all) before the browser works out where to go — an address with #… sets the class in the page
+     itself (shop.njk, before the sections are laid out); a link on the page, a #… typed in later or a banner that
+     could not load (shopArtGone) set it here —, and it goes once the page has settled: 2 s after the page has loaded
+     (1.5 s after a later jump), and no scrolling for 300 ms. Each section keeps the height it was drawn at ("auto"),
+     so taking the class off moves nothing; the sections far from the screen are skipped again. */
+  var CV_ALL = "shop-cv-all";
+  var root = document.documentElement;
+  // only on the Shop itself (the home page's Book of the Month teaser loads this file too), in a browser that has it all
+  var cvOn = !!(root && root.classList && document.querySelector && window.addEventListener && document.querySelector(".shop-cv"));
+  function inOrBelowCv(target) {
+    var first = cvOn ? document.querySelector(".shop-cv") : null;
+    return !!(first && target && (first === target || first.contains(target) ||
+      (typeof first.compareDocumentPosition === "function" && (first.compareDocumentPosition(target) & 4))));
+  }
+  var scrolledAt = 0;
+  if (cvOn) window.addEventListener("scroll", function () { scrolledAt = Date.now(); }, { passive: true });
+  function cvSettle(wait) {
+    clearTimeout(root.__shopCv);
+    root.__shopCv = setTimeout(function later() {
+      if (Date.now() - scrolledAt < 300) { root.__shopCv = setTimeout(later, 300); return; }
+      root.classList.remove(CV_ALL);
+    }, wait);
+  }
+  function cvJump(target) {
+    if (!inOrBelowCv(target)) return false;
+    root.classList.add(CV_ALL);
+    cvSettle(1500);
+    return true;
+  }
+  if (cvOn && root.classList.contains(CV_ALL)) {
+    if (document.readyState === "complete") cvSettle(2000);
+    else window.addEventListener("load", function () { cvSettle(2000); });
+  }
+  // a link on the page (the page nav, "Gift subscriptions", a book's "Book of the Month" chip …): the class goes on
+  // before the browser follows it (this runs first: the link's own scroll comes after its click listeners)
+  if (cvOn) document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a.getAttribute("href").length < 2) return;
+    var t = null;
+    try { t = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (err) { t = null; }
+    if (t) cvJump(t);
+  });
+  // a #… typed in later, or Back / Forward between two: the browser has already set off with the guessed heights,
+  // so the place is taken again once every section is drawn
+  if (cvOn) window.addEventListener("hashchange", function () {
+    var t = null;
+    try { t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (err) { t = null; }
+    if (t && !root.classList.contains(CV_ALL) && cvJump(t)) {
+      requestAnimationFrame(function () { t.scrollIntoView({ block: "start" }); });
+    }
+  });
 
   /* ---------------- 3. What it would cost ---------------- */
   var MAX_COPIES = 999;
@@ -240,7 +300,8 @@
          data-pub / data-kind, and shop.css shows the matching cards (no work per card); `none`: a choice with nothing
          in it, said on the page (with a button back to every kind) and in the live line;
        * the fold (review of round 40: 59 cards before the subscription prices are ten phone screens): `folding` (the
-         wrapper's data-folding) shows each store's first `fold` titles while every kind shows, `open[pub]` (its
+         wrapper's data-folding) shows each store's first `fold` titles — since round 50 in whole rows, so 5 to 8 by
+         the grid's width (shop.css) — while every kind shows, `open[pub]` (its
          group's data-open) all of that store's — toggle, the "Show all" buttons. An address that names a card
          (/shop/#book-gv-gv22: the site search) folds nothing — the browser is already there —, and one that comes
          later (hashchange) opens that card's store, clears a filter that hides it and brings it into view.
@@ -266,6 +327,12 @@
             return group ? { el: el, pub: group.getAttribute("data-pub") } : null;
           };
           this.folding = fold > 0 && !target();
+          // (since round 50) the fold is in whole rows, so how many titles show depends on the grid's columns: a window
+          // made narrower or wider, or a phone turned, shows another number — the live line is counted again (once it
+          // has said something; the same number again changes nothing, so nothing is read out twice)
+          if (typeof window.ResizeObserver === "function" && root && root.nodeType === 1) {
+            new window.ResizeObserver(function () { if (self.said && !self.none) self.say(); }).observe(root);
+          }
           window.addEventListener("hashchange", function () {
             var hit = target();
             if (!hit) return;
@@ -290,18 +357,23 @@
           }
         },
         say: function () {
-          var total = 0, shown = 0, self = this;
+          var total = 0, self = this;
           Object.keys(n).forEach(function (p) {
             if (self.pub !== "all" && self.pub !== p) return;
-            var m = 0;
-            Object.keys(n[p] || {}).forEach(function (k) { if (self.kind === "all" || self.kind === k) m += Number(n[p][k]) || 0; });
-            total += m;
-            shown += self.folding && self.kind === "all" && !self.open[p] ? Math.min(fold, m) : m;
+            Object.keys(n[p] || {}).forEach(function (k) { if (self.kind === "all" || self.kind === k) total += Number(n[p][k]) || 0; });
           });
           this.none = total ? "" : String(cfg.none || "")
             .replace("{kind}", (cfg.kinds || {})[this.kind] || this.kind)
             .replace("{mag}", (cfg.mags || {})[this.pub] || this.pub);
-          this.said = this.none || String(cfg.shown || "{n}").replace("{n}", shown);
+          if (this.none) { this.said = this.none; return; }
+          // (since round 50) how many show is counted on the page once it is drawn: the fold is in whole rows, so it
+          // depends on the grid's width (shop.css — 5, 6, 7 or 8 titles a store), which only the browser knows
+          var root = this.$root;
+          this.$nextTick(function () {
+            var cards = root.querySelectorAll(".shop-bk"), shown = 0;
+            for (var i = 0; i < cards.length; i++) if (cards[i].getClientRects().length) shown++;
+            self.said = String(cfg.shown || "{n}").replace("{n}", shown);
+          });
         },
       };
     });

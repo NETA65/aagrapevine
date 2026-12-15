@@ -143,7 +143,7 @@ pageScripts: ["/assets/js/community.js"]
     <div class="cm-wn-main min-w-0"
          x-data="whatsNew({ cap: {{ CAP }}, days: {{ DAYS_INITIAL }} })"
          data-today="{{ 'common.today' | t(lang) }}" data-yesterday="{{ 'community.yesterday' | t(lang) }}"
-         data-showing="{{ 'community.wn.showing' | t(lang) }}" data-more="{{ 'community.wn.more_in_day' | t(lang) }}"
+         data-showing="{{ 'community.wn.showing' | t(lang) }}" data-showing-one="{{ 'community.wn.showing_one' | t(lang) }}" data-showing-of="{{ 'community.wn.showing_of' | t(lang) }}" data-more="{{ 'community.wn.more_in_day' | t(lang) }}"
          data-day-one="{{ 'community.wn.day_items_one' | t(lang) }}" data-day-many="{{ 'community.wn.day_items' | t(lang) }}">
 
       {% if days | length %}
@@ -265,7 +265,9 @@ pageScripts: ["/assets/js/community.js"]
             {%- set themeOk = theme and (it.lang == lang or theme != (it | tx("issue_theme", it.lang))) -%}
             {%- set nFree = it._items | where("extra.free", true) | length -%}
             {%- set nPaid = it._items | where("extra.free", false) | length -%}
-            <li class="cm-entry group relative" data-kind="{{ it._group }}" data-rank="{{ it._rankKind }}" data-rank-all="{{ it._rankAll }}" data-seen="{{ it | cmWnSeen }}"
+            {#- (data-items: the stories it holds — the screen readers' "Showing 47 of 140 updates" counts them, as the day
+                headings do: community.js shownTotal) -#}
+            <li class="cm-entry group relative" data-kind="{{ it._group }}" data-rank="{{ it._rankKind }}" data-rank-all="{{ it._rankAll }}" data-seen="{{ it | cmWnSeen }}" data-items="{{ it._items | length }}"
                 x-show="entryShown($el)"{% if it._rankAll >= CAP %} x-cloak{% endif %}>
               <span class="cm-entry-icon grid size-10 shrink-0 place-items-center rounded-xl {{ toneCls[it._tone] or toneCls.muted }}">{{ ic("book-open") }}</span>
               <div class="min-w-0 flex-1">
@@ -348,8 +350,10 @@ pageScripts: ["/assets/js/community.js"]
                 </div>
                 <h3 class="mt-1 text-[0.98rem] font-semibold leading-snug text-ink">
                   {% if href %}
-                  {#- a line may break after a "/" ("septiembre/<wbr>octubre"), not inside a word, on a phone at large text -#}
-                  <a href="{{ href }}" class="cm-entry-link no-underline hover:text-gv"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ title | escape | replace("/", "/<wbr>") | safe }}{% if ext %}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span>{% endif %}</a>
+                  {#- a line may break after a "/" ("septiembre/<wbr>octubre"), not inside a word, on a phone at large text.
+                      An event's link also says its day to screen readers (round 50, a11y-14: the four Area Chairs
+                      meetings of 2027 were four links of one name in a list of links) -#}
+                  <a href="{{ href }}" class="cm-entry-link no-underline hover:text-gv"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ title | escape | replace("/", "/<wbr>") | safe }}{% if it.kind == "event" and (ex.start or it.date) %}<span class="sr-only">, {{ (ex.start or it.date) | fmtDate(lang, "medium") }}</span>{% endif %}{% if ext %}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span>{% endif %}</a>
                   {% else %}{{ title | escape | replace("/", "/<wbr>") | safe }}{% endif %}
                 </h3>
                 {% if summary and not it._isGroup %}<p class="measure mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{{ summary | excerpt(220) }}</p>{% endif %}
@@ -371,9 +375,11 @@ pageScripts: ["/assets/js/community.js"]
                     host is the second choice -#}
                 {%- set vHref = (it._twin | cmHref(lang)) if it._twin else "" -%}
                 <p class="mt-1 flex flex-wrap items-center gap-x-4 text-xs font-semibold">
-                  {% if href and it._twin %}<a class="relative z-10 inline-flex min-h-11 min-w-11 items-center gap-1.5 text-gv hover:underline sm:min-h-8" href="{{ href }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ ic("headphones", "size-3.5") }} {{ "nav.listen" | t(lang) }}{% if ext %}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span>{% endif %}</a>{% endif %}
-                  {% if vHref %}<a class="relative z-10 inline-flex min-h-11 min-w-11 items-center gap-1.5 text-gv hover:underline sm:min-h-8" href="{{ vHref }}" target="_blank" rel="noopener">{{ ic("youtube", "size-3.5") }} {{ "nav.watch" | t(lang) }}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span></a>{% endif %}
-                  {% if epHost %}<a class="relative z-10 inline-flex min-h-11 min-w-11 items-center gap-1.5 text-muted hover:text-gv hover:underline sm:min-h-8" href="{{ epHost }}" target="_blank" rel="noopener">{{ "media.episode_page" | t(lang) }} {% icon "arrow-up-right", "size-3.5" %}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span></a>{% endif %}
+                  {#- (each names its episode for screen readers: "Listen: Gated Communities" — round 50, a11y-14) -#}
+                  {%- set epName -%}<span class="sr-only">: {{ title }}</span>{%- endset -%}
+                  {% if href and it._twin %}<a class="relative z-10 inline-flex min-h-11 min-w-11 items-center gap-1.5 text-gv hover:underline sm:min-h-8" href="{{ href }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ ic("headphones", "size-3.5") }} {{ "nav.listen" | t(lang) }}{{ epName | safe }}{% if ext %}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span>{% endif %}</a>{% endif %}
+                  {% if vHref %}<a class="relative z-10 inline-flex min-h-11 min-w-11 items-center gap-1.5 text-gv hover:underline sm:min-h-8" href="{{ vHref }}" target="_blank" rel="noopener">{{ ic("youtube", "size-3.5") }} {{ "nav.watch" | t(lang) }}{{ epName | safe }}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span></a>{% endif %}
+                  {% if epHost %}<a class="relative z-10 inline-flex min-h-11 min-w-11 items-center gap-1.5 text-muted hover:text-gv hover:underline sm:min-h-8" href="{{ epHost }}" target="_blank" rel="noopener">{{ "media.episode_page" | t(lang) }}{{ epName | safe }} {% icon "arrow-up-right", "size-3.5" %}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span></a>{% endif %}
                 </p>
                 {% endif %}
               </div>

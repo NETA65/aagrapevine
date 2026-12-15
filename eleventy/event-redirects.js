@@ -12,14 +12,26 @@ import { eventAnchor, eventPagePath, eventCancelled, eventEndMs, slugify, tidyBr
 const OWN_ADDRESS = new Set(["manual", "recurring", "committee"]);
 
 /** An events.json record's old anchors: "ev-<its id>" (eventAnchor without a slug) and its extra.slug_aliases — never
- *  its anchor now; [] for an event that keeps its address (a content/events file, a monthly date, a committee meeting). */
+ *  its anchor now; [] for an event that keeps its address (a content/events file, a monthly date, a committee meeting)
+ *  — but (round 50) a content/events file written up for a listing of La Viña's or Grapevine's calendar (the sync
+ *  matched them: extra.calendar_ids, build_data merge_calendar_duplicates) takes over the listing's old addresses: its
+ *  "ev-lvcal-…" one and its readable one when the file's name is another (extra.slug_aliases, pin_event_slugs), so a
+ *  link shared before still lands on the event — /events/ev-lvcal-38bd9dd925aa/ on the Longview XLII Reunión's page. */
+const legacyOf = (id) => "ev-" + slugify(String(id || "").replace(/^ev:/, ""));
 export function oldAnchors(it) {
-  if (!it || typeof it !== "object" || OWN_ADDRESS.has(it.category)) return [];
+  if (!it || typeof it !== "object") return [];
   const x = it.extra || {};
   const now = eventAnchor(it);
-  const legacy = "ev-" + slugify(String(it.id || "").replace(/^ev:/, ""));
   const aliases = Array.isArray(x.slug_aliases) ? x.slug_aliases.map(String) : [];
-  return [...new Set([legacy, ...aliases])].filter((a) => a && a !== now && EVENT_PAGE_ANCHOR.test(a));
+  let olds;
+  if (OWN_ADDRESS.has(it.category)) {
+    const listings = it.category === "manual" && Array.isArray(x.calendar_ids) ? x.calendar_ids.map(legacyOf) : [];
+    if (!listings.length) return [];
+    olds = [...listings, ...aliases];
+  } else {
+    olds = [legacyOf(it.id), ...aliases];
+  }
+  return [...new Set(olds)].filter((a) => a && a !== now && EVENT_PAGE_ANCHOR.test(a));
 }
 
 /**

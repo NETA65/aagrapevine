@@ -239,7 +239,9 @@ class Words(Model):
         es = p[f"/es/events/ev-recurring-grapevine-meeting-{nth_weekday(2099, 2, WED, 1).isoformat()}/"]["description"]
         self.assertIn(" · En línea por Google Meet — ", es)
         # no summary: whose calendar it is from
-        self.assertEqual(p["/events/ev-gvcal-roundup/"]["description"], "Sunday, March 1, 2099 · Time not listed — see event details · El Paso — "
+        # (round 50: on its own page never "see event details" — the page is its details; its organizer's page is
+        # where a time may be — committee.js ownTimeLabel)
+        self.assertEqual(p["/events/ev-gvcal-roundup/"]["description"], "Sunday, March 1, 2099 · Time not listed — see the organizer's page · El Paso — "
                          "Test Roundup, from AA Grapevine's calendar of AA events.")
         self.assertIn("Reunión Virtual, del calendario de eventos de AA de La Viña.", p["/es/events/ev-lvcal-virtual/"]["description"])
         self.assertIn("Committee Visit, on the events calendar of the Test Committee", p["/events/2099-03-05-visit/"]["description"])
@@ -528,8 +530,9 @@ class EventTitles(unittest.TestCase):
         self.assertEqual(r["long"]["en"], [f"{long}, December 12, 2099", f"{long}, Dec 12, 2099", "AA events"])
         self.assertEqual(r["long"]["es"], [f"{long}, 12 de diciembre de 2099", f"{long}, 12 dic 2099", "Eventos de AA"])
         zone = "XLII North Texas Zone A.A. Gathering (A.A. A Way of Life)"
-        self.assertEqual(r["range"]["en"], [f"{zone}, January 29 – 31, 2099", f"{zone}, Jan 29 – 31, 2099", "Events"], "its title says A.A.")
-        self.assertEqual(r["range"]["es"], [f"{zone}, 29–31 de enero de 2099", f"{zone}, 29–31 ene 2099", "Eventos"])
+        # (its title says A.A.: "Events"; since round 50's acceptance it names none of ours, so "— NETA 65" stays)
+        self.assertEqual(r["range"]["en"], [f"{zone}, January 29 – 31, 2099", f"{zone}, Jan 29 – 31, 2099", "Events — NETA 65"], "its title says A.A.")
+        self.assertEqual(r["range"]["es"], [f"{zone}, 29–31 de enero de 2099", f"{zone}, 29–31 ene 2099", "Eventos — NETA 65"])
         self.assertEqual(r["named"]["en"][1:], ["NETA 65 Fall Assembly & Service Workshop 2099 in the hotel, Sep 17 – 19", "AA events"])
         self.assertEqual(r["sept"], f"{long}, 26 sept 2099")
 
@@ -550,9 +553,10 @@ class EventTitles(unittest.TestCase):
 
     def test_a_picture_beside_its_title(self):
         """Its words are for image searches: aria-hidden (or in an element that is), so the title is heard once — and Data
-        saver's text for hidden pictures (pwa.js) never says them either."""
+        saver's text for hidden pictures (pwa.js) never says them either. (Round 50: /read/'s earlier issues have a second
+        such cover — the committee's Drive copy where the magazine's page gave none.)"""
         for page, n in (("pages/shop.njk", 3), ("pages/published.njk", 1), ("pages/watch.njk", 2), ("pages/whats-new.njk", 3),
-                        ("pages/documents.njk", 2), ("pages/read.njk", 1), ("pages/digest.njk", 2), ("pages/listen.njk", 1),
+                        ("pages/documents.njk", 2), ("pages/read.njk", 2), ("pages/digest.njk", 2), ("pages/listen.njk", 1),
                         ("_includes/macros/event-page.njk", 3), ("_includes/macros/media.njk", 1)):
             with self.subTest(page=page):
                 t = read("src", *page.split("/"))
@@ -560,11 +564,13 @@ class EventTitles(unittest.TestCase):
         shop = read("src", "pages", "shop.njk")
         for block in ("shop-bk-img", "shop-special-img"):
             self.assertRegex(shop, rf'<span class="{block}" aria-hidden="true">\s*\{{%- if \w+\.image %\}}<img src="[^"]+" alt="\{{\{{')
-        # the hero's right-hand card: the title (never heard twice), or words of its own
-        self.assertIn("""alt="{{ it.alt or it.title }}"{% if it.quiet or not it.alt %} aria-hidden="true"{% endif %}""", read("src", "_includes", "macros", "ui.njk"))
+        # the hero's right-hand card: the title (never heard twice) — since round 50 words of its own too (a11y-8: they
+        # were read before the link's title)
+        self.assertIn('alt="{{ it.alt or it.title }}" aria-hidden="true" loading="lazy"', read("src", "_includes", "macros", "ui.njk"))
         # little pictures in a box screen readers skip
         for page, box, alt in (("index", "shop-teaser-covers", "'shop.cover_alt' | t(L, { title: b.title })"),
-                               ("photos", "cm-mosaic cm-mosaic-{{ a.cover | length }}", "a.title"),
+                               # (round 50, a11y-8: the album's name as a person reads it — "International Equivalent")
+                               ("photos", "cm-mosaic cm-mosaic-{{ a.cover | length }}", "a.title | cmHumanFolder"),
                                ("photos", "cm-mosaic cm-mosaic-covers is-{{ m.pub }} cm-mosaic-covers-{{ m.cover | length }}", "c.alt")):
             t = read("src", "pages", f"{page}.njk")
             part = t[t.index(f'class="{box}" aria-hidden="true">'):]
@@ -819,8 +825,9 @@ class Built(unittest.TestCase):
 
     def test_a_content_picture_has_words(self):
         """(round 43, the owner's "descriptive alt text") What keeps an empty alt is decoration: the app's icon and the wide
-        logo, a blurred backdrop, an avatar beside its name, a show's picture on each of its episodes (their squares)."""
-        decoration = re.compile(r'app-icon-|logo-wide|-blur\b|ig-photo-bg|/assets/cache/pod/|\s:src=|\swidth="(72|80|88|160|304)" height="\1"'
+        logo, a blurred backdrop, an avatar beside its name, a show's picture on each of its episodes (their squares).
+        (The footer's grape icon is the 96 px file since round 50: favicon-96.png, the same picture.)"""
+        decoration = re.compile(r'app-icon-|favicon-96\.png|logo-wide|-blur\b|ig-photo-bg|/assets/cache/pod/|\s:src=|\swidth="(72|80|88|160|304)" height="\1"'
                                 r'|class="absolute inset-0 size-full object-cover"')
         bad = []
         for u in self.locs:

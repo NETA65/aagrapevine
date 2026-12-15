@@ -236,7 +236,27 @@
   }
   .cm-tile-num { font-family: var(--font-display); font-size: min(2.1rem, 80cqi); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: 0; word-spacing: 0; color: #fff; }
   .cm-tile-label { margin-top: 0.4rem; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(255 255 255 / 0.82); }
+  /* (round 50) 12px wherever the tile has room for its longest word ("HOURS", "HORAS": ~50px at 0.75rem) — every tile
+     from 360px, and Home's; a 320px phone's 44px tiles keep 0.62rem (round 38b: "HOUR" | "S" broke in two there). A
+     size query of the tile itself (its container), so it follows larger text too. */
+  @container (width >= 3.25rem) { .cm-tile-label { font-size: 0.75rem; letter-spacing: 0.1em; } }
   @container cm-count (width >= 20rem) { .cm-tile-num { font-size: min(2.35rem, 80cqi); } }
+  /* (round 50, a11y-10) Motion reduced (the device's setting, or the Aa panel's "Reduce": html[data-motion=reduce]):
+     no seconds tile — the countdown changes once a minute (committee.js cmMeeting) — and the three left share the row */
+  :root[data-motion="reduce"] .cm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :root[data-motion="reduce"] .cm-tiles > .cm-tile:nth-child(4) { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .cm-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cm-tiles > .cm-tile:nth-child(4) { display: none; }
+  }
+  /* …with larger text on a phone the tiles go two to a row (access.css): the minutes take the second row whole, never
+     a tile alone beside an empty cell */
+  @media (width < 40rem) {
+    :root:where(.gv-prefs):is([data-text="130"], [data-text="150"], [data-spacing="relaxed"])[data-motion="reduce"] .cm-tiles > .cm-tile:nth-child(3) { grid-column: 1 / -1; }
+  }
+  @media (width < 40rem) and (prefers-reduced-motion: reduce) {
+    :root:where(.gv-prefs):is([data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .cm-tiles > .cm-tile:nth-child(3) { grid-column: 1 / -1; }
+  }
   .cm-live-dot {
     display: inline-block; flex-shrink: 0; width: 0.6rem; height: 0.6rem; border-radius: 9999px;
     background: color-mix(in srgb, var(--c-vine) 45%, #fff);
@@ -273,7 +293,8 @@
   .cm-date-row { display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem; border-radius: 0.9rem; border: 1px solid transparent; }
   .cm-date-row.is-next { background: var(--c-gv-soft); border-color: color-mix(in srgb, var(--c-gv) 22%, transparent); }
   .cm-mini-tile { display: grid; place-items: center; flex-shrink: 0; width: 3.3rem; height: 3.3rem; border-radius: 0.8rem; background: var(--c-surface-2); line-height: 1.05; }
-  .cm-mini-tile span { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
+  /* (round 50, uiux-11: small labels at least 11px — 0.6875rem —, most of them 12px; less letter-spacing keeps their width) */
+  .cm-mini-tile span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
   .cm-mini-tile strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--c-ink); }
   .is-next .cm-mini-tile { background: var(--c-gv); }
   .is-next .cm-mini-tile span, .is-next .cm-mini-tile strong { color: #fff; }
@@ -352,13 +373,13 @@
     border: 1px solid color-mix(in srgb, var(--tone) 18%, transparent);
   }
   @media (width >= 40rem) { .cm-date-tile { width: 5rem; height: 5.6rem; } }
-  .cm-tile-mon { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .cm-tile-mon { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .cm-tile-day { font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1; color: var(--c-ink); }
-  .cm-tile-wd { margin-top: 0.2rem; font-size: 0.7rem; font-weight: 500; color: var(--c-muted); }
+  .cm-tile-wd { margin-top: 0.2rem; font-size: 0.75rem; font-weight: 500; color: var(--c-muted); }
   /* A date RANGE (an event over several days: "MAR · 19–21 · Fri–Sun") — smaller figures so "19–21" fits. */
   .cm-tile-range .cm-tile-day { font-size: 1.3rem; letter-spacing: -0.01em; white-space: nowrap; }
-  .cm-tile-range .cm-tile-mon, .cm-tile-range .cm-tile-wd { white-space: nowrap; font-size: 0.62rem; }
-  .cm-tile-range .cm-tile-mon { letter-spacing: 0.08em; }
+  .cm-tile-range .cm-tile-mon, .cm-tile-range .cm-tile-wd { white-space: nowrap; font-size: 0.6875rem; }
+  .cm-tile-range .cm-tile-mon { letter-spacing: 0.04em; }
   @media (width >= 40rem) { .cm-tile-range .cm-tile-day { font-size: 1.5rem; } }
   .cm-mini-card .cm-tile-range .cm-tile-day { font-size: 1.15rem; }
   .cm-tone-light { --tone: #fff; --tone-soft: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.2); }
@@ -397,6 +418,10 @@
     .cm-ev-btns > a, .cm-ev-btns > .cm-menu > summary { width: auto; }
     :root.js .cm-ev-btns > a:last-child, :root.js .cm-ev-btns > .cm-menu:last-child > summary { white-space: normal; text-align: center; }
     .cm-ev-actions > [data-share] { min-width: var(--cm-share-w); margin-inline-start: calc(-1 * (var(--cm-share-w) + 0.5rem)); }
+    /* (round 50) …but only while a button holds that room: a card with no flyer and no organizer's page (an event's
+       own page — its Join and Add to calendar are the hero's —: the ACMs, the Area Chairs meetings) has none, and Share
+       was pulled out of the text column, under the date tile (-44px from 640px, -96px from 1280px) */
+    .cm-ev-actions:not(:has(.cm-ev-btns > *)) > [data-share] { margin-inline-start: 0; }
   }
   @media (width >= 80rem) {
     .cm-ev-actions { --cm-share-w: 5.5rem; }
@@ -413,10 +438,13 @@
   /* /events/ holds ~110 cards with ~1,800 small icons (<svg><use>): switching Dark mode or High contrast restyled
      every one of them and froze the page for 2–3 s (a phone: the menu's Dark mode switch). A card far off the
      screen is now skipped until it comes near (content-visibility), kept at about a card's height meanwhile
-     (contain-intrinsic-block-size: the median card's height at each width, measured on /events/ — 23rem on a phone,
-     20rem from 640px, 23rem from 1024px (the flyer tile beside a narrower text column), 17rem from 1152px, 15rem from
-     1536px, 13.5rem from 1920px; "auto" remembers a card once it has been drawn): the page keeps about its real
-     height, so a reload or Back that puts the scroll position back by pixels lands on the same card. The switch takes a
+     (contain-intrinsic-block-size: the median card's CONTENT height at each width, measured on /events/ — since round
+     50 without the card's padding, which the browser adds on top (the old values were whole cards', so every skipped
+     card above the screen was ~40px too tall and Back landed up to 1,000px past the card it came from): 21.5rem on a
+     phone, 14rem from 640px, 16rem from 1024px (the flyer tile beside a narrower text column), 13.5rem from 1152px,
+     12.25rem from 1536px, 11rem from 1920px; "auto" remembers a card once it has been drawn): the page keeps about its
+     real height, so a reload or Back that puts the scroll position back by pixels lands on the same card (committee.js
+     also puts the card itself back on a Back without the back/forward cache: backAnchor). The switch takes a
      few tenths of a second
      (2.1–3.3 s before, measured at 1280px and on a 390px phone). Its words still count for
      find-in-page, the keyboard, screen readers and a #ev-… link (published.css .pw-arc-row does the same).
@@ -426,17 +454,21 @@
      exception needs it): an older browser keeps every card drawn, as before. Anything put later outside a card's
      edge (a pop-up, a badge hanging over it) needs an exception of its own, like the menu's. */
   @supports selector(:has(*)) {
-    .cm-event { content-visibility: auto; contain-intrinsic-block-size: auto 23rem; }
-    @media (width >= 40rem) { .cm-event { contain-intrinsic-block-size: auto 20rem; } }
-    @media (width >= 64rem) { .cm-event { contain-intrinsic-block-size: auto 23rem; } }
-    @media (width >= 72rem) { .cm-event { contain-intrinsic-block-size: auto 17rem; } }
-    @media (width >= 96rem) { .cm-event { contain-intrinsic-block-size: auto 15rem; } }
-    @media (width >= 120rem) { .cm-event { contain-intrinsic-block-size: auto 13.5rem; } }
+    .cm-event { content-visibility: auto; contain-intrinsic-block-size: auto 21.5rem; }
+    @media (width >= 40rem) { .cm-event { contain-intrinsic-block-size: auto 14rem; } }
+    @media (width >= 64rem) { .cm-event { contain-intrinsic-block-size: auto 16rem; } }
+    @media (width >= 72rem) { .cm-event { contain-intrinsic-block-size: auto 13.5rem; } }
+    @media (width >= 96rem) { .cm-event { contain-intrinsic-block-size: auto 12.25rem; } }
+    @media (width >= 120rem) { .cm-event { contain-intrinsic-block-size: auto 11rem; } }
     .cm-event:has(.cm-menu[open]) { content-visibility: visible; }
     /* (round 37's fixer) a link to a card far down the list: every card drawn for the jump (committee.js reveal),
        so it lands where it is — a moment later each keeps the height it was drawn at. (round 38) The committee
        meeting's dates page comes with it, for its landing, until committee.js datesSettle takes it off. */
     .cm-cv-all .cm-event { content-visibility: visible; }
+    /* (round 50, engines-3) an event's OWN page has one such card (partials/event-page.njk .evp-card): nothing to gain,
+       and Safari (no scroll anchoring) aimed a link to a section below it (#subscribe …) by the 21.5rem placeholder —
+       up to ~450px off, or under the header, once the card was drawn at its real height. Always drawn there. */
+    .evp-card { content-visibility: visible; }
   }
   @media print { .cm-event { content-visibility: visible; } }
   /* The flyer tile on the right of an event card (events.njk), for EVERY event with a flyer, from 640px (on a
@@ -471,7 +503,7 @@
   }
   .cm-chip-count {
     display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 0.35rem; border-radius: 9999px;
-    font-size: 0.7rem; font-weight: 700; background: var(--c-surface-2); color: var(--c-muted);
+    font-size: 0.75rem; font-weight: 700; background: var(--c-surface-2); color: var(--c-muted);
   }
   /* On the pressed (blue) chip: a solid pill — --c-gv on --c-surface is 6.5:1 light / 7.6:1 dark
      (a see-through white pill with white text was 3.9:1, below WCAG AA). */
@@ -485,7 +517,7 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.2rem; width: fit-content; max-width: 100%;
     margin-top: 0.9rem; padding: 0.55rem 0.7rem; border-radius: 0.9rem;
     background: var(--c-surface); border: 1px dashed color-mix(in srgb, var(--c-gv) 30%, var(--c-line));
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; line-height: 1.35; color: var(--c-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.75rem; line-height: 1.35; color: var(--c-muted);
   }
   .cm-path-seg, .cm-path-file { display: inline-flex; align-items: center; gap: 0.3rem; min-width: 0; padding: 0.15rem 0.35rem; border-radius: 0.45rem; overflow-wrap: anywhere; }
   .cm-path-seg > svg { flex-shrink: 0; color: var(--c-faint); }
@@ -505,7 +537,7 @@
   /* ---------- flyer naming guide (events: "For committee members · Add an event") ---------- */
   .cm-naming { display: grid; overflow: hidden; border-radius: 0.9rem; border: 1px solid var(--c-line); background: var(--c-surface); }
   .cm-naming-head, .cm-naming-row { display: grid; gap: 0.35rem 1rem; padding: 0.65rem 0.9rem; }
-  .cm-naming-head { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); background: var(--c-surface-2); }
+  .cm-naming-head { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); background: var(--c-surface-2); }
   .cm-naming-head > span:last-child { display: none; }
   .cm-naming-row + .cm-naming-row { border-top: 1px solid var(--c-line); }
   .cm-naming-file, .cm-naming-out { display: flex; align-items: flex-start; gap: 0.5rem; min-width: 0; font-size: 0.8rem; line-height: 1.45; }
@@ -573,6 +605,31 @@
   @media (width >= 96rem) { .cm-photo-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   @media (width >= 112.5rem) { .cm-photo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .cm-photo-feature { grid-column: span 2; grid-row: span 2; }
+  /* (round 50, uiux-15) where the album would leave one photo alone on its last row (photos.njk cm-lone-<columns>[-all]),
+     the big photo takes two more cells: three rows tall at 3 columns (the last row is then full), three columns wide
+     from 4 (three photos on the last row). Its picture fills its cells (cropped to them, as every tile is; the photos
+     beside it — there always are some — give the rows their height). At 2 columns the big photo covers whole rows
+     whatever its size: the last photo takes the whole row there, a wide tile (cropped to it). */
+  @media (width < 40rem) {
+    :is(.cm-lone-2, .cm-lone-2-all.is-all, html:not(.cm-js) .cm-lone-2-all) > li:last-child { grid-column: span 2; }
+    :is(.cm-lone-2, .cm-lone-2-all.is-all, html:not(.cm-js) .cm-lone-2-all) > li:last-child > .cm-photo { aspect-ratio: 2; }
+  }
+  @media (40rem <= width < 64rem) {
+    :is(.cm-lone-3, .cm-lone-3-all.is-all, html:not(.cm-js) .cm-lone-3-all) > .cm-photo-feature { grid-row: span 3; }
+    :is(.cm-lone-3, .cm-lone-3-all.is-all, html:not(.cm-js) .cm-lone-3-all) > .cm-photo-feature > .cm-photo { aspect-ratio: auto; height: 100%; }
+  }
+  @media (64rem <= width < 96rem) {
+    :is(.cm-lone-4, .cm-lone-4-all.is-all, html:not(.cm-js) .cm-lone-4-all) > .cm-photo-feature { grid-column: span 3; }
+    :is(.cm-lone-4, .cm-lone-4-all.is-all, html:not(.cm-js) .cm-lone-4-all) > .cm-photo-feature > .cm-photo { aspect-ratio: auto; height: 100%; }
+  }
+  @media (96rem <= width < 112.5rem) {
+    :is(.cm-lone-5, .cm-lone-5-all.is-all, html:not(.cm-js) .cm-lone-5-all) > .cm-photo-feature { grid-column: span 3; }
+    :is(.cm-lone-5, .cm-lone-5-all.is-all, html:not(.cm-js) .cm-lone-5-all) > .cm-photo-feature > .cm-photo { aspect-ratio: auto; height: 100%; }
+  }
+  @media (width >= 112.5rem) {
+    :is(.cm-lone-6, .cm-lone-6-all.is-all, html:not(.cm-js) .cm-lone-6-all) > .cm-photo-feature { grid-column: span 3; }
+    :is(.cm-lone-6, .cm-lone-6-all.is-all, html:not(.cm-js) .cm-lone-6-all) > .cm-photo-feature > .cm-photo { aspect-ratio: auto; height: 100%; }
+  }
   .cm-more { display: none; }
   @media (width < 40rem) {
     .cm-js .cm-photo-grid.has-feature:not(.is-all) > li:nth-child(n + 12) { display: none; }
@@ -783,8 +840,8 @@
      and drop the band, so there the other edges take the background's colour and only the current
      one keeps a visible (Highlight) edge, plus an underline. */
   .cm-ann-toc-h {
-    display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 600; line-height: 1.35;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-muted);
+    display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted);
   }
   .cm-ann-toc-list { display: grid; margin-top: 0.625rem; border-left: 1px solid var(--c-line); }
   .cm-ann-toc-list a {
@@ -985,10 +1042,10 @@
   .cm-gvg.is-today { border-color: color-mix(in srgb, var(--c-gv) 40%, var(--c-line)); }
   .cm-gvg:target, .cm-gvg.is-target { border-color: var(--c-gv); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-gv) 28%, transparent), var(--shadow-card); }
   .cm-gvg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; min-width: 0; }
-  .cm-gvg-where { min-width: 0; padding-top: 0.1rem; font-size: 0.72rem; font-weight: 700; line-height: 1.45; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
+  .cm-gvg-where { min-width: 0; padding-top: 0.1rem; font-size: 0.75rem; font-weight: 700; line-height: 1.45; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
   .cm-gvg-today {
     display: inline-flex; align-items: center; gap: 0.3rem; flex-shrink: 0; padding: 0.15rem 0.55rem; border-radius: 9999px;
-    font-size: 0.7rem; font-weight: 700; line-height: 1.35; white-space: nowrap; background: var(--c-gv); color: #fff;
+    font-size: 0.75rem; font-weight: 700; line-height: 1.35; white-space: nowrap; background: var(--c-gv); color: #fff;
   }
   .cm-gvg-name { margin-top: 0.3rem; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.25; color: var(--c-ink); overflow-wrap: anywhere; }
   .cm-gvg-badges { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.375rem; margin-top: 0.6rem; }
@@ -1007,7 +1064,7 @@
     font-size: 0.85rem; font-weight: 600; line-height: 1.35rem; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--c-gv);
   }
   .cm-gvg.is-nearby .cm-gvg-time { color: var(--c-vine); }
-  .cm-gvg-extra { font-size: 0.72rem; font-weight: 600; color: var(--c-muted); white-space: normal; }
+  .cm-gvg-extra { font-size: 0.75rem; font-weight: 600; color: var(--c-muted); white-space: normal; }
   .cm-gvg-row.is-today .cm-gvg-day { color: var(--c-gv); }
   /* Filtering by day or by in person / online: the rows and times that match */
   .cm-gvg-row.is-match { background: var(--c-gv-soft); box-shadow: inset 3px 0 0 var(--c-gv); }
@@ -1043,7 +1100,7 @@
   .cm-ha-ev-tile .cm-tile-mon { color: var(--ha-muted); }
   .cm-ha-ev-day { font-family: var(--font-display); font-size: 1.625rem; font-weight: 600; line-height: 1.1; white-space: nowrap; }
   .cm-ha-ev-tile.is-range .cm-ha-ev-day { font-size: 1.125rem; letter-spacing: -0.01em; }
-  .cm-ha-ev-wd { margin-top: 0.125rem; font-size: 0.68rem; font-weight: 500; white-space: nowrap; color: var(--ha-muted); }
+  .cm-ha-ev-wd { margin-top: 0.125rem; font-size: 0.6875rem; font-weight: 500; white-space: nowrap; color: var(--ha-muted); }
   .cm-ha-doc { display: grid; place-items: center; color: var(--ha-muted); }
   /* (a flyer cut to a square — "Flyers to share", 2 to 4 of them — shows its top, where its heading is, as the
      list's cards do: .lib-media) */
@@ -1073,7 +1130,7 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 @media (width < 40rem) {
   .cm-covers-filter .cm-covers-chips { gap: 0.375rem; }
   .cm-covers-filter .chip { gap: 0.25rem; padding-inline: 0.5rem; font-size: 0.8125rem; }
-  .cm-covers-filter .chip > .cm-chip-count { min-width: 1.2rem; height: 1.2rem; padding-inline: 0.3rem; font-size: 0.66rem; }
+  .cm-covers-filter .chip > .cm-chip-count { min-width: 1.2rem; height: 1.2rem; padding-inline: 0.3rem; font-size: 0.6875rem; }
 }
 @media (width < 40rem) and (pointer: fine) {
   .cm-covers-filter .chip { min-height: 2.25rem; }
@@ -1159,9 +1216,10 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
        negative margin: nothing moves on the sheet) — so a heading with too little room under it goes to the next
        sheet with its lines; a list item, a picture, a table row, a quotation or a code block is never cut; a
        paragraph leaves at least 3 lines on each side of a break (orphans / widows: Chrome, Edge, Safari).
-   The whole page (Ctrl+P, or the browser's menu): the site header and the page's title as every page prints them, then
-   every post one after the other, each with its own address, a line between them; then the Area's e-mails as round 46
-   set them ("the Area's e-mails" above); the committee members' help only when it was opened; the footer's notice.
+   The whole page (Ctrl+P, or the browser's menu): the site header, the footer's notice (under it since round 50:
+   main.css) and the page's title as every page prints them, then every post one after the other, each with its own
+   address, a line between them; then the Area's e-mails as round 46 set them ("the Area's e-mails" above); the
+   committee members' help only when it was opened.
    One post alone ("Print / save" — committee.js annPrint: html[data-print="ann"] and that post's list item
    .cm-ann-printing while the print window is open, the page as it was after it): only that post, and in its head the
    committee's logo and name, the site's address and the post's QR code (.cm-ann-brand: the logo an <img> — a
@@ -1312,7 +1370,7 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 .ev-dot { display: inline-block; flex-shrink: 0; width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: var(--ev, var(--c-faint)); box-shadow: 0 0 0 2px var(--ev-soft, transparent); }
 /* the colour key under the /events/ filters: one wrapping line of small swatches + labels */
 .ev-legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.9rem; font-size: 0.8rem; line-height: 1.4; color: var(--c-muted); }
-.ev-legend-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.ev-legend-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 .ev-legend-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; min-width: 0; }
 .ev-legend-list > li { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
 
@@ -1345,7 +1403,7 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 .cm-cal td { padding: 0; text-align: center; vertical-align: top; }
 .cm-cal-link, .cm-cal-day {
   position: relative; display: flex; flex-direction: column; align-items: center; min-height: 2.25rem;
-  padding: 0.7rem 0 0.2rem; border-radius: 0.5rem; line-height: 1.1; text-decoration: none;
+  padding: 0.85rem 0 0.2rem; border-radius: 0.5rem; line-height: 1.1; text-decoration: none;
 }
 .cm-cal-link { background: var(--c-surface-2); color: var(--c-ink); }
 .cm-cal-link[href]:hover { background: var(--c-gv-soft); color: var(--c-gv-strong); }
@@ -1353,7 +1411,8 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 .cm-cal-link:focus-visible { outline-offset: 0; }
 .cm-cal-day { font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--c-muted); }
 .cm-cal-n { font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.cm-cal-mon { position: absolute; top: 0.15rem; inset-inline: 0; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1; text-transform: uppercase; color: var(--c-muted); }
+/* (round 50) the month over a day's number at 11px (it was 8.8px): its cell's top padding makes room for it */
+.cm-cal-mon { position: absolute; top: 0.15rem; inset-inline: 0; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1; text-transform: uppercase; color: var(--c-muted); }
 .cm-cal-dots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; min-height: 0.45rem; margin-top: 0.15rem; }
 .cm-cal-dot { display: inline-block; flex-shrink: 0; width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: var(--ev, var(--c-faint)); }
 .cm-cal-dot.is-weekly { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ev, var(--c-muted)); }
@@ -1369,7 +1428,7 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 /* the day's list */
 .cm-cal-panels { margin-top: 0.625rem; padding-top: 0.625rem; border-top: 1px solid var(--c-line); }
 .cm-cal-ph { font-size: 0.875rem; font-weight: 600; line-height: 1.35; color: var(--c-ink); }
-.cm-cal-tag { margin-right: 0.375rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-gv); }
+.cm-cal-tag { margin-right: 0.375rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-gv); }
 .cm-cal-tag:empty { display: none; }
 .cm-cal-list { display: grid; gap: 0.25rem; margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.35; }
 .cm-cal-list > li { display: flex; align-items: baseline; gap: 0.5rem; }
@@ -1384,9 +1443,9 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 .cm-cal-ev:not([href]) { text-decoration: none; }
 .cm-cal-wk { white-space: nowrap; color: var(--c-muted); }
 /* the colour key and the help line */
-.cm-cal-key { display: flex; flex-wrap: wrap; gap: 0.125rem 0.625rem; margin-top: 0.625rem; font-size: 0.72rem; line-height: 1.4; color: var(--c-muted); }
+.cm-cal-key { display: flex; flex-wrap: wrap; gap: 0.125rem 0.625rem; margin-top: 0.625rem; font-size: 0.75rem; line-height: 1.4; color: var(--c-muted); }
 .cm-cal-key > li { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
-.cm-cal-help { margin-top: 0.25rem; font-size: 0.72rem; line-height: 1.45; color: var(--c-muted); text-wrap: balance; }
+.cm-cal-help { margin-top: 0.25rem; font-size: 0.75rem; line-height: 1.45; color: var(--c-muted); text-wrap: balance; }
 @media (forced-colors: active) {
   .cm-cal-dot { forced-color-adjust: none; }
   .cm-cal-d.is-selected > .cm-cal-link { outline: 2px dashed LinkText; outline-offset: -2px; }
@@ -1489,7 +1548,10 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
   .evp-res-h { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; line-height: 1.3; color: var(--c-ink); }
   .evp-res-link { display: inline-block; padding-block: 0.7rem; margin-block: -0.7rem; text-decoration: none; }
   .evp-res-link:hover { color: var(--c-gv); text-decoration: underline; text-underline-offset: 2px; }
-  .evp-res-links { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.25rem; font-size: 0.875rem; }
+  /* (round 50, a11y-6) each link at least 24px tall with a mouse too (WCAG 2.5.8): 17px on a 21px pitch before — a
+     phone and a touch screen give it 44px (tap-link) */
+  .evp-res-links { display: flex; flex-wrap: wrap; gap: 0.125rem 1rem; margin-top: 0.25rem; font-size: 0.875rem; }
+  .evp-res-links > li > a { display: inline-flex; align-items: center; min-height: 1.5rem; }
   .evp-flyers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
   @media (width >= 40rem) { .evp-flyers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .evp-flyer { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--c-ink); }
@@ -1567,17 +1629,21 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 .ev-nextup-item:hover { border-color: var(--ev, var(--c-gv)); }
 .ev-nextup-day { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; width: 2.9rem;
   padding: 0.3rem 0; border-radius: 0.6rem; background: var(--ev-soft, var(--c-surface-2)); color: var(--ev-ink, var(--c-muted));
-  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase; }
+  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.2; text-transform: uppercase; }
 .ev-nextup-n { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; letter-spacing: 0; line-height: 1.1; color: var(--c-ink); }
 .ev-nextup-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.92rem;
   font-weight: 600; line-height: 1.3; }
+/* (round 50, screens-6) three to a row from 640px leaves each title ~150px: two lines cut "…Committee Meeting", "…— Fort
+   Worth", "…(in Spanish)" — the kind of event lost; up to three lines there, until the strip goes (64rem: the sidebar's
+   calendar takes over) */
+@media (width >= 40rem) and (width < 64rem) { .ev-nextup-t { -webkit-line-clamp: 3; line-clamp: 3; } }
 .ev-nextup-when { display: block; margin-top: 0.1rem; font-size: 0.78rem; line-height: 1.35; color: var(--c-muted); }
 .ev-filters { display: grid; gap: 0.75rem; }
 /* on paper the months' jump chips (#month-… links) go nowhere: left out, like the "On this page" chips (main.css) */
 @media print { .ev-months { display: none !important; } }
 .ev-filter-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.6rem 0.75rem; }
 .ev-select { display: grid; gap: 0.25rem; flex: 1 1 9.5rem; min-width: 0; max-width: 16rem; }
-.ev-select-l { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
+.ev-select-l { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-muted); }
 .ev-select > select { width: 100%; min-height: 2.75rem; }
 .ev-series-sec { margin-top: 2.75rem; }
 .ev-series-next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: 0.8rem; font-size: 0.875rem; }
@@ -1597,7 +1663,7 @@ html:not(.cm-js) [data-cm-js] { display: none !important; }
 .evp-past-dates .ev-series-date { white-space: normal; text-align: center; }
 a.ev-series-date:hover { border-color: var(--ev, var(--c-gv)); color: var(--c-gv); }
 .ev-series-dates > .is-next > .ev-series-date { border-color: transparent; background: var(--ev-soft, var(--c-surface-2)); color: var(--ev-ink, var(--c-ink)); font-weight: 700; }
-.ev-series-moved { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.ev-series-moved { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .ev-series-notes { display: grid; gap: 0.3rem; margin-top: 0.7rem; font-size: 0.85rem; line-height: 1.45; color: var(--c-ink); }
 .ev-series-notes > li { display: flex; align-items: flex-start; gap: 0.4rem; }
 .ev-series-notes > li > svg { color: var(--c-danger); }
@@ -1614,6 +1680,10 @@ a.ev-series-date:hover { border-color: var(--ev, var(--c-gv)); color: var(--c-gv
    below, above what follows it */
 .gv-hero:has(.evp-hero-actions .cm-menu[open]) { overflow: visible; z-index: 30; }
 .evp-hero-actions .cm-menu-panel { z-index: 45; }
+/* (round 50) on a phone the hero's actions grow to fill their row (main.css hero-actions) — the "Add to calendar" menu
+   too, but its button stayed its own width inside it: "Agregar al calendario" sat alone at 211 of 358px, a ragged
+   stack. The button fills its menu, as on the cards (.cm-ev-btns). */
+@media (width < 40rem) { .evp-hero-actions > .cm-menu > summary { width: 100%; } }
 /* /events/' filter menus on a phone: folded behind "More filters" (cmEvents moreOpen → .is-open); from 640px always
    shown, the button gone. (The filters need JavaScript: without it the whole bar is hidden, every card shows.) */
 .ev-more-filters { justify-self: start; }

@@ -48,6 +48,13 @@
    minmax(0, 1fr) — an implicit "auto" column grows to its widest child (a select sized by its longest
    option, a long word at 150 % text) and that would be cut off at the card's edge, controls included. */
 .xp-app { position: relative; overflow: clip; }
+/* (since round 50) while the app starts (tracker.njk .is-wait, taken off once it is ready or can't start): about the
+   height of the app on a first visit — its tabs and empty list, measured on /tracker/ and /es/tracker/: 634–759px
+   below 640px, 550–573px to 1023px, 481–489px from 1024px — a little less, so the card never shrinks once drawn. Only
+   with JavaScript: without it the card holds its own words. */
+:root.js .xp-app.is-wait { min-height: 39rem; }
+@media (width >= 40rem) { :root.js .xp-app.is-wait { min-height: 34rem; } }
+@media (width >= 64rem) { :root.js .xp-app.is-wait { min-height: 30rem; } }
 .xp-pad { padding: 1.25rem 1rem; }
 @media (width >= 40rem) { .xp-pad { padding: 1.5rem; } }
 @media (width >= 80rem) { .xp-pad { padding: 1.75rem 2rem; } }
@@ -73,7 +80,7 @@
 /* a tablet (768–1023px): the five tabs fit on one line without their icons (their words stay) */
 @media (48rem <= width < 64rem) { .xp-tab { padding-inline: 0.75rem; } .xp-tab > svg { display: none; } }
 .xp-tab-n { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; padding: 0 0.3rem; border-radius: 9999px;
-  font-size: 0.72rem; font-variant-numeric: tabular-nums; background: var(--c-lv-soft); color: var(--c-lv-strong); }
+  font-size: 0.75rem; font-variant-numeric: tabular-nums; background: var(--c-lv-soft); color: var(--c-lv-strong); }
 .xp-bar-add { flex-shrink: 0; }
 /* below 1024px the Add button is its icon (its words stay for screen readers), so the five tabs fit */
 @media (width < 64rem) { .xp-bar-add > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .xp-bar-add { padding-inline: 0.75rem; } }
@@ -281,7 +288,7 @@
 .xp-part:focus-visible { outline: 3px solid var(--c-gv); outline-offset: 4px; border-radius: 0.25rem; }
 .xp-h5 { font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 700; line-height: 1.35; color: var(--c-ink); }
 /* a count in a chip ("Ending soon 2"): the chip's own colour when it is pressed */
-.xp-chip-n { margin-left: 0.15rem; font-size: 0.72rem; font-weight: 700; color: var(--c-faint); font-variant-numeric: tabular-nums; }
+.xp-chip-n { margin-left: 0.15rem; font-size: 0.75rem; font-weight: 700; color: var(--c-faint); font-variant-numeric: tabular-nums; }
 [aria-pressed="true"] > .xp-chip-n { color: inherit; }
 /* a button that reads as a link, as tall as a finger on a phone */
 .xp-link-btn { display: inline-flex; align-items: center; min-height: 2.75rem; text-align: left; }
@@ -297,7 +304,7 @@
 /* the table is only used where it has the room (expenses.js subsWide): "Record the renewal" on one line */
 .xp-subs-table .xp-acts > .btn-ghost { white-space: nowrap; }
 .xp-head + .xp-actions { margin-top: -0.25rem; }
-.xp-fmt { display: inline-flex; padding: 0 0.5rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 600; line-height: 1.25rem; background: var(--c-surface-2); color: var(--c-muted); vertical-align: 0.1em; }
+.xp-fmt { display: inline-flex; padding: 0 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; background: var(--c-surface-2); color: var(--c-muted); vertical-align: 0.1em; }
 .xp-fmt.is-gv { background: var(--c-gv-soft); color: var(--c-gv-strong); }
 .xp-fmt.is-lv { background: var(--c-lv-soft); color: var(--c-lv-strong); }
 .xp-neg { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 700; color: var(--c-danger); }
@@ -329,10 +336,10 @@
 .xp-doc { margin-top: 1.25rem; padding: 1.25rem 1rem; border: 1px solid var(--c-line); border-radius: 0.5rem; background: var(--c-surface); color: var(--c-ink); }
 @media (width >= 40rem) { .xp-doc { padding: 1.75rem 2rem; } }
 .xp-doc-head { padding-bottom: 0.875rem; margin-bottom: 1rem; border-bottom: 2px solid var(--c-ink); }
-.xp-doc-site { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
+.xp-doc-site { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-muted); }
 .xp-doc-title { margin-top: 0.25rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.2; color: var(--c-ink); }
 .xp-doc-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.625rem 1.5rem; margin: 0.875rem 0 0; }
-.xp-doc-meta dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+.xp-doc-meta dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
 .xp-doc-meta dd { margin: 0.125rem 0 0; font-weight: 600; color: var(--c-ink); overflow-wrap: anywhere; }
 .xp-doc-sec { margin-top: 1.25rem; }
 .xp-doc-h { margin-bottom: 0.5rem; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink); }

@@ -164,9 +164,11 @@ class Markup(unittest.TestCase):
         self.assertTrue(fig.rstrip().endswith("</figcaption>"))
 
     def test_the_footer_logo_never_shrinks(self):
-        # since round 37 the grape app icon (the NETA 65 wordmark is the header's only)
+        # since round 37 the grape app icon (the NETA 65 wordmark is the header's only); since round 50 from the 96 px file
+        # (9.6 KB — the 192 px one, 23 KB, was shown at 44px on every page)
         foot = read("src", "_includes", "partials", "footer.njk")
-        tile = re.search(r'<img src="/assets/img/app-icon-192.png" alt="" width="192" height="192" class="([^"]*)"', foot)
+        self.assertNotIn("app-icon-192", re.sub(r"\{#.*?#\}", "", foot, flags=re.S))
+        tile = re.search(r'<img src="/assets/img/favicon-96.png" alt="" width="96" height="96" class="([^"]*)"', foot)
         self.assertIsNotNone(tile)
         self.assertIn("shrink-0", tile.group(1).split())
         self.assertIn("size-11", tile.group(1).split())

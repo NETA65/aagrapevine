@@ -12,11 +12,38 @@
 #  June 1947; the full stop after the closing quote in 1949; "y para quienes"
 #  in 2001 Audio Grapevine).
 #
-#  For the chair to check against the official histories (kept as copied):
-#  December 1950 names Dr. Bob, who died in November 1950; 1961 calls
-#  "AA Today" the 25th-anniversary book (A.A.'s 25th anniversary was 1960);
-#  the 1962 GVR Advisory Action wording; the 1958 date of Victor E.; the 2020
-#  date of the Carry the Message Project; "spiritual streaks" in September 2023.
+#  Corrected in round 50 (2026-12-14), from the committee's checked history
+#  deck (config/presentations/history-grapevine-la-vina.yml and its Spanish
+#  twin: the facts of AA Grapevine's, La Viña's and AA's own sources, each
+#  with its source on the slide) — so /about/ says what the deck and the
+#  booth's quiz say:
+#  - December 1950: "Your Third Legacy" is no longer "Bill W. and Dr. Bob use
+#    the Grapevine": Dr. Bob died on November 16, 1950, before that issue came
+#    out (he had signed the article with Bill W.) — aagrapevine.org/magazine/
+#    1950/dec/your-third-legacy, aagrapevine.org/magazine/1951/jan/dr-bob;
+#  - "AA Today", the first Grapevine book: 1960 (not 1961), unveiled at the
+#    1960 International Convention in Long Beach for A.A.'s 25th anniversary
+#    (Grapevine, June 1964, p. 3; M-39, p. 52);
+#  - 1962: the Advisory Action asks RETIRING delegates to become Grapevine
+#    representatives, toward a GVR in every group (M-39, p. 52) — the GVR
+#    itself began with the 1955 action;
+#  - Victor E.: July 1962 (not 1958) — aagrapevine.org/magazine/1995/jul/
+#    victor-e ("for thirty-three years"), as the booth's quiz says; the row
+#    moved after the 1962 action, to stay oldest first;
+#  - 2001: La Viña "continues" (the Advisory Action's word), not "permanent"
+#    (M-39, p. 56);
+#  - September 2023: the apps' features as P-52 (2026) gives them, without
+#    the "spiritual streaks" no source names.
+#
+#  Still for the chair to check against the official histories (kept as
+#  copied — the checked deck does not state them, or says otherwise):
+#  the 2020 date of the Carry the Message Project (no source gives its first
+#  year); 1948 for the incorporation (the deck says 1946: Box 4-5-9,
+#  Aug.–Sept. 2004, p. 2) and the September 1948 month of the pocket size
+#  (one source only); 1971's "stock corporation"; 2001 "Audio Grapevine"
+#  (the deck: cassettes from 1983, members' recorded stories since 2012);
+#  2008 for La Viña's online archive (the deck: aalavina.org's own story
+#  archive came with its 2020 redesign).
 #
 #  Format
 #  - milestones: oldest first (the page groups them by decade). Each one:
@@ -113,8 +140,8 @@ milestones:
       en: "“Your Third Legacy” proposal"
       es: "Propuesta «Su Tercer Legado»"
     desc:
-      en: "Bill W. and Dr. Bob use the Grapevine to introduce the proposal for a General Service Conference."
-      es: "Bill W. y el Dr. Bob usan el Grapevine para presentar la propuesta de una Conferencia de Servicios Generales."
+      en: "The December issue carries “Your Third Legacy,” the proposal that the groups form a General Service Conference. Dr. Bob, who had signed it with Bill W., died in November 1950, before the issue came out."
+      es: "El número de diciembre publica «Su Tercer Legado», la propuesta de que los grupos formen una Conferencia de Servicios Generales. El Dr. Bob, que la había firmado con Bill W., murió en noviembre de 1950, antes de que saliera ese número."
 
   - year: "December 1955"
     type: grapevine
@@ -134,32 +161,32 @@ milestones:
       en: "Bill W. publishes “The Next Frontier: Emotional Sobriety” — a landmark article about depression and growth."
       es: "Bill W. publica «La Próxima Frontera: Sobriedad Emocional» — un artículo histórico sobre la depresión y el crecimiento."
 
-  - year: "1958"
-    type: grapevine
-    title:
-      en: "Victor E. cartoon debuts"
-      es: "Debuta la caricatura de Victor E."
-    desc:
-      en: "The beloved, wordless comic strip character “Victor E.” first appears, bringing lighthearted humor to the daily struggles and triumphs of recovery."
-      es: "El querido personaje de tira cómica sin palabras «Victor E.» aparece por primera vez, trayendo humor ligero a las luchas diarias y triunfos de la recuperación."
-
-  - year: "1961"
+  - year: "1960"
     type: grapevine
     title:
       en: "First Grapevine book published"
       es: "Se publica el primer libro del Grapevine"
     desc:
-      en: "“AA Today” is published to commemorate A.A.’s 25th anniversary, beginning Grapevine’s broader publishing efforts."
-      es: "«AA Hoy» se publica para conmemorar el 25 aniversario de A.A., iniciando los esfuerzos editoriales más amplios del Grapevine."
+      en: "“AA Today” is unveiled at the 1960 International Convention in Long Beach, for A.A.’s 25th anniversary, beginning Grapevine’s broader publishing efforts."
+      es: "«AA Today» se presenta en la Convención Internacional de 1960 en Long Beach, por los 25 años de A.A., e inicia los esfuerzos editoriales más amplios del Grapevine."
 
   - year: "1962"
     type: grapevine
     title:
-      en: "GVR program formalized"
-      es: "Se formaliza el programa de GVR"
+      en: "Toward a GVR in every group"
+      es: "Hacia un GVR en cada grupo"
     desc:
-      en: "A Conference Advisory Action recommends rotating delegates become Grapevine representatives, formalizing the GVR program."
-      es: "Una Acción Consultiva de la Conferencia recomienda que los delegados rotativos se conviertan en representantes de Grapevine, formalizando el programa de GVR."
+      en: "A Conference Advisory Action asks retiring delegates to become Grapevine representatives, toward a GVR in every group."
+      es: "Una Acción Consultiva de la Conferencia pide que los delegados salientes se vuelvan representantes de Grapevine, hacia un GVR en cada grupo."
+
+  - year: "July 1962"
+    type: grapevine
+    title:
+      en: "Victor E. cartoon debuts"
+      es: "Debuta la caricatura de Victor E."
+    desc:
+      en: "The beloved cartoon character “Victor E.”, who comes close to a drink and always walks away, first appears, bringing lighthearted humor to the daily struggles and triumphs of recovery."
+      es: "El querido personaje de caricatura «Victor E.», que llega cerca de un trago y siempre se aleja, aparece por primera vez, trayendo humor ligero a las luchas diarias y triunfos de la recuperación."
 
   - year: "December 1970"
     type: grapevine
@@ -254,11 +281,11 @@ milestones:
   - year: "2001"
     type: lavina
     title:
-      en: "La Viña recognized as permanent"
-      es: "La Viña reconocida como permanente"
+      en: "La Viña continues"
+      es: "La Viña sigue"
     desc:
-      en: "The General Service Conference officially recognizes La Viña as an essential, permanent service to the Spanish-speaking fellowship worldwide."
-      es: "La Conferencia de Servicios Generales reconoce oficialmente a La Viña como un servicio esencial y permanente para la comunidad hispanohablante en todo el mundo."
+      en: "After its five-year trial, the General Service Conference recommends that La Viña continue to be published by AA Grapevine and supported by the General Service Board, as a service to the Fellowship."
+      es: "Tras sus cinco años de prueba, la Conferencia de Servicios Generales recomienda que AA Grapevine siga publicando La Viña, con el apoyo de la Junta de Servicios Generales, como un servicio a la Comunidad."
 
   - year: "2001"
     type: grapevine
@@ -365,8 +392,8 @@ milestones:
       en: "Official mobile apps launch"
       es: "Lanzamiento de apps móviles oficiales"
     desc:
-      en: "Grapevine and La Viña apps launch on iOS and Android — read, listen, track sobriety, and build spiritual streaks."
-      es: "Las apps de Grapevine y La Viña se lanzan en iOS y Android — lee, escucha, registra la sobriedad y construye rachas espirituales."
+      en: "Grapevine and La Viña apps launch on iOS and Android — read or listen to every issue, search the archives, and get the Daily Quote."
+      es: "Las apps de Grapevine y La Viña se lanzan en iOS y Android — lee o escucha cada número, busca en los archivos y recibe la Cita Diaria."
 
   - year: "June 2024"
     type: grapevine

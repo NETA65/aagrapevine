@@ -489,7 +489,10 @@ class BuiltPages(unittest.TestCase):
                 self.assertEqual([(h, s) for h, s, _ in banners],
                                  [(LINKS["gv_store"], "https://lh3.googleusercontent.com/d/GVbanner1=w1200"),
                                   (LINKS["lv_store"], "https://lh3.googleusercontent.com/d/LVbanner1=w1200")][::1 if lang == "en" else -1])
-                self.assertEqual(len(re.findall(r'width="1920" height="770" loading="lazy"', sec)), 2)
+                # (round 50, perf-2) the first banner is the Shop's largest picture in a phone's first screen (its LCP):
+                # it loads at once and first; the other one stays lazy
+                self.assertEqual(len(re.findall(r'width="1920" height="770" loading="eager" fetchpriority="high"', sec)), 1)
+                self.assertEqual(len(re.findall(r'width="1920" height="770" loading="lazy"', sec)), 1)
                 words = text(sec)
                 if lang == "en":
                     self.assertIn("Free shipping at the Grapevine and La Viña stores November 1 – December 31, 2026", words)
@@ -538,7 +541,10 @@ class BuiltPages(unittest.TestCase):
         p = self.pages(self)["after"]
         for url in ("/shop/", "/es/shop/"):
             self.assertNotIn('id="offers"', p[url], url)
-            self.assertNotIn("shop-offer", p[url], url)
+            # (round 50) the store offers' own classes (shop-offers, shop-offer, shop-offer-art), not the Book of the
+            # Month's data-shop-offer attribute: a month whose stores run a BOTM offer past the store offer (December
+            # 2026's, to January 14 / February 14) has those cards on the page after the store offer is over
+            self.assertNotIn('class="shop-offer', p[url], url)
         self.assertNotIn("#offers", p["/monthly/2027-01/"])
 
 

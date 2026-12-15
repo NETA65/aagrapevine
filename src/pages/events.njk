@@ -83,8 +83,13 @@ calendarFeed: "/events.ics"
     title's link, which goes to the event's own page here (since the list's redesign; it said "Event details").
     .ev-org-btn: on a phone at larger text or relaxed spacing its icon steps aside and the ↗ may go under the word
     (areas/access.css, round 38b) -#}
+{#- (round 50) a magazine's listing written up by hand (content/events `type: calendar`: the XLII Reunión) has its own
+    organizer, named on its card — its outside page is the magazine's calendar, so the button says so ("La Viña
+    calendar ↗"), never "Organizer's page" (partials/event-page.njk does the same) -#}
 {% macro organizerButton(ev, cls="btn-secondary btn-sm") %}
-<a class="{{ cls }} ev-org-btn" href="{{ ev.link }}" target="_blank" rel="noopener">{% icon "external-link", "size-4" %} <span class="sm:hidden" aria-hidden="true">{{ "evlist.organizer_short" | t(lang) }}</span><span class="max-sm:sr-only">{{ "evlist.organizer" | t(lang) }}</span> <span aria-hidden="true">↗</span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+{%- set calPage = ev.item and ev.item.category == "manual" and (ev.category == "lv-calendar" or ev.category == "gv-calendar") %}
+{%- set calWord = (("committee.events.badge_lv" if ev.category == "lv-calendar" else "committee.events.badge_gv") | t(lang)) if calPage else "" %}
+<a class="{{ cls }} ev-org-btn" href="{{ ev.link }}" target="_blank" rel="noopener">{% icon "external-link", "size-4" %} {% if calWord %}<span>{{ calWord }}</span>{% else %}<span class="sm:hidden" aria-hidden="true">{{ "evlist.organizer_short" | t(lang) }}</span><span class="max-sm:sr-only">{{ "evlist.organizer" | t(lang) }}</span>{% endif %} <span aria-hidden="true">↗</span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
 {% endmacro %}
 
 {#- The anchors of a series' dates that its card does not list (the committee meeting's and the Grapevine Meeting's
@@ -421,6 +426,9 @@ calendarFeed: "/events.ics"
       {#- Share: the event's own page, /events/<anchor>/ (eleventy/event-pages.js eventPagePlan — src/pages/
           event-share-leaf.njk), whose link preview shows its title, day and flyer (the card's title links to it below) -#}
       {%- set shareUrl = ("/events/" + ev.anchor + "/") | lurl(lang) | siteUrl(site) %}
+      {#- (round 50, a11y-14) each Share button named by its event and its day: four "Grapevine Area Chairs Service
+          Meeting" cards (four dates) and 18 bare "Share" buttons said nothing in a screen reader's list of buttons -#}
+      {%- set shareName = ev.title + ", " + (ev.rangeLabel if ev.multiDay else ev.dateLabel) %}
       {#- data-group: who it is from (committee · neta · calendar); evFacets: its filters (see the filter bar above).
           x-ignore: Alpine never walks into a card. A card holds NO Alpine directive (x-…, @…, :…) — its x-show is on
           the <li> — and must not: one put inside would silently do nothing (tests/test_r33_committee.py checks the
@@ -439,7 +447,7 @@ calendarFeed: "/events.ics"
           <div class="min-w-0 flex-1">
             <div class="mb-2.5 flex items-center justify-between gap-3 sm:hidden">
               <p class="cm-date-strip" aria-hidden="true">{% icon "calendar", "size-3.5" %}<span>{{ ev.tile.wd }} · {{ ev.tile.mon }} {{ ev.tile.day }}</span></p>
-              <button type="button" class="btn-ghost -my-1 -mr-2 size-11 shrink-0 p-0" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}" aria-label="{{ 'common.share' | t(lang) }}: {{ ev.title }}">{% icon "share-2", "size-4" %}</button>
+              <button type="button" class="btn-ghost -my-1 -mr-2 size-11 shrink-0 p-0" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}" aria-label="{{ 'common.share' | t(lang) }}: {{ shareName }}">{% icon "share-2", "size-4" %}</button>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               {{ evm.kindBadge(ev, kind) }}
@@ -471,16 +479,18 @@ calendarFeed: "/events.ics"
               {#- the meeting ID or code to type into the meeting app — inline-block: with larger text the number moves to
                   the next line in one piece; data-nosnippet: never quoted by search engines -#}
               {% if ev.meetingId %}<li class="inline-flex items-center gap-1.5">{% icon "hash", "size-4 text-faint" %} <span>{{ ev.meetingIdKey | t(lang) }} <span class="inline-block whitespace-nowrap font-mono font-medium text-ink" translate="no" data-nosnippet>{{ ev.meetingId }}</span></span></li>{% endif %}
-              {% if ev.contact %}<li class="inline-flex min-w-0 items-center gap-1.5">{% icon "mail", "size-4 shrink-0 text-faint" %} <a class="link tap-link min-w-0 break-words" href="mailto:{{ ev.contact }}" translate="no"><span class="sr-only">{{ "committee.events.contact" | t(lang) }}: </span>{{ ev.contact | replace("@", "@<wbr>") | safe }}</a></li>{% endif %}
+              {% if ev.contact %}<li class="inline-flex min-w-0 items-center gap-1.5">{% icon "mail", "size-4 shrink-0 text-faint" %} <a class="link tap-link min-h-6 min-w-0 py-0.5 break-words" href="mailto:{{ ev.contact }}" translate="no"><span class="sr-only">{{ "committee.events.contact" | t(lang) }}: </span>{{ ev.contact | replace("@", "@<wbr>") | safe }}</a></li>{% endif %}
               {#- a content/events file's `district:` -#}
               {% if ev.facets.district %}<li class="inline-flex items-center gap-1.5">{% icon "map", "size-4 text-faint" %} {{ "evlist.district" | t(lang, { n: ev.facets.district }) }}</li>{% endif %}
             </ul>
             {%- set foreign = not ev.ownWords and ev.item.lang and ev.item.lang != lang and ev.item.lang != "und" and not (ev.item | machineFor(lang)) -%}
             {#- the summary, three lines of it (its whole description is on its own page): a meeting ID, Meet code,
                 passcode or meeting address in it is never quoted by search engines (cmNoSnippet), and never cut in
-                two — a sentence giving one that does not fit whole is left out (cmCardExcerpt) -#}
+                two — a sentence giving one that does not fit whole is left out (cmCardExcerpt). (round 50) At most
+                96ch a line: on a wide screen a card's lines ran 130–190 characters (hard to read and to find the next
+                line); 96ch still holds its 280 characters in its three lines -#}
             {% if ev.summary %}
-            <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | cmCardExcerpt(280) | escape | cmNoSnippet | cmGlueTimes | safe }}</p>
+            <p class="mt-2.5 line-clamp-3 max-w-[96ch] text-sm leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | cmCardExcerpt(280) | escape | cmNoSnippet | cmGlueTimes | safe }}</p>
             {% endif %}
             {% if ev.item | machineFor(lang) %}<p class="mt-1.5">{{ ui.autoNote(ev.item, lang) }}</p>{% endif %}
             {#- phones: a two-column grid of equal buttons (an odd last one spans both); from 640px one row, with Share
@@ -502,7 +512,7 @@ calendarFeed: "/events.ics"
               {{ ui.flyerButton(ev.flyer, ev.title, lang) }}
               {% if ev.link and ev.linkExternal and (not ev.flyer or (ownPage and ev.link != ev.flyer.view)) %}{{ organizerButton(ev) }}{% endif %}
               </div>
-              <button type="button" class="btn-ghost btn-sm max-xl:px-2.5 max-sm:hidden" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}">{% icon "share-2", "size-4" %}<span class="max-xl:sr-only">{{ "common.share" | t(lang) }}</span></button>
+              <button type="button" class="btn-ghost btn-sm max-xl:px-2.5 max-sm:hidden" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}">{% icon "share-2", "size-4" %}<span class="max-xl:sr-only">{{ "common.share" | t(lang) }}</span><span class="sr-only">: {{ shareName }}</span></button>
             </div>
           </div>
           {#- The flyer on the side (from 640px; on a phone the "View flyer" button above is the way to it) -#}
@@ -596,8 +606,8 @@ calendarFeed: "/events.ics"
         <details class="cm-menu">
           <summary class="btn-on-dark btn-sm">{% icon "calendar-plus", "size-4" %} {{ "common.add_to_calendar" | t(lang) }}</summary>
           <div class="cm-menu-panel cm-menu-right">
-            <a :href="gcal" href="{{ next.gcalBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar</a>
-            <a :href="outlook" href="{{ next.outlookBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com</a>
+            <a :href="gcal" href="{{ next.gcalBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+            <a :href="outlook" href="{{ next.outlookBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
             <button type="button" @click="downloadIcs()" data-cm-js>{% icon "download", "size-4" %} {{ "committee.cal.ics_file" | t(lang) }}</button>
             <p class="cm-menu-note" data-cm-js>{{ "committee.cal.reminder_timed" | t(lang) }}</p>
           </div>
@@ -659,20 +669,23 @@ calendarFeed: "/events.ics"
         </span>
       </p>
       {{ seriesNotes(s) }}
-      <div class="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2 sm:flex sm:flex-wrap">
+      {#- (round 50's acceptance) on a phone the row holds two buttons (9.5rem each, under 29.5rem): with All dates there
+          are three of them, so Details — the third — takes the whole row, as a lone last button does on the other cards
+          (committee.css .cm-ev-btns), never half of it beside nothing -#}
+      <div class="@container mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2 sm:flex sm:flex-wrap">
         {% if gm.join.url %}<a class="btn-primary btn-sm col-span-full" href="{{ gm.join.url }}" target="_blank" rel="noopener" :class="phase !== 'upcoming' && 'cm-join-live'">{% icon "video", "size-4" %} <span x-text="joinText">{{ gmJoin }}</span><span class="sr-only"> — {{ gm.title }} ({{ "common.external" | t(lang) }})</span></a>{% endif %}
         {% if s.href %}<a class="btn-secondary btn-sm" href="{{ s.href }}#evp-all-dates">{% icon "calendar-range", "size-4" %} <span class="sm:hidden" aria-hidden="true">{{ "evpage.sec.all_dates" | t(lang) }}</span><span class="max-sm:sr-only">{{ "evlist.series_all" | t(lang) }}</span><span class="sr-only"> — {{ gm.title }}</span></a>{% endif %}
         {#- (the brief links in the page, Alpine's full ones once it runs: as the committee meeting's card above) -#}
         <details class="cm-menu">
           <summary class="btn-secondary btn-sm w-full sm:w-auto">{% icon "calendar-plus", "size-4" %} <span class="sm:hidden" aria-hidden="true">{{ "committee.events.cal_short" | t(lang) }}</span><span class="max-sm:sr-only">{{ "common.add_to_calendar" | t(lang) }}</span> {% icon "chevron-down", "size-4 opacity-70" %}</summary>
           <div class="cm-menu-panel max-sm:right-0 max-sm:left-auto">
-            <a :href="gcal" href="{{ gm.next.gcalBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar</a>
-            <a :href="outlook" href="{{ gm.next.outlookBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com</a>
+            <a :href="gcal" href="{{ gm.next.gcalBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+            <a :href="outlook" href="{{ gm.next.outlookBrief }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
             <button type="button" @click="downloadIcs()" data-cm-js>{% icon "download", "size-4" %} {{ "committee.cal.ics_file" | t(lang) }}</button>
             <p class="cm-menu-note" data-cm-js>{{ "committee.cal.reminder_timed" | t(lang) }}</p>
           </div>
         </details>
-        <a class="btn-secondary btn-sm" href="{{ '/meetings/#grapevine-meeting' | lurl(lang) }}">{% icon "info", "size-4" %} <span class="sm:hidden" aria-hidden="true">{{ "committee.events.details_short" | t(lang) }}</span><span class="max-sm:sr-only">{{ "committee.events.meeting_details" | t(lang) }}</span><span class="sr-only"> — {{ gm.title }}</span></a>
+        <a class="btn-secondary btn-sm{{ ' @max-[29.5rem]:col-span-full' if s.href }}" href="{{ '/meetings/#grapevine-meeting' | lurl(lang) }}">{% icon "info", "size-4" %} <span class="sm:hidden" aria-hidden="true">{{ "committee.events.details_short" | t(lang) }}</span><span class="max-sm:sr-only">{{ "committee.events.meeting_details" | t(lang) }}</span><span class="sr-only"> — {{ gm.title }}</span></a>
         {{ ui.flyerButton(gm.next.flyer, gm.title, lang, "btn-secondary btn-sm col-span-full") }}
       </div>
     </div>
@@ -701,12 +714,13 @@ calendarFeed: "/events.ics"
           {% elif ev.location %}<li class="inline-flex items-start gap-1.5">{% icon "map-pin", "mt-0.5 size-4 shrink-0 text-faint" %} <span class="min-w-0">{{ ev.location | escape | cmNoSnippet | safe }}</span></li>{% endif %}
           {% if ev.isOnline %}<li class="inline-flex items-center gap-1.5">{% icon "video", "size-4 text-faint" %} {{ ("committee.events.online_on" | t(lang, { platform: ev.platform })) if ev.platform else ("committee.events.online" | t(lang)) }}</li>{% endif %}
           {% if ev.meetingId %}<li class="inline-flex items-center gap-1.5">{% icon "hash", "size-4 text-faint" %} <span>{{ ev.meetingIdKey | t(lang) }} <span class="inline-block whitespace-nowrap font-mono font-medium text-ink" translate="no" data-nosnippet>{{ ev.meetingId }}</span></span></li>{% endif %}
-          {% if ev.contact %}<li class="inline-flex min-w-0 items-center gap-1.5">{% icon "mail", "size-4 shrink-0 text-faint" %} <a class="link tap-link min-w-0 break-words" href="mailto:{{ ev.contact }}" translate="no"><span class="sr-only">{{ "committee.events.contact" | t(lang) }}: </span>{{ ev.contact | replace("@", "@<wbr>") | safe }}</a></li>{% endif %}
+          {% if ev.contact %}<li class="inline-flex min-w-0 items-center gap-1.5">{% icon "mail", "size-4 shrink-0 text-faint" %} <a class="link tap-link min-h-6 min-w-0 py-0.5 break-words" href="mailto:{{ ev.contact }}" translate="no"><span class="sr-only">{{ "committee.events.contact" | t(lang) }}: </span>{{ ev.contact | replace("@", "@<wbr>") | safe }}</a></li>{% endif %}
         </ul>
         {#- (its summary, two lines of it: the whole of it is on its series' page; a meeting ID or code in it never
-            quoted by search engines, never cut in two — cmCardExcerpt) -#}
+            quoted by search engines, never cut in two — cmCardExcerpt; round 50: at most 100ch a line, which still holds
+            its 200 characters in two lines) -#}
         {%- set foreign = not ev.ownWords and ev.item.lang and ev.item.lang != lang and ev.item.lang != "und" and not (ev.item | machineFor(lang)) %}
-        {% if ev.summary %}<p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | cmCardExcerpt(200) | escape | cmNoSnippet | cmGlueTimes | safe }}</p>{% endif %}
+        {% if ev.summary %}<p class="mt-2.5 line-clamp-2 max-w-[100ch] text-sm leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | cmCardExcerpt(200) | escape | cmNoSnippet | cmGlueTimes | safe }}</p>{% endif %}
         <div class="ev-series-next">
           <span class="ev-series-next-l">{{ "evlist.series_next" | t(lang) }}</span>
           <ol class="ev-series-dates" role="list" data-cm-max="{{ s.shown }}">

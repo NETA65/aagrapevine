@@ -438,9 +438,11 @@ eleventyComputed:
               switches by itself at midnight Central). The link says what it opens (/shop/#price-changes), never
               the headline: the Bulletin row above may show the post with that title; the day is in its line. -#}
           {% for pc in (db.shop | shopPriceChanges(lang)) %}{% for part in ["before", "after"] %}{% set n = pc[part] %}{% if n %}
+          {#- (a row still to come — its win hidden — keeps its words in a span marked data-nosnippet, which Google honours
+              on a span and not on the <li>: round 50, ai-6) -#}
           <li{{ ui.when(n.win) }}>
             <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-gv-soft text-gv" aria-hidden="true">{% icon "calendar-clock", "size-4" %}</span>
-            <span class="min-w-0"><a class="font-semibold text-ink no-underline after:absolute after:inset-0 hover:text-gv hover:underline" href="{{ '/shop/' | lurl(lang) }}#price-changes">{{ ("monthly.pc_link_" + part) | t(lang) }}</a><span class="block text-sm text-muted">{{ ("monthly.pc_" + part) | t(lang, { date: pc.date }) }}</span></span>
+            <span class="min-w-0"{% if n.win and n.win.hidden %} data-nosnippet{% endif %}><a class="font-semibold text-ink no-underline after:absolute after:inset-0 hover:text-gv hover:underline" href="{{ '/shop/' | lurl(lang) }}#price-changes">{{ ("monthly.pc_link_" + part) | t(lang) }}</a><span class="block text-sm text-muted">{{ ("monthly.pc_" + part) | t(lang, { date: pc.date }) }}</span></span>
           </li>
           {% endif %}{% endfor %}{% endfor %}
           {#- an offer the stores announced (config/site.yml store_offers: free shipping …) whose days meet this month:
@@ -451,7 +453,7 @@ eleventyComputed:
           {% for o in (site | shopOffers(lang)) %}{% if o.starts <= m.last %}
           <li{{ ui.when(o.win) }}>
             <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-vine-soft text-vine" aria-hidden="true">{% icon o.icon, "size-4" %}</span>
-            <span class="min-w-0"><a class="font-semibold text-ink no-underline after:absolute after:inset-0 hover:text-gv hover:underline" href="{{ '/shop/' | lurl(lang) }}#offers-{{ o.key }}"{% if o.titleLang != lang %} lang="{{ o.titleLang }}"{% endif %}>{{ o.title }}</a><span class="block text-sm text-muted">{{ o.dates }}</span></span>
+            <span class="min-w-0"{% if o.win and o.win.hidden %} data-nosnippet{% endif %}><a class="font-semibold text-ink no-underline after:absolute after:inset-0 hover:text-gv hover:underline" href="{{ '/shop/' | lurl(lang) }}#offers-{{ o.key }}"{% if o.titleLang != lang %} lang="{{ o.titleLang }}"{% endif %}>{{ o.title }}</a><span class="block text-sm text-muted">{{ o.dates }}</span></span>
           </li>
           {% endif %}{% endfor %}
           {% if nx.subsFrom %}

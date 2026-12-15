@@ -11,6 +11,8 @@
     "en": "Our news, meetings and story deadlines — in your inbox, your calendar, your feed reader or your group chat. Pick what suits you.",
     "es": "Nuestras noticias, reuniones y fechas límite para historias, en tu correo, tu calendario, tu lector de noticias o el chat de tu grupo. Elige lo que te sirva."
   },
+  "stay.hero_digest": { "en": "Monthly digest", "es": "Resumen mensual" },
+  "stay.hero_calendar": { "en": "Events calendar", "es": "Calendario de eventos" },
   "stay.email_title": {
     "en": "By e-mail",
     "es": "Por correo"

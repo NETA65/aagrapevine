@@ -178,8 +178,8 @@ lessons:
           en: "Our committee meets every month"
           es: "Nuestro comité se reúne cada mes"
         text:
-          en: "The Area committee meets on {platform} {rule_lc}, {time} Central time. From January 2027 each meeting opens with a guest speaker, then events, offers, magazine topics and sharing. Every AA member is welcome, and you don't need to register."
-          es: "El comité se reúne por {platform} {rule_lc}, {time}, hora del Centro. Desde enero de 2027 empieza con una persona invitada; luego, eventos, ofertas, revistas y tiempo para compartir. Todo miembro de AA es bienvenido, sin registrarse."
+          en: "Our committee meets on {platform} {rule_lc}, {time} Central time. From January 2027 each meeting opens with a guest speaker, then events, offers, magazine topics and sharing. Every AA member is welcome, and you don't need to register."
+          es: "Nuestro comité se reúne por {platform} {rule_lc}, {time}, hora del Centro. Desde enero de 2027 empieza con una persona invitada; luego, eventos, ofertas, revistas y tiempo para compartir. Todo miembro de AA es bienvenido, sin registrarse."
       - title:
           en: "Panel {panel}, from {panel_start}"
           es: "Panel {panel}, a partir de {panel_start}"
@@ -227,8 +227,8 @@ lessons:
           en: "Registering connects you with the office: Grapevine sends a digital kit, and La Viña's resources are free to download."
           es: "Al registrarte quedas en contacto con la oficina: los recursos de La Viña se descargan gratis y Grapevine envía un kit digital."
       - q:
-          en: "When does our Area committee meet?"
-          es: "¿Cuándo se reúne el comité de nuestra Área?"
+          en: "When does our Area's Grapevine & La Viña committee meet?"
+          es: "¿Cuándo se reúne el comité de La Viña y Grapevine de nuestra Área?"
         options:
           - { en: "On {platform}, {rule_lc}", es: "Por {platform}, {rule_lc}" }
           - { en: "Only at the Area assembly", es: "Solo en la asamblea del Área" }

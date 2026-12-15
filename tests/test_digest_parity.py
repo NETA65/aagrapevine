@@ -53,6 +53,8 @@ const summary = (md) => ({
   twins: md.news.episode.filter((i) => i._twin).map((i) => [i.id, i._twin.id]),
   instagram: md.instagram.map((a) => [a.key, a.username, a.count, a.newest.map((p) => p.id)]),
   counts: md.counts,
+  archive: md.archive,
+  total: md.total,
   issues: md.issues.map((i) => ({ pub: i.pub, key: i.key, count: i.count, total: i.total, free: i.free, current: i.current,
                                   highlights: i.highlights.map((a) => a.id), label_en: i.label.en, theme: i.theme })),
   writers: { neta65: md.writers.neta65.map((i) => i.id || i.url), texas: md.writers.texas.map((i) => i.id || i.url) },
@@ -92,6 +94,9 @@ def summary(data: dict) -> dict:
         "twins": [[i["id"], i["_twin"]["id"]] for i in data["groups"]["episode"] if i.get("_twin")],
         "instagram": [[a["key"], a["username"], a["count"], [p["id"] for p in a["newest"]]] for a in data["instagram"]],
         "counts": D.counts(data),
+        # (round 50) the covers of older issues (an archive import), and the count without them: "N new in <month>"
+        "archive": D.archive_counts(data),
+        "total": D.news_count(data),
         "issues": [{"pub": i["pub"], "key": i["key"], "count": i["count"], "total": i["total"], "free": i["free"],
                     "current": i["current"], "highlights": [a["id"] for a in i["highlights"]], "label_en": i["label"]["en"],
                     "theme": i["theme"]} for i in data["issues"]],
@@ -365,8 +370,12 @@ out({
         rows = run_js(self, self.ROWS_JS, data={"dir": str(self.site_dir), "site": site, "now": iso(SD.OCT1)})
         self.assertEqual(rows["rows"], [["covers:gv", 3, "/photos/?mag=gv#covers", "Grapevine covers: 3 added", "Portadas de Grapevine: 3 agregadas"],
                                         ["covers:lv", 1, "/photos/?mag=lv#covers", "La Viña covers: 1 added", "Portadas de La Viña: 1 agregada"]])
-        self.assertIn("4 magazine covers", rows["intro"][0])
-        self.assertIn("4 portadas de las revistas", rows["intro"][1])
+        # (round 50) the intro counts the month's NEWS covers only: the 2015 one is the back catalogue, an archive
+        # addition (community.js coverIsArchive = send_digest.cover_is_archive) — the rows above still list all four,
+        # and `counts` still counts them; the page and the e-mail alike (compare: `archive`, `total`)
+        self.assertEqual(sep["archive"], {"cover": 1})
+        self.assertIn("3 magazine covers", rows["intro"][0])
+        self.assertIn("3 portadas de las revistas", rows["intro"][1])
         self.assertIn("• Grapevine covers: 3 added\n  Portadas de Grapevine: 3 agregadas\n", rows["text"])
         self.assertIn("/photos/?mag=gv#covers", rows["text"])
         data = D.collect(SD.OCT1, None, 3, 2)
@@ -376,8 +385,12 @@ out({
             row = next(r for r in got if r["title"].startswith(("Grapevine", "Portadas de Grapevine")))
             self.assertEqual((row["title"], row["meta"]), (page, ""))
             self.assertEqual(row["url"], "https://example.org/site" + ("/es" if lang == "es" else "") + "/photos/?mag=gv#covers")
-        self.assertIn("4 magazine covers", D.count_list(data, "en"))
-        self.assertIn("4 portadas de las revistas", D.count_list(data, "es"))
+        self.assertIn("3 magazine covers", D.count_list(data, "en"))
+        self.assertIn("3 portadas de las revistas", D.count_list(data, "es"))
+        # the e-mail's intro is the page's, word for word — the archive's covers left out of both alike (the e-mail
+        # twin of content-15: a rule changed on one side only turns this red)
+        self.assertEqual([D.intro(data, "en"), D.intro(data, "es")], rows["intro"])
+        self.assertEqual(D.news_count(data), sum(D.counts(data).values()) - 1)
 
 
 class RealDataParity(unittest.TestCase, Parity):

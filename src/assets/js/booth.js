@@ -1621,8 +1621,10 @@
     var M = { frame: null, dead: false };
     M.play = function () {
       if (M.dead || M.frame) return;
+      // (tabindex -1: Tab never goes into Drive's page, which keeps the keyboard and never lets it out — a tap inside
+      // still reaches its controls; since round 50)
       var f = attrs(el("iframe", "gvb-drive-frame"), { allow: "autoplay; fullscreen", allowfullscreen: "", loading: "eager",
-        title: S(R.lead, "booth.screen.drive_frame", { title: title || "Google Drive" }), "data-gvb-drive-frame": "" });
+        title: S(R.lead, "booth.screen.drive_frame", { title: title || "Google Drive" }), "data-gvb-drive-frame": "", tabindex: "-1" });
       var at = Math.floor(Number(m.start) || 0);
       f.src = m.embed + "?autoplay=1" + (at > 0 ? "&t=" + at : "");
       host.appendChild(f);
@@ -1650,12 +1652,14 @@
   function touchScreen() {
     try { return window.matchMedia("(pointer: coarse), (hover: none)").matches; } catch (e) { return false; }
   }
-  /** The Play button over a Drive file's picture: "▶ Play · 5:16", named "Play the video “…” (5:16)" — a sound:
-   *  "Play the recording: … (4:52)", no quote marks of ours (an audio story's title has its own) — in the slide's
-   *  language. Only on the booth's own screen: "Preview here" shows the picture and words alone. */
+  /** The Play button over a Drive file's picture: "▶ Play · 5:16", named with those words first, "Play 5:16 — the
+   *  video “…”" (since round 50: voice control finds it by what it shows) — a sound: "Play 4:52 — the recording: …",
+   *  no quote marks of ours (an audio story's title has its own) — in the slide's language. Only on the booth's own
+   *  screen: "Preview here" shows the picture and words alone. */
   function drivePlayButton(R, isAudio, title) {
     var m = R.item.media, len = clock(m.seconds);
-    var name = S(R.lead, isAudio ? "booth.screen.drive_play_audio" : "booth.screen.drive_play_video", { title: title || "" }) + (len ? " (" + len + ")" : "");
+    var name = S(R.lead, isAudio ? "booth.screen.drive_play_audio" : "booth.screen.drive_play_video",
+      { play: S(R.lead, "booth.screen.drive_play") + (len ? " " + len : ""), title: title || "" });
     var b = attrs(el("button", "gvb-drive-play"), { type: "button", "data-gvb-drive-play": "", "aria-label": name, lang: R.lead });
     var pill = el("span", "gvb-drive-pill");
     pill.appendChild(icon("play"));

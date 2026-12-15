@@ -272,7 +272,8 @@ class TheList(unittest.TestCase):
         facets = {a: dict(re.findall(r'data-(kind|lang|mode|city|district)="([^"]*)"', tag)) for a, tag in
                   re.findall(r'<li id="([^"]+)"( data-group="[^"]*"[^>]*)>', page) if "data-kind" in tag}
         self.assertEqual(facets["zz-workshop"], {"kind": "workshop", "lang": "es", "mode": "inperson", "city": "fort-worth", "district": "87"})
-        self.assertEqual(facets["zz-online"], {"kind": "workshop", "lang": "en", "mode": "online"})
+        # (round 50, the owner: an online workshop is under "Online" too — every event one can join online)
+        self.assertEqual(facets["zz-online"], {"kind": "workshop online", "lang": "en", "mode": "online"})
         self.assertEqual(facets["zz-bilingual"]["lang"], "both")
         self.assertEqual(facets["zz-acm"]["kind"], "area")
         self.assertEqual((facets[CAL_SLUG]["kind"], facets[CAL_SLUG]["lang"]), ("calendar", "es"))
@@ -287,8 +288,9 @@ class TheList(unittest.TestCase):
         self.assertIn("District 87", text(card(page, "zz-workshop")))
         self.assertIn("Distrito 87", text(card(self.pages()["/es/events/"], "zz-workshop")))
         chips = re.findall(r'data-ev-kind="(\w*)"', page)
-        # (no weekly open meetings in this build: no "Online meetings" chip — only the kinds a card has)
-        self.assertEqual(chips, ["", "workshop", "area", "booth", "committee", "calendar", "other"])
+        # (no weekly open meetings in this build — only the kinds a card has; since round 50 "Online" is every card one
+        # can join online: the online workshop and the committee meeting here)
+        self.assertEqual(chips, ["", "workshop", "area", "booth", "online", "committee", "calendar", "other"])
         # (round 38) "NETA 65 events" (the page's old chip, back): always on the page, just before "GV & LV calendars",
         # a chip of its own (data-ev-group, no kind), its count the browser's (groupCount); ?filter=neta presses it
         neta = re.search(r'<button type="button" class="chip" data-ev-group="neta" @click="setGroup\(\'neta\'\)" '

@@ -167,8 +167,14 @@
           this.phase = now >= st ? (this._end && now >= this._end.getTime() ? "upcoming" : "live") : diff <= 5 * 60000 ? "soon" : "upcoming";
           this.joinText = this.phase === "live" ? i18n.live : this.phase === "soon" ? i18n.soon : i18n.join;
           diff = Math.max(0, diff);
+          // (round 50, a11y-10) With motion reduced — the device's setting or the Aa panel's "Reduce", read at every tick
+          // (the panel can change it while the page is open) — the countdown moves once a minute: the seconds tile is
+          // hidden (committee.css) and its number stays put, so nothing on the page changes every second. The tick
+          // still runs every second, so the minutes, "soon" and "live" change on time.
+          var calm = window.GV && typeof window.GV.reducedMotion === "function" ? window.GV.reducedMotion() : REDUCED;
           this.d = Math.floor(diff / 864e5); this.h = Math.floor((diff % 864e5) / 36e5);
-          this.m = Math.floor((diff % 36e5) / 6e4); this.s = Math.floor((diff % 6e4) / 1e3);
+          this.m = Math.floor((diff % 36e5) / 6e4);
+          if (!calm) this.s = Math.floor((diff % 6e4) / 1e3);
         },
         pad: function (n) { return String(n).padStart(2, "0"); },
         downloadIcs: function () {
@@ -514,7 +520,10 @@
        weekdays (data-days) with time chips ([data-slot]: data-att, data-n = how many meetings the
        chip stands for — one per weekday of its row). A card shows when its text and area match and
        at least one of its times matches the day and in person / online; those rows and times are
-       highlighted. Empty regions and the whole "Nearby areas" block hide with their cards.
+       highlighted. Empty regions and the whole "Nearby areas" block hide with their cards. (round 50) The
+       box matches at the start of the card's words, all of them — or, when no group has them all, any of
+       them, said so after the count (data-partial) —, and the filters live in the address (?q=, ?day=,
+       ?how=, ?nearby=0: a reload, the language switch and a shared link keep them).
        Phones (< 640px, committee.css): "Filters" (moreOpen) folds the day / in person / nearby
        controls; each region shows 3 cards (data-fold on the others) + "Show all N groups"
        (toggleRegion); the nearby areas fold behind one button (nearOpen). While searching or
@@ -532,9 +541,14 @@
           return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short" }).format(new Date()));
         } catch (e) { return new Date().getDay(); }
       }
+      // (round 50, finders-2) the words of a search or of a card's search text, as the box matches them: accents and case
+      // left out, split at anything that is not a letter or a digit — "Tyler, Tarrant" is two words, "(Tyler)" one
+      function terms(s) { return fold(s).split(/[^a-z0-9]+/).filter(Boolean); }
+      // (round 50, finders-5) the filters kept in the address, as /events/ keeps its own: ?q=…&day=…&how=…&nearby=0
+      var HOWS = ["in_person", "online"];
       return {
         day: "", q: "", how: "", nearby: true, today: -1, shown: 0, groups: 0, total: 0, labels: { many: "{n}", one: "{n}" },
-        moreOpen: false, nearOpen: false, open: {}, regionN: {},
+        moreOpen: false, nearOpen: false, open: {}, regionN: {}, partial: false,
         init: function () {
           var root = this.$root, self = this;
           this.labels = countLabels(root);
@@ -542,8 +556,12 @@
           this.shown = this.total;
           this.groups = root.querySelectorAll("li[data-gvg]").length;
           this.today = weekday();
+          var fromAddress = this.fromAddress();
+          // (a phone: a link that sets a day, in person / online or nearby off opens "Filters", as /events/ does — never
+          // "Showing 0 of 23" with its cause folded away)
+          this.moreOpen = this.day !== "" || !!this.how || !this.nearby;
           this.markToday();
-          this.fold();
+          if (fromAddress) this.apply(); else this.fold();
           // a page left open past midnight moves "Meets today" to the new day
           this._t = setInterval(function () { var d = weekday(); if (d !== self.today) { self.today = d; self.markToday(); } }, 60000);
           this.$watch("day", function () { self.apply(); });
@@ -574,6 +592,33 @@
           }
         },
         destroy: function () { clearInterval(this._t); },
+        /* (round 50, finders-5) the filters from the address — a reload, the language switch, a shared link, Back without
+           the back/forward cache kept them nowhere —, each only when the page offers it (a day with meetings, in
+           person / online, nearby off) → whether one was set */
+        fromAddress: function () {
+          var q;
+          try { q = new URLSearchParams(location.search); } catch (e) { return false; }
+          var root = this.$root, set = false;
+          var text = String(q.get("q") || "").slice(0, 100).trim();
+          if (text) { this.q = text; set = true; }
+          var d = q.get("day");
+          if (d && /^[0-6]$/.test(d) && root.querySelector('select[x-model="day"] option[value="' + d + '"]:not([disabled])')) { this.day = d; set = true; }
+          var h = q.get("how");
+          if (h && HOWS.indexOf(h) !== -1) { this.how = h; set = true; }
+          if (q.get("nearby") === "0" && root.querySelector('input[x-model="nearby"]')) { this.nearby = false; set = true; }
+          return set;
+        },
+        /* …and into it as they change (history.replaceState: no new step for Back; the other parameters and the #hash stay) */
+        toAddress: function () {
+          try {
+            var u = new URL(location.href), q = this.q.trim();
+            if (q) u.searchParams.set("q", q); else u.searchParams.delete("q");
+            if (this.day !== "") u.searchParams.set("day", String(this.day)); else u.searchParams.delete("day");
+            if (this.how) u.searchParams.set("how", this.how); else u.searchParams.delete("how");
+            if (!this.nearby) u.searchParams.set("nearby", "0"); else u.searchParams.delete("nearby");
+            if (u.href !== location.href) history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+          } catch (e) { /* an old browser: the filters still work, the address stays */ }
+        },
         // "Meets today" on the cards of the groups that meet today, today's row in blue, and
         // "(today)" after today's name in the Day list
         markToday: function () {
@@ -624,21 +669,40 @@
             self.regionN[id] = k;
           });
         },
-        get statusText() { return countText(this.labels, this.shown).replace("{groups}", plural(this.$root, "data-groups", this.groups)); },
+        // (round 50, finders-2) no group had every word: "…— matching any of your words" (data-partial), the groups that
+        // have one of them shown
+        get statusText() {
+          var t = countText(this.labels, this.shown).replace("{groups}", plural(this.$root, "data-groups", this.groups));
+          var note = this.$root.getAttribute("data-partial");
+          return this.partial && note ? t + " — " + note : t;
+        },
         reset: function () {
           this.day = ""; this.q = ""; this.how = ""; this.nearby = true;
           // the pressed button hides itself: keep keyboard focus in the filters, not on <body>
           var f = this.$root.querySelector("input[type=search]");
           if (f) this.$nextTick(function () { f.focus(); });
         },
+        /* (round 50, finders-2) The box matches each word at the START of a word of the card — "ok" finds Poteau, OK, never
+           "Big Book"; "rich" still finds Richardson — and every word must match ("Fort Worth"); words may be split by
+           commas or spaces ("Tyler, Tarrant", as the box's example suggests). When no group has them all, the groups
+           with any of them show, and the line under the filters says so (partial). */
         apply: function () {
+          var words = terms(this.q);
+          var n = this.filterCards(words, false);
+          this.partial = n === 0 && words.length > 1 && this.filterCards(words, true) > 0;
+          this.toAddress();
+        },
+        filterCards: function (words, any) {
           var root = this.$root, self = this, shown = 0, groups = 0;
-          var terms = fold(this.q).split(" ").filter(Boolean);
           var day = String(this.day), how = this.how, slotFilter = day !== "" || how !== "";
           root.querySelectorAll("li[data-gvg]").forEach(function (card) {
             var ok = self.nearby || card.getAttribute("data-area") === "ours";
-            var text = card.getAttribute("data-q") || "";
-            for (var i = 0; ok && i < terms.length; i++) if (text.indexOf(terms[i]) === -1) ok = false;
+            if (ok && words.length) {
+              var text = card._gvQ || (card._gvQ = " " + terms(card.getAttribute("data-q") || "").join(" "));
+              var hits = 0;
+              for (var i = 0; i < words.length; i++) if (text.indexOf(" " + words[i]) !== -1) hits++;
+              ok = any ? hits > 0 : hits === words.length;
+            }
             var n = 0;
             card.querySelectorAll(".cm-gvg-row").forEach(function (row) {
               var dayOk = day === "" || days(row).indexOf(day) !== -1, rowHit = false;
@@ -688,6 +752,7 @@
           this.shown = shown;
           this.groups = groups;
           this.fold();
+          return groups;
         },
       };
     });
@@ -1381,6 +1446,48 @@
     function focusNoScroll(el) {
       try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
     }
+    /* (round 50, a11y-8) A slide's picture says what its photo's tile says: its alt text is the tile's (photos.njk —
+       "Grapevine, October 1951", "La Vigne AA, Canada, April–May 1993"), and it is no longer "labelled" by the slide's
+       title (GLightbox gives it alt="" AND aria-labelledby: a picture both decorative and named — axe's
+       presentation-role-conflict —, and "Panel 75 Displays" for all 66 of an album). The title stays under it. */
+    /* (Its tile: o.index counts every photo of the PAGE — GLightbox numbers its slides over all of them —, while
+       lb.elements holds only the opened album's: the element whose own .index is o.index, else the slide's place in
+       the slideshow. With no alt text found the picture keeps its title's name: never left with none.) */
+    function slideTile(o) {
+      var els = (lb && lb.elements) || [];
+      for (var i = 0; i < els.length; i++) if (els[i] && els[i].index === o.index && els[i].node) return els[i].node;
+      var at = o.slide && o.slide.parentNode ? Array.prototype.indexOf.call(o.slide.parentNode.children, o.slide) : -1;
+      return at >= 0 && els[at] && els[at].node ? els[at].node : null;
+    }
+    function slideAlt(o) {
+      var img = o && o.slide && o.slide.querySelector ? o.slide.querySelector(".gslide-image img") : null;
+      if (!img) return;
+      var node = slideTile(o);
+      var tile = node && node.querySelector ? node.querySelector("img") : null;
+      var alt = tile ? (tile.getAttribute("alt") || "").trim() : "";
+      if (!alt) return;
+      img.setAttribute("alt", alt);
+      img.removeAttribute("aria-labelledby");
+    }
+    /* (round 50, scroll-6) Back closes the slideshow, where the browser has close watchers (Chrome on Android: its back
+       gesture; Escape too, as before) — it filled the screen like a page of its own, and Back left /photos/ instead.
+       Never a history entry (the pages' own popstate handlers would run): no CloseWatcher, no change. */
+    var watcher = null;
+    function watchBack() {
+      if (watcher || typeof window.CloseWatcher !== "function") return;
+      try {
+        watcher = new window.CloseWatcher();
+        watcher.onclose = function () {
+          watcher = null;
+          if (lb && lb.lightboxOpen && !lb.closing) lb.close();
+        };
+      } catch (e) { watcher = null; }
+    }
+    function unwatchBack() {
+      var w = watcher;
+      watcher = null;
+      if (w) try { w.destroy(); } catch (e) {}
+    }
     var lb = window.GLightbox({
       selector: ".glightbox-cm",
       touchNavigation: true,
@@ -1397,11 +1504,14 @@
       lightboxHTML: html,
       onOpen: function () {
         oneSlide();
+        watchBack();
         var box = document.getElementById("glightbox-body");
         if (box) focusNoScroll(box);
       },
       afterSlideChange: oneSlide,
+      afterSlideLoad: slideAlt,
       onClose: function () {
+        unwatchBack();
         var t = opener;
         opener = null;
         if (t && document.contains(t)) focusNoScroll(t);
@@ -1681,7 +1791,7 @@
 
   /* ---------------- /meetings/ hero card: how many Grapevine meetings there are today ----------------
      <a data-gvm-today-link …><span data-gvm-today-teaser data-counts="3,2,4,1,5,2,0" (meetings per
-     weekday, Sunday first) data-one="Today: 1 meeting" data-many="Today: {n} meetings"
+     weekday, Sunday first) data-one="Today: 1 in and near our Area" data-many="Today: {n} in and near our Area"
      data-none="None today · {n} this week">{n} a week …</span></a>
      Today is the weekday in Central time. When some meet today the link also sets the list's Day
      filter to today (cmGvMeetings listens for "cm:gvm-day"); without JavaScript it is a plain jump. */
@@ -1742,6 +1852,55 @@
     });
   }
 
+  /* ---------------- (round 50) /events/: Back puts the card you left from back where it was ----------------
+     Its cards are drawn only near the screen (committee.css content-visibility: auto). A page loaded again by Back —
+     no back/forward cache: evicted on a phone, or the visitor went further on before coming back — had the skipped
+     cards above the place at their guessed height, and the browser's own scroll position (pixels) landed up to
+     1,000px past the card the visitor had opened (scroll-3). So on leaving (pagehide) the first card on the screen
+     and its distance from the top are kept for this tab (sessionStorage, by the page's address); back on the page by
+     Back with a fresh load (the navigation's type "back_forward"), every card is drawn (.cm-cv-all, as reveal() does
+     for a jump) and, once the page has loaded (the browser has put its own position back by then), that card goes
+     back to the same distance from the top; a moment later the class goes, each card keeping the height it was drawn
+     at. A page the back/forward cache kept is as it was (no new load: nothing runs). A filtered-out card (no height)
+     is never the one kept. */
+  function backAnchor() {
+    var list = document.querySelector("section.ev-main");
+    var store = null;
+    try { store = window.sessionStorage; } catch (e) { store = null; }
+    if (!list || !store) return;
+    var KEY = "gvlv-ev-back:" + location.pathname;
+    window.addEventListener("pagehide", function () {
+      var cards = list.querySelectorAll("li[data-group][id]");
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (!r.height || r.bottom <= 0) continue;
+        try { store.setItem(KEY, JSON.stringify({ id: cards[i].id, top: Math.round(r.top) })); } catch (e) { /* full or blocked: the browser's own */ }
+        return;
+      }
+    });
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    if (!nav || nav.type !== "back_forward") return;
+    var saved = null;
+    try { saved = JSON.parse(store.getItem(KEY) || "null"); } catch (e) { saved = null; }
+    var el = saved && typeof saved.id === "string" && saved.id ? document.getElementById(saved.id) : null;
+    if (!el || !list.contains(el) || typeof saved.top !== "number") return;
+    list.classList.add("cm-cv-all");
+    function put() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          var d = el.getBoundingClientRect().top - saved.top;
+          // (instant: <html> may scroll smoothly by now — app.js puts scroll-smooth on at the visitor's first tap or key
+          // —, and a correction is a jump back to where the visitor was, never a slide down the list while its cards are
+          // still all drawn)
+          if (Math.abs(d) > 2) window.scrollBy({ top: d, left: 0, behavior: "instant" });
+          clearTimeout(list.__cmCvAll);
+          list.__cmCvAll = setTimeout(function () { list.classList.remove("cm-cv-all"); }, 1500);
+        });
+      });
+    }
+    if (document.readyState === "complete") put(); else window.addEventListener("load", put);
+  }
+
   /* ---------------- boot ---------------- */
   // Deferred script: the DOM is parsed already; Alpine starts right after us.
   expire();
@@ -1749,6 +1908,6 @@
   weekly();
   gvmTeaser();
   setInterval(function () { expire(); calToday(); weekly(); gvmTeaser(); }, 60000);
-  function ready() { bindIcsButtons(); wireDialog(); initLightbox(); openTarget(); annToc(); datesSettle(); }
+  function ready() { bindIcsButtons(); wireDialog(); initLightbox(); openTarget(); annToc(); datesSettle(); backAnchor(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
 })();

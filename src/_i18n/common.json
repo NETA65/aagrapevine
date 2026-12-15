@@ -220,6 +220,10 @@
     "en": "Explore",
     "es": "Explorar"
   },
+  "footer.back_to_top": {
+    "en": "Back to top",
+    "es": "Volver arriba"
+  },
   "footer.stay_updated": {
     "en": "Stay updated",
     "es": "Mantente al día"
@@ -544,9 +548,13 @@
     "en": "High",
     "es": "Alto"
   },
+  "comfort.contrast_auto": {
+    "en": "Follow my device",
+    "es": "Según mi dispositivo"
+  },
   "comfort.contrast_hint": {
-    "en": "Darker text, stronger borders, solid backgrounds and underlined links.",
-    "es": "Texto más oscuro, bordes más marcados, fondos sólidos y enlaces subrayados."
+    "en": "High: darker text, stronger borders, solid backgrounds and underlined links. “Follow my device” turns it on when your device asks for more contrast.",
+    "es": "Alto: texto más oscuro, bordes más marcados, fondos sólidos y enlaces subrayados. «Según mi dispositivo» lo activa cuando tu dispositivo pide más contraste."
   },
   "comfort.motion": {
     "en": "Motion",

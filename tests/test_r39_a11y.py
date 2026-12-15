@@ -232,7 +232,10 @@ class Paper(unittest.TestCase):
         main = read("src", "assets", "css", "main.css")
         self.assertRegex(main, r":is\(\.chip-row, \.chip-row-nowrap\) \{ flex-wrap: wrap !important; overflow: visible !important; "
                                r"padding-right: 0\.25rem !important;\s*-webkit-mask-image: none !important; mask-image: none !important; \}")
-        self.assertIn(":not(:has(~ :not(script, template, dialog, style))) { padding-bottom: 1rem !important; }", main)
+        # (since round 50 the last section keeps no bottom padding or border on paper — the notice prints at the top —, and
+        # the lines after it that never print, an event page's flyer viewer and a lesson's Previous / Next, don't count)
+        self.assertIn("main > :is(.section, .section-tight, .page-start, .section-band):not(:has(~ :not(script, template, dialog, style, div[data-nosnippet], nav.section))),", main)
+        self.assertIn(":not(:has(~ :not(script, template, dialog, style))) { padding-bottom: 0 !important; border-bottom-width: 0 !important; }", main)
         com = read("src", "assets", "css", "areas", "committee.css")
         self.assertIn("@media print { .cm-subnav-bar { display: none !important; } }", com)
         self.assertIn("@media print { .ev-months { display: none !important; } }", com)

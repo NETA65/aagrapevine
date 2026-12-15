@@ -47,7 +47,9 @@
   <p class="gvlv-preview" aria-hidden="true">{{ "comfort.text_preview" | t(L) }}</p>
   {% endcall %}
   {{ seg("spacing", "comfort.spacing", "comfort.spacing_hint", "whole-word", [["normal", "comfort.normal" | t(L)], ["relaxed", "comfort.spacing_relaxed" | t(L)]], L) }}
-  {{ seg("contrast", "comfort.contrast", "comfort.contrast_hint", "contrast", [["normal", "comfort.normal" | t(L)], ["high", "comfort.contrast_high" | t(L)]], L) }}
+  {#- (since round 50 "Follow my device" — the default — uses High while the device asks for more contrast: app.js
+      contrastOf, base.njk's head script) -#}
+  {{ seg("contrast", "comfort.contrast", "comfort.contrast_hint", "contrast", [["normal", "comfort.normal" | t(L)], ["high", "comfort.contrast_high" | t(L)], ["auto", "comfort.contrast_auto" | t(L)]], L) }}
   {{ seg("motion", "comfort.motion", "comfort.motion_hint", "sparkles", [["auto", "comfort.motion_auto" | t(L)], ["reduce", "comfort.motion_reduce" | t(L)]], L) }}
 
   {#- Read aloud: the page's <main> in the page language, paragraph by paragraph (GV.tts), from the part

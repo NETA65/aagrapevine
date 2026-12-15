@@ -40,9 +40,11 @@
    a live countdown and the actions. Two looks: --hero (dark glass, in the hero) and
    --page (a light card, below the hero on tablets and phones). */
 .home-meet { display: grid; gap: 0.875rem; }
+/* (since round 50, uiux-11: no label under 12px) the eyebrow, the pills and the event tiles' month / weekday at 0.75rem
+   (they were 0.68–0.72rem), with a little less letter-spacing so they take about the room they took */
 .home-meet-eyebrow {
-  font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; line-height: 1.35;
-  letter-spacing: 0.16em; text-transform: uppercase;
+  font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+  letter-spacing: 0.12em; text-transform: uppercase;
 }
 .home-meet-date {
   margin-top: 0.375rem;
@@ -52,9 +54,28 @@
 .home-meet-time { margin-top: 0.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.9rem; line-height: 1.4; }
 .home-meet-rule { margin-top: 0.125rem; font-size: 0.85rem; line-height: 1.4; }
 .home-meet-count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+/* (since round 50, a11y-10) Motion reduced (the device's setting, or the Aa panel's "Reduce": html[data-motion=reduce]):
+   no seconds tile — the countdown changes once a minute (home.js homeMeeting tick) — and the three left share the row.
+   With larger text on a phone the tiles go two to a row (access.css): the minutes then take the second row whole. The
+   three-column rule is only as strong as .home-meet-count (:where): this file comes after main.css, and a full-strength
+   :root[data-motion] rule here would beat access.css's two-to-a-row and leave a hole beside the hours. */
+:where(:root[data-motion="reduce"]) .home-meet-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:root[data-motion="reduce"] .home-meet-count > .home-count:nth-child(4) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .home-meet-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-meet-count > .home-count:nth-child(4) { display: none; }
+}
+@media (width < 40rem) {
+  :root:where(.gv-prefs)[data-motion="reduce"]:is([data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .home-meet-count > .home-count:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (width < 40rem) and (prefers-reduced-motion: reduce) {
+  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .home-meet-count > .home-count:nth-child(3) { grid-column: 1 / -1; }
+}
 .home-count { border-radius: 0.875rem; padding: 0.45rem 0.25rem 0.4rem; text-align: center; }
 .home-count-n { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
-.home-count-l { display: block; margin-top: 0.3rem; font-size: 0.62rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
+/* (since round 50) the units at 0.75rem (12px; they were 0.62rem — 9.9px, uppercase, on the navy hero), with a little
+   less letter-spacing so "HOURS" / "HORAS" still fit a 320px phone's tile on one line */
+.home-count-l { display: block; margin-top: 0.3rem; font-size: 0.75rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; }
 .home-meet-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .home-meet-actions > * { flex: 1 1 auto; }
 .home-meet-actions > .home-meet-join { flex-basis: 100%; }
@@ -72,7 +93,7 @@
 .home-gvm-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
 .home-gvm-pill {
   display: inline-flex; align-items: center; border-radius: 9999px; padding: 0.0625rem 0.5rem;
-  font-size: 0.72rem; font-weight: 700; line-height: 1.35;
+  font-size: 0.75rem; font-weight: 700; line-height: 1.35;
 }
 .home-gvm-when { margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.45; overflow: hidden; }
 /* The " · " between the date and the time shows only while both sit on one line: each part starts with its
@@ -161,7 +182,7 @@
   display: inline-flex; align-items: center; gap: 0.4rem;
   border-radius: 9999px;
   padding: 0.2rem 0.7rem;
-  font-size: 0.72rem; font-weight: 700;
+  font-size: 0.75rem; font-weight: 700;
   background: rgb(74 222 128 / 0.18);
   color: #bbf7d0;
   box-shadow: inset 0 0 0 1px rgb(74 222 128 / 0.45);
@@ -521,10 +542,10 @@ lite-youtube.home-yt > .lyt-playbtn:focus-visible { outline: 3px solid #fff; out
   text-align: center;
   align-self: flex-start;
 }
-.home-datetile-month { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.home-datetile-month { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .home-datetile-day { margin-top: 0.2rem; font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; }
 /* No opacity here: blending the tone into the soft tile drops the small text below 4.5:1. */
-.home-datetile-wd { margin-top: 0.25rem; font-size: 0.68rem; font-weight: 500; text-transform: capitalize; }
+.home-datetile-wd { margin-top: 0.25rem; font-size: 0.75rem; font-weight: 500; text-transform: capitalize; }
 /* A date RANGE (an event over several days: "MAR · 19–21 · Fri–Sun"): smaller figures so it fits. */
 .home-datetile.is-range .home-datetile-day { font-size: 1.25rem; white-space: nowrap; letter-spacing: -0.01em; }
 .home-datetile.is-range .home-datetile-month, .home-datetile.is-range .home-datetile-wd { white-space: nowrap; letter-spacing: 0.04em; }

@@ -71,11 +71,12 @@ class EventCards(unittest.TestCase):
                 end = i
                 break
         sup = css[start:end]
-        self.assertIn(".cm-event { content-visibility: auto; contain-intrinsic-block-size: auto 23rem; }", sup)
+        self.assertIn(".cm-event { content-visibility: auto; contain-intrinsic-block-size: auto 21.5rem; }", sup)
         # the placeholder follows the median card's height at each width (a reload's scroll position lands on the
-        # same card): one size per breakpoint, every one "auto" (a card drawn once keeps its real height)
+        # same card): one size per breakpoint, every one "auto" (a card drawn once keeps its real height) — since
+        # round 50 its CONTENT box (the browser adds the card's padding on top: Back landed up to 1,000px off)
         sizes = re.findall(r"@media \(width >= (\d+)rem\) \{ \.cm-event \{ contain-intrinsic-block-size: auto ([\d.]+)rem; \} \}", sup)
-        self.assertEqual(sizes, [("40", "20"), ("64", "23"), ("72", "17"), ("96", "15"), ("120", "13.5")])
+        self.assertEqual(sizes, [("40", "14"), ("64", "16"), ("72", "13.5"), ("96", "12.25"), ("120", "11")])
         self.assertIn(".cm-event:has(.cm-menu[open]) { content-visibility: visible; }", sup)
         self.assertIn("@media print { .cm-event { content-visibility: visible; } }", css)
         # (nowhere else on a card: the guard must hold for every content-visibility: auto on a card; since round 35 the

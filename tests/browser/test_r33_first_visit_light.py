@@ -54,7 +54,8 @@ class FirstVisitLight(unittest.TestCase):
                 state = page.evaluate(STATE)
                 self.assertEqual(state["theme"], "light", path)
                 self.assertEqual(state["bars"], [LIGHT_BAR], path)
-                self.assertEqual(state["scheme"], "light", path)
+                # "only light" since round 50 (main.css): a browser that darkens sites by itself leaves the page light
+                self.assertEqual(state["scheme"], "light only", path)
                 self.assertIsNone(state["saved"], f"/{path}: nothing saved until the visitor chooses")
                 self.assertEqual(errors, [], path)
                 page.close()

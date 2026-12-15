@@ -897,6 +897,14 @@ Posts that still lack a caption, a picture or a type are completed from their ow
 example, was made on 13 April 2026). The picture is saved at once as a small WebP in
 `src/assets/cache/ig/`, because Instagram's own picture links expire.
 
+A post's title is its caption's first line and its summary the caption's first 400 characters; its language is that
+of those words (`instagram.py` `shown_lang`), else the account's (Grapevine English, La Viña Spanish). Since round 50
+a caption written in several languages — AA Grapevine's "Important Update: 2027 Price Increase … /// Aviso
+importante … /// Avis important …" — is the language it starts in, the words the site shows: judged on the whole
+caption, the Spanish part's accents made that English post "Spanish". Every run judges again, on their saved
+words, the posts it keeps from earlier runs too (`rejudge_langs`) — also the ones it did not fetch today, which are
+most of them: words that tell nothing keep the language the post had.
+
 **Settings:**
 
 ```yaml

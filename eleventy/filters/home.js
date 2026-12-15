@@ -12,7 +12,7 @@
 // The end of a Central-time day (an all-day event is upcoming through its last day), who holds an event and the time
 // range /events/ writes (clockRange). (Where a home event links: its own page — evHref, eleventy/filters/event-links.js,
 // since round 37.)
-import { eventEndMs, eventHost, clockRange } from "./committee.js";
+import { eventEndMs, eventHost, clockRange, timeNotListedLabel } from "./committee.js";
 // the site's time zone: config/site.yml site.timezone (America/Chicago)
 import { TZ } from "../../eleventy.config.js";
 // an event over several days, not one that only runs past midnight: the rule of every page
@@ -253,7 +253,7 @@ export default function (eleventyConfig, helpers) {
      the place is in the page language (content/events `location_es` → i18n.location). An event with
      no place but an online link (La Viña's monthly workshop on Zoom) says where in words instead —
      `online`: "Online on Zoom" / "En línea por Zoom", as its card on /events/ does. */
-  eleventyConfig.addFilter("homeEventInfo", (e, lang = "en") => {
+  eleventyConfig.addFilter("homeEventInfo", (e, lang = "en", site = null) => {
     const x = (e && e.extra) || {};
     const loc = LOCALES[lang] || "en-US";
     const s = x.start || (e && e.date) || "";
@@ -294,8 +294,13 @@ export default function (eleventyConfig, helpers) {
         ? capital(fr(a, b, { weekday: "short", month: "short", day: "numeric", year: "numeric" }))
         : capital(fr(time(s), time(x.end), { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }));
     } else if (dateOnly) {
-      // An outside calendar that only gives a date: the time isn't listed (as on /events/), not "all day".
-      when = translateKey(e && e.source === "calendar" ? "home.time_not_listed" : "home.all_day", lang);
+      // An outside calendar that only gives a date: the time isn't listed (as on /events/), not "all day" — since round
+      // 50's acceptance in its own page's words (committee.js timeNotListedLabel: "Time not announced yet", with a
+      // moved date's usual time — `site`'s series —, or "Time not listed — see the organizer's page"), never "see event
+      // details" (the page said nothing more)
+      when = e && e.source === "calendar"
+        ? timeNotListedLabel({ seriesOf: String(x.series_of || ""), linkExternal: /^https?:\/\//.test(String(e.url || "")) }, site, lang)
+        : translateKey("home.all_day", lang);
     } else {
       // "7:00 – 9:00 PM CDT"; one that ends after midnight "7:00 PM – 12:00 AM CST" (as on /events/: clockRange) —
       // not Intl's "12/31/2026, 7:00 PM – 1/1/2027, 12:00 AM"; over 12 hours into the next day, the day at both

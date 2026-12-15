@@ -978,7 +978,8 @@ class MachineNames(unittest.TestCase):
                          {"album-international-equivalent": "en", "album-2026-displays": "en", "album-historical-archive": "es", "covers-gv-2026": "es"})
         self.assertEqual(set(langs["en"].values()), {"en"})
         es, en = self.r["pages"]["es"], self.r["pages"]["en"]
-        for slug, name in (("album-2026-displays", "2026 Displays"), ("album-international-equivalent", "International-Equivalent")):
+        # (round 50, a11y-8: a folder's name in one hyphenated word is read with spaces in the headings — its title stays)
+        for slug, name in (("album-2026-displays", "2026 Displays"), ("album-international-equivalent", "International Equivalent")):
             with self.subTest(album=slug):
                 self.assertRegex(es, rf'<h2 id="{slug}-h" class="h-section[^"]*" lang="en">{name}</h2>')
                 self.assertIn(f'<h3 class="h-card truncate group-hover:text-gv" lang="en">{name}</h3>', es)

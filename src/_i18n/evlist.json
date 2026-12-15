@@ -3,7 +3,7 @@
   "evlist.kind.workshop": { "en": "Workshops", "es": "Talleres" },
   "evlist.kind.area": { "en": "Assemblies & ACMs", "es": "Asambleas y ACM" },
   "evlist.kind.booth": { "en": "Literature booths", "es": "Mesas de literatura" },
-  "evlist.kind.online": { "en": "Online meetings", "es": "Reuniones en línea" },
+  "evlist.kind.online": { "en": "Online", "es": "En línea" },
   "evlist.kind.committee": { "en": "Committee", "es": "Comité" },
   "evlist.kind.calendar": { "en": "GV & LV calendars", "es": "Calendarios de GV y LV" },
   "evlist.kind.other": { "en": "Other", "es": "Otros" },

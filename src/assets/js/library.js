@@ -9,7 +9,9 @@
      - filters with live counts — Source, Type, Format, Language, Year, Panel (once the committee's files span two
        panels), multi-select within a group, every group at once; a document with editions in several languages
        (`ls`) counts in each of them — and the "Only new" toggle
-     - quick collections, sort, card/list view, "Load more" paging (focus moves to the first new card); the
+     - quick collections (since round 50 their numbers follow the search and the filters), sort, card/list view, "Load
+       more" paging (focus moves to the first new card); the old price sheets (`op`, "Earlier prices") after the current
+       documents and, in a search, the newer of two documents first (round 50: tier, recency); the
        committee's pinned flyers first whenever the list shows flyers only (Type "Flyers" alone, or the Flyers
        collection) in the default order with no search — the Portfolio's Flyers rule
      - shareable URLs: ?q=&src=&cat=&fmt=&lang=&year=&panel=&new=1&col=&sort=&view= (comma lists; Back works)
@@ -218,7 +220,9 @@
     return f === "src" ? d.s : f === "lang" ? d.l : f === "cat" ? d.c : f === "fmt" ? d.ft || "pdf"
       : f === "panel" ? (d.pn ? String(d.pn) : "") : d.d ? d.d.slice(0, 4) : "";
   }
-  function isNew(d) { return !!(d.n && !d.or); } // (a file no page links any more shows no "New" either)
+  // (a file no page links any more shows no "New" either, nor an old price sheet: the build never marks one so —
+  // libraryDoc — and the page agrees whatever its index says)
+  function isNew(d) { return !!(d.n && !d.or && !d.op); }
   // Facet values of a document: one each, except the languages of all its editions.
   function vals(f, d) { return f === "lang" && d.ls && d.ls.length ? d.ls : [val(f, d)]; }
   function passes(f, d) {
@@ -494,6 +498,19 @@
   }
 
   /* ---------- compute + render ---------- */
+  /* (since round 50) A document's place before any other order: the current documents, then the files no page links any
+     more, then the old price sheets (`op`: extra.old_prices, replaced by AA Grapevine's newest prices — "Earlier prices" on
+     the card) — eleventy/filters/library.js libraryTier, the list's own order. A–Z is the titles' order alone. */
+  function tier(d) { return (d.op ? 2 : 0) + (d.or ? 1 : 0); }
+  /* (since round 50) …and in a search the newer of two documents with the same words first, as the site search ranks
+     (search.js boostDocument): up to ×1.25 for today's, nothing for one two years old or undated. Before, "prices" listed
+     the 2024 postcards above December 2026's price notice. */
+  var DAY_MS = 864e5;
+  function recency(d) {
+    if (!d.d) return 1;
+    var age = (Date.now() - new Date(d.d + "T12:00:00Z").getTime()) / DAY_MS;
+    return isNaN(age) ? 1 : 1 + 0.25 * Math.max(0, Math.min(1, 1 - age / 730));
+  }
   function compute() {
     var q = state.q.trim(), base;
     termsById = null;
@@ -502,22 +519,24 @@
       var r = kit.search(ensureIndex(), q);
       partial = r.partial;
       termsById = {};
-      // Files no page links to any more rank below live ones with a similar score; documents found only through
-      // the other language's words (h.alt: "padrino" for "sponsor") come after the rest.
-      var hits = r.hits.map(function (h, i) { return { h: h, i: i, sc: h.score * (docs[h.id].or ? 0.5 : 1) }; });
-      hits.sort(function (a, b) { return (a.h.alt ? 1 : 0) - (b.h.alt ? 1 : 0) || b.sc - a.sc || a.i - b.i; });
+      // Files no page links to any more rank below live ones with a similar score, older ones below newer ones
+      // (recency); documents found only through the other language's words (h.alt: "padrino" for "sponsor") come after
+      // the rest — and after all of them (since round 50) the old price sheets: "price" lists the prices of today first.
+      var hits = r.hits.map(function (h, i) { var d = docs[h.id]; return { h: h, i: i, op: d.op ? 1 : 0, sc: h.score * (d.or ? 0.5 : 1) * recency(d) }; });
+      hits.sort(function (a, b) { return a.op - b.op || (a.h.alt ? 1 : 0) - (b.h.alt ? 1 : 0) || b.sc - a.sc || a.i - b.i; });
       base = hits.map(function (x) { termsById[x.h.id] = x.h.terms; return docs[x.h.id]; });
     } else base = docs;
-    if (state.col) {
-      var code = COLS[state.col].code;
-      base = base.filter(function (d) { return (d.co || "").indexOf(code) !== -1; });
-    }
+    var inCol = state.col ? COLS[state.col].code : "";
     // Faceted counts: each facet counts over items matching every OTHER facet (and "Only new"); "Only new" counts the
-    // new ones among the items every facet lets through.
-    var counts = { src: {}, cat: {}, fmt: {}, lang: {}, year: {}, panel: {}, nw: 0 }, out = [], nf = FACETS.length;
+    // new ones among the items every facet lets through. (Since round 50) the quick collections count what each would
+    // show instead of the one chosen: the search's documents that every facet and "Only new" let through (`col`, by
+    // the collection's letter) — the tiles kept the whole list's numbers ("Flyers & postcards 72" for 3).
+    var counts = { src: {}, cat: {}, fmt: {}, lang: {}, year: {}, panel: {}, nw: 0, col: {} }, out = [], nf = FACETS.length;
     base.forEach(function (d) {
       var pass = FACETS.map(function (f) { return passes(f, d); });
-      var fresh = isNew(d), all = pass.every(Boolean);
+      var fresh = isNew(d), all = pass.every(Boolean), co = d.co || "";
+      if (all && (fresh || !state.nw)) for (var c = 0; c < co.length; c++) if (co.indexOf(co[c]) === c) counts.col[co[c]] = (counts.col[co[c]] || 0) + 1;
+      if (inCol && co.indexOf(inCol) === -1) return;
       if (all && fresh) counts.nw++;
       if (all && (fresh || !state.nw)) out.push(d);
       if (state.nw && !fresh) return;
@@ -528,9 +547,9 @@
     });
     var sort = effectiveSort();
     // (the default order with flyers only: the committee's pinned flyers first, in their order — `pin`)
-    if (sort === "new" && !q && flyersOnly()) out.sort(function (a, b) { return (a.pin || 1e9) - (b.pin || 1e9) || a._i - b._i; });
-    else if (sort === "new") out.sort(function (a, b) { return a._i - b._i; });
-    else if (sort === "old") out.sort(function (a, b) { return (a.or ? 1 : 0) - (b.or ? 1 : 0) || (a.d ? 0 : 1) - (b.d ? 0 : 1) || b._i - a._i; });
+    if (sort === "new" && !q && flyersOnly()) out.sort(function (a, b) { return (a.pin || 1e9) - (b.pin || 1e9) || tier(a) - tier(b) || a._i - b._i; });
+    else if (sort === "new") out.sort(function (a, b) { return tier(a) - tier(b) || a._i - b._i; });
+    else if (sort === "old") out.sort(function (a, b) { return tier(a) - tier(b) || (a.d ? 0 : 1) - (b.d ? 0 : 1) || b._i - a._i; });
     else if (sort === "az") out.sort(function (a, b) { return a.t.localeCompare(b.t, LANG, { sensitivity: "base", numeric: true }); });
     list = out;
     return counts;
@@ -562,13 +581,25 @@
       }).join("") + "</p>";
   }
 
+  /* (since round 50) A Drive picture's smaller files for a card's srcset, as the page's own cards have them (eleventy/filters/
+     library.js thumbSrcset: =w240 / =w400 / =w600; sizes="auto": the width the card really draws it) — " srcset=… sizes=…"
+     to put in the tag, "" for any other picture. The list view draws a first page 76 px wide on a phone, and the
+     600-pixel file came for it. */
+  var THUMB_WIDTHS = [240, 400, 600];
+  function thumbSet(u) {
+    u = String(u || "");
+    if (!/^https:\/\/lh3\.googleusercontent\.com\/[\w./-]+=w\d+$/.test(u)) return "";
+    return ' srcset="' + esc(THUMB_WIDTHS.map(function (w) { return u.replace(/=w\d+$/, "=w" + w) + " " + w + "w"; }).join(", ")) +
+      '" sizes="auto, (min-width: 40rem) 300px, 100vw"';
+  }
+
   function renderCard(d) {
     var terms = termsById && termsById[d._i];
     var t = d.t, title = kit.highlight(t, terms);
     // d.o only exists when d.t is a translation; else d.t IS the original title, in language tl.
     var tl = d.tl || d.l || "";
     var ft = d.ft || "pdf", ref = d.r != null ? refs[d.r] : null;
-    var th = d.th ? esc(kit.href(d.th)) : "";
+    var th = d.th ? esc(kit.href(d.th)) : "", ths = thumbSet(d.th);
     // a committee file's download is the Portfolio's (none for a form, none Drive can't hand over); a crawled PDF is its own
     var dlu = d.s === "neta" ? d.dl || "" : d.dl || d.u;
     var open = esc(kit.href(d.u)), tA = { title: t };
@@ -595,16 +626,21 @@
     // name for screen readers
     var catName = esc(cats[d.c] || d.c), short = CFG.catShort && Object.prototype.hasOwnProperty.call(CFG.catShort, d.c) ? CFG.catShort[d.c] : "";
     var catBadge = short ? '<span aria-hidden="true">' + esc(short) + '</span><span class="sr-only">' + catName + "</span>" : catName;
+    var langHelp = d.l ? (CFG.langTitle && CFG.langTitle[d.l]) || (CFG.langs && CFG.langs[d.l]) || d.l : "";
+    var opHelp = d.op ? kit.fill(S.oldPricesHelp, { date: kit.fmtYmd(d.op, "long") }) : "";
 
     // (is-deck: a deck's first slide, shown whole — in the list view its column takes what the card can spare)
     return '<article class="lib-card is-fresh' + (d.or ? " is-orphan" : "") + (ft === "slides" && th && d.tf ? " is-deck" : "") + '" id="doc-' + esc(String(d.id).replace(/:/g, "-")) + '">' +
       '<div class="lib-media"><div class="lib-tile" data-tone="' + esc(d.s) + '" aria-hidden="true"><span class="lib-sheet"><span class="lib-sheet-icon">' +
       icon(CFG.catIcons[d.c] || "file-text", "size-6") + '</span><span class="lib-sheet-lines"></span>' + (ft !== "pdf" ? '<span class="lib-sheet-ft">' + esc(CFG.ft[ft] || ft) + "</span>" : "") + "</span></div>" +
-      (th && d.tf ? '<img class="lib-th-blur" src="' + th + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
-      (th ? "<img" + (d.tf ? ' class="lib-th-fit"' : "") + ' src="' + th + '" alt="' + esc(t) + '" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
-      (d.n && !d.or ? '<span class="badge-new lib-new">' + esc(S.isNew) + "</span>" : "") + "</div>" +
+      (th && d.tf ? '<img class="lib-th-blur" src="' + th + '"' + ths + ' alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
+      (th ? "<img" + (d.tf ? ' class="lib-th-fit"' : "") + ' src="' + th + '"' + ths + ' alt="' + esc(t) + '" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : "") +
+      (isNew(d) ? '<span class="badge-new lib-new">' + esc(S.isNew) + "</span>" : "") + "</div>" +
       '<div class="lib-body"><div class="lib-badges">' + srcBadge(d.s) + '<span class="badge-muted">' + catBadge + "</span>" +
-      (d.l && d.l !== LANG ? '<span class="badge-muted uppercase" title="' + esc(CFG.langTitle[d.l] || "") + '">' + esc(d.l) + "</span>" : "") +
+      // (the document's language: its code to the eye, its words to a screen reader — since round 50, as the page's own
+      // cards; an old price sheet's "Earlier prices", the day its prices were replaced in its title and for screen readers)
+      (d.l && d.l !== LANG ? '<span class="badge-muted" title="' + esc(langHelp) + '"><span class="uppercase" aria-hidden="true">' + esc(d.l) + '</span><span class="sr-only">' + esc(langHelp) + "</span></span>" : "") +
+      (d.op ? '<span class="badge-muted lib-old" title="' + esc(opHelp) + '">' + icon("history", "size-3") + " " + esc(S.oldPrices) + '<span class="sr-only">: ' + esc(opHelp) + "</span></span>" : "") +
       (d.pin ? '<span class="badge-lv">' + icon("pin", "size-3") + " " + esc(S.pinned) + "</span>" : "") +
       (CFG.multiPanel && d.pn && panels[d.pn] ? '<span class="badge-muted">' + icon("layers", "size-3") + " " + esc(panels[d.pn]) + "</span>" : "") + "</div>" +
       '<h3 class="lib-title"' + (!d.o && tl && tl !== LANG ? ' lang="' + esc(tl) + '"' : "") + '><a href="' + open + '" target="_blank" rel="noopener">' + title + "</a></h3>" +
@@ -615,9 +651,11 @@
       (ref ? '<p class="lib-ref">' + esc(S.foundOn) + ' <a href="' + esc(kit.href(ref[0])) + '" target="_blank" rel="noopener">' + esc(ref[1]) + "</a></p>" : "") +
       (d.or ? '<p class="lib-orphan">' + icon("unlink", "size-3.5") + "<span>" + esc(S.orphan) + "</span></p>" : "") +
       (d.m ? '<p class="lib-auto"><span class="auto-note" title="' + esc(S.autoHelp) + '">' + icon("languages", "size-3") + " " + esc(S.auto) + "</span></p>" : "") +
-      // a committee deck that is also a web presentation: the fixed-copy note + "Present on the web"
-      (d.wd ? '<div class="lib-web"><p class="lib-web-note">' + icon("refresh-cw", "size-3.5") + "<span>" + esc(S.presentNote) + "</span></p>" +
-        '<a class="btn-primary btn-sm lib-web-btn" href="' + esc(kit.href(CFG.present)) + "?present=" + encodeURIComponent(d.wd) + '">' + icon("presentation", "size-4") + " " + esc(S.presentWeb) +
+      // a committee deck that is also a web presentation: "Present on the web" — since round 50 a secondary button, the
+      // fixed-copy note its title and its description (the page's one #lib-present-note — documents.njk: no longer a line in
+      // every card)
+      (d.wd ? '<div class="lib-web">' +
+        '<a class="btn-secondary btn-sm lib-web-btn" href="' + esc(kit.href(CFG.present)) + "?present=" + encodeURIComponent(d.wd) + '" title="' + esc(S.presentNote) + '" aria-describedby="lib-present-note">' + icon("presentation", "size-4") + " " + esc(S.presentWeb) +
         '<span class="sr-only">: ' + esc(t) + "</span></a></div>" : "") +
       '<div class="lib-actions">' + actions + "</div></div></article>";
   }
@@ -716,6 +754,14 @@
       if (nEl) nEl.textContent = num(counts.nw);
       newChip.toggleAttribute("data-zero", !counts.nw);
     }
+    // (since round 50) the quick collections' numbers: what each would show now (compute: counts.col) — with no search
+    // and no filter the whole list's, as the page was built; a tile with nothing for it dimmed (data-zero), still a button
+    colBtns.forEach(function (b) {
+      var c = COLS[b.getAttribute("data-col")], n = c ? counts.col[c.code] || 0 : 0;
+      var el = b.querySelector(".lib-col-n");
+      if (el && el.textContent !== num(n)) el.textContent = num(n);
+      b.toggleAttribute("data-zero", !n);
+    });
     partialEl.hidden = !partial;
     renderStatus();
     renderEmpty();
@@ -751,11 +797,14 @@
   function reducedMotion() {
     return window.GV && window.GV.reducedMotion ? window.GV.reducedMotion() : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
-  function revealResults() {
+  // `now`: a jump on arrival (an old #lib-all / #doc-list / #docs-* link from another page) — at once, as every other
+  // arrival on the site lands (app.js: arrival jumps never animate; round 50's acceptance: it glided for 0.4–0.8 s, from
+  // ~0.8 s after the page opened); a click on this page (a filter, "Show N documents", a link here) still glides
+  function revealResults(now) {
     var h = $("lib-results-h");
     if (!h) return;
     var top = h.getBoundingClientRect().top;
-    if (top > window.innerHeight * 0.7 || top < 0) h.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    if (top > window.innerHeight * 0.7 || top < 0) h.scrollIntoView({ behavior: now || reducedMotion() ? "auto" : "smooth", block: "start" });
   }
 
   /* ---------- events ---------- */
@@ -881,7 +930,7 @@
   load();
   // an old #docs-<category> / #doc-list: the list in view (once the filters are set); #how-docs: the how-to, open — and
   // again once the list is in (load, above), unless the visitor scrolls, taps or types first
-  if (fromHash) { writeUrl(); revealResults(); }
+  if (fromHash) { writeUrl(); revealResults(true); }
   else if (openTarget(hashId())) {
     arrivedAt = hashId();
     var movedOn = function () { arrivedAt = ""; };

@@ -50,11 +50,14 @@
 {%- set series = m.mode == "series" -%}
 {%- set tone = ev | eventTone -%}
 {%- set selfAbs = page.url | siteUrl(site) -%}
-{%- set when = share.series.recurrence if series else (ev.rangeLabel if ev.multiDay else ev.shareWhen) -%}
+{#- (round 50: an event's day and time in its own page's words — its Quick facts' "When": never "see event details" here,
+    on the details themselves) -#}
+{%- set when = m.when -%}
 {%- set title = share.series.title if series else ev.title -%}
 {%- set h1 = title if series else share.head.title -%}
 {%- set kindName = share.kind.label | t(lang) -%}
-{%- if share.ld %}{%- set ld = ev | cmEventPageLd(site, lang, selfAbs) -%}{% if ld %}<script type="application/ld+json">{{ ld | rpJson | safe }}</script>{% endif %}{% endif %}
+{#- (round 50: its Event's inLanguage is the language its Quick facts say — m.held: "English and Spanish" → ["en", "es"]) -#}
+{%- if share.ld %}{%- set ld = ev | cmEventPageLd(site, lang, selfAbs, m.held) -%}{% if ld %}<script type="application/ld+json">{{ ld | rpJson | safe }}</script>{% endif %}{% endif %}
 {#- the hero's actions, above the fold on a phone: while it is to come, Join online (an online event: its link — or, an
     online event whose link is shared on request, "Ask by e-mail for the Zoom link": committee.js askLink), Add
     to calendar (the FULL Google / Outlook links, the .ics file — one event: no weight to save) and Directions (a map
@@ -65,7 +68,11 @@
     page's own card at the end (#subscribe), not /events/' (it landed ~600px past it there). -#}
 {%- set maps = [] -%}{%- for f in m.facts %}{% if f.map and maps.push(f.map) %}{% endif %}{% endfor -%}
 {%- set mapHref = maps[0] if not ev.past else "" -%}
-{% call ui.pageHero(lang, h1, m.hero | escape, "repeat" if series else "calendar-days", kindName) %}
+{#- (round 50) the hero's line: its day for machines too (<time datetime>: m.heroIso, its start), and its " · " never
+    starting a line -#}
+{%- set heroLine = m.hero | escape | replace(" · ", "&nbsp;· ") -%}
+{%- set heroSub = ('<time datetime="' + m.heroIso + '">' + heroLine + '</time>') if m.heroIso else heroLine -%}
+{% call ui.pageHero(lang, h1 | cmGlueRange | safe, heroSub, "repeat" if series else "calendar-days", kindName) %}
   <div class="hero-actions evp-hero-actions">
     {%- if not ev.past %}
     {%- if ev.online %}
@@ -77,8 +84,8 @@
     <details class="cm-menu">
       <summary class="{{ 'btn-on-dark' if (ev.online or ev.askLink) else 'btn-light' }}">{% icon "calendar-plus", "size-4" %} {{ ("evpage.add_next" if series else "common.add_to_calendar") | t(lang) }}</summary>
       <div class="cm-menu-panel">
-        <a href="{{ ev.gcal }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar</a>
-        <a href="{{ ev.outlook }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com</a>
+        <a href="{{ ev.gcal }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+        <a href="{{ ev.outlook }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
         <button type="button" data-cm-ics="{{ ev.icsData | json }}" data-cm-js>{% icon "download", "size-4" %} {{ "committee.cal.ics_file" | t(lang) }}</button>
         {%- if series %}
         <a href="#subscribe">{% icon "calendar-sync", "size-4" %} {{ "evpage.add_every" | t(lang) }}</a>
@@ -97,8 +104,10 @@
   </div>
 {% endcall %}
 
+{#- (round 50) the body's column starts where the hero's title does, as on every other page (it was centred: from
+    1280px two left edges, 83px apart at 1280, 380 at 1920) -#}
 <div class="container-page section pt-6 sm:pt-8">
-<div class="mx-auto max-w-5xl">
+<div class="max-w-5xl">
   {#- (its last step: the page's own title — with its day —, as the site's graph names it: base.njk) -#}
   {{ evp.crumbs(m.crumbs, share.head.title) }}
   {{ evp.banners(m.banners) }}
@@ -156,7 +165,7 @@
             {#- (how to join: only while it is still to come — the number moves to the next line in one piece; never
                 quoted by search engines, data-nosnippet) -#}
             {% if ev.meetingId and not ev.past %}<li class="inline-flex items-center gap-1.5">{% icon "hash", "size-4 text-faint" %} <span>{{ ev.meetingIdKey | t(lang) }} <span class="inline-block whitespace-nowrap font-mono font-medium text-ink" translate="no" data-nosnippet>{{ ev.meetingId }}</span></span></li>{% endif %}
-            {% if ev.contact %}<li class="inline-flex min-w-0 items-center gap-1.5">{% icon "mail", "size-4 shrink-0 text-faint" %} <a class="link tap-link min-w-0 break-words" href="mailto:{{ ev.contact }}" translate="no"><span class="sr-only">{{ "committee.events.contact" | t(lang) }}: </span>{{ ev.contact | replace("@", "@<wbr>") | safe }}</a></li>{% endif %}
+            {% if ev.contact %}<li class="inline-flex min-w-0 items-center gap-1.5">{% icon "mail", "size-4 shrink-0 text-faint" %} <a class="link tap-link min-h-6 min-w-0 py-0.5 break-words" href="mailto:{{ ev.contact }}" translate="no"><span class="sr-only">{{ "committee.events.contact" | t(lang) }}: </span>{{ ev.contact | replace("@", "@<wbr>") | safe }}</a></li>{% endif %}
           </ul>
           {%- set foreign = not ev.ownWords and ev.item.lang and ev.item.lang != lang and ev.item.lang != "und" and not (ev.item | machineFor(lang)) -%}
           {#- the whole description while it is to come (a meeting ID, Meet code, passcode or meeting address in it:
@@ -164,18 +173,34 @@
           {% if ev.past %}
           {% if m.summary %}<p class="mt-4 text-[0.95rem] leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ m.summary | excerpt(2000) | escape | cmNoSnippet | cmGlueTimes | safe }}</p>{% endif %}
           {% elif ev.body %}
-          <div class="prose-site cm-md mt-4 max-w-none text-[0.95rem]"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.body | md({ h: 2, lang: lang, name: ev.title }) | cmNoSnippet | cmGlueTimes | safe }}</div>
+          {#- (round 50, print-5) on paper each link of its text prints its address after its words ("Agenda
+              (docs.google.com/document/d/…)"): the md filter's `paper` option, as the bulletin's posts (committee.css) -#}
+          <div class="prose-site cm-md mt-4 max-w-none text-[0.95rem]"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.body | md({ h: 2, lang: lang, name: ev.title, paper: { site: site.url, page: selfAbs } }) | cmNoSnippet | cmGlueTimes | safe }}</div>
           {% elif ev.summary %}
           <p class="mt-4 text-[0.95rem] leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ ev.summary | excerpt(2000) | escape | cmNoSnippet | cmGlueTimes | safe }}</p>
           {% endif %}
           {% if ev.item | machineFor(lang) %}<p class="mt-1.5">{{ ui.autoNote(ev.item, lang) }}</p>{% endif %}
           {#- the card's buttons (committee.css .cm-ev-actions): its flyer, its outside page (.ev-org-btn, as on /events/:
               events.njk organizerButton) and Share — Join online and Add to calendar are in the hero -#}
+          {#- (round 50, print-5) on paper the buttons are left off the sheet: the flyer's and the organizer's page's
+              addresses instead, to type in -#}
+          {%- set orgOut = ev.link and ev.linkExternal and ev.link != (ev.flyer.view if ev.flyer else "") %}
+          {#- (round 50) a magazine's listing written up by hand (`type: calendar`, its own organizer named above): its
+              outside page is that magazine's calendar — "La Viña calendar ↗", never "Organizer's page" (as events.njk
+              organizerButton) -#}
+          {%- set calPage = ev.item and ev.item.category == "manual" and (ev.category == "lv-calendar" or ev.category == "gv-calendar") %}
+          {%- set orgWord = (("committee.events.badge_lv" if ev.category == "lv-calendar" else "committee.events.badge_gv") | t(lang)) if calPage else ("evlist.organizer" | t(lang)) %}
+          {%- if (ev.flyer and ev.flyer.view) or orgOut %}
+          <p class="evp-paper-links hidden print:block mt-3 text-sm text-ink">
+            {%- if ev.flyer and ev.flyer.view %}<span class="block">{{ "committee.events.flyer" | t(lang) }}: <span class="break-all" translate="no">{{ ev.flyer.view | paperUrl(site) }}</span></span>{% endif %}
+            {%- if orgOut %}<span class="block">{{ orgWord }}: <span class="break-all" translate="no">{{ ev.link | paperUrl(site) }}</span></span>{% endif -%}
+          </p>
+          {%- endif %}
           <div class="cm-ev-actions">
             <div class="cm-ev-btns">
             {{ ui.flyerButton(ev.flyer, ev.title, lang) }}
-            {% if ev.link and ev.linkExternal and ev.link != (ev.flyer.view if ev.flyer else "") %}
-            <a class="btn-secondary btn-sm ev-org-btn" href="{{ ev.link }}" target="_blank" rel="noopener">{% icon "external-link", "size-4" %} <span class="sm:hidden" aria-hidden="true">{{ "evlist.organizer_short" | t(lang) }}</span><span class="max-sm:sr-only">{{ "evlist.organizer" | t(lang) }}</span> <span aria-hidden="true">↗</span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+            {% if orgOut %}
+            <a class="btn-secondary btn-sm ev-org-btn" href="{{ ev.link }}" target="_blank" rel="noopener">{% icon "external-link", "size-4" %} {% if calPage %}<span>{{ orgWord }}</span>{% else %}<span class="sm:hidden" aria-hidden="true">{{ "evlist.organizer_short" | t(lang) }}</span><span class="max-sm:sr-only">{{ "evlist.organizer" | t(lang) }}</span>{% endif %} <span aria-hidden="true">↗</span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
             {% endif %}
             </div>
             <button type="button" class="btn-ghost btn-sm max-sm:mt-2 sm:max-xl:px-2.5" data-js-only data-share="{{ selfAbs }}" data-share-title="{{ ev.title }}" data-share-text="{{ when }}">{% icon "share-2", "size-4" %}<span class="sm:max-xl:sr-only">{{ "common.share" | t(lang) }}</span></button>
@@ -220,7 +245,7 @@
     {%- if y.dates | length %}
     <ul class="ev-series-dates" role="list">
       {%- for d in y.dates %}
-      <li>{% if d.href %}<a class="ev-series-date" href="{{ d.href }}">{% else %}<span class="ev-series-date">{% endif %}{{ d.label }}<span class="sr-only">{{ d.tail }}</span>{% if d.moved %} <span class="ev-series-moved">{{ "evlist.moved" | t(lang) }}</span>{% endif %}{% if d.href %}</a>{% else %}</span>{% endif %}</li>
+      <li>{% if d.href %}<a class="ev-series-date" href="{{ d.href }}">{% else %}<span class="ev-series-date">{% endif %}<time datetime="{{ d.iso }}">{{ d.label }}</time><span class="sr-only">{{ d.tail }}</span>{% if d.moved %} <span class="ev-series-moved">{{ "evlist.moved" | t(lang) }}</span>{% endif %}{% if d.href %}</a>{% else %}</span>{% endif %}</li>
       {%- endfor %}
     </ul>
     {%- endif %}
@@ -235,7 +260,7 @@
     {{ evp.head("evp-pastdates-h", "evpage.sec.past_dates" | t(lang), "", "history") }}
     <ul class="ev-series-dates evp-past-dates" role="list">
       {%- for d in m.pastDates %}
-      <li><a class="ev-series-date" href="{{ d.href }}">{{ d.label }}<span class="sr-only">{{ d.tail }}</span></a></li>
+      <li><a class="ev-series-date" href="{{ d.href }}"><time datetime="{{ d.iso }}">{{ d.label }}</time><span class="sr-only">{{ d.tail }}</span></a></li>
       {%- endfor %}
     </ul>
   </section>
@@ -302,7 +327,11 @@
     <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {% if mo and mo.gv %}{{ evp.issue(mo.gv, "gv") }}{% endif %}
       {% if mo and mo.lv %}{{ evp.issue(mo.lv, "lv") }}{% endif %}
-      {% if showNewest %}{{ evp.issue({ label: newest.label | homeIssueLabel(lang), theme: newest.topic, themeLang: newest.topicLang, url: newest.url, cover: newest.cover, soon: not newest.url }, m.latest, "evpage.sec.latest" | t(lang)) }}{% endif %}
+      {#- (round 50: the newest issue is out — it has its stories —, never "Coming soon": without its page yet, /read/'s
+          section of it) -#}
+      {% if showNewest %}
+      {%- set newestUrl = newest.url if newest.url else (("/read/#" + m.latest + "-current") | lurl(lang)) %}
+      {{ evp.issue({ label: newest.label | homeIssueLabel(lang), theme: newest.topic, themeLang: newest.topicLang, url: newestUrl, ext: (true if newest.url else false), cover: newest.cover, soon: false }, m.latest, "evpage.sec.latest" | t(lang)) }}{% endif %}
     </div>
   </section>
   {%- endif %}

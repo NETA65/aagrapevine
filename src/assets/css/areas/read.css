@@ -161,7 +161,7 @@
 /* Table of contents: small group headings; phones show the first 6 stories until "Show all" is opened */
 .read-toc-head {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
-  padding: 0.5rem 0.75rem 0.25rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.5rem 0.75rem 0.25rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
 }
 @media (width < 40rem) {
   .read-toc:not(:has(.read-more[open])) .read-sm-extra { display: none; }
@@ -180,7 +180,7 @@
 /* "Subscriber story" — quiet, friendly, never alarming */
 .read-sub-badge {
   display: inline-flex; align-items: center; gap: 0.25rem; border-radius: 999px;
-  padding: 0.05rem 0.55rem; font-size: 0.7rem; line-height: 1.25rem; font-weight: 600;
+  padding: 0.05rem 0.55rem; font-size: 0.75rem; line-height: 1.25rem; font-weight: 600;
   color: var(--c-muted); background: var(--c-surface-2); box-shadow: inset 0 0 0 1px var(--c-line);
 }
 
@@ -583,3 +583,64 @@
   .read-pass-blank { display: inline-block; width: 1in; border-bottom: 0.75pt solid #999; }
   .read-pass-sheet[data-sheet="handover"] .read-pass-foot { margin-top: 10pt; border-top: 1pt solid #bbb; }
 }
+
+/* ---------- (since round 50) Share your story drawn as it is reached (contribute.njk .ct-cv) ----------
+   /contribute/ is ~25 phone screens long (the story recorder alone is 3,000–5,700px): every section was laid out and
+   painted before the page settled. The sections from "What you can send" down are drawn only when they come near the
+   screen (content-visibility), each kept meanwhile at about its own height (contain-intrinsic-block-size: the height
+   of its CONTENT — the property sizes the content box, the section's own padding comes on top —, the median of
+   /contribute/ and /es/contribute/ over the widths of each step, 360–414 / 640–700 / 768–900 / 1024–1150 /
+   1280–1920px, measured in December 2026 — the recorder's as it opens: a guess, tens of pixels off at some widths;
+   "auto" remembers a section once it has been drawn), as the Shop's are (shop.css .shop-cv). Their words still
+   count for find-in-page, the keyboard, screen readers and search engines. Drawn whole: while a jump to a place among
+   or below them crosses them (html.ct-cv-all — an address with #…: contribute.njk's script before them; a link on the
+   page or a #… typed in later: read.js ctCv), so a smooth scroll ends on its section, not where the guessed heights
+   put it — the class goes once the page has settled —; a section whose "Add to my calendar" menu is open (its panel
+   hangs below its card: content-visibility clips at the section's edge — only where :has() works); and on paper. */
+.ct-cv { content-visibility: auto; }
+.ct-cv-what { contain-intrinsic-block-size: auto 112rem; }
+.ct-cv-submit { contain-intrinsic-block-size: auto 75.5rem; }
+.ct-cv-record { contain-intrinsic-block-size: auto 341.5rem; }
+.ct-cv-deadlines { contain-intrinsic-block-size: auto 293rem; }
+.ct-cv-tips { contain-intrinsic-block-size: auto 111rem; }
+.ct-cv-workshop { contain-intrinsic-block-size: auto 52rem; }
+.ct-cv-faq { contain-intrinsic-block-size: auto 37.5rem; }
+.ct-cv-cta { contain-intrinsic-block-size: auto 24rem; }
+@media (width >= 40rem) {
+  .ct-cv-what { contain-intrinsic-block-size: auto 71rem; }
+  .ct-cv-submit { contain-intrinsic-block-size: auto 60rem; }
+  .ct-cv-record { contain-intrinsic-block-size: auto 251.5rem; }
+  .ct-cv-deadlines { contain-intrinsic-block-size: auto 201.5rem; }
+  .ct-cv-tips { contain-intrinsic-block-size: auto 73rem; }
+  .ct-cv-workshop { contain-intrinsic-block-size: auto 40.5rem; }
+  .ct-cv-faq { contain-intrinsic-block-size: auto 36.5rem; }
+  .ct-cv-cta { contain-intrinsic-block-size: auto 18rem; }
+}
+@media (width >= 48rem) {
+  .ct-cv-what { contain-intrinsic-block-size: auto 66.5rem; }
+  .ct-cv-submit { contain-intrinsic-block-size: auto 59.5rem; }
+  .ct-cv-record { contain-intrinsic-block-size: auto 236.5rem; }
+  .ct-cv-deadlines { contain-intrinsic-block-size: auto 176.5rem; }
+  .ct-cv-tips { contain-intrinsic-block-size: auto 68rem; }
+  .ct-cv-workshop { contain-intrinsic-block-size: auto 39rem; }
+}
+@media (width >= 64rem) {
+  .ct-cv-what { contain-intrinsic-block-size: auto 57rem; }
+  .ct-cv-submit { contain-intrinsic-block-size: auto 35.5rem; }
+  .ct-cv-record { contain-intrinsic-block-size: auto 178rem; }
+  .ct-cv-deadlines { contain-intrinsic-block-size: auto 120.5rem; }
+  .ct-cv-tips { contain-intrinsic-block-size: auto 51rem; }
+  .ct-cv-workshop { contain-intrinsic-block-size: auto 24.5rem; }
+  .ct-cv-faq { contain-intrinsic-block-size: auto 22rem; }
+}
+@media (width >= 80rem) {
+  .ct-cv-what { contain-intrinsic-block-size: auto 43rem; }
+  .ct-cv-submit { contain-intrinsic-block-size: auto 35rem; }
+  .ct-cv-record { contain-intrinsic-block-size: auto 163rem; }
+  .ct-cv-deadlines { contain-intrinsic-block-size: auto 114.5rem; }
+  .ct-cv-tips { contain-intrinsic-block-size: auto 42.5rem; }
+  .ct-cv-workshop { contain-intrinsic-block-size: auto 23rem; }
+}
+.ct-cv-all .ct-cv { content-visibility: visible; }
+@supports selector(:has(*)) { .ct-cv:has(.cm-menu[open]) { content-visibility: visible; } }
+@media print { .ct-cv { content-visibility: visible; } }

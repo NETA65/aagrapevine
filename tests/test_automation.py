@@ -1009,7 +1009,7 @@ class BrowserChecksPackages(unittest.TestCase):
     there, or the job fails at once with "No module named …" (round 12: a browser check that read config/site.yml).
     And (round 38b) its browser step has room for about 260 checks: 40 minutes, inside the job's 50 (45 until the
     offline checks of the build joined it, round 39: BuiltChecks below) — since round 40 (384 checks) 50, inside 60, since
-    round 43 (526 checks) 85, inside 95."""
+    round 43 (526 checks) 85, inside 95, since round 50 (680 checks) 110, inside 120."""
     LOCAL = {"browser", "nodejs", "scripts", "eleventy", "tests"}
     PACKAGE = {"yaml": "pyyaml", "PIL": "pillow", "playwright": "playwright"}
 
@@ -1071,11 +1071,13 @@ class BrowserChecksPackages(unittest.TestCase):
         # (about 46 % room), the job 60
         # (round 43) 526 checks: 2,442 s on GitHub's runner for the 446 before them (December 3, 2026), 2,069 s for all on a
         # quiet PC where the 446 took about 1,650 — about 3,060 s on the runner, more than 50 minutes: 85, the job 95
+        # (round 50) 680 checks: 3,170 s on one Windows PC (December 15, 2026) — at round 43's 1.48 about 4,700 s on the
+        # runner (78 minutes, 92 % of 85): 110 (about 29 % room), the job 120
         job = yaml.safe_load((WF / "check.yml").read_text(encoding="utf-8"))["jobs"]["build"]
         browser = step(job, "Browser checks (focus ring, sticky bar, large text, offline update, script errors)")
-        self.assertEqual((browser["timeout-minutes"], job["timeout-minutes"]), (85, 95))
+        self.assertEqual((browser["timeout-minutes"], job["timeout-minutes"]), (110, 120))
         self.assertGreaterEqual(job["timeout-minutes"], browser["timeout-minutes"] + 5)
-        self.assertGreaterEqual(browser["timeout-minutes"] * 60, 3060 / 0.6, "40 % room for round 43's estimate")
+        self.assertGreaterEqual(browser["timeout-minutes"] * 60, 4700 / 0.75, "25 % room for round 50's estimate")
 
 
 class BuiltChecks(unittest.TestCase):
@@ -1087,7 +1089,17 @@ class BuiltChecks(unittest.TestCase):
     STEP = "Offline checks of this build (Shop, booth display, a Spanish deck, what search engines read)"
     INSTALL = "Install the Python packages the checks of the build read with"
     TARGETS = ["tests.test_shop.BuiltSpecialtySection", "tests.test_shop.BuiltHomeTeaser", "tests.test_booth_page.Built",
-               "tests.test_presentations_spanish.SpanishEvents.test_the_built_pages", "tests.test_r43_seo.Built"]
+               "tests.test_presentations_spanish.SpanishEvents.test_the_built_pages", "tests.test_r43_seo.Built",
+               # (round 50: every round-50 check that reads a build, tests/test_r50_*.py)
+               "tests.test_r50_chrome.FirstVisitLight", "tests.test_r50_chrome.Chrome",
+               "tests.test_r50_chrome.Styles", "tests.test_r50_chrome.Arrival", "tests.test_r50_chrome.NotFound",
+               "tests.test_r50_chrome.FutureParts", "tests.test_r50_chrome.PaperAddress",
+               "tests.test_r50_chrome.HeaderLine", "tests.test_r50_chrome.ForcedColours",
+               "tests.test_r50_chrome.LanguageWords", "tests.test_r50_chrome.DriveButtons",
+               "tests.test_r50_chrome.WorkerBuilt", "tests.test_r50_content.Feeds", "tests.test_r50_content.LlmsTxt", "tests.test_r50_content.Pages",
+               "tests.test_r50_content.Pass2Built", "tests.test_r50_events.Built",
+               "tests.test_r50_events.Pass2Built", "tests.test_r50_pages.Built", "tests.test_r50_pages.Pass2Built",
+               "tests.test_r50_print.Built", "tests.test_r50_search.Built"]
 
     def setUp(self):
         self.job = yaml.safe_load((WF / "check.yml").read_text(encoding="utf-8"))["jobs"]["build"]
@@ -1115,9 +1127,11 @@ class BuiltChecks(unittest.TestCase):
         picked = {re.split(r"[<>=!~ ]", ln, maxsplit=1)[0].lower() for ln in req if re.search(pat, ln, re.I)}
         self.assertEqual(picked, {"requests", "beautifulsoup4", "lxml", "protego", "pyyaml"})
         self.assertIn('python -m pip install -r "$RUNNER_TEMP/built-requirements.txt"', run)
-        # what importing the four modules brings in, beside the standard library and the repository's own modules
+        # what importing the modules brings in, beside the standard library and the repository's own modules
         code = ("import sys, importlib; sys.path[:0] = [sys.argv[1], sys.argv[1] + '/tests']; before = set(sys.modules)\n"
-                "for m in ('test_shop', 'test_booth_page', 'test_presentations_spanish', 'test_r43_seo'): importlib.import_module(m)\n"
+                "for m in ('test_shop', 'test_booth_page', 'test_presentations_spanish', 'test_r43_seo', 'test_r50_chrome',"
+                " 'test_r50_content', 'test_r50_events', 'test_r50_pages', 'test_r50_print', 'test_r50_search'):"
+                " importlib.import_module(m)\n"
                 "import bs4; bs4.BeautifulSoup('<p></p>', 'lxml')\n"
                 "print(' '.join(sorted({n.split('.')[0] for n in set(sys.modules) - before})))")
         r = subprocess.run([sys.executable, "-c", code, str(ROOT)], capture_output=True, text=True, timeout=120)

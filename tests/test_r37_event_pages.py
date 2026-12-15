@@ -322,9 +322,14 @@ class EventPages(unittest.TestCase):
                 self.assertNotIn((lang, h1), h1s, f"the same h1 as {h1s.get((lang, h1))}")
                 h1s[(lang, h1)] = u
                 crumb = text_of(re.search(r'<span aria-current="page">(.*?)</span>', p, re.S).group(1))
-                self.assertEqual(crumb, re.sub(r"\s+", " ", title.split(" · ")[0]))
+                tab = re.sub(r"\s+", " ", title.split(" · ")[0])
                 if "/series/" not in u:
+                    self.assertEqual(crumb, tab)
                     self.assertEqual(h1, crumb)
+                else:
+                    # (round 50's acceptance) a series' tab may show its name alone, without its rule, when its title and
+                    # rule are long (committee.js seriesHeadTitle): the breadcrumb says the whole title
+                    self.assertTrue(crumb == tab or crumb.startswith(tab + " — "), (crumb, tab))
                 # the site graph's breadcrumb is the visible one
                 graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head_of(p), re.S).group(1))["@graph"]
                 ld = next(g for g in graph if g["@type"] == "BreadcrumbList")["itemListElement"]
@@ -382,10 +387,17 @@ class EventPages(unittest.TestCase):
                 hub = self.page(f"/events/series/{key}/")
                 self.assertEqual(body_ld(hub), [])
                 self.assertIn(f'<link rel="alternate" hreflang="es" href="{BASE}/es/events/series/{key}/">', hub)
-                # (its tail: "AA events — NETA 65", "AA events" alone after a title over 60 characters — round 43)
+                # (its tail: "AA events — NETA 65", "AA events" alone after a title over 60 characters — round 43; since
+                # round 50 when the whole tab title with the full tail would be over 65)
+                # (round 50's acceptance) its name alone in the tab when its title, rule and tail are over 65 characters
+                # (committee.js seriesHeadTitle), and "— NETA 65" kept by a title that names none of ours
+                ours = lambda n: re.search(r"Grapevine|La Vi[ñn]a|GV/LV", n)  # noqa: E731
+                tail_of = lambda n: ("AA events" if re.search(r"\bNETA\s*65\b", n) or (ours(n) and len(f"{n} · AA events — NETA 65") > 65)  # noqa: E731
+                                     else "AA events — NETA 65")
                 name = f"{s['title']} — {s['recurrenceDay']}".replace(" · ", " — ")
-                tail = "AA events" if re.search(r"\bNETA\s*65\b", name) or len(name) > 60 else "AA events — NETA 65"
-                self.assertEqual(html.unescape(re.search(r"<title>(.*?)</title>", hub).group(1)), f"{name} · {tail}")
+                if len(f"{name} · {tail_of(name)}") > 65:
+                    name = s["title"]
+                self.assertEqual(html.unescape(re.search(r"<title>(.*?)</title>", hub).group(1)), f"{name} · {tail_of(name)}")
                 # the visible breadcrumb of one of its dates: Home › Events › its series › the page
                 if len(s["anchors"]) > 1:
                     date_page = main_of(self.page(f"/events/{s['anchors'][1]}/"))

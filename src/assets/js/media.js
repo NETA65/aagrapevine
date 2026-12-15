@@ -55,6 +55,10 @@
   var INITIAL = readJson("media-initial") || {};
   var T = readJson("media-i18n") || {};
   var SHOWS = INITIAL.shows || {};
+  /* (since round 50) /listen/'s small copies of the podcast covers: [480px file, 256px copy] pairs (#media-art-sm,
+     listen.njk) — artSm below */
+  var ART_SM = {};
+  (readJson("media-art-sm") || []).forEach(function (p) { if (p && p[0] && p[1]) ART_SM[p[0]] = p[1]; });
   var LATEST = INITIAL.latest || {}; // newest episode of each show (show cards: "Play the latest")
   var SHOW_KEYS = Object.keys(SHOWS);
   var PRIMARY = SHOW_KEYS[0] || "";
@@ -116,6 +120,17 @@
     var s = SHOWS[ep.sh];
     return assetUrl(ep.art || ep.i || (s && s.i) || "");
   }
+  /* (since round 50) The same cover where it is shown at 100px or less (the list's rows, "Continue listening", the
+     mini-player, the 88px "Now playing" picture): its 256px copy when the page lists one (ART_SM: ~9 KB instead of
+     ~28 KB), else the cover itself. The player keeps artFor's (cur.art: the lock screen's Media Session artwork), so
+     its address is read back to the bare path (as assetUrl does) before it is looked up. */
+  function artSm(ep) {
+    var u = artFor(ep);
+    if (!u) return "";
+    var b = String(GV.base || "/").replace(/\/+$/, ""), p = u;
+    if (b) while (p.indexOf(b + "/") === 0) p = p.slice(b.length);
+    return ART_SM[p] ? assetUrl(ART_SM[p]) : u;
+  }
   function showName(ep) { var s = ep && SHOWS[ep.sh]; return (s && s.name) || ""; }
   /* An episode's or a video's search text; with ñ, its words once more with n ("viña" and "vina"), so a search
      typed without the tilde still finds them. */
@@ -140,6 +155,48 @@
   }
   /* Object.assign would *call* getters; copy property descriptors instead. */
   function mix(target, src) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(src)); return target; }
+
+  /* ------------------------------------------------------------ the mini-player's keyboard (round 50, a11y-4) */
+  /* whether the sticky mini-player (listen.njk .media-mini) has the keyboard */
+  function miniHasFocus() {
+    var box = document.querySelector(".media-mini"), a = document.activeElement;
+    return !!(box && a && a !== document.body && typeof box.contains === "function" && box.contains(a));
+  }
+  /* drawn: not display:none, not inside a hidden part — it can take the keyboard */
+  function drawn(el) { return !!el && typeof el.getClientRects === "function" && el.getClientRects().length > 0; }
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  /* The mini-player is about to go while it has the keyboard (its × — closing —, or it hides itself because the
+     latest-episode card it stands in for came on screen): the keyboard goes, before it is hidden, to
+       • (hiding itself) the latest-episode card's play button, which shows the same episode;
+       • else the play button of the episode's own row, when the list shows it;
+       • else (a search or a filter hides the row) the episode list's heading (tabindex -1): the keyboard stays with
+         the list — its next Tab is the search box —, not thrown past it to the "Tell your group" block below;
+       • else (no list on the page) the first control after the player.
+     A key press scrolls to it, as the browser's own Tab would; a tap or a click (the × had no visible focus ring) does
+     not move the page (preventScroll) — the keyboard is simply in the right place for whoever uses it next. */
+  function handOff(s, closing) {
+    var id = s && s.cur && s.cur.id, box = document.querySelector(".media-mini"), el = null, i, kb = true;
+    try { kb = document.activeElement.matches(":focus-visible"); } catch (e) { kb = true; }
+    if (!closing) { el = document.querySelector(".listen-feature .media-play"); if (!drawn(el)) el = null; }
+    if (!el && id && EP_ID.test(id)) {
+      var rows = document.querySelectorAll('[data-ep="' + id + '"] .ep-art');
+      for (i = 0; i < rows.length && !el; i++) if (drawn(rows[i])) el = rows[i];
+    }
+    if (!el) {
+      el = document.getElementById("episodes-title");
+      if (drawn(el)) { if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); } else el = null;
+    }
+    if (!el && box && typeof box.compareDocumentPosition === "function") {
+      var all = document.querySelectorAll(FOCUSABLE);
+      for (i = 0; i < all.length && !el; i++) {
+        var c = all[i];
+        // (4: DOCUMENT_POSITION_FOLLOWING)
+        if (!box.contains(c) && (box.compareDocumentPosition(c) & 4) && drawn(c) && !(c.closest && c.closest("[inert]"))) el = c;
+      }
+    }
+    if (!el) return;
+    try { el.focus({ preventScroll: !kb }); } catch (e) { try { el.focus(); } catch (e2) { /* */ } }
+  }
 
   /* ------------------------------------------------------------ positions */
 
@@ -449,7 +506,14 @@
         if (audio) { audio.defaultPlaybackRate = this.rate; audio.playbackRate = this.rate; }
         store.set(K_RATE, String(this.rate));
       },
-      dismiss: function () { this.pause(); this.dismissed = true; },
+      /* the mini-player's ×: it goes, and the keyboard with it no longer falls to the page's <body> (round 50, a11y-4:
+         WCAG 2.4.3) — handOff gives it a place first, while the player is still drawn */
+      dismiss: function () {
+        var held = miniHasFocus();
+        this.pause();
+        if (held) handOff(this, true);
+        this.dismissed = true;
+      },
       retry: function () {
         if (!this.cur) return;
         var a = ensureAudio(), t = this.time;
@@ -571,6 +635,9 @@
           this.fetchIndex().then(function () { self.shown += self.page; });
         },
         date: function (d, monthOnly) { return day(d, monthOnly); },
+        /* a language badge's words ("Originally in Spanish": T's lang.es) — the badge shows its code ("es") to the eye
+           only (since round 50, a11y-7: Listen's rows and Watch's cards) */
+        langTitle: function (l) { return T[l] || l; },
         clock: clock,
         mins: mins,
         /* "S11 · E12" / "T11 · E12" */
@@ -584,13 +651,38 @@
     }
 
     /* ===== LISTEN ===== */
+    /* Listen's search (round 50, finders-2): its words read as Watch reads them (queryTerms) — "season 2", "temporada
+       2", "temp 2", "t2", "s02" are s2; "episode 4", "episodio 4", "ep. 4", "e04" are e4; "s1e4" is s1 e4 —, such a word
+       a whole word of the episode's text (its own " s11 e22 ": prep), so "s1" is never season 11 and "season 2" never
+       a "2" anywhere (it found one Season 5 episode of the 50 of Season 2); every other word anywhere in the text, as
+       before, or its singular (wordForms): "holidays" finds "holiday", "stories" "story", "reuniones" "reunión". A date
+       stays its words (wordsOnly: Listen keeps no index of dates). */
+    function wordForms(t) {
+      var f = [t], stem;
+      if (t.length < 4 || t.charAt(t.length - 1) !== "s" || /(?:ss|is|us)$/.test(t)) return f;
+      if (/ies$/.test(t) && t.length > 4) f.push(t.slice(0, -3) + "y"); // stories → story
+      stem = t.slice(0, -2);
+      if (/es$/.test(t) && stem.length >= 4 && /[lnrdjxzsh]$/.test(stem)) f.push(stem); // reuniones → reunion, mujeres → mujer, boxes
+      if (t.length - 1 >= 4) f.push(t.slice(0, -1)); // holidays → holiday, padrinos → padrino (never "news" → "new")
+      return f;
+    }
+    function heard(t, h) {
+      if (SE_WORD.test(t)) return h.indexOf(" " + t + " ") !== -1;
+      var f = wordForms(t);
+      for (var i = 0; i < f.length; i++) if (h.indexOf(f[i]) !== -1) return true;
+      return false;
+    }
     Alpine.data("podcastPage", function () {
       var initial = Array.isArray(INITIAL.items) ? INITIAL.items.slice() : [];
       // the component's own element (init): a method called from a button inside it sees that button as this.$el
       var pageEl = null;
+      var urlTimer = 0; // (the search's words reach the address a moment after the last key: syncUrl)
+      /* an episode's search text, a space at each end: its title, the title as its show published it where the page
+         shows a translation (o: "Serenity in Calamity" on /es/listen/ — what the podcast apps show), its summary, its
+         show's names, its season and episode as whole words (" s11 e22 ": heard) */
       var prep = function (ep) {
         var sh = SHOWS[ep.sh] || {};
-        ep._h = searchText([ep.t, ep.s, sh.name, sh.short, ep.se != null ? "s" + ep.se : "", ep.ep != null ? "e" + ep.ep : ""]);
+        ep._h = " " + searchText([ep.t, ep.o, ep.s, sh.name, sh.short]) + (ep.se != null ? " s" + ep.se : "") + (ep.ep != null ? " e" + ep.ep : "") + " ";
       };
       return mix(listBase(initial, prep), {
         shows: SHOWS,
@@ -617,7 +709,10 @@
           this.setupList(["q", "show", "season", "elang", "sort"]);
           if (this.filtering) this.fetchIndex(); // opened with ?show=… — the watchers only see later changes
           if (fromUrl) { this.syncUrl(); this.revealChips(); } // drop values that don't apply (unknown show, …)
-          ["show", "season"].forEach(function (k) { self.$watch(k, function () { self.syncUrl(); }); });
+          ["show", "season", "elang", "sort"].forEach(function (k) { self.$watch(k, function () { self.syncUrl(); }); });
+          // the search's words: a moment after the last key (the box already waits 200 ms), so typing never makes the
+          // address change with every word (Safari allows 100 changes in 30 s)
+          this.$watch("q", function () { clearTimeout(urlTimer); urlTimer = setTimeout(function () { self.syncUrl(); }, 400); });
           this.resumeEp = lastResume();
           if (this.linkEp) this.openLinked();
           // another episode in the player: the shared one is no longer marked, and the address forgets it
@@ -629,23 +724,36 @@
         /* Filters in the address: /listen/?show=wo (the Meeting page's "Listen to past
            meetings" button) and ?show=wo&season=2. Picking a show / season updates the
            address (replaceState: no extra Back steps), so the view can be shared.
-           ?ep=pod:gv:c8fe55f36619 — one episode (openLinked). */
+           ?ep=pod:gv:c8fe55f36619 — one episode (openLinked).
+           (since round 50, finders-5) the search, the language and the order too — ?q=holidays, ?lang=es, ?sort=old —,
+           as Watch, Documents and Events keep theirs: a reload, the EN/ES switch, Back or a shared link opens the same
+           list. The search's words are written once no shared episode is waiting to open (linkEp): until then the
+           address names that episode alone, and a reload opens it. */
         readUrl: function () {
           var p;
           try { p = new URLSearchParams(window.location.search); } catch (e) { return false; }
           var sh = p.get("show") || "", se = p.get("season") || "", ep = p.get("ep") || "";
-          if (!sh && !se && !ep) return false;
+          var q = (p.get("q") || "").slice(0, 200), lg = p.get("lang") || "", so = p.get("sort") || "";
+          if (!sh && !se && !ep && !q.trim() && !lg && !so) return false;
           if (sh && SHOW_KEYS.length > 1 && SHOW_KEYS.indexOf(sh) !== -1) this.show = sh;
           // a season number only means something within one show
           if (/^\d{1,4}$/.test(se) && (this.show || SHOW_KEYS.length === 1)) this.season = String(Number(se));
           if (EP_ID.test(ep)) this.linkEp = ep;
+          if (q.trim()) this.q = q;
+          // (the language chips are there only while the list mixes languages: data-mixed)
+          if ((lg === "en" || lg === "es") && this.mixed) this.elang = lg;
+          if (so === "old") this.sort = "old";
           return true;
         },
         syncUrl: function () {
-          var p, ep = this.linked || this.linkEp;
+          var p, ep = this.linked || this.linkEp, q = this.q.trim();
+          clearTimeout(urlTimer);
           try { p = new URLSearchParams(window.location.search); } catch (e) { return; }
           if (this.show) p.set("show", this.show); else p.delete("show");
           if (this.season) p.set("season", this.season); else p.delete("season");
+          if (this.elang) p.set("lang", this.elang); else p.delete("lang");
+          if (this.sort !== "new") p.set("sort", this.sort); else p.delete("sort");
+          if (!this.linkEp) { if (q) p.set("q", q); else p.delete("q"); }
           if (ep) p.set("ep", ep); else p.delete("ep");
           replaceQuery(p);
         },
@@ -759,12 +867,12 @@
         get filtering() { return !!(this.q.trim() || this.show || this.season || this.elang || this.sort !== "new"); },
         /* the current filters as a test for one episode */
         matcher: function () {
-          var terms = norm(this.q.trim()).split(/\s+/).filter(Boolean), sh = this.show, se = this.season, el = this.elang;
+          var terms = queryTerms(this.q.trim(), true), sh = this.show, se = this.season, el = this.elang;
           return function (ep) {
             if (sh && ep.sh !== sh) return false;
             if (se && String(ep.se) !== se) return false;
             if (el && ep.l !== el) return false;
-            for (var i = 0; i < terms.length; i++) if ((ep._h || "").indexOf(terms[i]) === -1) return false;
+            for (var i = 0; i < terms.length; i++) if (!heard(terms[i], ep._h || "")) return false;
             return true;
           };
         },
@@ -815,6 +923,7 @@
         showName: showName,
 
         art: artFor,
+        artSm: artSm,
         /* short helpers keep the 24+ server-rendered rows light */
         isCur: function (ep) { return this.$store.audio.isCurrent(ep && ep.id); },
         isOn: function (ep) { return this.$store.audio.isPlaying(ep && ep.id); },
@@ -827,7 +936,6 @@
         long: function (ep) { return !!(ep && ep.s && ep.s.length > 150); },
         /* language pill only when the list mixes languages (today every episode is in English) */
         foreign: function (ep) { return this.mixed && !!(ep && ep.l && ep.l !== LANG && ep.l !== "und"); },
-        langTitle: function (l) { return T[l] || l; },
         playLabel: function (ep) {
           var s = this.$store.audio;
           if (!ep) return T.play;
@@ -858,9 +966,20 @@
       });
     });
 
-    /* the sticky mini-player's `ep` is whatever is loaded */
+    /* the sticky mini-player's `ep` is whatever is loaded. It also hides itself — the latest-episode card it stands in
+       for comes on screen (a key that scrolls the page, Space or ↓, while a button of it has the keyboard): then too the
+       keyboard is handed on (handOff) before it goes. */
     Alpine.data("miniPlayer", function () {
-      return { get ep() { return this.$store.audio.cur || { id: "" }; } };
+      return {
+        get ep() { return this.$store.audio.cur || { id: "" }; },
+        init: function () {
+          var self = this;
+          if (typeof this.$watch !== "function") return;
+          this.$watch("$store.audio.mini", function (on) {
+            if (!on && miniHasFocus()) handOff(self.$store.audio, false);
+          });
+        },
+      };
     });
 
     /* ===== WATCH =====
@@ -1058,12 +1177,14 @@
        have a date (cheap: most titles have none, and reading every one slowed the list on a slow phone) */
     var ANY_MONTH = new RegExp("\\b" + MONTH + "\\b");
     var TAB_COUNT = /^\s*\(\d+\)\s+(?=\S.*\s[-\u2010-\u2015]\s+youtube\s*$)/i;
-    function queryTerms(q) {
+    /* (wordsOnly: Listen's — a date stays its words, each found anywhere in an episode's text, as before: Listen keeps
+       no index of its titles' dates) */
+    function queryTerms(q, wordsOnly) {
       var s = spaced(q.replace(TAB_COUNT, "")).replace(/(\s)'+(?!\d)/g, "$1").replace(/'+(?=\s)/g, "").replace(/(\S\s+)[-\u2010-\u2015]\s+youtube\s+$/, "$1");
       s = s.replace(/(\s)[st](\d+)[x.\-]?ep?(\d+)(?=\s)/g, function (m, sp, n, e) { return sp + "s" + Number(n) + " e" + Number(e); });
       s = s.replace(/(\s)(?:season|temporada|temp|s|t)\.?\s*(\d+)(?=\s)/g, function (m, sp, n) { return sp + "s" + Number(n); });
       s = s.replace(/(\s)(?:episode|episodio|ep|e)\.?\s*(\d+)(?=\s)/g, function (m, sp, n) { return sp + "e" + Number(n); });
-      s = dated(s, function (month, day, year, name) { return dateWord(month, day, year) + (year ? "" : "~" + name); });
+      if (!wordsOnly) s = dated(s, function (month, day, year, name) { return dateWord(month, day, year) + (year ? "" : "~" + name); });
       return s.split(/\s+/).filter(function (w) { return w && !/^[\-–—.&+*\/\\#'’_~=<>]+$/.test(w); });
     }
     /* whether a video (prep: _h, _w) has a word of the search: a season or an episode (SE_WORD) as a whole word of
@@ -1167,10 +1288,15 @@
          them ("episod", "temporada", "reunion": a word or its beginning), never inside one: "dios" is in no title of
          most podcast episodes, only inside "episodios del podcast" (round 41 review: it found all 271). A title with
          a date adds its month in both languages (_m), and the date itself to _d (DATE_WORD: " d11-25 d2026-11-25 ",
-         found from a search in either language; titleDates). _n, _k: its kind's official names and its chip's words (named). */
+         found from a search in either language; titleDates). _n, _k: its kind's official names and its chip's words (named).
+         (since round 50, finders-6) its playlists' names in BOTH languages (the index's pa: the other language's, where
+         it differs): "ASL" found the 1 English title that says it on /watch/ and all 25 on /es/watch/ ("Lengua de señas
+         americana (ASL)"); "women" nothing on /es/watch/ ("Mujeres en AA"). */
       var prep = function (v, src) {
-        var names = (src && src.playlists) || [], se = v.se != null && v.se !== "", ep = v.ep != null && v.ep !== "";
-        v._h = " " + searchText([v.t, v.o].concat((v.p || []).map(function (i) { return names[i]; }))) +
+        var names = (src && src.playlists) || [], alts = (src && Array.isArray(src.pa)) ? src.pa : [];
+        var se = v.se != null && v.se !== "", ep = v.ep != null && v.ep !== "";
+        var pls = (v.p || []).map(function (i) { return names[i]; }).concat((v.p || []).map(function (i) { return alts[i]; }));
+        v._h = " " + searchText([v.t, v.o].concat(pls)) +
           (se ? " s" + Number(v.se) : "") + (ep ? " e" + Number(v.ep) : "") + " ";
         var dates = [], months = [];
         [v.t, v.o].forEach(function (t) {
@@ -1196,7 +1322,7 @@
           if (!featured || items.some(function (v) { return v.id === featured.id; })) return items;
           var mine = INITIAL.playlists || [], theirs = data.playlists || mine, v = mix({}, featured), at = placeOf(v, items);
           v.p = (featured.p || []).map(function (i) { return theirs.indexOf(mine[i]); }).filter(function (i) { return i !== -1; });
-          prep(v, { playlists: theirs });
+          prep(v, { playlists: theirs, pa: data.playlists ? data.pa : INITIAL.pa });
           return items.slice(0, at).concat(v, items.slice(at));
         },
         playlists: Array.isArray(INITIAL.playlists) ? INITIAL.playlists : [],

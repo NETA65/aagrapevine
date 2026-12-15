@@ -141,7 +141,7 @@ class Site:
                 raise unittest.SkipTest("the build has no videos (no list on /watch/)")
             idx = json.loads((root / "videos-index.json").read_text(encoding="utf-8"))
             init = json.loads(re.search(r'<script type="application/json" id="media-initial">(.*?)</script>', html, re.S).group(1))
-            model = Model(idx["items"], idx["playlists"], m.group(1))
+            model = Model(idx["items"], idx["playlists"], m.group(1), idx.get("pa"))   # (pa: the other language's playlist names, round 50)
             chips = [k for k in KINDS if re.search(r"toggleKind\('" + k + r"'\)", html)]
             cls._cache[lang] = {"model": model, "init": init, "chips": chips, "plIds": init["plIds"], "skip": m.group(1)}
         return cls._cache[lang]
@@ -470,7 +470,7 @@ class SearchTheLatest(unittest.TestCase):
             for v in index["items"]:
                 if v["id"] != latest["id"]:
                     v["y"] = 1999
-            found = len(Model(index["items"], index["playlists"], d["skip"]).view(State(q=q, year=year))[0])
+            found = len(Model(index["items"], index["playlists"], d["skip"], index.get("pa")).view(State(q=q, year=year))[0])
             self.assertEqual(found, 1)
             ctx = new_context(w, h, lang=lang, theme=theme)
             try:

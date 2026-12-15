@@ -143,6 +143,7 @@
           var self = this;
           var rankAttr = this.filter ? "data-rank" : "data-rank-all";
           this.open[day] = true;
+          this.updateStatus();
           this.$nextTick(function () {
             var dayEl = self.$root.querySelector('[data-day="' + day + '"]');
             if (!dayEl) return;
@@ -156,10 +157,24 @@
           });
         },
         moreDays: function () { return this.matchingDays().length > this.limit; },
-        showOlder: function () { this.limit += initialDays; },
+        showOlder: function () { this.limit += initialDays; this.updateStatus(); },
         filteredTotal: function () {
           var f = this.filter;
           return this.days.reduce(function (a, d) { return a + (f ? d.icounts[f] || 0 : d.itotal); }, 0);
+        },
+        /* (since round 50, finders-7) the updates the timeline shows now — of the days shown (limit), the entries the
+           filter and each day's fold let through (entryShown) —, each entry counted as its items (data-items: a folded
+           magazine issue is its stories, as the day headings and the chips count them) */
+        shownTotal: function () {
+          var self = this, n = 0;
+          this.matchingDays().slice(0, this.limit).forEach(function (d) {
+            var dayEl = self.$root.querySelector('[data-day="' + d.ymd + '"]');
+            if (!dayEl) return;
+            Array.prototype.forEach.call(dayEl.querySelectorAll(".cm-entry"), function (el) {
+              if (self.entryShown(el)) n += Number(el.getAttribute("data-items")) || 1;
+            });
+          });
+          return n;
         },
         setFilter: function (k) {
           this.filter = k;
@@ -171,7 +186,14 @@
             history.replaceState(null, "", u.toString());
           } catch (e) { /* old browser: filter still works */ }
         },
-        updateStatus: function () { this.status = fill(this.$root.getAttribute("data-showing"), this.filteredTotal()); },
+        /* the status screen readers hear (an sr-only live line): "Showing 47 of 140 updates" while older days or a
+           day's fold hide some (it said "Showing 140 updates" with 47 on the screen), "Showing 12 updates" when all
+           show, "Showing 1 update" for one. Said again when a filter, "Show older days" or a day's "Show N more" changes it. */
+        updateStatus: function () {
+          var root = this.$root, n = this.filteredTotal(), shown = Math.min(n, this.shownTotal());
+          var tpl = shown < n ? root.getAttribute("data-showing-of") : root.getAttribute(n === 1 ? "data-showing-one" : "data-showing");
+          this.status = String(tpl || root.getAttribute("data-showing") || "").replace("{shown}", shown).replace("{n}", n);
+        },
       };
     });
 

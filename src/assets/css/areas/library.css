@@ -131,16 +131,21 @@
 .lib-col-text { min-width: 0; }
 @media (width >= 40rem) { .lib-col-text { padding-right: 1.6rem; } }
 .lib-col-label { display: block; font-size: 0.9rem; font-weight: 700; line-height: 1.25; color: var(--c-ink); overflow-wrap: break-word; hyphens: auto; }
-.lib-col-desc { display: none; margin-top: 0.15rem; font-size: 0.74rem; line-height: 1.35; color: var(--c-muted); }
+.lib-col-desc { display: none; margin-top: 0.15rem; font-size: 0.75rem; line-height: 1.35; color: var(--c-muted); }
 @media (width >= 40rem) { .lib-col-desc { display: block; } }
 .lib-col-n {
   grid-column: 2; justify-self: start; margin-top: 0.3rem; /* phones: under the label */
   min-width: 1.6rem; padding: 0 0.4rem; border-radius: 999px;
-  font-size: 0.72rem; font-weight: 700; line-height: 1.45rem; text-align: center;
+  /* (0.72rem — 11.5 px — until round 50: the site's small print is 12 px at least) */
+  font-size: 0.75rem; font-weight: 700; line-height: 1.45rem; text-align: center;
   background: var(--c-surface-2); color: var(--c-muted); font-variant-numeric: tabular-nums;
 }
 @media (width >= 40rem) { .lib-col-n { position: absolute; top: 0.7rem; right: 0.75rem; margin: 0; } }
 .lib-col[aria-pressed="true"] .lib-col-n { background: var(--tone); color: var(--c-surface); }
+/* (since round 50) a collection with nothing under the search and filters of the moment (library.js data-zero: its
+   number is 0): dimmed — its picture and its frame, never its words (they keep their contrast) —, still a button */
+.lib-col[data-zero]:not([aria-pressed="true"]) { background: var(--c-surface-2); box-shadow: none; border-style: dashed; }
+.lib-col[data-zero]:not([aria-pressed="true"]) .lib-col-icon { background: transparent; color: var(--c-faint); }
 
 /* ---------- facets ----------
    From 1024px a sidebar that sticks under the header (--sticky-top, the shared sticky offset) in
@@ -163,7 +168,9 @@
 /* Without JavaScript the filters are not there (data-js-only, documents.njk): the list takes the whole width. */
 :root:not(.js) #lib-main > .layout-sidebar { grid-template-columns: minmax(0, 1fr); }
 .lib-chip { min-height: 2.5rem; padding-inline: 0.8rem; font-size: 0.82rem; }
-.lib-chip-n { font-size: 0.72rem; font-weight: 700; color: var(--c-faint); font-variant-numeric: tabular-nums; }
+/* (the counts, the collections' descriptions, a result's line of kind · source · date and its host: 0.72–0.74rem —
+   11.5–11.8 px — until the review of round 50's second pass; the site's small print is 12 px at least) */
+.lib-chip-n { font-size: 0.75rem; font-weight: 700; color: var(--c-faint); font-variant-numeric: tabular-nums; }
 [aria-pressed="true"] > .lib-chip-n { color: inherit; }
 /* A filter with 0 results is hidden (library facets, search types) — unless it is the one selected. */
 .lib-chip[data-zero]:not([aria-pressed="true"]),
@@ -223,6 +230,9 @@
 .lib-media > .lib-th-fit { padding-block: 0.55rem; object-fit: contain; object-position: center; filter: drop-shadow(0 6px 12px rgb(10 12 30 / 0.3)); }
 @media (width >= 40rem) { .lib-media { aspect-ratio: 16 / 10; } }
 .lib-new { position: absolute; top: 0.6rem; left: 0.6rem; z-index: 1; box-shadow: 0 2px 8px rgb(0 0 0 / 0.18); }
+/* (since round 50) "Earlier prices": a price sheet from before the newest price change (extra.old_prices) — La Viña's warm
+   tone, as the "to be confirmed" badge's words (lv-strong on lv-soft: above 4.5:1 in both themes) */
+.lib-old { background: var(--c-lv-soft); color: var(--c-lv-strong); }
 
 /* The paper "file tile" shown when a document has no thumbnail. */
 .lib-tile {
@@ -292,7 +302,7 @@
 .lib-auto { position: relative; z-index: 1; }
 .lib-event { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 600; color: var(--c-vine); }
 /* A file no page links to any more: still available, visibly de-emphasized. */
-.lib-orphan { display: flex; align-items: flex-start; gap: 0.35rem; font-size: 0.74rem; line-height: 1.4; color: var(--c-muted); }
+.lib-orphan { display: flex; align-items: flex-start; gap: 0.35rem; font-size: 0.75rem; line-height: 1.4; color: var(--c-muted); }
 .lib-orphan .icon { flex-shrink: 0; margin-top: 0.1rem; }
 .lib-card.is-orphan { box-shadow: none; background: color-mix(in srgb, var(--c-surface) 70%, var(--c-surface-2)); }
 .lib-card.is-orphan .lib-media { filter: grayscale(0.8); }
@@ -340,12 +350,10 @@
 .lib-btn-main.is-go { border-color: var(--c-gv); background: var(--c-gv); color: #fff; }
 .lib-btn-main.is-go:hover { border-color: var(--c-gv-strong); background: var(--c-gv-strong); color: #fff; }
 [data-theme="dark"] .lib-btn-main.is-go, [data-theme="dark"] .lib-btn-main.is-go:hover { color: var(--c-paper); }
-/* A committee deck that is also a web presentation (GVR / RLV 101): "this file is a fixed copy" and "Present on the
-   web" on a line of its own, over the file's buttons. The note lets a click through to the card's link (as .lib-meta);
-   the button sits above it (as .lib-actions). */
+/* A committee deck that is also a web presentation (GVR / RLV 101): "Present on the web" on a line of its own, over the
+   file's buttons; the button sits above the card's link (as .lib-actions). (Until round 50 a note — "this file is a
+   fixed copy" — over it in every such card; it is the button's title now.) */
 .lib-web { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: 0.15rem; }
-.lib-web-note { display: flex; align-items: flex-start; gap: 0.35rem; font-size: 0.74rem; line-height: 1.4; color: var(--c-muted); pointer-events: none; }
-.lib-web-note .icon { flex-shrink: 0; margin-top: 0.1rem; }
 .lib-web-btn { position: relative; z-index: 1; max-width: 100%; }
 
 /* list view */
@@ -365,7 +373,9 @@
    460px and in the wider list view; larger text (rem) leaves the usual column. */
 .lib-results[data-view="list"] .lib-card.is-deck .lib-media { width: clamp(4.75rem, 100cqi - 18.5rem, 8rem); }
 .lib-results[data-view="list"] .lib-card.is-deck .lib-media > .lib-th-fit { padding-inline: 0; }
-.lib-results[data-view="list"] .lib-new { top: 0.35rem; left: 0.35rem; font-size: 0.6rem; padding-inline: 0.4rem; }
+/* (the "New" badge on the narrow column: 0.6rem — 9.6 px — until round 50, too small to read; 12 px, the site's least,
+   since its second pass — "Nuevo" fits the 76-pixel column with its narrower padding) */
+.lib-results[data-view="list"] .lib-new { top: 0.35rem; left: 0.35rem; font-size: 0.75rem; padding-inline: 0.4rem; }
 .lib-results[data-view="list"] .lib-body { padding: 0.75rem 0.9rem 0.6rem; gap: 0.3rem; }
 .lib-results[data-view="list"] .lib-title { font-size: 1rem; }
 .lib-results[data-view="list"] .lib-actions { padding-top: 0.35rem; border-top: 0; }
@@ -432,8 +442,10 @@
   text-decoration: none; border: 1px solid transparent; transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 @media (width >= 40rem) { .ss-result > a[data-nav] { gap: 1.1rem; padding: 0.95rem 1rem; } }
-.ss-result > a[data-nav]:hover, .ss-result > a[data-nav]:focus-visible { background: var(--c-surface); border-color: var(--c-line); box-shadow: var(--shadow-card); outline: none; }
-.ss-result > a[data-nav]:focus-visible { box-shadow: 0 0 0 3px var(--c-gv); }
+.ss-result > a[data-nav]:hover, .ss-result > a[data-nav]:focus-visible { background: var(--c-surface); border-color: var(--c-line); box-shadow: var(--shadow-card); }
+/* the keyboard's place: a real outline (since round 50 — a ring of box-shadow alone until then, which Windows High
+   Contrast / forced colours removes: a focused result looked like every other) */
+.ss-result > a[data-nav]:focus-visible { outline: 3px solid var(--c-gv); outline-offset: 0; }
 .ss-thumb {
   position: relative; display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
   width: 3.25rem; height: 3.25rem; border-radius: 0.8rem; background: var(--tone-soft, var(--c-surface-2)); color: var(--tone, var(--c-muted));
@@ -442,7 +454,7 @@
 @media (width >= 40rem) { .ss-thumb.has-img { width: 7.5rem; height: 4.3rem; } .ss-thumb { width: 3.6rem; height: 3.6rem; } }
 .ss-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ss-body { min-width: 0; flex: 1; }
-.ss-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; overflow: hidden; font-size: 0.74rem; font-weight: 600; color: var(--c-muted); }
+.ss-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; overflow: hidden; font-size: 0.75rem; font-weight: 600; color: var(--c-muted); }
 /* (each part may break inside a word where it must, as the foot's below: at 150 % text with relaxed spacing on a
    320px phone "Diapositivas" was wider than the result and lost its end) */
 .ss-meta > * { position: relative; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
@@ -478,7 +490,7 @@
    flex item of their own, which would not shrink below its longest word, "Melbourne,", with relaxed spacing.) */
 .ss-foot > *, .ss-foot > * > * { min-width: 0; overflow-wrap: anywhere; }
 .ss-foot > * { max-width: 100%; }
-.ss-host { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; color: var(--c-faint); }
+.ss-host { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; color: var(--c-faint); }
 /* A story's writer · hometown */
 .ss-by { display: inline-flex; align-items: center; gap: 0.3rem; min-width: 0; font-size: 0.76rem; font-weight: 600; color: var(--c-muted); }
 .ss-by > .icon { color: var(--c-faint); }
@@ -492,7 +504,7 @@
 .ss-jump a:hover, .ss-jump a:focus-visible { border-color: var(--c-gv); box-shadow: var(--shadow-card); }
 .ss-jump .ss-jump-icon { display: grid; place-items: center; flex-shrink: 0; width: 2.2rem; height: 2.2rem; border-radius: 0.65rem; background: var(--c-gv-soft); color: var(--c-gv); }
 .ss-jump .ss-jump-t { display: block; font-size: 0.92rem; font-weight: 700; color: var(--c-ink); }
-.ss-jump .ss-jump-d { display: block; font-size: 0.74rem; line-height: 1.35; color: var(--c-muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.ss-jump .ss-jump-d { display: block; font-size: 0.75rem; line-height: 1.35; color: var(--c-muted); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* Start state (no query): tips + popular searches | "browse everything" (side by side from 1280px) */
 .ss-start-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } /* minmax(0,…): the one-line chip row never widens the column */

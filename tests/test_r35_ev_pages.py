@@ -222,6 +222,8 @@ class EventPages(unittest.TestCase):
                     self.assertEqual(html.unescape(og), desc)
         self.assertEqual(titles[("en", "Test Writing Workshop, May 2, 2099 · AA events — NETA 65")], "/events/2099-05-02-test-workshop/")
         self.assertEqual(titles[("en", "Test Writing Workshop, June 6, 2099 · AA events — NETA 65")], "/events/2099-06-06-test-workshop/")
+        # (round 50: with "— NETA 65" the Spanish tab title is 73 characters, but it names none of ours — no Grapevine,
+        # La Viña or GV/LV —, so since round 50's acceptance it keeps it: committee.js eventsTitleTail)
         self.assertEqual(titles[("es", "Taller de Escritura de Prueba, 2 de mayo de 2099 · Eventos de AA — NETA 65")],
                          "/es/events/2099-05-02-test-workshop/")
         # its share picture: the flyer, as on its share page; else the committee's card
@@ -233,7 +235,8 @@ class EventPages(unittest.TestCase):
         # the description: its day and time, its place in brief (the venue and its city), its summary — never how to
         # join online
         d = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', h).group(1))
-        self.assertTrue(d.startswith("Saturday, May 2, 2099 · 7:00 – 9:00 PM CDT · Grupo Uno, Tyler — "
+        # (round 50: hybrid — both ways in, "· also on Zoom")
+        self.assertTrue(d.startswith("Saturday, May 2, 2099 · 7:00 – 9:00 PM CDT · Grupo Uno, Tyler · also on Zoom — "
                                      "A Spanish-language workshop"), d)
         self.assertNotRegex(d, r"123 456|zz65|zoom\.us|[Pp]asscode")
         # nothing for the [seo] check: every page in the sitemap its own canonical, no title or description twice, no page

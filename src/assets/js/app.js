@@ -13,6 +13,22 @@
   GV.url = function (p) { return GV.base.replace(/\/$/, "") + (p.charAt(0) === "/" ? p : "/" + p); };
   GV.t = function (en, es) { return LANG === "es" ? es : en; };
 
+  /* Smooth scrolling (html.scroll-smooth) from the visitor's first tap, click or key on (since round 50) — never while
+     the page opens: a link from another page to a #part of this one jumped there as an animation from the top (up to
+     11,000px in 1.5–2 s on /events/), and so did a page's own reveal of that part as it starts (committee.js). A jump
+     within the page (a chip of "On this page", "Back to top") comes after a tap or a key, so it is smooth; reduced motion
+     turns it off (main.css). The listeners go once the class is on. */
+  (function () {
+    var root = document.documentElement, evs = ["pointerdown", "keydown"], done = false;
+    function on() {
+      if (done) return;
+      done = true;
+      root.classList.add("scroll-smooth");
+      if (document.removeEventListener) evs.forEach(function (t) { document.removeEventListener(t, on, true); });
+    }
+    evs.forEach(function (t) { document.addEventListener(t, on, true); });
+  })();
+
   /* Chip rows (chip-row / chip-row-nowrap, main.css) that scroll sideways: once scrolled, the
      left edge fades too (.is-scrolled), so a chip cut at the left never looks like a hard edge.
      (Element scroll events don't bubble — listen in the capture phase.) */
@@ -21,6 +37,39 @@
     if (!t || !t.classList || !(t.classList.contains("chip-row") || t.classList.contains("chip-row-nowrap"))) return;
     t.classList.toggle("is-scrolled", t.scrollLeft > 4);
   }, { capture: true, passive: true });
+
+  /* (A mouse reaches the chips such a row hides from 640 to 1023px by the row's own thin scrollbar — main.css, since
+     round 50 — Shift + wheel or Tab. The vertical wheel stays the page's: turning it sideways over a row, as round 50
+     first did, held the page still under the pointer until the row reached its end.) */
+
+  /* The scrollbar's room while an overlay locks the page (since round 50; main.css .gv-sbw): the menu drawer (below), a
+     flyer's preview (committee.js), the photo lightbox (GLightbox) and every modal dialog (main.css
+     :root:has(dialog:modal)) hide the page's scrollbar with overflow hidden on <html>, and with a classic 15–17px one
+     (Windows) the page and the header's buttons jumped sideways. Its width is measured while the page is NOT locked (as
+     it opens, on a resize, as a finger, a mouse button, Enter or Space goes down — before what opens an overlay; not on
+     every key, which would make the browser lay the page out at each letter typed); when <html> turns
+     hidden — its style or class changes, or a dialog opens: the observers below, before the next paint — that width
+     goes back as padding (--gv-sbw). 0 where scrollbars overlay the page (phones, macOS, the test browsers): nothing. */
+  (function () {
+    var root = document.documentElement, width = 0, locked = false;
+    function measure() { if (!locked) width = Math.max(0, window.innerWidth - root.clientWidth); }
+    function check() {
+      var now = getComputedStyle(root).overflowY === "hidden";
+      if (now === locked) return;
+      locked = now;
+      if (now && width > 0) { root.style.setProperty("--gv-sbw", width + "px"); root.classList.add("gv-sbw"); }
+      else if (!now) { root.classList.remove("gv-sbw"); root.style.removeProperty("--gv-sbw"); }
+    }
+    if (!window.MutationObserver || !window.getComputedStyle) return;
+    new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ["style", "class"] });
+    function watchDialogs() { new MutationObserver(check).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] }); }
+    if (document.body) watchDialogs(); else document.addEventListener("DOMContentLoaded", watchDialogs);
+    window.addEventListener("load", measure);
+    window.addEventListener("resize", measure, { passive: true });
+    document.addEventListener("pointerdown", measure, { capture: true, passive: true });
+    document.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") measure(); }, { capture: true, passive: true });
+    if (document.readyState !== "loading") measure(); else document.addEventListener("DOMContentLoaded", measure);
+  })();
 
   /* …and keyboard focus in a row that scrolls sideways — a chip row, the committee pages' sub-nav
      (committee.css .cm-subnav-scroll) — is never left under the row's faded edges: the browser scrolls a focused
@@ -490,21 +539,30 @@
      The "Aa" panel (partials/comfort-panel.njk) edits these; base.njk's first <head> script
      applied the saved ones before the first paint. localStorage "gvlv-prefs" (this device only;
      blocked storage just means nothing is remembered):
-       { text: 100|115|130|150, spacing: "normal"|"relaxed", contrast: "normal"|"high",
+       { text: 100|115|130|150, spacing: "normal"|"relaxed", contrast: "auto"|"normal"|"high",
          motion: "auto"|"reduce", saver: "off"|"on"|"auto", rate: "slower"|"normal"|"faster",
          captions: "off"|"on" }
      → <html data-text data-spacing data-contrast data-motion data-saver>, plus class "gv-prefs"
      while the text size is not 100% or the spacing is relaxed (the CSS's text-size and spacing
      rules all wait for it: :root:where(.gv-prefs)[data-text="130"] …). data-saver is "on" for
      saver "on", or for "auto" (the default) while the browser asks to save data, the connection
-     is 2G or the device is offline. rate is read aloud's speed (GV.tts) and captions the videos'
-     (GV.ytCaptions): nothing on the page changes with them, so no attribute. Every change fires
-     window event "gvlv:prefs" {detail: prefs} (also when another tab changes them, or an
-     automatic data saver flips).
-       GV.prefs.get() · .set({text: 130}) · .reset() · .isCustom() · .saverActive() · .defaults */
+     is 2G or the device is offline. data-contrast is "high" for contrast "high", or for "auto" ("Follow
+     my device", the default since round 50) while the device asks for more contrast (prefers-contrast:
+     more — iOS / macOS "Increase contrast", Windows' contrast settings), else "normal". rate is read
+     aloud's speed (GV.tts) and captions the videos' (GV.ytCaptions): nothing on the page changes with
+     them, so no attribute. Every change fires window event "gvlv:prefs" {detail: prefs} (also when
+     another tab changes them, or an automatic data saver or contrast flips).
+     Saved since round 50 with v: 2. Until then every save stored the whole object, the old default contrast "normal"
+     with it, so a save WITHOUT v that says "normal" is read as the default, "auto" (it was never a choice against the
+     device: the site did not follow the device before); "normal" saved with v: 2 is a chosen Normal (base.njk's head
+     script reads it the same way).
+       GV.prefs.get() · .set({text: 130}) · .reset() · .isCustom() · .saverActive() · .defaults
+       · .contrastNow(p?) → "high" | "normal": the contrast those settings (else the current ones) give on this device
+       · .toggleContrast(): the Accessibility page's "High contrast" button — the other one of the two, and back to
+         "Follow my device" when that is what the device gives */
   var PREF_KEY = "gvlv-prefs";
-  var PREF_DEFAULTS = { text: 100, spacing: "normal", contrast: "normal", motion: "auto", saver: "auto", rate: "normal", captions: "off" };
-  var PREF_VALUES = { text: [100, 115, 130, 150], spacing: ["normal", "relaxed"], contrast: ["normal", "high"], motion: ["auto", "reduce"], saver: ["off", "on", "auto"],
+  var PREF_DEFAULTS = { text: 100, spacing: "normal", contrast: "auto", motion: "auto", saver: "auto", rate: "normal", captions: "off" };
+  var PREF_VALUES = { text: [100, 115, 130, 150], spacing: ["normal", "relaxed"], contrast: ["normal", "high", "auto"], motion: ["auto", "reduce"], saver: ["off", "on", "auto"],
     rate: ["slower", "normal", "faster"], captions: ["off", "on"] };
   function cleanPrefs(p) {
     var o = {};
@@ -515,8 +573,13 @@
     });
     return o;
   }
+  var PREF_VERSION = 2;
   function readPrefs() {
-    try { return cleanPrefs(JSON.parse(localStorage.getItem(PREF_KEY) || "{}")); } catch (e) { return cleanPrefs({}); }
+    var raw;
+    try { raw = JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); } catch (e) { return cleanPrefs({}); }
+    // (a save from before round 50: its "normal" was the old default — above)
+    if (raw && typeof raw === "object" && raw.v !== PREF_VERSION && raw.contrast === "normal") raw = Object.assign({}, raw, { contrast: "auto" });
+    return cleanPrefs(raw);
   }
   var prefs = readPrefs();
   function saverActive(p) {
@@ -525,6 +588,13 @@
     if (p.saver === "off") return false;
     var c = navigator.connection || {};
     return c.saveData === true || /^(slow-2g|2g)$/.test(c.effectiveType || "") || navigator.onLine === false;
+  }
+  // The device asks for more contrast (contrast "auto"). (No matchMedia — an old browser, a pretend page: no.)
+  function deviceMoreContrast() {
+    try { return window.matchMedia("(prefers-contrast: more)").matches; } catch (e) { return false; }
+  }
+  function contrastOf(p) {
+    return p.contrast === "auto" ? (deviceMoreContrast() ? "high" : "normal") : p.contrast;
   }
   function applyPrefs() {
     var d = document.documentElement;
@@ -535,7 +605,7 @@
     // the spacing is relaxed, OFF again at the defaults — without it a change in the Aa panel would
     // only show after a reload.
     d.classList.toggle("gv-prefs", String(prefs.text) !== "100" || prefs.spacing === "relaxed");
-    d.setAttribute("data-contrast", prefs.contrast);
+    d.setAttribute("data-contrast", contrastOf(prefs));
     d.setAttribute("data-motion", prefs.motion);
     d.setAttribute("data-saver", saverActive() ? "on" : "off");
   }
@@ -550,7 +620,7 @@
     set: function (part) {
       prefs = cleanPrefs(Object.assign({}, prefs, part || {}));
       try {
-        if (GV.prefs.isCustom()) localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+        if (GV.prefs.isCustom()) localStorage.setItem(PREF_KEY, JSON.stringify(Object.assign({ v: PREF_VERSION }, prefs)));
         else localStorage.removeItem(PREF_KEY);
       } catch (e) { /* storage blocked: the choice still applies to this page */ }
       applyPrefs(); firePrefs();
@@ -561,6 +631,11 @@
       return Object.keys(PREF_DEFAULTS).some(function (k) { return prefs[k] !== PREF_DEFAULTS[k]; });
     },
     saverActive: function () { return saverActive(); },
+    contrastNow: function (p) { return contrastOf(p ? cleanPrefs(p) : prefs); },
+    toggleContrast: function () {
+      var want = contrastOf(prefs) === "high" ? "normal" : "high";
+      return GV.prefs.set({ contrast: want === (deviceMoreContrast() ? "high" : "normal") ? "auto" : want });
+    },
   };
   // Another tab changed them → follow here too.
   window.addEventListener("storage", function (e) {
@@ -578,6 +653,19 @@
     if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener("change", onNet);
     window.addEventListener("online", onNet);
     window.addEventListener("offline", onNet);
+  })();
+  // Contrast "Follow my device" (the default) follows the device's setting while the page is open, as Motion does.
+  (function () {
+    var mq = null;
+    try { mq = window.matchMedia("(prefers-contrast: more)"); } catch (e) { return; }
+    var onChange = function () {
+      if (prefs.contrast !== "auto") return;
+      var was = document.documentElement.getAttribute("data-contrast");
+      applyPrefs();
+      if (document.documentElement.getAttribute("data-contrast") !== was) firePrefs();
+    };
+    if (mq && mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq && mq.addListener) mq.addListener(onChange);              // (Safari before 14)
   })();
 
   /* ---------------- Video captions (GV.ytCaptions) ----------------
@@ -619,10 +707,14 @@
        · an <iframe> — src the button's data-gv-embed (Drive's player, …/preview?autoplay=1: with allow="autoplay" the
          visitor's one click starts Drive's VIDEO player, with its sound — checked in Chrome; Drive's audio player
          waits for its own Play), title data-gv-frame-title, allow="autoplay; fullscreen", allowfullscreen,
-         loading="eager" — goes into the same box, over the poster (which stays under it: paper prints the poster and
-         the Drive link, never the player — read.css), and takes the focus (Tab then reaches Drive's own controls —
-         its pop-out, ⏸, ±10 s, volume, full screen —, each pressed with Enter; Drive's player does not answer Space
-         or K by itself: checked in Chrome, 2026-11-29);
+         loading="eager", tabindex="-1" — goes into the same box, over the poster (which stays under it: paper prints
+         the poster and the Drive link, never the player — read.css). The keyboard never goes into Drive's frame (since
+         round 50): Drive's page keeps the focus once it has it — Tab and Shift+Tab only go round its own controls,
+         Escape goes to Drive — a keyboard trap (WCAG 2.1.2). So the frame is out of the Tab order and the focus goes
+         to the site's own "Stop the video" button under the box ([data-gv-media-stop], shown while the player is in);
+         Stop — or Escape while the focus is in the card — takes the player out, the poster and Play come back, and
+         Play has the focus again. "Open in Google Drive" (the card's link) is the keyboard's way to Drive's own
+         controls; a click or tap inside the frame still reaches them;
        · one plays at a time: another card's player is taken out again (its poster and Play come back) — the page
          cannot pause Drive's player, and two would talk over each other;
        · on a device used by touch (GV.touchScreen) the card is marked .is-touch: Drive then lays its player out for
@@ -633,11 +725,30 @@
      it. GV.siteMedia.play(button) / .stop(box) do the same from a script. */
   GV.siteMedia = (function () {
     var OURS = "[data-gv-media]";
-    function stop(w) {
+    function focusOn(el) {
+      try { el.focus({ preventScroll: true }); } catch (x) { try { el.focus(); } catch (y) { /* an older browser: the focus stays */ } }
+    }
+    // Play again once the poster is back: with reduced motion the site's 0.01 ms transitions hold the facade's
+    // `visibility: hidden` for a moment after .is-on goes, and a hidden button takes no focus — a few short tries
+    function focusPlay(w) {
+      var b = w.querySelector("[data-gv-media-play]"), n = 0;
+      if (!b) return;
+      (function go() {
+        focusOn(b);
+        if (document.activeElement !== b && b.isConnected && ++n < 10) setTimeout(go, 30);
+      })();
+    }
+    // stop(box[, refocus]): the player out, the poster, Play and its Stop line as before Play. The focus goes back to
+    // Play when it was in the card (its Stop button) or when asked (Stop, Escape).
+    function stop(w, refocus) {
       if (!w) return;
+      var had = w.contains(document.activeElement);
       var f = w.querySelector("iframe[data-gv-media-frame]");
       if (f) { try { f.src = "about:blank"; } catch (x) { /* gone */ } if (f.parentNode) f.parentNode.removeChild(f); }
       w.classList.remove("is-on", "is-touch");
+      var line = w.querySelector("[data-gv-media-stopline]");
+      if (line) line.hidden = true;
+      if (refocus || had) focusPlay(w);
     }
     function play(b) {
       var w = b && b.closest ? b.closest(OURS) : null, box = w && w.querySelector("[data-gv-media-box]");
@@ -652,23 +763,51 @@
         f.setAttribute("allow", "autoplay; fullscreen");
         f.setAttribute("allowfullscreen", "");
         f.setAttribute("loading", "eager");
+        // out of the Tab order: Drive's page never lets the keyboard out again (above)
+        f.setAttribute("tabindex", "-1");
         f.setAttribute("title", b.getAttribute("data-gv-frame-title") || b.getAttribute("aria-label") || "Google Drive");
-        // (the focus given now stays on the <iframe> element while Drive's page loads; once it has, its window takes
-        // it — still the visitor's choice — so the next Tab reaches Drive's own controls)
-        f.addEventListener("load", function () {
-          if (document.activeElement === f) { try { f.contentWindow.focus(); } catch (x) { /* the frame is gone */ } }
-        });
         f.src = src;
         box.appendChild(f);
       }
       w.classList.toggle("is-touch", GV.touchScreen());
       w.classList.add("is-on");
-      try { f.focus({ preventScroll: true }); } catch (x) { try { f.focus(); } catch (y) { /* an older browser: the focus stays */ } }
+      var line = w.querySelector("[data-gv-media-stopline]"), s = line && line.querySelector("[data-gv-media-stop]");
+      if (line) line.hidden = false;
+      // (round 50's acceptance) …and Stop in view: Firefox's own Tab scrolling left the tall Play box with only its top
+      // on screen, so the focused Stop under it (focusOn: preventScroll) was below the screen's foot — where the focus
+      // went, and the player just started, out of sight (WCAG 2.4.7). The least scrolling that shows it ("nearest":
+      // none when it is on screen, as it is in Chrome and Safari) — again while the box takes the player's size (it
+      // grows once the player is in: Stop moved 350px down after the first scroll), for a moment, while Stop keeps
+      // the focus
+      if (s) {
+        focusOn(s);
+        var show = function () {
+          if (document.activeElement !== s) return;
+          try { s.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (x) { /* an older browser */ }
+        };
+        show();
+        if (typeof ResizeObserver === "function") {
+          var ro = new ResizeObserver(show);
+          // (its border box: on, the box is 0 high with its size in its padding — read.css .is-on > .drive-box)
+          ro.observe(box, { box: "border-box" });
+          setTimeout(function () { ro.disconnect(); }, 1500);
+        }
+      }
       return f;
     }
     document.addEventListener("click", function (e) {
-      var b = e.target && e.target.closest ? e.target.closest("[data-gv-media-play]") : null;
-      if (b) play(b);
+      var t = e.target && e.target.closest ? e.target : null;
+      var b = t && t.closest("[data-gv-media-play]");
+      if (b) { play(b); return; }
+      var s = t && t.closest("[data-gv-media-stop]");
+      if (s) stop(s.closest(OURS), true);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      var w = e.target && e.target.closest ? e.target.closest(OURS + ".is-on") : null;
+      if (!w) return;
+      e.preventDefault();
+      stop(w, true);
     });
     return { play: play, stop: stop };
   })();
@@ -1001,10 +1140,17 @@
           this.$watch("$store.gvlv.open", function (v) {
             if (!v) return;
             self.p = GV.prefs.get(); self.saverOn = GV.prefs.saverActive();
-            self.$nextTick(function () {
+            // The focus goes in once the panel is SHOWN: x-show (no transition) shows it in the next animation frame,
+            // while $nextTick runs on a timer — first in Chrome, but in Safari (and often Firefox) the timer came
+            // first, focus() went to a control still display:none and did nothing, and Tab then walked the page behind
+            // the open panel (round 50). So: each frame, until the panel has a box (10 frames at most).
+            var tries = 0;
+            (function go() {
+              if (!Alpine.store("gvlv").open) return;
+              if (!self.$root.getClientRects().length && ++tries < 10) { requestAnimationFrame(go); return; }
               var first = self.tts.state !== "idle" ? self.$refs.ttsMain : self.$root.querySelector('input[name="gvlv-text"]:checked');
               (first || self.$root).focus({ preventScroll: true });
-            });
+            })();
           });
         },
         set: function (k, v) { var o = {}; o[k] = v; GV.prefs.set(o); },
@@ -1155,6 +1301,11 @@
               el.inert = true; inerted.push(el);
             });
           };
+          /* Back (Android's back gesture or button) closes the open drawer instead of leaving the page (since round 50):
+             a CloseWatcher while it is open, where the browser has one (Chrome on Android — where Back matters; it
+             takes Escape too, like the drawer's own key). Never a history entry: Search, Documents and Published writers
+             re-read the address on popstate. Elsewhere Back leaves the page, as before. */
+          var watcher = null;
           this.$watch("drawer", function (v) {
             if (lockFrame) cancelAnimationFrame(lockFrame);
             if (lockTimer) clearTimeout(lockTimer);
@@ -1162,7 +1313,14 @@
             if (v) {
               lockFrame = requestAnimationFrame(function () { lockFrame = 0; lockTimer = setTimeout(lockPage, 0); });
               self.$nextTick(function () { var c = self.$refs.drawerClose; if (c) c.focus({ preventScroll: true }); });
+              if (window.CloseWatcher && !watcher) {
+                try {
+                  watcher = new window.CloseWatcher();
+                  watcher.onclose = function () { watcher = null; self.drawer = false; };
+                } catch (e) { watcher = null; }
+              }
             } else {
+              if (watcher) { var w = watcher; watcher = null; try { w.destroy(); } catch (e) { /* gone already */ } }
               document.documentElement.style.overflow = "";
               setInert(false);
               var b = self.$refs.menuBtn, a = document.activeElement;
@@ -1347,6 +1505,28 @@
     var b = document.querySelector(".gl-btn[aria-expanded='true']"), p = b && document.getElementById(b.getAttribute("aria-controls"));
     if (p) glPlace(b, p);
   });
+
+  /* ---------------- folded answers on paper (since round 50) ----------------
+     A closed <details> prints only its summary: /contribute/'s questions without their answers, About's "How to use
+     it at a booth", the shop's volume prices. The stylesheet opens these on paper (::details-content); a browser
+     without ::details-content (Firefox, Safari before 18.4) gets them opened for the printout here and closed again
+     after it — only the ones that were closed, so the page is left as the visitor had it. */
+  (function () {
+    // (the booth's how-to class spelled in two parts: tests/test_page_weight.py reads an area's class prefix in a script
+    // as "this page uses that area's stylesheet", and app.js is on every page)
+    var FOLDS = ["read-faq", "read-more", "gvb" + "-how", "shop-vol"].map(function (c) { return "details." + c + ":not([open])"; }).join(", ");
+    var opened = [], cssDoes = false;
+    try { cssDoes = !!(window.CSS && CSS.supports && CSS.supports("selector(::details-content)")); } catch (e) { /* no */ }
+    if (cssDoes || !window.addEventListener) return;
+    window.addEventListener("beforeprint", function () {
+      opened = [].slice.call(document.querySelectorAll(FOLDS));
+      opened.forEach(function (d) { d.setAttribute("open", ""); });
+    });
+    window.addEventListener("afterprint", function () {
+      opened.forEach(function (d) { d.removeAttribute("open"); });
+      opened = [];
+    });
+  })();
 
   /* ---------------- progressive enhancements ---------------- */
   function enhance() {

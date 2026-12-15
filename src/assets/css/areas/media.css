@@ -185,6 +185,9 @@
   .ep-row.is-current .ep-art-overlay { opacity: 1; }
   /* touch screens have no hover: always hint that the artwork is a play button */
   @media (hover: none) { .ep-art-overlay { opacity: 1; background: rgb(8 12 30 / 0.12); } }
+  /* (since round 50, finders-10) without JavaScript a row's cover plays nothing (its button is written disabled):
+     no play sign on it. With JavaScript <html> has .js before the first paint, so nothing changes there. */
+  :root:not(.js) .ep-art-overlay { display: none; }
   .ep-progress { @apply absolute inset-x-0 bottom-0 h-1; background: rgb(0 0 0 / 0.35); }
   .ep-progress > span { display: block; height: 100%; background: var(--c-lv); border-radius: 0 2px 2px 0; }
 
@@ -268,7 +271,7 @@
   .vid-thumb > img { transition: transform 0.4s ease; }
   .group:hover .vid-thumb > img { transform: scale(1.04); }
   .vid-dur {
-    @apply absolute right-2 bottom-2 rounded-md px-1.5 py-0.5 text-[0.7rem] font-semibold tabular-nums text-white;
+    @apply absolute right-2 bottom-2 rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums text-white; /* (12px since round 50: uiux-11) */
     background: rgb(0 0 0 / 0.72);
   }
   .vid-play {
@@ -382,6 +385,20 @@
   /* video / carousel marker: readable on white flyers and dark photos alike */
   .ig-type { @apply absolute top-2 right-2 z-10 grid size-8 place-items-center rounded-full text-white; background: rgb(0 0 0 / 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
   .ig-embed iframe { display: block; width: 100%; min-height: 32rem; border: 0; background: var(--c-surface); }
+  /* (since round 50) The post cards (instagram.njk igCard: up to 144 per account, every one in the HTML for the search
+     engines; ~2,600 elements per account) are drawn only when they come near the screen (content-visibility), kept
+     meanwhile at about a card's height (contain-intrinsic-block-size: the cards' height at each width, measured on
+     /instagram/ — 2 columns on a phone, 3 from 768px, each account's 2 side by side from 1024px, 3 from 1800px;
+     "auto" remembers a card once it has been drawn), as the /events/ cards and the /published/ archive rows are.
+     Nothing hangs outside a card (it clips its own edge: overflow-hidden), and no link lands inside the grid, so
+     nothing else is needed. Print draws every card. */
+  .ig-card { content-visibility: auto; contain-intrinsic-block-size: auto 24rem; }
+  @media (width >= 40rem) { .ig-card { contain-intrinsic-block-size: auto 33.5rem; } }
+  @media (width >= 48rem) { .ig-card { contain-intrinsic-block-size: auto 29rem; } }
+  @media (width >= 80rem) { .ig-card { contain-intrinsic-block-size: auto 33.5rem; } }
+  @media (width >= 90rem) { .ig-card { contain-intrinsic-block-size: auto 36.5rem; } }
+  @media (width >= 112.5rem) { .ig-card { contain-intrinsic-block-size: auto 33.5rem; } }
+  @media print { .ig-card { content-visibility: visible; } }
 }
 
 /* While the sticky mini-player is visible (media.js sets html.has-player and

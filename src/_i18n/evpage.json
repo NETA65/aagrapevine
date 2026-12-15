@@ -59,6 +59,10 @@
     "en": "{title} is {phrase} from {from} to {to}.",
     "es": "{title} es {phrase} del {from} al {to}."
   },
+  "evpage.lede.moved": {
+    "en": "It takes the place of the usual date, {from}.",
+    "es": "Ocupa el lugar de la fecha habitual, el {from}."
+  },
   "evpage.lede.hybrid": {
     "en": "You can also join online on {platform}.",
     "es": "También puedes conectarte en línea por {platform}."
@@ -163,6 +167,14 @@
     "en": "To be announced",
     "es": "Por anunciarse"
   },
+  "evpage.desc_also_on": {
+    "en": "also on {platform}",
+    "es": "también por {platform}"
+  },
+  "evpage.desc_also_online": {
+    "en": "also online",
+    "es": "también en línea"
+  },
   "evpage.lang_en": {
     "en": "English",
     "es": "Inglés"
@@ -250,6 +262,10 @@
   "evpage.sec.bingo_text": {
     "en": "The Bingo builder opens with this event's name, day and kind already filled in: print the cards and bring them.",
     "es": "El creador de Bingo se abre con el nombre, el día y el tipo de este evento ya puestos: imprime las tarjetas y llévalas."
+  },
+  "evpage.sec.bingo_text_online": {
+    "en": "The Bingo builder opens with this event's name, day and kind already filled in. Make the cards: print them, or share them on screen.",
+    "es": "El creador de Bingo se abre con el nombre, el día y el tipo de este evento ya puestos. Hagan los cartones: imprímanlos o compártanlos en pantalla."
   },
   "evpage.sec.bingo_cta": {
     "en": "Make the Bingo cards",

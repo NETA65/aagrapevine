@@ -16,7 +16,8 @@
     the start (data-forwarding on <html>: never without JavaScript) and shown when it stays, after the 1.5 s in any case
     (Documents is slow, the way on failed or was stopped) and when the page comes back from the back-forward cache. What
     is left is the paper, in the visitor's colors: the site's own choice ("gvlv-theme", base.njk) when one was made, else
-    the device's (the page's <style>).
+    light — a first visit is always light, whatever the device's setting (the page's <style>; since round 50: until then
+    a dark device painted it dark until /documents/ came, seconds on a slow phone).
     The meta refresh is for a visitor without JavaScript only (<noscript>): beside the script it would go on first. The
     worker still sees it (stamp: x-gvlv-moved), and follows its address (forwardsTo). -#}
 <style>[data-forwarding] main { visibility: hidden; }</style>

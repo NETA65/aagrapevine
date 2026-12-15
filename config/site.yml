@@ -1251,6 +1251,22 @@ meetings:
       in_area: true
       add_types: ["S"]             # every meeting of this office is in Spanish
       region_label: { en: "Dallas area (Spanish-speaking)", es: "Zona de Dallas (en español)" }
+    # (since round 50) Fort Worth's Spanish-speaking intergroup office — a LINK ONLY: "AA offices in our Area" on the
+    # "New to AA? / ¿Eres nuevo en AA?" card (/es/meetings/ lists the Spanish offices first) names it. Its name is the
+    # one the owner chose for it everywhere on the site (2026-12-14): "Oficina Intergrupal Hispana de Fort Worth" —
+    # keep it alike here, in the events' organizer name (eleventy/filters/committee.js ORGANIZER_NAMES) and in the
+    # Dec 22 event's Spanish words (content/events/2026-12-22-lv-intergroup-meeting-fort-worth.md); a test checks the
+    # first two (tests/test_r50_content.FortWorthOffice). Its site has no meeting list the robot can read (no JSON list; no /meetings/
+    # page: 404, checked 2026-12-14), so `enabled: false`: scripts/sync/meetings.py never asks it for meetings (and
+    # the Status page never counts it as an office that failed). If it publishes a 12 Step Meeting List one day, add
+    # its `feed:` and delete the `enabled:` line.
+    - id: aaftworthhispano
+      name: "Oficina Intergrupal Hispana de Fort Worth"
+      site: "https://aaftworthhispano.org"
+      enabled: false
+      lang: es
+      in_area: true
+      region_label: { en: "Fort Worth area (Spanish-speaking)", es: "Zona de Fort Worth (en español)" }
     - id: district71
       name: "District 71 AA"
       site: "https://district71.org"
@@ -1419,11 +1435,15 @@ links:
   rlv_register: "https://www.aalavina.org/servicio/conviertete-en-rlv"
   # "Tell the office" on the GVR / RLV corner (/gvr/#pass-it-on, and its printed handover sheet): where a rep who
   # rotates out asks the office to update its list of reps (a ready-made e-mail the rep sends from their own mail
-  # app). Grapevine: the office's address for reps (as the committee's slides give it). La Viña: the Spanish help
-  # address of AA Grapevine, Inc. (La Viña's publisher, as the slides give it) — change it if La Viña names
-  # another address for RLV changes.
+  # app). Grapevine: the office's address for reps (as the committee's slides give it). La Viña: since round 50 the
+  # same office address, as La Viña's own RLV manual names it for an RLV's details ("Manual del RLV" 2025: "Puede
+  # enviar sus datos a: gvrc@aagrapevine.org, especificando en el asunto: Registro de RLV" — the owner's decision,
+  # 2026-12-14; until then it was preguntas@aagrapevine.org, the Spanish help desk, which the decks still give for
+  # general questions in Spanish). The e-mail's subject is not set here: src/_i18n/read.json
+  # read.gvr.pass_mail_rlv_subject (the manual asks for "Registro de RLV" in it; the owner chose "Registro / cambio de
+  # RLV" for La Viña's — a change for the pages' strings, asked of round 50's pages unit; check it there).
   gvr_office_email: "gvrc@aagrapevine.org"
-  rlv_office_email: "preguntas@aagrapevine.org"
+  rlv_office_email: "gvrc@aagrapevine.org"
   gvr_resources: "https://www.aagrapevine.org/gvr-resources"
   rlv_resources: "https://www.aalavina.org/recursos"
   gv_apps: "https://www.aagrapevine.org/apps"

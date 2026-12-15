@@ -25,6 +25,7 @@
 {% macro lede(l, title, phrase) %}
 {%- set vars = { title: title, phrase: phrase, when: l.when, from: l.from, to: l.to, place: l.place, platform: l.platform, recurrence: l.recurrence, next: l.next } -%}
 <p class="evp-lede">{{ l.key | t(lang, vars) }}
+  {%- if l.moved %} {{ "evpage.lede.moved" | t(lang, { from: l.moved }) }}{% endif %}
   {%- if l.hybrid %} {{ "evpage.lede.hybrid" | t(lang, { platform: l.hybrid }) }}{% endif %}
   {%- if l.held %} {{ l.held | t(lang) }}{% endif %}
   {%- if l.org %} {{ l.orgKey | t(lang, { org: l.org }) }}{% endif %}
@@ -32,7 +33,10 @@
 {% endmacro %}
 
 {#- Quick facts: a definition list (what, when, where — with a map for an event still to come at a real address —,
-    language, who organizes it, cost, who can come, how often, who to write to). -#}
+    language, who organizes it, cost, who can come, how often, who to write to). (round 50) An event's "When" is a
+    <time datetime> (f.iso: its start, the site's wall time with its offset, or its day) — every event page's day for
+    machines, with or without an Event —, and its " · " stays at the end of the day's line, never starting the time's
+    ("Sunday, January 17, 2027 ·" | "1:00 – 5:30 PM CST" — not "· 1:00 …" alone on a phone's line). -#}
 {% macro facts(list) %}
 <section class="card card-pad evp-facts-card" aria-labelledby="evp-facts-h">
   <h2 id="evp-facts-h" class="card-h"><span class="text-gv">{% icon "info", "size-5" %}</span>{{ "evpage.facts.h" | t(lang) }}</h2>
@@ -44,6 +48,7 @@
         {%- if f.vKey %}{{ f.vKey | t(lang) }}
         {%- elif f.mail %}<a class="link tap-link break-words" href="mailto:{{ f.v }}" translate="no">{{ f.v | replace("@", "@<wbr>") | safe }}</a>
         {%- elif f.href %}<a class="link tap-link" href="{{ f.href }}"{% if f.ext %} target="_blank" rel="noopener"{% endif %}>{{ f.v }}{% if f.ext %}<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span>{% endif %}</a>
+        {%- elif f.iso %}<time datetime="{{ f.iso }}">{{ f.v | escape | replace(" · ", "&nbsp;· ") | safe }}</time>
         {%- else %}{{ f.v }}{% endif %}
         {%- if f.vOnline %}<span class="evp-fact-line">{% icon "video", "size-4 shrink-0 text-faint" %}<span>{{ ("committee.events.online_on" | t(lang, { platform: f.vOnline })) if f.vOnline != "-" else ("committee.events.online" | t(lang)) }}</span></span>{% endif %}
         {%- if f.map %}<a class="evp-map" href="{{ f.map }}" target="_blank" rel="noopener">{% icon "map", "size-4 shrink-0" %}<span>{{ "evpage.map" | t(lang) }}</span><span class="sr-only"> — {{ "evpage.map_aria" | t(lang, { place: f.v }) }} ({{ 'common.external' | t(lang) }})</span></a>{% endif %}
@@ -89,12 +94,14 @@
     <a href="{{ r.href }}" class="card card-link cm-mini-card evp-mini ev-accent ev-tone-{{ r.tone }} group h-full{{ ' is-current' if r.current }}"{% if r.current %} aria-current="page"{% endif %}>
       <span class="cm-date-tile{{ ' cm-tile-range' if r.tile.range }}" aria-hidden="true"><span class="cm-tile-mon">{{ r.tile.mon }}</span><span class="cm-tile-day">{{ r.tile.day }}</span><span class="cm-tile-wd">{{ r.tile.wd }}</span></span>
       <span class="min-w-0 flex-1">
+        {#- (round 50: its day for machines — a <time datetime>, its start —, its " · " never starting a line) -#}
+        {%- set rWhen -%}{% if r.iso %}<time datetime="{{ r.iso }}">{% endif %}{{ r.when | escape | replace(" · ", "&nbsp;· ") | safe }}{% if r.iso %}</time>{% endif %}{%- endset -%}
         {%- if r.title %}
         <span class="block font-display text-lg font-semibold leading-snug text-ink group-hover:text-gv">{{ r.title }}</span>
-        <span class="mt-0.5 block text-sm text-muted">{{ r.when }}</span>
+        <span class="mt-0.5 block text-sm text-muted">{{ rWhen | safe }}</span>
         {%- else %}
         {#- (a date of the series the page is about: its day and time are its name) -#}
-        <span class="block font-semibold leading-snug text-ink group-hover:text-gv">{{ r.when }}</span>
+        <span class="block font-semibold leading-snug text-ink group-hover:text-gv">{{ rWhen | safe }}</span>
         {%- endif %}
         {% if r.location %}<span class="mt-1 flex items-start gap-1.5 text-sm text-muted{{ ' italic' if r.locationTba }}">{% set rIcon = "hourglass" if r.locationTba else "map-pin" %}{% icon rIcon, "mt-0.5 size-4 shrink-0 text-faint" %}<span class="min-w-0">{{ r.location }}</span></span>
         {% elif r.isOnline %}<span class="mt-1 flex items-start gap-1.5 text-sm text-muted">{% icon "video", "mt-0.5 size-4 shrink-0 text-faint" %}<span class="min-w-0">{{ ("committee.events.online_on" | t(lang, { platform: r.platform })) if r.platform else ("committee.events.online" | t(lang)) }}</span></span>{% endif %}
@@ -136,7 +143,8 @@
     <article class="card card-pad evp-bingo" aria-labelledby="evp-bingo-h">
       <p class="eyebrow flex items-center gap-2 text-vine">{% icon "grid-3x3", "size-4 shrink-0" %}<span>{{ "bingo.title" | t(lang) }}</span></p>
       <h3 id="evp-bingo-h" class="h-card mt-2 text-balance">{{ "evpage.sec.bingo" | t(lang) }}</h3>
-      <p class="mt-2 text-sm leading-relaxed text-muted">{{ "evpage.sec.bingo_text" | t(lang) }}</p>
+      {#- (round 50, events-13) online only (p.bingoOnline): the cards are printed or shared on screen, not brought -#}
+      <p class="mt-2 text-sm leading-relaxed text-muted">{{ ("evpage.sec.bingo_text_online" if p.bingoOnline else "evpage.sec.bingo_text") | t(lang) }}</p>
       <div class="evp-btns">
         <a class="btn-primary btn-sm" href="{{ p.bingo }}" data-evp-bingo>{% icon "printer", "size-4" %} {{ "evpage.sec.bingo_cta" | t(lang) }}</a>
       </div>
@@ -190,7 +198,9 @@
 {% endmacro %}
 
 {#- A magazine issue as a tile (the event's month — or the newest issue): its cover, the magazine and the issue, its
-    theme, "See this issue" (its page on the magazine's site), or "Coming soon" while it is not out. -#}
+    theme, "See this issue" (its page on the magazine's site — since round 50, for an issue that is out before its page
+    is known, where it can be read: /read/'s newest issue, x.ext false, or the magazine's issues page), or "Coming soon"
+    while it is not out. -#}
 {% macro issue(x, pub, eyebrow="") %}
 {%- set mag = "Grapevine" if pub == "gv" else "La Viña" -%}
 <article class="card evp-issue cm-tone-{{ pub }}">
@@ -199,7 +209,8 @@
     <p class="eyebrow">{{ (eyebrow + " · " + mag) if eyebrow else mag }}</p>
     <h3 class="h-card mt-1">{{ (x.label.charAt(0) | upper) + x.label.slice(1) if x.label else mag }}</h3>
     {% if x.theme %}<p class="mt-1 text-sm leading-relaxed text-ink"{% if x.themeLang and x.themeLang != lang %} lang="{{ x.themeLang }}"{% endif %}>{{ x.theme }}{% if x.soon %} — <span class="font-semibold">{{ "evpage.sec.issue_soon" | t(lang) }}</span>{% endif %}</p>{% endif %}
-    {% if x.url %}<a class="link tap-link mt-1 inline-flex items-center gap-1 text-sm font-semibold" href="{{ x.url }}" target="_blank" rel="noopener">{{ "evpage.sec.issue_read" | t(lang) }}{% icon "arrow-up-right", "size-4 shrink-0" %}<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+    {% if x.url and x.ext === false %}<a class="link tap-link mt-1 inline-flex items-center gap-1 text-sm font-semibold" href="{{ x.url }}">{{ "evpage.sec.issue_read" | t(lang) }}{% icon "arrow-right", "size-4 shrink-0" %}</a>
+    {% elif x.url %}<a class="link tap-link mt-1 inline-flex items-center gap-1 text-sm font-semibold" href="{{ x.url }}" target="_blank" rel="noopener">{{ "evpage.sec.issue_read" | t(lang) }}{% icon "arrow-up-right", "size-4 shrink-0" %}<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
     {% elif not x.theme %}<p class="mt-1 text-sm font-semibold text-muted">{{ "evpage.sec.issue_soon" | t(lang) }}</p>{% endif %}
   </div>
 </article>

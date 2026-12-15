@@ -1303,7 +1303,7 @@ function boot({ lang = "en", waiting = null, installing = false, storage = undef
   const button = (act, attrs = {}) => ({ disabled: false, closest() { return this; }, hasAttribute: () => false,
                                         getAttribute: (n) => (n === "data-pwa-act" ? act : n in attrs ? attrs[n] : null) });
   const click = async (b) => { for (const fn of docL.click || []) fn({ target: b, preventDefault() {} }); await flush(); return b; };
-  return { announced, reloads, sw, tick, click, button, activate: () => activate(), saves: () => posted.filter((p) => p.msg.type === "SAVE"), docL,
+  return { announced, reloads, sw, swc: serviceWorker, tick, click, button, activate: () => activate(), saves: () => posted.filter((p) => p.msg.type === "SAVE"), docL,
            posted, saved, cached, reg, regL, root, toast: () => made.find((e) => e.className === "pwa-toast") || null };
 }
 const R = {};
@@ -1416,6 +1416,44 @@ for (const lang of ["en", "es"]) {
   await cls(null, "cm-rec-on");
   look("closed");                                                                 // … it stays closed after the next take
   R["held_" + lang] = L;
+}
+/* ---------------- (round 50) a first visit's own worker is never "a new version" ---------------- */
+// Safari's order (round 45 F3): the very first worker reaches "installed" with navigator.serviceWorker.controller already
+// set (its activate claims the page, and WebKit reports that first) — no worker was in charge when it started to install
+// (reg.active null). Then the worker that IS the page's controller reaching "installed". Then a real new version found later
+// in that same tab (the hourly check): the first worker is reg.active by then — offered, as ever.
+{
+  const L = {};
+  const look = (p, at) => { const t = p.toast(); L[at] = { said: p.announced.slice(), toast: t && !t.hidden ? t.getAttribute("data-kind") : null }; };
+  const p = boot({});
+  p.reg.active = null;                                                            // a first visit: no worker in charge
+  await p.tick(0);
+  const w = newWorker("installing");
+  p.reg.installing = w;
+  for (const fn of p.regL.updatefound || []) fn();
+  p.swc.controller = w;                                                           // WebKit: claimed before "installed"
+  w.state = "installed";
+  w.fire("statechange");
+  await p.tick(0);
+  look(p, "firstInstall");
+  p.reg.active = w;                                                               // it is in charge now
+  const self = newWorker("installing");                                           // a worker that is the page's own controller
+  p.reg.installing = self;
+  for (const fn of p.regL.updatefound || []) fn();
+  p.swc.controller = self;
+  self.state = "installed";
+  self.fire("statechange");
+  await p.tick(0);
+  look(p, "itsOwnController");
+  p.swc.controller = w;
+  const next = newWorker("installing");                                           // a new version, an hour later
+  p.reg.installing = next;
+  for (const fn of p.regL.updatefound || []) fn();
+  next.state = "installed";
+  next.fire("statechange");
+  await p.tick(0);
+  look(p, "laterVersion");
+  R.firstInstall = L;
 }
 // "Reload" tapped, then a take starts before the new version has taken over: no reload; the notice comes back (not said
 // again) once the take is saved, and its Reload reloads then
@@ -2582,6 +2620,17 @@ class ThePage(unittest.TestCase):
             self.assertEqual(h["back"], {"said": [line], "toast": "update"}, lang)         # back: not said a second time
             self.assertEqual(h["newer"], {"said": [line, line], "toast": "update"}, lang)  # a newer version is news
             self.assertEqual(h["closed"], {"said": [line, line], "toast": None}, lang)     # closed: stays closed, silent
+
+    def test_a_first_visit_is_never_offered_its_own_worker_as_an_update(self):
+        # round 50 (round 45 F3, x-iphone-1): Safari names the first visit's own worker the page's controller before it
+        # reaches "installed", so a newcomer's first page said "Updated: a new version of the site is ready. Reload" —
+        # over the meeting card's buttons and out loud to VoiceOver. A new version is one that installs while an older
+        # one is in charge (reg.active as the install starts); a worker that is itself the controller is none either.
+        # A later version in that same tab is still offered (the hourly check: the first worker is reg.active by then).
+        r = self.r["firstInstall"]
+        self.assertEqual(r["firstInstall"], {"said": [], "toast": None})
+        self.assertEqual(r["itsOwnController"], {"said": [], "toast": None})
+        self.assertEqual(r["laterVersion"], {"said": [self.UPDATED[0]], "toast": "update"})
 
     def test_reload_tapped_just_before_a_take(self):
         # "Reload", then a take starts before the new version has taken over: no reload under the take; the notice

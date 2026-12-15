@@ -4,7 +4,9 @@
 // page stays light even after years of daily syncing.
 // Short keys keep the file small:
 //   issue: id, pub, key, label, ls=label inside a sentence (a story's Share: "— La Viña, septiembre–octubre de 2026";
-//          none when undated), topic, tl=topic lang, c=cover (site-relative), u=issue url, h=its host, count, items
+//          none when undated), topic, tl=topic lang, c=cover (site-relative — or, since round 50, the committee's
+//          Drive copy of it, an https address: the filter cmDriveCovers, as on /read/), u=issue url, h=its host,
+//          count, items
 //   story: t=title, tl=title lang, o=original title, ol=original lang, u=url, s=section,
 //          a=author, f=1 free / 0 subscribers, m=machine-translated, n=new
 // The issues the page shows itself are left out: the same number read.njk uses (eleventy/filters/read.js).
@@ -15,6 +17,10 @@ import { SSR_ARCHIVE, SSR_ROWS } from "../../eleventy/filters/read.js";
 const HUBS = { gv: "https://www.aagrapevine.org/magazine", lv: "https://www.aalavina.org/la-revista" };
 
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+// (since round 50, audit uiux-12) An older issue whose page at the magazine gave no cover takes the cover the
+// committee keeps in its Drive covers album at 120 px: the filter cmDriveCovers (eleventy/filters/committee.js
+// driveCovers), the one read.njk uses for the issues /read/ lists itself — one rule for both.
 
 export default class {
   data() {
@@ -35,6 +41,7 @@ export default class {
     };
     const archive = this.readArchive(data.db.articles) || [];
     const older = archive.slice(SSR_ARCHIVE);
+    const drive = older.length ? this.cmDriveCovers(data.db.drive) : {};
     const story = (a) => {
       const o = { t: a.title, tl: a.titleLang, u: a.url };
       if (a.original) { o.o = a.original; o.ol = a.origLang; }
@@ -71,7 +78,8 @@ export default class {
         items: v.articles.map(story),
       };
       if (v.label) out.ls = this.readInSentence(v.label, lang, v.pub);
-      if (v.cover) out.c = v.cover;
+      const dc = v.cover ? "" : drive[`${v.pub}:${v.key}`] || "";
+      if (v.cover || dc) out.c = v.cover || dc;
       return out;
     });
     return JSON.stringify({ lang, generated: data.site.built, count: issues.length, issues, more });

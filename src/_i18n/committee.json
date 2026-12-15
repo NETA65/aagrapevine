@@ -423,6 +423,14 @@
     "en": "Grapevine Weekly Open AA Meeting",
     "es": "Grapevine Weekly Open AA Meeting"
   },
+  "committee.weekly.title_in_en": {
+    "en": "{title} (in English)",
+    "es": "{title} (en inglés)"
+  },
+  "committee.weekly.title_in_es": {
+    "en": "{title} (in Spanish)",
+    "es": "{title} (en español)"
+  },
   "committee.weekly.text": {
     "en": "Not our committee meeting — an open AA meeting that AA Grapevine hosts every week on Zoom, with a host and two speakers. Anyone interested in AA is welcome, and each meeting is recorded for the Grapevine Weekly Open podcast.",
     "es": "No es nuestra reunión del comité: es una reunión abierta de AA, en inglés, que AA Grapevine ofrece cada semana por Zoom, con un coordinador y dos oradores. Cualquier persona interesada en AA es bienvenida, y cada reunión se graba para el podcast Grapevine Weekly Open."
@@ -682,6 +690,18 @@
   "committee.events.time_not_listed": {
     "en": "Time not listed — see event details",
     "es": "Hora no indicada — ver detalles del evento"
+  },
+  "committee.events.time_not_announced": {
+    "en": "Time not announced yet",
+    "es": "Hora aún no anunciada"
+  },
+  "committee.events.time_usual": {
+    "en": "Time not announced yet (usual time: {time})",
+    "es": "Hora aún no anunciada (su hora habitual: {time})"
+  },
+  "committee.events.time_organizer": {
+    "en": "Time not listed — see the organizer's page",
+    "es": "Hora no indicada — consulta la página del organizador"
   },
   "committee.events.online": {
     "en": "Online",
@@ -1875,6 +1895,10 @@
     "en": "Showing {n} of {total} meetings · {groups}",
     "es": "Se muestran {n} de {total} reuniones · {groups}"
   },
+  "committee.gvm.partial": {
+    "en": "no group matches all your words, so these match any of them",
+    "es": "ningún grupo coincide con todas tus palabras; estos coinciden con alguna"
+  },
   "committee.gvm.showing_one": {
     "en": "Showing 1 of {total} meetings · {groups}",
     "es": "Se muestra 1 de {total} reuniones · {groups}"
@@ -1882,6 +1906,10 @@
   "committee.gvm.none": {
     "en": "No meetings match these filters.",
     "es": "Ninguna reunión coincide con estos filtros."
+  },
+  "committee.gvm.none_any": {
+    "en": "This list has only the groups that read Grapevine or La Viña. For any AA meeting:",
+    "es": "Esta lista solo tiene los grupos que leen La Viña o Grapevine. Para cualquier reunión de AA:"
   },
   "committee.gvm.att_in_person": {
     "en": "In person",
@@ -2000,12 +2028,12 @@
     "es": "{n} por semana en nuestra Área y cerca"
   },
   "committee.meetings.aside_gv_today": {
-    "en": "Today: {n} meetings",
-    "es": "Hoy: {n} reuniones"
+    "en": "Today: {n} in and near our Area",
+    "es": "Hoy: {n} en nuestra Área y cerca"
   },
   "committee.meetings.aside_gv_today_one": {
-    "en": "Today: 1 meeting",
-    "es": "Hoy: 1 reunión"
+    "en": "Today: 1 in and near our Area",
+    "es": "Hoy: 1 en nuestra Área y cerca"
   },
   "committee.meetings.aside_gv_none": {
     "en": "None today · {n} this week",

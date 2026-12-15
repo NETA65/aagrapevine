@@ -12,8 +12,10 @@ tests/browser/test_r39_drive_media.py):
                   in GOOGLE DRIVE'S OWN PLAYER (Drive refuses to stream into a <video> on another site): the page holds
                   no <video>, no <iframe> and no Drive or YouTube address that loads by itself — a click-to-load
                   facade: the site's poster (an <img>), the title (aria-hidden: the button says it), a real <button>
-                  "Play" with the length, its name "Play the video “…” (5:16)" in the page language, its Drive player
-                  address (…/preview?autoplay=1) and the frame's title for app.js; under it the plain line "If the
+                  "Play" with the length, its name starting with those words, "Play 5:16 — the video “…”" in the page
+                  language (round 50: WCAG 2.5.3), its Drive player address (…/preview?autoplay=1) and the frame's title
+                  for app.js; under the box the site's own "Stop the video" (hidden until Play: app.js shows it and gives
+                  it the focus — never Drive's frame, round 50), then the plain line "If the
                   player doesn't load, open it in Google Drive." (its Drive page), its size for Data saver, the credit
                   line — the Spanish words on /es/ —, About's two buttons and the corner's two small links ("Open in
                   Google Drive", "Watch on YouTube", with or without JavaScript), no lite-youtube on either page;
@@ -48,7 +50,7 @@ tests/browser/test_r39_drive_media.py):
                   kept), and a whole run says so in one plain line (no warning), saves nothing and writes them in
                   the manifest as stream_only.
   * Screen      — the booth's Drive slide (booth.js, in the pretend page): the file's picture and a Play button
-                  named "Play the video “…” (5:16)" in the slide's language, no <video>, no <iframe> — nothing of
+                  named "Play 5:16 — the video “…”" in the slide's language, no <video>, no <iframe> — nothing of
                   Drive's — until Play; without Play the slide keeps its own time and the show moves on; Play puts
                   Drive's player there (…/preview?autoplay=1, allow="autoplay; fullscreen", a title) and holds the
                   slide for the file's length; a tap inside the player (the window's blur with the frame focused)
@@ -209,11 +211,13 @@ URLS = ["/about/", "/es/about/", "/gvr/", "/es/gvr/"]
 
 def videos(html: str) -> list[dict]:
     """Each [data-gv-media] player (macros/media.njk magVideo): its kind, its poster <img>, its title band, its Play
-    <button>, the line under it ("If the player doesn't load, …") and its size line (Data saver)."""
+    <button>, its Stop line (round 50: hidden until Play), the line under it ("If the player doesn't load, …") and its
+    size line (Data saver)."""
     out = []
     for m in re.finditer(r'<div class="media-native" data-gv-media data-gv-media-kind="(\w+)">\s*'
                          r'<div class="drive-box" data-gv-media-box>\s*<div class="drive-facade" data-gv-media-facade>(.*?)</button>\s*'
-                         r'</div>\s*</div>\s*<p class="drive-help">(.*?)</p>\s*(?:<p class="pwa-saver-only media-size">(.*?)</p>\s*)?</div>',
+                         r'</div>\s*</div>\s*(<p class="drive-stop [^"]*" data-gv-media-stopline hidden>.*?</p>)\s*'
+                         r'<p class="drive-help">(.*?)</p>\s*(?:<p class="pwa-saver-only media-size">(.*?)</p>\s*)?</div>',
                          html, re.S):
         facade = m.group(2)
         img = re.search(r"<img\b([^>]*)>", facade)
@@ -225,7 +229,7 @@ def videos(html: str) -> list[dict]:
         out.append({"kind": m.group(1), "img": dict(re.findall(r'([\w-]+)="([^"]*)"', img.group(1))) if img else None,
                     "band": band.group(1).strip() if band else None, "button": battrs,
                     "pill": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", btn.group(2))).strip(),
-                    "help": m.group(3), "size": m.group(4)})
+                    "stop": m.group(3), "help": m.group(4), "size": m.group(5)})
     return out
 
 
@@ -269,10 +273,17 @@ class Pages(unittest.TestCase):
                     b = v["button"]
                     self.assertEqual((b["type"], b["class"], b["data-js-only"], b["data-gv-media-play"]), ("button", "drive-play", True, True))
                     self.assertEqual(b["data-gv-embed"], EMBED.format(fid) + "?autoplay=1", "Drive's player; the one click starts it")
-                    self.assertEqual(b["aria-label"], (f"Reproducir el video «{title}» ({length})" if es
-                                                       else f"Play the video “{title}” ({length})"))
+                    # (its name starts with the words on it, "Play 5:16" — voice control: WCAG 2.5.3, since round 50)
+                    self.assertEqual(b["aria-label"], (f"Reproducir {length} — el video «{title}»" if es
+                                                       else f"Play {length} — the video “{title}”"))
                     self.assertEqual(b["data-gv-frame-title"], f"{title} — reproductor de Google Drive" if es else f"{title} — Google Drive’s player")
                     self.assertEqual(v["pill"], ("Reproducir " if es else "Play ") + length)
+                    self.assertTrue(b["aria-label"].startswith(v["pill"]), "the name starts with what the button shows")
+                    # the site's own Stop under the box, hidden until Play (app.js GV.siteMedia), never on paper
+                    self.assertRegex(v["stop"], r'^<p class="drive-stop [^"]*print:hidden" data-gv-media-stopline hidden>'
+                                                r'<button type="button" class="btn-secondary btn-sm" data-gv-media-stop>')
+                    self.assertEqual(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", v["stop"])).strip(),
+                                     "Detener el video" if es else "Stop the video")
                     # one plain line under the player: its Drive page, in a new tab (said so)
                     self.assertEqual(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", v["help"])).strip(),
                                      "Si el reproductor no carga, ábrelo en Google Drive (abre una pestaña nueva)." if es
@@ -330,12 +341,14 @@ class Pages(unittest.TestCase):
                 ideas = self.pages()[url]
                 ideas = ideas[ideas.index('<section id="ideas"'):]
                 # for each video, with or without JavaScript (no <noscript>: About's full card has the same two, as
-                # buttons): its Drive page and the official channel's copy on YouTube, small, each in a new tab
+                # buttons): its Drive page and the official channel's copy on YouTube, small, each in a new tab — each at
+                # least 24px tall, with a row gap (round 50: WCAG 2.5.8 with a mouse)
                 self.assertNotIn("<noscript><p", ideas)
+                link = '<a class="link inline-flex min-h-6 items-center" href="'
                 for fid in (GV, LV):
-                    self.assertRegex(ideas, r'<p class="mt-1 flex flex-wrap gap-x-3 text-sm"><a class="link" href="' + re.escape(VIEW.format(fid))
+                    self.assertRegex(ideas, r'<p class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">' + re.escape(link) + re.escape(VIEW.format(fid))
                                      + r'" target="_blank" rel="noopener">' + re.escape(words) + r'<span class="sr-only">[^<]+</span></a>'
-                                     + r'<a class="link" href="' + re.escape(yt[fid]) + r'" target="_blank" rel="noopener">' + re.escape(on_yt))
+                                     + re.escape(link) + re.escape(yt[fid]) + r'" target="_blank" rel="noopener">' + re.escape(on_yt))
                 self.assertEqual(ideas.count(words), 2)
                 self.assertEqual(ideas.count(on_yt), 2)
                 # and the line under the player (there with or without JavaScript)
@@ -835,7 +848,7 @@ class Screen(unittest.TestCase):
         # the file's picture and Play — nothing of Drive's before a visitor asks
         self.assertEqual((r["poster"], r["video"], r["iframe"]), ("/aagrapevine/assets/img/media/gv-twelfth-step-tools.webp", False, False))
         self.assertEqual((r["label"], r["lang"], r["words"]),
-                         ("Play the video “AA’s Twelfth Step Tools: Grapevine and La Viña” (5:16)", "en", "Play 5:16"))
+                         ("Play 5:16 — the video “AA’s Twelfth Step Tools: Grapevine and La Viña”", "en", "Play 5:16"))
         # nobody taps it: its own time (15 s), then the show goes on
         left = next(i for i, x in enumerate(r["seq"]) if x != f"drive:{GV}") + 1
         self.assertTrue(14 <= left <= 17, r["seq"])

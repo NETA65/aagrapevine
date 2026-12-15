@@ -38,6 +38,8 @@ export const SEARCH_SECTIONS = Object.freeze([
     shown: (ctx) => !ctx?.history || !!(Array.isArray(ctx.history.items) && ctx.history.items.length) },
   { id: "about-committee", page: "/about/", anchor: "committee-title", title: "read.about.com_title", sub: "read.about.com_p1", x: "search.sec.about-committee.x", icon: "users" },
   { id: "about-privacy", page: "/about/", anchor: "privacy-title", title: "read.about.privacy_title", sub: "read.about.privacy1", x: "search.sec.about-privacy.x", icon: "shield-check" },
+  // (round 50: "contact", "contact us", "email us", "contacto" opened the top of a long page; the committee's address is here)
+  { id: "about-contact", page: "/about/", anchor: "contact-title", title: "read.about.contact_title", sub: "read.about.contact_text", x: "search.sec.about-contact.x", icon: "mail" },
   // Read
   { id: "read-print", page: "/read/", anchor: "print-title", title: "read.print_title", sub: "read.print_text", x: "search.sec.read-print.x", icon: "heart-handshake" },
   // GVR / RLV corner
@@ -46,6 +48,8 @@ export const SEARCH_SECTIONS = Object.freeze([
   { id: "gvr-kits", page: "/gvr/", anchor: "kits-title", title: "read.gvr.kits_title", sub: "read.gvr.kits_sub", x: "search.sec.gvr-kits.x", icon: "folder-open" },
   { id: "gvr-ideas", page: "/gvr/", anchor: "ideas-title", title: "read.gvr.ideas_title", sub: "read.gvr.ideas_sub", x: "search.sec.gvr-ideas.x", icon: "lightbulb" },
   { id: "gvr-pass", page: "/gvr/", anchor: "pass-title", title: "read.gvr.pass_title", sub: "read.gvr.pass_sub", x: "search.sec.gvr-pass.x", icon: "handshake" },
+  // (round 50: "glossary" found nothing)
+  { id: "gvr-glossary", page: "/gvr/", anchor: "glossary-title", title: "glossary.title", sub: "glossary.sub", x: "search.sec.gvr-glossary.x", icon: "book-a" },
   // Share your story
   { id: "contribute-submit", page: "/contribute/", anchor: "submit-title", title: "read.contrib.how_title", sub: "read.contrib.how_sub", x: "search.sec.contribute-submit.x", icon: "send" },
   { id: "contribute-record", page: "/contribute/", anchor: "record-title", title: "community.rec.title", sub: "community.rec.sub", x: "search.sec.contribute-record.x", icon: "mic" },
@@ -66,6 +70,12 @@ export const SEARCH_SECTIONS = Object.freeze([
   // something in it — an e-mail, the Subscribe button or the archive link)
   { id: "bulletin-area-emails", page: "/bulletin/", anchor: "area-emails-title", title: "committee.mail.title", sub: "committee.mail.sub", x: "search.sec.bulletin-area-emails.x", icon: "mail",
     subVars: () => ({ nn: "Notes and Notables" }), shown: (ctx) => !ctx?.mail || ctx.mail.shown === true },
+  // Stay updated (round 50: the calendar subscription and the e-mails had no result of their own; the e-mail section's line
+  // under its heading has two wordings — with the Area's list or without —, so its result says it in its own words)
+  { id: "stay-calendar", page: "/stay-updated/", anchor: "calendar-title", title: "stay.cal_title", sub: "stay.cal_sub", x: "search.sec.stay-calendar.x", icon: "calendar-sync" },
+  { id: "stay-email", page: "/stay-updated/", anchor: "email-title", title: "stay.email_title", sub: "search.sec.stay-email.s", x: "search.sec.stay-email.x", icon: "mail-open" },
+  // Use offline (round 50: "install", "app" — how to install the site as an app)
+  { id: "offline-install", page: "/offline/", anchor: "app-steps-h", title: "pwa.app.title", sub: "pwa.app.steps_sub", x: "search.sec.offline-install.x", icon: "hard-drive-download" },
   // Meetings
   { id: "meetings-new-to-aa", page: "/meetings/", anchor: "new-to-aa-h", title: "newcomer.title", sub: "newcomer.text", x: "search.sec.meetings-new-to-aa.x", icon: "hand-heart" },
   // Accessibility

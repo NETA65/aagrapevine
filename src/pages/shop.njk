@@ -55,7 +55,8 @@ pageScripts: ["/assets/js/shop.js"]
 {#- Language of a PDF document (not of its title), shown when it differs from the page -#}
 {% macro docPill(p, lang) -%}
 {%- set dl = p | readDocLang -%}
-{%- if dl and dl != lang %}<span class="badge-muted shrink-0 uppercase" title="{{ ('lang.' + dl) | t(lang) }}">{{ dl }}</span>{% endif -%}
+{#- (the code for the eyes, the words for a screen reader — "Document in Spanish": round 50, a11y-7) -#}
+{%- if dl and dl != lang %}<span class="badge-muted shrink-0" title="{{ ('library.lang_title.' + dl) | t(lang) }}"><span class="uppercase" aria-hidden="true">{{ dl }}</span><span class="sr-only">{{ ('library.lang_title.' + dl) | t(lang) }}</span></span>{% endif -%}
 {%- endmacro %}
 
 {#- PDF "cover" card (thumbnail if the sync made one, otherwise a styled placeholder) -#}
@@ -162,7 +163,9 @@ pageScripts: ["/assets/js/shop.js"]
           <s class="text-lg text-faint tabular-nums"><span class="sr-only">{{ "shop.regular_price" | t(lang) }}: </span>{{ b.price }}</s>
           <span class="badge-vine">{% icon "tag", "size-3" %} {{ "shop.you_save" | t(lang, { amount: b.save }) }}</span>
         </p>
-        {% if b.pcSwap %}<p class="shop-pc-note"{{ ui.when({ from: b.pcSwap.at, hidden: true }) }}>{% icon "info", "size-4 shrink-0" %}<span>{{ b.pcSwap.text }}</span></p>{% endif %}
+        {#- (a part still to come: its words in a <span data-nosnippet> — Google honours it on a span, not on the <p>
+            ui.when marks: round 50, ai-6. Nothing changes on the screen.) -#}
+        {% if b.pcSwap %}<p class="shop-pc-note"{{ ui.when({ from: b.pcSwap.at, hidden: true }) }}>{% icon "info", "size-4 shrink-0" %}<span data-nosnippet>{{ b.pcSwap.text }}</span></p>{% endif %}
         {% elif b.pcStale %}
         <p class="shop-pc-note">{% icon "info", "size-4 shrink-0" %}<span>{{ b.pcStale }}</span></p>
         {% endif %}
@@ -173,7 +176,7 @@ pageScripts: ["/assets/js/shop.js"]
           {% if b.days !== null %}<span aria-hidden="true" class="text-faint">·</span> {{ daysSpan(b, lang, "shop-days") }}{% endif %}
         </p>
         {% endif %}
-        {% if b.pcBefore %}<p class="shop-pc-line"{{ ui.when(b.pcBefore.win) }}>{% icon "info", "size-4 shrink-0" %}<span>{{ b.pcBefore.text }} <a class="link tap-link" href="#price-changes">{{ "shop.pc_details" | t(lang) }}</a></span></p>{% endif %}
+        {% if b.pcBefore %}<p class="shop-pc-line"{{ ui.when(b.pcBefore.win) }}>{% icon "info", "size-4 shrink-0" %}<span{% if b.pcBefore.win and b.pcBefore.win.hidden %} data-nosnippet{% endif %}>{{ b.pcBefore.text }} <a class="link tap-link" href="#price-changes">{{ "shop.pc_details" | t(lang) }}</a></span></p>{% endif %}
         <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5">
           <a class="{{ 'btn-lv' if b.isLv else 'btn-primary' }} shop-buy" href="{{ b.url }}" target="_blank" rel="noopener">{{ ("shop.buy_pct" | t(lang, { pct: b.pct })) if b.pct else ("shop.buy" | t(lang)) }} {% icon "external-link", "size-4" %}<span class="sr-only"> {{ "shop.at_store" | t(lang, { mag: b.mag }) }} ({{ "common.external" | t(lang) }})</span></a>
           {% if b.pageUrl and b.pageUrl != b.url %}<a class="link inline-flex min-h-11 items-center gap-1 text-sm" href="{{ b.pageUrl }}" target="_blank" rel="noopener">{{ "shop.botm_page" | t(lang) }}<span class="sr-only">: {{ "shop.botm_page_sr" | t(lang, { mag: b.mag }) }} ({{ "common.external" | t(lang) }})</span> {% icon "arrow-up-right", "size-3.5" %}</a>{% endif %}
@@ -189,24 +192,27 @@ pageScripts: ["/assets/js/shop.js"]
     until that day, the new ones from it (tp.swap) — each with its window (ui.when: the browser switches at
     midnight Central). tm.note: "From Jan 1, 2027: $39.00" before the day, "New price as of …" after it. -#}
 {% macro termList(tp, terms, lang, isLv, mag, w) %}
+{#- (the list still to come — w.hidden: its words in spans marked data-nosnippet, which Google honours on a span and not
+    on the <ul> — round 50, ai-6. Nothing changes on the screen.) -#}
+{%- set ns = " data-nosnippet" if (w and w.hidden) else "" -%}
 <ul class="border-t border-line" role="list" aria-label="{{ 'shop.plans_label' | t(lang, { type: tp.name }) }}"{{ ui.when(w) }}>
   {% for tm in terms %}
   <li class="shop-term{{ ' is-best' if tm.best }}">
     <div class="min-w-0 flex-1">
       <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span class="font-semibold text-ink">{{ tm.label }}</span>
+        <span class="font-semibold text-ink"{{ ns | safe }}>{{ tm.label }}</span>
         {% if tm.best %}<span class="badge-vine">{% icon "star", "size-3" %} {{ "shop.best_value" | t(lang) }}</span>{% endif %}
       </p>
       {% if tm.perMonth or tm.save %}
       <p class="mt-0.5 flex flex-wrap gap-x-2.5 text-xs leading-snug text-muted">
-        {%- if tm.perMonth %}<span class="whitespace-nowrap">{{ "shop.per_month_eq" | t(lang, { amount: tm.perMonth }) }}</span>{% endif -%}
-        {%- if tm.save %} <span class="font-medium text-vine">{{ tm.save }}</span>{% endif -%}
+        {%- if tm.perMonth %}<span class="whitespace-nowrap"{{ ns | safe }}>{{ "shop.per_month_eq" | t(lang, { amount: tm.perMonth }) }}</span>{% endif -%}
+        {%- if tm.save %} <span class="font-medium text-vine"{{ ns | safe }}>{{ tm.save }}</span>{% endif -%}
       </p>
       {% endif %}
-      {% if tm.note %}{% set noteIcon = "calendar-clock" if tm.note.tone == "soon" else "sparkles" %}<p class="shop-pc-term"{{ ui.when(tm.note.win) }}>{% icon noteIcon, "size-3.5 shrink-0" %}<span>{{ tm.note.text }}</span></p>{% endif %}
+      {% if tm.note %}{% set noteIcon = "calendar-clock" if tm.note.tone == "soon" else "sparkles" %}<p class="shop-pc-term"{{ ui.when(tm.note.win) }}>{% icon noteIcon, "size-3.5 shrink-0" %}<span{% if ns or (tm.note.win and tm.note.win.hidden) %} data-nosnippet{% endif %}>{{ tm.note.text }}</span></p>{% endif %}
     </div>
-    <p class="shrink-0 font-display text-xl font-semibold tabular-nums text-ink">{{ tm.price }}</p>
-    <a class="{{ (('btn-lv' if isLv else 'btn-primary') if tm.best else 'btn-secondary') }} btn-sm shrink-0" href="{{ tm.url }}" target="_blank" rel="noopener">{{ "shop.buy_term" | t(lang) }}<span class="sr-only">: {{ "shop.buy_term_sr" | t(lang, { mag: mag, type: tp.name, term: tm.label, price: tm.price }) }} ({{ "common.external" | t(lang) }})</span></a>
+    <p class="shrink-0 font-display text-xl font-semibold tabular-nums text-ink">{% if ns %}<span data-nosnippet>{{ tm.price }}</span>{% else %}{{ tm.price }}{% endif %}</p>
+    <a class="{{ (('btn-lv' if isLv else 'btn-primary') if tm.best else 'btn-secondary') }} btn-sm shrink-0" href="{{ tm.url }}" target="_blank" rel="noopener">{{ "shop.buy_term" | t(lang) }}<span class="sr-only"{{ ns | safe }}>: {{ "shop.buy_term_sr" | t(lang, { mag: mag, type: tp.name, term: tm.label, price: tm.price }) }} ({{ "common.external" | t(lang) }})</span></a>
   </li>
   {% endfor %}
 </ul>
@@ -216,6 +222,8 @@ pageScripts: ["/assets/js/shop.js"]
     volume prices, see the store (the ones read with its old price are left out once its announced price stands
     in; the note claims nothing more — an announcement names no volume prices). -#}
 {% macro volumeBox(tp, vol, lang, mag, w) %}
+{#- (the prices still to come — w.hidden: the table and its note in a div / span marked data-nosnippet: round 50, ai-6) -#}
+{%- set ns = " data-nosnippet" if (w and w.hidden) else "" -%}
 <details class="shop-vol group/vol mt-auto border-t border-line"{{ ui.when(w) }}>
   <summary class="flex min-h-12 cursor-pointer list-none items-center gap-2 px-5 py-3 text-sm font-semibold text-ink sm:px-6">
     {% icon "users", "size-4 shrink-0 text-muted" %} <span class="flex-1">{{ "shop.volume_title" | t(lang) }}</span> {% icon "chevron-down", "size-4 shrink-0 text-muted transition group-open/vol:rotate-180" %}
@@ -223,7 +231,7 @@ pageScripts: ["/assets/js/shop.js"]
   <div class="px-5 pb-5 sm:px-6">
     <p class="text-sm leading-relaxed text-muted">{{ "shop.volume_sub" | t(lang) }}</p>
     {% if vol.cols.length %}
-    <div class="mt-3 overflow-x-auto">
+    <div class="mt-3 overflow-x-auto"{{ ns | safe }}>
       <table class="shop-table w-full text-sm">
         <caption class="sr-only">{{ "shop.volume_caption" | t(lang) }} — {{ mag }}, {{ tp.name }}</caption>
         <thead><tr><th scope="col">{{ "shop.volume_qty" | t(lang) }}</th>{% for c in vol.cols %}<th scope="col" class="text-right">{{ c }}</th>{% endfor %}</tr></thead>
@@ -233,7 +241,7 @@ pageScripts: ["/assets/js/shop.js"]
       </table>
     </div>
     {% endif %}
-    {% if vol.note %}<p class="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-muted">{% icon "info", "size-3.5 mt-px shrink-0" %}<span>{{ vol.note }}</span></p>{% endif %}
+    {% if vol.note %}<p class="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-muted">{% icon "info", "size-3.5 mt-px shrink-0" %}<span{{ ns | safe }}>{{ vol.note }}</span></p>{% endif %}
     {#- (the calculator for a group, in "Subscribe your home group" below: #group-cost) -#}
     {% if cost.plans.length %}<p class="mt-3 text-sm"><a class="link tap-link inline-flex items-center gap-1.5" href="#group-cost">{% icon "calculator", "size-4 shrink-0" %} {{ "shop.cost_link" | t(lang) }}</a></p>{% endif %}
   </div>
@@ -350,9 +358,12 @@ pageScripts: ["/assets/js/shop.js"]
 </a>
 {% endmacro %}
 
-{#- Hero: the page's two main tasks (subscribe, gift). The other sections are in the page nav below,
-    so the hero carries no more jumps. Without price data the subscribe button opens the official
-    subscribe page instead. "read-hero" (read.css) keeps both buttons on one row on a 390px phone.
+{#- Hero: the page's main task — subscribing —, at the two magazines' own subscription pages (the page language's
+    magazine first). (Since round 50: they were jumps to #subscriptions and #carry, both also chips of the page nav right
+    below — the same choice twice in the first screen.) Every section, prices and gifts included, is in the page nav.
+    Their labels say which magazine, so they are long: on a phone narrower than ~414px the two stack, each the full
+    width ("read-hero", read.css: no icons, a little less side padding) — the hero stays within 28rem (at 390px: 422px
+    in English, 448px in Spanish; side by side from ~414px).
     Its right-hand card (the shared hero aside, from 1024px): a teaser of the specialty items — their
     pictures and names, linking to #specialty far below (the Book of the Month, right under the hero,
     is not repeated). "hide": on smaller screens and at larger text the page nav's chip leads there. Four
@@ -366,12 +377,9 @@ pageScripts: ["/assets/js/shop.js"]
   {%- endif %}
 {%- else %}
   <div class="hero-actions">
-    {% if subs.pubs.length %}
-    <a class="btn-light" href="#subscriptions">{% icon "newspaper", "size-4" %} {{ "shop.hero_subs" | t(lang) }}</a>
-    {% else %}
-    <a class="btn-light" href="{{ L.lv_subscribe if lang == 'es' else L.gv_subscribe }}" target="_blank" rel="noopener">{% icon "grapes", "size-4" %} {{ ("read.subs.sub_lv" if lang == "es" else "read.subs.sub_gv") | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
-    {% endif %}
-    <a class="btn-on-dark" href="#carry">{% icon "gift", "size-4" %} {{ "shop.nav_gift" | t(lang) }}</a>
+    {%- for pub in (["lv", "gv"] if lang == "es" else ["gv", "lv"]) %}
+    <a class="{{ 'btn-light' if loop.first else 'btn-on-dark' }}" href="{{ L.lv_subscribe if pub == 'lv' else L.gv_subscribe }}" target="_blank" rel="noopener">{% icon "grapes", "size-4" %} {{ ("read.subs.sub_" + pub) | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+    {%- endfor %}
   </div>
 {%- endif %}
 {% endcall %}
@@ -406,6 +414,17 @@ pageScripts: ["/assets/js/shop.js"]
     no countdown, no "hurry", and nothing says it combines with the Book of the Month below. No chip in the page
     nav (a chip cannot hide by date). pb-0: #botm keeps its own top padding, so the page reads the same with the
     offer hidden. -#}
+{#- (since round 50) lcpDone: the FIRST banner the page shows (of the first offer that is not written hidden before its
+    first day) is the page's largest picture in the first screen on a phone — its LCP —, so it loads at once and first
+    (loading="eager" fetchpriority="high": lazy, it was asked for only after the layout, at low priority, ~0.4–0.6 s
+    later). Every other banner stays lazy; an offer written hidden keeps its banner lazy too (an eager picture in a
+    hidden section would still be downloaded). -#}
+{#- (since round 50) A page opened at an address with a #… (/shop/#subscriptions, a book's #book-gv-…, a bulletin
+    post's #offers-…): every section below is drawn for the landing (html.shop-cv-all — shop.css .shop-cv), set here,
+    before they are laid out, so the browser's jump there (smooth) ends on the right place; shop.js takes the class
+    off once the landing has settled (cvSettle). -#}
+<script>if (location.hash.length > 1) document.documentElement.classList.add("shop-cv-all");</script>
+{%- set lcpDone = [] -%}
 {%- for o in offers %}
 {%- set oTitle -%}{% if o.titleLang != lang %}<span lang="{{ o.titleLang }}">{{ o.title }}</span>{% else %}{{ o.title }}{% endif %}{%- endset -%}
 {%- set oWhen -%}<span class="shop-offer-when">{% icon "calendar-days", "size-4 shrink-0" %}<span>{{ o.dates }}</span></span>{%- endset -%}
@@ -419,7 +438,9 @@ pageScripts: ["/assets/js/shop.js"]
         {#- A banner that can't load leaves the card (assets/js/shop.js GV.shopArtGone: a link's section below it,
             /shop/#offers-holiday-gifts-2026 …, is brought back into view if the page was still scrolling there;
             before shop.js has run, the banner simply leaves). -#}
-        {%- set art -%}<img src="{{ s.banner.src }}" alt="{{ s.alt }}"{% if s.alt and s.altLang != lang %} lang="{{ s.altLang }}"{% endif %} width="1920" height="770" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.GV&&GV.shopArtGone?GV.shopArtGone(this):this.closest('.shop-offer-art').remove()">{%- endset %}
+        {%- set lcp = not lcpDone.length and not (o.win and o.win.hidden) -%}
+        {%- if lcp %}{% set _n = lcpDone.push(1) %}{% endif -%}
+        {%- set art -%}<img src="{{ s.banner.src }}" alt="{{ s.alt }}"{% if s.alt and s.altLang != lang %} lang="{{ s.altLang }}"{% endif %} width="1920" height="770" {% if lcp %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" onerror="window.GV&&GV.shopArtGone?GV.shopArtGone(this):this.closest('.shop-offer-art').remove()">{%- endset %}
         {% if s.href %}<a class="shop-offer-art" href="{{ s.href }}" target="_blank" rel="noopener">{{ art | safe }}<span class="sr-only">{{ " — " if s.alt }}{{ s.label }} ({{ "common.external" | t(lang) }})</span></a>
         {% else %}<div class="shop-offer-art">{{ art | safe }}</div>{% endif %}
         {%- endif %}
@@ -443,7 +464,7 @@ pageScripts: ["/assets/js/shop.js"]
     Both books (page-language magazine first), each with its own price, dates and store link. The two
     discounts are shown side by side only — the page never says they combine. -#}
 {% if botm.length or bulk.rows.length %}
-<section id="botm" class="section container-page pt-10 sm:pt-12" aria-labelledby="botm-title">
+<section id="botm" class="shop-cv shop-cv-botm section container-page pt-10 sm:pt-12" aria-labelledby="botm-title">
   <div class="shop-botm">
     {#- "— 20% off" only while the offer runs (assets/js/shop.js swaps it once the last day has passed). The eyebrow
         in the darker La Viña orange (text-lv-strong): the plain one was 4.0 : 1 on the panel's orange corner. -#}
@@ -508,10 +529,11 @@ pageScripts: ["/assets/js/shop.js"]
     JavaScript the chips and buttons are hidden and every book shows. Covers lazy-load; their alt is empty (the title
     is the card's text). Prices only ever come from the store data. -#}
 {% if books.count %}
-<section id="books" class="section container-page{{ ' pt-0' if (botm.length or bulk.rows.length) else ' pt-10 sm:pt-12' }}" aria-labelledby="books-title">
+<section id="books" class="shop-cv shop-cv-books section container-page{{ ' pt-0' if (botm.length or bulk.rows.length) else ' pt-10 sm:pt-12' }}" aria-labelledby="books-title">
   {{ ui.sectionHead("shop.books_title" | t(lang), "shop.books_sub" | t(lang), "", "", "library-big", { eyebrow: "shop.books_eyebrow" | t(lang), tone: "text-grape", id: "books-title", lang: lang }) }}
-  {% if books.pcBefore %}<p class="shop-pc-line"{{ ui.when(books.pcBefore.win) }}>{% icon "info", "size-4 shrink-0" %}<span>{{ books.pcBefore.text }} <a class="link tap-link" href="#price-changes">{{ "shop.pc_details" | t(lang) }}</a></span></p>{% endif %}
-  {% if books.pcAfter %}<p class="shop-pc-note"{{ ui.when(books.pcAfter.win) }}>{% icon "info", "size-4 shrink-0" %}<span>{{ books.pcAfter.text }}</span></p>{% endif %}
+  {#- (a note still to come — its win hidden: its words in a <span data-nosnippet>: round 50, ai-6) -#}
+  {% if books.pcBefore %}<p class="shop-pc-line"{{ ui.when(books.pcBefore.win) }}>{% icon "info", "size-4 shrink-0" %}<span{% if books.pcBefore.win and books.pcBefore.win.hidden %} data-nosnippet{% endif %}>{{ books.pcBefore.text }} <a class="link tap-link" href="#price-changes">{{ "shop.pc_details" | t(lang) }}</a></span></p>{% endif %}
+  {% if books.pcAfter %}<p class="shop-pc-note"{{ ui.when(books.pcAfter.win) }}>{% icon "info", "size-4 shrink-0" %}<span{% if books.pcAfter.win and books.pcAfter.win.hidden %} data-nosnippet{% endif %}>{{ books.pcAfter.text }}</span></p>{% endif %}
   {#- x-data: the counts per store and kind (the live line, the empty-filter line), the fold (each store's first
       books.fold titles until its "Show all" button: :data-folding / :data-open — shop.css) and the words those lines
       use -#}
@@ -542,7 +564,7 @@ pageScripts: ["/assets/js/shop.js"]
     <p class="shop-books-none" data-js-only x-cloak x-show="none"><span x-text="none"></span> <button type="button" class="link tap-link" @click="setKind('all')">{{ "shop.books_every_kind" | t(lang) }}</button></p>
     {% endif %}
     {% for p in books.pubs %}
-    <div class="shop-books-pub" data-pub="{{ p.pub }}"{% for k in books.kinds %}{% if books.counts[p.pub][k] %} data-has-{{ k }}{% endif %}{% endfor %} :data-open="open.{{ p.pub }} ? '' : null">
+    <div class="shop-books-pub" data-pub="{{ p.pub }}"{% if p.books.length > books.fold %} data-fold{% endif %}{% for k in books.kinds %}{% if books.counts[p.pub][k] %} data-has-{{ k }}{% endif %}{% endfor %} :data-open="open.{{ p.pub }} ? '' : null">
       <h3 class="shop-panel-title"><span class="{{ 'text-lv' if p.isLv else 'text-gv' }}">{% icon "grapes", "size-5" %}</span> <span{% if p.isLv and lang != 'es' %} lang="es"{% endif %}>{{ p.mag }}</span> <span class="text-faint" aria-hidden="true">·</span> <span class="text-muted">{{ "shop.books_n" | t(lang, { n: p.books.length }) }}</span></h3>
       <ul id="books-{{ p.pub }}-list" class="shop-books-grid" role="list">
         {% for b in p.books %}
@@ -569,7 +591,7 @@ pageScripts: ["/assets/js/shop.js"]
               {%- else %}
               <p class="shop-bk-price is-store">{{ "shop.books_price_store" | t(lang) }}</p>
               {%- endif %}
-              {%- if b.swapAt %}<p class="shop-bk-price is-store"{{ ui.when({ from: b.swapAt, hidden: true }) }}>{{ "shop.books_price_store" | t(lang) }}</p>{% endif %}
+              {%- if b.swapAt %}<p class="shop-bk-price is-store"{{ ui.when({ from: b.swapAt, hidden: true }) }}><span data-nosnippet>{{ "shop.books_price_store" | t(lang) }}</span></p>{% endif %}
               <a class="{{ 'btn-lv' if b.isLv else 'btn-primary' }} btn-sm shop-bk-btn" href="{{ b.url }}" target="_blank" rel="noopener">{{ "shop.books_buy" | t(lang) }} {% icon "external-link", "size-3.5" %}<span class="sr-only">: <span{% if b.titleLang != lang %} lang="{{ b.titleLang }}"{% endif %}>{{ b.title }}</span>, {{ "shop.books_store" | t(lang, { mag: b.mag }) }} ({{ "common.external" | t(lang) }})</span></a>
             </div>
           </div>
@@ -592,7 +614,7 @@ pageScripts: ["/assets/js/shop.js"]
 {% endif %}
 
 {#- ---------- 2. The two magazines: what you are buying ---------- -#}
-<section id="magazines" class="section container-page{{ ' pt-0' if (botm.length or bulk.rows.length or books.count) else ' pt-10 sm:pt-12' }}" aria-labelledby="mags-title">
+<section id="magazines" class="shop-cv shop-cv-mags section container-page{{ ' pt-0' if (botm.length or bulk.rows.length or books.count) else ' pt-10 sm:pt-12' }}" aria-labelledby="mags-title">
   {{ ui.sectionHead("read.subs.mags_title" | t(lang), "read.subs.mags_sub" | t(lang), "", "", "grapes", { eyebrow: "shop.nav_mags" | t(lang), tone: "text-lv", id: "mags-title", lang: lang }) }}
   <div class="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
     {% for p in pubOrder %}
@@ -643,7 +665,7 @@ pageScripts: ["/assets/js/shop.js"]
     publication's U.S. prices show, each under its own heading. One card per plan type; each term with
     its price, the monthly equivalent, the saving against the shortest term, "Best value" on the lowest
     monthly equivalent, and a Buy link to the official product page. -#}
-<section id="subscriptions" class="section container-page pt-0" aria-labelledby="subs-title"{% if subs.pubs.length %} x-data="shopSubs({{ { first: subs.first, avail: subs.avail } | dump }})"{% endif %}>
+<section id="subscriptions" class="shop-cv shop-cv-subs section container-page pt-0" aria-labelledby="subs-title"{% if subs.pubs.length %} x-data="shopSubs({{ { first: subs.first, avail: subs.avail } | dump }})"{% endif %}>
   {{ ui.sectionHead("shop.subs_title" | t(lang), "shop.subs_sub" | t(lang), "", "", "newspaper", { eyebrow: "shop.subs_eyebrow" | t(lang), id: "subs-title", lang: lang }) }}
   {#- the price changes AA Grapevine announced, right above the prices they change (the Book of the Month cards
       link here: #price-changes) -#}
@@ -707,7 +729,7 @@ pageScripts: ["/assets/js/shop.js"]
     sells right now) gets the kind's name under it. Pictures are the synced product images (Data saver hides
     them). Four cards (data-count) sit in one row on a wide screen and 2 × 2 on tablets (shop.css). ---------- -#}
 {% if specials.length %}
-<section id="specialty" class="section container-page pt-0" aria-labelledby="special-title">
+<section id="specialty" class="shop-cv shop-cv-special section container-page pt-0" aria-labelledby="special-title">
   {{ ui.sectionHead("shop.special_title" | t(lang), "shop.special_sub" | t(lang), "", "", "calendar-heart", { eyebrow: "shop.special_eyebrow" | t(lang), tone: "text-lv", id: "special-title", lang: lang }) }}
   {%- set spIcons = { cards: "mail", planner: "notebook-pen", calendar: "calendar-days", holiday: "snowflake" } -%}
   <div class="shop-special-wrap">
@@ -773,7 +795,7 @@ pageScripts: ["/assets/js/shop.js"]
 {% endif %}
 
 {#- ---------- 5. Carry the Message: the page's one feature band ---------- -#}
-<section id="carry" class="border-y border-line bg-lv-soft/60" aria-labelledby="ctm-title">
+<section id="carry" class="shop-cv shop-cv-carry border-y border-line bg-lv-soft/60" aria-labelledby="ctm-title">
   <div class="container-page section grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
     <div>
       {%- set ctmOther = lang | otherLang %}
@@ -809,7 +831,7 @@ pageScripts: ["/assets/js/shop.js"]
 </section>
 
 {#- ---------- 6. Home group subscriptions + the official order forms ---------- -#}
-<section id="group" class="section container-page" aria-labelledby="group-title">
+<section id="group" class="shop-cv shop-cv-group section container-page" aria-labelledby="group-title">
   {{ ui.sectionHead("read.subs.group_title" | t(lang), "read.subs.group_sub" | t(lang), "", "", "house", { eyebrow: "shop.nav_group" | t(lang), tone: "text-lv", id: "group-title", lang: lang }) }}
   <ol class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4" role="list">
     {% for n in range(1, 5) %}
@@ -964,7 +986,7 @@ pageScripts: ["/assets/js/shop.js"]
     Catalogs: 1–3 are horizontal cards (cover left, text right); more are a cover grid, older ones
     in a list. -#}
 {%- set fewCats = catalogs.length and catalogs.length <= 3 -%}
-<div class="section section-band">
+<div class="shop-cv shop-cv-band section section-band">
   <div class="container-page {{ 'layout-aside' if catalogs.length > 3 else ('shop-cat-help' ~ (' is-one' if catalogs.length == 1 else '')) }}">
     <section id="catalogs" class="min-w-0" aria-labelledby="cat-title">
       {% call ui.sectionHead("read.subs.cat_title" | t(lang), "read.subs.cat_sub" | t(lang), "", "", "book-open", { eyebrow: "shop.cat_eyebrow" | t(lang), id: "cat-title", lang: lang }) %}{% if catalogs.length %}{{ ui.freshness(db.pdfs.updated, lang) }}{% endif %}{% endcall %}

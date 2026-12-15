@@ -92,6 +92,29 @@ pageScripts: ["/assets/js/committee.js"]
 
 <section class="cm-ann-sec container-page section pt-10 sm:pt-12" aria-label="{{ 'nav.bulletin' | t(lang) }}">
   {% if anns | length %}
+  {#- (since round 50) "On this page", before the posts (they are shown whole — the owner's design —, thousands of
+      pixels on a phone): each post's title, a link to it, then "The Area's e-mails" (#area-emails, after every post),
+      so where the e-mails are, and what comes before them, can be seen at once — only with two places or more to go to.
+      A post that ends (data-gv-expire, as its own item) leaves this list with it, and the list goes once fewer than two
+      places are left in it (the arbitrary variant: no two shown items — GV.expire hides an item with `hidden`; where
+      :has() is missing it stays). Each title starts at the same place: the pinned post's pin, a blank of the same
+      width for the others, the e-mails' envelope. Not on paper (print:hidden; one post printed alone hides it too:
+      committee.css "the bulletin on paper"). -#}
+  {%- if (anns | length) + (1 if ae.shown else 0) >= 2 %}
+  <nav class="cm-ann-contents card mb-6 px-4 py-3 sm:px-5 print:hidden [&:not(:has(li:not([hidden])~li:not([hidden])))]:hidden" aria-labelledby="ann-contents-label">
+    <p id="ann-contents-label" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">{% icon "list", "size-4 shrink-0" %} {{ "common.on_this_page" | t(lang) }}</p>
+    <ol class="mt-1.5 grid" role="list">
+      {%- for a in anns %}
+      {%- set cTitle = a | tx("title", lang) -%}
+      {%- set cEnd = (a.extra.expires | fsDayEnd) if (a.extra and a.extra.expires) else "" %}
+      <li{% if cEnd %} data-gv-expire="{{ cEnd }}"{% endif %}><a class="tap-link flex min-h-11 items-center gap-2 py-1 font-semibold text-ink no-underline hover:text-gv hover:underline" href="#{{ a._anchor }}"{% if a.lang and a.lang != lang and cTitle == a.title %} lang="{{ a.lang }}"{% endif %}>{% if a._pinned %}<span class="shrink-0 text-lv">{% icon "pin", "size-4" %}</span>{% else %}<span class="size-4 shrink-0" aria-hidden="true"></span>{% endif %}<span class="min-w-0">{{ cTitle }}</span></a></li>
+      {%- endfor %}
+      {%- if ae.shown %}
+      <li><a class="tap-link flex min-h-11 items-center gap-2 py-1 font-semibold text-gv no-underline hover:underline" href="#area-emails"><span class="shrink-0">{% icon "mail", "size-4" %}</span><span class="min-w-0">{{ "committee.mail.title" | t(lang) }}</span> <span class="shrink-0" aria-hidden="true">↓</span></a></li>
+      {%- endif %}
+    </ol>
+  </nav>
+  {%- endif %}
   {#- (round 47) data-ann-doc: what "Save as PDF" names the file of one printed post — "<its title> · NETA 65 Bulletin"
       (committee.js annPrint puts it in the page's title while the print window is open) -#}
   <ol class="cm-ann-list" data-gv-expire-list data-gv-expire-empty="#ann-empty" data-ann-doc="{{ 'committee.ann.print_doc' | t(lang) }}">

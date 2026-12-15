@@ -515,6 +515,28 @@ date, another start time, or a real venue while the file says "Venue to be
 announced" — the run summary (GitHub → **Actions** → the latest run) shows a
 **Check:** line with the file's name. Update the file; nothing else is needed.
 
+## An event of the magazines' calendars, written up: `type: calendar`
+
+(Since round 50, December 2026.) An event that only Grapevine's or La Viña's own calendar lists — the Longview
+"XLII Reunión de A.A. Zona Norte de Texas", say — shows with what the listing gives (the day, a place as typed there,
+no time, no Spanish of its own). To give it a full page, write a file for it **named as its page is now**
+(`/events/2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino/` →
+`2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino.md`, so its address stays the same), with:
+
+- `url:` the listing's own page on aalavina.org or aagrapevine.org, and the **same start day**: the sync then takes
+  the two for one event and shows yours alone (as for the NETA 65 calendar above); the listing's old addresses on
+  this site (`/events/ev-lvcal-…/`, and its readable one if your file's name is another) send people on to your page —
+  for good: they stay with your file after every later update, even once the magazine takes its listing down;
+- `type: calendar` and the magazine's tag (`tags: [la-vina]` or `[grapevine]`): it is still shown as the calendar's
+  event — with the GV & LV calendars on the Events page, "La Viña calendar", in its colour —, never as one of ours;
+- `organizer:` who holds it, as the listing names them (a group, never a person) — the page says it under "Organized
+  by", and search engines are told;
+- the place as `location:` (with its street: a map link, and search engines get the event), the days as `start:` /
+  `end:` (only the days when no time is announced — never a guessed hour), your Spanish (`title_es:`, `summary_es:`).
+
+Example: `content/events/2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino.md`. The page changes at the
+next update (about 3 minutes after you save).
+
 ## Our dates win for good: `confirmed: true`
 
 When the committee has checked an event's date, time and place itself (and the

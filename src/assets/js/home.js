@@ -154,15 +154,22 @@
           this.isFirst = !!first && ymd === first;
         },
 
+        /* (since round 50, a11y-10) With motion reduced — the device's setting or the Aa panel's "Reduce", read at
+           every tick (the panel can change it while the page is open) — the countdown moves once a minute: the seconds
+           tile is hidden (areas/home.css) and its number stays put, so nothing on the page changes every second. The
+           tick still runs every second, so the minutes and "live" change on time (as /meetings/' countdown:
+           committee.js cmMeeting). */
         tick: function () {
           var now = Date.now();
           if (this.end && now >= this.end) this.advance();
           this.live = !!this.start && now >= this.start && now < this.end;
           var diff = Math.max(0, this.start - now);
+          var calm = window.GV && typeof window.GV.reducedMotion === "function" ? window.GV.reducedMotion()
+            : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
           this.d = Math.floor(diff / 864e5);
           this.h = Math.floor((diff % 864e5) / 36e5);
           this.m = Math.floor((diff % 36e5) / 6e4);
-          this.s = Math.floor((diff % 6e4) / 1e3);
+          if (!calm) this.s = Math.floor((diff % 6e4) / 1e3);
         },
 
         pad: function (n) { return n < 10 ? "0" + n : String(n); },

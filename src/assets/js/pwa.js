@@ -1054,10 +1054,20 @@
     navigator.serviceWorker.register(at("/sw.js"), { scope: BASE }).then(function (reg) {
       state.swReady = true;
       if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+      /* A new version is one that installs while an older one is in charge (reg.active, read as the install starts). A
+         first visit's own worker is never offered as one (since round 50): Safari already names it the page's controller
+         when it reaches "installed" — its activate claims the page (sw-core.js clients.claim), and WebKit reports that
+         first — so a newcomer's very first page said "Updated: a new version of the site is ready. Reload" (round 45 F3:
+         4 of 5 fresh visits on an iPhone), over the meeting card's buttons and out loud to VoiceOver. A worker that is
+         itself the page's controller is never an update either. A later version found by the hourly check (below) in a
+         tab whose first visit installed the worker is still offered: by then that worker is reg.active. */
       reg.addEventListener("updatefound", function () {
         var w = reg.installing;
-        if (!w) return;
-        w.addEventListener("statechange", function () { if (w.state === "installed" && navigator.serviceWorker.controller) offerUpdate(w); });
+        if (!w || !reg.active) return;
+        w.addEventListener("statechange", function () {
+          var c = navigator.serviceWorker.controller;
+          if (w.state === "installed" && c && c !== w) offerUpdate(w);
+        });
       });
       // A tab (or the installed app) left open for hours checks for a new version when it comes back
       // — at most once an hour, so a weak signal isn't spent on it.
@@ -1139,7 +1149,10 @@
       var when = e.saved ? ago(e.saved) : "";
       if (when) when = T("Saved ", "Guardada ") + when;
       return "<li" + (i >= MAX ? ' class="pwa-more" hidden' : "") + '><a class="pwa-saved-link" href="' + esc(p) + '"' + (other ? ' hreflang="' + lang + '" lang="' + lang + '"' : "") + ">" +
-        '<span class="pwa-saved-title">' + esc(niceTitle(e)) + "</span>" + (other ? '<span class="badge-muted uppercase">' + lang + "</span>" : "") +
+        '<span class="pwa-saved-title">' + esc(niceTitle(e)) + "</span>" +
+        // (the code is for the eye; a screen reader hears the words, in the page's language — since round 50)
+        (other ? '<span class="badge-muted uppercase" aria-hidden="true">' + lang + '</span><span class="sr-only" lang="' + LANG + '"> (' +
+          esc(lang === "es" ? T("in Spanish", "en español") : T("in English", "en inglés")) + ")</span>" : "") +
         (when ? '<span class="pwa-saved-when">' + esc(when) + "</span>" : "") + "</a></li>";
     }).join("");
     var more = items.length > MAX ? '<button type="button" class="btn-ghost btn-sm mt-2" data-pwa-more>' + esc(T("Show all " + items.length, "Mostrar las " + items.length)) + "</button>" : "";

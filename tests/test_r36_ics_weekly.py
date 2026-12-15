@@ -357,7 +357,9 @@ class WordsAndLinks(unittest.TestCase):
                                          {"en": "La Viña Open Meeting (in Spanish)", "es": "Reunión Abierta de La Viña"}[lang])
                         self.assertEqual(desc[0], weekly_item(True)["i18n"]["summary"][lang])
                     else:
-                        self.assertEqual(ics_text(field(ev, "SUMMARY")[0]), "Grapevine Weekly Open AA Meeting")
+                        # (round 50: a Spanish calendar says it is held in English — committee.js weeklyCalendar)
+                        self.assertEqual(ics_text(field(ev, "SUMMARY")[0]),
+                                         {"en": "Grapevine Weekly Open AA Meeting", "es": "Grapevine Weekly Open AA Meeting (en inglés)"}[lang])
                         self.assertEqual(desc[0], T["committee.weekly.gv_text"][lang])
         self.assertIn("Calendario de Grapevine / La Viña", r["es"])
         self.assertIn("Código de acceso", ics_text("".join(unfold(r["es"]))))

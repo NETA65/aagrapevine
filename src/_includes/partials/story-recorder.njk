@@ -131,7 +131,7 @@
         <span lang="{{ lang }}" x-text="topicGloss()"></span>
         <span class="auto-note" x-show="topicMachine()">{% icon "languages", "size-3" %}{{ "common.auto_translated" | t(lang) }}</span>
       </p>
-      <p id="rec-topic-help" class="mt-1.5 text-xs leading-relaxed text-muted">{{ "community.recorder.tp_help" | t(lang) }}
+      <p id="rec-topic-help" class="measure mt-1.5 text-xs leading-relaxed text-muted">{{ "community.recorder.tp_help" | t(lang) }}
         <span x-show="pub === 'gv'"{% if pubOrder[0] != "gv" %} x-cloak{% endif %}>{{ "community.recorder.tp_gv_ideas" | t(lang) }}</span></p>
     </div>
 
@@ -271,7 +271,7 @@
             {% else %}{{ "community.recorder.say_lv_3_short" | t(lang) }}{% endif %}
           </div></li>
         </ol>
-        <p class="mt-3 text-xs leading-relaxed text-muted">{{ "community.recorder.say_lv_note" | t(lang) }}</p>
+        <p class="measure mt-3 text-xs leading-relaxed text-muted">{{ "community.recorder.say_lv_note" | t(lang) }}</p>
         {% else %}
         <ol class="mt-3 space-y-3" role="list">
           <li class="flex gap-3"><span class="step-num" aria-hidden="true">1</span><div class="min-w-0 flex-1 pt-0.5 leading-relaxed text-ink"><span class="sr-only">1. </span>{{ "community.recorder.say_gv_1" | t(lang) }}</div></li>
@@ -279,7 +279,7 @@
           <li class="flex gap-3"><span class="step-num" aria-hidden="true">3</span><div class="min-w-0 flex-1 pt-0.5 leading-relaxed text-ink"><span class="sr-only">3. </span>{{ "community.recorder.say_gv_3" | t(lang, {example: '<q lang="en">' ~ ("community.recorder.say_gv_3_example" | t("en") | escape) ~ '</q>'}) | safe }}</div></li>
           <li class="flex gap-3"><span class="step-num" aria-hidden="true">4</span><div class="min-w-0 flex-1 pt-0.5 leading-relaxed text-ink"><span class="sr-only">4. </span>{{ "community.recorder.say_gv_4" | t(lang, {example: '<q lang="en">' ~ ("community.recorder.say_gv_4_example" | t("en") | escape) ~ '</q>'}) | safe }}</div></li>
         </ol>
-        <p class="mt-3 text-xs leading-relaxed text-muted">{{ "community.recorder.say_gv_note" | t(lang) }}</p>
+        <p class="measure mt-3 text-xs leading-relaxed text-muted">{{ "community.recorder.say_gv_note" | t(lang) }}</p>
         {% endif %}
       </div>
       {% endfor %}
@@ -557,7 +557,9 @@
   <div class="cm-rec-tail" x-show="can.import" x-cloak>
     <div class="min-w-0">
       <p class="flex items-center gap-2 font-semibold text-ink"><span class="text-grape">{% icon "file-audio", "size-5" %}</span>{{ "community.recorder.i_title" | t(lang) }}</p>
-      <p class="mt-1 text-sm leading-relaxed text-muted">{{ "community.recorder.i_text" | t(lang) }}</p>
+      {#- (since round 50) measure on the tails' words: the tail spans the recorder's whole width (195–261 characters a
+          line at 1440–1920px before) -#}
+      <p class="measure mt-1 text-sm leading-relaxed text-muted">{{ "community.recorder.i_text" | t(lang) }}</p>
       <div class="cm-rec-note is-error mt-3" x-show="importErr" x-cloak>
         <span class="cm-rec-note-icon">{% icon "circle-alert", "size-5" %}</span>
         <div class="min-w-0">
@@ -582,7 +584,7 @@
           on an iPhone or iPad Chrome, Firefox, Edge… are "this browser" — and of Safari on a Mac; elsewhere); a shared
           computer; an iPhone's two places. Each sentence its own element, with a space between them that no tag's
           whitespace dash may take away: "done.In a private tab" was the result once. -#}
-      <p class="mt-1 text-sm leading-relaxed text-muted">{{ "community.recorder.p_text" | t(lang) }}
+      <p class="measure mt-1 text-sm leading-relaxed text-muted">{{ "community.recorder.p_text" | t(lang) }}
         <span x-show="keptLine() && keptLine() !== 'private'" x-cloak>{{ "community.recorder.p_kept_base" | t(lang) }}</span>
         {% for k in ["private", "yes", "safari", "browser", "mac", "may"] %}<span x-show="keptLine() === '{{ k }}'" x-cloak>{{ ("community.recorder.p_kept_" + k) | t(lang) }}</span>
         {% endfor %}<span>{{ "community.recorder.p_shared" | t(lang) }}</span>

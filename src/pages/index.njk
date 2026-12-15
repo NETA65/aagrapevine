@@ -200,7 +200,7 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
     {%- set sec = a | tx("section", L) -%}
     {%- set freeFlag = a.extra.free if a.extra else "" -%}
     <li class="group relative px-5 py-4 transition hover:bg-surface-2/60 sm:px-8">
-      {% if sec %}<p class="text-[0.7rem] font-semibold uppercase tracking-[0.12em] {{ 'text-lv' if isLv else 'text-gv' }}"{% if a.lang and a.lang != L and sec == a.extra.section %} lang="{{ a.lang }}"{% endif %}>{{ sec }}</p>{% endif %}
+      {% if sec %}<p class="text-xs font-semibold uppercase tracking-widest {{ 'text-lv' if isLv else 'text-gv' }}"{% if a.lang and a.lang != L and sec == a.extra.section %} lang="{{ a.lang }}"{% endif %}>{{ sec }}</p>{% endif %}
       <h4 class="mt-0.5 font-display text-lg font-semibold leading-snug text-ink"{% if a.lang and a.lang != L and ttl == a.title %} lang="{{ a.lang }}"{% endif %}>
         <a href="{{ a.url }}" target="_blank" rel="noopener" class="no-underline after:absolute after:inset-0 {{ 'group-hover:text-lv' if isLv else 'group-hover:text-gv' }}">{{ ttl }}</a>
         <span class="inline-block align-middle text-faint">{% icon "arrow-up-right", "size-4" %}</span>
@@ -431,7 +431,7 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
         <span class="shop-teaser-covers" aria-hidden="true">{% for b in hBotm %}{% if b.image %}<img src="{{ b.image | cmListThumb }}" alt="{{ 'shop.cover_alt' | t(L, { title: b.title }) }}" width="389" height="600" loading="lazy" decoding="async" onerror="this.alt=''">{% endif %}{% endfor %}</span>
         <span class="min-w-0 flex-1">
           <span class="eyebrow flex items-center gap-1.5 text-lv">{% icon "badge-percent", "size-4 shrink-0" %} {{ "shop.botm_title" | t(L) }}</span>
-          <span class="mt-1 block font-display text-lg font-semibold leading-snug text-balance text-ink group-hover:text-lv">{% if hPct %}<span data-shop-live>{{ "home.botm_title" | t(L, { pct: hPct }) }}</span><span data-shop-ended hidden>{{ "shop.botm_title" | t(L) }}</span>{% else %}{{ "home.botm_title_plain" | t(L) }}{% endif %}</span>
+          <span class="mt-1 block font-display text-lg font-semibold leading-snug text-balance text-ink group-hover:text-lv">{% if hPct %}<span data-shop-live>{{ "home.botm_title" | t(L, { pct: hPct }) }}</span><span data-shop-ended hidden>{{ "shop.ended" | t(L) }}</span>{% else %}{{ "home.botm_title_plain" | t(L) }}{% endif %}</span>
           {% if hFirst and hFirst.days !== null %}<span class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted" data-shop-live><span data-shop-days data-lastmod="skip" class="shop-days{{ ' is-urgent' if hFirst.days <= 3 }}" data-shop-ends="{{ hEnds | sort | join(' ') }}" data-t-many="{{ 'shop.days_left' | t(L) }}" data-t-tomorrow="{{ 'shop.ends_tomorrow' | t(L) }}" data-t-last="{{ 'shop.last_day' | t(L) }}">{% if hFirst.days === 0 %}{{ "shop.last_day" | t(L) }}{% elif hFirst.days === 1 %}{{ "shop.ends_tomorrow" | t(L) }}{% else %}{{ "shop.days_left" | t(L, { n: hFirst.days }) }}{% endif %}</span></span>{% endif %}
         </span>
         <span class="home-botm-go shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-lv" aria-hidden="true">{% icon "arrow-right", "size-4" %}</span>
@@ -610,7 +610,9 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
             <div class="min-w-0 flex-1">
               {#- (a weekly open meeting's short name is ours — in the page language, the Grapevine Weekly Open's always
                   English: shortLang; another show's is its own name, in its own language) -#}
-              {% if otherShow %}<p class="truncate text-[0.68rem] font-semibold uppercase tracking-wider text-grape"{% if eShow.shortLang != L %} lang="{{ eShow.shortLang }}"{% endif %}>{{ eShow.short }}</p>{% endif %}
+              {#- (since round 50 it wraps: "Grapevine Weekly Open" / "Reunión Abierta de La Viña" were cut with "…" on a
+                  320–360px phone) -#}
+              {% if otherShow %}<p class="text-xs font-semibold uppercase tracking-wide text-grape"{% if eShow.shortLang != L %} lang="{{ eShow.shortLang }}"{% endif %}>{{ eShow.short }}</p>{% endif %}
               <p class="line-clamp-2 text-sm font-semibold leading-snug text-ink">{{ et }}</p>
               <p class="mt-0.5 text-xs text-faint">{{ em }}{% if epMixed %} {{ ui.langPill(e, L) }}{% endif %}{% if e.extra.audio_bytes %}<span class="pwa-saver-only"> · <span class="sr-only">{{ "pwa.audio_size" | t(L) }} </span>{{ e.extra.audio_bytes | fileSize }}</span>{% endif %}<span class="font-semibold text-vine" x-show="isDone('{{ e.id }}')" x-cloak data-gv-say=" · {{ 'media.played' | t(L) }}" x-text="isDone('{{ e.id }}') ? $el.dataset.gvSay : ''"></span></p>
             </div>
@@ -690,7 +692,7 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
       {%- set x = e.extra or {} -%}
       {#- date tile, "when" line and place — the same rules as /events/ (a date RANGE for an event over
           several days, the place in the page language, "Venue to be announced" without a map pin) -#}
-      {%- set info = e | homeEventInfo(L) -%}
+      {%- set info = e | homeEventInfo(L, site) -%}
       {#- the kind's colour, the same as on /events/ (eventTone: committee · gv · lv · booth · assembly · other) -#}
       {%- set tone = e | eventTone -%}
       {#- Its own page (since round 37: evHref, eleventy/filters/event-links.js — "/events/<anchor>/"); a monthly
@@ -725,7 +727,8 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
               {%- set kindIco = "video" if (tone == "other" and x.online_url and not x.city and not x.location) else kindIcon[tone] -%}
               <span class="badge ev-badge">{% icon kindIco, "size-3" %} {{ kindLabel }}</span>
               {% if info.tentative %}{{ ui.tentativeBadge(L) }}{% endif %}
-              {% if e.lang and e.lang != L and e.lang != "und" and ((e | machineFor(L)) or etRaw == e.title) %}<span class="badge-muted uppercase" title="{{ ('lang.' ~ e.lang) | t(L) }}">{{ e.lang }}</span>{% endif %}
+              {#- (the code for the eyes, the words for a screen reader — "Originally in Spanish": round 50, a11y-7) -#}
+              {% if e.lang and e.lang != L and e.lang != "und" and ((e | machineFor(L)) or etRaw == e.title) %}<span class="badge-muted" title="{{ ('lang.' ~ e.lang) | t(L) }}"><span class="uppercase" aria-hidden="true">{{ e.lang }}</span><span class="sr-only">{{ ('lang.' ~ e.lang) | t(L) }}</span></span>{% endif %}
             </p>
             <h3 class="mt-2 font-display text-lg font-semibold leading-snug text-ink"{% if e.lang and e.lang != L and e.lang != "und" and etRaw == e.title %} lang="{{ e.lang }}"{% endif %}>
               <a href="{{ href }}" class="no-underline after:absolute after:inset-0 group-hover:text-gv"{% if href.startsWith('http') %} target="_blank" rel="noopener"{% endif %}>{{ et }}</a>

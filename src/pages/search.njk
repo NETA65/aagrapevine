@@ -90,6 +90,10 @@ pageStyles: ["/assets/css/library.css"]
       </div>
     </form>
     <p class="lib-find-note lib-find-note-kbd">{% icon "keyboard", "size-4 mt-0.5 shrink-0" %}<span>{{ "search.kbd_hint" | t(lang) }}</span></p>
+    {#- (since round 50) Without JavaScript the box still sends ?q= here, and the page showed its start state as if nothing
+        had been asked: it says why, and what works without it — the browse tiles below, or a search engine limited to
+        this site (site.url without its scheme: "grapevine.neta65.org", "neta65.github.io/aagrapevine") -#}
+    <noscript><p class="lib-find-note">{% icon "info", "size-4 mt-0.5 shrink-0" %}<span>{{ "search.noscript" | t(lang, { host: site.url | replace(r/^https?:\/\//, "") }) }}</span></p></noscript>
   </div>
 </div>
 
@@ -229,12 +233,14 @@ pageStyles: ["/assets/css/library.css"]
 
 {#- icons + strings for search.js (every icon an entry can name: its kind's — search.js KIND_ICON —, a site page's,
     a section's (eleventy/search-sections.js, the shop's offers) and a meeting's `ic`; since round 40 the Games': the
-    hub's dices and each game's own, src/_data/games.js — the last line) -#}
+    hub's dices and each game's own, src/_data/games.js — the line before the last; since round 50 the calendar's and the
+    glossary's sections) -#}
 <template id="ss-icons">
   {%- for name in ["file-text", "book-open", "pen-line", "presentation", "file-pen-line", "headphones", "circle-play", "instagram", "images", "megaphone", "calendar-days", "video", "languages", "arrow-up-right", "house", "sparkles", "library", "users", "folder-open", "badge-check", "map", "mail-open", "info", "mail", "qr-code", "search", "activity", "hand-heart", "award", "calendar-clock", "map-pin", "grid-3x3",
     "newspaper", "calendar-range", "bookmark", "monitor-play", "history", "list-checks", "lightbulb", "handshake", "send", "shield-check", "circle-help", "hand", "captions", "phone", "printer", "badge-dollar-sign", "gift", "truck", "mic", "accessibility", "heart-handshake",
     "shopping-bag", "sprout", "calendar-heart", "receipt", "hard-drive-download", "clipboard-list", "bell-ring",
-    "dices", "text-search", "square-pen", "book-image", "loader-pinwheel", "ticket"] %}
+    "dices", "text-search", "square-pen", "book-image", "loader-pinwheel", "ticket",
+    "calendar-sync", "book-a"] %}
   <i data-icon="{{ name }}">{% icon name, "size-4" %}</i>
   {%- endfor %}
 </template>
@@ -263,6 +269,8 @@ pageStyles: ["/assets/css/library.css"]
     podcast: "search.src.podcast" | t(lang), youtube: "search.src.youtube" | t(lang)
   },
   langTitle: { en: "library.lang_title.en" | t(lang), es: "library.lang_title.es" | t(lang), fr: "library.lang_title.fr" | t(lang) },
+  langOrig: { en: "lang.en" | t(lang), es: "lang.es" | t(lang), fr: "search.lang_orig_fr" | t(lang) },
+  langIn: { en: "search.lang_in.en" | t(lang), es: "search.lang_in.es" | t(lang), fr: "search.lang_in.fr" | t(lang) },
   s: {
     count: "search.count" | t(lang), countOne: "search.count_one" | t(lang), countIn: "search.count_in" | t(lang),
     noneTitle: "search.none_title" | t(lang), noneKind: "search.none_kind" | t(lang), isNew: "common.new" | t(lang),

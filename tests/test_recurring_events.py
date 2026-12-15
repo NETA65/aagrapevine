@@ -984,26 +984,28 @@ class LaVinaWorkshopOnPages(unittest.TestCase):
 
     def test_a_moved_date_from_la_vinas_calendar(self):
         """November's date comes from La Viña's own listing (the rule skips Thanksgiving): its own card in the
-        GV & LV group, with the series' title and summary (the committee's words: no language pill), Zoom ID and
-        flyer — "Time not listed", as La Viña gives none —, in its place among the series' dates (every date is a
+        GV & LV group, with the series' title and summary (the committee's words: no language pill), Zoom ID — never
+        the series' regular flyer since round 50 (it names the rule's weekday and time, not this date's) — "Time not
+        listed", as La Viña gives none —, in its place among the series' dates (every date is a
         card of its own since round 30: no "Then …" line), so the list never reads as if November had no workshop.
         It is never a `later` date of the series (the places that name a series once — the structured data, "Save
         the date" — skip those): the series' next date and it are not, the dates after them are."""
         for lang, dates, title, when in (
                 ("en", ["Oct 22", "Nov 19", "Jan 28", "Feb 25"], "La Viña Monthly Virtual Workshop (in Spanish)",
-                 "Time not listed — see event details"),
+                 "Time not announced yet (usual time: 2:00 – 3:00 PM Central time)"),
                 ("es", ["22 oct", "19 nov", "28 ene", "25 feb"], "Taller Mensual y Virtual de La Viña",
-                 "Hora no indicada — ver detalles del evento")):
+                 "Hora aún no anunciada (su hora habitual: 2:00–3:00 p. m., hora del Centro)")):
             r = self.result()[lang]
             self.assertEqual([d[0] for d in r["series"][:4]], dates, lang)
             self.assertEqual([d[1] for d in r["series"]], [False, False] + [True] * (len(r["series"]) - 2), lang)
             self.assertFalse([d for d in r["series"] if d[2]], "no moreDates: the page lists every date")
             moved = r["moved"]
-            self.assertEqual((moved["title"], moved["timeLabel"], moved["seriesOf"], moved["later"]),
+            # (round 50's acceptance: its card says what its own page says of the time — committee.js ownTimeLabel)
+            self.assertEqual((moved["title"], re.sub(r"[\u2009\u202f\xa0]", " ", moved["timeLabel"]), moved["seriesOf"], moved["later"]),
                              (title, when, "lv-monthly-workshop", False), lang)
             self.assertEqual((moved["group"], moved["tone"], moved["isOnline"], moved["meetingId"], moved["contact"],
                               moved["flyer"]), ("calendar", "lv", True, "815 9593 1777", "lveditorial@aagrapevine.org",
-                                                f"https://drive.google.com/file/d/{FLYER_ID}/view"), lang)
+                                                None), lang)
             self.assertEqual(moved["link"], "https://www.aalavina.org/get-involved/events/2026-11-19/taller-mensual")
             self.assertEqual(moved["ownWords"], lang == "es")        # (English is its own language: no pill either)
 

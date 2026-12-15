@@ -95,6 +95,18 @@ class OrientationFileTest(unittest.TestCase):
                 self.assertTrue(p["en"].strip(), "missing English")
                 self.assertTrue(p["es"].strip(), "missing Spanish")
 
+    def test_our_committee_is_never_the_area_committee(self):
+        """(round 50, audit content-9) In AA the Area Committee is the body that meets at the ACMs (officers, DCMs,
+        committee chairs): GVR 101 and the decks never call OUR committee that — "our Area's Grapevine & La Viña
+        committee", "our committee" ("el comité de La Viña y Grapevine de nuestra Área"). The ACM keeps its name."""
+        files = [ROOT / "config" / "orientation.yml", *sorted((ROOT / "config" / "presentations").glob("*.yml"))]
+        for f in files:
+            text = f.read_text(encoding="utf-8")
+            with self.subTest(file=f.name):
+                self.assertNotRegex(text, r"(?i)\b(?:our|your|the) area committee\b(?! meetings?\b)")
+                self.assertNotRegex(text, r"(?i)\bnuestro comité de área\b|\bel comité de nuestra área\b|"
+                                          r"\bel comité de área\b(?! \(ACM\))")
+
     def test_lengths_fit_heroes_and_slides(self):
         for l in self.lessons:
             with self.subTest(lesson=l["id"]):
@@ -749,7 +761,8 @@ class HubBuild(unittest.TestCase):
         web" → /orientation/?present=<id> in the page's language — matched by the Drive file's own title (on /es/ the
         card shows a translated one). Other files: no link. The page draws its newest cards itself and the rest from
         /library-index.json (library.js renderCard: `wd`, the deck's id): every deck with a Drive copy is there once,
-        and each card the page drew with the link says the copy is fixed."""
+        and each card the page drew with the link says the copy is fixed — since round 50 in the link's title (a secondary
+        button; no longer a line in every card)."""
         for kind in ("real", "sample", "none"):
             decks = self.decks(kind) if kind != "none" else []
             for lang in ("en", "es"):
@@ -770,8 +783,8 @@ class HubBuild(unittest.TestCase):
                     self.assertLessEqual(set(a["href"] for a in links), set(want))
                     for a in links:
                         self.assertIn({"en": "Present on the web", "es": "Presentar en la web"}[lang], a.get_text())
-                        card = a.find_parent("article")
-                        self.assertIn({"en": "fixed copy", "es": "copia fija"}[lang], card.get_text())
+                        self.assertIn({"en": "fixed copy", "es": "copia fija"}[lang], a.get("title", ""))
+                        self.assertIn("btn-secondary", a.get("class", []))
 
     def test_save_key_pages_keeps_the_presentations(self):
         """sw.js: CONFIG.files lists each deck's JSON (with the GVR 101 hub); none without decks."""

@@ -6,12 +6,15 @@ and here Drive's player (drive.google.com/file/d/<id>/preview) is a small local 
 the address's query, and a Play button of its own; every other request to another site is noted and refused.
 
   * NothingUntilPlay — /about/, /es/about/, /gvr/, /es/gvr/: each video is a facade — the site's poster, the title, a
-                       real Play button named "Play the video “…” (5:16)" in the page language, the page language's
+                       real Play button named "Play 5:16 — the video “…”" in the page language, the page language's
                        magazine first, a 16:9 box —; loading the page asks nothing of Drive (nor of YouTube): no
                        iframe, no <video>, only the posters, from the site.
   * Play             — a click (and Enter, and Space) puts Drive's player in the same box: an <iframe> with the
                        file's /preview?autoplay=1 address, allow="autoplay; fullscreen", allowfullscreen,
-                       loading="eager" and a title; the focus moves to it; the poster stays under it; the line "If
+                       loading="eager", tabindex="-1" and a title; the focus moves to the site's own "Stop the video"
+                       under the box — never into Drive's frame, which keeps the keyboard (round 50, a11y-1): Tab never
+                       goes in, Stop and Escape take the player out and Play has the focus again; the poster stays under
+                       it; the line "If
                        the player doesn't load, open it in Google Drive." stays under the box. Play on the other video
                        takes the first player out again (one at a time: the page cannot pause Drive's), its Play back.
                        Drive's video player never lays itself out smaller than 320 × 300 px (measured against the
@@ -83,10 +86,13 @@ PLAYERS = """(root) => [...document.querySelectorAll((root || 'main') + ' [data-
            posterLoaded: !!img && img.complete && img.naturalWidth > 0,
            frame: f ? { src: f.getAttribute('src'), allow: f.getAttribute('allow'), fs: f.hasAttribute('allowfullscreen'),
                         loading: f.getAttribute('loading'), title: f.getAttribute('title'), focused: document.activeElement === f,
+                        tabindex: f.getAttribute('tabindex'),
                         width: f.getBoundingClientRect().width, height: f.getBoundingClientRect().height,
                         left: f.getBoundingClientRect().left - r.left, top: f.getBoundingClientRect().top - r.top,
                         layoutWidth: f.offsetWidth, layoutHeight: f.offsetHeight } : null,
            on: w.classList.contains('is-on'), width: r.width, height: r.height, cardWidth: c.width,
+           stopFocused: !!document.activeElement && w.contains(document.activeElement) && document.activeElement.hasAttribute('data-gv-media-stop'),
+           stopShown: !!w.querySelector('[data-gv-media-stop]') && w.querySelector('[data-gv-media-stop]').getBoundingClientRect().height > 0,
            pill: p ? { left: p.left - r.left, right: r.right - p.right, top: p.top - r.top, bottom: r.bottom - p.bottom } : null,
            help: help ? { text: help.textContent.replace(/\\s+/g, ' ').trim(), href: help.querySelector('a').href,
                           shown: help.getBoundingClientRect().height > 0 } : null };
@@ -145,7 +151,8 @@ class NothingUntilPlay(unittest.TestCase):
                         self.assertIsNone(p["frame"], "no player until Play")
                         self.assertFalse(p["on"])
                         self.assertTrue(p["buttonShown"] and p["buttonVisible"])
-                        self.assertRegex(p["label"], r"^Reproducir el video «.+» \(\d+:\d\d\)$" if es else r"^Play the video “.+” \(\d+:\d\d\)$")
+                        # (its name starts with the words on it: voice control, WCAG 2.5.3 — round 50)
+                        self.assertRegex(p["label"], r"^Reproducir \d+:\d\d — el video «.+»$" if es else r"^Play \d+:\d\d — the video “.+”$")
                         # the site's own picture, under its base path (/aagrapevine/ on GitHub Pages), loaded
                         self.assertRegex(p["poster"], r"^(?:/[\w-]+)?/assets/img/media/[a-z0-9-]+\.webp$")
                         self.assertTrue(p["posterLoaded"])
@@ -185,7 +192,10 @@ class Play(unittest.TestCase):
                         self.assertEqual(p["frame"]["src"], embed(first))
                         self.assertEqual((p["frame"]["allow"], p["frame"]["fs"], p["frame"]["loading"], p["frame"]["title"]),
                                          ("autoplay; fullscreen", True, "eager", frame_title))
-                        self.assertTrue(p["frame"]["focused"], "the focus moves to Drive's player")
+                        # the focus goes to the site's own Stop, never into Drive's frame (it keeps the keyboard: round 50)
+                        self.assertFalse(p["frame"]["focused"])
+                        self.assertEqual(p["frame"]["tabindex"], "-1", "out of the Tab order")
+                        self.assertTrue(p["stopShown"] and p["stopFocused"], "the focus on Stop")
                         self.assertTrue(p["on"])
                         self.assertFalse(p["buttonVisible"], "the facade gives way to the player")
                         self.assertAlmostEqual(p["frame"]["width"], p["width"], delta=0.5)
@@ -203,10 +213,12 @@ class Play(unittest.TestCase):
                         # (and shown again: a transition of 0.01 ms — reduced motion — still holds the button's old
                         # visibility in the pass the player leaves in; the focus comes to the new player a moment later)
                         page.wait_for_function("() => { const w = document.querySelectorAll('main [data-gv-media]'), f = w[1].querySelector('iframe'); "
-                                               "return !w[0].querySelector('iframe') && !!f && document.activeElement === f && "
+                                               "return !w[0].querySelector('iframe') && !!f && w[1].contains(document.activeElement) && "
+                                               "document.activeElement.hasAttribute('data-gv-media-stop') && "
                                                "getComputedStyle(w[0].querySelector('[data-gv-media-play]')).visibility === 'visible'; }", timeout=10_000)
                         ps = page.evaluate(PLAYERS)
-                        self.assertEqual((ps[0]["on"], ps[0]["buttonVisible"], ps[1]["on"], ps[1]["frame"]["focused"]), (False, True, True, True))
+                        self.assertEqual((ps[0]["on"], ps[0]["buttonVisible"], ps[0]["stopShown"], ps[1]["on"], ps[1]["stopFocused"]),
+                                         (False, True, False, True, True))
                         self.assertTrue(any(PREVIEW.match(u) for u in asked))
                         self.assertFalse([u for u in asked if STREAM.match(u)], "never Drive's download address")
                         # (a filter such as AdGuard on the test's computer asks its own local address: not the page's)
@@ -216,6 +228,9 @@ class Play(unittest.TestCase):
                     self.assertEqual(errors, [])
 
     def test_the_keyboard(self):
+        """Enter and Space play; the focus goes to the site's own Stop, and Tab ×15 / Shift+Tab ×15 never go into Drive's
+        frame — Drive's page keeps the keyboard once it has it (WCAG 2.1.2: until round 50 this test checked that Tab
+        went in, the trap itself); Escape takes the player out and Play has the focus again."""
         for key in ("Enter", " "):
             with self.subTest(key=key):
                 ctx = new_context(1280, 900)
@@ -225,11 +240,50 @@ class Play(unittest.TestCase):
                     page.locator("main [data-gv-media-play]").first.focus()
                     page.keyboard.press(key)
                     page.wait_for_function("() => !!document.querySelector('main [data-gv-media] iframe')", timeout=10_000)
-                    self.assertTrue(page.evaluate(PLAYERS)[0]["frame"]["focused"])
-                    # Tab goes on into Drive's own controls (its Play here)
+                    p = page.evaluate(PLAYERS)[0]
+                    self.assertFalse(p["frame"]["focused"])
+                    self.assertTrue(p["stopFocused"])
                     self.assertEqual(drive_frame_text(page), f"Fake Drive player {GV_ID} autoplay=1")
-                    page.keyboard.press("Tab")
-                    self.assertEqual(page.frame_locator("main [data-gv-media] iframe").first.locator(":focus").get_attribute("id"), "play")
+                    seen = []
+                    for k in ["Tab"] * 15 + ["Shift+Tab"] * 15:
+                        page.keyboard.press(k)
+                        seen.append(page.evaluate("() => { const a = document.activeElement; return a ? a.tagName + (a.hasAttribute('data-gv-media-stop') ? ':stop' : '') : ''; }"))
+                    self.assertNotIn("IFRAME", seen, "Tab never goes into Drive's frame")
+                    self.assertIn("BUTTON:stop", seen, "Shift+Tab comes back to Stop")
+                    page.locator("main [data-gv-media-stop]").first.focus()
+                    page.keyboard.press("Escape")
+                    page.wait_for_function("() => !document.querySelector('main [data-gv-media] iframe') && "
+                                           "!!document.activeElement && document.activeElement.hasAttribute('data-gv-media-play')", timeout=5_000)
+                    self.assertFalse(page.evaluate(PLAYERS)[0]["stopShown"])
+                finally:
+                    ctx.close()
+
+
+    def test_stop_in_view_after_a_keyboard_play(self):
+        """(round 50's acceptance) Firefox's own Tab scrolling left the tall Play box with only its top on screen; Play
+        then focused the Stop line under it without scrolling (preventScroll), below the screen's foot. Play brings Stop
+        into view now: here the box is put that way by hand (Chrome scrolls a Tab target whole into view)."""
+        for path, size in (("about/", (1366, 800)), ("about/", (390, 844)), ("gvr/", (390, 844))):
+            with self.subTest(page=path, size=size):
+                ctx = new_context(*size)
+                watch(ctx)
+                try:
+                    page = open_page(ctx, path)
+                    page.evaluate("""() => {
+                      const b = document.querySelector('main [data-gv-media-play]');
+                      const top = b.getBoundingClientRect().top + window.scrollY;
+                      document.documentElement.style.scrollBehavior = 'auto';
+                      window.scrollTo(0, Math.max(0, top - window.innerHeight + 40));
+                      b.focus({ preventScroll: true });
+                    }""")
+                    page.keyboard.press("Enter")
+                    page.wait_for_function("() => !!document.querySelector('main [data-gv-media] iframe')", timeout=10_000)
+                    page.wait_for_timeout(1200)
+                    r = page.evaluate("""() => { const a = document.activeElement, r = a.getBoundingClientRect();
+                      return { stop: a.hasAttribute('data-gv-media-stop'), top: r.top, bottom: r.bottom, h: innerHeight }; }""")
+                    self.assertTrue(r["stop"], "the focus on Stop")
+                    self.assertGreaterEqual(r["top"], 0, r)
+                    self.assertLessEqual(r["bottom"], r["h"], r)
                 finally:
                     ctx.close()
 
@@ -491,7 +545,7 @@ class BoothPlayer(unittest.TestCase):
             self.assertEqual(self.on_stage(page), f"drive:{GV_ID}")
             self.assertEqual(page.locator(".gvb-stage iframe, .gvb-stage video").count(), 0)
             self.assertEqual(page.get_attribute(".gvb-stage [data-gvb-drive-play]", "aria-label"),
-                             "Play the video “AA’s Twelfth Step Tools: Grapevine and La Viña” (5:16)")
+                             "Play 5:16 — the video “AA’s Twelfth Step Tools: Grapevine and La Viña”")
             seq = []
             for _ in range(20):
                 page.clock.run_for(1000)
@@ -511,6 +565,7 @@ class BoothPlayer(unittest.TestCase):
             page.wait_for_selector(".gvb-stage iframe.gvb-drive-frame", timeout=10_000)
             f = page.locator(".gvb-stage iframe.gvb-drive-frame")
             self.assertEqual((f.get_attribute("src"), f.get_attribute("allow")), (embed(GV_ID), "autoplay; fullscreen"))
+            self.assertEqual(f.get_attribute("tabindex"), "-1", "Tab never goes into Drive's page (it keeps the keyboard)")
             self.assertEqual(page.frame_locator(".gvb-stage iframe.gvb-drive-frame").locator("#fake").inner_text(timeout=10_000),
                              f"Fake Drive player {GV_ID} autoplay=1")
             # the slide's caption (title and credit) sits below Drive's player, never over its own bottom row (⏸, ±10 s,

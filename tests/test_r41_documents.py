@@ -840,7 +840,9 @@ class Stubs(unittest.TestCase):
                     self.assertEqual(r["theme"], ["dark", "light", "", ""], "the site's own choice, as base.njk reads it")
 
     def test_the_old_addresses_colors(self):
-        """…and its paper follows the visitor: the site's own choice, else the device's; its words readable in both."""
+        """…and its paper follows the visitor's choice on the site, else light — a first visit is always light, whatever the
+        device's setting (since round 50: the owner's rule; a dark device painted these two dark until /documents/ came);
+        its words readable in both."""
         def light(hex6: str) -> float:
             c = [int(hex6[i:i + 2], 16) / 255 for i in (1, 3, 5)]
             r, g, b = (x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
@@ -850,12 +852,11 @@ class Stubs(unittest.TestCase):
             return dict(re.findall(r"--([a-z]+): (#[0-9a-f]{6});", rule))
         for old in ("library", "portfolio"):
             css = re.search(r"<style>\s*:root .*?</style>", self.b[f"/{old}/"], re.S).group(0)
-            first = re.search(r":root \{ (color-scheme: light dark;.*?) \}", css).group(1)
+            first = re.search(r":root \{ (color-scheme: only light;.*?) \}", css).group(1)
             chosen = re.search(r':root\[data-theme="dark"\] \{ (color-scheme: dark;.*?) \}', css).group(1)
-            device = re.search(r'@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="light"\]\) \{ (.*?) \}\s*\}', css).group(1)
             with self.subTest(page=old):
-                self.assertIn(':root[data-theme="light"] { color-scheme: light; }', css)
-                self.assertEqual(colors(device), colors(chosen))
+                self.assertNotIn("prefers-color-scheme", css, "never the device's setting")
+                self.assertNotIn("light dark", css)
                 for name, rule in (("light", first), ("dark", chosen)):
                     c = colors(rule)
                     self.assertEqual(sorted(c), ["ink", "link", "muted", "paper"])
@@ -981,7 +982,9 @@ class ThePage(unittest.TestCase):
                 deck = c["drive-deck1"]
                 self.assertIn(f'href="{PREFIX}{pre}orientation/?present=gvr-101"', deck)
                 self.assertIn(s("committee.docs.present_web", lang), words(deck))
-                self.assertIn(s("committee.docs.present_web_note", lang), words(deck))
+                # (round 50) the "fixed copy" note is the button's title — no longer a line in every card (uiux-9)
+                self.assertNotIn(s("committee.docs.present_web_note", lang), words(deck))
+                self.assertIn(f'title="{s("committee.docs.present_web_note", lang)}"', deck)
                 self.assertIn('<img class="lib-th-blur"', deck, "a deck shown whole")
                 # (round 41 review) is-deck: in the list view its column takes what the card can spare (library.css)
                 self.assertEqual([k for k, v in c.items() if "is-deck" in v[:v.index(">")]], ["drive-deck1"])

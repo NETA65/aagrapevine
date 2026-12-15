@@ -11,6 +11,10 @@
 // search index and the offline worker's list; never an [seo] problem (eleventy/seo-check.js reads .html pages only).
 // GitHub Pages sends a .txt file as text/plain, UTF-8 here.
 //
+// Since round 50, after them, AA Grapevine's and La Viña's weekly open meetings (data/site/weekly_open.json, as
+// /meetings/#weekly-open shows them: committee.js weeklyOpenAll): their name, day, time in Central (the host's own
+// time beside it), language and platform — the site's most frequent meetings, and the answer to "is there an online
+// AA meeting in Spanish?". Never their Zoom ID, passcode or link.
 // The site's rules hold here as in the structured data (base.njk): no person's name (never a guest speaker), and how
 // to join an online meeting — its link, its meeting ID or code, a passcode — stays on the pages for people, never in
 // this machine-readable copy: the meetings are rules and times only ("online"), and the Meetings page is linked like
@@ -26,18 +30,28 @@
 // series in its order —, then the one-off events still to come (short on purpose: never a series' date — its series'
 // page has them all —, an event from the magazines' own calendars — theirs to announce —, one that is over or
 // cancelled: a cancelled one's notice is no event to come), soonest first; at most UPCOMING_MAX of them, and none once the file would pass
-// UPCOMING_BYTES (14 KB: the file stays well under 16 KB). Only pages this build writes (in its collections — a page
+// UPCOMING_BYTES (24 KB since round 50). Only pages this build writes (in its collections — a page
 // left out of the build is left out here). The heads never give a meeting's link, ID or code (committee.js
 // withoutJoinValues, plainLine), and each line is checked once more against its event's own (withoutJoinValues).
+// Since round 50 a line's text is its page's description UNCUT (fullText): the meta description stops at 160
+// characters, mid-sentence ("…on Zoom. 4–5…" — the GV Area Chairs' four time zones lost "Eastern", and the way to ask
+// for the Zoom link; an ACM lost "the venue will be announced"), so a description its head had to cut is made again
+// from its words before the cut (its day, time and place) and the whole summary, without the sentences that say how
+// to join (summaryText: in plainLine's order, so the text made again starts with what the head kept), then cut at the
+// end of a sentence (LINE_TEXT_MAX) — never inside one, and (since the round-50 review) never ending in a sentence that
+// is only a link's words ("Agenda (a Word document).": the link is on the event's page, not here).
 // (Not named "sitemap…": ONLY=sitemap test builds pick src/pages files by the start of their names.)
 import { monthlyRule, TZ } from "../../eleventy.config.js";
-import { recurrenceText, withoutJoinValues, committeeDatesPage } from "../../eleventy/filters/committee.js";
+import { recurrenceText, withoutJoinValues, withoutJoinDetails, committeeDatesPage, weeklyOpenAll } from "../../eleventy/filters/committee.js";
 import { ymdOf } from "../../eleventy/central-time.js";
 import { eventLinkPlan } from "../../eleventy/filters/event-links.js";
 
 // "## Upcoming events": at most this many lines, and no line that would take the file past this size (UTF-8 bytes)
 const UPCOMING_MAX = 20;
-const UPCOMING_BYTES = 14 * 1024;
+const UPCOMING_BYTES = 24 * 1024;
+// (round 50) an event's line: its text cut at the end of the last sentence that fits this many characters (a first
+// sentence longer than that stays whole — never cut inside a sentence)
+const LINE_TEXT_MAX = 440;
 
 export const data = {
   pagination: { data: "languages", size: 1, alias: "lang" },
@@ -56,6 +70,14 @@ const WORDS = {
     en: "The committee's monthly meetings are online and open to all AA members; how to join is on the Meetings page (below):",
     es: "Las reuniones mensuales del comité son en línea y abiertas a todos los miembros de AA; cómo unirse está en la página de Reuniones (abajo):",
   },
+  weekly: {
+    en: "AA Grapevine and La Viña also each hold a weekly open AA meeting online, open to anyone; how to join is on the Meetings page too:",
+    es: "La Viña y AA Grapevine también tienen sus propias reuniones abiertas semanales de AA, en línea y abiertas a todos; cómo unirse también está en la página de Reuniones:",
+  },
+  in_lang: {
+    en: { en: "in English", es: "in Spanish" },
+    es: { en: "en inglés", es: "en español" },
+  },
   contact: { en: "Contact: {email}.", es: "Contacto: {email}." },
   online: { en: "online", es: "en línea" },
   from: { en: "first meeting {date}", es: "primera reunión el {date}" },
@@ -73,7 +95,10 @@ const WORDS = {
     es: "esta guía para las páginas del sitio en inglés.",
   },
 };
-const word = (k, lang, vars = {}) => String(WORDS[k][lang] ?? WORDS[k].en).replace(/\{(\w+)\}/g, (m, v) => (v in vars ? vars[v] : m));
+const word = (k, lang, vars = {}) => {
+  const w = WORDS[k][lang] ?? WORDS[k].en;
+  return typeof w === "string" ? w.replace(/\{(\w+)\}/g, (m, v) => (v in vars ? vars[v] : m)) : w;
+};
 
 // Where an online meeting is held, by its link's host — the platform's name only, never the link itself.
 const PLATFORMS = [[/(^|\.)meet\.google\.com$/i, "Google Meet"], [/(^|\.)zoom\.us$/i, "Zoom"], [/(^|\.)teams\.microsoft\.com$/i, "Microsoft Teams"]];
@@ -152,6 +177,24 @@ export function render(data) {
   }
   if (meetings.length) out.push(word("meetings", lang), "", ...meetings, "");
 
+  // (round 50) the weekly open meetings of AA Grapevine and La Viña, as /meetings/#weekly-open gives them — the page
+  // language's first —: "- Grapevine Weekly Open AA Meeting: Wednesdays at 11:00 AM Central (Noon Eastern), in
+  // English, online (Zoom)." Its day and time in Central (the host's own time beside it in English; the Spanish one
+  // already says "hora del Centro"), its language and its platform — never its ID, passcode or link.
+  const weekly = [];
+  for (const w of weeklyOpenAll(data.db?.weekly_open?.items || [], lang, new Date(Date.parse(site.built || "") || Date.now()))) {
+    // ("La Viña Open Meeting (in Spanish)": the line says the language itself)
+    const name = oneLine(w.title).replace(/\s*\((?:in (?:english|spanish)|en (?:ingl[eé]s|espa[nñ]ol))\)$/i, "");
+    let when = oneLine(w.when);
+    if (!name || !when) continue;
+    if (lang === "es") when = when.charAt(0).toLowerCase() + when.slice(1);      // after a colon: "los jueves a las …"
+    const host = lang === "en" && w.hostTime ? ` (${oneLine(w.hostTime)})` : "";
+    const platform = platformOf(w.zoomUrl) || (w.zoomId ? "Zoom" : "");
+    const language = word("in_lang", lang)[w.lang === "es" ? "es" : "en"];
+    weekly.push(`- ${name}: ${when}${host}, ${language}, ${word("online", lang)}${platform ? ` (${platform})` : ""}.`);
+  }
+  if (weekly.length) out.push(word("weekly", lang), "", ...weekly, "");
+
   // the pages, as the menus group them: the top-level ones, then each menu, then the footer's
   const main = [item(t("nav.home"), local("/"))];
   const groups = [];
@@ -175,7 +218,7 @@ export function render(data) {
   // before them, the events still to come (see the top of this file): line by line while the file stays under
   // UPCOMING_BYTES
   const events = upcomingLines(eventLinkPlan(data.db, site, data.languages), lang, built, abs,
-    committeeDatesPage(data.db?.events?.items, site, lang));
+    committeeDatesPage(data.db?.events?.items, site, lang), t);
   const size = (lines) => Buffer.byteLength(lines.join("\n") + "\n", "utf8");
   const kept = [];
   for (const line of events) {
@@ -195,8 +238,8 @@ export function render(data) {
  *  cancelled event) — each one this build writes (`built`: the collections' addresses) —, each "- [title](address): description" from its head
  *  (eventPageHead / seriesPageMeta / committeeDatesPage's), without a sentence that gives its meeting's own link, ID
  *  or code (withoutJoinValues: the event's — the committee meeting's next date's —, the series'). */
-function upcomingLines(plan, lang, built, abs, dates) {
-  const committee = dates && dates.head && dates.next ? [{ path: dates.path, head: dates.head, next: dates.next }] : [];
+export function upcomingLines(plan, lang, built, abs, dates, t) {
+  const committee = dates && dates.head && dates.next ? [{ path: dates.path, head: dates.head, next: dates.next, committee: true }] : [];
   const hubs = (plan.hubs || []).filter((h) => h.lang === lang);
   const pages = (plan.pages || []).filter((p) => p.lang === lang && p.ev && !p.ev.past && !p.ev.cancelled
     && !p.ev.recurring && !p.ev.seriesOf && !p.kind.outside);
@@ -205,13 +248,121 @@ function upcomingLines(plan, lang, built, abs, dates) {
     if (!p.head || !built.has(p.path)) continue;
     const ev = p.ev || p.next || {};
     const join = (p.series && p.series.join) || {};
-    let desc = oneLine(withoutJoinValues(p.head.description, [ev.meetingId, ev.online, join.id, join.url]));
+    const own = [ev.meetingId, ev.online, join.id, join.url];
+    // (round 50) the words after its day, time and place, whole: the committee meeting's page says what it holds, a
+    // series its next date and its summary, an event its summary (each without how to join — summaryText, fullText)
+    const said = (s) => summaryText(s, own);
+    const nextText = oneLine(p.head.nextText);
+    const description = oneLine(p.head.description);
+    // (round 50's acceptance) a series' line is made from its parts — its rule with its usual time and where
+    // (seriesPageMeta's lead), then its next date and its summary —, never from its description: a moved next date's
+    // description starts with that date and gives the rule's day only, and its cut left the line that date alone
+    // ("Next: Wednesday, December 16, 2026 (instead of Thursday, December 24; time not announced).": no time, no Zoom,
+    // no "in Spanish"). That date then goes first again, as its page's description has it (below).
+    const lead = p.series && !p.committee ? oneLine(p.head.lead) : "";
+    const moved = !!lead && !!nextText && description.startsWith(nextText);
+    const after = p.committee ? [p.head.nextText, t("evlist.cm_dates_desc")]
+      : p.series ? [moved ? "" : p.head.nextText, said(p.series.summary ?? ev.summary)] : [said(ev.summary)];
+    // (round 50 review) the words of its own text's links: "[Agenda](https://docs.google.com/…) (a Word document)." is
+    // "Agenda (a Word document)." in its summary — a sentence that promises a document this line does not link
+    let desc = oneLine(withoutJoinValues(fullText(description, after.map(oneLine).filter(Boolean).join(" "),
+      linkWords(ev.body), lead), own));
     // (a series: its next date always — "Next: Thursday, January 28, 2027." — even when its description had to be
     // cut before it; the rule alone lets a reader work out a date that does not happen: committee.js seriesNextText)
-    const nextText = oneLine(p.head.nextText);
     if (nextText && desc && !desc.includes(nextText)) desc = `${nextText} ${desc}`;
     const title = oneLine(p.head.title);
     if (title && desc) lines.push(`- [${title}](${abs(p.path)}): ${desc}`);
   }
   return lines;
+}
+
+// A text's sentences, each with its end mark and the space after it trimmed. A sentence ends at ".", "!", "?" or "…"
+// (a closing quote or bracket may follow) before a space and a capital letter, a digit or an opening mark — never
+// after a single letter ("p. m.", "a. m.", "E.") or a short title ("Dr. Bob", "St.", "Sra."): those are not ends.
+const NOT_AN_END = /(?:^|[\s(«“"'])(?:\p{L}|Dr|Mr|Mrs|Ms|Sr|Sra|Srta|St|Jr|No|Nº|Vol|pág|p|pp|etc)\.$/u;
+function sentences(s) {
+  const out = [];
+  let from = 0;
+  for (const hit of String(s).matchAll(/[.!?…]+["'”»)\]]*\s+(?=[\p{Lu}\p{N}¿¡“«"(])/gu)) {
+    const end = hit.index + hit[0].trimEnd().length;
+    if (NOT_AN_END.test(s.slice(Math.max(from, hit.index - 6), hit.index + 1))) continue;
+    out.push(s.slice(from, end));
+    from = hit.index + hit[0].length;
+  }
+  if (from < s.length) out.push(s.slice(from));
+  return out.map((x) => x.trim()).filter(Boolean);
+}
+
+// A summary's few HTML entities as characters (plainLine does the same before it cuts).
+const ENTITIES = { "&nbsp;": " ", "&quot;": "\"", "&#39;": "'", "&apos;": "'", "&lt;": "<", "&gt;": ">", "&amp;": "&" };
+const plainEntities = (s) => String(s ?? "").replace(/&(?:nbsp|quot|#39|apos|lt|gt|amp);/g, (e) => ENTITIES[e]);
+
+/** (round 50) A summary as its page's head says it — committee.js plainLine's words, uncut: without a sentence that
+ *  gives the event's own ways in (withoutJoinValues: `own`, line by line, as the heads do before plainLine), its tags
+ *  and entities, in ONE line, then without a sentence that says how to join (withoutJoinDetails on that one line:
+ *  plainLine's sentences). In that order since the round-50 review: a sentence broken across a line of the summary
+ *  ("…Meeting ID⏎858 8611 9524 is the one.") is one sentence to plainLine, so it goes whole here too — line by line,
+ *  its second half stayed, and the text no longer matched what the head kept (fullText's fallback). → the text. */
+export function summaryText(s, own = []) {
+  const line = plainEntities(String(withoutJoinValues(s ?? "", own) ?? "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+  return withoutJoinDetails(line);
+}
+
+// (round 50 review) The words of a Markdown text's web links, "[Agenda](https://docs.google.com/…)" → "Agenda" (a
+// link's words as the plain summary keeps them: committee.js textLinks' rule, its emphasis marks left out).
+const MD_LINK = /(?<!!)\[([^\]\n]+)\]\(\s*<?https?:\/\/[^\s<>()]+>?(?:\s+(?:"[^"\n]*"|'[^'\n]*'))?\s*\)/g;
+export function linkWords(md) {
+  return [...String(md ?? "").matchAll(MD_LINK)]
+    .map((m) => m[1].replace(/(\*\*|__|\*|_|~~|`)(?=\S)(.+?)(?<=\S)\1/g, "$2").replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+// A sentence that is only a link's words, with at most a note in brackets or a few words after a comma about what it
+// is: "Agenda (a Word document).", "Agenda (programa), en un documento de Word.", "Flyer."
+const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function onlyLinkWords(sentence, labels) {
+  return labels.some((l) => new RegExp(`^${escRe(l)}(?:\\s*\\([^)]*\\))?(?:,\\s[^.!?]{0,40})?[.!]?$`, "u").test(sentence));
+}
+
+/** (round 50) A page's description uncut: `desc` as its head gives it (committee.js clipDescription: at most 160
+ *  characters, cut at a whole sentence, else at a word with "…"), made again when it was cut — its words before " — "
+ *  (the day, time and place; a series' rule) and `after`, the words its head cut (the whole summary: summaryText) —
+ *  when that whole text does start with what the head kept and says more (since round 50's acceptance also a
+ *  description cut after a whole sentence, with no "…": "…three weeks after the Spring Assembly." had lost "The host
+ *  group and the venue will be announced."); else (a head this file cannot make again) a description cut at a word
+ *  back to its last whole sentence. `given` (a series: seriesPageMeta's lead) gives the words before " — " itself: the
+ *  text is then always made from it and `after`. Then at most LINE_TEXT_MAX characters, cut after a whole sentence
+ *  (the first one stays whole, however long), and never ending in an unfinished one ("…") nor — a text made again
+ *  (since the round-50 review) — in a sentence that is only one of its links' words (`labels`: linkWords; "Agenda (a
+ *  Word document)." — the link is on its page). A description its head did not cut stays exactly that description.
+ *  → the text. */
+export function fullText(desc, after, labels = [], given = "") {
+  let text = desc;
+  let remade = false;
+  const clipped = /…$/.test(desc);
+  const cut = clipped ? desc.slice(0, -1).trimEnd() : desc;
+  const facts = given || (desc.includes(" — ") ? desc.slice(0, desc.indexOf(" — ")) : "");
+  const whole = facts && after ? `${facts} — ${after}` : "";
+  if (whole && (given || (whole.startsWith(cut) && (clipped || whole.length > cut.length)))) {
+    text = whole;
+    remade = true;
+  } else if (clipped) {
+    // (its last whole sentence — or its day, time and place alone)
+    const kept = sentences(cut).slice(0, -1).join(" ");
+    text = kept && /[.!?]$/.test(kept) ? kept : facts || desc;
+  }
+  // its sentences after its day, time and place — never an unfinished one at its end (a summary the sync had already
+  // cut: "… son bienvenidos. Agenda…") —, as many as LINE_TEXT_MAX characters hold (the first one whole)
+  const at = text.indexOf(" — ");
+  const lead = at >= 0 ? text.slice(0, at) : "";
+  const parts = sentences(at >= 0 ? text.slice(at + 3) : text);
+  while (parts.length && /…$/.test(parts[parts.length - 1])) parts.pop();
+  if (!parts.length) return lead || text;
+  const head = lead ? `${lead} — ` : "";
+  const kept = [parts[0]];
+  for (const part of parts.slice(1)) {
+    if ((head + [...kept, part].join(" ")).length > LINE_TEXT_MAX) break;
+    kept.push(part);
+  }
+  // (a text made again) nor a link's words at its end: "…are welcome. Agenda (a Word document)." → "…are welcome."
+  while (remade && kept.length > 1 && onlyLinkWords(kept[kept.length - 1], labels)) kept.pop();
+  return head + kept.join(" ");
 }

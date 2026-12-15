@@ -84,7 +84,9 @@
   {%- set botmPct = ("orientation.live_botm_pct" | t(lang, { pct: b.pct, date: b.endsLabel })) if (b.pct and b.endsLabel) else "" -%}
   {%- if b.hasPrices %}
   <p class="o101-live-sub"{{ ui.when({ until: b.pcSwap.at }) if b.pcSwap }}>{{ "orientation.live_botm_price" | t(lang, { sale: b.sale, price: b.price, date: b.endsLabel }) }}</p>
-  {%- if b.pcSwap and botmPct %}<p class="o101-live-sub"{{ ui.when({ from: b.pcSwap.at, hidden: true }) }}>{{ botmPct }}</p>{% endif %}
+  {#- (the state to come: its words in a <span data-nosnippet>, which Google honours on a span, not on the <p> — round 50,
+      ai-6; nothing changes on the screen) -#}
+  {%- if b.pcSwap and botmPct %}<p class="o101-live-sub"{{ ui.when({ from: b.pcSwap.at, hidden: true }) }}><span data-nosnippet>{{ botmPct }}</span></p>{% endif %}
   {%- else %}
   <p class="o101-live-sub">{{ botmPct }}</p>
   {%- endif %}

@@ -456,6 +456,11 @@ JOIN = re.compile(r"meet\.google\.com|zoom\.us|teams\.microsoft|\bpwd=|\bmeeting
                   r"id de (?:la )?reuni[oó]n|\b\d{3}[\s.-]?\d{3,4}[\s.-]?\d{3,4}\b|\b[a-z]{3}-[a-z]{4}-[a-z]{3}\b", re.I)
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 UPCOMING = {"en": "## Upcoming events", "es": "## Próximos eventos"}
+# (round 50) the line before the weekly open meetings (llms-txt.11ty.js WORDS.weekly)
+WEEKLY_INTRO = {"en": "AA Grapevine and La Viña also each hold a weekly open AA meeting online, open to anyone; how to "
+                      "join is on the Meetings page too:",
+                "es": "La Viña y AA Grapevine también tienen sus propias reuniones abiertas semanales de AA, en línea y "
+                      "abiertas a todos; cómo unirse también está en la página de Reuniones:"}
 
 
 def without_upcoming(text: str, lang: str) -> str:
@@ -485,7 +490,9 @@ class LlmsTxt(unittest.TestCase):
                 self.assertTrue(text.endswith("\n") and not text.endswith("\n\n"))
                 self.assertNotIn("\r", text)
                 self.assertNotRegex(text, r"<[a-zA-Z/!]", "plain text, never HTML")
-                self.assertLess(len(text.encode("utf-8")), 16 * 1024)
+                # (24 KB since round 50, when its events' lines became their pages' descriptions uncut: llms-txt.11ty.js
+                # UPCOMING_BYTES keeps the file under it)
+                self.assertLess(len(text.encode("utf-8")), 24 * 1024)
                 h2 = [ln[3:] for ln in lines if ln.startswith("## ")]
                 self.assertEqual(h2[1:3], [t("nav.get_involved", lang), t("nav.committee", lang)])
                 self.assertEqual(h2[-1], "Optional" if lang == "en" else "Opcional")
@@ -524,8 +531,29 @@ class LlmsTxt(unittest.TestCase):
                     path = url[len(SITE_URL):]
                     self.assertIn(path, pages, "a page or file this build made")
                     if path.endswith("/"):
-                        desc = re.search(r'<meta name="description" content="([^"]*)">', pages[path]).group(1)
-                        self.assertEqual(line, f"- [{label}]({url}): {html.unescape(desc)}")
+                        desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)">', pages[path]).group(1))
+                        if "/events/" in path and (desc.endswith("…") or not line.endswith(f"): {desc}")):
+                            # (round 50) an event's or a series' description its head cut at 160 characters is here
+                            # uncut (tests/test_r37_links.py LlmsTxt, on events of its own): what the head kept, then
+                            # the rest of it. On the day's events (this build) the line may also be what the head kept
+                            # back to a whole sentence, or to its day, time and place (llms-txt.11ty.js fullText: a
+                            # summary it could not make again, a last sentence that is unfinished or only a link's
+                            # words) — never a word cut, never "…": a summary's wording never fails this code test
+                            # (round 50's acceptance) a description cut after a whole sentence (no "…") is made
+                            # again too, and a series' line from its parts — its rule with its usual time (a moved next
+                            # date's description gives its day only), that date first: every word the description
+                            # gives is in the line
+                            kept = " ".join((desc[:-1] if desc.endswith("…") else desc).split())
+                            prefix = f"- [{label}]({url}): "
+                            self.assertTrue(line.startswith(prefix), line)
+                            got = line[len(prefix):]
+                            words = lambda s: set(re.findall(r"[\w'’]+", s.lower()))  # noqa: E731
+                            whole = kept.rsplit(" ", 1)[0] if desc.endswith("…") else kept   # (its last word may be cut)
+                            self.assertTrue(got.startswith(kept) or words(whole) <= words(got) or (kept.startswith(got) and (
+                                re.search(r"[.!?»”)]$", got) or kept[len(got):].startswith(" — "))), line)
+                            self.assertFalse(got.endswith("…"), line)
+                        else:
+                            self.assertEqual(line, f"- [{label}]({url}): {desc}")
                         self.assertNotIn("noindex", pages[path].split("</head>")[0])
                 # the menu's pages, the home page first; since round 43 the Update status page too (the footer's: it is a
                 # page to find like the others), never an old address
@@ -552,13 +580,44 @@ class LlmsTxt(unittest.TestCase):
                    "(Zoom), primera reunión el 6 de enero de 2099."],
         }
         for lang, text in self.files().items():
-            lines = [re.sub(r"[\u2009\u202f\xa0]", " ", ln) for ln in text.split("\n")
+            # (since round 50 the weekly open meetings follow, under their own line: test_the_weekly_open_meetings)
+            monthly = text.split("\n" + WEEKLY_INTRO[lang])[0]
+            lines = [re.sub(r"[\u2009\u202f\xa0]", " ", ln) for ln in monthly.split("\n")
                      if ln.startswith("- ") and "](" not in ln]
             with self.subTest(lang=lang):
                 self.assertEqual(lines, want[lang])
                 self.assertNotIn("La Viña Workshop", text)
                 self.assertNotIn("Our Booth", text)
                 self.assertNotIn("Paused", text)
+
+    def test_the_weekly_open_meetings(self):
+        """(round 50) AA Grapevine's and La Viña's weekly open meetings, after the committee's: each one's name, its day
+        and its time in Central, its language and its platform — the page language's first, as /meetings/ lists them
+        (data/site/weekly_open.json, the day's data) — and never how to join."""
+        items = [it for it in json.loads((ROOT / "data" / "site" / "weekly_open.json").read_text(encoding="utf-8"))["items"]
+                 if it.get("kind") == "meeting" and it.get("status") != "gone"]
+        for lang, text in self.files().items():
+            with self.subTest(lang=lang):
+                if not items:
+                    self.assertNotIn(WEEKLY_INTRO[lang], text)
+                    continue
+                block = text.split("\n" + WEEKLY_INTRO[lang] + "\n\n", 1)[1].split("\n\n", 1)[0].split("\n")
+                self.assertEqual(len(block), len(items))
+                said = {"en": ("in English", "in Spanish", "online"), "es": ("en inglés", "en español", "en línea")}[lang]
+                # the page language's meeting first: La Viña's on /es/
+                self.assertIn(said[1] if lang == "es" else said[0], block[0])
+                whens = [it["i18n"]["when"][lang] for it in items]
+                for ln in block:
+                    self.assertRegex(ln, r"^- [^:\[\]]+: ")
+                    # its day and time as the day's data says them (after the colon, a Spanish one lower-case)
+                    self.assertTrue(any((w[0].lower() + w[1:] if lang == "es" else w) in ln for w in whens), ln)
+                    self.assertRegex(ln, rf", {said[2]}( \([^)]+\))?\.$")
+                    self.assertTrue(said[0] in ln or said[1] in ln, ln)
+                    self.assertIsNone(JOIN.search(ln), ln)
+                for it in items:
+                    for v in (it["extra"].get("zoom_id"), it["extra"].get("passcode"), it["extra"].get("zoom_url")):
+                        if v:
+                            self.assertNotIn(str(v), text)
 
     def test_no_way_to_join_and_no_names(self):
         meeting = CFG.get("meeting") or {}

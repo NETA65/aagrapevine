@@ -347,7 +347,8 @@ class Rendering(unittest.TestCase):
         m = re.search(r'<div class="([^"]*)"[^>]*>\{\{ ev\.body \| md(\([^)]*\))? (?:\| cmNoSnippet )?(?:\| cmGlueTimes )?\| safe \}\}</div>', page)
         self.assertIsNotNone(m)
         self.assertIn("cm-md", m.group(1).split())
-        self.assertEqual(re.sub(r"\s+", "", m.group(2) or ""), "({h:2,lang:lang,name:ev.title})")
+        # (round 50, print-5: on paper its links print their addresses — the md filter's `paper` option, as a post's)
+        self.assertEqual(re.sub(r"\s+", "", m.group(2) or ""), "({h:2,lang:lang,name:ev.title,paper:{site:site.url,page:selfAbs}})")
         self.assertNotIn("ev.body | md", (ROOT / "src/pages/events.njk").read_text(encoding="utf-8"))
         self.assertRegex((ROOT / "src/pages/events.njk").read_text(encoding="utf-8"),
                          r'<h3 class="h-card[^"]*">\s*\{%-? if ev\.link')        # the card's title
