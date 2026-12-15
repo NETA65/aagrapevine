@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T10:27:22Z",
- "updated": "2026-12-15T10:27:22Z",
+ "generated": "2026-12-15T11:09:34Z",
+ "updated": "2026-12-15T11:09:34Z",
  "fixture": false,
  "sources": [
   {
@@ -8,8 +8,8 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-15T10:24:57Z",
-   "attempted": "2026-12-15T10:24:57Z",
+   "updated": "2026-12-15T11:09:11Z",
+   "attempted": "2026-12-15T11:09:11Z",
    "count": 1238,
    "new_7d": 5,
    "error": null,
@@ -136,8 +136,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-15T10:24:57Z",
-   "attempted": "2026-12-15T10:24:57Z",
+   "updated": "2026-12-15T11:09:11Z",
+   "attempted": "2026-12-15T11:09:11Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -160,19 +160,19 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-15T10:24:57Z",
-   "attempted": "2026-12-15T10:24:57Z",
+   "updated": "2026-12-15T11:09:11Z",
+   "attempted": "2026-12-15T11:09:11Z",
    "count": 26,
    "new_7d": 5,
    "error": null,
    "stats": {
     "files": 26,
-    "new": 1,
+    "new": 0,
     "problems": 0,
     "errors": []
    },
    "changes": {
-    "added": 1,
+    "added": 0,
     "removed": 0,
     "held": 0
    },
@@ -215,8 +215,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-15T10:27:07Z",
-   "attempted": "2026-12-15T10:27:07Z",
+   "updated": "2026-12-15T11:09:18Z",
+   "attempted": "2026-12-15T11:09:18Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -371,8 +371,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-15T10:25:01Z",
-   "attempted": "2026-12-15T10:25:01Z",
+   "updated": "2026-12-15T11:09:14Z",
+   "attempted": "2026-12-15T11:09:14Z",
    "count": 325,
    "new_7d": 3,
    "error": null,
@@ -389,28 +389,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 274,
       "latest": "2026-12-14T05:15:00Z",
-      "updated": "2026-12-15T10:25:01Z"
+      "updated": "2026-12-15T11:09:14Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 45,
       "latest": "2026-12-11T05:15:00Z",
-      "updated": "2026-12-15T10:25:01Z"
+      "updated": "2026-12-15T11:09:14Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 6,
       "latest": "2026-12-14T05:15:00Z",
-      "updated": "2026-12-15T10:25:01Z"
+      "updated": "2026-12-15T11:09:14Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-12T23:14:26Z",
     "discovered_feeds": [],
-    "seconds": 3.6,
+    "seconds": 3.2,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -650,8 +650,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-15T10:27:19Z",
-   "attempted": "2026-12-15T10:27:19Z",
+   "updated": "2026-12-15T11:09:33Z",
+   "attempted": "2026-12-15T11:09:33Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -729,7 +729,7 @@
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2026-12-15T10:24:57Z",
+  "drive_attempted": "2026-12-15T11:09:11Z",
   "articles_attempted": "2026-12-15T03:56:17Z",
   "unrecognized": 0,
   "issues": [
@@ -1023,16 +1023,16 @@
   "updated": "2026-12-15T04:03:22Z"
  },
  "translations": {
-  "cached": 4579,
+  "cached": 4578,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 12,
-  "from_cache": 4566,
+  "translated_this_run": 0,
+  "from_cache": 4578,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 2.4,
-  "model_seconds": 1.9,
-  "texts_per_second": 5.1,
+  "seconds": 0.2,
+  "model_seconds": 0.0,
+  "texts_per_second": null,
   "glossary_entries": 270,
   "problems": [],
   "file_notes": [],
