@@ -4188,7 +4188,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:wandering-darkness",
@@ -4257,7 +4257,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:reporting-duty",
@@ -4326,7 +4326,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:power-grace",
@@ -4395,7 +4395,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:nobody-really-does-do-they",
@@ -4464,7 +4464,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:hope-i-found",
@@ -4533,7 +4533,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:gratitude",
@@ -4602,7 +4602,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:forgiveness-and-amends",
@@ -4671,7 +4671,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:wits-end",

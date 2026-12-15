@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:27:22Z",
+ "updated": "2026-12-15T13:30:11Z",
  "fixture": false,
  "today": "2026-12-15",
  "home_days": 60,
@@ -3758,7 +3758,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:nobody-really-does-do-they",
@@ -3827,7 +3827,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:reporting-duty",
@@ -3896,7 +3896,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:hope-i-found",
@@ -3965,7 +3965,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:power-grace",
@@ -4034,7 +4034,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:wandering-darkness",
@@ -4103,7 +4103,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:when-life-not-you-pictured-it",
@@ -4172,7 +4172,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:gratitude",
@@ -4241,7 +4241,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "gv:2026-12:safe-place-be",
