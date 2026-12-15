@@ -25,10 +25,7 @@
       below it is brought back into view if the page was still on its way there.
    5. shopBooks — the books' filter (#books: publication × kind, chips with aria-pressed) and fold (each store's first
       titles, then "Show all"); the cards are shown by shop.css from the wrapper's data-pub / data-kind / data-folding
-      and each group's data-open. Without JavaScript the chips and buttons stay hidden and every book shows.
-   6. (since round 50) cvJump / cvSettle — the sections from the Book of the Month down are drawn only near the screen
-      (shop.css .shop-cv, content-visibility), each at a guessed height until then; a jump to a place among or below
-      them draws them all for the jump (html.shop-cv-all), and the class goes once the page has settled. */
+      and each group's data-open. Without JavaScript the chips and buttons stay hidden and every book shows. */
 (function () {
   "use strict";
   var TZ = (window.SITE && window.SITE.tz) || "America/Chicago";
@@ -98,66 +95,9 @@
     var below = target && (art.compareDocumentPosition(target) & 4);   // Node.DOCUMENT_POSITION_FOLLOWING
     art.remove();
     if (!below || readerMoved) return;
-    cvJump(target);
     var behavior = GV.reducedMotion && GV.reducedMotion() ? "auto" : "smooth";
     try { target.scrollIntoView({ behavior: behavior, block: "start" }); } catch (e) { target.scrollIntoView(); }
   };
-
-  /* ---------------- 6. The sections drawn as they are reached (since round 50) ----------------
-     shop.css .shop-cv: from the Book of the Month down, a section far from the screen is skipped (content-visibility)
-     and counts a guessed height until it is drawn. A smooth scroll to a place among or below them crossed them and
-     ended above or below it as they were drawn on the way at their real heights. So, for a jump there, every section is
-     drawn (html.shop-cv-all) before the browser works out where to go — an address with #… sets the class in the page
-     itself (shop.njk, before the sections are laid out); a link on the page, a #… typed in later or a banner that
-     could not load (shopArtGone) set it here —, and it goes once the page has settled: 2 s after the page has loaded
-     (1.5 s after a later jump), and no scrolling for 300 ms. Each section keeps the height it was drawn at ("auto"),
-     so taking the class off moves nothing; the sections far from the screen are skipped again. */
-  var CV_ALL = "shop-cv-all";
-  var root = document.documentElement;
-  // only on the Shop itself (the home page's Book of the Month teaser loads this file too), in a browser that has it all
-  var cvOn = !!(root && root.classList && document.querySelector && window.addEventListener && document.querySelector(".shop-cv"));
-  function inOrBelowCv(target) {
-    var first = cvOn ? document.querySelector(".shop-cv") : null;
-    return !!(first && target && (first === target || first.contains(target) ||
-      (typeof first.compareDocumentPosition === "function" && (first.compareDocumentPosition(target) & 4))));
-  }
-  var scrolledAt = 0;
-  if (cvOn) window.addEventListener("scroll", function () { scrolledAt = Date.now(); }, { passive: true });
-  function cvSettle(wait) {
-    clearTimeout(root.__shopCv);
-    root.__shopCv = setTimeout(function later() {
-      if (Date.now() - scrolledAt < 300) { root.__shopCv = setTimeout(later, 300); return; }
-      root.classList.remove(CV_ALL);
-    }, wait);
-  }
-  function cvJump(target) {
-    if (!inOrBelowCv(target)) return false;
-    root.classList.add(CV_ALL);
-    cvSettle(1500);
-    return true;
-  }
-  if (cvOn && root.classList.contains(CV_ALL)) {
-    if (document.readyState === "complete") cvSettle(2000);
-    else window.addEventListener("load", function () { cvSettle(2000); });
-  }
-  // a link on the page (the page nav, "Gift subscriptions", a book's "Book of the Month" chip …): the class goes on
-  // before the browser follows it (this runs first: the link's own scroll comes after its click listeners)
-  if (cvOn) document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a || a.getAttribute("href").length < 2) return;
-    var t = null;
-    try { t = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); } catch (err) { t = null; }
-    if (t) cvJump(t);
-  });
-  // a #… typed in later, or Back / Forward between two: the browser has already set off with the guessed heights,
-  // so the place is taken again once every section is drawn
-  if (cvOn) window.addEventListener("hashchange", function () {
-    var t = null;
-    try { t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (err) { t = null; }
-    if (t && !root.classList.contains(CV_ALL) && cvJump(t)) {
-      requestAnimationFrame(function () { t.scrollIntoView({ block: "start" }); });
-    }
-  });
 
   /* ---------------- 3. What it would cost ---------------- */
   var MAX_COPIES = 999;

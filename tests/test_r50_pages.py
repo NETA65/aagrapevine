@@ -4,16 +4,15 @@ tests/browser/test_r50_pages.py). Each check names the finding it keeps fixed.
   * Meetings   — screens-6: a guest speaker's line on /meetings/ wraps (no "truncate": its name was cut to "Ri…" in the
                  three-column dates at 1024px and gone on a 320px phone); Home's "More episodes" show label too.
   * Shop       — perf-2: the first store banner the Shop shows loads at once and first (loading="eager"
-                 fetchpriority="high"), every other one stays lazy; perf-3: the sections from the Book of the Month
-                 down (never the offers) are drawn as they are reached (.shop-cv, content-visibility) and drawn whole
-                 for a jump (html.shop-cv-all: the page's script before them for an address with #…, shop.js for a
-                 link); uiux-15: the books' fold in whole rows (a store with more than 8 titles: data-fold, and
-                 shop.css folds it at 6, 5, 6 and 7 titles for 3, 5, 6 and 7 columns); uiux-8: no hero button
-                 that goes where the page nav's chips go (the hero: the two magazines' subscription pages).
+                 fetchpriority="high"), every other one stays lazy; perf-3, taken back: every section is drawn at
+                 once (no content-visibility: a tool that reads the rendered text gets the whole page); uiux-15: the
+                 books' fold in whole rows (a store with more than 8 titles: data-fold, and shop.css folds it at 6,
+                 5, 6 and 7 titles for 3, 5, 6 and 7 columns); uiux-8: no hero button that goes where the page nav's
+                 chips go (the hero: the two magazines' subscription pages).
   * Stay       — uiux-8: the hero's buttons go to /digest/ and /events/#subscribe, not to the page nav's #email and
                  #calendar.
-  * Contribute — perf-3: the same as the Shop (.ct-cv, html.ct-cv-all, read.js ctCv); content-3: no printable "Share
-                 your story" flyer whose name names — as a whole piece of it — a theme whose deadline has passed, any
+  * Contribute — perf-3, taken back: drawn whole, as the Shop; content-3: no printable "Share your story" flyer
+                 whose name names — as a whole piece of it — a theme whose deadline has passed, any
                  of the calendars' dated themes, not only the last 3 closed (and no open dated theme of the same name);
                  screens-4: the story recorder's tails at a readable line (measure).
   * Tracker    — uiux-3: the hero's card draws its facts from the first paint (— until the app has read this device),
@@ -122,44 +121,20 @@ class Built(unittest.TestCase):
                     self.assertEqual(i.get("loading"), "lazy")
                     self.assertIsNone(i.get("fetchpriority"))
 
-    # ---------------------------------------------------------------- perf-3 (Shop and Share your story)
-    def _cv(self, key: str, cls: str, all_cls: str, first_id: str, ids: list[str], never: list[str]):
-        html = self.html[key]
-        s = self.soup[key]
-        tagged = [el.get("id") or "" for el in s.select("main ." + cls)]
-        for i in ids:
-            self.assertIn(i, tagged, f"{key}: #{i} is drawn as it is reached")
-        for i in never:
-            el = s.find(id=i)
-            if el is not None:
-                self.assertNotIn(cls, el.get("class") or [], f"{key}: #{i} is never skipped")
-        # the page's own script, before the first such section: an address with #… draws them all for the landing
-        script = f'document.documentElement.classList.add("{all_cls}")'
-        self.assertIn(script, html)
-        self.assertLess(html.index(script), html.index(f'id="{first_id}"'))
-
-    def test_the_long_pages_draw_their_sections_as_they_are_reached(self):
-        for k in ("shop", "shop_es"):
-            self._cv(k, "shop-cv", "shop-cv-all", "botm",
-                     ["botm", "books", "magazines", "subscriptions", "specialty", "carry", "group"], ["offers"])
-        for k in ("contribute", "contribute_es"):
-            self._cv(k, "ct-cv", "ct-cv-all", "what",
-                     ["what", "submit", "record", "deadlines", "tips", "workshop", "faq"], ["next-deadlines", "why"])
-        shop = read("src", "assets", "css", "areas", "shop.css")
-        self.assertIn(".shop-cv { content-visibility: auto; }", shop)
-        self.assertIn(".shop-cv-all .shop-cv { content-visibility: visible; }", shop)
-        self.assertIn("@media print { .shop-cv { content-visibility: visible; } }", shop)
-        for name in ("botm", "books", "mags", "subs", "special", "carry", "group", "band"):
-            self.assertRegex(shop, r"\.shop-cv-%s \{ contain-intrinsic-block-size: auto [\d.]+rem; \}" % name)
-        rd = read("src", "assets", "css", "areas", "read.css")
-        self.assertIn(".ct-cv { content-visibility: auto; }", rd)
-        self.assertIn(".ct-cv-all .ct-cv { content-visibility: visible; }", rd)
-        self.assertIn(".ct-cv:has(.cm-menu[open]) { content-visibility: visible; }", rd)
-        self.assertIn("@media print { .ct-cv { content-visibility: visible; } }", rd)
-        js = read("src", "assets", "js", "shop.js")
-        self.assertIn('var CV_ALL = "shop-cv-all";', js)
-        self.assertIn("cvJump(target);", js, "a banner that leaves draws the sections before it scrolls")
-        self.assertIn('var ALL = "ct-cv-all"', read("src", "assets", "js", "read.js"))
+    # ---------------------------------------------------------------- perf-3, taken back (Shop and Share your story)
+    def test_the_long_pages_are_drawn_whole(self):
+        # perf-3 drew the sections from the Book of the Month / "What you can send" down only as they were reached
+        # (content-visibility); taken back the same round: a tool that reads the page's rendered text (innerText — some
+        # AI browsing agents) got only the sections near the screen, and the Shop's cost calculator and the books' live
+        # line came out empty or wrong. Every section is drawn, as before round 50 (/instagram/'s cards and /events/'
+        # still are drawn as they are reached: their own checks).
+        for k in ("shop", "shop_es", "contribute", "contribute_es"):
+            for el in self.soup[k].select("main [class]"):
+                self.assertFalse({"shop-cv", "ct-cv"} & set(el.get("class") or []), f"{k}: #{el.get('id')}")
+            self.assertNotRegex(self.html[k], r"\b(?:shop|ct)-cv-all\b", k)
+        self.assertNotIn("content-visibility", read("src", "assets", "css", "areas", "shop.css"))
+        for f in (("css", "areas", "read.css"), ("js", "shop.js"), ("js", "read.js")):
+            self.assertNotRegex(read("src", "assets", *f), r"\b(?:shop|ct)-cv\b", "/".join(f))
 
     # ---------------------------------------------------------------- uiux-15
     def test_the_books_fold_in_whole_rows(self):

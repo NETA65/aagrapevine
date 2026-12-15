@@ -22,9 +22,9 @@ search's logic is in tests/test_r50_search.py.
   * CollectionCounts — (finders-8) /documents/ with a search, then a filter too: each quick collection's number is
                what it shows when pressed, a 0 dimmed (data-zero); with the search cleared, the numbers it was built
                with.
-  * OldPrices — (content-12) /documents/ and /es/documents/ with two documents marked as old price sheets (their list
-               as the next sync writes it: `op`): after every other document, each with its "Earlier prices" /
-               "Precios anteriores" badge.
+  * OldPrices — (content-12) /documents/ and /es/documents/ with the day's old price sheets (the sync's `op` in their
+               list) and two more documents the test marks the same way: after every other document, each with its
+               "Earlier prices" / "Precios anteriores" badge.
 """
 from __future__ import annotations
 
@@ -325,11 +325,14 @@ class OldPrices(unittest.TestCase):
     def test_old_price_sheets_last_with_their_badge(self):
         for lang, word, pre in (("en", "Earlier prices", ""), ("es", "Precios anteriores", "es/")):
             idx = built_index(lang)
-            old = [d["id"] for d in idx["items"] if d["s"] != "neta"][:2]       # the two newest documents of the magazines
-            if len(old) < 2:
-                self.skipTest("the day's list has fewer than two documents of the magazines")
+            # the two newest documents of the magazines not marked yet; the sync marks real old price sheets itself
+            # (`op`: since round 50 the day's list has some), so the marked ones are these two and every one it marked
+            picks = [d["id"] for d in idx["items"] if d["s"] in ("gv", "lv") and not d.get("op")][:2]
+            if len(picks) < 2:
+                self.skipTest("the day's list has fewer than two unmarked documents of the magazines")
+            old = set(picks) | {d["id"] for d in idx["items"] if d["s"] in ("gv", "lv") and d.get("op")}
             for d in idx["items"]:
-                if d["id"] in old:
+                if d["id"] in picks:
                     d["op"] = "2027-01-01"
                     # (a list that also says it is new — the build never does since the review of round 50's second
                     # pass; the page shows no "New" on an old price sheet whatever its list says: library.js isNew)
@@ -354,14 +357,14 @@ class OldPrices(unittest.TestCase):
                         page.click("#lib-more")
                         page.wait_for_timeout(100)
                     cards = page.eval_on_selector_all("#lib-results .lib-card", "(cs) => cs.map((c) => c.id.slice(4).replace('-', ':'))")
-                    self.assertEqual(cards[-2:], old, "content-12: after every other document")
+                    self.assertEqual(set(cards[-len(old):]), old, "content-12: after every other document")
                     self.assertEqual(sorted(cards), sorted(mags))
-                    for i in old:
+                    for i in sorted(old):
                         badge = page.locator(f'#doc-{i.replace(":", "-")} .lib-old')
                         self.assertEqual(badge.count(), 1)
                         self.assertTrue(badge.inner_text().strip().startswith(word), badge.inner_text())
                         self.assertEqual(page.locator(f'#doc-{i.replace(":", "-")} .lib-new').count(), 0, "never 'New' and 'Earlier prices' together")
-                    self.assertEqual(page.locator("#lib-results .lib-old").count(), 2)
+                    self.assertEqual(page.locator("#lib-results .lib-old").count(), len(old))
                 finally:
                     ctx.close()
                 self.assertEqual(errors, [])

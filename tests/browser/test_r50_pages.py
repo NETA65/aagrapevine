@@ -7,10 +7,6 @@ the site server, Playwright and the browser are test_site_in_browser's). Its off
   * PwHow        — scroll-1: /published/'s "How we find writers" (#pw-how) lands on its section, with the page's smooth
                    scrolling on — the button at 1280px and the address opened fresh on a phone (it ended on the footer,
                    or 1,000px short, as the archive rows above were drawn on the way); the keyboard goes on from there.
-  * LongPages    — perf-3: /shop/ and /contribute/ draw their lower sections as they are reached (content-visibility),
-                   and a jump still ends where it should: a link from another page (/bulletin/ → /shop/#group,
-                   /contribute/#tips) and a page-nav chip, at 1280px and on a phone, the section's top under the
-                   header (±2px); the "draw every section" class goes once the page has settled.
   * BookRows     — uiux-15: the Shop's books fold in whole rows at 768, 1280 and 1440px (3, 5, 6 columns: 6, 5, 6
                    titles), and the live line says how many show — counted again when the columns change (1440 → 1280).
   * Speakers     — screens-6: no guest speaker's line on /es/meetings/ is cut ("Orador(a) invitado(a): Ri…") at 320
@@ -118,43 +114,6 @@ class PwHow(unittest.TestCase):
                     self.assertTrue(page.evaluate(AT, "pw-how"), page.evaluate("document.getElementById('pw-how').getBoundingClientRect().top"))
                 finally:
                     ctx.close()
-
-
-class LongPages(unittest.TestCase):
-    CASES = (("shop/", "group", "help", "shop-cv"), ("contribute/", "submit", "submit", "ct-cv"))
-
-    def test_jumps_land_with_the_sections_drawn_as_reached(self):
-        for path, far, chip, cls in self.CASES:
-            for w, h, phone in ((1280, 900, False), (390, 844, True)):
-                with self.subTest(page=path, width=w):
-                    ctx = moving_context(w, h, phone=phone)
-                    try:
-                        errors: list[str] = []
-                        page = ctx.new_page()
-                        page.on("pageerror", lambda e: errors.append(str(e)[:200]))
-                        # (the sections are drawn as they are reached)
-                        page.goto(url(path), wait_until="load", timeout=60_000)
-                        self.assertEqual(page.evaluate(f"getComputedStyle(document.querySelector('.{cls}')).contentVisibility"), "auto")
-                        # from another page, with a #…
-                        page.goto(url("bulletin/"), wait_until="load", timeout=60_000)
-                        page.goto(url(path) + "#" + far, wait_until="load", timeout=60_000)
-                        page.wait_for_timeout(400)
-                        page.evaluate(SETTLE)
-                        self.assertTrue(page.evaluate(AT, far), page.evaluate(f"document.getElementById('{far}').getBoundingClientRect().top"))
-                        page.wait_for_function(f"!document.documentElement.classList.contains('{cls}-all')", timeout=10_000)
-                        self.assertTrue(page.evaluate(AT, far), "nothing moved when the class went")
-                        # a chip of the page nav, from the top
-                        page.goto(url(path), wait_until="load", timeout=60_000)
-                        page.wait_for_timeout(600)
-                        link = page.locator(f".page-nav a[href='#{chip}']").first
-                        link.scroll_into_view_if_needed()
-                        link.click()
-                        page.wait_for_timeout(200)
-                        page.evaluate(SETTLE)
-                        self.assertTrue(page.evaluate(AT, chip), page.evaluate(f"document.getElementById('{chip}').getBoundingClientRect().top"))
-                        self.assertEqual(errors, [])
-                    finally:
-                        ctx.close()
 
 
 class BookRows(unittest.TestCase):

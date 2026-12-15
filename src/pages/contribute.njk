@@ -607,13 +607,8 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
   <div class="mt-5">{{ spotCard(db.spotlight | readSpotlight, lang, "contrib") }}</div>
 </section>
 
-{#- (since round 50) A page opened at an address with a #… (/contribute/#record, #deadlines-calendar …): every section below
-    is drawn for the landing (html.ct-cv-all — areas/read.css .ct-cv: the sections from "What you can send" down are
-    otherwise drawn only near the screen), set here, before they are laid out, so the browser's jump there (smooth) ends
-    on the right place; read.js takes the class off once the landing has settled (ctCv). -#}
-<script>if (location.hash.length > 1) document.documentElement.classList.add("ct-cv-all");</script>
 {#- ---------- What you can send: your story across the row, then the other four ways ---------- -#}
-<section id="what" class="ct-cv ct-cv-what section container-page pt-0" aria-labelledby="what-title">
+<section id="what" class="section container-page pt-0" aria-labelledby="what-title">
   {{ ui.sectionHead("read.contrib.what_title" | t(lang), "read.contrib.what_sub" | t(lang), "", "", "feather", { eyebrow: "read.contrib.what_eyebrow" | t(lang), id: "what-title", lang: lang }) }}
   <div class="card card-pad grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
     <div>
@@ -676,7 +671,7 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
 </section>
 
 {#- ---------- How to submit ---------- -#}
-<section id="submit" class="ct-cv ct-cv-submit section container-page pt-0" aria-labelledby="submit-title">
+<section id="submit" class="section container-page pt-0" aria-labelledby="submit-title">
   {{ ui.sectionHead("read.contrib.how_title" | t(lang), "read.contrib.how_sub" | t(lang), "", "", "send", { eyebrow: "read.contrib.how_eyebrow" | t(lang), id: "submit-title", lang: lang }) }}
   <div class="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
     {% for p in pubOrder %}{{ submitPanel(p, lang) }}{% endfor %}
@@ -691,7 +686,7 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
     La Viña's is the longer one (it has the sentence to say): in Grapevine's the steps stay at the
     top, the links at the bottom (the official-page buttons line up) and the extra height is shared
     by the gaps around its "Or record it yourself" box and notes (recordCard, .cm-rec-body). -#}
-<section id="record" class="ct-cv ct-cv-record section container-page cm-pairs pt-0" aria-labelledby="record-title">
+<section id="record" class="section container-page cm-pairs pt-0" aria-labelledby="record-title">
   {{ ui.sectionHead("community.rec.title" | t(lang), "community.rec.sub" | t(lang), "", "", "mic", { eyebrow: "community.rec.eyebrow" | t(lang), tone: "text-grape", id: "record-title", lang: lang }) }}
   {% include "partials/story-recorder.njk" %}
   <div class="cm-rec-pair">
@@ -700,7 +695,7 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
 </section>
 
 {#- ---------- Editorial themes & deadlines (db.editorial; a band) ---------- -#}
-<section id="deadlines" class="ct-cv ct-cv-deadlines section section-band" aria-labelledby="deadlines-title">
+<section id="deadlines" class="section section-band" aria-labelledby="deadlines-title">
   <div class="container-page cm-pairs">
     {% call ui.sectionHead("read.contrib.deadlines_title" | t(lang), "read.contrib.deadlines_sub" | t(lang), "", "", "calendar-clock", { eyebrow: "read.contrib.deadlines_eyebrow" | t(lang), id: "deadlines-title", lang: lang }) %}{% if gvEd.total or lvEd.total %}{{ ui.freshness(db.editorial.updated, lang) }}{% endif %}{% endcall %}
     {% if gvEd.total or lvEd.total %}
@@ -742,7 +737,7 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
 </section>
 
 {#- ---------- Tips + anonymity (a short companion that sticks beside the tips from 1024px) ---------- -#}
-<section id="tips" class="ct-cv ct-cv-tips section container-page" aria-labelledby="tips-title">
+<section id="tips" class="section container-page" aria-labelledby="tips-title">
   <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10 2xl:grid-cols-[minmax(0,1fr)_30rem] 2xl:gap-12">
     <div class="@container">
       {{ ui.sectionHead("read.contrib.tips_title" | t(lang), "read.contrib.tips_sub" | t(lang), "", "", "lightbulb", { eyebrow: "read.contrib.tips_eyebrow" | t(lang), tone: "text-lv", id: "tips-title", lang: lang }) }}
@@ -775,7 +770,7 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
 </section>
 
 {#- ---------- Writing workshop invitation (the page's one feature band) ---------- -#}
-<section id="workshop" class="ct-cv ct-cv-workshop section container-page pt-0" aria-labelledby="workshop-title">
+<section id="workshop" class="section container-page pt-0" aria-labelledby="workshop-title">
   <div class="read-cover--gv relative isolate overflow-hidden rounded-[1.5rem] px-6 py-10 text-white sm:px-10 sm:py-12">
     <svg class="page-hero-vine top-4!" viewBox="0 0 400 260" fill="none" aria-hidden="true">
       <path d="M-10 60 C 80 20, 150 110, 240 70 S 380 40, 420 90" stroke="#c9a57a" stroke-width="5" stroke-linecap="round"/>
@@ -848,7 +843,7 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
 </section>
 
 {#- ---------- FAQ ---------- -#}
-<section id="faq" class="ct-cv ct-cv-faq section container-page pt-0" aria-labelledby="faq-title">
+<section id="faq" class="section container-page pt-0" aria-labelledby="faq-title">
   {{ ui.sectionHead("read.contrib.faq_title" | t(lang), "read.contrib.faq_sub" | t(lang), "", "", "circle-help", { eyebrow: "read.contrib.nav_faq" | t(lang), id: "faq-title", lang: lang }) }}
   <div class="grid grid-cols-1 items-start gap-3 lg:grid-cols-2 2xl:grid-cols-3">
     {% for n in range(1, 7) %}
@@ -865,7 +860,7 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
 </section>
 
 {#- ---------- Closing call to action: send it (the page-language magazine first) ---------- -#}
-<section class="ct-cv ct-cv-cta section container-page pt-0" aria-labelledby="cta-title">
+<section class="section container-page pt-0" aria-labelledby="cta-title">
   <div class="read-cta rounded-[1.5rem] border border-line px-6 py-10 text-center sm:px-10 sm:py-12">
     <p class="eyebrow flex items-center justify-center gap-2 text-gv">{% icon "send", "size-4 shrink-0" %}<span>{{ "read.contrib.cta_eyebrow" | t(lang) }}</span></p>
     <h2 id="cta-title" class="h-section mt-2 text-balance">{{ "read.contrib.cta_title" | t(lang) }}</h2>

@@ -419,11 +419,6 @@ pageScripts: ["/assets/js/shop.js"]
     (loading="eager" fetchpriority="high": lazy, it was asked for only after the layout, at low priority, ~0.4–0.6 s
     later). Every other banner stays lazy; an offer written hidden keeps its banner lazy too (an eager picture in a
     hidden section would still be downloaded). -#}
-{#- (since round 50) A page opened at an address with a #… (/shop/#subscriptions, a book's #book-gv-…, a bulletin
-    post's #offers-…): every section below is drawn for the landing (html.shop-cv-all — shop.css .shop-cv), set here,
-    before they are laid out, so the browser's jump there (smooth) ends on the right place; shop.js takes the class
-    off once the landing has settled (cvSettle). -#}
-<script>if (location.hash.length > 1) document.documentElement.classList.add("shop-cv-all");</script>
 {%- set lcpDone = [] -%}
 {%- for o in offers %}
 {%- set oTitle -%}{% if o.titleLang != lang %}<span lang="{{ o.titleLang }}">{{ o.title }}</span>{% else %}{{ o.title }}{% endif %}{%- endset -%}
@@ -464,7 +459,7 @@ pageScripts: ["/assets/js/shop.js"]
     Both books (page-language magazine first), each with its own price, dates and store link. The two
     discounts are shown side by side only — the page never says they combine. -#}
 {% if botm.length or bulk.rows.length %}
-<section id="botm" class="shop-cv shop-cv-botm section container-page pt-10 sm:pt-12" aria-labelledby="botm-title">
+<section id="botm" class="section container-page pt-10 sm:pt-12" aria-labelledby="botm-title">
   <div class="shop-botm">
     {#- "— 20% off" only while the offer runs (assets/js/shop.js swaps it once the last day has passed). The eyebrow
         in the darker La Viña orange (text-lv-strong): the plain one was 4.0 : 1 on the panel's orange corner. -#}
@@ -529,7 +524,7 @@ pageScripts: ["/assets/js/shop.js"]
     JavaScript the chips and buttons are hidden and every book shows. Covers lazy-load; their alt is empty (the title
     is the card's text). Prices only ever come from the store data. -#}
 {% if books.count %}
-<section id="books" class="shop-cv shop-cv-books section container-page{{ ' pt-0' if (botm.length or bulk.rows.length) else ' pt-10 sm:pt-12' }}" aria-labelledby="books-title">
+<section id="books" class="section container-page{{ ' pt-0' if (botm.length or bulk.rows.length) else ' pt-10 sm:pt-12' }}" aria-labelledby="books-title">
   {{ ui.sectionHead("shop.books_title" | t(lang), "shop.books_sub" | t(lang), "", "", "library-big", { eyebrow: "shop.books_eyebrow" | t(lang), tone: "text-grape", id: "books-title", lang: lang }) }}
   {#- (a note still to come — its win hidden: its words in a <span data-nosnippet>: round 50, ai-6) -#}
   {% if books.pcBefore %}<p class="shop-pc-line"{{ ui.when(books.pcBefore.win) }}>{% icon "info", "size-4 shrink-0" %}<span{% if books.pcBefore.win and books.pcBefore.win.hidden %} data-nosnippet{% endif %}>{{ books.pcBefore.text }} <a class="link tap-link" href="#price-changes">{{ "shop.pc_details" | t(lang) }}</a></span></p>{% endif %}
@@ -614,7 +609,7 @@ pageScripts: ["/assets/js/shop.js"]
 {% endif %}
 
 {#- ---------- 2. The two magazines: what you are buying ---------- -#}
-<section id="magazines" class="shop-cv shop-cv-mags section container-page{{ ' pt-0' if (botm.length or bulk.rows.length or books.count) else ' pt-10 sm:pt-12' }}" aria-labelledby="mags-title">
+<section id="magazines" class="section container-page{{ ' pt-0' if (botm.length or bulk.rows.length or books.count) else ' pt-10 sm:pt-12' }}" aria-labelledby="mags-title">
   {{ ui.sectionHead("read.subs.mags_title" | t(lang), "read.subs.mags_sub" | t(lang), "", "", "grapes", { eyebrow: "shop.nav_mags" | t(lang), tone: "text-lv", id: "mags-title", lang: lang }) }}
   <div class="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
     {% for p in pubOrder %}
@@ -665,7 +660,7 @@ pageScripts: ["/assets/js/shop.js"]
     publication's U.S. prices show, each under its own heading. One card per plan type; each term with
     its price, the monthly equivalent, the saving against the shortest term, "Best value" on the lowest
     monthly equivalent, and a Buy link to the official product page. -#}
-<section id="subscriptions" class="shop-cv shop-cv-subs section container-page pt-0" aria-labelledby="subs-title"{% if subs.pubs.length %} x-data="shopSubs({{ { first: subs.first, avail: subs.avail } | dump }})"{% endif %}>
+<section id="subscriptions" class="section container-page pt-0" aria-labelledby="subs-title"{% if subs.pubs.length %} x-data="shopSubs({{ { first: subs.first, avail: subs.avail } | dump }})"{% endif %}>
   {{ ui.sectionHead("shop.subs_title" | t(lang), "shop.subs_sub" | t(lang), "", "", "newspaper", { eyebrow: "shop.subs_eyebrow" | t(lang), id: "subs-title", lang: lang }) }}
   {#- the price changes AA Grapevine announced, right above the prices they change (the Book of the Month cards
       link here: #price-changes) -#}
@@ -729,7 +724,7 @@ pageScripts: ["/assets/js/shop.js"]
     sells right now) gets the kind's name under it. Pictures are the synced product images (Data saver hides
     them). Four cards (data-count) sit in one row on a wide screen and 2 × 2 on tablets (shop.css). ---------- -#}
 {% if specials.length %}
-<section id="specialty" class="shop-cv shop-cv-special section container-page pt-0" aria-labelledby="special-title">
+<section id="specialty" class="section container-page pt-0" aria-labelledby="special-title">
   {{ ui.sectionHead("shop.special_title" | t(lang), "shop.special_sub" | t(lang), "", "", "calendar-heart", { eyebrow: "shop.special_eyebrow" | t(lang), tone: "text-lv", id: "special-title", lang: lang }) }}
   {%- set spIcons = { cards: "mail", planner: "notebook-pen", calendar: "calendar-days", holiday: "snowflake" } -%}
   <div class="shop-special-wrap">
@@ -795,7 +790,7 @@ pageScripts: ["/assets/js/shop.js"]
 {% endif %}
 
 {#- ---------- 5. Carry the Message: the page's one feature band ---------- -#}
-<section id="carry" class="shop-cv shop-cv-carry border-y border-line bg-lv-soft/60" aria-labelledby="ctm-title">
+<section id="carry" class="border-y border-line bg-lv-soft/60" aria-labelledby="ctm-title">
   <div class="container-page section grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
     <div>
       {%- set ctmOther = lang | otherLang %}
@@ -831,7 +826,7 @@ pageScripts: ["/assets/js/shop.js"]
 </section>
 
 {#- ---------- 6. Home group subscriptions + the official order forms ---------- -#}
-<section id="group" class="shop-cv shop-cv-group section container-page" aria-labelledby="group-title">
+<section id="group" class="section container-page" aria-labelledby="group-title">
   {{ ui.sectionHead("read.subs.group_title" | t(lang), "read.subs.group_sub" | t(lang), "", "", "house", { eyebrow: "shop.nav_group" | t(lang), tone: "text-lv", id: "group-title", lang: lang }) }}
   <ol class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4" role="list">
     {% for n in range(1, 5) %}
@@ -986,7 +981,7 @@ pageScripts: ["/assets/js/shop.js"]
     Catalogs: 1–3 are horizontal cards (cover left, text right); more are a cover grid, older ones
     in a list. -#}
 {%- set fewCats = catalogs.length and catalogs.length <= 3 -%}
-<div class="shop-cv shop-cv-band section section-band">
+<div class="section section-band">
   <div class="container-page {{ 'layout-aside' if catalogs.length > 3 else ('shop-cat-help' ~ (' is-one' if catalogs.length == 1 else '')) }}">
     <section id="catalogs" class="min-w-0" aria-labelledby="cat-title">
       {% call ui.sectionHead("read.subs.cat_title" | t(lang), "read.subs.cat_sub" | t(lang), "", "", "book-open", { eyebrow: "shop.cat_eyebrow" | t(lang), id: "cat-title", lang: lang }) %}{% if catalogs.length %}{{ ui.freshness(db.pdfs.updated, lang) }}{% endif %}{% endcall %}

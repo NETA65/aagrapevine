@@ -860,11 +860,7 @@ last section keeps no bottom padding. About 30 seconds. (Its offline twin, `test
 `main.css`, the footer's print rules, the Accessibility page's words, and the build's styles and event pages.)
 
 Round 50 also adds `test_r50_pages.py`, the content pages after the audit: /tracker/ starts without a layout shift;
-/published/'s "How we find writers" and /shop/'s and /contribute/'s jumps land on their sections (drawn as they are
-reached, content-visibility — a trade-off: their words stay in the HTML and the DOM that search engines, find-in-page,
-the keyboard and screen readers read, but a tool that reads the page's *rendered* text, `innerText` — some AI browsing
-agents —, gets only the sections near the screen: /shop/ about 800 of its 4,100 words on opening, without the new prices'
-date until it scrolls; kept for the speed it gives — take a section's `shop-cv` / `ct-cv` class off if that matters more); the Shop's books fold in whole rows and the live line follows the columns; no guest
+/published/'s "How we find writers" lands on its section; the Shop's books fold in whole rows and the live line follows the columns; no guest
 speaker's line is cut; a phone's /listen/ asks only for the 256px covers; the Bulletin's "On this page". Its second
 pass: /listen/'s "Close player" hands the keyboard to the episode's own play button (with a search hiding it, to the
 episode list's heading; hiding itself, to the latest episode's card), never to `<body>`; `/listen/?q=season 2` lists Season 2 only and the search and the order survive a
