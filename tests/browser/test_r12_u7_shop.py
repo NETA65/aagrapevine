@@ -319,7 +319,12 @@ class OfferBannerGone(unittest.TestCase):
                 if len(held) >= len(srcs):
                     break
                 page.wait_for_timeout(20)
-            self.assertEqual(len(held), len(srcs), "the banners were asked for")
+            # (round 50) a link from another page lands at once (no smooth scroll down from the top) and only the first
+            # banner loads straight away (the page's largest picture): a lazy banner far above the landing place — the
+            # Spanish page on a phone, wrapped longer by the runner's fonts — is never asked for. It cannot fail and
+            # move the page, so only the banners the browser asked for are failed and waited for; the first always is.
+            self.assertGreaterEqual(len(held), 1, "the first banner was asked for")
+            asked = [r.request.url for r in held]
             before = None
             if reader_scrolls:
                 # The reader turns the wheel only once the link's smooth scroll has really ended where it puts the
@@ -345,7 +350,8 @@ class OfferBannerGone(unittest.TestCase):
                 before = page.evaluate("scrollY")
             for r in held:
                 r.abort()
-            page.wait_for_function("!document.querySelector('.shop-offer-art')", timeout=10_000)
+            page.wait_for_function("""(urls) => ![...document.querySelectorAll('.shop-offer-art img')]
+                                     .some((i) => urls.includes(i.currentSrc || i.src))""", arg=asked, timeout=10_000)
             if not reader_scrolls:
                 # the section should end where the link puts it: give the page up to 10 s to get there — settle alone
                 # measured it on its way on a busy PC (November 2026: 614, −131 and 347 px from the top, at 88 px
