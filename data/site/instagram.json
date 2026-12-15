@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T03:50:53Z",
+ "updated": "2026-12-15T10:02:10Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -10,7 +10,7 @@
    "followers": 17194,
    "posts": 4119,
    "owner_id": "48108439509",
-   "checked": "2026-12-15T03:49:27Z",
+   "checked": "2026-12-15T10:01:00Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -21,7 +21,7 @@
    "followers": 2441,
    "posts": 3146,
    "owner_id": "48275839129",
-   "checked": "2026-12-15T03:49:30Z",
+   "checked": "2026-12-15T10:01:03Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },

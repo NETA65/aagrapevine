@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T08:04:34Z",
- "updated": "2026-12-15T08:04:34Z",
+ "generated": "2026-12-15T10:02:33Z",
+ "updated": "2026-12-15T10:02:33Z",
  "fixture": false,
  "sources": [
   {
@@ -8,8 +8,8 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-15T08:02:36Z",
-   "attempted": "2026-12-15T08:02:36Z",
+   "updated": "2026-12-15T10:00:53Z",
+   "attempted": "2026-12-15T10:00:53Z",
    "count": 1238,
    "new_7d": 5,
    "error": null,
@@ -136,8 +136,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-15T08:02:36Z",
-   "attempted": "2026-12-15T08:02:36Z",
+   "updated": "2026-12-15T10:00:54Z",
+   "attempted": "2026-12-15T10:00:54Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -160,8 +160,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-15T08:02:36Z",
-   "attempted": "2026-12-15T08:02:36Z",
+   "updated": "2026-12-15T10:00:54Z",
+   "attempted": "2026-12-15T10:00:54Z",
    "count": 25,
    "new_7d": 4,
    "error": null,
@@ -215,8 +215,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-15T08:04:31Z",
-   "attempted": "2026-12-15T08:04:31Z",
+   "updated": "2026-12-15T10:02:17Z",
+   "attempted": "2026-12-15T10:02:17Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -371,8 +371,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-15T08:02:55Z",
-   "attempted": "2026-12-15T08:02:55Z",
+   "updated": "2026-12-15T10:00:59Z",
+   "attempted": "2026-12-15T10:00:59Z",
    "count": 325,
    "new_7d": 3,
    "error": null,
@@ -389,28 +389,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 274,
       "latest": "2026-12-14T05:15:00Z",
-      "updated": "2026-12-15T08:02:55Z"
+      "updated": "2026-12-15T10:00:59Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 45,
       "latest": "2026-12-11T05:15:00Z",
-      "updated": "2026-12-15T08:02:55Z"
+      "updated": "2026-12-15T10:00:59Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 6,
       "latest": "2026-12-14T05:15:00Z",
-      "updated": "2026-12-15T08:02:55Z"
+      "updated": "2026-12-15T10:00:59Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-12T23:14:26Z",
     "discovered_feeds": [],
-    "seconds": 3.7,
+    "seconds": 5.1,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -427,8 +427,8 @@
    "label": "Instagram posts",
    "label_es": "Publicaciones de Instagram",
    "ok": true,
-   "updated": "2026-12-15T03:50:53Z",
-   "attempted": "2026-12-15T03:50:53Z",
+   "updated": "2026-12-15T10:02:10Z",
+   "attempted": "2026-12-15T10:02:10Z",
    "count": 327,
    "new_7d": 26,
    "error": null,
@@ -450,25 +450,24 @@
     "fetched": 12,
     "manual": 0,
     "removal": {
-     "checked": 30,
+     "checked": 25,
      "missing": [],
      "removed": []
     },
-    "thumbs_downloaded": 5,
     "pruned": 0,
     "thumbs_deleted": 0,
-    "new": 5,
+    "new": 0,
     "total": 327,
     "per_account": {
      "gv": 166,
      "lv": 161
     },
-    "requests": 32,
+    "requests": 27,
     "anonymous": true,
     "graph_api": false
    },
    "changes": {
-    "added": 5,
+    "added": 0,
     "removed": 0,
     "held": 0
    },
@@ -539,8 +538,8 @@
    "label": "The Area's e-mails (NETA 65's Mailchimp archive)",
    "label_es": "Correos del Área (archivo de Mailchimp de NETA 65)",
    "ok": true,
-   "updated": "2026-12-15T03:59:16Z",
-   "attempted": "2026-12-15T03:59:16Z",
+   "updated": "2026-12-15T10:02:13Z",
+   "attempted": "2026-12-15T10:02:13Z",
    "count": 20,
    "new_7d": 20,
    "error": null,
@@ -651,8 +650,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-15T08:02:52Z",
-   "attempted": "2026-12-15T08:02:52Z",
+   "updated": "2026-12-15T10:02:32Z",
+   "attempted": "2026-12-15T10:02:32Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -661,11 +660,11 @@
     "parsed": 2,
     "requests": 2,
     "today": "2026-12-15",
-    "new": 2
+    "new": 0
    },
    "changes": {
-    "added": 2,
-    "removed": 2,
+    "added": 0,
+    "removed": 0,
     "held": 0
    },
    "held": null
@@ -730,7 +729,7 @@
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2026-12-15T08:02:36Z",
+  "drive_attempted": "2026-12-15T10:00:53Z",
   "articles_attempted": "2026-12-15T03:56:17Z",
   "unrecognized": 0,
   "issues": [
@@ -1024,16 +1023,16 @@
   "updated": "2026-12-15T04:03:22Z"
  },
  "translations": {
-  "cached": 4597,
+  "cached": 4595,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 4,
-  "from_cache": 4591,
+  "translated_this_run": 0,
+  "from_cache": 4595,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 1.6,
-  "model_seconds": 1.0,
-  "texts_per_second": 2.5,
+  "seconds": 0.2,
+  "model_seconds": 0.0,
+  "texts_per_second": null,
   "glossary_entries": 270,
   "problems": [],
   "file_notes": [],
