@@ -1,7 +1,319 @@
 {
- "updated": "2026-12-14T08:43:02Z",
+ "updated": "2026-12-15T04:03:25Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:Dg8AMuZI_0T",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg8AMuZI_0T/",
+   "title": "¡Únete a la comunidad de Whatsapp de La Viña!",
+   "summary": "¡Únete a la comunidad de Whatsapp de La Viña! Escanea el código QR con la cámara de tu teléfono y mantente conectado con La Viña, la revista internacional de Alcohólicos Anónimos en español. Entérate de nuestras novedades, publicaciones, actividades y de las distintas formas de llevar el mensaje de recuperación a través de La Viña, nuestra valiosa herramienta espiritual de Paso Doce. ¡Corre la…",
+   "lang": "es",
+   "date": "2026-12-14T17:35:45Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg8AMuZI_0T.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg8AMuZI_0T",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg8AMuZI_0T.webp",
+    "embed_url": "https://www.instagram.com/p/Dg8AMuZI_0T/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg8AMuZI_0T/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Join the WhatsApp community of La Viña!",
+     "es": "¡Únete a la comunidad de Whatsapp de La Viña!"
+    },
+    "summary": {
+     "en": "Join the WhatsApp community of La Viña! Scan the QR code with your phone camera and stay connected to La Viña, the International Journal of Alcoholics Anonymous in Spanish. Be aware of our news, publications, activities and the different ways to carry the recovery message through La Viña, our valuable Step Twelve spiritual tool. Run the …",
+     "es": "¡Únete a la comunidad de Whatsapp de La Viña! Escanea el código QR con la cámara de tu teléfono y mantente conectado con La Viña, la revista internacional de Alcohólicos Anónimos en español. Entérate de nuestras novedades, publicaciones, actividades y de las distintas formas de llevar el mensaje de recuperación a través de La Viña, nuestra valiosa herramienta espiritual de Paso Doce. ¡Corre la…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T17:35:45Z"
+  },
+  {
+   "id": "ig:Dg7hLpZuR5l",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg7hLpZuR5l/",
+   "title": "Esta semana Paz recibe a Itzel y Tomás",
+   "summary": "Esta semana Paz recibe a Itzel y Tomás",
+   "lang": "es",
+   "date": "2026-12-14T13:07:06Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg7hLpZuR5l.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg7hLpZuR5l",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg7hLpZuR5l.webp",
+    "embed_url": "https://www.instagram.com/p/Dg7hLpZuR5l/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg7hLpZuR5l/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "This week Paz receives Itzel and Thomas",
+     "es": "Esta semana Paz recibe a Itzel y Tomás"
+    },
+    "summary": {
+     "en": "This week Paz receives Itzel and Thomas",
+     "es": "Esta semana Paz recibe a Itzel y Tomás"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T13:07:06Z"
+  },
+  {
+   "id": "ig:Dg7gfbHAchm",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg7gfbHAchm/",
+   "title": "Back to AA",
+   "summary": "Back to AA",
+   "lang": "en",
+   "date": "2026-12-14T13:00:15Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg7gfbHAchm.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg7gfbHAchm",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg7gfbHAchm.webp",
+    "embed_url": "https://www.instagram.com/p/Dg7gfbHAchm/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg7gfbHAchm/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Back to AA",
+     "es": "Volver a AA"
+    },
+    "summary": {
+     "en": "Back to AA",
+     "es": "Volver a AA"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T13:00:15Z"
+  },
+  {
+   "id": "ig:Dg7dPrFDoLS",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg7dPrFDoLS/",
+   "title": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me…",
+   "summary": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me hubiera ido, pero la sutileza y delicadeza del programa me embargó desde el principio. LV enero/febrero 2024, El último vagón, Irma P., Midvale, UT Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-14T12:30:18Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg7dPrFDoLS.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg7dPrFDoLS",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg7dPrFDoLS.webp",
+    "embed_url": "https://www.instagram.com/p/Dg7dPrFDoLS/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg7dPrFDoLS/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "If they had told me, when they came in, they'd talk to me about God in a Second Step, I'm …",
+     "es": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me…"
+    },
+    "summary": {
+     "en": "If they had told me, when they came in, that they would talk to me about God in a Second Step, I would have gone, but the subtlety and delicacy of the program embarked on me from the beginning. LV January / February 2024, The Last Car, Irma P., Midvale, UT Daily Quote in www.aalavina.org",
+     "es": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me hubiera ido, pero la sutileza y delicadeza del programa me embargó desde el principio. LV enero/febrero 2024, El último vagón, Irma P., Midvale, UT Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T12:30:18Z"
+  },
+  {
+   "id": "ig:Dg7dPiEDimk",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg7dPiEDimk/",
+   "title": "“We are alcoholics. Even though now recovered, we are never too far removed from the…",
+   "summary": "“We are alcoholics. Even though now recovered, we are never too far removed from the possibility of fresh personal disaster. Each knows he must observe a high degree of honesty, humility, and tolerance, or else drink again.” AA Co-Founder, Bill W., October 1947, “Why Can’t We Join AA, Too?”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-14T12:30:16Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg7dPiEDimk.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg7dPiEDimk",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg7dPiEDimk.webp",
+    "embed_url": "https://www.instagram.com/p/Dg7dPiEDimk/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg7dPiEDimk/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“We are alcoholics. Even though now recovered, we are never too far removed from the…",
+     "es": "“Somos alcohólicos. Aunque ahora se recuperó, nunca estamos demasiado lejos de la …"
+    },
+    "summary": {
+     "en": "“We are alcoholics. Even though now recovered, we are never too far removed from the possibility of fresh personal disaster. Each knows he must observe a high degree of honesty, humility, and tolerance, or else drink again.” AA Co-Founder, Bill W., October 1947, “Why Can’t We Join AA, Too?”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+     "es": "“Somos alcohólicos. Aunque ahora se recuperó, nunca estamos demasiado lejos de la posibilidad de un desastre personal fresco. Cada uno sabe que debe observar un alto grado de honestidad, humildad y tolerancia, o de otra manera beber de nuevo.” AA cofundador, Bill W., octubre de 1947, “¿por qué no podemos unirnos a AA, también?”, El lenguaje del corazón Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T12:30:16Z"
+  },
+  {
+   "id": "yt:Wzo9VTyW110",
+   "source": "youtube",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Wzo9VTyW110",
+   "title": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña [Temporada 1, Episodio 6]",
+   "summary": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 10 de Diciembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…",
+   "lang": "es",
+   "date": "2026-12-14T05:24:47Z",
+   "first_seen": "2026-12-15T03:49:26Z",
+   "image": "https://i.ytimg.com/vi/Wzo9VTyW110/hqdefault.jpg",
+   "tags": [
+    "season-1"
+   ],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "video_id": "Wzo9VTyW110",
+    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
+    "duration_sec": null,
+    "playlists": [
+     "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
+    ],
+    "is_short": false,
+    "views": 76,
+    "is_live_recording": false,
+    "date_approx": false,
+    "season": 1,
+    "episode": 6
+   },
+   "i18n": {
+    "title": {
+     "en": "La Viña Weekly Open Meeting of Alcoholics Anonymous [Season 1, Episode 6]",
+     "es": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña [Temporada 1, Episodio 6]"
+    },
+    "summary": {
+     "en": "In this podcast of La Viña, you will listen to the recording of our open meeting of AA in Spanish of December 10, 2026. We meet every Thursday at 12:00 noon, Eastern time, and we hope you can join us. The Zoom code is 871 2036 8287 and the password is 238047. The meeting is recorded and will later be available on all podcast platforms. This …",
+     "es": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 10 de Diciembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T05:24:47Z"
+  },
+  {
+   "id": "yt:07jtirgJ7D4",
+   "source": "youtube",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=07jtirgJ7D4",
+   "title": "Back to AA [Season 11, Episode 24]",
+   "summary": "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…",
+   "lang": "en",
+   "date": "2026-12-14T05:23:12Z",
+   "first_seen": "2026-12-15T03:49:26Z",
+   "image": "https://i.ytimg.com/vi/07jtirgJ7D4/hqdefault.jpg",
+   "tags": [
+    "season-11"
+   ],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "video_id": "07jtirgJ7D4",
+    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
+    "duration_sec": null,
+    "playlists": [
+     "AA Grapevine's Podcast"
+    ],
+    "is_short": false,
+    "views": 99,
+    "is_live_recording": false,
+    "date_approx": false,
+    "season": 11,
+    "episode": 24
+   },
+   "i18n": {
+    "title": {
+     "en": "Back to AA [Season 11, Episode 24]",
+     "es": "Volver a AA [Temporada 11, Episodio 24]"
+    },
+    "summary": {
+     "en": "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…",
+     "es": "Robert está bebiendo se convirtió en mantenimiento, tratando de evitar los batidos y sentirse enfermo. Indefenso y agotado buscó ayuda médica y fue introducido suavemente a AA. Le dice a Olis y Sam que aunque \"se fue\" de la universidad, en sobriedad ha sido capaz de ganar un título maestro. Los tres hablan de la vida también enmienda. En Comentarios de los oyentes escuchamos de Brad, Trevor, Anne, Barbara y Don …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-14T05:23:12Z"
+  },
   {
    "id": "pod:gv:35e37a4734e2",
    "source": "podcast",
@@ -646,7 +958,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 172,
+    "views": 206,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -1613,7 +1925,7 @@
     "duration_sec": 462,
     "playlists": [],
     "is_short": false,
-    "views": 151,
+    "views": 159,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -1831,7 +2143,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 108,
+    "views": 119,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1877,7 +2189,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 295,
+    "views": 309,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2794,7 +3106,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 226,
+    "views": 232,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3670,6 +3982,146 @@
    "wn_date": "2026-12-01T12:00:00Z"
   },
   {
+   "id": "gv:2026-12:hope-i-found",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/hope-i-found",
+   "title": "The Hope I Found",
+   "summary": "A new freedom and unexpected happiness",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-15T03:56:17Z",
+   "image": "/assets/cache/articles/c6ea2606d821eaa7.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": null,
+    "section": null,
+    "author": "C.M.",
+    "author_location": "Binghamton, N.Y.",
+    "subtitle": "A new freedom and unexpected happiness",
+    "teaser": "My bottom finally came at the point when I was out of a job, alcohol, money and about to be evicted.",
+    "free": false,
+    "online_exclusive": true,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Binghamton",
+     "county": null,
+     "counties": [],
+     "state": "NY",
+     "country": "US",
+     "label_en": "Binghamton, New York",
+     "label_es": "Binghamton, Nueva York"
+    },
+    "pub_date": "2026-12-01"
+   },
+   "i18n": {
+    "title": {
+     "en": "The Hope I Found",
+     "es": "La esperanza que encontré"
+    },
+    "summary": {
+     "en": "A new freedom and unexpected happiness",
+     "es": "Una nueva libertad y felicidad inesperada"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Binghamton, New York",
+     "es": "Binghamton, Nueva York"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-01T12:00:00Z"
+  },
+  {
+   "id": "gv:2026-12:nobody-really-does-do-they",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/nobody-really-does-do-they",
+   "title": "Nobody Really Does That. Do They?",
+   "summary": "Making amends is a spiritual journey",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-15T03:56:17Z",
+   "image": "/assets/cache/articles/92ac7406106aefbc.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": null,
+    "section": null,
+    "author": "Robert K.",
+    "author_location": "Wheaton, Ill.",
+    "subtitle": "Making amends is a spiritual journey",
+    "teaser": "I call them “the terror” because for me that is exactly what they were. I am referring to Steps Eight and Nine.",
+    "free": false,
+    "online_exclusive": true,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Wheaton",
+     "county": null,
+     "counties": [],
+     "state": "IL",
+     "country": "US",
+     "label_en": "Wheaton, Illinois",
+     "label_es": "Wheaton, Illinois"
+    },
+    "pub_date": "2026-12-01"
+   },
+   "i18n": {
+    "title": {
+     "en": "Nobody Really Does That. Do They?",
+     "es": "Nadie realmente hace eso. ¿Lo hacen?"
+    },
+    "summary": {
+     "en": "Making amends is a spiritual journey",
+     "es": "Hacer enmiendas es un viaje espiritual"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Wheaton, Illinois",
+     "es": "Wheaton, Illinois"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-01T12:00:00Z"
+  },
+  {
    "id": "gv:2026-12:power-grace",
    "source": "grapevine",
    "kind": "article",
@@ -3731,6 +4183,146 @@
     "author_location": {
      "en": "Shelton, Washington",
      "es": "Shelton, Washington"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-01T12:00:00Z"
+  },
+  {
+   "id": "gv:2026-12:reporting-duty",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/reporting-duty",
+   "title": "Reporting For Duty",
+   "summary": "Sober for half a century, God is always in her life",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-15T03:56:17Z",
+   "image": "/assets/cache/articles/0326143016f71bf7.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": null,
+    "section": null,
+    "author": "Anonymous",
+    "author_location": "Granite City, Ill.",
+    "subtitle": "Sober for half a century, God is always in her life",
+    "teaser": "I was born St. Louis in 1943 and raised there. My husband and I moved to Illinois in 1975 so I could have more room to have a garden and grow pot.",
+    "free": false,
+    "online_exclusive": true,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Granite City",
+     "county": null,
+     "counties": [],
+     "state": "IL",
+     "country": "US",
+     "label_en": "Granite City, Illinois",
+     "label_es": "Granite City, Illinois"
+    },
+    "pub_date": "2026-12-01"
+   },
+   "i18n": {
+    "title": {
+     "en": "Reporting For Duty",
+     "es": "Presentación de informes sobre los derechos"
+    },
+    "summary": {
+     "en": "Sober for half a century, God is always in her life",
+     "es": "Sobrio durante medio siglo, Dios siempre está en su vida"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Granite City, Illinois",
+     "es": "Granite City, Illinois"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-01T12:00:00Z"
+  },
+  {
+   "id": "gv:2026-12:wandering-darkness",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/wandering-darkness",
+   "title": "Wandering in Darkness",
+   "summary": "Traveling restlessly, she finally found her way full circle back to AA",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-15T03:56:17Z",
+   "image": "/assets/cache/articles/5d4825008ea4a26d.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": null,
+    "section": null,
+    "author": "Lynn C.",
+    "author_location": "Pahrump, Nev.",
+    "subtitle": "Traveling restlessly, she finally found her way full circle back to AA",
+    "teaser": "I first walked into the rooms of Alcoholics Anonymous on a dark November day in 2009. My drinking had me beaten down and totally licked.",
+    "free": false,
+    "online_exclusive": true,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Pahrump",
+     "county": null,
+     "counties": [],
+     "state": "NV",
+     "country": "US",
+     "label_en": "Pahrump, Nevada",
+     "label_es": "Pahrump, Nevada"
+    },
+    "pub_date": "2026-12-01"
+   },
+   "i18n": {
+    "title": {
+     "en": "Wandering in Darkness",
+     "es": "Vagando en la oscuridad"
+    },
+    "summary": {
+     "en": "Traveling restlessly, she finally found her way full circle back to AA",
+     "es": "Viajando incansablemente, finalmente encontró su círculo completo de vuelta a AA"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Pahrump, Nevada",
+     "es": "Pahrump, Nevada"
     }
    },
    "machine": [
@@ -3850,7 +4442,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-30T12:30:16Z"
   },
   {
@@ -3894,7 +4486,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-30T12:30:15Z"
   },
   {
@@ -3938,7 +4530,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-30T10:56:36Z"
   },
   {
@@ -3982,7 +4574,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-11-30T10:52:50Z"
   },
   {
@@ -4009,7 +4601,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 135,
+    "views": 141,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -4055,7 +4647,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 378,
+    "views": 385,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -5656,7 +6248,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 261,
+    "views": 262,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -6551,7 +7143,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 334,
+    "views": 336,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -6597,7 +7189,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 118,
+    "views": 122,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -6720,490 +7312,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-11-23T05:15:00Z"
-  },
-  {
-   "id": "ig:DgDE6_DjYcO",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgDE6_DjYcO/",
-   "title": "Suscripción Digital a La Viña.",
-   "summary": "Suscripción Digital a La Viña. Puede adquirir su suscripción digital a través de la app o de la tienda de La Viña (www.aalavina.org/tienda/suscripciones). ¡Estamos aquí para ayudarle! Comuníquese con Atención al Cliente de lunes a viernes, de 9:00 a. m. a 5:30 p. m., hora del este, a los siguientes números: Español: (800) 640-8781 (EE. UU.) / +1 (570) 567-0437 (Internacional) Inglés: (800)…",
-   "lang": "es",
-   "date": "2026-11-22T15:00:16Z",
-   "first_seen": "2026-11-22T15:30:21Z",
-   "image": "/assets/cache/ig/DgDE6_DjYcO.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgDE6_DjYcO",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgDE6_DjYcO.webp",
-    "embed_url": "https://www.instagram.com/p/DgDE6_DjYcO/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgDE6_DjYcO/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "Digital subscription to La Viña.",
-     "es": "Suscripción Digital a La Viña."
-    },
-    "summary": {
-     "en": "Digital subscription to La Viña. You can purchase your digital subscription through the app or La Viña store (www.aalavina.org/tienda/suscripciones). We're here to help you! Contact Customer Service from Monday to Friday, from 9:00 a.m. to 5:30 p.m., Eastern time, to the following numbers: English: (800) 640-8781 (EE. UU.) / +1 (570) 567-0437 (International) English: (800) …",
-     "es": "Suscripción Digital a La Viña. Puede adquirir su suscripción digital a través de la app o de la tienda de La Viña (www.aalavina.org/tienda/suscripciones). ¡Estamos aquí para ayudarle! Comuníquese con Atención al Cliente de lunes a viernes, de 9:00 a. m. a 5:30 p. m., hora del este, a los siguientes números: Español: (800) 640-8781 (EE. UU.) / +1 (570) 567-0437 (Internacional) Inglés: (800)…"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-22T15:00:16Z"
-  },
-  {
-   "id": "ig:DgDE63EjWEl",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgDE63EjWEl/",
-   "title": "Digital Grapevine subscription.",
-   "summary": "Digital Grapevine subscription. You can purchase your Digital subscription through the app, or through the Grapevine store (www.aagrapevine.org/store). We are here to help! Please contact Customer Service Monday through Friday between 9:00 a.m. and 5:30 p.m. EST at the following numbers: English: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (International) Spanish: (800) 640-8781 (U.S.) / +1 (570)…",
-   "lang": "en",
-   "date": "2026-11-22T15:00:15Z",
-   "first_seen": "2026-11-22T15:30:21Z",
-   "image": "/assets/cache/ig/DgDE63EjWEl.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgDE63EjWEl",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgDE63EjWEl.webp",
-    "embed_url": "https://www.instagram.com/p/DgDE63EjWEl/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgDE63EjWEl/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "Digital Grapevine subscription.",
-     "es": "Suscripción Digital Grapevine."
-    },
-    "summary": {
-     "en": "Digital Grapevine subscription. You can purchase your Digital subscription through the app, or through the Grapevine store (www.aagrapevine.org/store). We are here to help! Please contact Customer Service Monday through Friday between 9:00 a.m. and 5:30 p.m. EST at the following numbers: English: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (International) Spanish: (800) 640-8781 (U.S.) / +1 (570)…",
-     "es": "Suscripción Digital Grapevine. Usted puede comprar su suscripción Digital a través de la aplicación, o a través de la tienda Grapevine (www.aagrapevine.org/store). ¡Estamos aquí para ayudar! Póngase en contacto con el Servicio al Cliente de lunes a viernes entre 9:00 a. m. y 5:30 p. m. EST en los siguientes números: Inglés: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (International) Español: (800) 640-8781 (U.S.) / +1 (570) …"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-22T15:00:15Z"
-  },
-  {
-   "id": "ig:DgCzwn7Df3N",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgCzwn7Df3N/",
-   "title": "“The most difficult thing a man can do is turn his eyes inward upon his real self.”",
-   "summary": "“The most difficult thing a man can do is turn his eyes inward upon his real self.” “Bright Promise,” Atlanta, Georgia, July 1956, A.A. in Prison: Inmate to Inmate Daily Quote at www.aagrapevine.org",
-   "lang": "en",
-   "date": "2026-11-22T12:30:18Z",
-   "first_seen": "2026-11-22T15:30:21Z",
-   "image": "/assets/cache/ig/DgCzwn7Df3N.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgCzwn7Df3N",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgCzwn7Df3N.webp",
-    "embed_url": "https://www.instagram.com/p/DgCzwn7Df3N/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgCzwn7Df3N/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“The most difficult thing a man can do is turn his eyes inward upon his real self.”",
-     "es": "“Lo más difícil que puede hacer un hombre es poner sus ojos en su verdadero yo.”"
-    },
-    "summary": {
-     "en": "“The most difficult thing a man can do is turn his eyes inward upon his real self.” “Bright Promise,” Atlanta, Georgia, July 1956, A.A. in Prison: Inmate to Inmate Daily Quote at www.aagrapevine.org",
-     "es": "“Lo más difícil que puede hacer un hombre es poner sus ojos en su verdadero yo.” “Promesa correcta”, Atlanta, Georgia, julio de 1956, A.A. en prisión: Recluso para preso Cita diaria en www.aagrapevine.org"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-22T12:30:18Z"
-  },
-  {
-   "id": "ig:DgCzwV1DcB3",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgCzwV1DcB3/",
-   "title": "“No todos podemos ser solitarios”.",
-   "summary": "“No todos podemos ser solitarios”. \"“La luz a través de la ventana” LAKE WORTH, FLORIDA, JUNIO DE 1999 De I Am Responsible\" Cita Diaria en www.aalavina.org",
-   "lang": "es",
-   "date": "2026-11-22T12:30:16Z",
-   "first_seen": "2026-11-22T15:30:21Z",
-   "image": "/assets/cache/ig/DgCzwV1DcB3.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgCzwV1DcB3",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgCzwV1DcB3.webp",
-    "embed_url": "https://www.instagram.com/p/DgCzwV1DcB3/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgCzwV1DcB3/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“We can’t all be lonely.”",
-     "es": "“No todos podemos ser solitarios”."
-    },
-    "summary": {
-     "en": "“We can’t all be lonely.” \"The Light Through the Window\" lake worth, Florida, June 1999 From I Am Responsible\" Daily Quote in www.aalavina.org",
-     "es": "“No todos podemos ser solitarios”. \"“La luz a través de la ventana” LAKE WORTH, FLORIDA, JUNIO DE 1999 De I Am Responsible\" Cita Diaria en www.aalavina.org"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-22T12:30:16Z"
-  },
-  {
-   "id": "ig:DgBTTefG2Pu",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgBTTefG2Pu/",
-   "title": "Hoy es el Segundo Taller Anual del Grapevine y La Viña organizado por el Area 09, Panel…",
-   "summary": "Hoy es el Segundo Taller Anual del Grapevine y La Viña organizado por el Area 09, Panel 76 en Riverside, CA.",
-   "lang": "es",
-   "date": "2026-11-21T22:27:14Z",
-   "first_seen": "2026-11-22T15:30:21Z",
-   "image": "/assets/cache/ig/DgBTTefG2Pu.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgBTTefG2Pu",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "carousel",
-    "thumb": "/assets/cache/ig/DgBTTefG2Pu.webp",
-    "embed_url": "https://www.instagram.com/p/DgBTTefG2Pu/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgBTTefG2Pu/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "Today is the Second Annual Workshop of the Grapevine and La Viña organized by Area 09, Panel …",
-     "es": "Hoy es el Segundo Taller Anual del Grapevine y La Viña organizado por el Area 09, Panel…"
-    },
-    "summary": {
-     "en": "Today is the Second Annual Workshop of the Grapevine and La Viña organized by Area 09, Panel 76 in Riverside, CA.",
-     "es": "Hoy es el Segundo Taller Anual del Grapevine y La Viña organizado por el Area 09, Panel 76 en Riverside, CA."
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-21T22:27:14Z"
-  },
-  {
-   "id": "ig:DgAm_g1DTi5",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgAm_g1DTi5/",
-   "title": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina…",
-   "summary": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina de Servicios Generales. www.aalavina.org/actualizaciones-importantes",
-   "lang": "es",
-   "date": "2026-11-21T16:00:16Z",
-   "first_seen": "2026-11-22T15:30:21Z",
-   "image": "/assets/cache/ig/DgAm_g1DTi5.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgAm_g1DTi5",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgAm_g1DTi5.webp",
-    "embed_url": "https://www.instagram.com/p/DgAm_g1DTi5/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgAm_g1DTi5/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "Stay up to date with important news from AA Grapevine, AA La Viña and the … Office",
-     "es": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina…"
-    },
-    "summary": {
-     "en": "Stay up to date with important news from AA Grapevine, AA La Viña and General Service Office. www.aalavina.org/actualizaciones-importantes",
-     "es": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina de Servicios Generales. www.aalavina.org/actualizaciones-importantes"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-21T16:00:16Z"
-  },
-  {
-   "id": "ig:DgAm_eEjaQy",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgAm_eEjaQy/",
-   "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
-   "lang": "en",
-   "date": "2026-11-21T16:00:15Z",
-   "first_seen": "2026-11-22T15:30:21Z",
-   "image": "/assets/cache/ig/DgAm_eEjaQy.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgAm_eEjaQy",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgAm_eEjaQy.webp",
-    "embed_url": "https://www.instagram.com/p/DgAm_eEjaQy/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgAm_eEjaQy/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y el General …"
-    },
-    "summary": {
-     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
-     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. �www.aagrapevine.org/important-updates"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-21T16:00:15Z"
-  },
-  {
-   "id": "ig:DgAO9dyjR-A",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgAO9dyjR-A/",
-   "title": "“Los demás, a través de sus acciones, me brindaron un apoyo incondicional durante toda…",
-   "summary": "“Los demás, a través de sus acciones, me brindaron un apoyo incondicional durante toda mi sobriedad. Esto también me demostró cómo debo actuar ante quienes necesitan mi ayuda. Es mi responsabilidad asegurarme de que la mano de AA se le extienda a todo el mundo”. \"“La novia de nadie” MORENO VALLEY, CALIFORNIA, DICIEMBRE DE 1992 De I Am Responsible\" Cita Diaria en www.aalavina.org",
-   "lang": "es",
-   "date": "2026-11-21T12:30:16Z",
-   "first_seen": "2026-11-21T15:28:57Z",
-   "image": "/assets/cache/ig/DgAO9dyjR-A.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgAO9dyjR-A",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgAO9dyjR-A.webp",
-    "embed_url": "https://www.instagram.com/p/DgAO9dyjR-A/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgAO9dyjR-A/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“The others, through their actions, provided me with unconditional support throughout …",
-     "es": "“Los demás, a través de sus acciones, me brindaron un apoyo incondicional durante toda…"
-    },
-    "summary": {
-     "en": "“The others, through their actions, provided me with unconditional support throughout my sobriety. This also showed me how I should act with those who need my help. It is my responsibility to make sure that the AA hand is extended to everyone.” \"Nobody's Bride\" MORENO VALLEY, CALIFORNIA, 1992 DECEMBER OF I Am Responsible\" Daily Quote in www.aalavina.org",
-     "es": "“Los demás, a través de sus acciones, me brindaron un apoyo incondicional durante toda mi sobriedad. Esto también me demostró cómo debo actuar ante quienes necesitan mi ayuda. Es mi responsabilidad asegurarme de que la mano de AA se le extienda a todo el mundo”. \"“La novia de nadie” MORENO VALLEY, CALIFORNIA, DICIEMBRE DE 1992 De I Am Responsible\" Cita Diaria en www.aalavina.org"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-21T12:30:16Z"
-  },
-  {
-   "id": "ig:DgAO9djDWfD",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgAO9djDWfD/",
-   "title": "“I build today the road I travel tomorrow.”",
-   "summary": "“I build today the road I travel tomorrow.” “Short Takes,” Binghamton, New York, July 1967, AA Grapevine Daily Quote at www.aagrapevine.org",
-   "lang": "en",
-   "date": "2026-11-21T12:30:15Z",
-   "first_seen": "2026-11-21T15:28:57Z",
-   "image": "/assets/cache/ig/DgAO9djDWfD.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgAO9djDWfD",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgAO9djDWfD.webp",
-    "embed_url": "https://www.instagram.com/p/DgAO9djDWfD/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgAO9djDWfD/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“I build today the road I travel tomorrow.”",
-     "es": "“Construyo hoy el camino que viajo mañana”."
-    },
-    "summary": {
-     "en": "“I build today the road I travel tomorrow.” “Short Takes,” Binghamton, New York, July 1967, AA Grapevine Daily Quote at www.aagrapevine.org",
-     "es": "“Construyo hoy el camino que viajo mañana”. “El caballo toma”, Binghamton, Nueva York, julio de 1967, AA Grapevine Cita diaria en www.aagrapevine.org"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-21T12:30:15Z"
-  },
-  {
-   "id": "ig:Df9qKeGDb0p",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/Df9qKeGDb0p/",
-   "title": "“Human beings come and go, but principles go on and on.”",
-   "summary": "“Human beings come and go, but principles go on and on.” “People and Principles,” Jackson, Michigan, October 1971, Best of the Grapevine, Volume 2 Daily Quote at www.aagrapevine.org",
-   "lang": "en",
-   "date": "2026-11-20T12:30:15Z",
-   "first_seen": "2026-11-20T16:17:25Z",
-   "image": "/assets/cache/ig/Df9qKeGDb0p.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "Df9qKeGDb0p",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/Df9qKeGDb0p.webp",
-    "embed_url": "https://www.instagram.com/p/Df9qKeGDb0p/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/Df9qKeGDb0p/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“Human beings come and go, but principles go on and on.”",
-     "es": "“Los seres humanos vienen y van, pero los principios siguen y siguen”."
-    },
-    "summary": {
-     "en": "“Human beings come and go, but principles go on and on.” “People and Principles,” Jackson, Michigan, October 1971, Best of the Grapevine, Volume 2 Daily Quote at www.aagrapevine.org",
-     "es": "“Los seres humanos vienen y van, pero los principios siguen y siguen”. “Personas y principios”, Jackson, Michigan, octubre de 1971, lo mejor del Grapevine, volumen 2 Cita diaria en www.aagrapevine.org"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-20T12:30:15Z"
-  },
-  {
-   "id": "ig:Df9qKlWDW5Y",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/Df9qKlWDW5Y/",
-   "title": "“El que conciba a Dios como una serie de leyes cósmicas inmutables o un anciano de bata…",
-   "summary": "“El que conciba a Dios como una serie de leyes cósmicas inmutables o un anciano de bata y barba blancas, es total y gloriosamente irrelevante. Lo único importante son mis valores y actitudes, y las acciones que desencadenan”. \"“La fe es acción” CULVER CITY, CALIFORNIA, MAYO DE 1977 De Spiritual Awakenings\" Cita Diaria en www.aalavina.org",
-   "lang": "es",
-   "date": "2026-11-20T12:30:15Z",
-   "first_seen": "2026-11-20T16:17:25Z",
-   "image": "/assets/cache/ig/Df9qKlWDW5Y.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "Df9qKlWDW5Y",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/Df9qKlWDW5Y.webp",
-    "embed_url": "https://www.instagram.com/p/Df9qKlWDW5Y/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/Df9qKlWDW5Y/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“He who conceives God as a series of immutable cosmic laws or an old man of … robe",
-     "es": "“El que conciba a Dios como una serie de leyes cósmicas inmutables o un anciano de bata…"
-    },
-    "summary": {
-     "en": "“He who conceives God as a series of immutable cosmic laws or an old man of white robe and beard is totally and gloriously irrelevant. The only important thing is my values and attitudes, and the actions that trigger.” \"“Faith is Action” culminate city, California, May 1977 De Spiritual Awakenings” Daily Quote in www.aalavina.org",
-     "es": "“El que conciba a Dios como una serie de leyes cósmicas inmutables o un anciano de bata y barba blancas, es total y gloriosamente irrelevante. Lo único importante son mis valores y actitudes, y las acciones que desencadenan”. \"“La fe es acción” CULVER CITY, CALIFORNIA, MAYO DE 1977 De Spiritual Awakenings\" Cita Diaria en www.aalavina.org"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-11-20T12:30:15Z"
   }
  ]
 }

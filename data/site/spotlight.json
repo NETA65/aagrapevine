@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T08:43:02Z",
+ "updated": "2026-12-15T04:03:25Z",
  "fixture": false,
  "today": "2026-12-14",
  "home_days": 60,
@@ -12,12 +12,12 @@
   "60": {
    "neta65": 4,
    "texas": 16,
-   "all": 122
+   "all": 126
   },
   "90": {
    "neta65": 4,
    "texas": 17,
-   "all": 154
+   "all": 158
   }
  },
  "items": [
@@ -31,7 +31,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "/assets/cache/articles/fb97d6239ba7ae12.webp",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -43,12 +43,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Sección Especial",
     "author": "Gerardo G.",
     "author_location": "Dallas, Texas",
     "subtitle": "El consumo de alcohol es un detonante de la violencia doméstica",
-    "teaser": null,
-    "free": null,
+    "teaser": "Mi nombre es Gerardo, soy un mexicano que radica en Dallas, Texas. Hoy puedo decirte que soy alcohólico y drogadicto, pero hace catorce meses no lo sabía.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -77,6 +77,10 @@
     "summary": {
      "en": "Alcohol consumption is a trigger for domestic violence",
      "es": "El consumo de alcohol es un detonante de la violencia doméstica"
+    },
+    "section": {
+     "en": "Special Section",
+     "es": "Sección Especial"
     },
     "topic": {
      "en": "Newcomers",
@@ -347,7 +351,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "/assets/cache/articles/11698483190c4902.webp",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -359,12 +363,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Aceptación",
     "author": "Francisco A.",
     "author_location": "Houston, Texas",
     "subtitle": "“Estaba ante la presencia del Poder Infinito y del amor. Había pasado del puente a la orilla” ~El Libro Grande, pág. 56",
-    "teaser": null,
-    "free": null,
+    "teaser": "Soy originario de México y actualmente vivo en San Antonio, Texas. Llegué a AA en contra de mi voluntad, enviado por un juez.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -392,6 +396,10 @@
     "summary": {
      "en": "“I was before the presence of Infinite Power and Love. It had passed from the bridge to the shore” ~The Big Book, p. 56",
      "es": "“Estaba ante la presencia del Poder Infinito y del amor. Había pasado del puente a la orilla” ~El Libro Grande, pág. 56"
+    },
+    "section": {
+     "en": "Acceptance",
+     "es": "Aceptación"
     },
     "topic": {
      "en": "Newcomers",
@@ -421,7 +429,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "/assets/cache/articles/c5fc2383ba48a8ed.webp",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -433,12 +441,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Jóvenes",
     "author": "Carlos S.",
     "author_location": "Rosenberg, Texas",
     "subtitle": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él",
-    "teaser": null,
-    "free": null,
+    "teaser": "Mi nombre es Carlos S. Nací en la ciudad de Morelia, Michoacán, México. Ingresé a las salas de AA a los veinte años.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -463,6 +471,10 @@
     "summary": {
      "en": "His mother managed to release him from prison; from alcohol, he would have to be released",
      "es": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él"
+    },
+    "section": {
+     "en": "Young",
+     "es": "Jóvenes"
     },
     "topic": {
      "en": "Newcomers",
@@ -492,7 +504,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "/assets/cache/articles/5ed0598ef2f15609.webp",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -504,12 +516,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Recaídas",
     "author": "Miguel A. S.",
     "author_location": "San Antonio, Texas",
     "subtitle": "Un trago le dio el valor que creía necesitar, pero encontró en la recuperación una fuerza que el alcohol no podía darle",
-    "teaser": null,
-    "free": null,
+    "teaser": "Mi nombre es Miguel A. S., soy alcohólico. Empecé a beber cuando tenía catorce años.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -536,6 +548,10 @@
     "summary": {
      "en": "A drink gave him the courage he thought he needed, but he found in recovery a force that alcohol couldn't give him",
      "es": "Un trago le dio el valor que creía necesitar, pero encontró en la recuperación una fuerza que el alcohol no podía darle"
+    },
+    "section": {
+     "en": "Relapses",
+     "es": "Recaídas"
     },
     "topic": {
      "en": "Newcomers",
@@ -565,7 +581,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "/assets/cache/articles/28da4d21590fa454.webp",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -577,12 +593,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Sección Especial",
     "author": "Sonia",
     "author_location": "Austin, Texas",
     "subtitle": "Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado",
-    "teaser": null,
-    "free": null,
+    "teaser": "Soy Sonia y quiero compartirles un poco sobre mi carrera alcohólica. Recuerdo aquel momento cuando el señor alcohol susurraba: “O te rindes o acabo contigo”. Me tuve que rendir.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -610,6 +626,10 @@
     "summary": {
      "en": "Getting away from his son broke his heart, but he knew he had to recover to walk back to his side",
      "es": "Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado"
+    },
+    "section": {
+     "en": "Special Section",
+     "es": "Sección Especial"
     },
     "topic": {
      "en": "Newcomers",
@@ -639,7 +659,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "/assets/cache/articles/f7d4d307f8431d0e.webp",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -651,12 +671,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Jóvenes",
     "author": "Frida G.",
     "author_location": "San Antonio, Texas",
     "subtitle": "La paz comienza cuando deja de huir de sí misma",
-    "teaser": null,
-    "free": null,
+    "teaser": "Mi nombre es Frida y soy una alcohólica. Llegué a AA por medio de un centro de rehabilitación en México.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -683,6 +703,10 @@
     "summary": {
      "en": "Peace begins when it stops running away from itself",
      "es": "La paz comienza cuando deja de huir de sí misma"
+    },
+    "section": {
+     "en": "Young",
+     "es": "Jóvenes"
     },
     "topic": {
      "en": "Newcomers",
@@ -712,7 +736,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "/assets/cache/articles/a34ecb795ac8ce36.webp",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -724,12 +748,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Sección Especial",
     "author": "Araceli V.",
     "author_location": "Houston, Texas",
     "subtitle": "Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver",
-    "teaser": null,
-    "free": null,
+    "teaser": "Mi nombre es Araceli V. Soy una alcohólica y recién llegada al programa de AA.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -758,6 +782,10 @@
      "en": "Share helped heal, but also to recognize what I couldn't see before",
      "es": "Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver"
     },
+    "section": {
+     "en": "Special Section",
+     "es": "Sección Especial"
+    },
     "topic": {
      "en": "Newcomers",
      "es": "Nuevos"
@@ -782,11 +810,11 @@
    "kind": "article",
    "url": "https://www.aalavina.org/revista/enerofebrero-2027/una-rifa-con-proposito",
    "title": "Una rifa con propósito",
-   "summary": "",
+   "summary": "Hace poco celebré mi primer aniversario en Alcohólicos Anónimos. Durante este primer año he abierto mi mente y mi conciencia al programa de recuperación de AA.",
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "/assets/cache/articles/d76660c283e9283d.webp",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -798,12 +826,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Sección Especial",
     "author": "David H.",
     "author_location": "San Antonio, Texas",
     "subtitle": null,
-    "teaser": null,
-    "free": null,
+    "teaser": "Hace poco celebré mi primer aniversario en Alcohólicos Anónimos. Durante este primer año he abierto mi mente y mi conciencia al programa de recuperación de AA.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -828,8 +856,12 @@
      "es": "Una rifa con propósito"
     },
     "summary": {
-     "en": "",
-     "es": ""
+     "en": "I recently celebrated my first anniversary at Alcoholics Anonymous. During this first year I have opened my mind and my consciousness to the AA recovery program.",
+     "es": "Hace poco celebré mi primer aniversario en Alcohólicos Anónimos. Durante este primer año he abierto mi mente y mi conciencia al programa de recuperación de AA."
+    },
+    "section": {
+     "en": "Special Section",
+     "es": "Sección Especial"
     },
     "topic": {
      "en": "Newcomers",
@@ -1345,12 +1377,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "AA en la cárcel",
     "author": "Luis A.",
     "author_location": "Delano, California",
     "subtitle": "Llegó a AA por miedo a la cárcel, pero el cariño que encontró le dio una razón para quedarse",
-    "teaser": null,
-    "free": null,
+    "teaser": "Mi nombre es Luis y soy un miembro de la comunidad de Alcohólicos Anónimos.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1373,6 +1405,10 @@
     "summary": {
      "en": "He came to AA for fear of jail, but the affection he found gave him a reason to stay",
      "es": "Llegó a AA por miedo a la cárcel, pero el cariño que encontró le dio una razón para quedarse"
+    },
+    "section": {
+     "en": "AA in Prison",
+     "es": "AA en la cárcel"
     },
     "topic": {
      "en": "Newcomers",
@@ -1414,12 +1450,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Mujeres en AA",
     "author": "Sandra G.",
     "author_location": "San José, California",
     "subtitle": "El apoyo de una compañera la sostuvo en sus momentos más difíciles y le mostró el camino hacia la Fe",
-    "teaser": null,
-    "free": null,
+    "teaser": "Buenas tardes compañeros, mi nombre es Sandra y soy alcohólica. Llegué a AA hace unas 24 horas. Ahí elegí a una madrina y empecé a servir en mi grupo y después en el distrito.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1442,6 +1478,10 @@
     "summary": {
      "en": "The support of a colleague held her in her most difficult moments and showed her the way to the Faith",
      "es": "El apoyo de una compañera la sostuvo en sus momentos más difíciles y le mostró el camino hacia la Fe"
+    },
+    "section": {
+     "en": "Women in AA",
+     "es": "Mujeres en AA"
     },
     "topic": {
      "en": "Newcomers",
@@ -1483,12 +1523,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Aceptación",
     "author": "Domingo V.",
     "author_location": "Silver Spring, Maryland",
     "subtitle": "Su orgullo le hacía creer que podía emborracharse sin límites ni consecuencias",
-    "teaser": null,
-    "free": null,
+    "teaser": "Hola compañeras y compañeros, mi nombre es Domingo y soy un miembro más de Alcohólicos Anónimos.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1511,6 +1551,10 @@
     "summary": {
      "en": "His pride made him believe he could get drunk without limits or consequences",
      "es": "Su orgullo le hacía creer que podía emborracharse sin límites ni consecuencias"
+    },
+    "section": {
+     "en": "Acceptance",
+     "es": "Aceptación"
     },
     "topic": {
      "en": "Newcomers",
@@ -1552,12 +1596,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Mujeres en AA",
     "author": "Mónica E.",
     "author_location": "Los Banos, California",
     "subtitle": "La lucha por recuperar su vida se convirtió en una oportunidad para ayudar a otras mujeres",
-    "teaser": null,
-    "free": null,
+    "teaser": "Hola, mi nombre es Mónica y soy alcohólica anónima en vías de recuperación. Llegué a AA destruida, insegura y llena de miedos. Me encontraba frustrada, irritada y resentida.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1580,6 +1624,10 @@
     "summary": {
      "en": "The struggle to recover her life became an opportunity to help other women",
      "es": "La lucha por recuperar su vida se convirtió en una oportunidad para ayudar a otras mujeres"
+    },
+    "section": {
+     "en": "Women in AA",
+     "es": "Mujeres en AA"
     },
     "topic": {
      "en": "Newcomers",
@@ -1621,12 +1669,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Paso uno",
     "author": "Nelson C.",
     "author_location": "Santiago",
     "subtitle": "Nunca imaginó lo que encontraría en esa primera reunión virtual de AA",
-    "teaser": null,
-    "free": null,
+    "teaser": "El seis de abril de 2023, un Jueves Santo, se convirtió en un día inolvidable en mi vida. Estaba parado en la puerta de mi casa, sumido en una desesperación profunda.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1649,6 +1697,10 @@
     "summary": {
      "en": "He never imagined what he would find at that first virtual meeting of AA",
      "es": "Nunca imaginó lo que encontraría en esa primera reunión virtual de AA"
+    },
+    "section": {
+     "en": "Step One",
+     "es": "Paso uno"
     },
     "topic": {
      "en": "Newcomers",
@@ -1690,12 +1742,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Servicio",
     "author": "Javier V.",
     "author_location": "Bakersfield, California",
     "subtitle": "Llegar a una reunión borracho, no fue impedimento para sentir la fuerza del grupo",
-    "teaser": null,
-    "free": null,
+    "teaser": "Mi nombre es Javier y soy alcohólico. Llegué al grupo un domingo quince de abril cayéndome de borracho.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1718,6 +1770,10 @@
     "summary": {
      "en": "Getting to a drunk meeting, it was not an impediment to feeling the strength of the group",
      "es": "Llegar a una reunión borracho, no fue impedimento para sentir la fuerza del grupo"
+    },
+    "section": {
+     "en": "Service",
+     "es": "Servicio"
     },
     "topic": {
      "en": "Newcomers",
@@ -1759,12 +1815,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Sección Especial",
     "author": "Elfego S.",
     "author_location": "Filadelfia, Pennsylvania",
     "subtitle": "Sin saberlo, al abrir las reuniones terminó abriendo también un nuevo camino en su vida",
-    "teaser": null,
-    "free": null,
+    "teaser": "La primera vez que llegué a un grupo de AA estaba en estado de ebriedad. No tenía ningún interés en dejar de beber; asistía porque me obligaban a hacerlo.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1787,6 +1843,10 @@
     "summary": {
      "en": "Unknowingly, opening the meetings ended by also opening a new path in his life",
      "es": "Sin saberlo, al abrir las reuniones terminó abriendo también un nuevo camino en su vida"
+    },
+    "section": {
+     "en": "Special Section",
+     "es": "Sección Especial"
     },
     "topic": {
      "en": "Newcomers",
@@ -1828,12 +1888,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Experiencia, Fortaleza y Esperanza",
     "author": "Eduard E.",
     "author_location": "Berlín",
     "subtitle": "Una madre, desesperada, le rezaba al Cristo morado pidiendo que salve a su hijo",
-    "teaser": null,
-    "free": null,
+    "teaser": "Mi primer contacto con la bebida empezó a los catorce años. Me considero un “alcohólico en potencia”, como lo define el Primer Paso.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1856,6 +1916,10 @@
     "summary": {
      "en": "A desperate mother prayed to the inhabited Christ asking to save her son",
      "es": "Una madre, desesperada, le rezaba al Cristo morado pidiendo que salve a su hijo"
+    },
+    "section": {
+     "en": "Experience, Strength and Hope",
+     "es": "Experiencia, Fortaleza y Esperanza"
     },
     "topic": {
      "en": "Newcomers",
@@ -1881,7 +1945,7 @@
    "kind": "article",
    "url": "https://www.aalavina.org/revista/enerofebrero-2027/mi-elixir-y-yo",
    "title": "Mi elixir y yo",
-   "summary": "",
+   "summary": "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos.",
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
@@ -1897,12 +1961,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Experiencia, Fortaleza y Esperanza",
     "author": "Cirilo S.",
     "author_location": "Ambler, Pennsylvania",
     "subtitle": null,
-    "teaser": null,
-    "free": null,
+    "teaser": "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1923,8 +1987,12 @@
      "es": "Mi elixir y yo"
     },
     "summary": {
-     "en": "",
-     "es": ""
+     "en": "Dear readers, I greet you Cirilo S. I am an alcoholic patient. Today I am sober thanks to God and the help of Alcoholics Anonymous.",
+     "es": "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos."
+    },
+    "section": {
+     "en": "Experience, Strength and Hope",
+     "es": "Experiencia, Fortaleza y Esperanza"
     },
     "topic": {
      "en": "Newcomers",
@@ -1966,12 +2034,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Paso Dos",
     "author": "Luis A.",
     "author_location": "El Bronx, New York",
     "subtitle": "La acción diaria le ayuda a vencer su resistencia y abrirse a la guía de un Poder Superior",
-    "teaser": null,
-    "free": null,
+    "teaser": "Hola a toda la familia de AA, mi nombre es Luis A. y soy alcohólico. Hace unos días atrás, estuve compartiendo algunas ideas con un compañero sobre el Segundo Paso.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -1994,6 +2062,10 @@
     "summary": {
      "en": "The daily action helps you to overcome your resistance and open yourself to the guide of a Higher Power",
      "es": "La acción diaria le ayuda a vencer su resistencia y abrirse a la guía de un Poder Superior"
+    },
+    "section": {
+     "en": "Step Two",
+     "es": "Paso Dos"
     },
     "topic": {
      "en": "Newcomers",
@@ -2035,12 +2107,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Experiencia, Fortaleza y Esperanza",
     "author": "Audencio S.",
     "author_location": "Fresno, California",
     "subtitle": "El crecimiento espiritual le permite enfrentar los desafíos de la vida con un corazón ligero",
-    "teaser": null,
-    "free": null,
+    "teaser": "Buenas tardes, mi nombre es Audencio S. y soy un alcohólico anónimo. Estoy muy contento y lleno de gratitud, primero por estar vivo y también por pertenecer a AA.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -2063,6 +2135,10 @@
     "summary": {
      "en": "Spiritual growth allows you to face the challenges of life with a light heart",
      "es": "El crecimiento espiritual le permite enfrentar los desafíos de la vida con un corazón ligero"
+    },
+    "section": {
+     "en": "Experience, Strength and Hope",
+     "es": "Experiencia, Fortaleza y Esperanza"
     },
     "topic": {
      "en": "Newcomers",
@@ -2104,12 +2180,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Servicio",
     "author": "Luis J.",
     "author_location": "Perris, California",
     "subtitle": "Como servidor, entendió la importancia de conocer los recursos de LV y mantenerse informado sobre las herramientas disponibles",
-    "teaser": null,
-    "free": null,
+    "teaser": "Buenos días tengan todos, soy un enfermo alcohólico con pocas 24 horas de sobriedad, pero el tiempo que llevo en el programa me ha ayudado bastante.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -2132,6 +2208,10 @@
     "summary": {
      "en": "As a server, he understood the importance of knowing LV resources and staying informed about available tools",
      "es": "Como servidor, entendió la importancia de conocer los recursos de LV y mantenerse informado sobre las herramientas disponibles"
+    },
+    "section": {
+     "en": "Service",
+     "es": "Servicio"
     },
     "topic": {
      "en": "Newcomers",
@@ -2173,12 +2253,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Tradición Uno",
     "author": "Débora S.",
     "author_location": "Lawrenceville, Georgia",
     "subtitle": "El chisme causa daño. Aprender a no juzgar y a cuidar nuestras palabras es parte de la sobriedad",
-    "teaser": null,
-    "free": null,
+    "teaser": "Nunca entendí la importancia de las Tradiciones hasta que las estudié y trabajé.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -2201,6 +2281,10 @@
     "summary": {
      "en": "The gossip causes damage. Learning not to judge and care for our words is part of the sobriety",
      "es": "El chisme causa daño. Aprender a no juzgar y a cuidar nuestras palabras es parte de la sobriedad"
+    },
+    "section": {
+     "en": "Tradition One",
+     "es": "Tradición Uno"
     },
     "topic": {
      "en": "Newcomers",
@@ -2242,12 +2326,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Sección Especial",
     "author": "Oscar P.",
     "author_location": "Thousand Oaks, California",
     "subtitle": "Cuando dejó de aferrarse a lo que le hacía daño comenzó el cambio en su vida",
-    "teaser": null,
-    "free": null,
+    "teaser": "Cuando llegué a AA, algo en mí comenzó a cambiar. Empecé a entender que un Poder Superior puede manifestarse de muchas maneras: a través de una persona, de una acción o de una situación.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -2270,6 +2354,10 @@
     "summary": {
      "en": "When he stopped clinging to what hurt him, he started the change in his life",
      "es": "Cuando dejó de aferrarse a lo que le hacía daño comenzó el cambio en su vida"
+    },
+    "section": {
+     "en": "Special Section",
+     "es": "Sección Especial"
     },
     "topic": {
      "en": "Newcomers",
@@ -2311,12 +2399,12 @@
     "issue_theme": null,
     "issue_url": null,
     "topic": "Nuevos",
-    "section": null,
+    "section": "Tradición Dos",
     "author": "Gustavo T.",
     "author_location": "Filmore, California",
     "subtitle": "La unidad se construye entre todos, cuando cada miembro encuentra su lugar y asume su rol",
-    "teaser": null,
-    "free": null,
+    "teaser": "Cuando llegué a AA, no entendía muy bien cómo funcionaban el programa ni las reuniones en el grupo.",
+    "free": false,
     "online_exclusive": false,
     "department": false,
     "geo": {
@@ -2339,6 +2427,10 @@
     "summary": {
      "en": "Unity is built among all, when each member finds its place and assumes its role",
      "es": "La unidad se construye entre todos, cuando cada miembro encuentra su lugar y asume su rol"
+    },
+    "section": {
+     "en": "Tradition Two",
+     "es": "Tradición Dos"
     },
     "topic": {
      "en": "Newcomers",
@@ -3669,6 +3761,213 @@
    "is_new": true
   },
   {
+   "id": "gv:2026-12:nobody-really-does-do-they",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/nobody-really-does-do-they",
+   "title": "Nobody Really Does That. Do They?",
+   "summary": "Making amends is a spiritual journey",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-15T03:56:17Z",
+   "image": "/assets/cache/articles/92ac7406106aefbc.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": null,
+    "section": null,
+    "author": "Robert K.",
+    "author_location": "Wheaton, Ill.",
+    "subtitle": "Making amends is a spiritual journey",
+    "teaser": "I call them “the terror” because for me that is exactly what they were. I am referring to Steps Eight and Nine.",
+    "free": false,
+    "online_exclusive": true,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Wheaton",
+     "county": null,
+     "counties": [],
+     "state": "IL",
+     "country": "US",
+     "label_en": "Wheaton, Illinois",
+     "label_es": "Wheaton, Illinois"
+    },
+    "pub_date": "2026-12-01"
+   },
+   "i18n": {
+    "title": {
+     "en": "Nobody Really Does That. Do They?",
+     "es": "Nadie realmente hace eso. ¿Lo hacen?"
+    },
+    "summary": {
+     "en": "Making amends is a spiritual journey",
+     "es": "Hacer enmiendas es un viaje espiritual"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Wheaton, Illinois",
+     "es": "Wheaton, Illinois"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "gv:2026-12:reporting-duty",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/reporting-duty",
+   "title": "Reporting For Duty",
+   "summary": "Sober for half a century, God is always in her life",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-15T03:56:17Z",
+   "image": "/assets/cache/articles/0326143016f71bf7.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": null,
+    "section": null,
+    "author": "Anonymous",
+    "author_location": "Granite City, Ill.",
+    "subtitle": "Sober for half a century, God is always in her life",
+    "teaser": "I was born St. Louis in 1943 and raised there. My husband and I moved to Illinois in 1975 so I could have more room to have a garden and grow pot.",
+    "free": false,
+    "online_exclusive": true,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Granite City",
+     "county": null,
+     "counties": [],
+     "state": "IL",
+     "country": "US",
+     "label_en": "Granite City, Illinois",
+     "label_es": "Granite City, Illinois"
+    },
+    "pub_date": "2026-12-01"
+   },
+   "i18n": {
+    "title": {
+     "en": "Reporting For Duty",
+     "es": "Presentación de informes sobre los derechos"
+    },
+    "summary": {
+     "en": "Sober for half a century, God is always in her life",
+     "es": "Sobrio durante medio siglo, Dios siempre está en su vida"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Granite City, Illinois",
+     "es": "Granite City, Illinois"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "gv:2026-12:hope-i-found",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/hope-i-found",
+   "title": "The Hope I Found",
+   "summary": "A new freedom and unexpected happiness",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-15T03:56:17Z",
+   "image": "/assets/cache/articles/c6ea2606d821eaa7.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": null,
+    "section": null,
+    "author": "C.M.",
+    "author_location": "Binghamton, N.Y.",
+    "subtitle": "A new freedom and unexpected happiness",
+    "teaser": "My bottom finally came at the point when I was out of a job, alcohol, money and about to be evicted.",
+    "free": false,
+    "online_exclusive": true,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Binghamton",
+     "county": null,
+     "counties": [],
+     "state": "NY",
+     "country": "US",
+     "label_en": "Binghamton, New York",
+     "label_es": "Binghamton, Nueva York"
+    },
+    "pub_date": "2026-12-01"
+   },
+   "i18n": {
+    "title": {
+     "en": "The Hope I Found",
+     "es": "La esperanza que encontré"
+    },
+    "summary": {
+     "en": "A new freedom and unexpected happiness",
+     "es": "Una nueva libertad y felicidad inesperada"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Binghamton, New York",
+     "es": "Binghamton, Nueva York"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
    "id": "gv:2026-12:power-grace",
    "source": "grapevine",
    "kind": "article",
@@ -3730,6 +4029,75 @@
     "author_location": {
      "en": "Shelton, Washington",
      "es": "Shelton, Washington"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "gv:2026-12:wandering-darkness",
+   "source": "grapevine",
+   "kind": "article",
+   "url": "https://www.aagrapevine.org/magazine/2026/dec/wandering-darkness",
+   "title": "Wandering in Darkness",
+   "summary": "Traveling restlessly, she finally found her way full circle back to AA",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-15T03:56:17Z",
+   "image": "/assets/cache/articles/5d4825008ea4a26d.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "publication": "gv",
+    "issue_label": "December 2026",
+    "issue_key": "2026-12",
+    "issue_date": "2026-12-01",
+    "issue_theme": "Sober Holidays and Remote Communities",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
+    "topic": null,
+    "section": null,
+    "author": "Lynn C.",
+    "author_location": "Pahrump, Nev.",
+    "subtitle": "Traveling restlessly, she finally found her way full circle back to AA",
+    "teaser": "I first walked into the rooms of Alcoholics Anonymous on a dark November day in 2009. My drinking had me beaten down and totally licked.",
+    "free": false,
+    "online_exclusive": true,
+    "department": false,
+    "geo": {
+     "scope": "other",
+     "city": "Pahrump",
+     "county": null,
+     "counties": [],
+     "state": "NV",
+     "country": "US",
+     "label_en": "Pahrump, Nevada",
+     "label_es": "Pahrump, Nevada"
+    },
+    "pub_date": "2026-12-01"
+   },
+   "i18n": {
+    "title": {
+     "en": "Wandering in Darkness",
+     "es": "Vagando en la oscuridad"
+    },
+    "summary": {
+     "en": "Traveling restlessly, she finally found her way full circle back to AA",
+     "es": "Viajando incansablemente, finalmente encontró su círculo completo de vuelta a AA"
+    },
+    "issue_theme": {
+     "en": "Sober Holidays and Remote Communities",
+     "es": "Fiestas sobrias y comunidades remotas"
+    },
+    "issue_label": {
+     "en": "December 2026",
+     "es": "Diciembre 2026"
+    },
+    "author_location": {
+     "en": "Pahrump, Nevada",
+     "es": "Pahrump, Nevada"
     }
    },
    "machine": [

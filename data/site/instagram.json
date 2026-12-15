@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T09:00:44Z",
+ "updated": "2026-12-15T03:50:53Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17193,
-   "posts": 4116,
+   "followers": 17194,
+   "posts": 4119,
    "owner_id": "48108439509",
-   "checked": "2026-12-14T08:59:33Z",
+   "checked": "2026-12-15T03:49:27Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -18,14 +18,229 @@
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2443,
-   "posts": 3141,
+   "followers": 2441,
+   "posts": 3146,
    "owner_id": "48275839129",
-   "checked": "2026-12-14T08:59:36Z",
+   "checked": "2026-12-15T03:49:30Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:Dg8AMuZI_0T",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg8AMuZI_0T/",
+   "title": "¡Únete a la comunidad de Whatsapp de La Viña!",
+   "summary": "¡Únete a la comunidad de Whatsapp de La Viña! Escanea el código QR con la cámara de tu teléfono y mantente conectado con La Viña, la revista internacional de Alcohólicos Anónimos en español. Entérate de nuestras novedades, publicaciones, actividades y de las distintas formas de llevar el mensaje de recuperación a través de La Viña, nuestra valiosa herramienta espiritual de Paso Doce. ¡Corre la…",
+   "lang": "es",
+   "date": "2026-12-14T17:35:45Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg8AMuZI_0T.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg8AMuZI_0T",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg8AMuZI_0T.webp",
+    "embed_url": "https://www.instagram.com/p/Dg8AMuZI_0T/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg8AMuZI_0T/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Join the WhatsApp community of La Viña!",
+     "es": "¡Únete a la comunidad de Whatsapp de La Viña!"
+    },
+    "summary": {
+     "en": "Join the WhatsApp community of La Viña! Scan the QR code with your phone camera and stay connected to La Viña, the International Journal of Alcoholics Anonymous in Spanish. Be aware of our news, publications, activities and the different ways to carry the recovery message through La Viña, our valuable Step Twelve spiritual tool. Run the …",
+     "es": "¡Únete a la comunidad de Whatsapp de La Viña! Escanea el código QR con la cámara de tu teléfono y mantente conectado con La Viña, la revista internacional de Alcohólicos Anónimos en español. Entérate de nuestras novedades, publicaciones, actividades y de las distintas formas de llevar el mensaje de recuperación a través de La Viña, nuestra valiosa herramienta espiritual de Paso Doce. ¡Corre la…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dg7hLpZuR5l",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg7hLpZuR5l/",
+   "title": "Esta semana Paz recibe a Itzel y Tomás",
+   "summary": "Esta semana Paz recibe a Itzel y Tomás",
+   "lang": "es",
+   "date": "2026-12-14T13:07:06Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg7hLpZuR5l.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg7hLpZuR5l",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg7hLpZuR5l.webp",
+    "embed_url": "https://www.instagram.com/p/Dg7hLpZuR5l/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg7hLpZuR5l/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "This week Paz receives Itzel and Thomas",
+     "es": "Esta semana Paz recibe a Itzel y Tomás"
+    },
+    "summary": {
+     "en": "This week Paz receives Itzel and Thomas",
+     "es": "Esta semana Paz recibe a Itzel y Tomás"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dg7gfbHAchm",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg7gfbHAchm/",
+   "title": "Back to AA",
+   "summary": "Back to AA",
+   "lang": "en",
+   "date": "2026-12-14T13:00:15Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg7gfbHAchm.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg7gfbHAchm",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg7gfbHAchm.webp",
+    "embed_url": "https://www.instagram.com/p/Dg7gfbHAchm/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg7gfbHAchm/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Back to AA",
+     "es": "Volver a AA"
+    },
+    "summary": {
+     "en": "Back to AA",
+     "es": "Volver a AA"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dg7dPrFDoLS",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg7dPrFDoLS/",
+   "title": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me…",
+   "summary": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me hubiera ido, pero la sutileza y delicadeza del programa me embargó desde el principio. LV enero/febrero 2024, El último vagón, Irma P., Midvale, UT Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-14T12:30:18Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg7dPrFDoLS.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg7dPrFDoLS",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg7dPrFDoLS.webp",
+    "embed_url": "https://www.instagram.com/p/Dg7dPrFDoLS/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg7dPrFDoLS/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "If they had told me, when they came in, they'd talk to me about God in a Second Step, I'm …",
+     "es": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me…"
+    },
+    "summary": {
+     "en": "If they had told me, when they came in, that they would talk to me about God in a Second Step, I would have gone, but the subtlety and delicacy of the program embarked on me from the beginning. LV January / February 2024, The Last Car, Irma P., Midvale, UT Daily Quote in www.aalavina.org",
+     "es": "Si me hubieran dicho, al entrar, que aquí me hablarían de Dios en un Segundo Paso, me hubiera ido, pero la sutileza y delicadeza del programa me embargó desde el principio. LV enero/febrero 2024, El último vagón, Irma P., Midvale, UT Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dg7dPiEDimk",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg7dPiEDimk/",
+   "title": "“We are alcoholics. Even though now recovered, we are never too far removed from the…",
+   "summary": "“We are alcoholics. Even though now recovered, we are never too far removed from the possibility of fresh personal disaster. Each knows he must observe a high degree of honesty, humility, and tolerance, or else drink again.” AA Co-Founder, Bill W., October 1947, “Why Can’t We Join AA, Too?”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-14T12:30:16Z",
+   "first_seen": "2026-12-15T03:50:53Z",
+   "image": "/assets/cache/ig/Dg7dPiEDimk.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg7dPiEDimk",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg7dPiEDimk.webp",
+    "embed_url": "https://www.instagram.com/p/Dg7dPiEDimk/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg7dPiEDimk/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“We are alcoholics. Even though now recovered, we are never too far removed from the…",
+     "es": "“Somos alcohólicos. Aunque ahora se recuperó, nunca estamos demasiado lejos de la …"
+    },
+    "summary": {
+     "en": "“We are alcoholics. Even though now recovered, we are never too far removed from the possibility of fresh personal disaster. Each knows he must observe a high degree of honesty, humility, and tolerance, or else drink again.” AA Co-Founder, Bill W., October 1947, “Why Can’t We Join AA, Too?”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+     "es": "“Somos alcohólicos. Aunque ahora se recuperó, nunca estamos demasiado lejos de la posibilidad de un desastre personal fresco. Cada uno sabe que debe observar un alto grado de honestidad, humildad y tolerancia, o de otra manera beber de nuevo.” AA cofundador, Bill W., octubre de 1947, “¿por qué no podemos unirnos a AA, también?”, El lenguaje del corazón Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:Dg5JnQYjlfX",
    "source": "instagram",
@@ -2299,7 +2514,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgXaHP7DfbL",
@@ -2342,7 +2557,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgXPKXxO3Y3",
@@ -2385,7 +2600,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgXOnzNAA3_",
@@ -2428,7 +2643,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgVGc53O_7Y",

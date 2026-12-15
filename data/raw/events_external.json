@@ -1,7 +1,7 @@
 {
  "source": "events_external",
- "updated": "2026-12-13T23:04:33Z",
- "attempted": "2026-12-13T23:04:33Z",
+ "updated": "2026-12-15T03:59:13Z",
+ "attempted": "2026-12-15T03:59:13Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -15,7 +15,7 @@
   "upcoming_urls": 16,
   "kept_from_cache": 0,
   "fetched": 0,
-  "refreshed": 10,
+  "refreshed": 0,
   "failed": 0,
   "pending": 0,
   "missing": 0,
@@ -24,7 +24,7 @@
   "online_es": 1,
   "items": 4,
   "new": 0,
-  "requests": 42
+  "requests": 81
  },
  "items": [
   {

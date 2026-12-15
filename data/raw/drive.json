@@ -1,7 +1,7 @@
 {
  "source": "drive",
- "updated": "2026-12-13T23:53:53Z",
- "attempted": "2026-12-13T23:53:53Z",
+ "updated": "2026-12-15T03:48:42Z",
+ "attempted": "2026-12-15T03:48:42Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -169,7 +169,7 @@
      "1FlDqaHaXh8YHIA9weWkRdGeIoMYIMeFI",
      "1FjoH6gqroylOvWrRYvHtfgh9hwTBAHTV"
     ],
-    "modified_text": "2:03 pm",
+    "modified_text": "Dec 13",
     "cover": {
      "pub": "gv",
      "year": 2027,
@@ -230,7 +230,7 @@
      "1ml51MymM-z8Mp38lIcKONs8PzGUEqsLc",
      "1SjK22AWdnppJyUG5ZvAaYPTESXlfosUG"
     ],
-    "modified_text": "2:03 pm",
+    "modified_text": "Dec 13",
     "cover": {
      "pub": "lv",
      "year": 2027,
@@ -443,7 +443,7 @@
    "lang": "en",
    "date": "2026-12-01",
    "first_seen": "2026-11-16T21:58:02Z",
-   "last_seen": "2026-12-08T01:53:36Z",
+   "last_seen": "2026-12-15T03:48:42Z",
    "image": "https://lh3.googleusercontent.com/d/1RDli4b0QqZjIbJr8iw8XiueEfQE6aKXI=w600",
    "tags": [
     "panel-77",
