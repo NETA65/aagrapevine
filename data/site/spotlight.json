@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:30:11Z",
+ "updated": "2026-12-16T03:11:22Z",
  "fixture": false,
  "today": "2026-12-15",
  "home_days": 60,
@@ -31,7 +31,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": "/assets/cache/articles/fb97d6239ba7ae12.webp",
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/P17-108179311.jpg?itok=hIbtBv6j",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -40,8 +40,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Sección Especial",
     "author": "Gerardo G.",
@@ -86,6 +86,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -98,7 +102,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2026-11:getting-help-we-need",
@@ -351,7 +355,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": "/assets/cache/articles/11698483190c4902.webp",
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p59-503729844.jpg?itok=3ee6-FkW",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -360,8 +364,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Aceptación",
     "author": "Francisco A.",
@@ -405,6 +409,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -417,7 +425,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:desencadenado",
@@ -429,7 +437,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": "/assets/cache/articles/c5fc2383ba48a8ed.webp",
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p52_2176694742%20copy.jpg?itok=v7XoPWaH",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -438,8 +446,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Jóvenes",
     "author": "Carlos S.",
@@ -480,6 +488,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -492,7 +504,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:falsa-valentia",
@@ -504,7 +516,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": "/assets/cache/articles/5ed0598ef2f15609.webp",
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p54-2256534349.jpg?itok=Ayu8xyqI",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -513,8 +525,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Recaídas",
     "author": "Miguel A. S.",
@@ -557,6 +569,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -569,7 +585,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:por-el-por-mi",
@@ -581,7 +597,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": "/assets/cache/articles/28da4d21590fa454.webp",
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p14-485006352%20copy.jpg?itok=G4qX2e7-",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -590,8 +606,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Sección Especial",
     "author": "Sonia",
@@ -635,6 +651,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -647,7 +667,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:por-los-suelos",
@@ -659,7 +679,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": "/assets/cache/articles/f7d4d307f8431d0e.webp",
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/P50-1388358980.jpg?itok=gQuHZEp7",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -668,8 +688,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Jóvenes",
     "author": "Frida G.",
@@ -712,6 +732,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -724,7 +748,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:recien-llegada",
@@ -736,7 +760,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": "/assets/cache/articles/a34ecb795ac8ce36.webp",
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/P22-2233842623.jpg?itok=C0xVhhPy",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -745,8 +769,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Sección Especial",
     "author": "Araceli V.",
@@ -790,6 +814,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -802,7 +830,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:una-rifa-con-proposito",
@@ -814,7 +842,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": "/assets/cache/articles/d76660c283e9283d.webp",
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p18-155356770.jpg?itok=7d-g6OAA",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -823,8 +851,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Sección Especial",
     "author": "David H.",
@@ -867,6 +895,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -879,7 +911,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:missed-step",
@@ -891,7 +923,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": "/assets/cache/articles/545f59570e4c863f.webp",
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-1432738540%20%5BConverted%5D%20copy.jpg?itok=7CCtbJH2",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -900,8 +932,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Our Personal Stories",
     "author": "Rich R.",
@@ -942,6 +974,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -954,7 +990,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2026-12:quiet-service",
@@ -1365,7 +1401,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p61-451966303.jpg?itok=kbC--3fb",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1374,8 +1410,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "AA en la cárcel",
     "author": "Luis A.",
@@ -1414,6 +1450,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -1426,7 +1466,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:amor-incondicional",
@@ -1438,7 +1478,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p41-2217674853.jpg?itok=PELl7Nxl",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1447,8 +1487,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Mujeres en AA",
     "author": "Sandra G.",
@@ -1487,6 +1527,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -1499,7 +1543,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:con-corona",
@@ -1511,7 +1555,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p56-2262239813.jpg?itok=0S0-G6CI",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1520,8 +1564,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Aceptación",
     "author": "Domingo V.",
@@ -1560,6 +1604,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -1572,7 +1620,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:echando-raices",
@@ -1584,7 +1632,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/P42-503047566.jpg?itok=uDpD-Jih",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1593,8 +1641,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Mujeres en AA",
     "author": "Mónica E.",
@@ -1633,6 +1681,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -1645,7 +1697,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:el-tiempo-de-dios",
@@ -1657,7 +1709,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p25-1325277177.jpg?itok=dVAYGE5o",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1666,8 +1718,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Paso uno",
     "author": "Nelson C.",
@@ -1706,6 +1758,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -1718,7 +1774,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:juntos-podemos",
@@ -1730,7 +1786,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p48-1139236814.jpg?itok=Id6SCdb_",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1739,8 +1795,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Servicio",
     "author": "Javier V.",
@@ -1779,6 +1835,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -1791,7 +1851,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:llave-de-confianza",
@@ -1803,7 +1863,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p20-1300135739.jpg?itok=6hVIr7Ux",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1812,8 +1872,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Sección Especial",
     "author": "Elfego S.",
@@ -1852,6 +1912,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -1864,7 +1928,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:los-milagros",
@@ -1876,7 +1940,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p35-2240555661.jpg?itok=c9VVNmp8",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1885,8 +1949,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Experiencia, Fortaleza y Esperanza",
     "author": "Eduard E.",
@@ -1925,6 +1989,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -1937,7 +2005,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:mi-elixir-y-yo",
@@ -1949,7 +2017,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p39-2190215602%20copy.jpg?itok=iDQEs0l6",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -1958,8 +2026,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Experiencia, Fortaleza y Esperanza",
     "author": "Cirilo S.",
@@ -1998,6 +2066,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -2010,7 +2082,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:otras-24-horas",
@@ -2022,7 +2094,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p26-2274456983.jpg?itok=Uh-iiu1P",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -2031,8 +2103,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Paso Dos",
     "author": "Luis A.",
@@ -2071,6 +2143,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -2083,7 +2159,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:pasos-firmes",
@@ -2095,7 +2171,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p37-1477190623.jpg?itok=bi2Z_hSY",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -2104,8 +2180,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Experiencia, Fortaleza y Esperanza",
     "author": "Audencio S.",
@@ -2144,6 +2220,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -2156,7 +2236,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:rlv",
@@ -2168,7 +2248,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p46-914595622.jpg?itok=vqVNIYmi",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -2177,8 +2257,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Servicio",
     "author": "Luis J.",
@@ -2217,6 +2297,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -2229,7 +2313,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:rumores",
@@ -2241,7 +2325,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p30-686010340.jpg?itok=PlKKPxpn",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -2250,8 +2334,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Tradición Uno",
     "author": "Débora S.",
@@ -2290,6 +2374,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -2302,7 +2390,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:soltando",
@@ -2314,7 +2402,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p12-1275296312.jpg?itok=Pgwnf0-g",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -2323,8 +2411,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Sección Especial",
     "author": "Oscar P.",
@@ -2363,6 +2451,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -2375,7 +2467,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "lv:2027-01:un-eslabon-de-confianza",
@@ -2387,7 +2479,7 @@
    "lang": "es",
    "date": "2026-12-13",
    "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
+   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p32-936347578.jpg?itok=Zl-VEnwr",
    "tags": [],
    "category": "lv",
    "status": "ok",
@@ -2396,8 +2488,8 @@
     "issue_label": "Enero / Febrero 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Nuevos",
+    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
     "topic": "Nuevos",
     "section": "Tradición Dos",
     "author": "Gustavo T.",
@@ -2436,6 +2528,10 @@
      "en": "Newcomers",
      "es": "Nuevos"
     },
+    "issue_theme": {
+     "en": "Newcomers",
+     "es": "Nuevos"
+    },
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
@@ -2448,7 +2544,7 @@
    "machine": [
     "en"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:bigger-god",
@@ -2460,7 +2556,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-547139920.jpg?itok=S4CGB4nF",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -2469,8 +2565,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Featured Section",
     "author": "Kurt S.",
@@ -2509,6 +2605,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -2521,7 +2621,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:god-texas",
@@ -2533,7 +2633,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-171147693.jpg?itok=oVYLVs8h",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -2542,8 +2642,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Featured Section",
     "author": "Bob S.",
@@ -2582,6 +2682,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -2594,7 +2698,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:it-starts-one",
@@ -2606,7 +2710,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/bahia_abstract_drawing_of_an_african_american_woman_with_a_slig_1b47dc36-74e4-4432-9aca-ac2b75c82f5a%20copy.jpg?itok=LZrihU7n",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -2615,8 +2719,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Step One",
     "author": "Llisa H.",
@@ -2655,6 +2759,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -2667,7 +2775,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:mysterious-magnificent",
@@ -2679,7 +2787,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-1433370516%20copy.jpg?itok=OKLqT-yg",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -2688,8 +2796,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Featured Section",
     "author": "Kathleen P.",
@@ -2728,6 +2836,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -2740,7 +2852,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:preachers-kid",
@@ -2752,7 +2864,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-1213587507.jpg?itok=LktCRBNn",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -2761,8 +2873,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Featured Section",
     "author": "Daryl R.",
@@ -2801,6 +2913,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -2813,7 +2929,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:sister-act",
@@ -2825,7 +2941,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-1097823352%20copy.jpg?itok=dZExhYqM",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -2834,8 +2950,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Featured Section",
     "author": "Sr Mary M.",
@@ -2874,6 +2990,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -2886,7 +3006,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:must-be-place",
@@ -2898,7 +3018,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-669400458.jpg?itok=CrvnWyZe",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -2907,8 +3027,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Featured Section",
     "author": "Wesley H.",
@@ -2947,6 +3067,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -2959,7 +3083,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:wakeup-call",
@@ -2971,7 +3095,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-1387474942%20copy.jpg?itok=GB1av7zN",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -2980,8 +3104,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Featured Section",
     "author": "Eswar P.",
@@ -3020,6 +3144,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3032,7 +3160,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:were-together",
@@ -3044,7 +3172,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-2185063227.jpg?itok=ZX67i3Em",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3053,8 +3181,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Tradition one",
     "author": "Jimmy C.",
@@ -3093,6 +3221,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3105,7 +3237,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:drunk-and-sober-love-story",
@@ -3117,7 +3249,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/bahia_watercolor_illustration_of_adult_brother_and_sister_they__2e027836-1986-4c21-bb29-4a64a1ef78d9.jpg?itok=GT82IBRq",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3126,8 +3258,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Our Personal Stories",
     "author": "T.F.",
@@ -3166,6 +3298,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3178,7 +3314,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:bogart-cagney",
@@ -3190,7 +3326,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-155149834.jpg?itok=igu6C7CQ",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3199,8 +3335,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Our Personal Stories",
     "author": "Chuck M.",
@@ -3239,6 +3375,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3251,7 +3391,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:my-big-brother",
@@ -3263,7 +3403,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-2169705282.jpg?itok=sxv8PVzR",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3272,8 +3412,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Our Personal Stories",
     "author": "Helen R.",
@@ -3312,6 +3452,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3324,7 +3468,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:my-friend-henry",
@@ -3336,7 +3480,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/bahia_abstract_illustration_car_highway_sunset_you_can_see_silh_625afcfb-10fa-4c3c-b09f-a5052c8a1ab9.jpg?itok=LfouHbSO",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3345,8 +3489,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Into Action",
     "author": "W.L.",
@@ -3385,6 +3529,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3397,7 +3545,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:my-mayflower-moment",
@@ -3409,7 +3557,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-1355146225%20%5BConverted%5D%20copy.jpg?itok=gLfpbJPZ",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3418,8 +3566,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Home Group",
     "author": "Paul M.",
@@ -3458,6 +3606,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3470,7 +3622,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:putting-down-roots",
@@ -3482,7 +3634,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-1065790316.jpg?itok=s4LWI81d",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3491,8 +3643,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Into Action",
     "author": "L.S.",
@@ -3531,6 +3683,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3543,7 +3699,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:sober-18",
@@ -3555,7 +3711,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-659509308.jpg?itok=oDpi6PSE",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3564,8 +3720,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Young & Sober",
     "author": "Karen P.",
@@ -3604,6 +3760,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3616,7 +3776,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:waking-free",
@@ -3628,7 +3788,7 @@
    "lang": "en",
    "date": "2026-12-07",
    "first_seen": "2026-12-07T20:57:39Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-2274262557.jpg?itok=NktVsoF2",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -3637,8 +3797,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Gratitude",
     "author": "D.S.",
@@ -3677,6 +3837,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -3689,7 +3853,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2026-12:forgiveness-and-amends",
@@ -11562,7 +11726,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-2189999461.jpg?itok=bmt-hEDa",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -11571,8 +11735,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Our Personal Stories",
     "author": "Fredmun R.B.",
@@ -11611,6 +11775,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -11619,7 +11787,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2027-01:quietly-trusting",
@@ -11631,7 +11799,7 @@
    "lang": "en",
    "date": "2026-12-08",
    "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
+   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-1135956295.jpg?itok=3UxhDlcw",
    "tags": [],
    "category": "gv",
    "status": "ok",
@@ -11640,8 +11808,8 @@
     "issue_label": "January 2027",
     "issue_key": "2027-01",
     "issue_date": "2027-01-01",
-    "issue_theme": null,
-    "issue_url": null,
+    "issue_theme": "Spiritual Awakenings",
+    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
     "topic": "Spiritual Awakenings",
     "section": "Featured Section",
     "author": "Ryan S.",
@@ -11680,6 +11848,10 @@
      "en": "Spiritual Awakenings",
      "es": "Despertares espirituales"
     },
+    "issue_theme": {
+     "en": "Spiritual Awakenings",
+     "es": "Despertares espirituales"
+    },
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
@@ -11688,7 +11860,7 @@
    "machine": [
     "es"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "gv:2026-12:who-needs-wizard",

@@ -1,44 +1,124 @@
 {
  "source": "pdfs",
- "updated": "2026-12-15T04:03:22Z",
- "attempted": "2026-12-15T04:03:22Z",
+ "updated": "2026-12-16T03:11:19Z",
+ "attempted": "2026-12-16T03:11:19Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "held": 0
  },
  "stats": {
-  "known_pages": 3465,
-  "crawled_pages": 3465,
+  "known_pages": 3467,
+  "crawled_pages": 3467,
   "never_crawled": 0,
   "never_crawled_events": 0,
-  "pdfs": 139,
+  "pdfs": 141,
   "pdfs_gone": 13,
-  "pdfs_with_details": 139,
-  "pdfs_with_thumbs": 139,
-  "last_run_pages": 28,
-  "fetched": 28,
+  "pdfs_with_details": 141,
+  "pdfs_with_thumbs": 141,
+  "last_run_pages": 29,
+  "fetched": 29,
   "reused": 13,
-  "new": 0,
+  "new": 2,
   "not_modified": 0,
   "page_errors": 0,
-  "discovered": 0,
-  "details": 0,
-  "heads": 10,
-  "requests": 40,
+  "discovered": 2,
+  "details": 2,
+  "heads": 3,
+  "requests": 36,
   "pruned_pages": 0,
   "queue_remaining": 0,
   "est_days_to_full": 0.0
  },
  "items": [
   {
+   "id": "pdf:53f869765884",
+   "source": "crawl",
+   "kind": "pdf",
+   "url": "https://www.aagrapevine.org/sites/default/files/2026-12/GV_News_January-2027.pdf",
+   "title": "GV News January 2027",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-15",
+   "first_seen": "2026-12-16T03:08:35Z",
+   "last_seen": "2026-12-16T03:08:35Z",
+   "image": "/assets/cache/pdf/53f8697658848212.webp",
+   "tags": [
+    "news"
+   ],
+   "category": "gvr",
+   "status": "ok",
+   "extra": {
+    "host": "www.aagrapevine.org",
+    "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/GV_News_January-2027.pdf",
+    "filename": "GV_News_January-2027.pdf",
+    "size_bytes": 7634159,
+    "pages": 4,
+    "thumb": "/assets/cache/pdf/53f8697658848212.webp",
+    "referrers": [
+     {
+      "url": "https://www.aagrapevine.org/gvr-resources",
+      "title": "GVR Resources"
+     }
+    ],
+    "upload_month": "2026-12",
+    "link_texts": [],
+    "event_date": null,
+    "doc_lang": "en",
+    "multilingual": null,
+    "section": "GVR Resources",
+    "external": false,
+    "orphan": false
+   }
+  },
+  {
+   "id": "pdf:b1080bbaa6ff",
+   "source": "crawl",
+   "kind": "pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/LV_News_Jan-Feb%202027.pdf",
+   "title": "LV News Jan-Feb 2027",
+   "summary": "",
+   "lang": "es",
+   "date": "2026-12-15",
+   "first_seen": "2026-12-16T03:10:01Z",
+   "last_seen": "2026-12-16T03:10:01Z",
+   "image": "/assets/cache/pdf/b1080bbaa6ff911a.webp",
+   "tags": [
+    "news"
+   ],
+   "category": "rlv",
+   "status": "ok",
+   "extra": {
+    "host": "www.aalavina.org",
+    "file_url": "https://www.aalavina.org/sites/default/files/2026-12/LV_News_Jan-Feb%202027.pdf",
+    "filename": "LV_News_Jan-Feb 2027.pdf",
+    "size_bytes": 2923524,
+    "pages": 3,
+    "thumb": "/assets/cache/pdf/b1080bbaa6ff911a.webp",
+    "referrers": [
+     {
+      "url": "https://www.aalavina.org/recursos",
+      "title": "Recursos La Viña"
+     }
+    ],
+    "upload_month": "2026-12",
+    "link_texts": [],
+    "event_date": null,
+    "doc_lang": "es",
+    "multilingual": null,
+    "section": "Recursos La Viña",
+    "external": false,
+    "orphan": false
+   }
+  },
+  {
    "id": "pdf:2bcbb5abb933",
    "source": "crawl",
    "kind": "pdf",
    "url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
-   "title": "Announces A Price Increase",
+   "title": "AA Grapevine 2027 price increase (news release)",
    "summary": "",
    "lang": "en",
    "date": "2026-12-04",
@@ -78,7 +158,7 @@
    "source": "crawl",
    "kind": "pdf",
    "url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
-   "title": "AA Grapevine, Inc. Anuncia un incremento de precio",
+   "title": "Aumento de precios de AA Grapevine en 2027 (comunicado de prensa)",
    "summary": "",
    "lang": "es",
    "date": "2026-12-04",
@@ -125,10 +205,8 @@
    "first_seen": "2026-11-14T14:25:59Z",
    "last_seen": "2026-12-12T23:21:10Z",
    "image": "/assets/cache/pdf/91dbe822e132d341.webp",
-   "tags": [
-    "news"
-   ],
-   "category": "gvr",
+   "tags": [],
+   "category": "news",
    "status": "ok",
    "extra": {
     "host": "www.aagrapevine.org",
@@ -137,20 +215,15 @@
     "size_bytes": 15838779,
     "pages": 4,
     "thumb": "/assets/cache/pdf/91dbe822e132d341.webp",
-    "referrers": [
-     {
-      "url": "https://www.aagrapevine.org/gvr-resources",
-      "title": "GVR Resources"
-     }
-    ],
+    "referrers": [],
     "upload_month": "2026-11",
     "link_texts": [],
     "event_date": null,
     "doc_lang": "en",
     "multilingual": null,
-    "section": "GVR Resources",
+    "section": null,
     "external": false,
-    "orphan": false
+    "orphan": true
    }
   },
   {
@@ -291,10 +364,8 @@
    "first_seen": "2026-10-15T12:53:43Z",
    "last_seen": "2026-12-12T00:45:48Z",
    "image": "/assets/cache/pdf/a1246e5674cd1445.webp",
-   "tags": [
-    "news"
-   ],
-   "category": "rlv",
+   "tags": [],
+   "category": "news",
    "status": "ok",
    "extra": {
     "host": "www.aalavina.org",
@@ -303,20 +374,15 @@
     "size_bytes": 6137568,
     "pages": 3,
     "thumb": "/assets/cache/pdf/a1246e5674cd1445.webp",
-    "referrers": [
-     {
-      "url": "https://www.aalavina.org/recursos",
-      "title": "Recursos La Viña"
-     }
-    ],
+    "referrers": [],
     "upload_month": "2026-10",
     "link_texts": [],
     "event_date": null,
     "doc_lang": "es",
     "multilingual": null,
-    "section": "Recursos La Viña",
+    "section": null,
     "external": false,
-    "orphan": false
+    "orphan": true
    }
   },
   {
@@ -6174,10 +6240,10 @@
  ],
  "first_harvest": "2026-09-23T16:31:37Z",
  "crawl": {
-  "known_pages": 3465,
-  "crawled_pages": 3465,
-  "pdfs": 139,
-  "last_run_pages": 28
+  "known_pages": 3467,
+  "crawled_pages": 3467,
+  "pdfs": 141,
+  "last_run_pages": 29
  },
  "hub_problems": []
 }

@@ -1,11 +1,11 @@
 {
  "source": "meetings",
- "updated": "2026-12-15T10:26:59Z",
- "attempted": "2026-12-15T10:26:59Z",
+ "updated": "2026-12-16T03:08:02Z",
+ "attempted": "2026-12-16T03:08:02Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
@@ -14,16 +14,61 @@
   "offices_ok": 8,
   "listed": 5926,
   "grapevine": 24,
-  "meetings": 23,
-  "in_area": 13,
+  "meetings": 24,
+  "in_area": 14,
   "nearby": 10,
   "inactive": 0,
   "incomplete": 0,
-  "duplicates_merged": 1,
+  "duplicates_merged": 0,
   "kept_from_before": 0,
   "requests": 8
  },
  "items": [
+  {
+   "id": "mtg:143b32abd8fd",
+   "source": "meetings",
+   "kind": "meeting",
+   "url": "https://www.aadallas.org/meetings/grand-prairie-group-28/",
+   "title": "Grand Prairie Group",
+   "summary": "",
+   "lang": "en",
+   "date": null,
+   "first_seen": "2026-12-16T03:08:02Z",
+   "last_seen": "2026-12-16T03:08:02Z",
+   "image": null,
+   "tags": [
+    "C",
+    "GR"
+   ],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "day": 6,
+    "time": "12:00",
+    "end_time": "13:00",
+    "location": "Suite O",
+    "address": "921 W Pioneer Pkwy, Grand Prairie, TX 75052",
+    "street": "921 W Pioneer Pkwy",
+    "zip": "75052",
+    "city": "Grand Prairie",
+    "county": "Dallas",
+    "state": "TX",
+    "lat": 32.708949,
+    "lng": -97.017714,
+    "approximate": false,
+    "region": "Grand Prairie",
+    "district": null,
+    "types": [
+     "C",
+     "GR"
+    ],
+    "attendance": "in_person",
+    "in_area": true,
+    "sources": [
+     "aadallas"
+    ]
+   }
+  },
   {
    "id": "mtg:ac2eea4e7e6d",
    "source": "meetings",
@@ -852,8 +897,8 @@
    "id": "mtg:c9e4ab813d2f",
    "source": "meetings",
    "kind": "meeting",
-   "url": "https://www.aadallas.org/meetings/grand-prairie-group-28/",
-   "title": "Grand Prairie Group",
+   "url": "https://fortworthaa.org/meetings/grand-prairie-group-8/",
+   "title": "Grand Prairie",
    "summary": "",
    "lang": "en",
    "date": null,
@@ -870,7 +915,7 @@
     "day": 6,
     "time": "11:00",
     "end_time": null,
-    "location": "Suite O",
+    "location": "Grand Prairie Group",
     "address": "921 W Pioneer Pkwy, Grand Prairie, TX 75052",
     "street": "921 W Pioneer Pkwy",
     "zip": "75052",
@@ -889,7 +934,6 @@
     "attendance": "in_person",
     "in_area": true,
     "sources": [
-     "aadallas",
      "fortworthaa"
     ]
    }
@@ -1093,8 +1137,8 @@
    "method": "feed",
    "key_from": "config",
    "error": null,
-   "updated": "2026-12-15T10:26:13Z",
-   "attempted": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
+   "attempted": "2026-12-16T03:07:11Z",
    "note": null
   },
   {
@@ -1107,8 +1151,8 @@
    "method": "feed",
    "key_from": "config",
    "error": null,
-   "updated": "2026-12-15T10:26:13Z",
-   "attempted": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
+   "attempted": "2026-12-16T03:07:11Z",
    "note": null
   },
   {
@@ -1121,8 +1165,8 @@
    "method": "page",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-15T10:26:13Z",
-   "attempted": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
+   "attempted": "2026-12-16T03:07:11Z",
    "note": null
   },
   {
@@ -1135,8 +1179,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-15T10:26:13Z",
-   "attempted": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
+   "attempted": "2026-12-16T03:07:11Z",
    "note": null
   },
   {
@@ -1149,8 +1193,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-15T10:26:13Z",
-   "attempted": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
+   "attempted": "2026-12-16T03:07:11Z",
    "note": null
   },
   {
@@ -1163,8 +1207,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-15T10:26:13Z",
-   "attempted": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
+   "attempted": "2026-12-16T03:07:11Z",
    "note": null
   },
   {
@@ -1177,8 +1221,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-15T10:26:13Z",
-   "attempted": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
+   "attempted": "2026-12-16T03:07:11Z",
    "note": null
   },
   {
@@ -1191,8 +1235,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-15T10:26:13Z",
-   "attempted": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
+   "attempted": "2026-12-16T03:07:11Z",
    "note": null
   }
  ],

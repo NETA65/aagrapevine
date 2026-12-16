@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:26:59Z",
+ "updated": "2026-12-16T03:08:02Z",
  "fixture": false,
  "type": "GR",
  "sources": [
@@ -13,7 +13,7 @@
     "es": "Zona de Dallas"
    },
    "ok": true,
-   "updated": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
    "count": 5,
    "error": null
   },
@@ -27,7 +27,7 @@
     "es": "Zona de Fort Worth"
    },
    "ok": true,
-   "updated": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
    "count": 5,
    "error": null
   },
@@ -41,7 +41,7 @@
     "es": "Este de Texas (Tyler)"
    },
    "ok": true,
-   "updated": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
    "count": 3,
    "error": null
   },
@@ -55,7 +55,7 @@
     "es": "Zona de Dallas (en español)"
    },
    "ok": true,
-   "updated": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
    "count": 0,
    "error": null
   },
@@ -69,7 +69,7 @@
     "es": "Abilene (Distrito 71)"
    },
    "ok": true,
-   "updated": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
    "count": 1,
    "error": null
   },
@@ -83,7 +83,7 @@
     "es": "Arkansas y la zona de Fort Smith"
    },
    "ok": true,
-   "updated": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
    "count": 2,
    "error": null
   },
@@ -97,7 +97,7 @@
     "es": "Zona de Oklahoma City"
    },
    "ok": true,
-   "updated": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
    "count": 8,
    "error": null
   },
@@ -111,7 +111,7 @@
     "es": "Noroeste de Texas (Área 66)"
    },
    "ok": true,
-   "updated": "2026-12-15T10:26:13Z",
+   "updated": "2026-12-16T03:07:11Z",
    "count": 0,
    "error": null
   }
@@ -124,7 +124,7 @@
     "en": "Our Area (NETA 65)",
     "es": "Nuestra Área (NETA 65)"
    },
-   "count": 13
+   "count": 14
   },
   {
    "id": "arkansascentraloffice",
@@ -792,11 +792,11 @@
   {
    "id": "mtg:c9e4ab813d2f",
    "kind": "meeting",
-   "name": "Grand Prairie Group",
+   "name": "Grand Prairie",
    "day": 6,
    "time": "11:00",
    "end_time": null,
-   "location": "Suite O",
+   "location": "Grand Prairie Group",
    "address": "921 W Pioneer Pkwy, Grand Prairie, TX 75052",
    "city": "Grand Prairie",
    "county": "Dallas",
@@ -812,9 +812,8 @@
    ],
    "attendance": "in_person",
    "lang": "en",
-   "url": "https://www.aadallas.org/meetings/grand-prairie-group-28/",
+   "url": "https://fortworthaa.org/meetings/grand-prairie-group-8/",
    "sources": [
-    "aadallas",
     "fortworthaa"
    ],
    "directions_url": "https://www.google.com/maps/dir/?api=1&destination=32.708949,-97.017714",
@@ -853,6 +852,38 @@
     "aadallas"
    ],
    "directions_url": "https://www.google.com/maps/dir/?api=1&destination=32.954464,-96.913887",
+   "in_area": true,
+   "nearby": null,
+   "i18n": {}
+  },
+  {
+   "id": "mtg:143b32abd8fd",
+   "kind": "meeting",
+   "name": "Grand Prairie Group",
+   "day": 6,
+   "time": "12:00",
+   "end_time": "13:00",
+   "location": "Suite O",
+   "address": "921 W Pioneer Pkwy, Grand Prairie, TX 75052",
+   "city": "Grand Prairie",
+   "county": "Dallas",
+   "state": "TX",
+   "lat": 32.708949,
+   "lng": -97.017714,
+   "approximate": false,
+   "region": "Grand Prairie",
+   "district": null,
+   "types": [
+    "C",
+    "GR"
+   ],
+   "attendance": "in_person",
+   "lang": "en",
+   "url": "https://www.aadallas.org/meetings/grand-prairie-group-28/",
+   "sources": [
+    "aadallas"
+   ],
+   "directions_url": "https://www.google.com/maps/dir/?api=1&destination=32.708949,-97.017714",
    "in_area": true,
    "nearby": null,
    "i18n": {}

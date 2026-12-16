@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-15T15:01:06Z",
- "attempted": "2026-12-15T15:01:06Z",
+ "updated": "2026-12-16T03:03:47Z",
+ "attempted": "2026-12-16T03:03:47Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 2,
+  "added": 3,
   "removed": 0,
   "held": 0
  },
@@ -27,24 +27,114 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 25,
+   "checked": 30,
    "missing": [],
    "removed": []
   },
-  "thumbs_downloaded": 2,
+  "thumbs_downloaded": 3,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 2,
-  "total": 329,
+  "new": 3,
+  "total": 332,
   "per_account": {
-   "gv": 167,
-   "lv": 162
+   "gv": 168,
+   "lv": 164
   },
-  "requests": 27,
+  "requests": 32,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:Dg_DROsIzPm",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg_DROsIzPm/",
+   "title": "The January Issue of Grapevine Is Here!",
+   "summary": "The January Issue of Grapevine Is Here! January’s issue theme is Spiritual Awakenings. One of the most personal and powerful experiences an AA member can have is finding and connecting with a Higher Power of their understanding. A great way to start the new year. Visit www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-15T22:00:18Z",
+   "first_seen": "2026-12-16T03:03:47Z",
+   "last_seen": "2026-12-16T03:03:47Z",
+   "image": "/assets/cache/ig/Dg_DROsIzPm.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg_DROsIzPm",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg_DROsIzPm.webp",
+    "embed_url": "https://www.instagram.com/p/Dg_DROsIzPm/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg_DROsIzPm/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:Dg_DRUTI3mG",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg_DRUTI3mG/",
+   "title": "La edición de enero/febrero de La Viña: Nuevos",
+   "summary": "La edición de enero/febrero de La Viña: Nuevos Comenzamos el año escuchando las voces de quienes dan sus primeros pasos en AA. En esta edición especial de “Nuevos\", sus historias nos recuerdan que siempre hay esperanza y que, con la ayuda de un Poder Superior, podemos encontrar una solución y una nueva forma de vivir. Visita www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-15T22:00:18Z",
+   "first_seen": "2026-12-16T03:03:47Z",
+   "last_seen": "2026-12-16T03:03:47Z",
+   "image": "/assets/cache/ig/Dg_DRUTI3mG.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg_DRUTI3mG",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg_DRUTI3mG.webp",
+    "embed_url": "https://www.instagram.com/p/Dg_DRUTI3mG/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg_DRUTI3mG/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:Dg-nzkFIygD",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dg-nzkFIygD/",
+   "title": "¡Taller Mensual y Virtual de La Viña!",
+   "summary": "¡Taller Mensual y Virtual de La Viña! ¡Únete a nosotros! El próximo taller será el miércoles 16 de diciembre de 2026 a las 3:00 p.m. (EST). ID de la reunión Zoom: 815 9593 1777 Para obtener más información, por favor escribe a lveditorial@aagrapevine.org",
+   "lang": "es",
+   "date": "2026-12-15T18:00:19Z",
+   "first_seen": "2026-12-16T03:03:47Z",
+   "last_seen": "2026-12-16T03:03:47Z",
+   "image": "/assets/cache/ig/Dg-nzkFIygD.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dg-nzkFIygD",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dg-nzkFIygD.webp",
+    "embed_url": "https://www.instagram.com/p/Dg-nzkFIygD/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dg-nzkFIygD/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:Dg-CCeujkUW",
    "source": "instagram",
@@ -9954,9 +10044,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17205,
-   "posts": 4121,
+   "posts": 4123,
    "owner_id": "48108439509",
-   "checked": "2026-12-15T14:59:56Z",
+   "checked": "2026-12-16T03:02:18Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-12T00:40:21Z"
   },
@@ -9966,9 +10056,9 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3148,
+   "posts": 3152,
    "owner_id": "48275839129",
-   "checked": "2026-12-15T14:59:59Z",
+   "checked": "2026-12-16T03:02:21Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-12T00:40:21Z"
   }
@@ -10110,16 +10200,16 @@
    "checked": "2026-12-15T14:59:59Z"
   },
   "DeNAYtXjHk1": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DeNAYsljOml": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DeO1HeJDJa6": {
    "checked": "2026-12-15T14:59:59Z"
   },
   "DeO1HexjHK2": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DeRZ6P6l4nY": {
    "checked": "2026-12-12T23:15:12Z"
@@ -10281,13 +10371,13 @@
    "checked": "2026-12-15T10:01:03Z"
   },
   "DezQX9WydDC": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DezQXalP5_a": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "De1ciZyg92U": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "De1dCpIjQSb": {
    "checked": "2026-12-15T14:59:59Z"
@@ -10314,22 +10404,22 @@
    "checked": "2026-12-12T10:32:09Z"
   },
   "De6moYvjS1p": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "De6-qbSDbyo": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "De6-qavDemq": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "De9HiSMgXPS": {
    "checked": "2026-12-12T23:15:12Z"
   },
   "De9LbN9DR-M": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "De9LbMcjfh1": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "De_wOH8jVeC": {
    "checked": "2026-12-12T10:32:09Z"
@@ -10617,16 +10707,16 @@
    "checked": "2026-12-15T10:01:03Z"
   },
   "Df4gk0xjW3q": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "Df4gkx1DRZe": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "Df4kAmQjZJ4": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "Df4kAkuja_6": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "Df7FXrgjepx": {
    "checked": "2026-12-15T14:59:59Z"
@@ -10674,28 +10764,28 @@
    "checked": "2026-12-12T10:32:09Z"
   },
   "DgDE63EjWEl": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgDE6_DjYcO": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgFN5hVu6oL": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgFOX_AgVdh": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgFYjKzDTnm": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgFYjK8jRLA": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgFwlMaDVCh": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgFwlSKDQ-6": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgH6W7qAEqF": {
    "checked": "2026-12-12T23:15:12Z"
@@ -10797,10 +10887,10 @@
    "checked": "2026-12-12T10:32:09Z"
   },
   "DgaRPo5RAhQ": {
-   "checked": "2026-12-12T10:32:09Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgaY0AUuqgl": {
-   "checked": "2026-12-12T10:32:09Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgcjtDziWDk": {
    "checked": "2026-12-13T08:30:16Z"
@@ -10836,13 +10926,13 @@
    "checked": "2026-12-15T10:01:03Z"
   },
   "DgjPIwQGExV": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgkSFvZjTiG": {
-   "checked": "2026-12-12T05:48:40Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgkSFsGjZ1_": {
-   "checked": "2026-12-12T10:32:09Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DglUqDGGOvy": {
    "checked": "2026-12-13T08:30:16Z"
@@ -10878,10 +10968,10 @@
    "checked": "2026-12-15T10:25:05Z"
   },
   "Dgr_stbgkS2": {
-   "checked": "2026-12-12T10:32:09Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgsAeSToTIc": {
-   "checked": "2026-12-12T10:32:09Z"
+   "checked": "2026-12-16T03:02:21Z"
   },
   "DgsAeWnITLi": {
    "checked": "2026-12-12T23:15:12Z"
