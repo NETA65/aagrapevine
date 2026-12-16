@@ -1,7 +1,7 @@
 {
  "source": "editorial",
- "updated": "2026-12-13T23:01:15Z",
- "attempted": "2026-12-13T23:01:15Z",
+ "updated": "2026-12-16T18:11:19Z",
+ "attempted": "2026-12-16T18:11:19Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -27,7 +27,7 @@
    "parsed": 12,
    "kept": 7,
    "with_deadline": 7,
-   "open": 3,
+   "open": 2,
    "years": [
     2026,
     2027

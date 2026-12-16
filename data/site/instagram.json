@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T09:13:22Z",
+ "updated": "2026-12-16T18:09:25Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17205,
-   "posts": 4123,
+   "followers": 17208,
+   "posts": 4128,
    "owner_id": "48108439509",
-   "checked": "2026-12-16T09:12:12Z",
+   "checked": "2026-12-16T18:07:59Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,228 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3152,
+   "posts": 3156,
    "owner_id": "48275839129",
-   "checked": "2026-12-16T09:12:15Z",
+   "checked": "2026-12-16T18:08:02Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhAqRDsoaVV",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhAqRDsoaVV/",
+   "title": "Each week, AA Grapevine holds an open virtual AA meeting with a host and two speakers.",
+   "summary": "Each week, AA Grapevine holds an open virtual AA meeting with a host and two speakers. To join the meeting live on Wednesdays at Noon Eastern, use Zoom code 871 2036 8287 with password 238047 Wednesday's not a good time? Catch the meeting on our new podcast and on YouTube. The podcast respects anonymity and is available on major platforms. To support the Grapevine Weekly Open AA Meeting Podcast…",
+   "lang": "en",
+   "date": "2026-12-16T13:00:16Z",
+   "first_seen": "2026-12-16T18:09:25Z",
+   "image": "/assets/cache/ig/DhAqRDsoaVV.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhAqRDsoaVV",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhAqRDsoaVV.webp",
+    "embed_url": "https://www.instagram.com/p/DhAqRDsoaVV/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhAqRDsoaVV/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Each week, AA Grapevine holds an open virtual AA meeting with a host and two speakers.",
+     "es": "Cada semana, AA Grapevine celebra una reunión virtual de AA abierta con un anfitrión y dos oradores."
+    },
+    "summary": {
+     "en": "Each week, AA Grapevine holds an open virtual AA meeting with a host and two speakers. To join the meeting live on Wednesdays at Noon Eastern, use Zoom code 871 2036 8287 with password 238047 Wednesday's not a good time? Catch the meeting on our new podcast and on YouTube. The podcast respects anonymity and is available on major platforms. To support the Grapevine Weekly Open AA Meeting Podcast…",
+     "es": "Cada semana, AA Grapevine celebra una reunión virtual de AA abierta con un anfitrión y dos oradores. Para unirse a la reunión en vivo los miércoles al mediodía (hora del Este), utilice el código Zoom 871 2036 8287 con contraseña 238047 ¿El miércoles no es un buen momento? No te pierdas la reunión en nuestro nuevo podcast y en YouTube. El podcast respeta el anonimato y está disponible en las principales plataformas. Para apoyar el Grapevine Weekly Open AA Meeting Podcast …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhAqQ_XIa2v",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhAqQ_XIa2v/",
+   "title": "Cada semana, La Viña realiza una reunión virtual abierta de AA con un anfitrión y dos…",
+   "summary": "Cada semana, La Viña realiza una reunión virtual abierta de AA con un anfitrión y dos oradores. Para unirse a la reunión en vivo los jueves a las 12:00 p. m. (hora del Este), use el código de Zoom 871 2036 8287 con la contraseña 238047. ¿El jueves no es un buen momento? Escuche la reunión en nuestro nuevo podcast y en YouTube. El podcast respeta el anonimato y está disponible en las principales…",
+   "lang": "es",
+   "date": "2026-12-16T13:00:16Z",
+   "first_seen": "2026-12-16T18:09:25Z",
+   "image": "/assets/cache/ig/DhAqQ_XIa2v.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhAqQ_XIa2v",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhAqQ_XIa2v.webp",
+    "embed_url": "https://www.instagram.com/p/DhAqQ_XIa2v/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhAqQ_XIa2v/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Each week, La Viña performs an open virtual meeting of AA with a host and two …",
+     "es": "Cada semana, La Viña realiza una reunión virtual abierta de AA con un anfitrión y dos…"
+    },
+    "summary": {
+     "en": "Each week, La Viña holds an open virtual meeting of AA with a host and two speakers. To join the live meeting on Thursdays at 12:00 p.m. (Eastern time), use the Zoom 871 2036 8287 code with password 238047. Is Thursday not a good time? Listen to the meeting at our new podcast and YouTube. Podcast respects anonymity and is available in the main …",
+     "es": "Cada semana, La Viña realiza una reunión virtual abierta de AA con un anfitrión y dos oradores. Para unirse a la reunión en vivo los jueves a las 12:00 p. m. (hora del Este), use el código de Zoom 871 2036 8287 con la contraseña 238047. ¿El jueves no es un buen momento? Escuche la reunión en nuestro nuevo podcast y en YouTube. El podcast respeta el anonimato y está disponible en las principales…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhAnz7wA0LD",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhAnz7wA0LD/",
+   "title": "AA Grapevine on Instagram",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-16T12:40:19Z",
+   "first_seen": "2026-12-16T18:09:25Z",
+   "image": "/assets/cache/ig/DhAnz7wA0LD.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhAnz7wA0LD",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhAnz7wA0LD.webp",
+    "embed_url": "https://www.instagram.com/p/DhAnz7wA0LD/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhAnz7wA0LD/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "AA Grapevine on Instagram",
+     "es": "AA Grapevine en Instagram"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhAm1bzIQt9",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhAm1bzIQt9/",
+   "title": "Yo, que siempre dije que solo iba a resolver mis problemas con el alcohol, ahí estaba…",
+   "summary": "Yo, que siempre dije que solo iba a resolver mis problemas con el alcohol, ahí estaba, derrotado completamente por el alcohol. Los alcohólicos que lean esto me entenderan, - solo no se puede - , yo nunca pude parar. LV enero/febrero 2024, Lágrimas de alcohol, Nicasio C., Atlanta, GA Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-16T12:30:18Z",
+   "first_seen": "2026-12-16T18:09:25Z",
+   "image": "/assets/cache/ig/DhAm1bzIQt9.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhAm1bzIQt9",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhAm1bzIQt9.webp",
+    "embed_url": "https://www.instagram.com/p/DhAm1bzIQt9/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhAm1bzIQt9/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "I, I always said I was just gonna solve my alcohol problems, there was …",
+     "es": "Yo, que siempre dije que solo iba a resolver mis problemas con el alcohol, ahí estaba…"
+    },
+    "summary": {
+     "en": "I, who always said I was just going to solve my problems with alcohol, there I was, completely defeated by alcohol. The alcoholics who read this would understand me, - it can't only - I could never stop. LV January / February 2024, Alcohol tears, Nicasio C., Atlanta, GA Daily Quote in www.aalavina.org",
+     "es": "Yo, que siempre dije que solo iba a resolver mis problemas con el alcohol, ahí estaba, derrotado completamente por el alcohol. Los alcohólicos que lean esto me entenderan, - solo no se puede - , yo nunca pude parar. LV enero/febrero 2024, Lágrimas de alcohol, Nicasio C., Atlanta, GA Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhAm1SbIXva",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhAm1SbIXva/",
+   "title": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two…",
+   "summary": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.” “Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-16T12:30:16Z",
+   "first_seen": "2026-12-16T18:09:25Z",
+   "image": "/assets/cache/ig/DhAm1SbIXva.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhAm1SbIXva",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhAm1SbIXva.webp",
+    "embed_url": "https://www.instagram.com/p/DhAm1SbIXva/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhAm1SbIXva/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two…",
+     "es": "“Si quieres ser feliz, ve a una reunión. Si quieres ser el doble de feliz, ve a dos …"
+    },
+    "summary": {
+     "en": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.” “Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+     "es": "“Si quieres ser feliz, ve a una reunión. Si quieres ser el doble de feliz, ve a dos reuniones.” “Secretario de grupo”, Millbrae, California, julio de 1980, el grupo base: latidos cardíacos de AA Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:Dg_DRUTI3mG",
    "source": "instagram",
@@ -2254,7 +2469,7 @@
     }
    },
    "machine": [],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgcnIylgE4M",
@@ -2297,7 +2512,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgcnItVF2zb",
@@ -2340,7 +2555,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgcjtDziWDk",
@@ -2383,7 +2598,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Dgcjs_Zjfc3",
@@ -2426,7 +2641,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgaY0AUuqgl",
