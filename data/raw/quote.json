@@ -1,82 +1,95 @@
 {
  "source": "quote",
- "updated": "2026-12-15T10:02:32Z",
- "attempted": "2026-12-15T10:02:32Z",
+ "updated": "2026-12-16T08:03:10Z",
+ "attempted": "2026-12-16T08:03:10Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
-  "removed": 0,
+  "added": 2,
+  "removed": 2,
   "held": 0
  },
  "stats": {
   "fetched": 2,
   "parsed": 2,
   "requests": 2,
-  "today": "2026-12-15",
-  "new": 0
+  "today": "2026-12-16",
+  "new": 2
  },
  "items": [
   {
-   "id": "quote:gv:2026-12-15",
+   "id": "quote:gv:2026-12-16",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-   "title": "Grapevine Daily Quote December 15",
+   "title": "Grapevine Daily Quote December 16",
    "summary": "",
    "lang": "en",
-   "date": "2026-12-15",
-   "first_seen": "2026-12-15T08:02:52Z",
-   "last_seen": "2026-12-15T08:02:52Z",
+   "date": "2026-12-16",
+   "first_seen": "2026-12-16T08:03:10Z",
+   "last_seen": "2026-12-16T08:03:10Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "gv",
-    "text": "The power in these rooms is greater than the sum total of those of us present.",
-    "attribution": "“The Beat Goes On,” Lodi, California, March 1987, The Home Group: Heartbeat of AA",
+    "text": "If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.",
+    "attribution": "“Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "date_label": "December 15",
+    "date_label": "December 16",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84759"
+    "node": "node-84760"
    }
   },
   {
-   "id": "quote:lv:2026-12-15",
+   "id": "quote:lv:2026-12-16",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aalavina.org/#quote-of-the-day",
-   "title": "Cita Diaria con La Viña Diciembre 15",
+   "title": "Cita Diaria con La Viña Diciembre 16",
    "summary": "",
    "lang": "es",
-   "date": "2026-12-15",
-   "first_seen": "2026-12-15T08:02:52Z",
-   "last_seen": "2026-12-15T08:02:52Z",
+   "date": "2026-12-16",
+   "first_seen": "2026-12-16T08:03:10Z",
+   "last_seen": "2026-12-16T08:03:10Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "lv",
-    "text": "Uno de los servicios que otorga mayor sobriedad emocional es llevar el mensaje a las instituciones, ya sea un hospital o una prisión.",
-    "attribution": "LV enero/febrero 2024, Milagros en las Institutiones, Luis Noe R., Veracruz, MX",
+    "text": "Yo, que siempre dije que solo iba a resolver mis problemas con el alcohol, ahí estaba, derrotado completamente por el alcohol. Los alcohólicos que lean esto me entenderan, - solo no se puede - , yo nunca pude parar.",
+    "attribution": "LV enero/febrero 2024, Lágrimas de alcohol, Nicasio C., Atlanta, GA",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "date_label": "15 de diciembre",
+    "date_label": "16 de diciembre",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84762"
+    "node": "node-84763"
    }
   }
  ],
  "first_harvest": "2026-09-25T14:14:34Z",
  "history": {
   "gv": [
+   {
+    "pub": "gv",
+    "lang": "en",
+    "date": "2026-12-16",
+    "heading": "Grapevine Daily Quote December 16",
+    "text": "If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.",
+    "attribution": "“Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aagrapevine.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
+    "seen": "2026-12-16T08:03:00Z"
+   },
    {
     "pub": "gv",
     "lang": "en",
@@ -245,22 +258,22 @@
     "url": "https://www.aagrapevine.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
     "seen": "2026-12-03T09:18:42Z"
-   },
-   {
-    "pub": "gv",
-    "lang": "en",
-    "date": "2026-12-02",
-    "heading": "Grapevine Daily Quote December 2",
-    "text": "Change is scary, even if it promises a better life.",
-    "attribution": "\"As Long As I Stay Willing,\" Watsonville, California, June 2009, Step By Step",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "seen": "2026-12-02T08:02:41Z"
    }
   ],
   "lv": [
+   {
+    "pub": "lv",
+    "lang": "es",
+    "date": "2026-12-16",
+    "heading": "Cita Diaria con La Viña Diciembre 16",
+    "text": "Yo, que siempre dije que solo iba a resolver mis problemas con el alcohol, ahí estaba, derrotado completamente por el alcohol. Los alcohólicos que lean esto me entenderan, - solo no se puede - , yo nunca pude parar.",
+    "attribution": "LV enero/febrero 2024, Lágrimas de alcohol, Nicasio C., Atlanta, GA",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aalavina.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
+    "seen": "2026-12-16T08:03:10Z"
+   },
    {
     "pub": "lv",
     "lang": "es",
@@ -429,19 +442,6 @@
     "url": "https://www.aalavina.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
     "seen": "2026-12-03T09:18:47Z"
-   },
-   {
-    "pub": "lv",
-    "lang": "es",
-    "date": "2026-12-02",
-    "heading": "Cita Diaria con La Viña Diciembre 2",
-    "text": "De joven, fui a París para convertirme en artista. Quería ser rico y famoso, pero Dios tenía otro plan. No soy rico ni famoso. Pero estoy sobrio.",
-    "attribution": "“Gracias, Estados Unidos”. NUEVA YORK, AGOSTO DE 2012. Del AA Grapevine",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aalavina.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "seen": "2026-12-02T08:02:51Z"
    }
   ]
  }

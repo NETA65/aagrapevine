@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T03:11:22Z",
+ "updated": "2026-12-16T08:03:19Z",
  "fixture": false,
- "today": "2026-12-15",
+ "today": "2026-12-16",
  "home_days": 60,
  "list_days": [
   60,
@@ -10,9 +10,9 @@
  "default_scope": "neta65",
  "counts": {
   "60": {
-   "neta65": 4,
-   "texas": 16,
-   "all": 126
+   "neta65": 1,
+   "texas": 10,
+   "all": 82
   },
   "90": {
    "neta65": 4,
