@@ -132,7 +132,7 @@ also the quick rebuild after you save a file, the midday and evening refreshes a
 | Grapevine meetings (`meetings.py`) | 8 intergroup / central office meeting lists | `meetings:` (and `spotlight.neta65_counties`, `data/geo/texas_places.json` for "our Area") | Full + push | `/meetings/#grapevine-meetings` | Grapevine meetings (our Area and nearby) |
 | Committee meeting (`meeting.py`) | Nothing online: your `meeting:` block | `meeting:` | Every build | `/meetings/#committee-meeting`, home, `/events/` | — (a wrong skip date shows as a *Settings problem* in the run summary) |
 | GV/LV event calendars (`events_external.py`) | The magazines' shared event calendar | — (only the sites' `base` addresses) | Full + push | `/events/` | GV/LV event calendars |
-| The Area's e-mails (`area_emails.py`) | NETA 65's Mailchimp archive page (one request) | `sources.area_emails` | Full, midday and evening refreshes; push | `/bulletin/#area-emails` | The Area's e-mails (NETA 65's Mailchimp archive) |
+| The Area's e-mails (`area_emails.py`) | NETA 65's Mailchimp archive page (one request) | `sources.area_emails` | Full, midday and evening refreshes; push | `/bulletin/#area-emails`, `/whats-new/` and the RSS feeds (since round 51) | The Area's e-mails (NETA 65's Mailchimp archive) |
 | Texas writers archive (`writers_archive.py`) | Nothing online: the two archive files in `content/archive/` | the files; `writers_archive.min_rows_ratio`; `spotlight.neta65_counties` | Every run | `/published/#archive`, search | Texas writers archive (content/archive) |
 
 All code is in [`scripts/sync/`](../scripts/sync/). Each module's opening comment (its *docstring*) is
@@ -2083,8 +2083,11 @@ module itself (`scripts/ops/push_modules.py`).
 
 **Where it shows.** `/bulletin/#area-emails` · `/es/bulletin/#area-emails` (**The Area's e-mails** / **Correos del
 Área**, after the committee's posts), newest first, "New" for 7 days; the subjects stay in English (the Spanish page
-says so once). Stay updated (`/stay-updated/#email`) has the sign-up button and a link to the list. Not in What's New,
-the feed or the digest. The row **The Area's e-mails (NETA 65's Mailchimp archive)** on `/status/`.
+says so once). Stay updated (`/stay-updated/#email`) has the sign-up button and a link to the list. Since round 51
+each e-mail is also on **What's New** (`/whats-new/`, under the **Bulletin** chip: "Area e-mail" / "Correo del Área",
+on the day it was sent, its subject opening the e-mail on Mailchimp — in English on `/es/whats-new/` too, marked so)
+and in the RSS feeds (`/feed.xml`, `/es/feed.xml`). Not in the monthly digest's lists. The row **The Area's e-mails
+(NETA 65's Mailchimp archive)** on `/status/`.
 
 **A bad day.** A page that does not answer, lists nothing or is not the archive page deletes nothing: the e-mails
 kept stay on the site, and the row says *failed* with the reason (`stats.warnings` also names rows that link
@@ -2262,7 +2265,7 @@ More on runs, the Morning check and the run summary: [Automation and troubleshoo
 | `/gvr/` | document collections (GVR kit, RLV kit, catalogs …) |
 | `/monthly/` and `/monthly/YYYY-MM/`, the report `/monthly/#report` | issue themes, story counts, deadlines, the Book of the Month, the daily quote, dates, posters |
 | `/digest/` · `/es/digest/` and the monthly e-mail | last month's stories, writers, podcasts, videos, Instagram posts, documents; price-change notices |
-| `/whats-new/` · `/es/whats-new/`, `/feed.xml` · `/es/feed.xml` | new stories (not back-catalog issues), dated documents, videos, episodes (with audio), Instagram posts — with the bulletin and Drive files; the newest 150 |
+| `/whats-new/` · `/es/whats-new/`, `/feed.xml` · `/es/feed.xml` | new stories (not back-catalog issues), dated documents, videos, episodes (with audio), Instagram posts — with the bulletin, the Area's e-mails (since round 51) and Drive files; the newest 150 |
 | `/search/` · `/es/search/` | stories, themes, episodes, videos, Instagram posts, documents, the weekly open meetings and the Grapevine meetings (one result per group and place) — not the shop items or the quotes |
 | `/bulletin/` · `/es/bulletin/` | `#area-emails`: the Area's e-mails (NETA 65's Mailchimp archive, every one seen), with the sign-up button (`/stay-updated/` has the button too) |
 | `/status/` · `/es/status/` | one row per source: badge, last update, items, new this week |
@@ -2464,7 +2467,7 @@ reader gives it as `e.get("subtitle")`; checked).
 | Editorial themes | `editorial.py` → `parse_gv` / `parse_lv` / `parse_lv_themes`, then `rows_to_items` | `read.js` → `editorialFor` |
 | Weekly open meetings | `weekly_open.py` → `parse_page` + `build_item`; `lavina_item` | `committee.js` → `cmWeeklyAll`; `meetings.njk` |
 | Record your story | `audio_project.py` → `parse_gv` / `parse_lv` | `AUDIO_FIELDS` → `contribute.njk`, `partials/story-recorder.njk` (the recorder) |
-| The Area's e-mails | `area_emails.py` → `parse_archive`, `to_item` | `build_area_emails` row → `committee.js` → `cmAreaEmails`; `bulletin.njk` |
+| The Area's e-mails | `area_emails.py` → `parse_archive`, `to_item` | `build_area_emails` row → `committee.js` → `cmAreaEmails`; `bulletin.njk` — and `email_news` → `whatsnew.json` → `whats-new.njk`, `feed.11ty.js` (round 51) |
 | Grapevine meetings | `meetings.py` → `to_record` + `EXTRA_KEYS` | `SITE_KEYS` → `committee.js` → `cmGvMeetings`; `meetings.njk` |
 
 ### 6.6 Add a whole new source
@@ -2508,7 +2511,7 @@ should list the new source.
 | Daily quote | `test_quote.py`, `test_morning.py`, `test_run_wiring.py` |
 | Editorial themes | `test_editorial.py` |
 | Record your story | `test_audio_project.py` |
-| The Area's e-mails | `test_r46_mail.py` (a saved archive page), `tests/browser/test_r46_mail.py` |
+| The Area's e-mails | `test_r46_mail.py` (a saved archive page), `tests/browser/test_r46_mail.py`; since round 51 `test_r51_whatsnew_mail.py` (each e-mail on What's New and in the RSS feeds) |
 | Grapevine meetings | `test_meetings.py` |
 | Committee meeting | `test_build_times.py`, `test_meeting_rule.py`, `test_recurring_events.py`, `test_events_feeds.py`, `test_central_time.py` |
 | Texas writers archive | `test_writers_archive.py`, `test_published_archive.py` |

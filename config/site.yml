@@ -1458,6 +1458,22 @@ links:
   weekly_open: "https://www.aagrapevine.org/grapevine-weekly-open"
   podcasts_page: "https://www.aagrapevine.org/podcasts"
   youtube_channel: "https://www.youtube.com/@AAGrapevine"
+  # Ways to stay connected (round 51, the owner's links). Leave one empty ("") to take it off every page.
+  #   google_group  the committee's own e-mail group on Google Groups ("Grapevine.NETA65.org",
+  #                 aagrapevine@googlegroups.com): announcements only — the committee posts; anyone can ask to join
+  #                 (a Google account) and anyone can read the past posts. /stay-updated/#groups, the footer's "Stay
+  #                 updated" column, the GVR / RLV checklist (/gvr/#steps "Stay up to date"); the site's
+  #                 Organization (base.njk JSON-LD sameAs) names it too: it is the committee's own.
+  #   lv_whatsapp   "LA VIÑA", a WhatsApp group run by the La Viña office (in Spanish) — its invite link: the same
+  #                 three places as the e-mail group (first on the Spanish pages). If the office resets the link,
+  #                 put the new one here.
+  #   gv_read_aloud "Grapevine Read Aloud", an extension for Chrome on a computer (Chrome Web Store) that reads
+  #                 aagrapevine.org's stories aloud — English only, never aalavina.org; made by the committee's
+  #                 volunteers, not AA Grapevine's: /read/ (under the subscribers note), /listen/#read-aloud, /accessibility/#audio
+  #                 (src/_includes/macros/connect.njk readAloud).
+  google_group: "https://groups.google.com/g/aagrapevine"
+  lv_whatsapp: "https://chat.whatsapp.com/KcQhJs5EGVtANXu01mkR1Q"
+  gv_read_aloud: "https://chromewebstore.google.com/detail/grapevine-read-aloud/nnhnioggmhloehpbkbkkddadbddeefgp"
   # AA's front page: the GVR / RLV orientation's Traditions lesson links it (config/orientation.yml link: aa_org /
   # link_es: aa_org_es).
   aa_org: "https://www.aa.org"

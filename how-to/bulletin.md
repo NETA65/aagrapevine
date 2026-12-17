@@ -883,7 +883,9 @@ last e-mail over it. They are not
 posts: nobody writes them here. The robot reads the Area's e-mail archive page by itself and keeps every e-mail it has
 seen; the settings (the archive page, the sign-up form, how many show before *Show all*) are in `config/site.yml`
 `sources.area_emails` — [Settings §3.6](settings.md#36-sources--what-the-robot-reads), and what the robot does:
-[Automatic sources](automatic-sources.md) ("The Area's e-mails").
+[Automatic sources](automatic-sources.md) ("The Area's e-mails"). Since round 51 each e-mail is also on **What's New**
+and in the RSS feeds, under the **Bulletin** chip ("Area e-mail" / "Correo del Área", on the day it was sent, linking
+the e-mail on Mailchimp; code: `email_news` and `plan_whatsnew` in `scripts/sync/build_data.py`).
 
 ### 5.2 Which link goes where
 
@@ -954,7 +956,9 @@ python -m unittest discover -s tests -p "test_bulletin*.py"   # only the bulleti
 The bulletin's own tests are `tests/test_bulletin.py`, `tests/test_bulletin_publish.py` and (printing)
 `tests/test_r47_bulletin.py` with its browser twin `tests/browser/test_r47_bulletin.py`; `test_digest_parity.py`,
 `test_send_digest.py`, `test_home.py`, `test_app_expire.py`, `test_translate.py` and `test_sync_pipeline.py` touch it
-too. Some tests run small JavaScript checks with Node.js. On GitHub, the **Code check (tests and test build)**
+too. The Area's e-mails (5.1) have `tests/test_r46_mail.py` (with its browser twin `tests/browser/test_r46_mail.py`)
+and, since round 51, `tests/test_r51_whatsnew_mail.py` (each e-mail on What's New, under the **Bulletin** chip, and in
+the RSS feeds). Some tests run small JavaScript checks with Node.js. On GitHub, the **Code check (tests and test build)**
 workflow runs all tests after every push that changes code, templates, settings or content — a red ✗ there means the
 change broke something.
 

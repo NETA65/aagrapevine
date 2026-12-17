@@ -308,7 +308,8 @@
      · a word too long for its line breaks inside it (overflow-wrap: break-word — it never makes a
        column narrower than its longest word, so words don't turn into letter stacks);
      · at 130%+ (or relaxed spacing) the base 2–4 column grids become one column on phones;
-     · one-line labels (truncate) wrap instead of ending in "…"; no-wrap runs wrap below 768px;
+     · one-line labels (truncate) wrap instead of ending in "…"; no-wrap runs wrap below 768px (not
+       the footer's groups to join: a last word and its arrow, .site-footer-join);
      · buttons, links, chips and badges never grow wider than their box; dropdowns stay on screen.
      The printable posters and share frames (.mp-poster, .cm-frame), the header row and the podcast
      mini-player (.media-mini, a one-row bar at the bottom of the screen) keep their own layout (the
@@ -371,8 +372,11 @@
   :root:where(.gv-prefs):is([data-text="130"], [data-text="150"], [data-spacing="relaxed"]) main :is(h1, h2, h3, h4, dt, .h-card, .card-h, .eyebrow) { hyphens: auto; }
   :root:where(.gv-prefs):is([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) :is(.truncate, [class*=":truncate"]):not(:is(.mp-poster, .cm-frame, .site-header, .media-mini) *) {
     overflow: visible !important; white-space: normal !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+  /* (not in the footer's two groups to join, .site-footer-join — round 51: their no-wrap run is the label's last word
+     and its 14px "↗", narrower than the column; allowed to wrap, it let the arrow fall onto a line of its own at
+     115 % on a 390px phone: tests/browser/test_r51_connect.py) */
   @media (width < 48rem) {
-    :root:where(.gv-prefs):is([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) :is(.whitespace-nowrap, .text-nowrap, .meta-row > *):not(:is(.mp-poster, .cm-frame, .site-header, .media-mini) *) { white-space: normal !important; }
+    :root:where(.gv-prefs):is([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) :is(.whitespace-nowrap, .text-nowrap, .meta-row > *):not(:is(.mp-poster, .cm-frame, .site-header, .media-mini, .site-footer-join) *) { white-space: normal !important; }
   }
   /* …and at 130%+ a date · place · time row wraps inside its parts on any screen (a meta-row clips what
      runs past its edge: "10:00 a. m. CDT" beside a thumbnail was cut off at 1280px) */

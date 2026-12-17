@@ -154,6 +154,11 @@ def fixture() -> dict:
     # (round 46) the Bulletin's "The Area's e-mails" shows — and has its search entry — with its sign-up form set
     site["sources"] = {**(site.get("sources") or {}),
                        "area_emails": {"subscribe_url": "https://example.us20.list-manage.com/subscribe?u=1&id=2"}}
+    # (round 51) Stay updated's groups to join and Listen's Read Aloud note show — and have their search entries — with
+    # their links set
+    site["links"] = {**(site.get("links") or {}), "google_group": "https://groups.google.com/g/test-group",
+                     "lv_whatsapp": "https://chat.whatsapp.com/TestInvite",
+                     "gv_read_aloud": "https://chromewebstore.google.com/detail/test-read-aloud/abc"}
     # the next meeting (Wednesday, January 21, 2099) has a guest speaker: never in the index
     site["meeting"]["speakers"] = [{"date": "2099-01-21", "name": "Pat Q.", "position": "Past delegate", "topic": "Carrying the message"}]
     decks = [{"id": d, "order": i, "title": d.replace("-", " ").title(), "short": d.replace("-", " ").title(),
@@ -1014,7 +1019,10 @@ const orientation = (await imp("src/_data/orientation.js")).default();
 const history = (await imp("src/_data/history.js")).default();
 // (the Bulletin's e-mails section: what the page shows of today's data and settings — library.js passes the same)
 const { areaEmails } = await imp("eleventy/filters/committee.js");
-const mail = areaEmails((await imp("src/_data/db.js")).default().area_emails, (await imp("src/_data/site.js")).default());
+const siteData = (await imp("src/_data/site.js")).default();
+const mail = areaEmails((await imp("src/_data/db.js")).default().area_emails, siteData);
+// (round 51: the groups to join and the Read Aloud note show with their links set — library.js passes site.links)
+const links = siteData.links;
 const conf = await imp("eleventy.config.js");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gv-r37-search-"));
 try {
@@ -1030,7 +1038,7 @@ try {
       const m = new RegExp(`<(h[1-6]|section|summary|div|article)\\b[^>]*\\bid="${s.anchor}"[^>]*>([\\s\\S]*?)</\\1>`).exec(html);
       const want = conf.translateKey(s.title, lang, typeof s.titleVars === "function" ? s.titleVars({ orientation }) : undefined);
       // (a section its page leaves out — library.js gives it no entry either)
-      const shown = typeof s.shown !== "function" || s.shown({ orientation, history, mail });
+      const shown = typeof s.shown !== "function" || s.shown({ orientation, history, mail, links });
       res.push({ lang, id: s.id, url, built: byUrl.has(url), found: !!m, tag: m ? m[1] : "", text: m ? text(m[2]) : "", want, shown });
     }
   }
@@ -1046,7 +1054,7 @@ class TheSectionsOnThePages(unittest.TestCase):
     the entry's title — a heading renamed or moved, or the facilitators' minutes counted differently, fails here."""
 
     def test_every_section_is_on_its_page(self):
-        r = run_js(self, SECTIONS_JS, data={"only": "about,gvr,contribute,meetings,accessibility,orientation.njk,shop,read.njk,bulletin.njk,stay-updated,offline.njk"},
+        r = run_js(self, SECTIONS_JS, data={"only": "about,gvr,contribute,meetings,accessibility,orientation.njk,shop,read.njk,bulletin.njk,stay-updated,offline.njk,listen.njk"},
                    timeout=600, env={"MONTHLY_NOW": BUILT, "STRICT_BUILD": "", "ONLY": ""})
         self.assertTrue(r)
         for row in r:
@@ -1066,17 +1074,26 @@ class TheSectionsOnThePages(unittest.TestCase):
     def test_a_section_its_page_leaves_out(self):
         """The history's heading shows only with config/history.yml's milestones (about.njk): without them its line
         says so (shown), and library.js gives it no entry — nothing for the [search] check to miss. Likewise (round 46)
-        the Bulletin's "The Area's e-mails", shown only with something in it (committee.js areaEmails `shown`)."""
+        the Bulletin's "The Area's e-mails", shown only with something in it (committee.js areaEmails `shown`); and (round
+        51) Stay updated's groups to join (with one of the two groups' links set) and Listen's Read Aloud note (with its
+        link) — settings not read (no `links`): shown."""
         r = run_js(self, r"""
           const { SEARCH_SECTIONS } = await imp("eleventy/search-sections.js");
           const h = SEARCH_SECTIONS.find((s) => s.id === "about-history");
           const m = SEARCH_SECTIONS.find((s) => s.id === "bulletin-area-emails");
+          const g = SEARCH_SECTIONS.find((s) => s.id === "stay-groups");
+          const ra = SEARCH_SECTIONS.find((s) => s.id === "listen-read-aloud");
           out({ none: h.shown({ history: { items: [] } }), some: h.shown({ history: { items: [{ n: 1 }] } }), unread: h.shown({ history: null }),
                 mail: [m.shown({ mail: { shown: false } }), m.shown({ mail: { shown: true } }), m.shown({})],
+                groups: [g.shown({ links: { google_group: "", lv_whatsapp: "" } }), g.shown({ links: { google_group: "x" } }),
+                         g.shown({ links: { lv_whatsapp: "x" } }), g.shown({})],
+                ra: [ra.shown({ links: { gv_read_aloud: "" } }), ra.shown({ links: { gv_read_aloud: "x" } }), ra.shown({})],
                 others: SEARCH_SECTIONS.filter((s) => typeof s.shown === "function").map((s) => s.id) });""", needs_modules=False)
         self.assertEqual((r["none"], r["some"], r["unread"]), (False, True, True))
         self.assertEqual(r["mail"], [False, True, True])
-        self.assertEqual(r["others"], ["about-history", "bulletin-area-emails"])
+        self.assertEqual(r["groups"], [False, True, True, True])
+        self.assertEqual(r["ra"], [False, True, True])
+        self.assertEqual(r["others"], ["about-history", "bulletin-area-emails", "stay-groups", "listen-read-aloud"])
 
 
 # The day's index (the real data: src/_data/db.js, site.js, nav.js, presentations.js) and its queries, worked out

@@ -4,21 +4,30 @@ gathers every way to keep up with the committee.
   * Menus   — src/_data/nav.js lists it in `footer` (group "hub"): the footer's "Stay updated" column opens with it
               ("All the ways to stay updated"), the phone menu's "More" lists it, and the site search finds it (its
               own description and search words); the home page's "More on this site" links it.
-  * Page    — one build (English and Spanish): its four parts (#email, #calendar, #feeds, #phone) in the page nav and
-              in that order; the monthly digest (this month's on /digest/, and a ready-made e-mail asking to be added,
-              to the committee's address — no form, nothing sent by the site —, the address written out too, with a
-              button to copy it; its words promise only what the chair does, never the automatic e-mail, which is
-              off until its secrets are set); the calendars to subscribe to —
-              /events.ics and /deadlines.ics, each with Google Calendar's link, its webcal:// address and its address
-              to copy, and the how-to on its own page (the deadlines' only while one is open: Share your story's
-              how-to section is there only then) —; the files to add once (this month's dates, the weekly open
-              meetings, each title marked with the language its words are in: La Viña's English title on
-              /stay-updated/ is never lang="es"); the RSS feed, Instagram, YouTube and the podcasts; the app and saved
-              pages (/offline/), the QR Post (/share/) and WhatsApp (wa.me: the site's name and address only); every
-              address in the page language.
+  * Page    — one build (English and Spanish): its parts (#groups — round 51, while one of its two links is set —,
+              #email, #calendar, #feeds, #phone) in the page nav and in that order; the two groups to join (the
+              committee's e-mail group and La Viña's WhatsApp group: config/site.yml links.google_group / lv_whatsapp,
+              La Viña's first on /es/, each a new tab with the "(external)" note, the e-mail group's ready-made e-mail
+              to be added without a Google account, the WhatsApp card's phone-number note; the line under the heading
+              names the groups shown, and the page's description (as Home's tile and the page's search result) says
+              "groups to join" while one is set — the words with one or neither set: tests/test_r51_connect.py
+              EmptySettings); the monthly digest (this month's on /digest/, and a ready-made e-mail asking to be
+              added, to the committee's address — no form, nothing sent by the site —, the address written out too,
+              with a button to copy it; its words promise only what the chair does, never the automatic e-mail, which
+              is off until its secrets are set; with the Area's card
+              under it, the line under the heading names both lists: "Also by e-mail: …" below a group to join, "Two
+              lists: …" as the page's first section); the calendars to subscribe to — /events.ics and /deadlines.ics,
+              each with Google Calendar's link, its webcal:// address and its address to copy, and the how-to on its
+              own page (the deadlines' only while one is open: Share your story's how-to section is there only then)
+              —; the files to add once (this month's dates, the weekly open meetings, each title marked with the
+              language its words are in: La Viña's English title on /stay-updated/ is never lang="es"); the RSS feed,
+              Instagram, YouTube and the podcasts; the app and saved pages (/offline/), the QR Post (/share/) and
+              WhatsApp (wa.me: the site's name and address only); every address in the page language.
   * WeeklyTitleLanguage — committee.js weeklyOpen's titleLang, the language that mark uses (round 41 review).
   * Search  — the sitemap lists both languages (with their hreflang pair) and each language's search index has the
-              page (the whole site's build: tests/test_seo_sitemap.py and the [seo] check do the rest).
+              page (its line: "groups to join" while one is set, as the description and Home's tile) and, while the
+              page has #groups, that section with words of its own that name neither group (the whole site's build:
+              tests/test_seo_sitemap.py and the [seo] check do the rest).
 
     python -m unittest tests.test_stay_updated -v        (or: python -m unittest discover -s tests)
 """
@@ -40,7 +49,11 @@ from nodejs import run_js  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 STAY = json.loads((ROOT / "src" / "_i18n" / "stay.json").read_text(encoding="utf-8"))
 COMMON = json.loads((ROOT / "src" / "_i18n" / "common.json").read_text(encoding="utf-8"))
-SITE = yaml.safe_load((ROOT / "config" / "site.yml").read_text(encoding="utf-8"))["site"]
+CFG = yaml.safe_load((ROOT / "config" / "site.yml").read_text(encoding="utf-8"))
+SITE = CFG["site"]
+LINKS = CFG.get("links") or {}
+GROUPS = bool(LINKS.get("google_group") or LINKS.get("lv_whatsapp"))
+PARTS = (["groups"] if GROUPS else []) + ["email", "calendar", "feeds", "phone"]
 
 PAGES_JS = r"""
 process.env.ONLY = "stay-updated,sitemap,search-index,events-ics,deadlines-ics,feed,meetings-weekly-ics,monthly-ics";
@@ -89,7 +102,10 @@ class Menus(unittest.TestCase):
         self.assertIn("@container ft-site (width < 9.1em) { .site-footer-official > a > .icon:first-child { display: none; } }", access)
         header = read("src", "_includes", "partials", "header.njk")
         self.assertIn('{%- for f in nav.footer %}{% if f.page != "search" %}', header, "the phone menu's More lists every footer page")
-        self.assertIn('{ url: "/stay-updated/", icon: "bell-ring", key: "nav.stay_updated", desc: "stay.short_desc" }', read("src", "pages", "index.njk"))
+        # (its line names the groups to join only while one is set, round 51: the same test as the page's description;
+        # each wording, built: tests/test_home_start.py, tests/test_r51_connect.py EmptySettings)
+        self.assertIn('{ url: "/stay-updated/", icon: "bell-ring", key: "nav.stay_updated",\n    desc: "stay.short_desc" if '
+                      '(site.links.google_group or site.links.lv_whatsapp) else "stay.short_desc_nogroup" }', read("src", "pages", "index.njk"))
 
     def test_its_words(self):
         for k, v in STAY.items():
@@ -97,6 +113,7 @@ class Menus(unittest.TestCase):
                 self.assertTrue(v["en"].strip() and v["es"].strip())
                 self.assertEqual(set(re.findall(r"\{(\w+)\}", v["en"])), set(re.findall(r"\{(\w+)\}", v["es"])))
         self.assertIn("search.page_desc.stay-updated", STAY)
+        self.assertIn("search.page_desc_nogroup.stay-updated", STAY)
         self.assertIn("search.kw.stay-updated", STAY)
 
 
@@ -115,12 +132,59 @@ class Page(unittest.TestCase):
 
     def test_the_parts_in_order(self):
         for page, lang, pre in self.each():
-            at = [page.index(f'<section id="{s}"') for s in ("email", "calendar", "feeds", "phone")]
+            at = [page.index(f'<section id="{s}"') for s in PARTS]
             self.assertEqual(at, sorted(at))
             nav = page[page.index('class="page-nav'):]
             nav = nav[:nav.index("</nav>")]
-            self.assertEqual(re.findall(r'href="(#[a-z]+)"', nav), ["#email", "#calendar", "#feeds", "#phone"])
+            self.assertEqual(re.findall(r'href="(#[a-z]+)"', nav), ["#" + s for s in PARTS])
+            if not GROUPS:
+                self.assertNotIn('id="groups"', page, "no group to join: no section")
             self.assertIn(f"<title>{COMMON['nav.stay_updated'][lang]} · ", page)
+            # (round 51) "groups to join" while one is set (whichever: its words name neither); without, the words
+            # from before round 51
+            desc = re.search(r'<meta name="description" content="([^"]*)">', page).group(1)
+            self.assertEqual(html.unescape(desc), STAY["stay.meta_desc" if GROUPS else "stay.meta_desc_nogroup"][lang])
+
+    def test_the_groups(self):
+        """(round 51) #groups: one card per group whose link is set, La Viña's WhatsApp group first on /es/ — each ONE
+        button, a new tab, with the "(external)" note; the e-mail group's card names Google Groups and offers a
+        ready-made e-mail to the committee's address for a visitor without a Google account; the WhatsApp card says
+        that the other members may see your phone number. Each card's note comes before its button (the two buttons
+        line up at the cards' foot)."""
+        gg, wa = LINKS.get("google_group"), LINKS.get("lv_whatsapp")
+        if not GROUPS:
+            self.skipTest("no group link set in config/site.yml")
+        ext = COMMON["common.external"]
+        for page, lang, pre in self.each():
+            sec = page[page.index('<section id="groups"'):page.index('<section id="email"')]
+            want = [u for u in ([wa, gg] if lang == "es" else [gg, wa]) if u]
+            buttons = re.findall(r'<a class="btn-primary" href="([^"]+)" target="_blank" rel="noopener"[^>]*>(.*?)</a>', sec, re.S)
+            self.assertEqual([html.unescape(h) for h, _ in buttons], want)
+            for _, inner in buttons:
+                self.assertIn(f'<span class="sr-only"> ({ext[lang]})</span>', inner)
+            text = html.unescape(re.sub(r"<[^>]+>", "", sec))
+            # the line under the heading names the groups shown (both, or the one set)
+            sub = re.search(r'<p class="mt-2 max-w-2xl leading-relaxed text-muted">(.*?)</p>', sec, re.S).group(1)
+            key = "stay.groups_sub_both" if (gg and wa) else "stay.groups_sub_gg" if gg else "stay.groups_sub_wa"
+            self.assertEqual(html.unescape(sub).strip(), STAY[key][lang])
+            cards = sec.split("<li ")[1:]
+            self.assertEqual(len(cards), len(want))
+            for c in cards:
+                self.assertLess(c.index('mt-3 text-xs'), c.index('class="btn-primary"'), "the note before the button")
+            if gg:
+                self.assertIn("Google Groups", text)
+                self.assertIn(STAY["stay.gg_title"][lang], text)
+                mail = html.unescape(re.search(r'href="(mailto:[^"]+)"', sec).group(1))
+                u = urlparse(mail)
+                self.assertEqual(u.path, SITE["contact_email"])
+                self.assertEqual(parse_qs(u.query)["subject"], [STAY["stay.gg_subject"][lang]])
+                self.assertIn(SITE["contact_email"].replace("@", "@<wbr>"), sec, "the address breaks only after its @")
+            if wa:
+                self.assertIn(STAY["stay.lvwa_title"][lang], text)
+                self.assertIn(STAY["stay.lvwa_note"][lang], text)
+                # (La Viña's group is in Spanish: the English page says so for the link too)
+                if lang == "en":
+                    self.assertRegex(sec, r'href="' + re.escape(wa) + r'" target="_blank" rel="noopener" hreflang="es"')
 
     def test_the_digest(self):
         for page, lang, pre in self.each():
@@ -142,6 +206,13 @@ class Page(unittest.TestCase):
             self.assertIn(STAY["stay.email_join_text"][lang], shown)
             self.assertIn(STAY["stay.email_leave"][lang], shown)
             self.assertNotIn("unsubscribe", shown.lower())
+            # the line under the heading: the digest's own — or, with the Area's card under it (its "Past e-mails"
+            # link: the card is there while its sign-up form is set), both lists: "Also by e-mail: …" below a group
+            # to join, "Two lists: …" as the page's first section
+            sub = re.search(r'<p class="mt-2 max-w-2xl leading-relaxed text-muted">(.*?)</p>', sec, re.S).group(1)
+            area = f'href="{pre}/bulletin/#area-emails"' in sec
+            key = ("stay.email_sub_both" if GROUPS else "stay.email_sub_two") if area else "stay.email_sub"
+            self.assertEqual(html.unescape(sub).strip(), STAY[key][lang])
 
     def test_the_calendars(self):
         base = SITE["url"].rstrip("/")
@@ -218,8 +289,17 @@ class Page(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertEqual(len(hit), 1, "the page is in the site search")
                 self.assertEqual(hit[0]["t"], COMMON["nav.stay_updated"][lang])
-                self.assertEqual(hit[0]["s"], STAY["search.page_desc.stay-updated"][lang])
+                # ("groups to join" while one is set, as the page's description; without, the words from before round 51)
+                key = "search.page_desc.stay-updated" if GROUPS else "search.page_desc_nogroup.stay-updated"
+                self.assertEqual(hit[0]["s"], STAY[key][lang])
                 self.assertEqual(hit[0]["ic"], "bell-ring")
+                # the #groups section's result (while the page has it): words of its own that name neither group — the
+                # line under the heading names the ones shown (search.sec.stay-groups.s, src/_i18n/library.json)
+                sec = [d for d in docs if d.get("id") == "section:stay-groups"]
+                self.assertEqual(len(sec), 1 if GROUPS else 0)
+                if sec:
+                    lib = json.loads(read("src", "_i18n", "library.json"))
+                    self.assertEqual(sec[0]["s"], lib["search.sec.stay-groups.s"][lang])
 
 
 class WeeklyTitleLanguage(unittest.TestCase):

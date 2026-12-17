@@ -389,8 +389,10 @@ class StructuredData(Built):
         site_name = SITE["title"] + " — NETA 65"
         self.assertEqual(org.get("alternateName"), [SITE["committee_es"], site_name] if SITE.get("committee_es") else site_name)
         self.assertEqual(org.get("email"), SITE.get("contact_email") or None)
-        self.assertEqual(org.get("sameAs"), [SITE["committee_page"]] if SITE.get("committee_page") else None,
-                         "only the Area's page about the committee")
+        # (round 51) and the committee's own e-mail group (config/site.yml links.google_group) — never the magazines'
+        # accounts, nor La Viña's WhatsApp group
+        same = [u for u in (SITE.get("committee_page"), (CFG.get("links") or {}).get("google_group")) if u]
+        self.assertEqual(org.get("sameAs"), same or None, "the Area's page about the committee and its own e-mail group")
         self.assertEqual(org["description"], t("footer.about", "en"))
         self.assertEqual(org["knowsLanguage"], ["en", "es"])
         self.assertEqual(org["logo"], {"@type": "ImageObject", "url": SITE_URL + "/assets/img/app-icon-512.png", "width": 512, "height": 512})

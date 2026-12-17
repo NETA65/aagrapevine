@@ -488,6 +488,10 @@ class Ctx:
     def is_new(self, it: dict, source: str | None = None) -> bool:
         if it.get("kind") in NEVER_NEW_KINDS or self.back_catalog(it):
             return False
+        if it.get("kind") == "email":
+            # one of the Area's e-mails (since round 51 in What's New too): sent today or in the 6 days before, Central
+            # time — /bulletin/'s rule (area_email_new), so area_emails.json and whatsnew.json say the same
+            return area_email_new(self, it)
         if is_cover(it):
             # a magazine cover: "New" while the site has had it for less than NEW_DAYS (found_ts: never the first
             # harvest) AND it is a recent issue — its issue began at most COVER_ISSUE_DAYS before that day, or later.
@@ -3001,9 +3005,13 @@ def plan_translations(ctx: Ctx, cols: dict[str, list[dict]], wn_refs: set[int], 
 
 
 def raw_source(it: dict) -> str:
+    """The raw file an item comes from. (Since round 51) one of the Area's e-mails (kind "email", source "neta65" —
+    What's New lists them: email_news) is data/raw/area_emails.json's: its first harvest (Ctx.births) and, when that
+    file cannot be read, carry_unreadable keeping the last whatsnew.json's e-mail entries go by it."""
     s, k = it.get("source"), it.get("kind")
     return {"youtube": "youtube", "podcast": "podcasts", "instagram": "instagram", "crawl": "pdfs",
             "drive": "drive", "calendar": "events_external"}.get(s) or (
+        "area_emails" if k == "email" else
         "editorial" if k == "topic" else "weekly_open" if k == "meeting" else
         "articles" if s in ("grapevine", "lavina") else
         "manual_events" if (s == "committee" and k == "event") else "announcements")
@@ -3141,11 +3149,18 @@ def album_slug(album: str | None) -> str | None:
     return s
 
 
-def plan_whatsnew(ctx: Ctx, cols: dict[str, list[dict]]) -> list[tuple[float, dict]]:
+def plan_whatsnew(ctx: Ctx, cols: dict[str, list[dict]],
+                  emails: Iterable[dict] | None = None) -> list[tuple[float, dict]]:
     """[(news timestamp, item)] — originals by reference (copied after translation); photo
     groups are new dicts ('N new photos in <album>'). Editorial themes and the Weekly Open
     meeting are never "news" (their date is a deadline or nothing), nor (since round 37) a cancelled event or a Drive
-    flyer that only a cancelled event uses (cancelled_flyer_ids)."""
+    flyer that only a cancelled event uses (cancelled_flyer_ids).
+    What's New's sources: the magazine stories, the official documents, the videos, the podcast episodes, the
+    Instagram posts, the bulletin's posts (cols, by Ctx.effective_ts), the committee's Drive files (photos one group
+    per album and day, the magazine covers one entry per magazine and day), the events announced in the last
+    RECENT_EVENT_DAYS days — and (since round 51) the Area's e-mails: `emails` = area_emails.json's rows
+    (build_area_emails), one new dict each (email_news), news on the day it was sent, at the top of that day when the
+    site found it on a later day (email_news_ts; an undated one from the first harvest is never news)."""
     out: list[tuple[float, dict]] = []
     called_off = cancelled_flyer_ids(cols.get("events", []))
     for name in ("articles", "pdfs", "videos", "episodes", "instagram", "announcements"):
@@ -3155,6 +3170,11 @@ def plan_whatsnew(ctx: Ctx, cols: dict[str, list[dict]]) -> list[tuple[float, di
             wn = ctx.effective_ts(it, raw_source(it))
             if wn is not None:
                 out.append((wn, it))
+    for row in emails or ():
+        it = email_news(row) if isinstance(row, dict) else None
+        wn = email_news_ts(ctx, it) if it else None
+        if wn is not None:
+            out.append((wn, it))
     groups: dict[tuple[str, str], list[tuple[float, dict]]] = {}
     covers: dict[tuple[str, str], list[tuple[float, dict]]] = {}
     for it in cols.get("drive", []):
@@ -4074,8 +4094,10 @@ def build_audio_project(ctx: Ctx) -> dict:
 # =========================================================================== the Area's e-mails (round 46)
 # NETA 65's e-mails to its members, as its Mailchimp archive page lists them (scripts/sync/area_emails.py: every one
 # ever seen is kept, up to 300) → data/site/area_emails.json → /bulletin/#area-emails (src/pages/bulletin.njk, through
-# eleventy/filters/committee.js cmAreaEmails). Nothing is translated: a subject is the Area's own words, in English
-# (the Spanish page marks it lang="en"). Contract: docs/DATA_SCHEMA.md → "area_emails.json".
+# eleventy/filters/committee.js cmAreaEmails) — and, since round 51 (the owner: "the mailchimp new email didnt show up
+# on whats new"), What's New and its RSS feeds: one entry per e-mail (email_news, planned by plan_whatsnew from this
+# file's rows). Nothing is translated: a subject is the Area's own words, in English (the Spanish pages mark it
+# lang="en"). Contract: docs/DATA_SCHEMA.md → "area_emails.json".
 AREA_EMAIL_NEW_DAYS = 7       # "New" on /bulletin/: an e-mail sent today or in the 6 days before (Central time)
 
 
@@ -4083,11 +4105,21 @@ def empty_area_emails(updated: str | None = None) -> dict:
     return {"updated": updated, "fixture": False, "items": []}
 
 
+def area_email_new(ctx: Ctx, it: dict) -> bool:
+    """Is one of the Area's e-mails (a raw item, an area_emails.json row or its What's New entry) "New"? Sent within
+    AREA_EMAIL_NEW_DAYS of today, Central time — an undated one by the day the site first had it. The one rule of
+    /bulletin/ and What's New (Ctx.is_new asks this for every item of kind "email")."""
+    sent = _day_or_none(it.get("date"))
+    day = sent or _day_or_none(local_day(ctx, it.get("first_seen")))
+    return bool(day and 0 <= (ctx.today_local - day).days < AREA_EMAIL_NEW_DAYS)
+
+
 def build_area_emails(ctx: Ctx) -> dict:
     """{updated, items: [{id, date, title, url, first_seen, is_new}]}, newest first (the day sent, then first_seen,
     then the archive's own order — area_emails.sort_key). Each link is checked again (https, a Mailchimp host —
     area_emails.email_url: a hand-edited raw file's other link is left out and noted on /status/); an e-mail
-    without a title is left out too. `is_new`: sent within AREA_EMAIL_NEW_DAYS of today (Central)."""
+    without a title is left out too. `is_new`: sent within AREA_EMAIL_NEW_DAYS of today (Central — area_email_new).
+    These rows are also what What's New lists (plan_whatsnew → email_news): the two never disagree."""
     from . import area_emails as AE
     env = ctx.raw.get("area_emails") or {}
     rows = []
@@ -4098,12 +4130,62 @@ def build_area_emails(ctx: Ctx) -> dict:
                                          + ("it has no subject" if url else "its link is not a Mailchimp address"))
             continue
         sent = _day_or_none(it.get("date"))
-        seen = local_day(ctx, it.get("first_seen"))
-        day = sent or _day_or_none(seen)          # (an undated e-mail: the day the site first had it)
         rows.append({"id": it["id"], "date": sent.isoformat() if sent else None, "title": title, "url": url,
-                     "first_seen": it.get("first_seen"),
-                     "is_new": bool(day and 0 <= (ctx.today_local - day).days < AREA_EMAIL_NEW_DAYS)})
+                     "first_seen": it.get("first_seen"), "is_new": ctx.is_new({**it, "kind": "email"}, "area_emails")})
     return {**empty_area_emails(env.get("updated")), "items": rows}
+
+
+def email_news(row: dict) -> dict | None:
+    """What's New's entry for one of the Area's e-mails (round 51), from its area_emails.json row (build_area_emails:
+    its link already checked, its subject tidied) — None for a row without an id, a link or a subject (a kept file a
+    person edited). A site item like every other:
+      id "mail:eepurl.com/…" (the row's), source "neta65", kind "email", url the e-mail on Mailchimp (the pages open it
+      in a new tab), title the subject, summary "", lang "en", date the day sent (or null), first_seen, image null,
+      tags [], category null, status "ok", extra {}
+    Its words are the Area's own, never translated: `i18n` gives the subject as written in BOTH languages and `machine`
+    is [] (cover_news's way), so no translation job is ever queued for it and no page says "Auto-translated"; the
+    Spanish pages mark it lang="en" (community.js prep `_titleLang`). `is_new` is /bulletin/'s rule (Ctx.is_new →
+    area_email_new), set by the build (main). Its news date — plan_whatsnew — is email_news_ts: the day it was sent
+    (Central), at the moment the site found it that day or at the top of the day when it found it later; an undated
+    one the moment the site first had it, never one of the first harvest."""
+    iid, url, title = (str(row.get(k) or "").strip() for k in ("id", "url", "title"))
+    if not iid or not url or not title:
+        return None
+    sent = _day_or_none(row.get("date"))
+    return {"id": iid, "source": "neta65", "kind": "email", "url": url, "title": title, "summary": "", "lang": "en",
+            "date": sent.isoformat() if sent else None, "first_seen": row.get("first_seen"), "image": None, "tags": [],
+            "category": None, "status": "ok", "extra": {},
+            "i18n": {"title": {"en": title, "es": title}, "summary": {"en": "", "es": ""}}, "machine": []}
+
+
+def email_news_ts(ctx: Ctx, it: dict) -> float | None:
+    """The news time of one of the Area's e-mails on What's New (an email_news entry; plan_whatsnew), or None.
+    Its DAY is Ctx.effective_ts's on area_emails' own first harvest: the day it was sent (ts reads the bare date as noon
+    UTC — 6 AM CST / 7 AM CDT, that Central day), whenever the site found it (the first harvest's dated e-mails too:
+    they were sent then); an undated one — or a day more than one day ahead, a hand edit — the moment the site first
+    had it, never one of the first harvest. Those are unchanged here.
+    Its TIME within the day sent (round 51, the owner: "the mailchimp new email didnt show up on whats new"): the
+    archive gives the day only, and the site finds an e-mail hours after it went out — at noon UTC it sat below every
+    entry of its day that has a time, so on a busy day it was folded behind "Show N more" (the page shows 6 a day:
+    whats-new.njk CAP). So it is the moment the site found it (`first_seen`; now when there is none), but at the latest
+    the last second of the day sent (11:59:59 PM, site time zone — Central) and never after now, and at the earliest
+    noon UTC as before: found the same day, its real time ("Notes and Notables 75-45", sent December 15, found 03:08 UTC
+    on the 16th = 9:08 PM Central on the 15th); found on a later day (the first harvest's December 3 e-mails, read
+    December 10), the top of its day. So an e-mail found on a later day is the first entry of its day, and one found the
+    same day ranks by when the site found it: only what appeared after that sits above it — on a day with 6 or more
+    entries newer than the find (update.yml's midday run finds a morning e-mail) it is still behind "Show N more".
+    Its Central day never moves — the page's day headings, the RSS pubDate (within that day), the "N updates since the
+    1st" counts; the page prints no time for it (its `date` has none: community.js prep `_hasTime`). Only noon itself
+    can lie ahead of now, as before (an e-mail of today read before noon UTC)."""
+    wn = ctx.effective_ts(it, "area_emails")
+    sent = _day_or_none(it.get("date"))
+    if wn is None or sent is None or wn != ts(it.get("date")):
+        return wn                          # undated, or a day too far ahead: when the site first had it
+    day_end = ctx.day_start_ts((sent + timedelta(days=1)).isoformat())
+    if day_end is None:
+        return wn
+    found = ts(it.get("first_seen")) or ctx.now_ts
+    return max(wn, min(found, day_end - 1, ctx.now_ts))
 
 
 # =========================================================================== the booth display (Drive booth folder)
@@ -4955,7 +5037,10 @@ def main(argv: list[str] | None = None) -> int:
             booth = build_booth(ctx, last.get("booth") if isinstance(last.get("booth"), dict) else {})
         except Exception as e:  # never breaks the build
             booth, _ = kept_site_file(ctx, "booth", e, last.get("booth"), empty_booth())
-        wn_plan = plan_whatsnew(ctx, cols)
+        # (since round 51 the Area's e-mails too: the rows /bulletin/ lists — the last build's when their builder failed,
+        # none while their raw file cannot be read: then carry_unreadable keeps the last whatsnew.json's e-mail entries)
+        mail_rows = emails.get("items") if isinstance(emails, dict) else None
+        wn_plan = plan_whatsnew(ctx, cols, mail_rows if isinstance(mail_rows, list) else None)
         spot_items, spot_counts = plan_spotlight(ctx, cols["articles"])
         try:   # the Texas writers archive: only to plan its translations here (built again below)
             archive = plan_writers_archive(ctx, cols["articles"])
@@ -4964,7 +5049,8 @@ def main(argv: list[str] | None = None) -> int:
             archive = []
         # What's New and the spotlight (home page) are translated first, the writers archive last
         plan_translations(ctx, cols, {id(it) for _, it in wn_plan} | {id(it) for it in spot_items}, i18n, archive)
-        # (a What's New photo group's album name is the committee's own: finish_group, never translated)
+        # (a What's New photo group's album name is the committee's own: finish_group, never translated; an Area
+        # e-mail's subject neither — email_news wrote both languages, and it is in no `cols` list)
         log.info("translation: %d texts needed (model %s, budget %.0f min)", len(i18n.jobs),
                  "off" if a.no_translate else "on", a.translate_minutes)
         i18n.run()

@@ -63,7 +63,8 @@ pageStyles: ["/assets/css/library.css"]
       {#- words translated by machine say so (ui.autoNote's words); a video's or an episode's title is the one its page shows -#}
       {%- set fMt = ("common.auto_translated" | t(lang)) if (not fMedia and (it | machineFor(lang)) and fFull != it.title) else "" -%}
       {%- set _n = freshKinds.push(it._group) -%}
-      {%- set _n = fresh.push({ href: fHref, label: fTitle, text: (fWhen.concat([fMt])) | select | join(" · "), icon: it._icon, tone: it._tone if it._tone in ["gv", "lv", "grape", "vine"] else "gv" }) -%}
+      {#- (labelLang: an Area e-mail's subject, in English on /es/ too — round 51, community.js prep _titleLang) -#}
+      {%- set _n = fresh.push({ href: fHref, label: fTitle, labelLang: it._titleLang, text: (fWhen.concat([fMt])) | select | join(" · "), icon: it._icon, tone: it._tone if it._tone in ["gv", "lv", "grape", "vine"] else "gv" }) -%}
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}

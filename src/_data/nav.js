@@ -61,15 +61,19 @@ const nav = {
     },
   ],
   // Pages outside the header menus. group "hub" → the "Stay updated" page (/stay-updated/: every way to keep up, in
-  // one place), the first link of the footer's "Stay updated" column; group "stay" → that column's other links
-  // (after the official aagrapevine.org / aalavina.org sites, before the RSS and calendar feeds, in this order:
-  // Instagram, QR Post); group "site" → the footer's bottom bar (right side, with "Last updated"), except About,
-  // which is a button beside the e-mail and neta65.org ones under the footer's about blurb. The phone drawer lists
-  // them all, in this order, under "More" (except Search, which has its own button there). `icon`: a Lucide name, or
-  // a local icon from src/_includes/icons (instagram).
+  // one place), the first link of the footer's "Stay updated" column — right under it (round 51) the two groups to
+  // join, the committee's e-mail group and La Viña's WhatsApp group, which are not pages and not in this list
+  // (partials/footer.njk reads config/site.yml links.google_group / lv_whatsapp; La Viña's first on /es/; an empty
+  // one is left out); group "stay" → that column's other links (after the official aagrapevine.org / aalavina.org
+  // sites, before the RSS and calendar feeds, in this order: Instagram, QR Post); group "site" → the footer's bottom
+  // bar (right side, with "Last updated"), except About, which is a button beside the e-mail and neta65.org ones
+  // under the footer's about blurb. The phone drawer lists the entries of this list, in this order, under "More"
+  // (except Search, which has its own button there). `icon`: a Lucide name, or a local icon from
+  // src/_includes/icons (instagram).
   footer: [
-    // Stay updated (src/pages/stay-updated.njk): the monthly e-mail digest, the calendar feeds, the RSS feed,
-    // Instagram, the app and offline pages, WhatsApp sharing — one page that gathers them.
+    // Stay updated (src/pages/stay-updated.njk): the groups to join (round 51: the committee's e-mail group, La
+    // Viña's WhatsApp group), the monthly e-mail digest, the calendar feeds, the RSS feed, Instagram, the app and
+    // offline pages, WhatsApp sharing — one page that gathers them.
     { key: "nav.stay_updated", url: "/stay-updated/", page: "stay-updated", icon: "bell-ring", group: "hub" },
     // A media feed (like Listen / Watch), not a way to take part: footer + drawer "More", and linked
     // from /photos/ and the Stay updated page.

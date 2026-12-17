@@ -251,9 +251,10 @@
       (eleventy/seo-check.js warns when a page's HTML passes 1.8 MB, or any of its structured data ends past 1.5 MB.)
       · Organization …/#committee and WebSite …/#website: the SAME two nodes on every page in both languages, so
         engines see one committee and one site — the English names, the site's root as url, the footer's English
-        words as description (one @id never says two different things). sameAs: only the Area's page about this
-        committee (site.committee_page) — never the magazines' Instagram or YouTube: those are AA Grapevine's and La
-        Viña's own accounts. No SearchAction (Google ended that search box).
+        words as description (one @id never says two different things). sameAs: the Area's page about this
+        committee (site.committee_page) and, since round 51, the committee's own e-mail group (links.google_group) —
+        never the magazines' Instagram or YouTube, nor La Viña's WhatsApp group: those are AA Grapevine's and La
+        Viña's own. No SearchAction (Google ended that search box).
         The site's name (since round 35): "Grapevine / La Viña — NETA 65" (site.title + " — NETA 65"), the English
         home page's og:site_name — Google reads the WebSite's name first for the name it shows above a result, and
         asks for the name the home page uses (its tab title starts with it); alternateName the committee's name,
@@ -278,6 +279,8 @@
   {%- set ldSiteName = site.title + " — NETA 65" -%}
   {%- set ldSiteAlt = ([site.committee, "GV/LV 65"] if site.committee else "GV/LV 65") -%}
   {%- set ldOrgAlt = ([site.committee_es, ldSiteName] if site.committee_es else ldSiteName) -%}
+  {%- set ldSameAs = [] -%}
+  {%- for u in [site.committee_page, site.links.google_group if site.links else ""] %}{% if u %}{% set _n = ldSameAs.push(u) %}{% endif %}{% endfor -%}
   {%- set ldNav = [] -%}
   {%- for it in nav.primary.concat(nav.footer) %}{% for n in [it].concat(it.children or []) %}{% if n.page and n.page == pageKey %}{% set _n = ldNav.push(n) %}{% endif %}{% endfor %}{% endfor -%}
   {%- set ldCrumbs = [] -%}
@@ -292,7 +295,7 @@
   {%- set ldGraph = [
     { "@type": "Organization", "@id": ldRoot + "#committee", "name": site.committee, "alternateName": ldOrgAlt, "url": ldRoot,
       "logo": { "@type": "ImageObject", "url": "/assets/img/app-icon-512.png" | siteUrl(site), "width": 512, "height": 512 },
-      "description": "footer.about" | t("en"), "email": site.contact_email or ldOmit, "sameAs": ([site.committee_page] if site.committee_page else ldOmit),
+      "description": "footer.about" | t("en"), "email": site.contact_email or ldOmit, "sameAs": (ldSameAs if ldSameAs.length else ldOmit),
       "knowsLanguage": ["en", "es"],
       "parentOrganization": { "@type": "Organization", "name": site.area, "alternateName": "NETA 65", "url": site.area_website or ldOmit } },
     { "@type": "WebSite", "@id": ldRoot + "#website", "url": ldRoot, "name": ldSiteName, "alternateName": ldSiteAlt, "inLanguage": ["en-US", "es-US"],

@@ -161,7 +161,7 @@ round 50 `listThumb` also asks Google for a committee Drive picture — `https:/
 | crawl | pdf | `gvr` `rlv` `catalog` `flyer` `postcard` `news` `guidelines` `order-form` `workbook` `service` `literature` `other` | `host`, `file_url`, `size_bytes`, `pages`, `thumb` (site-relative path or null), `referrers` [{`url`,`title`}], `upload_month` ("2026-02"), `link_texts` [..] |
 | drive | document / slides / photo / video_file / form | `reports` `notes` `slides` `flyers` `photos` `workshops` `announcements` `forms` `booth` `gsc` `other` | `file_id`, `mime`, `panel` (77), `panel_label`, `path` ["photos","WhatsApp"], `album` (sub-folder name or null), `view_url`, `preview_url`, `download_url`, `thumb_url`, `image_url`, `is_image`, `is_video`, `is_pdf`; booth folder files (category `booth`) also `booth` (the file's name read by scripts/sync/booth_names.py), `modified` and, for a message, `body_md` — see *booth.json* in §3 (they are in no other site file); a magazine's front cover also `cover` — see *Magazine covers* below; a General Service Conference folder's file (category `gsc`, round 46: "77gsc", "77th GSC", "GSC 77", "77.ª Conferencia de Servicios Generales" — scripts/sync/drive.py `gsc_number`) also `gsc`, the Conference's number (77; none when the folder name has none): the Documents page's type `gsc-77` (eleventy/conference.js) |
 | committee / drive / calendar | event | `committee` `recurring` `flyer` `gv-calendar` `lv-calendar` `manual` `ics` `neta65` | `start` (ISO datetime or date), `end` (for an all-day event: the LAST day, inclusive), `all_day`, `location`, `online_url`, `flyer_url`, `flyer_thumb`, `city`, `state`, `tentative` (present, `true`, only on an event whose details are not final), `cancelled` (present, `true`, only on a cancelled content/events event — since round 37), `cancelled_note`, `type` (+ `recurring`, `series`, `rule`, `recurrence_label` — see §5; manual: `own_i18n`; .ics feeds: `feed`, `uid`) |
-| neta65 | email (the Area's e-mails, `area_emails.json`: scripts/sync/area_emails.py) | — | `position` (the row's place on the archive page when first seen, 0 = the top: orders one day's e-mails as the archive does) — see *area_emails.json* in §3 |
+| neta65 | email (the Area's e-mails, `area_emails.json`: scripts/sync/area_emails.py — and, since round 51, `whatsnew.json`: `email_news`) | — | `position` (the row's place on the archive page when first seen, 0 = the top: orders one day's e-mails as the archive does) — see *area_emails.json* in §3 |
 | committee / drive | announcement (a post on `/bulletin/`) | `manual` / `drive` | `body_md` (original-language Markdown), `expires` (date|null), `pinned` (bool), `publish` (date|null — content/bulletin `publish:` or a Drive name's "(from 2027-02-01)" / "(desde …)" / "(publish …)" / "(publicar …)": the post is left out of every site file until that day, Central time; a post without its own date is dated its publish day); content/bulletin: `own_i18n` (below), `link` (the header's `url:`; a file saved next to the post is `/bulletin/files/<name>`); `url` = `/bulletin/#<slug>` unless `url:` names a web page |
 
 **Magazine covers (since November 2026).** The owner keeps the magazines' front covers in two folders of the panel's
@@ -432,6 +432,36 @@ Grapevine covers added" / "Se agregaron 131 portadas de Grapevine", one cover "1
 day) is exactly 2 entries. What's New shows such an entry as "Magazine covers" (`community.wn.covers_kind`) with no
 "Originally in …" language pill (its words are the site's own in both languages), and the RSS feed files it under
 that label, not "Committee uploads".
+**The Area's e-mails** (since round 51 — the owner: "the mailchimp new email didnt show up on whats new"): each row of
+`area_emails.json` (§3, *area_emails.json*) is ONE entry (build_data `email_news`, planned by `plan_whatsnew` from the
+rows `build_area_emails` made — the same e-mails /bulletin/ lists, a link that is not Mailchimp's or a subject left
+empty out of both) — `id` the row's ("mail:eepurl.com/…"), `source` "neta65", `kind` "email", `url` the e-mail on
+Mailchimp, `title` the subject, `summary` "", `lang` "en", `date` the day sent (or null), `first_seen`, `image` null,
+`tags` [], `category` null, `status` "ok", `extra` {}, `i18n.title` the subject as written in BOTH languages (`machine`
+[]: never translated, no translation job), `is_new` /bulletin/'s rule (sent today or in the 6 days before, Central —
+`Ctx.is_new` asks `area_email_new` for every item of kind "email", so the two files never disagree). Its news date
+(`wn_date`, build_data `email_news_ts`): the DAY is `effective_ts`'s with the source's own first harvest — the day it
+was sent (Central), whenever the site found it (the first harvest's dated e-mails too: they were sent then); an undated
+one the moment the site first had it, never one of the first harvest; a day more than one day ahead: when it was
+found. The TIME within the day sent (the archive gives the day only): the moment the site found it (`first_seen`; now
+when there is none), at the latest that day's last second (11:59:59 PM Central) and never after now, at the earliest
+noon UTC (6 AM CST, 7 AM CDT) — found the same day, its real time ("Notes and Notables 75-45", sent December 15:
+03:08 UTC on the 16th, 9:08 PM Central on the 15th); found on a later day (the first harvest's December 3 e-mails), the
+top of its day: `2026-12-04T05:59:59Z`. So an e-mail the site found on a later day is the first entry of its day, and
+one found the same day ranks by when it was found: only what appeared after that sits above it (at noon UTC it sat
+below every entry of the day that has a time: the owner missed one that way) — on a day with 6 or more entries newer
+than the find (the page shows 6 a day, then "Show N more"; update.yml's midday run finds a morning e-mail) it is still
+folded. Its Central day never moves — the day headings, the RSS `pubDate` (within that day) and the "N updates since
+…" counts; the page prints no time for it (its `date` has none). Only noon itself can lie ahead of now, as before (an
+e-mail of today read before noon UTC). It competes for the newest 150 like any entry (on December 16, 2026 they
+reached back to the morning of December 1: the e-mails of December 1 and later were in, the older ones not).
+`raw_source` of an e-mail is `area_emails`: while that raw file cannot be read, the last
+whatsnew.json's e-mail entries are kept (`carry_unreadable`). What's New files it under the **Bulletin** chip (the
+announcement group — community.js `groupOf`; send_digest.py `group_of` the twin) with an envelope icon, the NETA 65
+badge and the kind "Area e-mail" / "Correo del Área" (`kind.email`), its subject linking the e-mail (a new tab); on
+/es/ the subject is marked `lang="en"` (community.js prep `_titleLang`) with an "EN" pill "Correo en inglés"
+(`community.wn.mail_en`), as is the search page's "Just added" row (`heroAsideLink` `labelLang`). The RSS feeds give
+it NETA 65 · "Area e-mail" (its `<category>`), and the Spanish feed "Correo en inglés" and `<dc:language>en</dc:language>`.
 Since October 2026 each timeline entry on the What's New page carries `data-seen`: the second (Unix time) it first
 appeared on What's New (eleventy/filters/community.js `wnSeenOf`) — its `first_seen`, not its news date; a scheduled
 bulletin post its `wn_date` when that is later; a folded issue, or an episode with its YouTube upload, the first of
@@ -444,7 +474,7 @@ Files: `episodes.json`, `videos.json`, `instagram.json`, `articles.json`, `pdfs.
 `drive.json`, `events.json` (committee meetings auto-generated for this month and the months after it through config/site.yml `events_until`'s month — at least the 12 after it (`MEETING_MONTHS_AHEAD`), at most 60 (`WINDOW_MONTHS_MAX`); every date the pages list, `meeting.window_months` = `committee.js` `meetingMonthsAhead`: on Nov 13, 2026 with `"2028-12-31"`, 26 dates, Nov 18, 2026 … Dec 20, 2028 — + recurring events from
 `recurring_events:` in the config + Drive flyers + TX calendar events + manual + the optional
 `sources.ics_feeds` calendars — each real event ONCE, see *Events from several places* in §5), `announcements.json`, `editorial.json`, `weekly_open.json`,
-`whatsnew.json` (newest 150 across all sources, sorted by date desc),
+`whatsnew.json` (newest 150 across all sources — since round 51 the Area's e-mails too —, sorted by date desc),
 `spotlight.json` (published-writers spotlight, below), `writers_archive.json` (the Texas writers archive, below —
 its own item shape), `status.json` (below),
 `shop.json` (official store data, below — no `items`), `meetings.json` (Grapevine meetings, below),
@@ -1067,11 +1097,15 @@ no more: older ones fall off it. The raw file **accumulates**: every e-mail ever
   envelope says `ok: false` with the reason ("The Area's e-mails" on `/status/`) and keeps the last run's `stats` —
   without a switched-off run's `disabled` and its "archive_url is empty" note (`area_emails.carried_stats`). The mass-drop guard applies (the
   list only grows, so a drop is never expected).
-* Where it shows: `/bulletin/#area-emails` only (`eleventy/filters/committee.js` `cmAreaEmails` with
+* Where it shows: `/bulletin/#area-emails` (`eleventy/filters/committee.js` `cmAreaEmails` with
   `sources.area_emails`: `show` before "Show all N", the Subscribe button `subscribe_url`, the archive link
-  `archive_url`); Stay updated has the sign-up card (`subscribe_url`), never the list. Not in What's New, the feed, the
-  monthly digest or the search (the site search has the section itself: `eleventy/search-sections.js`). Without the
-  file the section still shows the button and the archive link, with one line: none listed yet.
+  `archive_url`); Stay updated has the sign-up card (`subscribe_url`), never the list. Since round 51 each e-mail is
+  also a **What's New** entry (`whatsnew.json`, made from these rows: `email_news` — §3, *is_new / What's New*), so
+  it is in the RSS feeds and can be among the search page's "Just added" (which reads What's New), and What's New's
+  counts (the hero's, the digest page's and the monthly toolkit's "N updates since …") count it. Not in the monthly
+  digest's lists (they read the full files, never this one or whatsnew.json — nothing is listed twice) nor in the site
+  search's index (the search has the section itself: `eleventy/search-sections.js`). Without the file the section
+  still shows the button and the archive link, with one line: none listed yet (and What's New has no e-mail).
 
 ### booth.json — the booth display's Drive files (About page)
 The files of the Drive panel folder's **booth** folder (any of these names: booth, mesa, kiosk / kiosko / kiosco,

@@ -3,7 +3,8 @@
 <footer class="site-footer mt-16 border-t border-line bg-surface text-sm text-muted" style="padding-bottom: env(safe-area-inset-bottom)">
   {#- The footer mirrors the header: "Explore" (the top-level pages), one list per dropdown group
       (Get involved, Committee — nav.primary items with children; a page's menu words, menuKey, where it has
-      them) and "Stay updated" (the Stay updated page — nav.footer group "hub" —, the official
+      them) and "Stay updated" (the Stay updated page — nav.footer group "hub" —, the two groups to join (round 51:
+      the committee's e-mail group and La Viña's WhatsApp group, config/site.yml links.google_group / lv_whatsapp), the official
       aagrapevine.org / aalavina.org sites, the nav.footer entries of group "stay" — Instagram and
       QR Post —, the RSS and calendar feeds). Under the about blurb: About us · neta65.org ·
       e-mail. The other site pages of group "site" (Accessibility, Saved pages & app, Search, Update
@@ -72,6 +73,17 @@
               where the column is narrowest for its words (site-footer-hub: areas/access.css, the footer at larger text). -#}
           {%- for f in nav.footer %}{% if f.group == "hub" %}
           <li class="flex"><a class="site-footer-hub inline-flex min-h-11 items-center gap-2 font-semibold text-ink hover:text-gv sm:pointer-fine:min-h-0" href="{{ f.url | lurl(L) }}"{% if pageKey == f.page %} aria-current="page"{% endif %}>{% icon f.icon, "size-4 shrink-0" %} <span class="min-w-0">{{ "nav.stay_updated_all" | t(L) }}</span></a></li>
+          {%- endif %}{% endfor %}
+          {#- (round 51) The two groups to join, right under it — the committee's e-mail group (Google Groups) and "LA
+              VIÑA", the WhatsApp group the La Viña office runs (La Viña's first on the Spanish pages; one whose setting
+              is empty is left out). They leave the site like the official sites below — the same small arrow and
+              screen-reader note —, but they are not those sites (site-footer-official, which the browser checks count,
+              is theirs alone): a long label wraps beside its icon instead, its last word and the arrow kept together
+              (the arrow stays at the words' end, never alone at the column's edge). -#}
+          {%- set ftJoins = [[site.links.google_group, "mail", "connect.gg_link", ""], [site.links.lv_whatsapp, "message-circle", "connect.wa_link", "es"]] %}
+          {%- for j in (ftJoins | reverse if L == "es" else ftJoins) %}{% if j[0] %}
+          {%- set jw = (j[2] | t(L)).split(" ") %}
+          <li class="site-footer-join flex"><a class="inline-flex min-h-11 items-center gap-2 hover:text-gv sm:pointer-fine:min-h-0" href="{{ j[0] }}" target="_blank" rel="noopener"{% if j[3] and j[3] != L %} hreflang="{{ j[3] }}"{% endif %}>{% icon j[1], "size-4 shrink-0" %} <span class="min-w-0">{% if jw.length > 1 %}{{ jw.slice(0, -1).join(" ") }} {% endif %}<span class="whitespace-nowrap">{{ jw | last }}{% icon "arrow-up-right", "ml-0.5 inline size-3.5 align-[-2px] text-faint max-[359px]:hidden" %}</span></span><span class="sr-only"> ({{ 'common.external' | t(L) }})</span></a></li>
           {%- endif %}{% endfor %}
           {#- The official sites next (La Viña first on the Spanish pages). They leave this site, among
               links that stay on it, so they carry a small arrow as well as the screen-reader note (not

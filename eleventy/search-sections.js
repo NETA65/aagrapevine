@@ -2,8 +2,9 @@
 // searchIndex, kind "section"): a search for "booth display", "exhibidor", "FAQ", "New to AA?" or "ASL" lands on the
 // section itself (/about/#booth-title …), not on the top of a long page where the visitor still has to look for it.
 // One line per section — the page, the heading's id on it, the i18n key of the heading's own words (so a result says
-// what the visitor will see), optionally the key of the line under it (the result's snippet) and a few more words it is
-// found by (search.sec.<id>.x, in src/_i18n/library.json: both languages are searched, as for the site's pages).
+// what the visitor will see), optionally the key of the result's snippet (the line under it, or words of its own) and a
+// few more words it is found by (search.sec.<id>.x, in src/_i18n/library.json: both languages are searched, as for
+// the site's pages).
 // A plain list (no Eleventy registration: this file is not in eleventy/filters/, whose files are loaded as plugins and
 // whose filters must all be used — test_unused_code). Keys are written out in full: test_unused_code counts a key as
 // read when the code names it.
@@ -13,13 +14,16 @@
 //   anchor  the id of the heading (or of the section) on that page: the [search] check (eleventy/seo-check.js
 //           searchProblems) says so when a page no longer has it — a heading renamed or removed
 //   title   the heading's i18n key (the page's own words) — titleVars(ctx): its {placeholders}, as the page fills them
-//   sub     the line under it (the result's snippet), or "" — subVars(ctx) likewise
+//   sub     the key of the result's snippet, or "" — subVars(ctx) likewise: the line under the heading, or words of
+//           the result's own, search.sec.<id>.s (where that line has several wordings, as stay-email's and
+//           stay-groups', or there is no line to borrow)
 //   x       the i18n key of the other words it is found by ("" none)
 //   icon    the result's icon (it must be in search.njk's ss-icons, as every icon an entry names)
 //   shown   optional, shown(ctx): false when the page leaves the section out (its heading shows only with data: the
 //           history's with config/history.yml's milestones; the Bulletin's "The Area's e-mails" with an e-mail, its
-//           Subscribe button or its archive link) — then it has no entry either, and nothing to check
-// ctx (library.js): { orientation, history, mail } — src/_data/orientation.js's lessons (their minutes),
+//           Subscribe button or its archive link; round 51's groups to join and the Read Aloud note with their links
+//           set) — then it has no entry either, and nothing to check
+// ctx (library.js): { orientation, history, mail, links } — links: config/site.yml `links` (missing — counts as set); src/_data/orientation.js's lessons (their minutes),
 // src/_data/history.js (config/history.yml: its items; null when it cannot be read — the section then counts as shown),
 // what the Bulletin's e-mails section shows (committee.js areaEmails of db.area_emails and config/site.yml
 // sources.area_emails: `shown`; missing — the section counts as shown).
@@ -71,9 +75,19 @@ export const SEARCH_SECTIONS = Object.freeze([
   { id: "bulletin-area-emails", page: "/bulletin/", anchor: "area-emails-title", title: "committee.mail.title", sub: "committee.mail.sub", x: "search.sec.bulletin-area-emails.x", icon: "mail",
     subVars: () => ({ nn: "Notes and Notables" }), shown: (ctx) => !ctx?.mail || ctx.mail.shown === true },
   // Stay updated (round 50: the calendar subscription and the e-mails had no result of their own; the e-mail section's line
-  // under its heading has two wordings — with the Area's list or without —, so its result says it in its own words)
+  // under its heading has three wordings — the digest's own, and with the Area's list "Also by e-mail: …" below a group
+  // to join or "Two lists: …" as the page's first section —, so its result says it in its own words)
+  // (round 51) the groups to join — the committee's e-mail group, La Viña's WhatsApp group: stay-updated.njk shows the
+  // section while one of the two links is set. Its line under the heading names the groups shown (three wordings:
+  // both, the e-mail group's alone, La Viña's alone), so its result too has words of its own that name neither
+  { id: "stay-groups", page: "/stay-updated/", anchor: "groups-title", title: "stay.groups_title", sub: "search.sec.stay-groups.s", x: "search.sec.stay-groups.x", icon: "users",
+    shown: (ctx) => !ctx?.links || !!(ctx.links.google_group || ctx.links.lv_whatsapp) },
   { id: "stay-calendar", page: "/stay-updated/", anchor: "calendar-title", title: "stay.cal_title", sub: "stay.cal_sub", x: "search.sec.stay-calendar.x", icon: "calendar-sync" },
   { id: "stay-email", page: "/stay-updated/", anchor: "email-title", title: "stay.email_title", sub: "search.sec.stay-email.s", x: "search.sec.stay-email.x", icon: "mail-open" },
+  // (round 51) Listen's note on Grapevine Read Aloud (listen.njk #read-aloud, both the page with episodes and the one
+  // without): there while links.gv_read_aloud is set
+  { id: "listen-read-aloud", page: "/listen/", anchor: "read-aloud-title", title: "connect.ra_title", sub: "search.sec.listen-read-aloud.s", x: "search.sec.listen-read-aloud.x", icon: "headphones",
+    shown: (ctx) => !ctx?.links || !!ctx.links.gv_read_aloud },
   // Use offline (round 50: "install", "app" — how to install the site as an app)
   { id: "offline-install", page: "/offline/", anchor: "app-steps-h", title: "pwa.app.title", sub: "pwa.app.steps_sub", x: "search.sec.offline-install.x", icon: "hard-drive-download" },
   // Meetings

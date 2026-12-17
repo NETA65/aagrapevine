@@ -771,10 +771,13 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
        Instagram. Since round 43 two of the things the committee made sit right after Documents: Presentations — no
        page of its own but a section of GVR / RLV 101 (orientation.njk #presentations: every ready-made deck, a card
        each), which its link lands on, by the name that page's own buttons have for it — and Games (/games/: the hub).
-       Stay updated (the e-mail digest, the calendars, RSS, the app) stays the last one. Eight tiles: two columns on
-       a phone (four rows; the names only: each page's line from 640px), four from 1024px (two even rows) — fewer
-       where larger text leaves the longest name no room (home.css 8). One, two or four columns, never three: eight
-       fill each of them, so a tile more or less means looking at the columns again. (Without any deck file —
+       Stay updated (the e-mail digest, the calendars, RSS, the app — and, since round 51, the groups to join: its
+       line names them while config/site.yml sets links.google_group or lv_whatsapp, stay.short_desc, and has the
+       words from before round 51 with neither, stay.short_desc_nogroup, as the page's own description and its
+       search result) stays the last one. Eight tiles: two columns on a phone (four rows; the names only: each page's
+       line from 640px), four from 1024px (two even rows) — fewer where larger text leaves the longest name no room
+       (home.css 8). One, two or four columns, never three: eight fill each of them, so a tile more or less means
+       looking at the columns again. (Without any deck file —
        src/_data/presentations.js — GVR / RLV 101 has no #presentations: the tile is that page's own then, so there
        are still eight.)
     ===================================================================== -#}
@@ -788,7 +791,8 @@ pageStyles: ["/assets/css/home.css", "/assets/vendor/lite-yt-embed.css"]
   { url: "/published/", icon: "award", key: "nav.published", desc: "nav.published_desc" },
   { url: "/photos/", icon: "images", key: "nav.photos", desc: "nav.photos_desc" },
   { url: "/instagram/", icon: "instagram", key: "nav.instagram", desc: "home.ig_sub" },
-  { url: "/stay-updated/", icon: "bell-ring", key: "nav.stay_updated", desc: "stay.short_desc" }
+  { url: "/stay-updated/", icon: "bell-ring", key: "nav.stay_updated",
+    desc: "stay.short_desc" if (site.links.google_group or site.links.lv_whatsapp) else "stay.short_desc_nogroup" }
 ] -%}
 <section class="section pt-0" aria-labelledby="more-title">
   <div class="container-page home-more-box">

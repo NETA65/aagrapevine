@@ -875,6 +875,14 @@ controls named by their item, the words still to come inside `<span data-nosnipp
 line that may go to the next sheet …; `Pass2Scripts`
 runs `media.js`, `community.js` and `home.js` in the pretend page and the media filters in Node.)
 
+Round 51 (December 2026) adds `test_r51_connect.py`: the two groups to join (`config/site.yml` `links.google_group`,
+`lv_whatsapp`) in the footer's *Stay updated* column in a real browser — at larger text on phones and tablets the
+small ↗ stays on the line of its label's last word, never alone at the column's edge. (Its offline twin,
+`tests/test_r51_connect.py`, builds the pages itself and checks the footer column, the GVR / RLV checklist's *Stay up
+to date*, the Grapevine Read Aloud note on /read/, /listen/ and /accessibility/, and the same pages with links
+emptied. `tests/test_r51_whatsnew_mail.py` checks the Area's e-mails on What's New and in the RSS feeds, on data of
+its own.)
+
 Job `tests` (45 min since round 40 — about 4,400 tests, 32–33 minutes on a slow runner —, 35 from November 2026, 25 from October 2026, 15 before; about 6 minutes on a quiet runner, 25 on a slow one before round 40, since `GateLists` moved to its own workflow,
 `gate-lists.yml`, in November 2026): Python 3.12,
 `pip install -r requirements.txt`, Node.js 22 + `npm ci` (the tests that run the site's own JavaScript
@@ -962,6 +970,11 @@ does).
 The rest of these modules — and all of `test_r46_digest.py` — is code on files and settings of their own, and the
 gate runs it; committee edits (`tests/committee_edits.py`) turn the OIAA setting off and write `show: "5"` and the
 sign-up address without its `https://`, so the gate-list check proves none of it needs the committee's values.
+Round 51 added no list entry: `test_r51_connect.py` and the round's changes to `test_stay_updated.py`,
+`test_seo_head.py` and `test_r35_head.py` follow `config/site.yml`'s `links.google_group`, `lv_whatsapp` and
+`gv_read_aloud` (an empty one: its part left out — `EmptySettings` builds the pages with links emptied), and
+`test_r51_whatsnew_mail.py` checks the code on e-mails of its own (its `RealData` runs the day's
+`data/raw/area_emails.json` through the same code, with no fixed expectation of it), so the gate runs them all.
 
 ### `dependabot.yml`
 

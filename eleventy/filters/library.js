@@ -1073,11 +1073,17 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       arcWords = words.length ? [...words, ...wordsOf([both("search.kw.published_archive")])].join(" ") : "";
     });
   }
+  // (round 51) Stay updated's line names its groups to join only while one is set (config/site.yml links.google_group /
+  // lv_whatsapp — the page's #groups section): with neither, the words from before round 51, as the page's own
+  // description (stay-updated.njk's descKey) and Home's tile (index.njk moreLinks) choose them. No `links` at all
+  // counts as set, as eleventy/search-sections.js's shown(ctx) does.
+  const noGroup = !!(site && site.links) && !(site.links.google_group || site.links.lv_whatsapp);
   for (const p of pages) {
     const pk = p.page || p.url.replace(/^\/|\/$/g, "") || "home";
     if (seenPage.has(p.url)) continue;
     seenPage.add(p.url);
-    const desc = tryKey(helpers, p.descKey || `search.page_desc.${pk}`, lang) || tryKey(helpers, `search.page_desc.${pk}`, lang);
+    const own = pk === "stay-updated" && noGroup ? "search.page_desc_nogroup.stay-updated" : `search.page_desc.${pk}`;
+    const desc = tryKey(helpers, p.descKey || own, lang) || tryKey(helpers, own, lang);
     push({
       id: "page:" + pk,
       k: "page",
@@ -1186,7 +1192,8 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
     let history = null;
     try { history = historyData(); } catch { history = null; } // (a file the build itself refuses: its page says so)
     // (mail: what the Bulletin's "The Area's e-mails" shows — bulletin.njk leaves the section out when it has nothing)
-    const ctx = { orientation: orientationData(), history, mail: areaEmails(db && db.area_emails, site) };
+    // (links: config/site.yml `links` — round 51's groups and Read Aloud note show only with theirs set)
+    const ctx = { orientation: orientationData(), history, mail: areaEmails(db && db.area_emails, site), links: site && site.links };
     for (const sec of SEARCH_SECTIONS) {
       if (!seenPage.has(sec.page)) continue;
       if (typeof sec.shown === "function" && !sec.shown(ctx)) continue; // (the page leaves it out: nothing to find)

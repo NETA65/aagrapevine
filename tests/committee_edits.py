@@ -265,6 +265,11 @@ def apply_committee_edits(root: Path) -> list[str]:
             (r"^(links:\n)", '\\1  committee_flyers: "https://example.org/flyers"\n  gv_store_es: "https://example.org/tienda"\n',
              1, "links: a new link nobody reads yet, and a Spanish twin no page shows yet"),
             (r"^  lv_apps:.*\n", "", 1, "links.lv_apps deleted, a link a page reads (a slip)"),
+            # (round 51) both groups to join taken off every page, as the settings' note invites ("Leave one empty to
+            # take it off every page"): no /stay-updated/#groups, no footer or GVR link, "Two lists: …" over the digest,
+            # the description, Home's tile and the page's search result in the words from before round 51
+            (r'^(  google_group:\s*)"[^"]*"', r'\1""', 1, "links.google_group emptied (the e-mail group off every page)"),
+            (r'^(  lv_whatsapp:\s*)"[^"]*"', r'\1""', 1, "links.lv_whatsapp emptied (La Viña's WhatsApp group too)"),
             (r"^(price_changes:\n)", '\\1  - key: "2028-01"\n    effective: "someday"\n', 1, "a price change with a mistake"),
             # the committee's videos and recordings (site.media): a key renamed where the About page names it too, a
             # recording's key renamed, a video's length changed (a longer file put in its place)

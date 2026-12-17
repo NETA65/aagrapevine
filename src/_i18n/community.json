@@ -64,6 +64,8 @@
   "community.wn.doc_en": { "en": "Document in English", "es": "Documento en inglés" },
   "community.wn.doc_es": { "en": "Document in Spanish", "es": "Documento en español" },
   "community.wn.doc_fr": { "en": "Document in French", "es": "Documento en francés" },
+  "community.wn.mail_en": { "en": "E-mail in English", "es": "Correo en inglés" },
+  "community.wn.mail_es": { "en": "E-mail in Spanish", "es": "Correo en español" },
   "community.wn.since": { "en": "New since your last visit ({date}): {count}", "es": "Desde tu última visita ({date}): {count}" },
   "community.wn.since_today": { "en": "earlier today", "es": "hoy, más temprano" },
   "community.wn.since_pill": { "en": "New for you", "es": "Nuevo para ti" },

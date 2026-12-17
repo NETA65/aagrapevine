@@ -100,7 +100,9 @@
                  { href: "https://www.aagrapevine.org", label: "aagrapevine.org", icon: "globe", tone: "lv" } ], lang,
                  { lead: "One optional short line under the heading." }) }}
             each link: href, label, text (optional one line), icon, tone "gv" | "lv" | "grape" | "vine",
-            lang (hreflang when the page it opens is in the other language). One row alone, e.g.
+            lang (hreflang when the page it opens is in the other language), labelLang (the label's own language
+            when it is not the page's: lang="…" on it — the search's "Just added", an Area e-mail's English subject
+            on /es/). One row alone, e.g.
             in a call body: {{ ui.heroAsideLink({ href, label, icon, tone }, lang) }}.
         ui.heroAsideMedia(title, items, lang, opts)             picture(s) + title + link
             {{ ui.heroAsideMedia("From Instagram", [
@@ -328,7 +330,7 @@
 {%- set ic = it.icon or "arrow-right" -%}
 <a class="hero-aside-link" href="{{ it.href }}"{% if ext %} target="_blank" rel="noopener"{% endif %}{% if it.lang and it.lang != lang %} hreflang="{{ it.lang }}"{% endif %}>
   <span class="hero-aside-link-icon is-{{ it.tone or 'gv' }}">{% icon ic, "size-4" %}</span>
-  <span class="hero-aside-link-body"><span class="hero-aside-link-label">{{ it.label }}</span>{% if it.text %}<span class="hero-aside-link-text"{% for k, v in it.textAttrs %} {{ k }}="{{ v }}"{% endfor %}>{{ it.text }}</span>{% endif %}</span>
+  <span class="hero-aside-link-body"><span class="hero-aside-link-label"{% if it.labelLang and it.labelLang != lang %} lang="{{ it.labelLang }}"{% endif %}>{{ it.label }}</span>{% if it.text %}<span class="hero-aside-link-text"{% for k, v in it.textAttrs %} {{ k }}="{{ v }}"{% endfor %}>{{ it.text }}</span>{% endif %}</span>
   {% icon go, "hero-aside-link-go size-4 shrink-0" %}{% if ext %}<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span>{% endif %}
 </a>
 {%- endmacro %}

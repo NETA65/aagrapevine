@@ -766,10 +766,14 @@ def title_of(item: dict, lang: str) -> str:
 
 
 def group_of(item: dict) -> str:
-    """Which What's New group an item belongs to (community.js groupOf)."""
+    """Which What's New group an item belongs to (community.js groupOf). (Round 51) One of the Area's e-mails (kind
+    "email") is the Bulletin's, as on What's New — the digest reads no file that has them (NEWS_SOURCES), so this only
+    keeps the two rules alike."""
     k = item.get("kind")
     if k in ("announcement", "event", "article", "episode", "post", "topic"):
         return k
+    if k == "email":
+        return "announcement"
     if k == "video":
         return "drive" if item.get("source") == "drive" else "video"
     if k == "pdf":

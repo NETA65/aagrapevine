@@ -17,6 +17,7 @@ pageScripts: ["/assets/js/read.js"]
     the archive becomes two columns; the issue cards lay themselves out by their
     OWN width (container queries, @container / @4xl: …), not the screen's. -#}
 {% import "macros/ui.njk" as ui with context %}
+{% import "macros/connect.njk" as connect with context %}
 {%- set SSR_ARCHIVE = readSsrArchive -%}{#- earlier issues shown here; the rest: /read-archive.json (read.js SSR_ARCHIVE) -#}
 {%- set SSR_ROWS = readSsrRows -%}{#- the stories of each of those the page holds; the rest: /read-archive.json `more` (read.js SSR_ROWS) -#}
 {%- set spot = db.spotlight | readSpotlight -%}
@@ -335,6 +336,9 @@ pageScripts: ["/assets/js/read.js"]
       </div>
       <a class="btn-primary shrink-0" href="{{ '/shop/' | lurl(lang) }}#subscriptions">{{ "read.paywall_cta" | t(lang) }} {% icon "arrow-right", "size-4" %}</a>
     </div>
+    {#- (round 51) Grapevine Read Aloud: the stories of aagrapevine.org read aloud in Chrome — right under the note on
+        where the stories open (macros/connect.njk readAloud; config/site.yml links.gv_read_aloud) -#}
+    {{ connect.readAloud(lang, { class: "mt-4" }) }}
   </section>
 
   {#- ---------- Archive ---------- -#}

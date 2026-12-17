@@ -33,7 +33,8 @@ setting is empty (carried_stats).
 ONE request a run (no retry, a 20-second timeout, the answer read up to MAX_BYTES), in the nightly full update and
 the midday and evening refreshes (run_all REFRESH_ALSO) — and in a push's quick run that changed archive_url or this
 file (scripts/ops/push_modules.py). build_data.py → data/site/area_emails.json → /bulletin/#area-emails
-(src/pages/bulletin.njk; contract: docs/DATA_SCHEMA.md → "area_emails.json").
+(src/pages/bulletin.njk; contract: docs/DATA_SCHEMA.md → "area_emails.json") — and, since round 51, one What's New
+entry per e-mail (build_data.email_news → whatsnew.json → /whats-new/ and the RSS feeds).
 
 A NOTE ON MAILCHIMP'S ROBOTS.TXT
   campaign-archive.com/robots.txt asks every robot but the social networks' link previews to stay away ("Disallow:

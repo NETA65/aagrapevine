@@ -463,7 +463,9 @@ class WholeBuild(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
         env = {"source": "area_emails", "updated": "2026-12-10T14:00:00Z", "attempted": "2026-12-10T14:00:00Z",
-               "ok": True, "error": None, "stats": {"listed": 2}, "items": [raw_item(1, "2026-12-03"), raw_item(2, "2026-12-01")]}
+               "ok": True, "error": None, "stats": {"listed": 2},
+               "items": [raw_item(1, "2026-12-03", first_seen="2026-12-10T14:00:00Z"),
+                         raw_item(2, "2026-12-01", first_seen="2026-12-10T14:00:00Z")]}
         (self.raw / "area_emails.json").write_text(json.dumps(env), encoding="utf-8")
         (self.tmp / "g.yml").write_text("keep: []\n", encoding="utf-8")
         (self.tmp / "o.yml").write_text("{}\n", encoding="utf-8")
@@ -489,8 +491,16 @@ class WholeBuild(unittest.TestCase):
         row = next(r for r in got["status"]["sources"] if r["source"] == "area_emails")
         self.assertEqual((row["ok"], row["count"], row["label"]), (True, 2, "The Area's e-mails (NETA 65's Mailchimp archive)"))
         self.assertNotIn("area_emails", got["whatsnew"].get("counts", {}))
-        self.assertFalse(any(str(i.get("id", "")).startswith("mail:") for i in got["whatsnew"]["items"]),
-                         "not in What's New (nor the monthly digest, which reads it)")
+        # (round 51, the owner: "the mailchimp new email didnt show up on whats new") — each e-mail is a What's New
+        # entry now, on the day it was sent — found on a later day, at the top of that day: 11:59:59 PM Central
+        # (build_data.email_news_ts) —, saying "New" as /bulletin/ does (tests/test_r51_whatsnew_mail.py)
+        mails = [i for i in got["whatsnew"]["items"] if str(i.get("id", "")).startswith("mail:")]
+        self.assertEqual([(i["id"], i["wn_date"]) for i in mails], [("mail:eepurl.com/e1", "2026-12-04T05:59:59Z"),
+                                                                     ("mail:eepurl.com/e2", "2026-12-02T05:59:59Z")])
+        rows = {r["id"]: r for r in got["area_emails"]["items"]}
+        for i in mails:
+            self.assertEqual((i["title"], i["url"], i["is_new"]), (rows[i["id"]]["title"], rows[i["id"]]["url"],
+                                                                   rows[i["id"]]["is_new"]))
 
     def test_a_builder_that_fails_keeps_the_last_file(self):
         self.build()
@@ -800,13 +810,17 @@ class Pages(unittest.TestCase):
                 self.assertIn(f'href="{htmlmod.escape(want)}" target="_blank" rel="noopener"', main)
                 past = ("/es" if lang == "es" else "") + "/bulletin/#area-emails"
                 self.assertIn(f'href="{past}"', main)
-                # the head names both lists (not "Monthly digest" over the Area's card too)
+                # the head names both lists (not "Monthly digest" over the Area's card too): since round 51 "Also by
+                # e-mail: …" below a group to join, "Two lists: …" as the page's first section — the committee may
+                # empty both groups' links (config/site.yml links.google_group / lv_whatsapp), so the words are
+                # followed from the page, never from the settings (tests/test_r51_connect.py EmptySettings: each case)
+                both = "stay.email_sub_both" if '<section id="groups"' in pg else "stay.email_sub_two"
                 self.assertIn(t("stay.email_eyebrow_both", lang), text(head))
-                self.assertIn(t("stay.email_sub_both", lang), text(head))
+                self.assertIn(t(both, lang), text(head))
                 self.assertNotIn(t("stay.email_sub", lang), text(head))
                 if lang == "es":
                     self.assertIn("en inglés", area, "the Spanish card says the e-mails are in English")
-                    self.assertIn("en inglés", t("stay.email_sub_both", lang))
+                    self.assertIn("en inglés", t(both, lang))
                     self.assertEqual(main.count('<span lang="en">Notes and Notables</span>'), 1)
 
 

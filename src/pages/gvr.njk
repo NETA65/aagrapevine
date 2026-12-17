@@ -179,8 +179,10 @@ pageScripts: ["/assets/js/read.js"]
                 <span>{{ ("read.gvr.s_" + s.id + "_t") | t(lang) }}</span>
               </label>
               <div class="read-check-body">
-                {#- (s_meeting names where the committee meets: config/site.yml meeting.platform) -#}
-                <p class="text-sm leading-relaxed text-muted">{{ ("read.gvr.s_" + s.id) | t(lang, { platform: site.meeting.platform or "Zoom" }) }}</p>
+                {#- (s_meeting names where the committee meets: config/site.yml meeting.platform; "Stay up to date" names
+                    the two groups to join — round 51 — while both are set: s_updates_groups) -#}
+                {%- set sKey = "read.gvr.s_updates_groups" if (s.id == "updates" and L.google_group and L.lv_whatsapp) else "read.gvr.s_" + s.id %}
+                <p class="text-sm leading-relaxed text-muted">{{ sKey | t(lang, { platform: site.meeting.platform or "Zoom" }) }}</p>
                 {#- (gap-y-2 since round 50, a11y-6: with a mouse the links are 20px tall; wrapped onto two rows they
                     were 21px apart — now 28, so each keeps a 24px target of its own, WCAG 2.5.8) -#}
                 <p class="mt-1 flex flex-wrap gap-x-4 gap-y-2 text-sm">
@@ -203,6 +205,12 @@ pageScripts: ["/assets/js/read.js"]
                   {% elif s.id == "subscribe" %}
                     <a class="link tap-link" href="{{ '/shop/' | lurl(lang) }}#carry">{{ "read.subs.ctm_eyebrow" | t(lang) }}</a>
                   {% elif s.id == "updates" %}
+                    {#- (round 51) the two groups first — the committee's e-mail group (its own words: "reminders and
+                        updates for GVRs") and La Viña's WhatsApp group (for RLVs; first on /es/) — then the digest and RSS -#}
+                    {%- set gvJoins = [[L.google_group, "connect.gg_link", ""], [L.lv_whatsapp, "connect.wa_link", "es"]] %}
+                    {%- for j in (gvJoins | reverse if lang == "es" else gvJoins) %}{% if j[0] %}
+                    <a class="link tap-link" href="{{ j[0] }}" target="_blank" rel="noopener"{% if j[2] and j[2] != lang %} hreflang="{{ j[2] }}"{% endif %}>{{ j[1] | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+                    {%- endif %}{% endfor %}
                     <a class="link tap-link" href="{{ '/digest/' | lurl(lang) }}">{{ "nav.digest" | t(lang) }}</a>
                     <a class="link tap-link" href="{{ '/feed.xml' | lurl(lang) }}">{{ "feeds.rss" | t(lang) }}</a>
                   {% elif s.id == "district" %}

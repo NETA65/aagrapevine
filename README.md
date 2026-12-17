@@ -639,11 +639,12 @@ official Grapevine, La Viña and AA document and the committee's own files (repo
 flyers, forms) in one page to search and filter, `/documents/`: the Library, a top link, and the Portfolio until
 round 41 — see [Documents](#documents-committee--documents) —, photos, bulletin, games, tracker).
 The Bulletin was called *Announcements* (`/announcements/`); that address forwards to `/bulletin/` the same way.
-Instagram and QR Post (`/share/`) are in the footer's *Stay updated* column, after the two magazine sites;
-accessibility, Saved pages & app (`/offline/`: the pages saved on the device and the steps to install the
-site), search and status in its bottom bar; the phone menu lists them all under *More*. The install steps
-used to be a page of their own; old links to it forward to `/offline/#steps` (a guide's own `#anchor`,
-like `#android`, is kept).
+Instagram and QR Post (`/share/`) are in the footer's *Stay updated* column, after the Stay updated page, the
+two groups to join (since round 51: the committee's e-mail group and La Viña's WhatsApp group, from `config/site.yml`
+`links:` — not in the menus) and the two magazine sites; accessibility, Saved pages & app (`/offline/`: the pages
+saved on the device and the steps to install the site), search and status in its bottom bar; the phone menu lists
+these pages all under *More*. The install steps used to be a page of their own; old links to it forward to
+`/offline/#steps` (a guide's own `#anchor`, like `#android`, is kept).
 Each piece of information has one home page; other pages only link to it.
 
 **Wording on the site** (both languages): visitors read "document(s)" / "documento(s)", never "PDF", and
@@ -1025,12 +1026,13 @@ Common changes:
 | Contact e-mail (also where the story recorder's *Email it to the committee* device report is addressed) | `site:` → `contact_email` and `meeting:` → `chair_email` |
 | The offices' addresses for *Tell the office* (GVR / RLV corner → Pass it on, and its handover sheet) | `links:` → `gvr_office_email`, `rlv_office_email` (any e-mail address; both `gvrc@aagrapevine.org` since round 50 — see [the GVR / RLV corner](#the-gvr--rlv-corner-pass-it-on-and-the-question-of-the-day)) |
 | The *New to AA?* card's aa.org links (Meetings, the 404 page) | `links:` → `aa_find`, `aa_is_aa_for_you`, `aa_meeting_guide` (each with its `_es` twin for `/es/`); its AA offices are the `meetings:` → `feeds` with `in_area: true` |
+| The groups to join (since round 51: Stay updated `#groups`, the footer's *Stay updated* column, the GVR / RLV checklist's *Stay up to date*) and the Grapevine Read Aloud note (Read, Listen, Accessibility) | `links:` → `google_group` (the committee's e-mail group on Google Groups), `lv_whatsapp` (the invite link of La Viña's WhatsApp group: if the La Viña office resets it, put the new one here), `gv_read_aloud` (the extension's Chrome Web Store page). `""` takes one off every page — see [how-to/settings.md](how-to/settings.md#311-links--official-links-used-across-the-site) |
 | Which Drive panels are shown | `drive:` → `min_panel` |
 | The offices whose Grapevine meetings are listed (our Area and nearby) | `meetings:` → `feeds` (each with `region_label`; `enabled: false` hides the list) |
 | How long the daily PDF search runs | `sources:` → `crawler:` → `minutes_per_run` (default 40; **`0` pauses the PDF search** — everything else keeps updating) |
 | Instagram: official method only | `sources:` → `instagram:` → `anonymous: false` (see [section 9](#9-instagram-how-the-site-reads-it-please-read)) |
 | Another website's calendar on the Events page | `sources:` → `ics_feeds:` (instructions in the comments there) |
-| The Area's e-mails on the Bulletin page (`/bulletin/#area-emails`, since December 2026: NETA 65's Mailchimp archive, read by the robot; the sign-up button) | `sources:` → `area_emails:` → `archive_url` (`""` stops the reading), `subscribe_url` (`""`: no button), `show` (how many before *Show all*) — see [how-to/settings.md](how-to/settings.md#36-sources--what-the-robot-reads) |
+| The Area's e-mails on the Bulletin page (`/bulletin/#area-emails`, since December 2026: NETA 65's Mailchimp archive, read by the robot; the sign-up button — since round 51 each e-mail is also on What's New and in the RSS feeds) | `sources:` → `area_emails:` → `archive_url` (`""` stops the reading), `subscribe_url` (`""`: no button), `show` (how many before *Show all*) — see [how-to/settings.md](how-to/settings.md#36-sources--what-the-robot-reads) |
 | Monthly digest: stories per magazine issue / items per section | `digest:` → `highlights`, `per_section` |
 | New prices AA Grapevine announced (subscriptions, books) | `price_changes:` — see [below](#when-grapevine-announces-new-prices) |
 | The site's public address | `site:` → `url` (see [custom domain](#12-using-your-own-address-custom-domain)) |
@@ -2176,7 +2178,8 @@ Nothing to do here: every update writes all of it, in both languages.
   similar flyers, the month's magazines — are marked, so a page is dated anew only when its own event changes. The first publish after round 43 dates every
   event page once — its heading names its day now — and tells IndexNow about the 180 pages that are new in the sitemap.)
 - **Structured data** (schema.org): a small block on every page that tells machines who runs the site (the
-  committee, part of NETA 65, with its page on neta65.org — never a person's name), what kind of page it is,
+  committee, part of NETA 65, with its page on neta65.org and, since round 51, its own e-mail group — never a
+  person's name, never the magazines' accounts nor La Viña's WhatsApp group), what kind of page it is,
   where it sits on the site (Home → GVR / RLV 101 → a session) and, on *Share your story* (`/contribute/`), the
   questions and answers the page shows. Since round 35 it is at the end of each page's `<head>`, about 6 KB into
   the page: Googlebot reads only the first 2 MB of a page, and at the end of `/photos/` (about 1.5 MB) it had come
@@ -2277,7 +2280,8 @@ Nothing to do here: every update writes all of it, in both languages.
     292,000 and 320,000 — so an AI tool that stops reading after 100,000 characters now reaches the Fall Assembly
     and all of 2027;
   - **`/llms.txt`** and **`/es/llms.txt`**: a short plain-text guide to the site for AI tools (who runs it — and
-    that it is not AA Grapevine's or A.A.W.S.'s site —, the monthly meetings as rules, the main pages with their
+    that it is not AA Grapevine's or A.A.W.S.'s site —, since round 51 the committee's e-mail group for its
+    announcements, the monthly meetings as rules, the main pages with their
     descriptions, and since round 37 *Upcoming events*: the series' pages, then the coming events' pages, soonest
     first, at most 20, each with its title and description, a series' line always with its next date — never a
     cancelled event), made at every build from the
@@ -2792,12 +2796,19 @@ under "Committee", committee shorthand in the menus and about 250 KB of fonts on
   where they first appear on Home, the GVR / RLV corner, GVR / RLV 101 and Meetings: a tap (or Enter) shows what the
   word means, in English or Spanish. The whole list is on the GVR / RLV corner (`/gvr/#glossary`). The words are in
   `src/_i18n/glossary.json`; a page marks a sentence with `| gloss(lang)` (`eleventy/filters/glossary.js`).
-- **Stay updated** (`/stay-updated/`, `/es/stay-updated/`) gathers every way to keep up: the monthly digest (read it,
-  or ask the chair to send it each month — a ready-made message to the committee's address; to stop it, write to the
-  same address), the calendars to subscribe to (events, story deadlines), this month's dates and the weekly open
-  meetings as files, the RSS feed, Instagram, YouTube, the podcasts, the app and saved pages, the QR Post and a
-  WhatsApp message. The footer's *Stay updated* column starts with it, and the phone menu's *More* lists it. Its
-  words don't promise the automatic monthly e-mail (*Monthly e-mail digest*: off until its SMTP secrets are set, which
+- **Stay updated** (`/stay-updated/`, `/es/stay-updated/`) gathers every way to keep up: since round 51 first the
+  two groups to join (`#groups`, La Viña's first on `/es/`) — the committee's own e-mail group on Google Groups
+  (announcements only: only the committee posts; anyone can ask to join with a Google account, or write to the
+  committee to be added without one, and anyone can read the past posts) and "LA VIÑA", the WhatsApp group the La
+  Viña office runs (in Spanish; its card says the other members may see your phone number) —, then the monthly
+  digest (read it, or ask the chair to send it each month — a ready-made message to the committee's address; to stop
+  it, write to the same address), the calendars to subscribe to (events, story deadlines), this month's dates and the
+  weekly open meetings as files, the RSS feed, Instagram, YouTube, the podcasts, the app and saved pages, the QR Post
+  and a WhatsApp message. The footer's *Stay updated* column starts with it (the two groups right under it), and the
+  phone menu's *More* lists it; the GVR / RLV corner's checklist names the two groups too (*Stay up to date*). The
+  groups' links are `config/site.yml` `links: google_group` and `lv_whatsapp`: `""` takes one off every page (both
+  empty: no `#groups` section), and a new WhatsApp invite link (if the La Viña office resets it) goes there. The
+  page's words don't promise the automatic monthly e-mail (*Monthly e-mail digest*: off until its SMTP secrets are set, which
   the build can't see); once it is on, `stay.email_join_text` and `stay.email_leave` in `src/_i18n/stay.json` may
   say so. The story deadlines calendar's "Step-by-step help" link (to `/contribute/#deadlines-calendar`) shows only
   while a dated deadline is open — that section of Share your story is left out otherwise — and the same goes for

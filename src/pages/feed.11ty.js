@@ -15,6 +15,10 @@
 // meeting were four items with one title and one description, only their links apart) and its description starts
 // with that line (an outside calendar's event had no other words: "Events"). Its place is readable; how to join
 // never is (its place goes through withoutJoinDetails: since the round-50 review the place alone, never its day).
+// Since round 51 the Area's e-mails are What's New entries too (build_data.email_news): an item each — its subject,
+// its link to the e-mail on Mailchimp, NETA 65 · "Area e-mail" / "Correo del Área" (kind.email: its <category>, as
+// the magazine covers' have theirs), and on the Spanish feed "Correo en inglés" and <dc:language>en</dc:language>:
+// the subject is the Area's own English words, never translated (community.js prep _titleLang).
 import { prepareWhatsNew, hrefOf, escapeXml as x, itemIssueName, eventWhen, eventWhere } from "../../eleventy/filters/community.js";
 import { eventLinkPlan } from "../../eleventy/filters/event-links.js";
 import { meetingTitleParts } from "../../eleventy/filters/media.js";
@@ -98,9 +102,13 @@ export function render(data) {
     const title = day ? `${name} — ${day}` : name;
     const link = abs(site, hrefOf(it, lang, links)) || home;
     const summary = withoutJoinDetails(String(pick(it, "summary", lang) || "")).trim();
-    // (the magazine covers added on a day — build_data.cover_news — are the magazines' work, not a committee upload)
-    const groupLabel = it.extra?.covers ? t("community.wn.covers_kind") : t(`community.group.${it._group}`);
+    // (the magazine covers added on a day — build_data.cover_news — are the magazines' work, not a committee upload;
+    // an Area e-mail is one, not a bulletin post)
+    const groupLabel = it.extra?.covers ? t("community.wn.covers_kind")
+      : it.kind === "email" ? t("kind.email") : t(`community.group.${it._group}`);
     const source = sourceName(it);
+    // a title in another language than the feed's that nobody translates (an Area e-mail's English subject)
+    const ownLang = it._titleLang && it._titleLang !== lang ? it._titleLang : "";
 
     // Description: HTML (escaped) — summary, a context line, auto-translation note.
     const bits = [];
@@ -117,6 +125,7 @@ export function render(data) {
     if (it.kind === "article" && it.extra?.issue_label) ctx.push(itemIssueName(it, lang)); // La Viña's: "September–October 2026"
     if (it.kind === "article" && it.extra?.free === false) ctx.push(t("community.wn.subscriber"));
     if (it.kind === "episode" && it.extra?.show_name) ctx.push(it.extra.show_name);
+    if (it.kind === "email" && ownLang) ctx.push(t(`community.wn.mail_${ownLang}`));      // "Correo en inglés"
     bits.push(`<p><em>${esc(ctx.filter(Boolean).join(" · "))}</em></p>`);
     if (Array.isArray(it.machine) && it.machine.includes(lang)) bits.push(`<p><small>${esc(t("common.auto_translated"))}</small></p>`);
     // Site-relative images (cached Instagram / PDF / article thumbnails) become absolute.
@@ -133,6 +142,7 @@ export function render(data) {
     out.push(`<category>${x(groupLabel)}</category>`);
     if (source && source !== groupLabel) out.push(`<category>${x(source)}</category>`);
     if (it.extra?.author && it.extra.author !== "Anonymous") out.push(`<dc:creator>${x(it.extra.author)}</dc:creator>`);
+    if (ownLang) out.push(`<dc:language>${x(ownLang)}</dc:language>`);
     const audio = it.kind === "episode" ? it.extra?.audio_url : null;
     if (audio && /^https?:/.test(audio)) {
       const ext = (audio.split("?")[0].match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
@@ -154,6 +164,6 @@ function sourceName(it) {
   if (it.source === "podcast") return it.extra?.show_name || "Podcast";
   if (it.source === "youtube") return "YouTube";
   if (it.source === "instagram") return "Instagram";
-  if (it.source === "drive" || it.source === "committee") return "NETA 65";
+  if (it.source === "drive" || it.source === "committee" || it.source === "neta65") return "NETA 65";   // (neta65: the Area's e-mails)
   return "";
 }

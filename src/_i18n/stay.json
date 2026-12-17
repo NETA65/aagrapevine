@@ -1,5 +1,9 @@
 {
   "stay.meta_desc": {
+    "en": "Every way to keep up with the NETA 65 Grapevine & La Viña committee: groups to join, the monthly digest, calendars, RSS and the app.",
+    "es": "Todas las formas de seguir al comité de Grapevine y La Viña de NETA 65: grupos para unirte, el resumen mensual, calendarios, RSS y la app."
+  },
+  "stay.meta_desc_nogroup": {
     "en": "Every way to keep up with the NETA 65 Grapevine & La Viña committee: the monthly digest, phone calendars, the RSS feed, Instagram, the app and WhatsApp.",
     "es": "Todas las formas de seguir al comité de Grapevine y La Viña de NETA 65: el resumen mensual, calendarios para el teléfono, RSS, Instagram, la app y WhatsApp."
   },
@@ -13,6 +17,45 @@
   },
   "stay.hero_digest": { "en": "Monthly digest", "es": "Resumen mensual" },
   "stay.hero_calendar": { "en": "Events calendar", "es": "Calendario de eventos" },
+  "stay.groups_eyebrow": { "en": "Stay connected", "es": "Mantente en contacto" },
+  "stay.groups_title": { "en": "Join a group", "es": "Únete a un grupo" },
+  "stay.groups_sub_both": {
+    "en": "Join once and the news comes to you: our committee's e-mail group, and La Viña's group on WhatsApp.",
+    "es": "Únete una vez y las noticias te llegan solas: el grupo de La Viña en WhatsApp y el grupo de correo de nuestro comité."
+  },
+  "stay.groups_sub_gg": {
+    "en": "Join once and the news comes to you: our committee's e-mail group.",
+    "es": "Únete una vez y las noticias te llegan solas: el grupo de correo de nuestro comité."
+  },
+  "stay.groups_sub_wa": {
+    "en": "Join once and the news comes to you: La Viña's group on WhatsApp.",
+    "es": "Únete una vez y las noticias te llegan solas: el grupo de La Viña en WhatsApp."
+  },
+  "stay.gg_title": { "en": "Our e-mail group", "es": "Nuestro grupo de correo" },
+  "stay.gg_text": {
+    "en": "Our news as it happens, in your inbox: committee events and speakers, Grapevine and La Viña news, reminders for GVRs and RLVs. Only the committee posts: no replies from other members. Free, and you can leave at any time.",
+    "es": "Nuestras noticias en cuanto salen, en tu correo: eventos y oradores del comité, novedades de La Viña y Grapevine, recordatorios para los RLV y GVR. Solo el comité publica: no hay respuestas de otros miembros. Es gratis y puedes salirte cuando quieras."
+  },
+  "stay.gg_join": { "en": "Ask to join", "es": "Pide unirte" },
+  "stay.gg_how": {
+    "en": "Joining takes a Google account, which can use any e-mail address, and someone on the committee approves each request. No account? Write to {mail} and ask to be added. Anyone can read its announcements on the group's page.",
+    "es": "Para unirte necesitas una cuenta de Google, que puede usar cualquier correo, y alguien del comité aprueba cada solicitud. ¿No tienes cuenta? Escribe a {mail} y pide que te agreguen. Cualquiera puede leer sus anuncios en la página del grupo."
+  },
+  "stay.gg_subject": {
+    "en": "Please add me to the committee's e-mail group",
+    "es": "Por favor, agréguenme al grupo de correo del comité"
+  },
+  "stay.lvwa_title": { "en": "La Viña on WhatsApp", "es": "La Viña en WhatsApp" },
+  "stay.lvwa_label": { "en": "WhatsApp · in Spanish", "es": "WhatsApp · en español" },
+  "stay.lvwa_text": {
+    "en": "“LA VIÑA”, a WhatsApp group run by the La Viña office: La Viña's news in Spanish, right in your chats.",
+    "es": "«LA VIÑA», un grupo de WhatsApp administrado por la oficina de La Viña: las novedades de La Viña, directo en tus chats."
+  },
+  "stay.lvwa_join": { "en": "Join on WhatsApp", "es": "Únete en WhatsApp" },
+  "stay.lvwa_note": {
+    "en": "In a WhatsApp group, the other members may see your phone number.",
+    "es": "En un grupo de WhatsApp, los demás miembros podrían ver tu número de teléfono."
+  },
   "stay.email_title": {
     "en": "By e-mail",
     "es": "Por correo"
@@ -26,6 +69,10 @@
     "es": "Resumen mensual · Correos del Área"
   },
   "stay.email_sub_both": {
+    "en": "Also by e-mail: our monthly digest, a short bilingual recap of everything new on this site, and the Area's own e-mails.",
+    "es": "También por correo: nuestro resumen mensual, un repaso breve y bilingüe de todo lo nuevo en este sitio, y los correos del Área, en inglés."
+  },
+  "stay.email_sub_two": {
     "en": "Two lists: our monthly digest, a short bilingual recap of everything new on this site, and the Area's own e-mails.",
     "es": "Dos listas: nuestro resumen mensual, un repaso breve y bilingüe de todo lo nuevo en este sitio, y los correos del Área, en inglés."
   },
@@ -190,14 +237,22 @@
     "es": "Códigos QR y un cartel para imprimir para la mesa de tu grupo."
   },
   "search.page_desc.stay-updated": {
+    "en": "Groups to join, the monthly digest by e-mail, calendars to subscribe to, the RSS feed, Instagram and the app — every way to keep up.",
+    "es": "Grupos para unirte, el resumen mensual por correo, calendarios para suscribirte, el canal RSS, Instagram y la app: todas las formas de mantenerte al día."
+  },
+  "search.page_desc_nogroup.stay-updated": {
     "en": "The monthly digest by e-mail, calendars to subscribe to, the RSS feed, Instagram, the app and WhatsApp — every way to keep up.",
     "es": "El resumen mensual por correo, calendarios para suscribirte, el canal RSS, Instagram, la app y WhatsApp: todas las formas de mantenerte al día."
   },
   "search.kw.stay-updated": {
-    "en": "stay updated subscribe newsletter email digest calendar ics ical webcal rss feed notifications instagram whatsapp app follow",
-    "es": "mantente al día suscribirse boletín correo resumen calendario ics ical webcal rss canal avisos notificaciones instagram whatsapp app seguir"
+    "en": "stay updated subscribe newsletter email digest calendar ics ical webcal rss feed notifications instagram whatsapp app follow join group google groups mailing list connected",
+    "es": "mantente al día suscribirse boletín correo resumen calendario ics ical webcal rss canal avisos notificaciones instagram whatsapp app seguir unirse únete grupo grupos de google lista de correo contacto"
   },
   "stay.short_desc": {
+    "en": "Groups to join, the digest, calendars, RSS and the app",
+    "es": "Grupos para unirte, el resumen, calendarios, RSS y la app"
+  },
+  "stay.short_desc_nogroup": {
     "en": "The e-mail digest, calendars for your phone, RSS and the app",
     "es": "El resumen por correo, calendarios para tu teléfono, RSS y la app"
   }

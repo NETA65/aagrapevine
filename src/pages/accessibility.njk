@@ -12,8 +12,9 @@ descKey: access.meta_desc
       #captions  captions on for every video here, one tap (the panel's Video captions), and YouTube's own
                  captions on our Watch page and in the YouTube app (what they depend on)
       #asl       AA Grapevine's American Sign Language playlist + AA's own ASL videos
-      #audio     Listen, the weekly open meetings, record your story by phone, AA's audio;
-                 what the official stores' subscription descriptions say about audio (db.shop)
+      #audio     Listen, the weekly open meetings, record your story by phone, AA's audio; Grapevine's written
+                 stories read aloud in Chrome (round 51: Grapevine Read Aloud, macros/connect.njk); what the official
+                 stores' subscription descriptions say about audio (db.shop)
       #phone     joining the Zoom meetings by phone (config/site.yml phone_access + the meeting IDs of
                  db.weekly_open, and of `meeting:` while it is on Zoom), and our own meetings on Google
                  Meet, which have no number to call: the chair's e-mail for members without internet
@@ -23,6 +24,7 @@ descKey: access.meta_desc
     Long page → ui.pageNav under the hero; no jump buttons in the hero. The hero's one action opens
     the panel (JavaScript only, like the panel). Filters: eleventy/filters/access.js. -#}
 {% import "macros/ui.njk" as ui with context %}
+{% import "macros/connect.njk" as connect with context %}
 {%- set ln = site.links -%}
 {%- set phone = site | axPhone(db.weekly_open.items | cmWeeklyAll(lang), lang) -%}
 {%- set audio = db.shop | axAudioTypes(lang) -%}
@@ -222,6 +224,8 @@ descKey: access.meta_desc
     </li>
     {% endif %}{% endfor %}
   </ul>
+  {#- (round 51) Grapevine's written stories, read aloud in Chrome (macros/connect.njk readAloud) -#}
+  {{ connect.readAloud(lang, { tag: "h3", class: "mt-5" }) }}
   {#- What the official stores say about audio in their subscriptions — only when one of them does;
       otherwise just the way to the subscription details (a statement that something is NOT there
       helps nobody). -#}

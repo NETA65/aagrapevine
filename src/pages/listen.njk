@@ -38,6 +38,7 @@ eleventyComputed:
     it: a "set" here would never reach it. No Short (site.listen left out): no value. -#}
 {% import "macros/ui.njk" as ui with context %}
 {% import "macros/media.njk" as media with context %}
+{% import "macros/connect.njk" as connect with context %}
 {% mediaSprite %}
 {%- set cfgShows = site.sources.podcasts or [] -%}
 {#- newest first; one day's episodes in the page's language first (so far AA Grapevine's Podcast and La Viña's
@@ -194,6 +195,16 @@ eleventyComputed:
     </div>
   </div>
 </section>
+{% endmacro %}
+
+{#- (round 51) The Grapevine Read Aloud note as a section of its own (#read-aloud, its h2 — the site search's entry
+    "listen-read-aloud" lands on it): none while config/site.yml links.gv_read_aloud is empty -#}
+{% macro raSection(lang, cls="") %}
+{% if site.links.gv_read_aloud %}
+<section id="read-aloud" class="container-page pb-12 sm:pb-16{{ ' ' + cls if cls }}" aria-labelledby="read-aloud-title">
+  {{ connect.readAloud(lang, { tag: "h2", hid: "read-aloud-title" }) }}
+</section>
+{% endif %}
 {% endmacro %}
 
 {#- ------------------------------------------------------------------ hero
@@ -581,6 +592,12 @@ eleventyComputed:
 
   </div>{#- /.listen-layout -#}
 
+  {#- (round 51) #read-aloud: a written story with no audio, heard anyway — Grapevine Read Aloud, the extension for
+      Chrome that reads aagrapevine.org's stories aloud (macros/connect.njk readAloud). Under the whole layout, across
+      the page's width (from 1440px too: the sticky player column has ended), before "Tell your group". The page
+      without episodes has it too, under its show links (the site search's entry for it: search-sections.js). -#}
+  {{ raSection(lang) }}
+
   {#- ------------------------------------------------------------ sticky mini-player
       media.js measures .media-mini-card and sets html.has-player + --player-h
       (the language banner and the page padding use them). -#}
@@ -645,4 +662,5 @@ eleventyComputed:
   </ul>
   {% endif %}
 </section>
+{{ raSection(lang, "pt-8") }}
 {% endif %}

@@ -33,8 +33,9 @@ whole of something. One build of Home (English and Spanish) on the day's data:
   * More      — eight link tiles, in the page language: the Bulletin, Documents (the Library and the Portfolio in one
                 since round 41), since round 43 Presentations (GVR / RLV 101's section of that id, by the name that
                 page's own button has for it — that page itself on a build without any deck) and Games, Published
-                writers, Photos, Instagram and Stay updated; each with its icon, its name and its page's line, none of
-                the lines with a full stop (what the browser draws, and where the links land:
+                writers, Photos, Instagram and Stay updated; each with its icon, its name and its page's line (Stay
+                updated's names the groups to join only while config/site.yml sets one: round 51), none of the lines
+                with a full stop (what the browser draws, and where the links land:
                 tests/browser/test_r43_home.py).
   * Words     — (round 38) at 115 % text with relaxed spacing the start buttons take fewer columns where a word would
                 break in two (one under the other below 672px, two in a row below 1440px); the Book of the Month
@@ -59,6 +60,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nodejs import run_js  # noqa: E402
@@ -211,6 +214,10 @@ class Home(unittest.TestCase):
         self.assertIn("D.videos.items | homeVideos(1, ep, moreEps)", src, "never a video of an episode shown above")
 
     def test_more_on_this_site(self):
+        # (round 51) Stay updated's line names the groups to join only while config/site.yml sets one of them — the
+        # settings followed, never judged (both emptied: tests/test_r51_connect.py EmptySettings)
+        links = (yaml.safe_load((ROOT / "config" / "site.yml").read_text(encoding="utf-8")) or {}).get("links") or {}
+        stay = "stay.short_desc" if (links.get("google_group") or links.get("lv_whatsapp")) else "stay.short_desc_nogroup"
         for page, lang, pre in self.each():
             sec = page[page.index('aria-labelledby="more-title"'):]
             sec = sec[:sec.index("</section>")]
@@ -220,7 +227,7 @@ class Home(unittest.TestCase):
             tiles = (("/bulletin/", "nav.bulletin", "nav.bulletin_desc"), ("/documents/", "nav.documents", "nav.documents_desc"),
                      ("/orientation/#presentations", "orientation.nav_pres", "home.pres_sub"), ("/games/", "nav.games", "nav.games_desc"),
                      ("/published/", "nav.published", "nav.published_desc"), ("/photos/", "nav.photos", "nav.photos_desc"),
-                     ("/instagram/", "nav.instagram", "home.ig_sub"), ("/stay-updated/", "nav.stay_updated", "stay.short_desc"))
+                     ("/instagram/", "nav.instagram", "home.ig_sub"), ("/stay-updated/", "nav.stay_updated", stay))
             self.assertEqual(hrefs, [pre + u for u, _, _ in tiles])
             # each tile: its icon (decorative), its name, its page's line (from 640px) — one link named by the two
             links = re.findall(r'<a href="[^"]+" class="home-more-link .*?</a>', sec, re.S)

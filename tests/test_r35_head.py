@@ -517,6 +517,9 @@ class LlmsTxt(unittest.TestCase):
                 want = [links.get("gv_home") or "https://www.aagrapevine.org", links.get("lv_home") or "https://www.aalavina.org"]
                 if SITE.get("area_website"):
                     want.append(SITE["area_website"])
+                # (round 51) and the committee's own e-mail group, where its announcements go
+                if links.get("google_group"):
+                    want.append(links["google_group"])
                 self.assertEqual(sorted(u for _l, u in LINK.findall(quote)), sorted(want))
 
     def test_every_page_link_is_a_page_of_this_build_with_its_own_description(self):

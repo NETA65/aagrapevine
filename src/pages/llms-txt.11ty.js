@@ -1,8 +1,8 @@
 // /llms.txt (English) and /es/llms.txt (Spanish) — since round 35: a short plain-text guide to the site for AI tools,
-// in the llms.txt layout (llmstxt.org): "# <the site's name>", a "> " summary of who runs the site, the committee's
-// monthly meetings as rules, then "## " lists of the main pages (src/_data/nav.js), each with that page's own meta
-// description, then (since round 37) "## Upcoming events" — the monthly series' pages and the one-off events still to
-// come —, and last the other language's file.
+// in the llms.txt layout (llmstxt.org): "# <the site's name>", a "> " summary of who runs the site (and, since round
+// 51, its e-mail group), the committee's monthly meetings as rules, then "## " lists of the main pages
+// (src/_data/nav.js), each with that page's own meta description, then (since round 37) "## Upcoming events" — the
+// monthly series' pages and the one-off events still to come —, and last the other language's file.
 //
 // Honest about what it is worth: Google says Google Search does not use llms.txt — it "will neither harm nor help"
 // (Search Central, June 2026) — and no major AI platform (OpenAI, Anthropic, Perplexity, Google, Meta) has said it
@@ -79,6 +79,11 @@ const WORDS = {
     es: { en: "en inglés", es: "en español" },
   },
   contact: { en: "Contact: {email}.", es: "Contacto: {email}." },
+  // (round 51) the committee's own e-mail group (config/site.yml links.google_group): where its announcements go
+  group: {
+    en: "Its announcements by e-mail: the committee's group on Google Groups, {link}.",
+    es: "Sus anuncios por correo: el grupo del comité en Google Groups, {link}.",
+  },
   online: { en: "online", es: "en línea" },
   from: { en: "first meeting {date}", es: "primera reunión el {date}" },
   main: { en: "Main pages", es: "Páginas principales" },
@@ -148,7 +153,8 @@ export function render(data) {
     area_link: site.area_website ? md(host(site.area_website), site.area_website) : "NETA 65",
     gv_link: md(host(site.links?.gv_home || "https://www.aagrapevine.org"), site.links?.gv_home || "https://www.aagrapevine.org"),
     lv_link: md(host(site.links?.lv_home || "https://www.aalavina.org"), site.links?.lv_home || "https://www.aalavina.org"),
-  }) + (site.contact_email ? " " + word("contact", lang, { email: site.contact_email }) : ""), "");
+  }) + (site.contact_email ? " " + word("contact", lang, { email: site.contact_email }) : "")
+    + (site.links?.google_group ? " " + word("group", lang, { link: md(host(site.links.google_group), site.links.google_group) }) : ""), "");
 
   // the committee's own monthly meetings online, as rules (config/site.yml meeting: and the recurring_events that
   // are ours and online) — times and days only, read the way the pages read them (monthlyRule: "7:00 PM" or

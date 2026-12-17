@@ -183,10 +183,13 @@ export function whenOf(item, now = Date.now()) {
   return item.date || item.first_seen || null;
 }
 
-/** Which What's New group (filter chip) an item belongs to. */
+/** Which What's New group (filter chip) an item belongs to. (Since round 51) one of the Area's e-mails (kind "email",
+ *  build_data.email_news) is the Bulletin's: the site lists them on /bulletin/#area-emails, under the committee's
+ *  posts — no chip of its own for a few e-mails a month (send_digest.py group_of is the twin). */
 export function groupOf(item) {
   const k = item?.kind;
   if (k === "announcement" || k === "event" || k === "article" || k === "episode" || k === "post" || k === "topic") return k;
+  if (k === "email") return "announcement";
   if (k === "video") return item.source === "drive" ? "drive" : "video";
   if (k === "pdf") return item.source === "drive" ? "drive" : "pdf";
   if (item?.source === "drive" || ["document", "slides", "photo", "video_file", "form"].includes(k)) return "drive";
@@ -262,6 +265,11 @@ export function hrefOf(item, lang, plan = null) {
 
 const isMediaItem = (item) => item?.kind === "episode" || item?.kind === "video";
 
+// (round 51) Kinds whose words are never translated, in their own language on every page: the Area's e-mails — the
+// subject as the Area wrote it, in English (build_data.email_news: the same words in both languages, machine []).
+// Their title gets lang="…" on a page of the other language (prep `_titleLang`: What's New, the search's "Just added").
+const OWN_WORDS_KINDS = ["email"];
+
 
 /** Shallow copy of an item plus the display helpers templates need. */
 function prep(item, now = Date.now()) {
@@ -273,7 +281,12 @@ function prep(item, now = Date.now()) {
     _when: whenOf(item, now),
     _group: group,
     _tone: toneOf(item, group),
-    _icon: isGroup ? "images" : group === "drive" ? DRIVE_ICONS[item.kind] || "folder-open" : (GROUPS[group] || GROUPS.other).icon,
+    // (an Area e-mail: an envelope, beside the bulletin posts' megaphone in the same group)
+    _icon: isGroup ? "images" : item.kind === "email" ? "mail"
+      : group === "drive" ? DRIVE_ICONS[item.kind] || "folder-open" : (GROUPS[group] || GROUPS.other).icon,
+    // the language the title is written in when no page translates it (OWN_WORDS_KINDS), else "": the pages mark it
+    // (always one of the site's two: the Area writes in English)
+    _titleLang: OWN_WORDS_KINDS.includes(item.kind) ? (item.lang === "es" ? "es" : "en") : "",
     // (an event links to its own page on this site since round 37, whatever its url: hrefOf)
     _ext: item.kind !== "event" && /^https?:/.test(item.url || ""),
     // YouTube dates that are only approximate (old uploads) show month + year, never a time.
@@ -1526,6 +1539,7 @@ export const WN_ICONS = [
   ...new Set([
     ...Object.values(GROUPS).map((g) => g.icon), ...Object.values(DRIVE_ICONS),
     "images", "book-open", "headphones", "youtube", "instagram", "users", "file-text", "grapes", "languages", "lock",
+    "mail", // (round 51: an Area e-mail's entry — prep _icon)
   ]),
 ];
 

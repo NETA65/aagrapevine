@@ -54,7 +54,8 @@ import readSettings from "./site.js";
 // one ever seen, newest first (scripts/sync/area_emails.py → build_data; docs/DATA_SCHEMA.md → "area_emails.json"):
 // db.area_emails.items [{id, date, title, url, first_seen, is_new}], read by /bulletin/#area-emails (through
 // committee.js cmAreaEmails, with config/site.yml sources.area_emails). Without the file the section still shows the
-// Subscribe button and the link to the Area's archive.
+// Subscribe button and the link to the Area's archive. (Since round 51 each e-mail is also an entry of db.whatsnew —
+// kind "email", made by build_data.email_news from these rows: What's New and the RSS feeds read it there.)
 const ARCHIVE_FILE = process.env.WRITERS_ARCHIVE || "";
 // SITE_DATA=<folder> reads every file from that folder instead of data/site (tests: a build that must not depend on
 // the day's data; a file missing there is an empty list, as here).

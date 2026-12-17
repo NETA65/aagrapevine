@@ -10,7 +10,11 @@ pageScripts: ["/assets/js/community.js"]
 ---
 {% import "macros/ui.njk" as ui with context %}
 {#- Unified timeline of everything new (db.whatsnew — its `wn_date` is the news
-    date), grouped by Central-time day. Filtering / "show more" are progressive
+    date), grouped by Central-time day: the magazines' stories, documents, videos, podcast episodes, Instagram
+    posts, the bulletin's posts, the committee's uploads and the events just announced — and (since round 51) the
+    Area's e-mails (kind "email", build_data.email_news): under the Bulletin chip with an envelope icon, kind
+    "Area e-mail", the NETA 65 badge, the subject linking the e-mail on Mailchimp (a new tab), lang="en" and an
+    "EN" pill on /es/. Filtering / "show more" are progressive
     enhancements (community.js → whatsNew); without JS the first 10 days render
     with up to 6 entries each (the rest stay x-cloak'ed).
     Page weight: the ~300 repeated icons are ONE sprite (cmIconSprite) plus tiny
@@ -33,7 +37,8 @@ pageScripts: ["/assets/js/community.js"]
 {% macro ic(name, cls="size-5") %}{{ name | cmUse(cls) | safe }}{% endmacro %}
 {#- The source badge: podcast / YouTube / Instagram first, then the publisher. An event a content/events file says
     Grapevine or La Viña holds (`host: gv` / `lv` — the four Area Chairs Service Meetings of 2027) is theirs, as its
-    /events/ card's badge and its page's "Organized by AA Grapevine" say — not NETA 65's (round 46's final review). -#}
+    /events/ card's badge and its page's "Organized by AA Grapevine" say — not NETA 65's (round 46's final review).
+    The Area's e-mails (source "neta65", round 51) are NETA 65's, like the committee's own files. -#}
 {% macro badge(item, lang) %}
 {%- set src = item.source -%}
 {%- set isLv = (item.extra and item.extra.host and 'lavina' in item.extra.host) -%}
@@ -43,7 +48,7 @@ pageScripts: ["/assets/js/community.js"]
 {%- elif src == "instagram" %}<span class="badge-grape">{{ ic("instagram", "size-3") }} Instagram</span>
 {%- elif evHost == "gv" %}<span class="badge-gv">{{ ic("grapes", "size-3") }} Grapevine</span>
 {%- elif evHost == "lv" %}<span class="badge-lv">{{ ic("grapes", "size-3") }} La Viña</span>
-{%- elif src == "drive" or src == "committee" %}<span class="badge-vine">{{ ic("users", "size-3") }} NETA 65</span>
+{%- elif src == "drive" or src == "committee" or src == "neta65" %}<span class="badge-vine">{{ ic("users", "size-3") }} NETA 65</span>
 {%- elif src == "crawl" %}<span class="{{ 'badge-lv' if isLv else 'badge-gv' }}">{{ ic("file-text", "size-3") }} {{ "La Viña" if isLv else "Grapevine" }}</span>
 {%- elif src == "lavina" or item.category == "lv" or item.category == "lv-calendar" %}<span class="badge-lv">{{ ic("grapes", "size-3") }} La Viña</span>
 {%- elif src == "grapevine" or item.category == "gv" or item.category == "gv-calendar" %}<span class="badge-gv">{{ ic("grapes", "size-3") }} Grapevine</span>
@@ -54,11 +59,12 @@ pageScripts: ["/assets/js/community.js"]
 {% endmacro %}
 {#- Language of the CONTENT when it differs from the page (a PDF's document language, not its title's). Never on
     the magazine covers' entries (build_data.cover_news: "131 Grapevine covers added" is written in both languages,
-    nothing was translated). -#}
+    nothing was translated). One of the Area's e-mails (round 51) is in English and never translated: on /es/ its
+    pill says "Correo en inglés" (community.wn.mail_en), not "Original en inglés" — there is no translation of it. -#}
 {% macro langPill(it, lang) %}
 {%- set il = it._docLang -%}
 {%- if il and il != lang and il != "und" and not (lang in (it._own or [])) and not (it.extra and it.extra.covers) -%}
-{%- set help = (("community.wn.doc_" + il) if it.kind == "pdf" else ("lang." + il)) | cmTOr(lang, il) -%}
+{%- set help = (("community.wn.doc_" + il) if it.kind == "pdf" else (("community.wn.mail_" + il) if it.kind == "email" else ("lang." + il))) | cmTOr(lang, il) -%}
 <span class="badge-muted uppercase" title="{{ help }}"><span aria-hidden="true">{{ il }}</span><span class="sr-only">{{ help }}</span></span>
 {%- endif -%}
 {% endmacro %}
@@ -310,6 +316,9 @@ pageScripts: ["/assets/js/community.js"]
             {%- set href = (("/listen/?ep=" + it.id) | lurl(lang)) if isEp else (it | cmHref(lang, db, site)) -%}
             {%- set ext = it._ext and not isEp -%}
             {%- set ex = it.extra or {} -%}
+            {#- (round 51) a title no page translates — an Area e-mail's subject, in English — in another language than the
+                page's: marked lang="en" (community.js prep _titleLang), as /bulletin/#area-emails marks it -#}
+            {%- set titleLang = it._titleLang if (it._titleLang and it._titleLang != lang) else "" -%}
             {#- kindLang: the label's language where it can differ from the page's — a show's name is in the show's own
                 language (La Viña's on /en/), the Grapevine Weekly Open's label stays English on /es/ -#}
             {%- set kindLang = "" -%}
@@ -353,8 +362,8 @@ pageScripts: ["/assets/js/community.js"]
                   {#- a line may break after a "/" ("septiembre/<wbr>octubre"), not inside a word, on a phone at large text.
                       An event's link also says its day to screen readers (round 50, a11y-14: the four Area Chairs
                       meetings of 2027 were four links of one name in a list of links) -#}
-                  <a href="{{ href }}" class="cm-entry-link no-underline hover:text-gv"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ title | escape | replace("/", "/<wbr>") | safe }}{% if it.kind == "event" and (ex.start or it.date) %}<span class="sr-only">, {{ (ex.start or it.date) | fmtDate(lang, "medium") }}</span>{% endif %}{% if ext %}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span>{% endif %}</a>
-                  {% else %}{{ title | escape | replace("/", "/<wbr>") | safe }}{% endif %}
+                  <a href="{{ href }}" class="cm-entry-link no-underline hover:text-gv"{% if ext %} target="_blank" rel="noopener"{% endif %}>{% if titleLang %}<span lang="{{ titleLang }}">{% endif %}{{ title | escape | replace("/", "/<wbr>") | safe }}{% if titleLang %}</span>{% endif %}{% if it.kind == "event" and (ex.start or it.date) %}<span class="sr-only">, {{ (ex.start or it.date) | fmtDate(lang, "medium") }}</span>{% endif %}{% if ext %}<span class="sr-only"> {{ "community.new_tab" | t(lang) }}</span>{% endif %}</a>
+                  {% else %}{% if titleLang %}<span lang="{{ titleLang }}">{% endif %}{{ title | escape | replace("/", "/<wbr>") | safe }}{% if titleLang %}</span>{% endif %}{% endif %}
                 </h3>
                 {% if summary and not it._isGroup %}<p class="measure mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{{ summary | excerpt(220) }}</p>{% endif %}
                 {%- set meta -%}

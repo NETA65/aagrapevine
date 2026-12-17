@@ -407,6 +407,10 @@
   "read.gvr.s_subscribe": { "en": "Propose a group subscription and a Carry the Message gift at the business meeting.", "es": "Propón una suscripción del grupo y un regalo de Lleva el Mensaje en la reunión de trabajo." },
   "read.gvr.s_updates_t": { "en": "Stay up to date", "es": "Mantente al día" },
   "read.gvr.s_updates": { "en": "Follow the monthly digest or the RSS feed so you never miss a new resource.", "es": "Sigue el resumen mensual o el canal RSS para no perderte ningún recurso nuevo." },
+  "read.gvr.s_updates_groups": {
+    "en": "Join a group (our e-mail group, or La Viña's on WhatsApp) and follow the monthly digest or the RSS feed, so you never miss a new resource.",
+    "es": "Únete a un grupo (el de La Viña en WhatsApp o nuestro grupo de correo) y sigue el resumen mensual o el canal RSS para no perderte ningún recurso nuevo."
+  },
   "read.gvr.s_district_t": { "en": "Say hello to your district", "es": "Preséntate en tu distrito" },
   "read.gvr.s_district": { "en": "Let your DCM and district know you're the group's GVR or RLV, and share this site.", "es": "Dile a tu MCD y a tu distrito que eres el RLV o GVR del grupo, y comparte este sitio." },
   "read.gvr.help_title": { "en": "You're not alone", "es": "No estás solo" },
