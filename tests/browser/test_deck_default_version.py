@@ -39,8 +39,10 @@ def built_deck() -> dict:
 
 
 def ahead(deck: dict, no_speaker: bool) -> dict | None:
-    """The deck's first meeting after it was built without a guest speaker (no_speaker), or with one."""
-    return next((r for r in deck["paperwork"]["meetings"] if r["start"] > deck["built"]
+    """The deck's first meeting after it was built without a guest speaker (no_speaker), or with one — a meeting being
+    the deck's own until the midnight after it ("over"), as fixture_pages.meeting_pages counts it: built on a meeting
+    night after 7 PM, tonight's is still the next one."""
+    return next((r for r in deck["paperwork"]["meetings"] if r["over"] > deck["built"]
                  and (r.get("no_speaker") if no_speaker else (r.get("speaker") or {}).get("name"))), None)
 
 

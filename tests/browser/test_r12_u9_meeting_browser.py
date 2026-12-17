@@ -328,14 +328,15 @@ class MeetingPaperwork(unittest.TestCase):
         player's own words in the page's language — never a key — and none in "No guest speaker". When the built deck
         lists no such meeting ahead (from December 17, 2026), the deck is built from the real templates with a guest
         speaker list of the test's own and served in its place (tests/browser/fixture_pages.py meeting_pages; it
-        skipped itself before round 39)."""
+        skipped itself before round 39). A meeting ahead is one not yet "over" (the midnight after it), as the deck and
+        meeting_pages count it: built on a meeting night after 7 PM, tonight's is still the next one."""
         deck = json.loads((S["site"] / "orientation" / "presentations" / "committee-meeting.json").read_text(encoding="utf-8"))
-        row = next((r for r in deck["paperwork"]["meetings"] if r["start"] > deck["built"] and r.get("no_speaker")), None)
+        row = next((r for r in deck["paperwork"]["meetings"] if r["over"] > deck["built"] and r.get("no_speaker")), None)
         fixture = contextlib.nullcontext()
         if forced() or not row:
             pages = meeting_pages(self)
             deck = json.loads(pages[S["server"].prefix.rstrip("/") + DECK_JSON].read_text(encoding="utf-8"))
-            row = next((r for r in deck["paperwork"]["meetings"] if r["start"] > deck["built"] and r.get("no_speaker")), None)
+            row = next((r for r in deck["paperwork"]["meetings"] if r["over"] > deck["built"] and r.get("no_speaker")), None)
             self.assertIsNotNone(row, "the deck built with the test's own speakers has a meeting ahead without one")
             fixture = serving(pages)
         with fixture:

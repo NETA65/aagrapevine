@@ -114,7 +114,10 @@ def meeting_pages(case: unittest.TestCase) -> dict[str, Path]:
     switch ahead). → build_pages' {address: file}."""
     deck = json.loads((S["site"] / DECK_JSON.lstrip("/")).read_text(encoding="utf-8"))
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-    ahead = [r for r in deck["paperwork"]["meetings"] if r["start"] > now]
+    # a meeting is the deck's own until the midnight after it ("over": tonight's "No guest speaker" stays until then),
+    # not only until it starts: from 7 PM to midnight on a meeting night its start is past, yet it is still the next
+    # one the card and the deck go by (by start, the speaker landed a meeting late: a card of one state)
+    ahead = [r for r in deck["paperwork"]["meetings"] if r["over"] > now]
     if len(ahead) < 2:
         raise AssertionError(f"the built deck lists {len(ahead)} meeting(s) ahead: too few for the test's own speaker")
     host = ahead[1]
