@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-16T05:54:11Z",
- "attempted": "2026-12-16T05:54:11Z",
+ "updated": "2026-12-17T00:39:51Z",
+ "attempted": "2026-12-17T00:39:51Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
@@ -27,9 +27,9 @@
   "loose_skipped": 1,
   "skipped_panels": [],
   "folders": 114,
-  "files": 1238,
-  "fetched": 1238,
-  "new": 0,
+  "files": 1239,
+  "fetched": 1239,
+  "new": 1,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
@@ -38,7 +38,7 @@
    "flyers": 34,
    "booth": 19,
    "slides": 13,
-   "notes": 4,
+   "notes": 5,
    "reports": 4,
    "gsc": 2,
    "announcements": 1,
@@ -46,7 +46,7 @@
   },
   "by_kind": {
    "photo": 1203,
-   "document": 18,
+   "document": 19,
    "slides": 13,
    "video_file": 3,
    "announcement": 1
@@ -242,6 +242,53 @@
      ],
      "key": "2027-01"
     }
+   }
+  },
+  {
+   "id": "drive:16elK1_dUFIgveN9WjUkh6-riQGFtizmu",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu/view",
+   "title": "Calendario 2028 merged",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-16",
+   "first_seen": "2026-12-17T00:39:51Z",
+   "last_seen": "2026-12-17T00:39:51Z",
+   "image": "https://lh3.googleusercontent.com/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "16elK1_dUFIgveN9WjUkh6-riQGFtizmu",
+    "mime": "application/pdf",
+    "name": "Calendario 2028_merged.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu/view",
+    "preview_url": "https://drive.google.com/file/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=16elK1_dUFIgveN9WjUkh6-riQGFtizmu",
+    "thumb_url": "https://lh3.googleusercontent.com/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "4:15 pm"
    }
   },
   {
@@ -6665,7 +6712,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1kCoHls3jjpkfJkn1rOjY4-3i2RbQ_4co=w600",
    "tags": [
     "panel-77",
@@ -6712,7 +6759,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1Fr7pXyHeQk83cv6xxkhiGJ71XwDiWPaK=w600",
    "tags": [
     "panel-77",
@@ -6760,7 +6807,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1slpJ74uuuNhnDWLZuW0AhcWHIFuOfxqj=w600",
    "tags": [
     "panel-77",
@@ -6808,7 +6855,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1zl6KZLk0Cz8kMJrKi07N8Frfe5wIE9Si=w600",
    "tags": [
     "panel-77",
@@ -6855,7 +6902,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1p9pwm0yRjK3WmyG1BmtMsLeNU6kS095b=w600",
    "tags": [
     "panel-77",
@@ -6903,7 +6950,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/18Ksg0cdmCUpTba1LlM6EcxTGvvKt9Qxm=w600",
    "tags": [
     "panel-77",
@@ -6951,7 +6998,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1uU4-lI69ra01qRMw7CQzpX5datG7yYi4=w600",
    "tags": [
     "panel-77",
@@ -7045,7 +7092,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1doh-IWrEX1aIg9mI4TT6SGBYu7R4ZiNy=w600",
    "tags": [
     "panel-77",
@@ -7093,7 +7140,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1k3YymU2KZ7yABMeelycHCYgNtHKTN5UA=w600",
    "tags": [
     "panel-77",
@@ -7141,7 +7188,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1jPzqF04nuS8dsiMVzWqv-KWS4cPwcYGq=w600",
    "tags": [
     "panel-77",
@@ -7189,7 +7236,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1FpiUeq1mx55p2ckXw-90gA9uYjVZw3sP=w600",
    "tags": [
     "panel-77",
@@ -7237,7 +7284,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1jcz_aZzTQc3EQhj8AaTl902yH7KklsbO=w600",
    "tags": [
     "panel-77",
@@ -7285,7 +7332,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:53:41Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1jfUKQKntKLFSYUq1a0uNoDwBJ60Pdr_R=w600",
    "tags": [
     "panel-77",
@@ -7333,7 +7380,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1Ca4tdzlc-IokPY3w-ynhhijWURCpjzVQ=w600",
    "tags": [
     "panel-77",
@@ -7381,7 +7428,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1prfso9s0mvmoUIEiCvHnfasKOTodut-X=w600",
    "tags": [
     "panel-77",
@@ -7475,7 +7522,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-09T22:34:20Z",
+   "last_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/1WrBipT0UH0dAG2QbO__idbg1igNam49v=w600",
    "tags": [
     "panel-77",

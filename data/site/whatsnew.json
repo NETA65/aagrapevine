@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:14:18Z",
+ "updated": "2026-12-17T00:40:18Z",
  "fixture": false,
  "items": [
   {
@@ -221,6 +221,96 @@
    ],
    "is_new": true,
    "wn_date": "2026-12-16T12:30:16Z"
+  },
+  {
+   "id": "drive:16elK1_dUFIgveN9WjUkh6-riQGFtizmu",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu/view",
+   "title": "Calendario 2028 merged",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-16",
+   "first_seen": "2026-12-17T00:39:51Z",
+   "image": "https://lh3.googleusercontent.com/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "16elK1_dUFIgveN9WjUkh6-riQGFtizmu",
+    "mime": "application/pdf",
+    "name": "Calendario 2028_merged.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu/view",
+    "preview_url": "https://drive.google.com/file/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=16elK1_dUFIgveN9WjUkh6-riQGFtizmu",
+    "thumb_url": "https://lh3.googleusercontent.com/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "4:15 pm"
+   },
+   "i18n": {
+    "title": {
+     "en": "Calendario 2028 merged",
+     "es": "Calendario 2028 fusionado"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-16T12:00:00Z"
+  },
+  {
+   "id": "mail:eepurl.com/DZ2kE6YDML",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/DZ2kE6YDML",
+   "title": "Notes and Notables 75-45",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-15",
+   "first_seen": "2026-12-16T03:08:04Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {},
+   "i18n": {
+    "title": {
+     "en": "Notes and Notables 75-45",
+     "es": "Notes and Notables 75-45"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "wn_date": "2026-12-16T03:08:04Z",
+   "is_new": true
   },
   {
    "id": "ig:Dg_DROsIzPm",
@@ -7889,6 +7979,64 @@
    "wn_date": "2026-12-04T12:00:00Z"
   },
   {
+   "id": "mail:eepurl.com/MR2TxRrJNu",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/MR2TxRrJNu",
+   "title": "(Corrected times) 2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-03",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {},
+   "i18n": {
+    "title": {
+     "en": "(Corrected times) 2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
+     "es": "(Corrected times) 2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "wn_date": "2026-12-04T05:59:59Z",
+   "is_new": false
+  },
+  {
+   "id": "mail:eepurl.com/NjLS4iIvO3",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/NjLS4iIvO3",
+   "title": "2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-03",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {},
+   "i18n": {
+    "title": {
+     "en": "2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
+     "es": "2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "wn_date": "2026-12-04T05:59:59Z",
+   "is_new": false
+  },
+  {
    "id": "yt:1g8oHRas6GE",
    "source": "youtube",
    "kind": "video",
@@ -8384,6 +8532,35 @@
    "wn_date": "2026-12-02T12:30:14Z"
   },
   {
+   "id": "mail:eepurl.com/Y4rDqpzxMW",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/Y4rDqpzxMW",
+   "title": "Notes and Notables 75-44",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-01",
+   "first_seen": "2026-12-10T21:58:00Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {},
+   "i18n": {
+    "title": {
+     "en": "Notes and Notables 75-44",
+     "es": "Notes and Notables 75-44"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "wn_date": "2026-12-02T05:59:59Z",
+   "is_new": false
+  },
+  {
    "id": "ig:DgaY0AUuqgl",
    "source": "instagram",
    "kind": "post",
@@ -8470,252 +8647,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-12-01T15:33:11Z"
-  },
-  {
-   "id": "ig:DgaCa2fSoQp",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgaCa2fSoQp/",
-   "title": "The December Issue of Grapevine Is Here!",
-   "summary": "The December Issue of Grapevine Is Here! December’s issue features Sober Holiday Stories. And since the holidays are a good time to remember those who have challenges reaching AA, there’s also some helpful stories by members living in Remote Communities. Visit www.aagrapevine.org",
-   "lang": "en",
-   "date": "2026-12-01T13:00:06Z",
-   "first_seen": "2026-12-02T04:42:35Z",
-   "image": "/assets/cache/ig/DgaCa2fSoQp.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgaCa2fSoQp",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "video",
-    "thumb": "/assets/cache/ig/DgaCa2fSoQp.webp",
-    "embed_url": "https://www.instagram.com/p/DgaCa2fSoQp/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgaCa2fSoQp/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "The December Issue of Grapevine Is Here!",
-     "es": "¡El número de diciembre de Grapevine está aquí!"
-    },
-    "summary": {
-     "en": "The December Issue of Grapevine Is Here! December’s issue features Sober Holiday Stories. And since the holidays are a good time to remember those who have challenges reaching AA, there’s also some helpful stories by members living in Remote Communities. Visit www.aagrapevine.org",
-     "es": "¡El número de diciembre de Grapevine está aquí! El número de diciembre características Sober Holiday Stories. Y puesto que las fiestas son un buen momento para recordar a aquellos que tienen desafíos que llegan a AA, también hay algunas historias útiles de los miembros que viven en comunidades remotas. Visita www.aagrapevine.org"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-01T13:00:06Z"
-  },
-  {
-   "id": "ig:DgaQGHYvw67",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgaQGHYvw67/",
-   "title": "La edición de noviembre/diciembre de La Viña: Las fiestas",
-   "summary": "La edición de noviembre/diciembre de La Viña: Las fiestas En esta edición celebramos las fiestas desde la alegría de vivir que nos regala la sobriedad. Miembros hispanos de AA comparten cómo han aprendido a disfrutar estas fechas con libertad, amor y gratitud, reparando relaciones, creando nuevos recuerdos y encontrando nuevas razones para agradecer a la vida. Visita www.aalavina.org",
-   "lang": "es",
-   "date": "2026-12-01T13:00:01Z",
-   "first_seen": "2026-12-02T04:42:35Z",
-   "image": "/assets/cache/ig/DgaQGHYvw67.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgaQGHYvw67",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "video",
-    "thumb": "/assets/cache/ig/DgaQGHYvw67.webp",
-    "embed_url": "https://www.instagram.com/p/DgaQGHYvw67/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgaQGHYvw67/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "The November/December edition of La Viña: The holidays",
-     "es": "La edición de noviembre/diciembre de La Viña: Las fiestas"
-    },
-    "summary": {
-     "en": "The November/December edition of La Viña: The holidays In this edition we celebrate the holidays from the joy of living that gives us the sobriety. AA Hispanic members share how they have learned to enjoy these dates with freedom, love and gratitude, repairing relationships, creating new memories and finding new reasons to thank life. Visit www.aalavina.org",
-     "es": "La edición de noviembre/diciembre de La Viña: Las fiestas En esta edición celebramos las fiestas desde la alegría de vivir que nos regala la sobriedad. Miembros hispanos de AA comparten cómo han aprendido a disfrutar estas fechas con libertad, amor y gratitud, reparando relaciones, creando nuevos recuerdos y encontrando nuevas razones para agradecer a la vida. Visita www.aalavina.org"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-01T13:00:01Z"
-  },
-  {
-   "id": "ig:DgZ-6JOoU_T",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgZ-6JOoU_T/",
-   "title": "“Siempre hay una reserva de gracia para los días en los que estoy indefenso”.",
-   "summary": "“Siempre hay una reserva de gracia para los días en los que estoy indefenso”. \"“Otra mano solidaria” ALLYN, WASHINGTON, FEBRERO DE 1997 De Lo mejor del Grapevine, Volumen III\" Cita Diaria en www.aalavina.org",
-   "lang": "es",
-   "date": "2026-12-01T12:30:15Z",
-   "first_seen": "2026-12-02T04:42:35Z",
-   "image": "/assets/cache/ig/DgZ-6JOoU_T.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgZ-6JOoU_T",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgZ-6JOoU_T.webp",
-    "embed_url": "https://www.instagram.com/p/DgZ-6JOoU_T/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgZ-6JOoU_T/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“There is always a reserve of grace for the days when I am helpless.”",
-     "es": "“Siempre hay una reserva de gracia para los días en los que estoy indefenso”."
-    },
-    "summary": {
-     "en": "“There is always a reserve of grace for the days when I am helpless.” \"Another solidarity hand\" ALLYN, WASHINGTON, FEBRUARY 1997 From the best of the Grapevine, Volume III\" Daily Quote in www.aalavina.org",
-     "es": "“Siempre hay una reserva de gracia para los días en los que estoy indefenso”. \"“Otra mano solidaria” ALLYN, WASHINGTON, FEBRERO DE 1997 De Lo mejor del Grapevine, Volumen III\" Cita Diaria en www.aalavina.org"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-01T12:30:15Z"
-  },
-  {
-   "id": "ig:DgZ-6LjljZ5",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgZ-6LjljZ5/",
-   "title": "“I pray that I may continue to grow in unselfishness, enough to care about the lives of…",
-   "summary": "“I pray that I may continue to grow in unselfishness, enough to care about the lives of all alcoholics, wherever they may be -- those that are with us and those yet to come.” “You Call This Unity!” Piscataway, New Jersey, January 1992, AA Grapevine Daily Quote at www.aagrapevine.org",
-   "lang": "en",
-   "date": "2026-12-01T12:30:15Z",
-   "first_seen": "2026-12-02T04:42:35Z",
-   "image": "/assets/cache/ig/DgZ-6LjljZ5.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgZ-6LjljZ5",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgZ-6LjljZ5.webp",
-    "embed_url": "https://www.instagram.com/p/DgZ-6LjljZ5/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgZ-6LjljZ5/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“I pray that I may continue to grow in unselfishness, enough to care about the lives of…",
-     "es": "“Rezo para que pueda seguir creciendo en desinterés, lo suficiente para cuidar las vidas de …"
-    },
-    "summary": {
-     "en": "“I pray that I may continue to grow in unselfishness, enough to care about the lives of all alcoholics, wherever they may be -- those that are with us and those yet to come.” “You Call This Unity!” Piscataway, New Jersey, January 1992, AA Grapevine Daily Quote at www.aagrapevine.org",
-     "es": "“Rezo para que pueda seguir creciendo en desinterés, lo suficiente para cuidar la vida de todos los alcohólicos, dondequiera que estén, los que están con nosotros y los que aún están por venir.” ¡Llamáis a esta unidad! Piscataway, nuevo Jersey, enero de 1992, AA Grapevine Cita diaria en www.aagrapevine.org"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-01T12:30:15Z"
-  },
-  {
-   "id": "gv:2026-12:forgiveness-and-amends",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2026/dec/forgiveness-and-amends",
-   "title": "Forgiveness and Amends",
-   "summary": "The process—and power—of letting go",
-   "lang": "en",
-   "date": "2026-12-01",
-   "first_seen": "2026-12-09T22:38:46Z",
-   "image": "/assets/cache/articles/98fbe6054f6000f9.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "issue_date": "2026-12-01",
-    "issue_theme": "Sober Holidays and Remote Communities",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/december-2026",
-    "topic": null,
-    "section": null,
-    "author": "Vince P.",
-    "author_location": "Colorado Springs, Colo.",
-    "subtitle": "The process—and power—of letting go",
-    "teaser": "When I was one year sober, I returned to my hometown to make amends to my father.",
-    "free": false,
-    "online_exclusive": true,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Colorado Springs",
-     "county": null,
-     "counties": [],
-     "state": "CO",
-     "country": "US",
-     "label_en": "Colorado Springs, Colorado",
-     "label_es": "Colorado Springs, Colorado"
-    },
-    "pub_date": "2026-12-01"
-   },
-   "i18n": {
-    "title": {
-     "en": "Forgiveness and Amends",
-     "es": "Perdón y enmiendas"
-    },
-    "summary": {
-     "en": "The process—and power—of letting go",
-     "es": "El proceso —y el poder— de dejar ir"
-    },
-    "issue_theme": {
-     "en": "Sober Holidays and Remote Communities",
-     "es": "Fiestas sobrias y comunidades remotas"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    },
-    "author_location": {
-     "en": "Colorado Springs, Colorado",
-     "es": "Colorado Springs, Colorado"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-01T12:00:00Z"
   }
  ]
 }
