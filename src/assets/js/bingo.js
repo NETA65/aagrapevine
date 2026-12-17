@@ -244,15 +244,16 @@
     });
   }
   /** Words into an element as text, each time range ("7 – 8 PM", "7–8 p. m.") in a span kept on one line (bingo.css
-   *  .bgo-nb: "7 –" / "8 PM" is no time) — the same text, so the fitting and the tests read it as it is written. */
+   *  .bgo-nb: "7 –" / "8 PM" is no time) — the same text, so the fitting and the tests read it as it is written.
+   *  kept: what to keep on one line instead (the strip's KEPT: infoLine). */
   var RANGE = /\d\s?\u2013\s?\d/g;
-  function textIn(e, text) {
-    var s = String(text), at = 0, m;
-    RANGE.lastIndex = 0;
-    while ((m = RANGE.exec(s))) {
+  function textIn(e, text, kept) {
+    var s = String(text), at = 0, m, re = kept || RANGE;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
       if (m.index > at) e.appendChild(document.createTextNode(s.slice(at, m.index)));
       e.appendChild(el("span", "bgo-nb", m[0]));
-      at = RANGE.lastIndex;
+      at = re.lastIndex;
     }
     if (at < s.length) e.appendChild(document.createTextNode(s.slice(at)));
     return e;
@@ -317,17 +318,24 @@
     if (mk) d.appendChild(mk);
     return d;
   }
-  /** "Label: value" in the meetings strip: a time range stays whole (textIn), and so does an address while its line
-   *  has room for it (.bgo-ad, as on the other games' strip: "grapevine.neta65" / ".org" was cut with a line to spare)
-   *  — else it breaks where a square's does (breakable). A " ·" after it stays on its line (.bgo-nb with its end): no
-   *  line starts with one. The same text as written. */
+  /** The strip's words kept on one line (textIn): a time range — with a " ·" right after it —, and any other word
+   *  with the " ·" after it: "1st Wed ·" / "7 PM", never "1st Wed" / "· 7 PM" (a line may break between the space
+   *  and the dot: a small landscape card dated on a Wednesday, whose head's longer day leaves the strip the narrow
+   *  "mid" lines, printed "· 7 PM · Google Meet" at the start of a line — tests/browser/test_r43_bingo.py Strip). The
+   *  other games' strip keeps it so with a no-break space (games-core.js infoPieces); here a span, the text as written
+   *  (tests/browser/test_r34_bingo.py strip_forms reads the lines as bingo.info has them). */
+  var KEPT = /\d\s?\u2013\s?\d(?:\S* \u00b7)?|\S+ \u00b7/g;
+  /** "Label: value" in the meetings strip: a time range stays whole, a " ·" with the word before it (textIn, KEPT),
+   *  and an address while its line has room for it (.bgo-ad, as on the other games' strip: "grapevine.neta65" /
+   *  ".org" was cut with a line to spare) — else it breaks where a square's does (breakable). A " ·" after it stays on
+   *  its line (.bgo-nb with its end): no line starts with one. The same text as written. */
   function infoLine(parent, label, value) {
     if (!value) return;
     var p = el("p", "bgo-li"), s = " " + value, at = 0, m;
     p.appendChild(el("b", "", label + ":"));
     ADDRESS.lastIndex = 0;
     while ((m = ADDRESS.exec(s))) {
-      textIn(p, s.slice(at, m.index));
+      textIn(p, s.slice(at, m.index), KEPT);
       at = m.index + m[0].length;
       var dot = s.slice(at, at + 2) === " \u00b7" ? " \u00b7" : "", ad = el("span", "bgo-ad");
       at += dot.length;
@@ -337,7 +345,7 @@
       p.appendChild(ad);
       ADDRESS.lastIndex = at;             // (breakable looks with the same expression: on from here)
     }
-    textIn(p, s.slice(at));
+    textIn(p, s.slice(at), KEPT);
     parent.appendChild(p);
   }
   /** The forms of the meeting lines bingo.info has, the last choice first (placeCard tries them from the end):

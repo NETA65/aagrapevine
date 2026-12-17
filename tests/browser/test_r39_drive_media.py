@@ -30,9 +30,12 @@ the address's query, and a Play button of its own; every other request to anothe
                        Play pill inside its box; once played (390px and 320px), Drive's frame drawn exactly over the
                        box yet laid out at least 320 × 300 px (a narrower box draws it smaller), and a tap inside it
                        reaches Drive's own buttons through that scaling. TouchScreen: on a touch screen (a phone's
-                       touch, 390 and 320 px) the card is marked .is-touch and Drive's frame is laid out at least 430 × 430 px
-                       (Drive's touch layout: its ⏸ pill under its row of buttons), the box square, the frame drawn
-                       smaller in it.
+                       touch and its 2 device pixels a px, 390 and 320 px) the card is marked .is-touch and Drive's
+                       frame is laid out at least 430 × 430 px (Drive's touch layout: its ⏸ pill under its row of
+                       buttons) — Drive's page itself gets all of it —, the box square, the frame drawn smaller in
+                       it, and a tap reaches Drive's buttons through that scaling. (Its browser's own screen is at 2
+                       device pixels a px, as a phone's is: since Chrome 159, DevTools' emulation of a 2× screen on
+                       a 1× one halves a cross-site frame's page and its taps go nowhere — no real screen does that.)
   * NoScript         — without JavaScript the links are simply there: the full cards' "Watch on YouTube" and "Open in
                        Google Drive", the corner's small pair (there with JavaScript too: NothingUntilPlay), the line
                        under each poster; no Play button (it needs JavaScript).
@@ -60,6 +63,7 @@ import unittest
 
 from browser.test_site_in_browser import (S, SIDEWAYS, new_context, open_page, ring_contrast,  # noqa: F401
                                           setUpModule, tearDownModule)
+from scripts.ops.site_browser import launch
 
 PREVIEW = re.compile(r"^https://drive\.google\.com/file/d/([\w-]+)/preview(\?[^#]*)?$")
 STREAM = re.compile(r"^https://drive\.usercontent\.google\.com/")
@@ -396,19 +400,44 @@ def tap_inside(page, sel: str, ids: tuple[str, ...]) -> str:
 
 
 class TouchScreen(unittest.TestCase):
+    # A phone's screen: 2 device pixels a px in the browser itself, not only in DevTools' device emulation. Since
+    # Chrome 159 (Dec 2026) that emulation passes its 2× on to a cross-site frame's page, which then lays itself out
+    # at half the frame (a 430 × 430 frame: a 215 × 215 page), and in the site's players it then gets none of the
+    # mouse's or a finger's events — a 2× page on a 1× screen, as the module's browser is (and GitHub's runner). A
+    # screen really at 2× (a phone, a 200 % screen, a 200 % browser zoom) has none of it (measured on Chrome 159,
+    # 2026-12-16: Drive's page 430 × 430 in its 430 × 430 frame, both taps heard), so this class's browser has its
+    # screen at 2× too, the same as the contexts' device_scale_factor.
+    @classmethod
+    def setUpClass(cls):
+        cls.phone, _ch = launch(S["pw"], channel=S["channel"], args=["--force-device-scale-factor=2"])
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.phone.close()
+
     def test_drives_touch_layout_gets_its_room(self):
+        # (the screen itself at 2×: a page with no emulation at all says so)
+        ctx = self.phone.new_context(no_viewport=True)
+        try:
+            self.assertEqual(ctx.new_page().evaluate("devicePixelRatio"), 2, "this browser's own screen is at 2×")
+        finally:
+            ctx.close()
         for width in (390, 320):
             for path in ("about/", "gvr/", "es/gvr/"):
                 with self.subTest(page=path, width=width):
-                    ctx = S["browser"].new_context(viewport={"width": width, "height": 800}, is_mobile=True, has_touch=True,
-                                                   device_scale_factor=2, reduced_motion="reduce",
-                                                   locale="es-US" if path.startswith("es/") else "en-US")
+                    ctx = self.phone.new_context(viewport={"width": width, "height": 800}, is_mobile=True, has_touch=True,
+                                                 device_scale_factor=2, reduced_motion="reduce",
+                                                 locale="es-US" if path.startswith("es/") else "en-US")
                     watch(ctx)
                     errors: list[str] = []
                     try:
                         page = open_page(ctx, path, errors)
                         page.locator("main [data-gv-media-play]").first.tap()
                         page.wait_for_function("() => !!document.querySelector('main [data-gv-media] iframe')", timeout=10_000)
+                        # (reduced motion: the site's 0.01 ms transitions — the box's padding, its height once on, among
+                        # them — over: read at once, a fresh browser's first page showed the box still 0 px tall)
+                        page.wait_for_function("() => document.querySelector('main [data-gv-media].is-on')"
+                                               ".getAnimations({ subtree: true }).length === 0", timeout=10_000)
                         p = page.evaluate(PLAYERS)[0]
                         f = p["frame"]
                         self.assertTrue(page.evaluate("() => document.querySelector('main [data-gv-media].is-on').classList.contains('is-touch')"))
@@ -419,6 +448,11 @@ class TouchScreen(unittest.TestCase):
                         self.assertAlmostEqual(p["height"], p["width"], delta=0.75)
                         self.assertAlmostEqual(f["width"], p["width"], delta=0.75)
                         self.assertAlmostEqual(f["height"], p["height"], delta=0.75)
+                        # … and Drive's page itself gets the whole of it: its own window is the frame's layout size
+                        # (Drive picks its layout by what it gets, so that is the room it lays itself out in)
+                        view = page.frame_locator("main [data-gv-media] iframe").locator("#fake").evaluate(
+                            "() => [innerWidth, innerHeight]")
+                        self.assertEqual(view, [f["layoutWidth"], f["layoutHeight"]], f)
                         self.assertEqual(tap_inside(page, "main [data-gv-media] iframe", ("play", "corner")), "play corner")
                         s = page.evaluate(SIDEWAYS)
                         self.assertFalse(s["moved"] > 0 or s["scrollWidth"] > s["width"], s["wide"])

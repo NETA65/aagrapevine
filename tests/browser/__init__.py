@@ -14,4 +14,10 @@ GV_BROWSER_VERBOSE=1 prints the focus rings' measured contrasts. The browser nev
 (scripts/ops/site_browser.py). A few checks whose case the day's build may no longer have (a store offer with its
 banners, a committee meeting ahead without a guest speaker) get pages built for them from the real templates with
 data of their own (fixture_pages.py); GV_BROWSER_FIXTURES=1 makes them use those pages on any day.
+
+A phone's 2× or 3× screen (a context's device_scale_factor) with ANOTHER SITE's page in a frame (Drive's player):
+since Chrome 159 DevTools' emulation of it on the browser's 1× screen lays that frame's page out at half (a third)
+of the frame, and the mouse or a finger may never reach it (on About's and the corner's players they did not) — no
+real screen does that. Such a check gets a browser of its own whose screen is at the same scale
+(site_browser.launch(..., args=["--force-device-scale-factor=2"]): test_r39_drive_media.py TouchScreen).
 """

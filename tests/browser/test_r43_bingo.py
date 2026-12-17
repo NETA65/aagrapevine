@@ -20,7 +20,7 @@ December 3, 2026 change on them. The built pages and the cards' core on their ow
                lines across would push one under it, two lines in the place of ours —, typed words 7 pt or more, every
                card of the run alike.
   * Strip    — the strip's "Write to us" line: an address is never broken while a line of its own would hold it, and no
-               line starts with "·".
+               line of the strip starts with "·" (its meeting lines' neither: a Wednesday's card too).
   * Paper    — a card on a phone at 150 % text has the styles of a wide screen and of paper (no automatic hyphens but a
                square's own last resort), and a notice at the bottom of the screen prints no blank page.
   * Phone    — a 320 px phone at 150 % text, the box and its two lines: nothing scrolls sideways.
@@ -419,19 +419,24 @@ ADDRESSES = r"""() => {
 
 class Strip(unittest.TestCase):
     def test_addresses_whole(self):
+        # (the card's date too — today's, then a Wednesday's: the head's longer day leaves the strip of a small English
+        # landscape card, four on a sheet, the narrow "mid" lines, "1st Wed · 7 PM · Google Meet", which printed
+        # "1st Wed" / "· 7 PM …" until round 51 — seen only by a run on such a day, December 16, 2026: now by every run)
         for lang in ("en", "es"):
             ctx = new_context(1280, 900, lang=lang)
             try:
                 page = open_bingo(ctx, lang)
                 info = data(page)["info"]
-                for per, g, o in ((1, "5x5", "portrait"), (1, "5x5", "landscape"), (2, "5x5", "portrait"), (2, "3x5", "portrait"),
-                                  (4, "4x4", "portrait"), (4, "4x4", "landscape"), (1, "10x3", "portrait"), (1, "3x10", "landscape")):
-                    page.evaluate("(h) => { location.hash = h; }", f"#grid={g}&code=K7Q2&lang={lang}&per={per}&orient={o}")
+                for day, per, g, o in [(day, *x) for day in ("", "2026-12-16") for x in (
+                        (1, "5x5", "portrait"), (1, "5x5", "landscape"), (2, "5x5", "portrait"), (2, "3x5", "portrait"),
+                        (4, "4x4", "portrait"), (4, "4x4", "landscape"), (1, "10x3", "portrait"), (1, "3x10", "landscape"))]:
+                    page.evaluate("(h) => { location.hash = h; }",
+                                  f"#grid={g}&code=K7Q2&lang={lang}&per={per}&orient={o}" + (f"&date={day}" if day else ""))
                     page.wait_for_function("([r, c]) => { const a = document.querySelector('.bgo-stage .bgo-card'); return a.style.getPropertyValue('--rows') === r && a.style.getPropertyValue('--cols') === c; }",
                                            arg=g.split("x"))
                     settle(page)
                     got = page.evaluate(ADDRESSES)
-                    with self.subTest(lang=lang, per=per, grid=g, orient=o):
+                    with self.subTest(lang=lang, date=day or "today", per=per, grid=g, orient=o):
                         self.assertTrue(got["ads"])
                         for x in got["ads"]:
                             if x["width"] < x["line"] - 4:
