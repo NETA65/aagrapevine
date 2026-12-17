@@ -573,7 +573,9 @@ class CommitteeTitles(unittest.TestCase):
                             ("Grapevine and La Viña Recording Workshop", "es"),
                             ("The History of AA Grapevine and La Viña", "es"),
                             ("Taller de escritura de La Viña", "en"), ("Orientación para nuevos RLV", "en"),
-                            ("La historia de AA Grapevine y La Viña", "en")):
+                            ("La historia de AA Grapevine y La Viña", "en"),
+                            ("How to Chair a Grapevine or La Viña Meeting", "es"),  # round 52
+                            ("Cómo coordinar una reunión de La Viña", "en")):
             with self.subTest(title=title):
                 if title not in decks:
                     self.skipTest("the deck is gone")

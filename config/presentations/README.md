@@ -23,13 +23,13 @@ presenter's own changes kept on their own device.
 | `orientacion-rlv.yml` | Orientación para nuevos RLV — the orientation **in Spanish**, for Representantes de La Viña |
 | `history-grapevine-la-vina.yml` | The History of AA Grapevine and La Viña (1944 to today: 60 minutes, or 30; with two parts of AA Grapevine's video) |
 | `historia-grapevine-la-vina.yml` | La historia de AA Grapevine y La Viña — the history **in Spanish**, written separately by hand, with La Viña at its heart (60 minutes, or 30; with two parts of La Viña's video) |
-| `chairing-workshop.yml` | How to Chair a Grapevine or La Viña Meeting (round 52, December 2026: 75 minutes, one hour, 30 minutes, or a 15-minute visit to a home group's business meeting; no PowerPoint copy yet) |
-| `taller-de-coordinacion.yml` | Cómo coordinar una reunión de La Viña — the chairing workshop **in Spanish**, written by hand for La Viña (round 52: the same four versions and timing; La Viña's own slide and handouts, a bilingual sample script among them; no PowerPoint copy yet) |
+| `chairing-workshop.yml` | How to Chair a Grapevine or La Viña Meeting (round 52, December 2026: 75 minutes, one hour, 30 minutes, or a 15-minute visit to a home group's business meeting; its PowerPoint copy since December 17, 2026) |
+| `taller-de-coordinacion.yml` | Cómo coordinar una reunión de La Viña — the chairing workshop **in Spanish**, written by hand for La Viña (round 52: the same four versions and timing; La Viña's own slide and handouts, a bilingual sample script among them; its PowerPoint copy since December 17, 2026) |
 
 Eight were added in November 2026; since November 29, 2026 each of the thirteen decks of that day has its PowerPoint
 copy in the committee's Drive `slides` folder (`drive_title`, all thirteen made from these files that day — a copy does
 not follow later changes: it is made again when a deck changes). The chairing workshop and its Spanish twin (December
-2026) have no `drive_title` and no copy yet: their cards have no "PowerPoint copy" link until one is made. The two
+2026) have theirs since December 17, 2026 (`drive_title`, made the same way). The two
 histories came in round 39, from the committee's verified fact base of November 28, 2026 (each slide's notes end
 with their SOURCES / FUENTES line). The committee meeting's
 deck also has a **2027 price follow-up**, "New prices since January 1, 2027" (`prices-since-january`, a block of its

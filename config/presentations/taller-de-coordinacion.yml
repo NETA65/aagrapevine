@@ -48,7 +48,8 @@
 #  TRANSICIÓN:; the player writes the TIEMPO line. AA's official Spanish words (SP-16): coordinar, reunión de
 #  discusión / de orador, reunión administrativa, conciencia de grupo, servidores de confianza, pasar la canasta.
 #
-#  No `drive_title`: no PowerPoint copy in the Drive yet (as the English deck).
+#  Its PowerPoint copy is in the committee's Drive `slides` folder since December 17, 2026 (`drive_title`, as the
+#  English deck's); a copy does not follow later changes: it is made again when the deck changes.
 #
 #  Check it after every change:
 #    .venv\Scripts\python.exe tests\test_presentations.py config\presentations\taller-de-coordinacion.yml
@@ -64,6 +65,7 @@ footer: "Comité de Grapevine y La Viña de NETA 65 · {live:panel}"
 minutes: 75
 icon: "armchair"
 tone: "lv"
+drive_title: "Cómo coordinar una reunión de La Viña"
 
 card:
   title:

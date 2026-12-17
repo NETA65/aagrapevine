@@ -544,8 +544,8 @@ What the newer pages do:
   workshop's: the Recording Workshop), and La Viña's two presentations in Spanish
   (its writing workshop and the orientation for new RLVs; an event held in Spanish links them). Also: the history of
   the two magazines in English and in Spanish (round 39) and, since round 52, **How to Chair a Grapevine or La Viña
-  Meeting** and its Spanish twin for La Viña, *Cómo coordinar una reunión de La Viña* (75, 60, 30 or 15 minutes; no
-  PowerPoint copy yet). The monthly committee meeting's deck also makes the
+  Meeting** and its Spanish twin for La Viña, *Cómo coordinar una reunión de La Viña* (75, 60, 30 or 15 minutes; each
+  with its PowerPoint copy since December 17, 2026). The monthly committee meeting's deck also makes the
   chair's paperwork — the agenda e-mail, a reminder, the draft notes and **Start next month** (Customize →
   **Agenda & notes**: [The committee meeting's paperwork](#the-committee-meetings-paperwork-agenda--notes)).
 - **Meetings** (`/meetings/`, renamed from *Committee meeting*; the old `/meeting/` address forwards there,

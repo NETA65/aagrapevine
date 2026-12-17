@@ -3,8 +3,8 @@ Grapevine or La Viña Meeting" — a thorough workshop built from the committee'
 Twelve Traditions and to AA Grapevine's and La Viña's own guidance (every idea a suggestion: Tradition Four).
 
 What these tests keep:
-  * Files    — the checker passes; its place among the cards (order 14), English, no PowerPoint copy yet
-               (no `drive_title`); its four versions add up EXACTLY (75, 60, 30, 15 minutes); every slide shown has
+  * Files    — the checker passes; its place among the cards (order 14), English, its PowerPoint copy
+               in the Drive (`drive_title`, December 17, 2026); its four versions add up EXACTLY (75, 60, 30, 15 minutes); every slide shown has
                notes with a SAY line and a SOURCES line; the facilitator pages and handouts are there (a one-page
                summary to leave with a group, the worksheet, three sample scripts — the La Viña one in Spanish —, the
                quick card, the online checklist, the tough-moment cards, the credits); the timing page adds up to the
@@ -100,7 +100,8 @@ class Files(unittest.TestCase):
         d = self.d
         self.assertEqual((d["id"], d["lang"], d["order"], d["minutes"], d["icon"], d["tone"]),
                          (NAME, "en", 14, 75, "armchair", "grape"))
-        self.assertNotIn("drive_title", d, "no PowerPoint copy in the Drive yet")
+        # its PowerPoint copy in the Drive `slides` folder (December 17, 2026): the file's name
+        self.assertEqual(d.get("drive_title"), "How to Chair a Grapevine or La Viña Meeting")
         self.assertEqual(d["title"], "How to Chair a Grapevine or La Viña Meeting")
         # La Viña first in the Spanish card's title
         self.assertLess(d["card"]["title"]["es"].index("La Viña"), d["card"]["title"]["es"].index("Grapevine"))
@@ -328,7 +329,8 @@ class SpanishTwin(unittest.TestCase):
         self.assertIn(ES, DECKS)
         d = self.d
         self.assertEqual((d["id"], d["lang"], d["order"], d["minutes"], d["icon"], d["tone"]), (ES, "es", 15, 75, "armchair", "lv"))
-        self.assertNotIn("drive_title", d, "no PowerPoint copy in the Drive yet")
+        # its PowerPoint copy in the Drive `slides` folder (December 17, 2026): the file's name, in Spanish
+        self.assertEqual(d.get("drive_title"), "Cómo coordinar una reunión de La Viña")
         self.assertEqual((d["title"], d["eyebrow"]), ("Cómo coordinar una reunión de La Viña", "Taller de coordinación"))
 
     def test_the_english_decks_versions_and_timing(self):

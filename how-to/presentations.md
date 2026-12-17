@@ -212,9 +212,9 @@ in the Google Meet chat during the announcements, with its **Copy** button
 `/events/` lists them. Its PowerPoint copy, the Drive file `Grapevine Meeting.pptx` (`drive_title: "Grapevine
 Meeting"`), is being added to `slides` in November 2026: the card links it once it is there.
 
-**Each of the thirteen decks of November 29, 2026 has its PowerPoint copy** (the chairing workshop of December 2026
-has none yet): the thirteen files in the Drive `slides` folder (each deck's `drive_title`) were all made that day from
-these decks — what the room sees by default, the optional
+**Each deck has its PowerPoint copy**: the files in the Drive `slides` folder (each deck's `drive_title`) — the
+thirteen of November 29, 2026, and the chairing workshop's and its Spanish twin's of December 17, 2026 — were made
+on those days from these decks — what the room sees by default, the optional
 and presenter-only slides as hidden slides, every slide's notes, the newest covers of that day, and each video or
 audio slide as its picture with a link and a QR code to the file in Drive. A copy does not follow later changes to
 a deck: it is made again. **The four decks of November 2026**: each file's top comment explains its choices.
@@ -287,8 +287,8 @@ idea is a suggestion (Tradition Four); what no source says ("no cross-talk", a f
 first") is called a custom or a tip, and the committee's own copyright practice is marked "our practice". It answers
 "Is Grapevine Conference-approved?" (P-52, pp. 6–7) in every version. Its 30-minute version numbers its parts 1 to 6
 (`version_fields` give Parts 6 and 8 the numbers 5 and 6, and their slides the matching eyebrow); the visit gives its
-slides one eyebrow of their own, and its questions and "next steps" their own words. No `drive_title`: there is no
-PowerPoint copy yet. `tests/test_presentations_chairing.py` keeps its quotations, its versions' exact minutes, its
+slides one eyebrow of their own, and its questions and "next steps" their own words. Its PowerPoint copy (`drive_title`) is
+in the Drive `slides` folder since December 17, 2026, as its Spanish twin's. `tests/test_presentations_chairing.py` keeps its quotations, its versions' exact minutes, its
 timing page and the round-52 review's fixes.
 
 **Its Spanish twin** (`taller-de-coordinacion.yml`, "Cómo coordinar una reunión de La Viña", round 52) was written by

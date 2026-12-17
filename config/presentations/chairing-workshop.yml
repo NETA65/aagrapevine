@@ -40,9 +40,10 @@
 #  policy says it ("our practice" marked); La Viña in the 30-minute version; the visit's own questions and summary.
 #  The newest covers show on "This month's issues" only (the owner's decision of November 28, 2026).
 #
-#  No `drive_title`: there is no PowerPoint copy of this deck in the Drive yet. Content stays English (as every
-#  English deck); the card, the versions and the blanks' labels are in both languages. Its Spanish twin, written
-#  by hand for La Viña, is taller-de-coordinacion.yml.
+#  Its PowerPoint copy is in the committee's Drive `slides` folder since December 17, 2026 (`drive_title`); a copy
+#  does not follow later changes: it is made again when the deck changes. Content stays English (as every English
+#  deck); the card, the versions and the blanks' labels are in both languages. Its Spanish twin, written by hand for
+#  La Viña, is taller-de-coordinacion.yml.
 #
 #  Check it after every change:
 #    .venv\Scripts\python.exe tests\test_presentations.py config\presentations\chairing-workshop.yml
@@ -58,6 +59,7 @@ footer: "NETA 65 Grapevine & La Viña Committee · {live:panel}"
 minutes: 75
 icon: "armchair"
 tone: "grape"
+drive_title: "How to Chair a Grapevine or La Viña Meeting"
 
 card:
   title:
