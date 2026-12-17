@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:27:22Z",
+ "updated": "2026-12-17T03:37:52Z",
  "fixture": false,
  "items": [
   {
@@ -55,50 +55,6 @@
      "es": "En español y abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG."
     }
    },
-   "is_new": false
-  },
-  {
-   "id": "ev:committee:2026-12-16",
-   "source": "committee",
-   "kind": "event",
-   "url": "/meetings/#committee-meeting",
-   "title": "NETA 65 Grapevine & La Viña Committee Meeting",
-   "summary": "Our monthly committee meeting on Google Meet. All AA members are welcome to attend. No registration required.",
-   "lang": "en",
-   "date": "2026-12-17T01:00:00Z",
-   "first_seen": null,
-   "image": null,
-   "tags": [
-    "committee"
-   ],
-   "category": "committee",
-   "status": "ok",
-   "extra": {
-    "start": "2026-12-17T01:00:00Z",
-    "end": "2026-12-17T02:00:00Z",
-    "all_day": false,
-    "location": "Google Meet",
-    "online_url": "https://meet.google.com/rva-tmst-vdb",
-    "meeting_id": "rva-tmst-vdb",
-    "passcode": null,
-    "flyer_url": "https://drive.google.com/file/d/1zl6KZLk0Cz8kMJrKi07N8Frfe5wIE9Si/view",
-    "flyer_thumb": "https://lh3.googleusercontent.com/d/1zl6KZLk0Cz8kMJrKi07N8Frfe5wIE9Si=w600",
-    "city": null,
-    "state": null,
-    "recurring": true,
-    "past": false
-   },
-   "i18n": {
-    "title": {
-     "en": "NETA 65 Grapevine & La Viña Committee Meeting",
-     "es": "Reunión del Comité de Grapevine y La Viña de NETA 65"
-    },
-    "summary": {
-     "en": "Our monthly committee meeting on Google Meet. All AA members are welcome to attend. No registration required.",
-     "es": "Nuestra reunión mensual del comité por Google Meet. Todos los miembros de AA pueden asistir. No hace falta registrarse."
-    }
-   },
-   "machine": [],
    "is_new": false
   },
   {
