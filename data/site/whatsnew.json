@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:25:54Z",
+ "updated": "2026-12-17T08:02:58Z",
  "fixture": false,
  "items": [
   {
@@ -315,6 +315,67 @@
     "title": {
      "en": "Calendario 2028 merged",
      "es": "Calendario 2028 fusionado"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-16T12:00:00Z"
+  },
+  {
+   "id": "drive:1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL/view",
+   "title": "Committee Meeting Report",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-16",
+   "first_seen": "2026-12-17T08:02:29Z",
+   "image": "https://lh3.googleusercontent.com/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "reports",
+   "status": "ok",
+   "extra": {
+    "file_id": "1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL",
+    "mime": "application/pdf",
+    "name": "2026-12-16 Committee Meeting Report.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "reports"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL/view",
+    "preview_url": "https://drive.google.com/file/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_url": "https://drive.google.com/drive/folders/1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
+    ],
+    "modified_text": "8:34 pm"
+   },
+   "i18n": {
+    "title": {
+     "en": "Committee Meeting Report",
+     "es": "Informe de la reunión del Comité"
     },
     "summary": {
      "en": "",
@@ -8603,50 +8664,6 @@
    "machine": [],
    "wn_date": "2026-12-02T05:59:59Z",
    "is_new": false
-  },
-  {
-   "id": "ig:DgaY0AUuqgl",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgaY0AUuqgl/",
-   "title": "¿Sabías que AA Grapevine produce tres pódcasts semanales como un servicio para la…",
-   "summary": "¿Sabías que AA Grapevine produce tres pódcasts semanales como un servicio para la comunidad? «Nueva Reunión Abierta de La Viña», todos los lunes; el programa de variedades de media hora de AA Grapevine, también los lunes; y la «Grapevine Weekly Open AA Meeting» (Reunión Abierta Semanal de AA), todos los viernes. Todos ellos están disponibles en tus plataformas de pódcasts habituales, así como en…",
-   "lang": "es",
-   "date": "2026-12-01T16:19:09Z",
-   "first_seen": "2026-12-02T04:42:35Z",
-   "image": "/assets/cache/ig/DgaY0AUuqgl.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgaY0AUuqgl",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgaY0AUuqgl.webp",
-    "embed_url": "https://www.instagram.com/p/DgaY0AUuqgl/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgaY0AUuqgl/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "Did you know that AA Grapevine produces three weekly podcasts as a service for the …",
-     "es": "¿Sabías que AA Grapevine produce tres pódcasts semanales como un servicio para la…"
-    },
-    "summary": {
-     "en": "Did you know that AA Grapevine produces three weekly podcasts as a community service? \"New Open Meeting of La Viña\", every Monday; the half-hour variety program of AA Grapevine, also on Mondays; and the \"Grapevine Weekly Open AA Meeting\" (A Weekly Open Meeting of AA), every Friday. All of them are available on your regular podcasts platforms as well as on …",
-     "es": "¿Sabías que AA Grapevine produce tres pódcasts semanales como un servicio para la comunidad? «Nueva Reunión Abierta de La Viña», todos los lunes; el programa de variedades de media hora de AA Grapevine, también los lunes; y la «Grapevine Weekly Open AA Meeting» (Reunión Abierta Semanal de AA), todos los viernes. Todos ellos están disponibles en tus plataformas de pódcasts habituales, así como en…"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-01T16:19:09Z"
   }
  ]
 }

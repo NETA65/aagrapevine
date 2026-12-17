@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T04:32:07Z",
+ "updated": "2026-12-17T08:02:29Z",
  "fixture": false,
  "items": [
   {
@@ -153,6 +153,66 @@
     }
    },
    "machine": [],
+   "is_new": true
+  },
+  {
+   "id": "drive:1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL/view",
+   "title": "Committee Meeting Report",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-16",
+   "first_seen": "2026-12-17T08:02:29Z",
+   "image": "https://lh3.googleusercontent.com/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "reports",
+   "status": "ok",
+   "extra": {
+    "file_id": "1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL",
+    "mime": "application/pdf",
+    "name": "2026-12-16 Committee Meeting Report.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "reports"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL/view",
+    "preview_url": "https://drive.google.com/file/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1QELWt5IZa7oMFQPZDmA5ByD9i03n2jnL=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_url": "https://drive.google.com/drive/folders/1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
+    ],
+    "modified_text": "8:34 pm"
+   },
+   "i18n": {
+    "title": {
+     "en": "Committee Meeting Report",
+     "es": "Informe de la reunión del Comité"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
    "is_new": true
   },
   {
