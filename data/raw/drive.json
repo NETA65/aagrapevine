@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-17T17:54:42Z",
- "attempted": "2026-12-17T17:54:42Z",
+ "updated": "2026-12-17T23:33:22Z",
+ "attempted": "2026-12-17T23:33:22Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
@@ -29,7 +29,7 @@
   "folders": 114,
   "files": 1241,
   "fetched": 1241,
-  "new": 1,
+  "new": 0,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
@@ -348,7 +348,7 @@
    "lang": "en",
    "date": "2026-12-10",
    "first_seen": "2026-12-10T21:57:53Z",
-   "last_seen": "2026-12-10T21:57:53Z",
+   "last_seen": "2026-12-17T23:33:22Z",
    "image": "https://lh3.googleusercontent.com/d/15zH7khEbVqsHTBZCVfDjRZzG2YiAYIat=w600",
    "tags": [
     "panel-77",
@@ -395,7 +395,7 @@
    "lang": "en",
    "date": "2026-12-10",
    "first_seen": "2026-12-10T21:57:53Z",
-   "last_seen": "2026-12-10T21:57:53Z",
+   "last_seen": "2026-12-17T23:33:22Z",
    "image": "https://lh3.googleusercontent.com/d/1Gq0XacElT4okZODEkjPJ2jxMncOnT4EC=w600",
    "tags": [
     "panel-77",
@@ -953,7 +953,7 @@
    "lang": "en",
    "date": "2026-11-29",
    "first_seen": "2026-11-12T08:30:14Z",
-   "last_seen": "2026-12-10T21:57:53Z",
+   "last_seen": "2026-12-17T23:33:22Z",
    "image": "https://lh3.googleusercontent.com/d/1SAguuNoWbgmUbX5LXEm5hEMJvz1GofOn=w600",
    "tags": [
     "panel-77",
@@ -7092,7 +7092,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-12T16:01:56Z",
-   "last_seen": "2026-12-10T21:57:53Z",
+   "last_seen": "2026-12-17T23:33:22Z",
    "image": "https://lh3.googleusercontent.com/d/1lKJZfFvqs-H_6LjCIqww4jAacEw3NFbF=w600",
    "tags": [
     "panel-77",
@@ -7522,7 +7522,7 @@
    "lang": "es",
    "date": "2026-11-12",
    "first_seen": "2026-11-12T16:01:56Z",
-   "last_seen": "2026-12-10T21:57:53Z",
+   "last_seen": "2026-12-17T23:33:22Z",
    "image": "https://lh3.googleusercontent.com/d/1-bjRcwoLE43Eb_uB1GfDbCTWVaptIvEq=w600",
    "tags": [
     "panel-77",
@@ -9376,7 +9376,7 @@
    "lang": "en",
    "date": "2026-09-23",
    "first_seen": "2026-10-21T23:46:43Z",
-   "last_seen": "2026-12-10T21:57:53Z",
+   "last_seen": "2026-12-17T23:33:22Z",
    "image": "https://lh3.googleusercontent.com/d/1j2in2mpHaCtAXOT3AiHB3qgQF1i6EnJ1=w600",
    "tags": [
     "panel-77",
