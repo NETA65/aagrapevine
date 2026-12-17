@@ -140,14 +140,14 @@
     "es": "Para presentar, personalizar o imprimir aquí se necesita JavaScript activado."
   },
   "orientation.pres_nojs_copies": {
-    "en": "Presenting, customizing and printing here need JavaScript turned on. The PowerPoint copies work without it.",
-    "es": "Para presentar, personalizar o imprimir aquí se necesita JavaScript activado. Las copias en PowerPoint funcionan sin él."
+    "en": "Presenting, customizing and printing here need JavaScript turned on. Most presentations have a PowerPoint copy that works without it.",
+    "es": "Para presentar, personalizar o imprimir aquí se necesita JavaScript activado. La mayoría tiene una copia en PowerPoint que funciona sin él."
   },
 
   "orientation.pres_print_title": { "en": "Print or save a copy", "es": "Imprimir o guardar una copia" },
   "orientation.pres_print_text": {
     "en": "Pick a presentation and what to print. It prints your version: your details and your changes on this device.",
-    "es": "Elige una presentación y qué imprimir (las diapositivas y las notas están en inglés). Se imprime tu versión: tus datos y tus cambios en este dispositivo."
+    "es": "Elige una presentación y qué imprimir (cada tarjeta dice si está en inglés). Se imprime tu versión: tus datos y tus cambios en este dispositivo."
   },
   "orientation.pres_print_which": { "en": "Presentation", "es": "Presentación" },
   "orientation.pres_print_what": { "en": "What to print", "es": "Qué imprimir" },

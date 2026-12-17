@@ -1,0 +1,7 @@
+id,on,theme,level,q_en,a_en,x1_en,x2_en,x3_en,note_en,q_es,a_es,x1_es,x2_es,x3_es,note_es,source,notes
+on-maybe,maybe,grapevine,1,A question?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+theme-empty,yes,,1,A question?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+theme-unknown,yes,sports,1,A question?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+level-four,yes,grapevine,4,A question?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+level-word,yes,grapevine,easy,A question?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+no-source,yes,grapevine,1,A question?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,,

@@ -1425,7 +1425,7 @@ main > :not(script, template, dialog, style):not(:has(~ :not(script, template, d
    round 40 the Games hub and each game (each game's entry imports areas/games.css, the shared builder frame, then its
    own area) — are stylesheets of their own instead (src/assets/css/<name>.css next to this file: booth,
    presentations, expenses, orientation, monthly, report, bingo, home, library, published, games, word-search,
-   crossword, missing-titles, prize-wheel, raffle → /assets/css/<name>.css), each linked only by its
+   crossword, missing-titles, prize-wheel, raffle, tic-tac-toe → /assets/css/<name>.css), each linked only by its
    pages (pageStyles; base.njk links them after main.css), so every other page skips the rules it never uses (the
    last three: ~70 KB of main.css, 416 → ~345 KB). eleventy.config.js compiles every .css file at the top of
    src/assets/css. A page that uses an area's classes lists its stylesheet (tests/test_page_weight.py checks every

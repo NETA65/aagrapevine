@@ -1282,7 +1282,8 @@ class RealDecks(unittest.TestCase):
         self.assertLessEqual({"orientation-workshop", "information-workshop", "writing-workshop", "committee-meeting",
                               "grapevine-meeting", "welcome-panel-77", "booth-visit", "conference-prep", "recording-workshop",
                               "taller-de-escritura", "orientacion-rlv", "history-grapevine-la-vina",
-                              "historia-grapevine-la-vina"}, set(r))
+                              "historia-grapevine-la-vina", "chairing-workshop",
+                              "taller-de-coordinacion"}, set(r))
         for deck, rep in r.items():
             with self.subTest(deck=deck):
                 self.assertEqual(rep["errors"], [])

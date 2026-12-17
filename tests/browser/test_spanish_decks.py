@@ -7,6 +7,8 @@ how to run these; they share test_site_in_browser.py's site server and browser):
                         lang="es", with the TIEMPO line; "(in Spanish)" after the deck's name on the English page and
                         no language note on /es/. The English writing workshop on /es/ still says "(en inglés)".
                         No script error.
+                        The slide of this month's issues: La Viña first in the Spanish chairing workshop
+                        (taller-de-coordinacion), Grapevine first in the English one (chairing-workshop).
 """
 from __future__ import annotations
 
@@ -94,6 +96,29 @@ class SpanishDeckPlayer(unittest.TestCase):
         finally:
             ctx.close()
         self.assertEqual(errors, [])
+
+    def test_la_vina_first_on_this_months_issues(self):
+        """The issues slide's two columns: La Viña's first in a Spanish deck, Grapevine's first in an English one (a
+        month whose data has only one of them shows one column)."""
+        cols = """() => [...document.querySelectorAll('[data-gvp-stage] section.gvp-slide .gvp-s-col')]
+          .map((c) => (c.classList.contains('gvp-a-lv') ? 'lv' : c.classList.contains('gvp-a-gv') ? 'gv' : '?') + ':'
+            + ((c.querySelector('.gvp-s-colh') || {}).textContent || '').trim())"""
+        for lang, deck, first in (("es", "taller-de-coordinacion", "lv"), ("en", "chairing-workshop", "gv")):
+            errors: list[str] = []
+            ctx = new_context(1280, 900, lang=lang)
+            try:
+                with self.subTest(deck=deck):
+                    page = self.open(ctx, lang, deck, number(deck, "this-months-issues"), errors)
+                    self.assertEqual(page.evaluate(STAGE)["id"], "this-months-issues")
+                    got = page.evaluate(cols)
+                    self.assertTrue(got, "the issues slide shows the month's issues")
+                    self.assertEqual(got[0].split(":")[0], first, got)
+                    if len(got) == 2:
+                        self.assertEqual([g.split(":")[0] for g in got], [first, "gv" if first == "lv" else "lv"], got)
+                        self.assertTrue(got[0].split(":", 1)[1].startswith("La Viña" if first == "lv" else "Grapevine"), got)
+            finally:
+                ctx.close()
+            self.assertEqual(errors, [], deck)
 
 
 if __name__ == "__main__":

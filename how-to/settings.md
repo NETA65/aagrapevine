@@ -20,7 +20,7 @@ them on github.com, and saving a file rebuilds the site by itself.
 | [`config/expenses.yml`](../config/expenses.yml) | The service expense Tracker's starting lists (categories, funders, mileage rates …) | Website build only |
 | [`config/history.yml`](../config/history.yml) | The Grapevine & La Viña timeline on the About page | Website build only |
 | [`config/orientation.yml`](../config/orientation.yml) | "GVR / RLV 101", the six orientation sessions | Website build only |
-| [`config/presentations/*.yml`](../config/presentations/README.md) | The five web presentations | Website build only (see [presentations.md](presentations.md)) |
+| [`config/presentations/*.yml`](../config/presentations/README.md) | The web presentations (15 in December 2026) | Website build only (see [presentations.md](presentations.md)) |
 | [`content/instagram.yml`](../content/instagram.yml) | Instagram posts to add by hand (usually empty) | The daily sync (Instagram) only |
 
 Most changes are live within **about 3 minutes**: the push run of your save does not run the tests again (they test
@@ -1254,8 +1254,8 @@ used*.
 
 ### 3.14b `games:` — the printable games
 
-The games under Committee › Games (`/games/`: Bingo, Word Search, Crossword, Missing Titles, the Prize Wheel and the
-Raffle's printed list — [games.md](games.md)). One key today:
+The games under Committee › Games (`/games/`: Bingo, Word Search, Crossword, Missing Titles, the Prize Wheel, the
+Raffle's printed list and Three on the Vine's table set — [games.md](games.md)). One key today:
 
 ```yaml
 games:
@@ -1423,10 +1423,13 @@ Two kinds of checks:
   placeholder; a banned word; a link that does not resolve (`link` must be a key in `links:`, `url` must
   be on aagrapevine.org or aalavina.org).
 
-### 3.19 `config/presentations/` — the five web presentations
+### 3.19 `config/presentations/` — the web presentations
 
-One YAML file per deck (`orientation-workshop`, `information-workshop`, `writing-workshop`,
-`committee-meeting`, and `grapevine-meeting`, the Grapevine Meeting's script), shown on
+One YAML file per deck — 15 in December 2026, in their `order`: `orientation-workshop`, `information-workshop`,
+`writing-workshop`, `committee-meeting`, `grapevine-meeting` (the Grapevine Meeting's script), `welcome-panel-77`,
+`booth-visit`, `conference-prep`, `recording-workshop`, `taller-de-escritura`, `orientacion-rlv`,
+`history-grapevine-la-vina`, `historia-grapevine-la-vina` and, since round 52, `chairing-workshop` and
+`taller-de-coordinacion` (what each one is: [presentations.md](presentations.md)) — shown on
 `/orientation/#presentations`. Their `{live:…}` facts come from the settings above: `contact_email`, the site
 address, `meeting:` (its Google Meet link and code, and each meeting's guest speaker), `phone_access:`,
 `price_changes:`, the La Viña workshop and the Grapevine Meeting in `recurring_events:` and

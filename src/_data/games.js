@@ -5,7 +5,8 @@
 //   games.shown     the games whose page template exists (src/pages/games-<slug>.njk): the ones the hub shows
 //   games.slugs     their slugs (["bingo", …]): a hub tip that names a game shows only when that game is there
 //   games.print     the shown games of the "Printable games" group (Bingo, Word Search, Crossword, Missing Titles)
-//   games.event     the shown games of the "At the event" group (the Prize Wheel, the Raffle number picker)
+//   games.event     the shown games of the "At the event" group (the Prize Wheel, the Raffle number picker,
+//                   Three on the Vine)
 //   games.site      the site's address for a sheet's small print, as Bingo's cards print it: no https://, no www.
 //                   ("grapevine.neta65.org" on the live site — GitHub's SITE_URL —; config/site.yml's site.url
 //                   elsewhere, "neta65.github.io/aagrapevine")
@@ -50,6 +51,10 @@ const GAMES = [
   { slug: "missing-titles", key: "missing_titles", icon: "book-image", kinds: ["print"], group: "print" },
   { slug: "prize-wheel", key: "prize_wheel", icon: "loader-pinwheel", kinds: ["screen", "print"], group: "event" },
   { slug: "raffle", key: "raffle", icon: "ticket", kinds: ["screen"], group: "event", tab: "games.subnav.raffle" },
+  // (round 52) Three on the Vine / Tres en racimo: tic-tac-toe with question cards, played on a screen — and a table
+  // set to print (the board, its pieces, the question cards); its tab: "Racimo" in Spanish, the games bar's one line
+  // from 768px
+  { slug: "tic-tac-toe", key: "tic_tac_toe", icon: "grape", kinds: ["screen", "print"], group: "event", tab: "games.subnav.tic_tac_toe" },
 ];
 
 /** games.contact_optional as written in config/site.yml (undefined when it, its section or the file cannot be read). */

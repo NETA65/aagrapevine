@@ -1183,6 +1183,15 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
       ol: lang === "es" ? "en" : "es", s: T("raffle.meta_desc"), x: both("search.kw.raffle"), u: "/games/raffle/", src: "site", ic: "ticket",
     });
   }
+  // Three on the Vine / Tres en racimo (/games/tic-tac-toe/, src/pages/games-tic-tac-toe.njk, round 52): "tic tac toe" /
+  // "tres en raya" / "gato" / "noughts and crosses" (search.kw.tic_tac_toe)
+  if (seenPage.has("/games/") && !seenPage.has("/games/tic-tac-toe/")) {
+    seenPage.add("/games/tic-tac-toe/");
+    push({
+      id: "page:games-tic-tac-toe", k: "page", t: T("ttt.title"), tl: lang, o: tryKey(helpers, "ttt.title", lang === "es" ? "en" : "es"),
+      ol: lang === "es" ? "en" : "es", s: T("ttt.meta_desc"), x: both("search.kw.tic_tac_toe"), u: "/games/tic-tac-toe/", src: "site", ic: "grape",
+    });
+  }
   const other = lang === "es" ? "en" : "es";
   /* ---- Since round 37: the sections of the long pages (eleventy/search-sections.js) — "booth display", "FAQ", "New to
      AA?", "ASL" land on the section itself (/about/#booth-title …), each found by its heading in both languages and its

@@ -56,7 +56,7 @@ from browser.test_site_in_browser import (S, SIDEWAYS, answered, new_context, op
                                           tearDownModule, url)
 
 ROOT = Path(__file__).resolve().parents[2]
-SLUGS = ("bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle")
+SLUGS = ("bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle", "tic-tac-toe")
 STRIP_WORDS = {k: v for k, v in json.loads((ROOT / "src" / "_i18n" / "bingo.json").read_text(encoding="utf-8")).items()
                if k.startswith("bingo.card.")}
 UI_WORDS = json.loads((ROOT / "src" / "_i18n" / "games.json").read_text(encoding="utf-8"))
@@ -116,7 +116,7 @@ class Bars(unittest.TestCase):
     def test_every_game_at_every_width(self):
         problems = []
         widths = {"bingo": (320, 1024), "word-search": (320, 390, 768, 1024, 1280), "crossword": (390, 1280), "missing-titles": (320, 768),
-                  "prize-wheel": (320, 1024), "raffle": (390, 1280)}
+                  "prize-wheel": (320, 1024), "raffle": (390, 1280), "tic-tac-toe": (320, 1280)}
         for lang in ("en", "es"):
             for slug in SLUGS:
                 for text in (100, 150):
@@ -143,7 +143,8 @@ class Bars(unittest.TestCase):
                             if [(r["cur"].endswith(w), r["aria"]) for r, (w, _) in zip(b["rows"], want)] != [(True, "true"), (True, "page")]:
                                 problems.append(f"{where}: {[(r['cur'], r['aria']) for r in b['rows']]}")
                             for i, r in enumerate(b["rows"]):
-                                if r["tabs"] != 7:
+                                # (the committee's seven tabs; All games and the seven games — round 52)
+                                if r["tabs"] != (7, 8)[i]:
                                     problems.append(f"{where}: row {i}: {r['tabs']} tabs")
                                 if r["curH"] < 44:
                                     problems.append(f"{where}: row {i}: a tab {r['curH']:.0f}px tall")

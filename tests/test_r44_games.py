@@ -11,7 +11,8 @@ game's core, the pages as built each way. What a browser draws and prints is tes
   * Locked    — with the page's base saying infoAlways, each game keeps its strip on whatever a link (info=0, Bingo's
                 strip=0), a browser's memory (an old info: false) or the switch (set) says: Word Search, Crossword and
                 Missing Titles (info, and infoAlways in their settings — never in a link, the page's base winning over
-                what was kept), the Prize Wheel (opts), Bingo (showInfo); without it, round 43's switch.
+                what was kept), the Prize Wheel (opts), Bingo (showInfo), Three on the Vine (info, infoAlways: round 52);
+                without it, round 43's switch.
   * Keys      — every page with a strip while it is required: Word Search's key pages (keyPlan: the strip's box, its room
                 taken off the keys, still 7 pt or more; as many keys a page as without it — the compact strip where the
                 normal one would cost a place —, but for Hard on A4 landscape paper in normal print), Missing Titles'
@@ -20,7 +21,7 @@ game's core, the pages as built each way. What a browser draws and prints is tes
                 across the page) and on a Custom puzzle of very many long clues of one's own, Missing Titles' every page —
                 every format, level, orientation and paper, the full pages of memory cards and its three kinds of key.
                 Without infoAlways: round 43's pages (no key with one; a full page of memory cards without one).
-  * Built     — the twelve game pages built with the setting each way: required, the switch greyed out (checked, disabled,
+  * Built     — the fourteen game pages (round 52: Three on the Vine's table set too) built with the setting each way: required, the switch greyed out (checked, disabled,
                 no Alpine binding, "…to our site. Always printed: every page carries it.", no Missing Titles note);
                 optional, round 43's working switch — and #gm-info's `optional`, #bingo-data's `infoOptional`.
   * Looks     — a disabled switch in Windows High Contrast: GrayText, and its words; nothing prints after the raffle's list
@@ -46,10 +47,11 @@ import test_r40_crossword as XW  # noqa: E402
 import test_r40_missing_titles as MT  # noqa: E402
 import test_r40_prize_wheel as PW  # noqa: E402
 import test_r40_word_search as WS  # noqa: E402
+import test_r52_tic_tac_toe_core as TTT  # noqa: E402
 import test_r34_bingo as BG  # noqa: E402
 
 LANGS = ("en", "es")
-SLUGS = ["bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle"]
+SLUGS = ["bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle", "tic-tac-toe"]
 PAGES = {(L, s): ("/es" if L == "es" else "") + f"/games/{s}/" for L in LANGS for s in SLUGS}
 DAY = "2026-11-18"
 BINGO_POOL = ROOT / "tests" / "fixtures" / "bingo_csv" / "pool.csv"
@@ -203,6 +205,23 @@ class Locked(unittest.TestCase):
         self.assertNotIn("info", r["encode"])
         self.assertNotIn("infoAlways", r["keys"], "the wheel keeps no rule of its own: its pages are the same either way")
 
+    def test_three_on_the_vine(self):
+        r = TTT.core(self, r"""
+          const on = { qlang: "en", infoAlways: true }, off = { qlang: "en", infoAlways: false };
+          const kept = { v: 1, info: false, infoAlways: false, pcode: "K7Q2", qlevel: "hard" };
+          const s = T.normalize(kept, on), set = Object.assign({}, s, { info: false });
+          out({ link: plain(T.fromHash("#ttt=1&pcode=K7Q2&info=0", on)), linkOff: plain(T.fromHash("#ttt=1&pcode=K7Q2&info=0", off)),
+                kept: [s.info, s.infoAlways, s.qlevel], set: [T.normalize(set, on).info, T.normalize(set).info, T.normalize(set).infoAlways],
+                encode: T.encode(T.normalize({ pcode: "K7Q2", info: false }, on)), forged: plain(T.decode("#ttt=1&infoAlways=1&info=0")),
+                plan: [T.printPlan([], T.normalize({ info: false }, on)).strip !== null, T.printPlan([], T.normalize({ info: false }, off)).strip] });""")
+        self.assertEqual((r["link"]["info"], r["link"]["infoAlways"]), (True, True), "a link's info=0: printed all the same")
+        self.assertEqual((r["linkOff"]["info"], r["linkOff"]["infoAlways"]), (False, False), "round 43's switch")
+        self.assertEqual(r["kept"], [True, True, "hard"], "this browser's memory: the rest kept, the strip on")
+        self.assertEqual(r["set"], [True, True, True], "the switch (set) changes nothing; the settings alone keep the rule")
+        self.assertNotIn("info", r["encode"])
+        self.assertNotIn("infoAlways", r["forged"], "never from a link")
+        self.assertEqual(r["plan"], [True, None], "every page of the set carries the strip's room — none when it is off")
+
     def test_bingo(self):
         r = BG.core(self, r"""
           const on = { lang: "en", infoAlways: true }, off = { lang: "en", infoAlways: false };
@@ -220,6 +239,7 @@ class Locked(unittest.TestCase):
                         ("crossword.js", "base = { lang: L, infoAlways: U.infoAlways() };"),
                         ("missing-titles.js", "base.infoAlways = U.infoAlways();"),
                         ("prize-wheel.js", "opts = { presets: D.presets, lang: L, infoAlways: U.infoAlways() };"),
+                        ("tic-tac-toe.js", "base = { qlang: L, infoAlways: U.infoAlways() };"),
                         ("bingo.js", "base = { lang: L, infoAlways: D.infoOptional !== true };"),
                         ("raffle.js", "this.info = U.infoAlways() || !(print && typeof print === \"object\" && print.info === false);")):
             with self.subTest(file=f):

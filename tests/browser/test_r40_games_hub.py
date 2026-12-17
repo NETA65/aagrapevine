@@ -65,7 +65,7 @@ def watch(page, errors: list, where: str) -> None:
 
 def shown_games() -> list[str]:
     """The games whose page the build has (src/_data/games.js shows a game only when its page exists)."""
-    return [slug for slug in ("bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle")
+    return [slug for slug in ("bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle", "tic-tac-toe")
             if (S["site"] / "games" / slug / "index.html").is_file()]
 
 

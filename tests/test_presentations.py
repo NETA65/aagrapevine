@@ -33,7 +33,10 @@ DECKS = ("orientation-workshop", "information-workshop", "writing-workshop", "co
          # La Viña's, in Spanish (lang: "es")
          "taller-de-escritura", "orientacion-rlv",
          # the history of the two magazines (round 39): in English, and its Spanish twin written by hand
-         "history-grapevine-la-vina", "historia-grapevine-la-vina")
+         "history-grapevine-la-vina", "historia-grapevine-la-vina",
+         # the chairing workshop (round 52): how to chair a meeting with Grapevine or La Viña, and its Spanish twin
+         # written by hand for La Viña
+         "chairing-workshop", "taller-de-coordinacion")
 # The phone numbers the site itself publishes (published_phones): a deck may show them
 SITE_YML = ROOT / "config" / "site.yml"
 # The tests' own videos and recordings (site.media's shape, keys and Drive ids of their own): media_deck's, the sample

@@ -1,7 +1,7 @@
 {
   "games.meta_desc": {
-    "en": "Games for a home group, a district, an assembly or our table: bingo, word search, crossword and book covers to print; a prize wheel and a raffle on a screen.",
-    "es": "Juegos para el grupo base, el distrito, una asamblea o nuestra mesa: bingo, sopa de letras, crucigrama y portadas para imprimir; rueda y sorteo en pantalla."
+    "en": "Games for a home group, a district or our table: bingo, word search, crossword and book covers to print; a prize wheel, a raffle and tic-tac-toe on a screen.",
+    "es": "Juegos para el grupo base, el distrito o nuestra mesa: bingo, sopa de letras, crucigrama y portadas para imprimir; rueda, sorteo y tres en raya en pantalla."
   },
   "games.eyebrow": { "en": "Committee · Games", "es": "Comité · Juegos" },
   "games.hero_sub": {
@@ -69,6 +69,12 @@
     "es": "Un sorteo gratis de premios con los números de los gafetes de registro: nada que comprar, ningún boleto que imprimir."
   },
   "games.list.raffle.cta": { "en": "Draw numbers", "es": "Sacar números" },
+  "games.list.tic_tac_toe.name": { "en": "Three on the Vine", "es": "Tres en racimo" },
+  "games.list.tic_tac_toe.text": {
+    "en": "Tic-tac-toe on a vine: grapes against leaves, and every square a question about Grapevine, La Viña and AA. Against the computer, or two players. Print a board and question cards for the table, too.",
+    "es": "El gato en una vid: uvas contra hojas, y en cada casilla una pregunta sobre La Viña, Grapevine y AA. Contra la computadora o entre dos. También puedes imprimir un tablero y tarjetas para la mesa."
+  },
+  "games.list.tic_tac_toe.cta": { "en": "Play Three on the Vine", "es": "Jugar Tres en racimo" },
   "games.tips_eyebrow": { "en": "The AA way", "es": "Al estilo de AA" },
   "games.tips_title": { "en": "Tips for games at AA events", "es": "Consejos para los juegos en eventos de AA" },
   "games.tips_sub": {
@@ -102,8 +108,8 @@
   },
   "games.tip6_t": { "en": "No Wi-Fi at the table?", "es": "¿No hay wifi en la mesa?" },
   "games.tip6": {
-    "en": "Open the Prize Wheel or the raffle page once before you go (or choose “Save key pages for offline” in the Aa menu): they keep working without a connection, and presentation mode keeps the screen on.",
-    "es": "Abre la Rueda de premios o el sorteo una vez antes de salir (o elige «Guardar páginas clave» en el menú Aa): siguen funcionando sin conexión, y el modo presentación mantiene la pantalla encendida."
+    "en": "Open the Prize Wheel, the raffle or Three on the Vine once before you go (or choose “Save key pages for offline” in the Aa menu): they keep working without a connection, and presentation mode keeps the screen on.",
+    "es": "Abre la Rueda de premios, el sorteo o Tres en racimo una vez antes de salir (o elige «Guardar páginas clave» en el menú Aa): siguen funcionando sin conexión, y el modo presentación mantiene la pantalla encendida."
   },
   "games.ask_eyebrow": { "en": "Questions?", "es": "¿Preguntas?" },
   "games.ask_title": { "en": "An idea for a game, or a question?", "es": "¿Una idea para un juego, o una pregunta?" },
@@ -117,14 +123,15 @@
   "games.subnav.aria": { "en": "Games", "es": "Juegos" },
   "games.subnav.all": { "en": "All games", "es": "Todos" },
   "games.subnav.raffle": { "en": "Raffle", "es": "Sorteo" },
+  "games.subnav.tic_tac_toe": { "en": "Three on the Vine", "es": "Racimo" },
   "games.and": { "en": "and", "es": "y" },
   "games.moved_text": {
     "en": "The bingo cards are now part of our Games:",
     "es": "Las tarjetas de bingo ahora están en nuestros Juegos:"
   },
   "search.kw.games": {
-    "en": "games game play bingo word search crossword puzzle missing titles prize wheel spin raffle door prize drawing print pdf icebreaker",
-    "es": "juegos juego jugar bingo sopa de letras crucigrama pasatiempo títulos escondidos rueda de premios girar sorteo premios imprimir pdf rompehielos"
+    "en": "games game play bingo word search crossword puzzle missing titles prize wheel spin raffle door prize drawing tic tac toe three on the vine trivia print pdf icebreaker",
+    "es": "juegos juego jugar bingo sopa de letras crucigrama pasatiempo títulos escondidos rueda de premios girar sorteo premios gato tres en raya tres en racimo preguntas imprimir pdf rompehielos"
   },
 
   "games.ui.print": { "en": "Print or save as PDF", "es": "Imprimir o guardar como PDF" },

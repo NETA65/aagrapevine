@@ -18,7 +18,7 @@ tests/browser/test_r43_games.py; each game's own tests hold its own sheets.
                   Bingo's own words in both languages (nothing else: no meeting link, ID or code); gamesStrip is
                   GVGames' own answer.
   * Bars        — {% gamesNav %}: the committee's row (the seven tabs, Games the section: aria-current="true") and the
-                  games' (All games, then the six games in the hub's order, the page's own with aria-current="page"), both
+                  games' (All games, then the seven games in the hub's order, the page's own with aria-current="page"), both
                   languages, every game; the words; each game's page calls it once, right after its hero, and its first
                   section starts as the Committee pages' do; the script and the styles (the fades: 2.5rem, at most a tenth
                   of the row and what is hidden).
@@ -26,11 +26,11 @@ tests/browser/test_r43_games.py; each game's own tests hold its own sheets.
                   under the sheets for a notice of the screen; the strip's line heights are its own in every game, the ones
                   the build's estimate (GVGames INFO_CSS) counts; the line under the instructions' box is said when the
                   typing rests, and takes no room while it is empty.
-  * Built       — the twelve pages as built: the bars first under the hero (the one page-overlap block), #gm-info and the
+  * Built       — the fourteen pages as built: the bars first under the hero (the one page-overlap block), #gm-info and the
                   QR codes once on each page with the games' words (not on Bingo's: it has its own), no page says "Find
                   more at …", the sample sheets have the 0.4-inch margin, "© <the build's year> …" (data-lastmod="skip")
                   and — Word Search — the strip, whose words are the settings'; the Instructions box has no maxlength.
-  * Family      — the six games in one order and with the same words: title, instructions, name line, "Meetings &
+  * Family      — the seven games that print in one order and with the same words: title, instructions, name line, "Meetings &
                   contact" (its switch and its line), paper, orientation, ink; the small print of a sample: which sheet at
                   the left, our site with its © at the right, once.
 
@@ -51,9 +51,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nodejs import ROOT, run_js  # noqa: E402
 
 LANGS = ("en", "es")
-SLUGS = ["bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle"]
+SLUGS = ["bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle", "tic-tac-toe"]
 KEYS = {"bingo": "bingo", "word-search": "word_search", "crossword": "crossword", "missing-titles": "missing_titles",
-        "prize-wheel": "prize_wheel", "raffle": "raffle"}
+        "prize-wheel": "prize_wheel", "raffle": "raffle", "tic-tac-toe": "tic_tac_toe"}
+# the games that print nothing — no Meetings & contact switch, no sample sheet, no small print (round 52: Three on the
+# Vine was here until its printed table set came — SPEC §G.4)
+SCREEN_ONLY: set[str] = set()
 COMMITTEE = ["meetings", "events", "documents", "photos", "bulletin", "games", "tracker"]
 PAGES = {(L, s): ("/es" if L == "es" else "") + f"/games/{s}/" for L in LANGS for s in SLUGS}
 POOL = ROOT / "tests" / "fixtures" / "bingo_csv" / "pool.csv"
@@ -300,7 +303,8 @@ class Bars(unittest.TestCase):
           out({ bars, shown: games.shown, hub: { en: sc.committeeNav("en", "games", {}), es: sc.committeeNav("es", "games", {}) } });""")
         s = i18n()
         self.assertEqual([g["slug"] for g in r["shown"]], SLUGS)
-        self.assertEqual([g.get("tab") for g in r["shown"]], [None] * 5 + ["games.subnav.raffle"], "the one name too long for a tab")
+        self.assertEqual([g.get("tab") for g in r["shown"]], [None] * 5 + ["games.subnav.raffle", "games.subnav.tic_tac_toe"],
+                         "the names too long for a tab (round 52: Tres en racimo, in Spanish)")
         for L in LANGS:
             pre = "/es" if L == "es" else ""
             names = [s[g.get("tab") or f"games.list.{g['key']}.name"][L] for g in r["shown"]]
@@ -404,7 +408,7 @@ _BUILT: dict = {}
 
 
 def built(case: unittest.TestCase) -> dict:
-    """The twelve games' pages (once for the module): {pages, info, games, soup: {(lang, slug): BeautifulSoup}}."""
+    """The fourteen games' pages (once for the module): {pages, info, games, soup: {(lang, slug): BeautifulSoup}}."""
     if not _BUILT:
         r = run_js(case, BUILD_JS, data={"urls": list(PAGES.values())}, timeout=600,
                    env={"MONTHLY_NOW": DAY, "BINGO_CSV": str(POOL), "WORDSEARCH_CSV": str(WORDS_POOL), "BINGO_WEEKLY": "", "STRICT_BUILD": "", "ONLY": ""})
@@ -431,7 +435,9 @@ class Family(unittest.TestCase):
            "missing-titles": ["title", "instructions", "name", "info", "paper", "orientation", "ink"],
            "bingo": ["title", "instructions", "name", "info", "paper", "orientation", "ink"],
            # (the wheel's title, language and ink are its look, on the screen too: before what prints)
-           "prize-wheel": ["title", "ink", "info", "paper", "orientation"]}
+           "prize-wheel": ["title", "ink", "info", "paper", "orientation"],
+           # (round 52: a table set — always portrait, its own title, no ink choice: thin lines of ink only)
+           "tic-tac-toe": ["info", "paper"]}
 
     def setUp(self):
         self.b = built(self)
@@ -452,6 +458,8 @@ class Family(unittest.TestCase):
 
     def test_the_same_words(self):
         for (L, slug), soup in self.b["soup"].items():
+            if slug in SCREEN_ONLY:
+                continue
             with self.subTest(lang=L, game=slug):
                 boxes = soup.select("main input.gm-info-switch, main input.bgo-info-switch")
                 self.assertEqual(len(boxes), 1, "one switch")
@@ -470,6 +478,8 @@ class Family(unittest.TestCase):
 
     def test_the_small_print(self):
         for (L, slug), soup in self.b["soup"].items():
+            if slug in SCREEN_ONLY:
+                continue
             foot = soup.select_one("main .gm-sample .gm-sheet-foot, main .bgo-sample .bgo-foot, main .rfl-print-foot .gm-sheet-foot")
             with self.subTest(lang=L, game=slug):
                 self.assertIsNotNone(foot)
@@ -534,7 +544,7 @@ class Built(unittest.TestCase):
     def test_the_sample_sheets_margin_and_copyright(self):
         site = self.b["games"]["site"]
         for (L, slug), soup in self.b["soup"].items():
-            if slug in ("bingo", "raffle"):
+            if slug in ("bingo", "raffle") or slug in SCREEN_ONLY:
                 continue                # (Bingo's card has its own; the raffle prints no sample)
             with self.subTest(lang=L, game=slug):
                 sheet = soup.select_one(".gm-sample .gm-sheet")

@@ -3,7 +3,7 @@ site server, the browser and the helpers are test_site_in_browser.py's; the sett
 own: tests/test_r44_games.py). The owner, December 4, 2026: "USERS MUST print with meetings and contact info" — and the
 answer keys carry it too.
 
-The checks run on the six games' pages built with games.contactOptional false (fixture_pages.optional_games: whatever
+The checks run on the seven games' pages built with games.contactOptional false (fixture_pages.optional_games: whatever
 config/site.yml says today) — and, for the way back, with true.
 
   * Switch     — each game's Meetings & contact switch stays where it was, greyed out: checked, disabled (a click changes
@@ -16,7 +16,8 @@ config/site.yml says today) — and, for the way back, with true.
   * EveryPage  — on paper (the browser's own Print, in print media) every page of every game has one strip, inside the
                  page's margins and sticking out of nothing: Word Search's answer-key pages (and the PDF has exactly the
                  pages), Crossword's keys in their puzzle's place, Missing Titles' full pages of memory cards and its
-                 three kinds of key, the Prize Wheel's two pages, Bingo's cards, the raffle's list — nothing printed
+                 three kinds of key, the Prize Wheel's two pages, Bingo's cards, Three on the Vine's table set (its board
+                 & pieces page and its pages of question cards, round 52), the raffle's list — nothing printed
                  after it, so a list that ends at a page's very foot leaves no last sheet without the strip (in Chrome:
                  Safari prints a table's foot once, at its end — how-to/raffle.md); a Crossword of very many long
                  clues of one's own keeps it, and no note offers turning it off. (Final review) In landscape the keys
@@ -42,12 +43,13 @@ WORDS = {k: v for f in ("games.json", "crossword.json", "word-search.json", "raf
          json.loads((ROOT / "src" / "_i18n" / f).read_text(encoding="utf-8")).items()}
 SWITCH = "input.gm-info-switch, input.bgo-info-switch"
 APPS = {"word-search": "[x-data^='wordSearchBuilder']", "crossword": ".xw-app", "missing-titles": ".mtl-app",
-        "prize-wheel": ".whl-app", "bingo": ".bgo-app", "raffle": ".rfl-app"}
+        "prize-wheel": ".whl-app", "bingo": ".bgo-app", "raffle": ".rfl-app", "tic-tac-toe": ".ttt-app"}
 READY = {"word-search": ".wds-stage .wds-sheet", "crossword": ".gm-stage .xw-sheet", "missing-titles": ".mtl-app .gm-stage .gm-sheet",
-         "prize-wheel": ".whl-stage .gm-sheet", "bingo": ".bgo-stage .bgo-card", "raffle": ".rfl-app"}
-PRINT = {"word-search": "#wds-print", "crossword": "#xw-print", "missing-titles": "#mtl-print", "prize-wheel": "#whl-print"}
+         "prize-wheel": ".whl-stage .gm-sheet", "bingo": ".bgo-stage .bgo-card", "raffle": ".rfl-app", "tic-tac-toe": ".ttt-app .ttt-sq"}
+PRINT = {"word-search": "#wds-print", "crossword": "#xw-print", "missing-titles": "#mtl-print", "prize-wheel": "#whl-print",
+         "tic-tac-toe": "#ttt-print"}
 STORE = {"word-search": "gv-games:word-search", "crossword": "gv-games:crossword", "missing-titles": "gv-games:missing-titles",
-         "prize-wheel": "gv-games:prize-wheel", "bingo": "gv-bingo:v1"}
+         "prize-wheel": "gv-games:prize-wheel", "bingo": "gv-bingo:v1", "tic-tac-toe": "gv-games:tic-tac-toe"}
 NO_PRINT = "window.print = () => { window.__printed = (window.__printed || 0) + 1; };"
 
 
@@ -205,6 +207,7 @@ class Required(unittest.TestCase):
             "missing-titles": ("#pubs=both&lang=en&level=easy&format=memory&count=16&code=K7Q2&info=0",
                                {"pubs": "both", "lang": "en", "format": "memory", "count": 16, "code": "K7Q2", "info": False}),
             "prize-wheel": ("#lang=en&n=8&fmt=pointer&info=0", {"v": 1, "lang": "en", "n": 8, "fmt": "pointer", "info": False}),
+            "tic-tac-toe": ("#ttt=1&players=2&questions=0&pcount=9&pcode=K7Q2&info=0", {"players": 2, "pcount": 9, "pcode": "K7Q2", "info": False}),
         }
         ctx = new_context(1280, 900)
         ctx.add_init_script(NO_PRINT)
@@ -224,7 +227,9 @@ class Required(unittest.TestCase):
                     # (what "Copy a link" copies: no info=0 in it — the wheel keeps the address it was opened with until
                     # its settings change; the others write theirs at once)
                     wheel = "() => GVWheel.encode(Alpine.$data(document.querySelector('.whl-app')).s)"
-                    link = page.evaluate(wheel if slug == "prize-wheel" else "location.hash")
+                    # (Three on the Vine writes its address a moment after a change: what "Copy a link" copies)
+                    ttt = "() => GVTicTacToe.encode(Alpine.$data(document.querySelector('.ttt-app')).s)"
+                    link = page.evaluate(wheel if slug == "prize-wheel" else ttt if slug == "tic-tac-toe" else "location.hash")
                     self.assertNotIn("info=0", link)
                     self.no_problems(printed(page, PRINT[slug]), f"{slug} set('info', false)", problems)
                     page.close()
@@ -254,10 +259,14 @@ class Required(unittest.TestCase):
             page.evaluate("() => window.dispatchEvent(new Event('beforeprint'))")
             self.assertEqual(page.evaluate(cards), [1, 1, 1])
             page.evaluate("() => window.dispatchEvent(new Event('afterprint'))")
-            page.evaluate("() => { const c = Alpine.$data(document.querySelector('.bgo-app')); c.set('showInfo', false); }")
+            # (the switch's change is saved 250 ms later, bingo.js changed(): the key is taken away here and must come
+            # back from that save before the test seeds its own — on a slow runner that save landed after the seed and
+            # the page reopened with 3 cards, round 52's final review)
+            page.evaluate("() => { const c = Alpine.$data(document.querySelector('.bgo-app')); c.set('showInfo', false); localStorage.removeItem('gv-bingo:v1'); }")
             frames(page)
             self.assertTrue(page.evaluate("() => Alpine.$data(document.querySelector('.bgo-app')).s.showInfo"))
             self.assertNotIn("strip=0", page.evaluate("location.hash"))
+            page.wait_for_function("() => ((JSON.parse(localStorage.getItem('gv-bingo:v1') || 'null') || {}).s || {}).count === 3", timeout=5000)
             page.evaluate("() => localStorage.setItem('gv-bingo:v1', JSON.stringify({ v: 1, page: 'en', s: { code: 'ABCD', count: 2, showInfo: false } }))")
             page.evaluate("() => history.replaceState(null, '', location.pathname)")
             page.reload(wait_until="load")
@@ -334,6 +343,10 @@ class Required(unittest.TestCase):
             ("missing-titles", "en", "#pubs=both&lang=en&level=easy&format=show&count=6&per=2&code=K7Q2", None),
             ("prize-wheel", "en", "#lang=en&n=8&fmt=pointer&info=0", 2),
             ("prize-wheel", "es", "#lang=es&n=4&fmt=sign&orient=landscape&paper=a4", 1),
+            # (round 52) Three on the Vine's table set: the board & pieces page and the question cards, 8 a page
+            ("tic-tac-toe", "en", "#ttt=1&players=2&pcount=18&pcode=K7Q2&info=0", 4),
+            ("tic-tac-toe", "es", "#ttt=1&players=2&size=5&pieces=table&plang=both&pcount=27&paper=a4&pcode=K7Q2", 5),
+            ("tic-tac-toe", "en", "#ttt=1&players=2&pwhat=cards&qlevel=hard&pcount=9&pcode=T3T3", 2),
         ]
         ctx = new_context(1280, 900)
         ctx.add_init_script(NO_PRINT)
@@ -360,7 +373,8 @@ class Required(unittest.TestCase):
             ctx.close()
         self.assertEqual(problems[:20], [])
         for k in ("word-search wds-sheet wds-keys", "crossword key", "missing-titles key-sheet", "missing-titles key-cards",
-                  "missing-titles key-show", "missing-titles memory-covers", "missing-titles memory-titles", "prize-wheel pointer"):
+                  "missing-titles key-show", "missing-titles memory-covers", "missing-titles memory-titles", "prize-wheel pointer",
+                  "tic-tac-toe board", "tic-tac-toe cards"):
             self.assertIn(k, kinds, "every kind of page was among them")
 
     def test_keys_a_little_smaller_not_more_pages(self):

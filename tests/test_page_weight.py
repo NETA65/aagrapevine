@@ -65,7 +65,9 @@ AREAS = {"monthly": "mp-", "report": "rp-", "expenses": "xp-", "orientation": "o
          # (round 40) the Prize Wheel (/games/prize-wheel/: areas/prize-wheel.css)
          "prize-wheel": "whl-",
          # (round 40) the Raffle number picker, /games/raffle/ (areas/raffle.css; its entry carries areas/games.css)
-         "raffle": "rfl-"}
+         "raffle": "rfl-",
+         # (round 52) Three on the Vine, /games/tic-tac-toe/ (areas/tic-tac-toe.css; its entry carries areas/games.css)
+         "tic-tac-toe": "ttt-"}
 # An entry stylesheet that carries another area's rules too (its @import of that area's file): a page that links it
 # uses both areas' classes and links only it. Round 40: each new game's own entry (src/assets/css/<game>.css) imports
 # areas/games.css first — {"<game>": {"games"}}, one line a game, beside its AREAS line.
@@ -75,6 +77,7 @@ AREA_INCLUDES: dict[str, set[str]] = {
     "missing-titles": {"games"},   # (round 40) Missing Titles
     "prize-wheel": {"games"},          # (round 40) the Prize Wheel's entry carries the games' builder frame
     "raffle": {"games"},        # (round 40) the Raffle number picker: src/assets/css/raffle.css
+    "tic-tac-toe": {"games"},   # (round 52) Three on the Vine: src/assets/css/tic-tac-toe.css
 }
 
 
@@ -524,7 +527,9 @@ class BuiltSite(unittest.TestCase):
                       "games/missing-titles/",
                       # (round 40) the Prize Wheel: used at a table without Wi-Fi
                       "games/prize-wheel/",
-                      "games/raffle/"):
+                      "games/raffle/",
+                      # (round 52) Three on the Vine: a table or a booth too
+                      "games/tic-tac-toe/"):
                 f = self.site / (lang + p) / "index.html"
                 if f.is_file():
                     pages[BASE + lang + p] = str(f)
@@ -532,7 +537,7 @@ class BuiltSite(unittest.TestCase):
                    needs_modules=False)
         for key in ("tracker/", "orientation/", "monthly/", "monthly/{month}/",
                     # (round 40) the games played at a table without Wi-Fi: saved for good, past the 80-page cap
-                    "games/prize-wheel/", "games/raffle/"):
+                    "games/prize-wheel/", "games/raffle/", "games/tic-tac-toe/"):
             self.assertIn(key, r["save"], "a key page saved for offline")
         self.assertEqual(r["booth"]["json"], "about/booth.json")   # the booth saves the About page itself
         for key, urls in r["assets"].items():

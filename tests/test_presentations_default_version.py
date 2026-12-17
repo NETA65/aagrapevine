@@ -198,7 +198,10 @@ class Chosen(Case):
             const st = state();
             const cur = G.current(D, st, "", ms(input.dec9));
             const agenda = G.paperText(D, st, cur, "agenda", ms(input.dec9));
-            // an edit of a field with words of its own per version, made with no version named: in the one shown
+            // an edit of a field with words of its own per version, made with no version named: in the one shown.
+            // setField takes no time, so it reads the core's clock: hold it at December 9 (the day the version shown
+            // is worked out for), or from midnight after December 16 the deck opens on January's version instead
+            vm.runInContext("Date.now = () => " + ms(input.dec9), ctx);
             D.slides[0].version_fields = { full: { title: "Welcome (full)" }, "no-speaker": { title: "Welcome (no speaker)" } };
             G.setField(D, G.deckState(st, D.id), "welcome", "title", "My welcome");
             const edit = plain(G.deckState(st, D.id).edits.welcome);

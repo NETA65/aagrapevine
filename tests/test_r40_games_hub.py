@@ -4,8 +4,8 @@ src/pages/gvr-bingo-redirect.njk) and the words (src/_i18n/games.json) — the o
 writes, and the list in Node.js. The shared core has tests/test_r40_games_core.py; what a browser shows (the hub, the
 old address forwarding with its #hash, GVGamesUI) is tests/browser/test_r40_games_hub.py.
 
-  * GamesData   — the six games in the hub's order (Bingo, Word Search, Crossword, Missing Titles, the Prize Wheel, the
-                  Raffle number picker) with their slugs, icons, kinds and groups; a game is shown ONLY when its page
+  * GamesData   — the seven games in the hub's order (Bingo, Word Search, Crossword, Missing Titles, the Prize Wheel, the
+                  Raffle number picker, Three on the Vine — round 52) with their slugs, icons, kinds and groups; a game is shown ONLY when its page
                   file src/pages/games-<slug>.njk exists (Node's fs answered as it would with or without one); every
                   game's words (name, text, button) in both languages, its icon a Lucide icon the site search can draw;
                   the site's address for a sheet's small print as Bingo's cards write it.
@@ -19,7 +19,7 @@ old address forwarding with its #hash, GVGamesUI) is tests/browser/test_r40_game
                   game, a tip that names a game (4: the raffle; 6: the Prize Wheel and the raffle) shows only with that
                   game's page, and every game's "More games" card (ui.gamesMore) names the OTHER built games (never
                   that game itself) — as the real build has them, and in a second build where every game's page answers as there (Node's fs,
-                  as GamesData does): all six cards, the six tips, the five other games' names.
+                  as GamesData does): all seven cards, the six tips, the six other games' names.
   * BingoMoved  — /games/bingo/ and /es/games/bingo/: the menu marks Committee › Games, the breadcrumb is Home › Games
                   › Grapevine & La Viña Bingo, the next steps start with the Games hub (its card naming the other games,
                   OnlyBuilt); /gvr/'s Bingo section keeps its
@@ -61,9 +61,9 @@ CORNER = {"en": "/gvr/", "es": "/es/gvr/"}
 INDEX = {"en": "/search-index.json", "es": "/es/search-index.json"}
 POOL = ROOT / "tests" / "fixtures" / "bingo_csv" / "pool.csv"
 DAY = "2026-11-18"
-SLUGS = ["bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle"]
+SLUGS = ["bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle", "tic-tac-toe"]
 ICONS = {"bingo": "grid-3x3", "word-search": "text-search", "crossword": "square-pen", "missing-titles": "book-image",
-         "prize-wheel": "loader-pinwheel", "raffle": "ticket"}
+         "prize-wheel": "loader-pinwheel", "raffle": "ticket", "tic-tac-toe": "grape"}
 
 
 def read(*parts: str) -> str:
@@ -108,7 +108,7 @@ EVERY_URLS = [*HUB.values(), *BINGO.values(), *_GAME_URLS]
 _BUILT: dict = {}
 _EVERY: dict = {}
 # a tip that names a game shows only when the game's page is built (games.njk: show)
-TIP_NEEDS = {4: {"raffle"}, 6: {"prize-wheel", "raffle"}}
+TIP_NEEDS = {4: {"raffle"}, 6: {"prize-wheel", "raffle", "tic-tac-toe"}}
 
 
 def built(case: unittest.TestCase) -> dict:
@@ -166,7 +166,7 @@ class GamesData(unittest.TestCase):
         groups = {g["slug"]: (g["group"], g["kinds"]) for g in now["all"]}
         self.assertEqual(groups, {"bingo": ("print", ["print"]), "word-search": ("print", ["print"]), "crossword": ("print", ["print"]),
                                   "missing-titles": ("print", ["print"]), "prize-wheel": ("event", ["screen", "print"]),
-                                  "raffle": ("event", ["screen"])})
+                                  "raffle": ("event", ["screen"]), "tic-tac-toe": ("event", ["screen", "print"])})
         for g in now["all"]:
             with self.subTest(game=g["slug"]):
                 self.assertEqual(g["url"], f"/games/{g['slug']}/")
@@ -189,7 +189,7 @@ class GamesData(unittest.TestCase):
         ss = re.search(r'<template id="ss-icons">\s*\{%-? for name in \[(.*?)\] %\}', read("src", "pages", "search.njk"), re.S).group(1)
         search_icons = set(re.findall(r'"([a-z0-9-]+)"', ss))
         keys = {"bingo": "bingo", "word-search": "word_search", "crossword": "crossword", "missing-titles": "missing_titles",
-                "prize-wheel": "prize_wheel", "raffle": "raffle"}
+                "prize-wheel": "prize_wheel", "raffle": "raffle", "tic-tac-toe": "tic_tac_toe"}
         src = read("src", "_data", "games.js")
         for slug, key in keys.items():
             with self.subTest(game=slug):
@@ -205,6 +205,7 @@ class GamesData(unittest.TestCase):
         self.assertIn("dices", search_icons, "the hub's")
         self.assertEqual(s["games.list.prize_wheel.name"], {"en": "Prize Wheel", "es": "Rueda de premios"})
         self.assertEqual(s["games.list.raffle.name"], {"en": "Raffle number picker", "es": "Sorteo de números"})
+        self.assertEqual(s["games.list.tic_tac_toe.name"], {"en": "Three on the Vine", "es": "Tres en racimo"})
 
 
 # ---------------------------------------------------------------------------------------------- the hub
@@ -395,8 +396,8 @@ class OnlyBuilt(unittest.TestCase):
                 self.assertEqual([int(t["data-tip"]) for t in hub.select("section#tips li.gm-tip")], [1, 2, 3, 4, 5, 6])
                 self.assertEqual(hub.select_one(".gv-hero .gv-hero-sub").get_text(" ", strip=True), self.s["games.hero_sub"][L])
         more = {L: b["soup"][BINGO[L]].select("section#next li")[0].select_one("p").get_text(" ", strip=True) for L in LANGS}
-        self.assertEqual(more, {"en": "Word Search, Crossword, Missing Titles, Prize Wheel and Raffle number picker",
-                                "es": "Sopa de letras, Crucigrama, Títulos escondidos, Rueda de premios y Sorteo de números"})
+        self.assertEqual(more, {"en": "Word Search, Crossword, Missing Titles, Prize Wheel, Raffle number picker and Three on the Vine",
+                                "es": "Sopa de letras, Crucigrama, Títulos escondidos, Rueda de premios, Sorteo de números y Tres en racimo"})
 
 
 STUB_JS = r"""

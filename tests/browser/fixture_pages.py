@@ -148,7 +148,7 @@ def serving(pages: dict[str, Path]):
 
 
 GAME_PAGES = [("/es" if L == "es" else "") + f"/games/{s}/" for L in ("en", "es")
-              for s in ("bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle")]
+              for s in ("bingo", "word-search", "crossword", "missing-titles", "prize-wheel", "raffle", "tic-tac-toe")]
 _GAMES: dict[tuple, dict[str, str]] = {}
 
 

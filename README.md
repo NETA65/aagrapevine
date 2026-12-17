@@ -139,12 +139,14 @@ la mañana** (sección [10 d](#d-the-morning-alarm-todays-quote-on-the-site-by-5
   distrito, una asamblea, un taller o nuestra mesa. Para imprimir o guardar como PDF: el **Bingo**, la **Sopa de
   letras**, el **Crucigrama** y **Títulos escondidos** (las portadas de los libros de La Viña y Grapevine); en
   pantalla, en la mesa: la **Rueda de premios** (también se imprime) y el **Sorteo de números** (un sorteo gratis de
-  premios con los números de los gafetes de registro: no se vende nada). Cada hoja puede ser diferente, en español
+  premios con los números de los gafetes de registro: no se vende nada) y, desde la ronda 52, **Tres en racimo**
+  (`/es/games/tic-tac-toe/`: el gato con tarjetas de preguntas sobre La Viña, Grapevine y AA, para una o dos personas;
+  también se imprime un juego para la mesa). Cada hoja puede ser diferente, en español
   o en inglés, y lleva las reuniones y el contacto del comité (con el código QR de nuestro sitio) y «© <el año en curso>
   grapevine.neta65.org» desde la ronda 43 — desde el 4 de diciembre de 2026 en cada página que se imprime, también en las
   respuestas: el interruptor «Reuniones y contacto» se ve en gris, siempre activado —; un código de juego da las mismas
-  hojas en cualquier dispositivo; la rueda y el
-  sorteo funcionan sin conexión una vez abiertos. El Bingo estaba en `/es/gvr/bingo/`: esa dirección sigue funcionando. Detalles:
+  hojas en cualquier dispositivo; la rueda, el
+  sorteo y Tres en racimo funcionan sin conexión una vez abiertos. El Bingo estaba en `/es/gvr/bingo/`: esa dirección sigue funcionando. Detalles:
   [Games](#games-committee--games) y la guía [how-to/games.md](how-to/games.md).
 - **Bingo de La Viña y Grapevine** (`/es/games/bingo/` — en **Juegos** desde la ronda 40 —, y la sección **Bingo**
   del Rincón, `/es/gvr/#bingo`):
@@ -540,7 +542,10 @@ What the newer pages do:
   the General Service Conference (and, in the committee meeting's deck, the 2027 price follow-up, "New prices since
   January 1, 2027", from January 1 to March 31, 2027). An event's own page links the deck of its kind (a recording
   workshop's: the Recording Workshop), and La Viña's two presentations in Spanish
-  (its writing workshop and the orientation for new RLVs; an event held in Spanish links them). The monthly committee meeting's deck also makes the
+  (its writing workshop and the orientation for new RLVs; an event held in Spanish links them). Also: the history of
+  the two magazines in English and in Spanish (round 39) and, since round 52, **How to Chair a Grapevine or La Viña
+  Meeting** and its Spanish twin for La Viña, *Cómo coordinar una reunión de La Viña* (75, 60, 30 or 15 minutes; no
+  PowerPoint copy yet). The monthly committee meeting's deck also makes the
   chair's paperwork — the agenda e-mail, a reminder, the draft notes and **Start next month** (Customize →
   **Agenda & notes**: [The committee meeting's paperwork](#the-committee-meetings-paperwork-agenda--notes)).
 - **Meetings** (`/meetings/`, renamed from *Committee meeting*; the old `/meeting/` address forwards there,
@@ -619,7 +624,9 @@ What the newer pages do:
   an assembly, a workshop or our table — **Bingo**, **Word Search**, **Crossword** and **Missing Titles** (Grapevine
   and La Viña book covers) to print or save as a PDF, the **Prize Wheel** (on a screen, or printed) and the **Raffle
   number picker** (a free door-prize drawing from the numbers on registration badges; nothing is sold) to play on a
-  screen at the table, offline too ([Games](#games-committee--games); guide: [how-to/games.md](how-to/games.md)).
+  screen at the table, offline too; and, since round 52, **Three on the Vine** (`/games/tic-tac-toe/`, *Tres en
+  racimo*: tic-tac-toe with question cards about Grapevine, La Viña and AA, 1 or 2 players, a table set to print too)
+  ([Games](#games-committee--games); guide: [how-to/games.md](how-to/games.md)).
 - **Grapevine & La Viña Bingo** (`/games/bingo/` — under Games since round 40; `/gvr/bingo/` forwards there —, and
   the corner's **Bingo** section, `/gvr/#bingo`): printable bingo
   cards for GVRs and RLVs to take to a home group, a district meeting, an assembly, a workshop, our table or an
@@ -2943,7 +2950,8 @@ visitor's own device; nothing is sent anywhere.
 - **Use it offline.** Every page opened on the device is kept (the last 80). **Save key pages for
   offline** (same menu) keeps Home, Meetings, this month's Monthly toolkit, Share your story, Shop,
   Published writers (with the whole Texas writers archive), Accessibility, GVR / RLV 101, the Tracker and (since
-  round 40) the Prize Wheel and the Raffle number picker, in the visitor's language, with their styles and scripts — a good
+  round 40) the Prize Wheel and the Raffle number picker (and, since round 52, Three on the Vine), in the visitor's
+  language, with their styles and scripts — a good
   idea before a trip. On a weak signal the save keeps going as long as pages keep arriving; only 45
   seconds without a page saved counts as a failure ("Try again with a better signal"). Saved from `/offline/`
   itself, its "Saved on this device" list shows the pages as soon as the save is done (no reload). The page open
@@ -3741,9 +3749,12 @@ of the small print, and typed instructions on two lines at most:
   (`/games/prize-wheel/`: 2, 4 or 8 small prizes, ready-made — *Blind date with a Grapevine*, *Candy* … — or your
   own; it prints too) and the **Raffle number picker** (`/games/raffle/`: a free door-prize drawing from the
   ranges of numbers on the registration badges, never a ticket sale; its list of the numbers drawn prints with the
-  browser's own Print).
+  browser's own Print) and, since round 52, **Three on the Vine** (`/games/tic-tac-toe/`, *Tres en racimo*: tic-tac-toe
+  with question cards about Grapevine, La Viña and AA, 1 player against the computer or 2 players / 2 teams, its cards
+  in `content/games/tic-tac-toe.csv`; it prints a table set too — a board with its pieces to cut out, and the question
+  cards 8 a page with the answer upside down, in English, Spanish or both, every page with the Meetings & contact strip).
 - **Tips for games at AA events** (first names only, small prizes, nothing sold, ask the organizers first, saving a
-  PDF, the wheel and the raffle without Wi-Fi) and **Questions?** with the committee's e-mail.
+  PDF, the wheel, the raffle and Three on the Vine without Wi-Fi) and **Questions?** with the committee's e-mail.
 
 A game shows on the hub only once its page exists (`src/_data/games.js`). The puzzles are **seeded**: a game code
 (4–6 letters and numbers, never I, L, O, 0 or 1) and the settings give the same sheets on any device, and **Copy a
@@ -3752,10 +3763,11 @@ browser's cryptographic random numbers, never seeded. Nothing anybody types leav
 in that browser only). The games' lists are in `content/games/` ([its guide](content/games/README.md)); Bingo keeps
 `content/bingo/bingo.csv`. Every word is in both languages (`src/_i18n/games.json` and each game's own file).
 
-How to use each game, print, use the wheel and the raffle at a table, and add a game:
+How to use each game, print, use the wheel, the raffle and Three on the Vine at a table, and add a game:
 [how-to/games.md](how-to/games.md), and each game's own guide: [word-search.md](how-to/word-search.md),
 [crossword.md](how-to/crossword.md), [missing-titles.md](how-to/missing-titles.md),
-[prize-wheel.md](how-to/prize-wheel.md), [raffle.md](how-to/raffle.md) (Bingo: [bingo.md](how-to/bingo.md)).
+[prize-wheel.md](how-to/prize-wheel.md), [raffle.md](how-to/raffle.md), [tic-tac-toe.md](how-to/tic-tac-toe.md) (Bingo:
+[bingo.md](how-to/bingo.md)).
 For maintainers: `src/pages/games.njk` (the hub) and `games-<slug>.njk` (one a game), `src/_data/games.js`, `src/assets/js/games-core.js` (`window.GVGames`: seeded
 chance, the game code, `letters()`, the paper, the settings link, the fair draw `unbiasedIndex`; the build runs it
 too, `eleventy/game-cores.js`) and `games-ui.js` (`window.GVGamesUI`: storage, copying a link, printing, the live

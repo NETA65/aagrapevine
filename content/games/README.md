@@ -10,6 +10,7 @@ Nothing here is a page: the games' pages make the sheets and the wheel from thes
 | [`word-search.csv`](#word-search--word-searchcsv) | Word Search (*Sopa de letras*) | `/games/word-search/` | [how-to/word-search.md](../../how-to/word-search.md) |
 | [`crossword.csv`](#crossword--crosswordcsv) | Crossword (*Crucigrama*) | `/games/crossword/` | [how-to/crossword.md](../../how-to/crossword.md) |
 | [`prize-wheel.csv`](#prize-wheel--prize-wheelcsv) | Prize Wheel (*Rueda de premios*) | `/games/prize-wheel/` | [how-to/prize-wheel.md](../../how-to/prize-wheel.md) |
+| [`tic-tac-toe.csv`](#three-on-the-vine--tic-tac-toecsv) | Three on the Vine (*Tres en racimo*) — its question cards | `/games/tic-tac-toe/` | [how-to/tic-tac-toe.md](../../how-to/tic-tac-toe.md) |
 
 Three games have no file here:
 
@@ -195,6 +196,51 @@ The checks (a row with a mistake is left out; the *Code check* names the row and
 
 On a computer, `python tests/test_prize_wheel_csv.py content/games/prize-wheel.csv` lists the file's problems (and
 says "… prize(s), 0 problem(s)" when there are none).
+
+## Three on the Vine — `tic-tac-toe.csv`
+
+The **question cards** of Three on the Vine (*Tres en racimo*, `/games/tic-tac-toe/`, round 52): with *Questions* on,
+every empty square of the board hides one of these cards, and a player answers it to grow a piece there; the printed
+table set prints them as cards to cut apart (8 a page, the answer upside down at each card's foot, its "Did you know?"
+line when it fits — [how-to/tic-tac-toe.md §6](../../how-to/tic-tac-toe.md#6-print-a-table-set)). One row a card, in
+English and Spanish. The page's guide: [how-to/tic-tac-toe.md](../../how-to/tic-tac-toe.md).
+
+| Column | What to write |
+|---|---|
+| `id` | A short name for the card: a–z, 0–9 and dashes, 48 characters at most, each one once; by custom its theme first (`gv-founded-1944`, `lv-first-issue`). |
+| `on` | `yes` to use it, `no` to keep it in the file without using it. |
+| `theme` | One of `grapevine`, `lavina`, `history`, `books`, `steps`, `traditions`, `concepts`, `service`, `fun` (the crossword's themes): the chip it belongs to and the small icon on its square. |
+| `level` | `1` (most members know it), `2` or `3`. Easy questions use level 1; Medium levels 1–2; Hard levels 2–3. |
+| `q_en` | The question, 140 characters at most. It must not give its own answer away. |
+| `a_en` | The **right** answer, 48 characters at most. |
+| `x1_en`, `x2_en`, `x3_en` | Three **wrong** answers, 48 characters at most each — clearly wrong to someone who knows, never a trick and never a second right answer. Easy and Medium show two of them, Hard all three. |
+| `note_en` | Optional: a "Did you know?" line shown after the answer, 160 characters at most. |
+| `q_es` … `note_es` | The same six in Spanish — written in natural Spanish for La Viña's readers, not word for word. Keep the slots together: `x1_es` says what `x1_en` says (and so on), because a card in **Both** — on the screen and on paper — shows each answer as "English / Spanish" on one line. |
+| `source` | **Required, never shown:** where the fact was checked (a factbase id such as `factbase f058`, a page `aagrapevine.org/…`, `P-52 p. 17` …). |
+| `notes` | For the committee only. Never shown. |
+
+The rules (a row with a mistake is left out of the game; the build's log and the *Code check* name the file, the row and
+the mistake):
+
+* a language is **complete** (`q`, `a`, `x1`–`x3`) or **wholly blank** — the card is then offered only in the other
+  language (and not under "Both");
+* the four answers of a language all differ (capitals and accents ignored); the question never holds its answer;
+* **the AA way and the site's words:** no prices or sales words, no money asks, no last names (Bill W., Dr. Bob and Lois W.
+  as the decks name them), nothing about drinking itself; never *quiz*, *lesson*, *PDF* and the site's other refused
+  words; a `source` on every row.
+
+What no check can see is the committee's to keep: **true facts only** (from the verified fact base, the crossword's and
+word search's rows, AA's and Grapevine's own documents); the Steps, Traditions and Concepts in our own words, never long
+quotes; no Grapevine or La Viña story quoted; nothing that names a member.
+
+**Enough cards:** the game needs 3 cards in reach to start a game (the page says so when the chips leave fewer). The
+bank's targets — **60** complete cards a language, **4** level-1 cards of every theme a language, **30** cards of levels
+2–3 a language (a 5 × 5 Hard game with every theme on) — are checked by `tests/test_tic_tac_toe_csv.py` (`Real`). Round
+52's file is a fact-checked bank of **135** cards, every one in both languages, **134** of them on (levels 1 / 2 / 3:
+56 / 52 / 26; 4 to 8 level-1 cards of every theme), so it meets all three; a row whose id starts with `#` is a comment,
+skipped.
+
+On a computer, `python -m unittest tests.test_tic_tac_toe_csv -v` checks the file and its fixtures.
 
 ## Raffle number picker — no file here
 

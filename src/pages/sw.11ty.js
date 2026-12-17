@@ -65,6 +65,8 @@ const OPTIONAL = [
   // saved for good, so they outlast the last-80-pages cap of what a visit keeps (sw-core.js LIMIT.pages)
   ["games/prize-wheel/"],
   ["games/raffle/"],
+  // (round 52) Three on the Vine, a game for a table or a booth too
+  ["games/tic-tac-toe/"],
 ];
 
 export function render(data) {

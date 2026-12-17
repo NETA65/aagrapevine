@@ -157,6 +157,11 @@ CONTENT_TESTS: dict[str, str] = {
     "test_word_search_csv.Real.":
         "content/games/word-search.csv, the Word Search's words (Committee › Games) the committee edits: no problem, "
         "enough words in both languages for every difficulty, the owner's 15 words there",
+    # (round 52) Three on the Vine's question cards
+    "test_tic_tac_toe_csv.Real.":
+        "content/games/tic-tac-toe.csv, Three on the Vine's question cards (Committee › Games) the committee edits: no "
+        "problem, a source on every row, 4 level-1 cards of every theme in each language, every card language and "
+        "difficulty able to start, and the bank's targets (60 rows a language, 30 of levels 2–3)",
     # (round 40) the Crossword's clues
     "test_crossword_csv.Real.":
         "content/games/crossword.csv, the crossword's clues (Committee › Games) the committee edits: no problem, both "
@@ -338,6 +343,10 @@ CONTENT_TESTS: dict[str, str] = {
         "config/presentations and config/site.yml site.media: the history of the two magazines in English and Spanish "
         "— the checker, the versions' exact minutes, the notes' SOURCES lines, the Statements of Purpose word for "
         "word, the fact base's resolutions, the committee's videos and the newest covers as built",
+    "test_presentations_chairing.":
+        "config/presentations/chairing-workshop.yml: the chairing workshop — the checker, its four versions' exact "
+        "minutes and timing page, SAY and SOURCES lines, its quotations word for word with their credit lines, nothing "
+        "else of AA Grapevine's quoted, and no claim its fact base found unsupported",
     "test_presentations_spanish.SpanishEvents.":
         "content/events (the Fort Worth workshop of December 12, 2026) and config/presentations: a workshop held in "
         "Spanish links La Viña's Spanish deck",

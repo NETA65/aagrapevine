@@ -2,10 +2,11 @@
 
 The presentations on the GVR / RLV 101 page (`/orientation/`, "Presentations": our workshops, our two monthly
 meetings — the committee meeting and the Grapevine Meeting —, the welcome for new reps, a booth or group visit and
-getting ready for the Conference, La Viña's two presentations in Spanish, and the history of the two magazines, in
-English and in Spanish) are made from the files in this folder: **one file per presentation**, written in
-plain text (YAML). The site turns each file into a presentation that opens in a pop-up player, with speaker notes, a
-presenter view, versions, printing, and the presenter's own changes kept on their own device.
+getting ready for the Conference, La Viña's two presentations in Spanish, the history of the two magazines, in
+English and in Spanish, and the chairing workshop, in English and, written by hand for La Viña, in Spanish) are made
+from the files in this folder: **one file per presentation**, written in plain text (YAML). The site turns each file
+into a presentation that opens in a pop-up player, with speaker notes, a presenter view, versions, printing, and the
+presenter's own changes kept on their own device.
 
 | File | Presentation |
 |---|---|
@@ -22,12 +23,15 @@ presenter view, versions, printing, and the presenter's own changes kept on thei
 | `orientacion-rlv.yml` | Orientación para nuevos RLV — the orientation **in Spanish**, for Representantes de La Viña |
 | `history-grapevine-la-vina.yml` | The History of AA Grapevine and La Viña (1944 to today: 60 minutes, or 30; with two parts of AA Grapevine's video) |
 | `historia-grapevine-la-vina.yml` | La historia de AA Grapevine y La Viña — the history **in Spanish**, written separately by hand, with La Viña at its heart (60 minutes, or 30; with two parts of La Viña's video) |
+| `chairing-workshop.yml` | How to Chair a Grapevine or La Viña Meeting (round 52, December 2026: 75 minutes, one hour, 30 minutes, or a 15-minute visit to a home group's business meeting; no PowerPoint copy yet) |
+| `taller-de-coordinacion.yml` | Cómo coordinar una reunión de La Viña — the chairing workshop **in Spanish**, written by hand for La Viña (round 52: the same four versions and timing; La Viña's own slide and handouts, a bilingual sample script among them; no PowerPoint copy yet) |
 
-The last eight were added in November 2026; since November 29, 2026 every deck has its PowerPoint copy in the
-committee's Drive `slides` folder (`drive_title`, all thirteen made from these files that day — a copy does not
-follow later changes: it is made again when a deck changes). The two histories came in
-round 39, from the committee's verified fact base of November 28, 2026 (each slide's notes end with their SOURCES /
-FUENTES line). The committee meeting's
+Eight were added in November 2026; since November 29, 2026 each of the thirteen decks of that day has its PowerPoint
+copy in the committee's Drive `slides` folder (`drive_title`, all thirteen made from these files that day — a copy does
+not follow later changes: it is made again when a deck changes). The chairing workshop and its Spanish twin (December
+2026) have no `drive_title` and no copy yet: their cards have no "PowerPoint copy" link until one is made. The two
+histories came in round 39, from the committee's verified fact base of November 28, 2026 (each slide's notes end
+with their SOURCES / FUENTES line). The committee meeting's
 deck also has a **2027 price follow-up**, "New prices since January 1, 2027" (`prices-since-january`, a block of its
 own just before "Special offers"): the past tense of the heads-up, with the prices of the day, in the show from
 January 1 through March 31, 2027 (`show_from` / `show_until`), in both versions. The heads-up leaves the show after
@@ -35,9 +39,10 @@ December 31, 2026 (`show_until: "2026-12-31"`), so the two are never in the show
 meeting shows only the follow-up.
 
 **Each presentation is written in one language**, its `lang`: English (`"en"`) for most of them, Spanish (`"es"`)
-for La Viña's two and the Spanish history. On the Spanish page the buttons and the cards are in Spanish, and each English presentation is
-marked "(en inglés)" ("Presentación en inglés" on its card); on the English page each Spanish one is marked "(in
-Spanish)" ("Presentation in Spanish"). A Spanish presentation is Spanish all through: its slides, its notes, the
+for La Viña's three (the writing workshop, the RLV orientation and the chairing workshop) and the Spanish history.
+On the Spanish page the buttons and the cards are in Spanish, and each English presentation is marked "(en
+inglés)" ("Presentación en inglés" on its card); on the English page each Spanish one is marked "(in Spanish)"
+("Presentation in Spanish"). A Spanish presentation is Spanish all through: its slides, its notes, the
 words the player writes on them ("Datos al …", "Parte 1 · …", the TIEMPO line) and the day's facts (see
 [A presentation in Spanish](#a-presentation-in-spanish)).
 
@@ -440,7 +445,8 @@ never an empty frame.
 ```
 
 The slide of this month's issues (`kind: "issues"`) shows each issue's own cover beside it — this month's, switching
-on the 1st with the month, as `{live:gv_issue}` does; an issue without a cover of its own shows none.
+on the 1st with the month, as `{live:gv_issue}` does; an issue without a cover of its own shows none. La Viña's issue
+comes first in a Spanish presentation, Grapevine's first in an English one (the site's rule for the two magazines).
 
 ## Inside any text
 
@@ -593,9 +599,13 @@ Anyone can open the notes, so they follow the same rules as the slides.
 
 `taller-de-escritura.yml` and `orientacion-rlv.yml` are La Viña's: written by hand in Spanish for a Spanish-speaking
 room, from the English writing workshop and orientation (the same parts, versions, timing and slide ids where a
-slide matches), not translated line by line. `historia-grapevine-la-vina.yml`, the history, was written by hand
-beside the English one (the same seven parts and two versions, the same slide ids where a slide matches, its own
-slides and times: La Viña's video, La Viña today, its audio story). What is different in a file with `lang: "es"`:
+slide matches), not translated line by line. So is `taller-de-coordinacion.yml` (round 52), from the chairing
+workshop: the same eight parts, four versions and minutes part by part, with La Viña's own slide ("La Viña, desde la
+silla de quien coordina"), the bilingual meeting in place of "La Viña in Spanish", and its own handouts (a bilingual
+sample script among them; `tests/test_presentations_chairing.py` `SpanishTwin`). `historia-grapevine-la-vina.yml`,
+the history, was written by hand beside the English one (the same seven parts and two versions, the same slide ids
+where a slide matches, its own slides and times: La Viña's video, La Viña today, its audio story). What is different
+in a file with `lang: "es"`:
 
 - **Everything is in Spanish**: titles, slides, notes (with Spanish labels: `DI:`, `HAZ:`, `PREGUNTA:`, `CONSEJO:`,
   `TRANSICIÓN:` …), and the line "No es una presentación oficial de AA Grapevine, Inc.". A few English words inside

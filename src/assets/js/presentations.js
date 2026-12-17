@@ -1147,7 +1147,9 @@
         // this month's issues by the viewer's clock (the build's month, or a next month's from its 1st: steps), each
         // with its own cover when its issue has one
         var month = G.issuesAt(d, now);
-        [["gv", month.gv], ["lv", month.lv]].forEach(function (p) {
+        // La Viña first in a Spanish deck, Grapevine first in an English one (the site's rule for the two magazines)
+        var pair = deckLang(cur.deck) === "es" ? [["lv", month.lv], ["gv", month.gv]] : [["gv", month.gv], ["lv", month.lv]];
+        pair.forEach(function (p) {
           if (!p[1]) return;
           var col = el("div", "gvp-s-col gvp-a-" + p[0]);
           var cv = G.coverOf(p[1].cover, SITE_BASE);

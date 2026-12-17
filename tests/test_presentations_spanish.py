@@ -1,10 +1,11 @@
-"""La Viña's presentations in Spanish (config/presentations/taller-de-escritura.yml, orientacion-rlv.yml) and the
-Spanish history of the two magazines (historia-grapevine-la-vina.yml, round 39): decks written in Spanish
-(`lang: "es"`), shown and stood up like the English ones, with their facts in Spanish.
+"""La Viña's presentations in Spanish (config/presentations/taller-de-escritura.yml, orientacion-rlv.yml, and the
+chairing workshop's twin taller-de-coordinacion.yml, round 52) and the Spanish history of the two magazines
+(historia-grapevine-la-vina.yml, round 39): decks written in Spanish (`lang: "es"`), shown and stood up like the
+English ones, with their facts in Spanish.
 
   * SpanishDecks    — the Spanish decks are there, pass the checker, say lang "es", have their own order; every
                       slide shown has notes, with Spanish labels (DI:, HAZ: …) and no TIME / TIEMPO line; each
-                      version's minutes add up to what it says, and La Viña's two keep their English source's
+                      version's minutes add up to what it says, and La Viña's three keep their English source's
                       versions (the same ids, lengths and left-out slides); the register is the Spanish site's ("tú",
                       "ustedes", never "usted" or "vosotros"); the Spanish quotations are the repository's (the
                       history's Statements of Purpose: tests/test_presentations_history.py).
@@ -49,8 +50,11 @@ from built_site import SITE, skip_or_fail  # noqa: E402
 from nodejs import ROOT, run_js  # noqa: E402
 from test_presentations import FOLDER, check_deck  # noqa: E402
 
-SPANISH = {"taller-de-escritura": "writing-workshop", "orientacion-rlv": "orientation-workshop"}
-# Every Spanish deck: La Viña's two, adapted from their English sources, and the history of the two magazines, written
+SPANISH = {"taller-de-escritura": "writing-workshop", "orientacion-rlv": "orientation-workshop",
+           # round 52: the chairing workshop's twin, written by hand for La Viña (tests/test_presentations_chairing.py
+           # SpanishTwin keeps the rest)
+           "taller-de-coordinacion": "chairing-workshop"}
+# Every Spanish deck: La Viña's three, adapted from their English sources, and the history of the two magazines, written
 # by hand beside the English one (history-grapevine-la-vina.yml) — not adapted from it, so its versions are its own
 HISTORY_ES = "historia-grapevine-la-vina"
 ALL_SPANISH = (*SPANISH, HISTORY_ES)

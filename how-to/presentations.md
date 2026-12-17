@@ -28,9 +28,9 @@ change the code.
 The GVR / RLV 101 page has a "Presentations" section with a card per deck: four workshops (orientation, information,
 writing and recording), our two monthly meetings, the committee meeting (third Wednesday) and the Grapevine Meeting
 (first Wednesday), both on Google Meet, and three shorter sessions: the welcome for Panel 77's new GVRs and RLVs, a
-booth or group visit built around QR codes, and getting ready for the General Service Conference; and La Viña's two presentations in Spanish (its writing
-workshop and the orientation for new RLVs). Each card
-is made from **one YAML text file** in `config/presentations/`. Every build turns each file into
+booth or group visit built around QR codes, and getting ready for the General Service Conference; La Viña's two
+presentations in Spanish (its writing workshop and the orientation for new RLVs); the history of the two magazines;
+and the chairing workshop (round 52), in English and in Spanish for La Viña. Each card is made from **one YAML text file** in `config/presentations/`. Every build turns each file into
 a slide show that opens in a pop-up player, with speaker notes, a presenter view, shorter versions, four ways to
 print, and facts that stay current by themselves (meeting dates, story deadlines, prices, events). Presenters can
 make their own version of a deck; it stays on their own device. The committee meeting's deck also makes the
@@ -63,8 +63,8 @@ More detail in [section 5](#5-where-it-shows-on-the-website).
   events, themes, prices, meetings). See [Booth display](booth.md).
 
 **Language.** Each presentation is written in one language, its file's `lang`: English (`"en"`) for the committee's
-workshops and meetings, Spanish (`"es"`) for La Viña's two (`taller-de-escritura`, `orientacion-rlv`) and the Spanish
-history (`historia-grapevine-la-vina`). The cards,
+workshops and meetings, Spanish (`"es"`) for La Viña's three (`taller-de-escritura`, `orientacion-rlv`,
+`taller-de-coordinacion`) and the Spanish history (`historia-grapevine-la-vina`). The cards,
 buttons and menus are in the page's language. A presentation in another language than the page's says so: on the
 Spanish page an English one's card shows "Presentación en inglés" and the player adds "(en inglés)"; on the English
 page a Spanish one's card shows "Presentation in Spanish" and the player adds "(in Spanish)". A Spanish
@@ -144,6 +144,8 @@ with the slide's number and id. If you edit on GitHub only, the same check runs 
 | `orientacion-rlv.yml` (**Spanish**) | Orientation for New RLVs / Orientación para nuevos RLV | 11 | 90 | `lv` (orange) | `compass` | 61 / 59 | `full` (90), `short` (60) |
 | `history-grapevine-la-vina.yml` | The History of AA Grapevine and La Viña / La historia de AA Grapevine y La Viña (en inglés) | 12 | 60 | `grape` (purple) | `history` | 53 / 50 | `full` (60), `short` (30) |
 | `historia-grapevine-la-vina.yml` (**Spanish**) | The History of AA Grapevine and La Viña (in Spanish) / La historia de AA Grapevine y La Viña | 13 | 60 | `lv` (orange) | `history` | 54 / 51 | `full` (60), `short` (30) |
+| `chairing-workshop.yml` | How to Chair a Grapevine or La Viña Meeting / Cómo coordinar una reunión con La Viña o Grapevine (en inglés) | 14 | 75 | `grape` (purple) | `armchair` | 72 / 56 | `full` (75), `hour` (60), `short` (30), `visit` (15) |
+| `taller-de-coordinacion.yml` (**Spanish**) | How to Chair a La Viña Meeting (in Spanish) / Cómo coordinar una reunión de La Viña | 15 | 75 | `lv` (orange) | `armchair` | 73 / 57 | `full` (75), `hour` (60), `short` (30), `visit` (15) |
 
 The number on the card ("About 90 minutes · 59 slides") counts the slides of the version the deck opens on when
 nobody has chosen one — the full version for every deck but the committee meeting (below) — **on the day of the
@@ -210,8 +212,9 @@ in the Google Meet chat during the announcements, with its **Copy** button
 `/events/` lists them. Its PowerPoint copy, the Drive file `Grapevine Meeting.pptx` (`drive_title: "Grapevine
 Meeting"`), is being added to `slides` in November 2026: the card links it once it is there.
 
-**Every deck has its PowerPoint copy** since November 29, 2026: the thirteen files in the Drive `slides` folder
-(each deck's `drive_title`) were all made that day from these decks — what the room sees by default, the optional
+**Each of the thirteen decks of November 29, 2026 has its PowerPoint copy** (the chairing workshop of December 2026
+has none yet): the thirteen files in the Drive `slides` folder (each deck's `drive_title`) were all made that day from
+these decks — what the room sees by default, the optional
 and presenter-only slides as hidden slides, every slide's notes, the newest covers of that day, and each video or
 audio slide as its picture with a link and a QR code to the file in Drive. A copy does not follow later changes to
 a deck: it is made again. **The four decks of November 2026**: each file's top comment explains its choices.
@@ -266,6 +269,42 @@ same day). `tests/test_presentations_history.py` keeps every word; never retype 
 them. Besides the Preamble (as in every deck), everything else from the magazines (stories, Daily Quotes, the
 editorial policy) is still told in our own words, and a Spanish quotation is only an official Spanish text (SM-39,
 SP-52, the Libro de trabajo de La Viña, the Manual del RLV).
+
+**The chairing workshop of round 52** (`chairing-workshop.yml`, December 2026; 75 minutes, or `hour` 60, `short` 30
+for a district or Area session, `visit` 15 for a home group's business meeting): how to chair a meeting with
+Grapevine or La Viña at its heart, from the committee's round-52 fact base (every slide's notes end with their
+SOURCES). Eight parts: why (AA's pamphlet *The A.A. Group*, P-16, p. 15, names "AA Grapevine/La Viña" meetings,
+quoted with the A.A.W.S. credit), the chair as a trusted servant (Tradition Two's short form, quoted; roles; the
+Traditions in the room), ten formats (the Grapevine Workbook's two popular ones and four more, a story read aloud —
+pointing to `grapevine-meeting` rather than repeating it —, a speaker meeting, La Viña or bilingual, a book study),
+a meeting from opening to closing (the Preamble word for word as `committee-meeting.yml` has it, optional; the
+Statement of Purpose only named and linked), making it your group's own (length, online and hybrid, accessibility,
+theme nights), the chair's toolbox for hard moments (MG-25, the Safety Card F-211), an activity with a worksheet (and
+a role-play that starts switched off) and next steps. Its facilitator pages hold the timing of the four versions, a
+one-page summary to leave with a group, the two-page worksheet, three sample scripts (one in Spanish for La Viña,
+`lang: "es"`), the chair's quick card, the online and hybrid checklist, the tough-moment cards and the credits. Every
+idea is a suggestion (Tradition Four); what no source says ("no cross-talk", a fixed time per share, "the chair shares
+first") is called a custom or a tip, and the committee's own copyright practice is marked "our practice". It answers
+"Is Grapevine Conference-approved?" (P-52, pp. 6–7) in every version. Its 30-minute version numbers its parts 1 to 6
+(`version_fields` give Parts 6 and 8 the numbers 5 and 6, and their slides the matching eyebrow); the visit gives its
+slides one eyebrow of their own, and its questions and "next steps" their own words. No `drive_title`: there is no
+PowerPoint copy yet. `tests/test_presentations_chairing.py` keeps its quotations, its versions' exact minutes, its
+timing page and the round-52 review's fixes.
+
+**Its Spanish twin** (`taller-de-coordinacion.yml`, "Cómo coordinar una reunión de La Viña", round 52) was written by
+hand for La Viña, not translated: the same eight parts, four versions, agenda times and minutes part by part (its
+timing page is the English one's), the same slide ids where a slide matches, La Viña first everywhere (its Tema de
+discusión, its two-month rhythm, its Thursday Reunión abierta with a chair and two speakers, its RLVs and the Manual
+del RLV, La Viña's money — not yet self-supporting, the General Service Board covers the difference —, Lleva el
+Mensaje, Graba tu historia). Its own slide "La Viña, desde la silla de quien coordina" (`la-vina-cada-edicion`, in
+Part 1, which keeps its minutes); "fmt-la-vina-bilingual" is the bilingual meeting, or Grapevine for a member who
+reads English. Its handouts are its own, in Spanish: the worksheet, three sample scripts (a Tema de discusión
+meeting, a speaker meeting and a bilingual one, `script-bilingual`, in place of the English deck's Spanish sample),
+the quick card, the online checklist, the tough-moment cards and a one-page summary. Quotations as every Spanish
+deck: only the Spanish Preamble and the Declaración de la Responsabilidad, as `orientacion-rlv.yml` has them; the
+English deck's two A.A.W.S. quotations are said in our own words, with their source. The English deck's notes link
+it (`/orientation/?present=taller-de-coordinacion`); `tests/test_presentations_chairing.py` `SpanishTwin` and
+`tests/test_presentations_spanish.py` check it.
 
 Also in the folder: `README.md`, the committee's writing guide (saving it does not rebuild the site). Two sample
 decks are in [`tests/fixtures/presentations/`](../tests/fixtures/presentations/): `sample-workshop.yml` uses every
@@ -496,7 +535,7 @@ fillins:
 | `label` | `en` and `es` | The field's name in Customize → Your details (in the page's language). |
 | `hint` | required | What an empty blank shows on the slide, in orange brackets: `[Month DD, YYYY]`. |
 | `default` | text (optional) | What the slide says while the blank is empty, instead of the orange hint. |
-| `shared` | `true` / `false` | One answer for every deck whose blank has the same key and is shared (today `first_name` in every deck, `presenter` in the English ones and `puesto`, the service position in Spanish, in La Viña's two Spanish ones). |
+| `shared` | `true` / `false` | One answer for every deck whose blank has the same key and is shared (today `first_name` in every deck, `presenter` in the English ones and `puesto`, the service position in Spanish, in the Spanish ones). |
 | `notes_only` | `true` / `false` | The answer may appear only in the speaker notes, never on a slide. On a slide the checker refuses it: `{fill:first_name} is notes_only (never on a slide)`. |
 
 Before the show starts, the player warns "3 of your details are still blank" and offers **Fill them in** or
@@ -1623,7 +1662,9 @@ still publishes your words (those tests are in `CONTENT_TESTS`).
 ### 3.23 A presentation in Spanish
 
 `taller-de-escritura.yml` (the writing workshop for La Viña), `orientacion-rlv.yml` (the orientation for new RLVs) and
-`historia-grapevine-la-vina.yml` (the history of the two magazines, round 39) say `lang: "es"`. The history was written
+`historia-grapevine-la-vina.yml` (the history of the two magazines, round 39) say `lang: "es"`, and so does
+`taller-de-coordinacion.yml` (the chairing workshop for La Viña, round 52: written by hand beside
+`chairing-workshop.yml` the same way, with the same four versions and minutes part by part). The history was written
 by hand beside `history-grapevine-la-vina.yml` (the same seven parts and two versions, its own slides and times: La
 Viña's video, La Viña today, its audio story); La Viña's two as follows. They were written by hand from `writing-workshop.yml` and `orientation-workshop.yml`: the same parts,
 the same versions and timing (their `version_minutes` add up to the same plans: 118 and 87 minutes, 90 and 60), the
@@ -1641,6 +1682,7 @@ with `lang: "es"`:
 | The player's words | "Datos al …", the TIEMPO line, "(no está en esta versión)", the live lists' heads, "Detalles por confirmar", "Código de acceso", the time card's "minutos", the printed pages' "Diapositiva 3 de 47" | `presentations-core.js` `ES` and `words(lang)`; `presentations.js` `W(deck)`, `deckLang(deck)`, `PRINT_WORDS` |
 | Links to the site | a link or a resources card to a page of the site (`/contribute/`) shows and opens the Spanish page (`grapevine.neta65.org/es/contribute/`), on the English page too; an English deck's follow the page, as before | `presentations-core.js` `linkLang`, `linkOpts` (inside `inline`), `showUrl(url, host, lang)`; `presentations.js` `resources()`; `tests/test_presentations_spanish.py` `SpanishPlayer` |
 | Language marks | every slide `lang="es"`, the notes `lang="es"`; "(in Spanish)" after the deck's name on the English page, "(en inglés)" only for an English deck on `/es/` | `presentations.js` `start()` (`[data-gvp-in]`); `macros/presentations.njk` |
+| La Viña first | the slide of this month's issues shows La Viña's issue first, then Grapevine's (an English deck: Grapevine's first) | `presentations.js` `liveBlock`, `case "issues"` (`deckLang`) |
 | The card | "Presentation in Spanish" on the English page (`orientation.pres_spanish`), no badge on `/es/` | `src/pages/orientation.njk` |
 | Event pages | an event held in Spanish (`heldInSpanish`: tagged `la-vina`, or La Viña's own) links the Spanish deck of its kind — writing workshops `taller-de-escritura` (a recording workshop has its own deck, `recording-workshop`, in English), orientations `orientacion-rlv` — while it is in `presentations.decks`, else the English one; its card says "Presentation in Spanish" on the English page | `eleventy/event-pages.js` `deckEs` (`EVENT_KINDS`); `eleventy/event-page-model.js` `deckOf`; `macros/event-page.njk` |
 
@@ -1835,14 +1877,16 @@ on made-up offers. It has no chip.
 
 The fifth, the Grapevine Meeting (`grapevine-meeting.yml`, November 2026), was added this way, and so were the four
 after it, later in November 2026 (`welcome-panel-77.yml`, `booth-visit.yml`, `conference-prep.yml`,
-`recording-workshop.yml`), and so were La Viña's two Spanish decks (`taller-de-escritura.yml`,
+`recording-workshop.yml`), and so were La Viña's first two Spanish decks (`taller-de-escritura.yml`,
 `orientacion-rlv.yml`, with `lang: "es"`: [3.23](#323-a-presentation-in-spanish)), and in round 39 the two histories
 (`history-grapevine-la-vina.yml` and its Spanish twin `historia-grapevine-la-vina.yml`, tested by
-`tests/test_presentations_history.py`).
+`tests/test_presentations_history.py`), and in round 52 the chairing workshop (`chairing-workshop.yml`, tested by
+`tests/test_presentations_chairing.py`) and its Spanish twin for La Viña (`taller-de-coordinacion.yml`, tested there
+too, `SpanishTwin`, and listed in `SPANISH` in `tests/test_presentations_spanish.py`).
 
 1. Copy a deck (the small sample `tests/fixtures/presentations/sample-meeting.yml` is a good start) to
-   `config/presentations/<new-id>.yml`. Set `id: "<new-id>"`, a new `order` (the next free one: with nine decks,
-   1–9 are taken, so a tenth needs the limit raised in both checkers — `order: a whole number 1–9` in
+   `config/presentations/<new-id>.yml`. Set `id: "<new-id>"`, a new `order` (the next free one: with fifteen decks in
+   December 2026, 1–15 are taken, so the next is 16; both checkers allow 1–99 — `order: a whole number 1–99` in
    `tests/test_presentations.py` and `eleventy/filters/presentations.js`), the titles, the card in both
    languages, the versions and the slides. Keep the line "Not an official AA Grapevine, Inc. presentation".
 2. Run the checker on it.
@@ -1908,7 +1952,8 @@ See [Pages and code](pages-and-code.md) for the i18n files in general.
 | `.venv\Scripts\python.exe -m unittest tests.test_presentations_welcome_visit_prep_recording -v` | the four decks of November 2026: the checker, their versions' minutes add up exactly, notes on every slide each version shows, their sizes, cards and agenda times; their facts (the guest speakers' keys, the Area's GSR/DCM orientations, the booth's codes against `config/site.yml` `links:`, the Conference's blanks, the story lines); the build's loader and their JSON; and a recording workshop's page linking `recording-workshop` (the Code check only: it reads the committee's files) |
 | `.venv\Scripts\python.exe -m unittest tests.test_presentations_price_follow_up -v` | the committee meeting's 2027 price follow-up: in the show from January 1 through March 31, 2027 (the build's numbering and the player, by the viewer's clock), in both versions, with the prices of the day (the Code check only) |
 | `.venv\Scripts\python.exe -m unittest tests.test_presentations_history -v` | round 39: the history of the two magazines, in English and in Spanish — the checker, both versions' minutes add up exactly (60 and 30), every slide shown has notes with a SAY / DI line and a SOURCES / FUENTES line, the agenda's times, the same seven parts and slide ids; the Statements of Purpose word for word with "© AA Grapevine, Inc.; reprinted with permission" ("reimpreso con permiso" in Spanish), the Preamble and the Responsibility Statement as the other decks give them; the fact base's resolutions, no member named, no restricted figure, no dropped claim on a slide; the committee's videos (their parts) and the newest covers as built (the Code check only: it reads the committee's files) |
-| `.venv\Scripts\python.exe -m unittest tests.test_presentations_spanish -v` | the Spanish decks (La Viña's two and the Spanish history): their language, Spanish notes, versions (the same as their English sources'), register and quotations; the checker's language rules; the build's Spanish facts and the player's Spanish words; the event pages held in Spanish linking them (the Fort Worth workshop of December 12, 2026). In a real browser: `tests/browser/test_spanish_decks.py` |
+| `.venv\Scripts\python.exe -m unittest tests.test_presentations_chairing -v` | round 52: the chairing workshop — the checker, its four versions add up exactly (75, 60, 30, 15) and so does its timing page, part by part; every slide shown has a SAY and a SOURCES line, and one TRANSITION in each version; its handouts; its four quotations word for word with their credit lines (P-16, Tradition Two, the Preamble as the committee meeting has it, the Responsibility Statement); the Statement of Purpose only named and linked; no unsupported claim; the review's fixes (the Conference question in every version, the safety rows, the licensing address, the run of show against the sample scripts, worksheet prompts that fit one printed line, the short version's part numbers, the visit's own questions); and its Spanish twin `taller-de-coordinacion` (`SpanishTwin`: the same versions, agenda times and minutes part by part, the same slide ids, a DI and a FUENTE line on every slide shown, only La Viña's Spanish readings quoted, La Viña first, the Conference question in every version, the English deck's notes linking it) (the Code check only: it reads the committee's files) |
+| `.venv\Scripts\python.exe -m unittest tests.test_presentations_spanish -v` | the Spanish decks (La Viña's three and the Spanish history): their language, Spanish notes, versions (the same as their English sources'), register and quotations; the checker's language rules; the build's Spanish facts and the player's Spanish words; the event pages held in Spanish linking them (the Fort Worth workshop of December 12, 2026). In a real browser: `tests/browser/test_spanish_decks.py` |
 | `.venv\Scripts\python.exe -m unittest tests.test_presentations_build -v` | the build side: the JavaScript checker gives the same lines as the Python one; the sample decks use everything; the JSON's shape; the facts at fixed dates; the README lists every fallback (builds the sample decks in a temporary folder) |
 | `.venv\Scripts\python.exe -m unittest tests.test_presentations_core -v` | the player's logic: facts switching on time, versions, the clock and the agenda, tokens, presenters' versions, "my version" files, Reset; videos, recordings and covers (`MediaAndCovers`); and the real decks (every text shows, the numbering, the full version's agenda times, each version's length) |
 | `.venv\Scripts\python.exe -m unittest tests.test_presentations_media -v` | round 39: the committee's videos and recordings are only played from its Drive, in Drive's own player (no video or sound file in the repository, not even a test's, nothing copied into the site, every `site.media` entry a Drive file with the site's own poster and captions), every media slide's notes say how to play it and where to pause it (and, with a `cut`, when the slide takes the player away by itself), and a slide's cover is the one Home shows. In a real browser: `tests/browser/test_r39_media_slides.py` (Drive's player answered with a small page of the test's own, which notes the keys it hears: the keyboard is Drive's after Play; the cut, with the browser's clock run forward; every media slide at 1280×720, also those that start switched off; nothing reaches Google) |
@@ -1992,7 +2037,8 @@ See [Automation and troubleshooting](automation-and-troubleshooting.md).
   on the slides; until then this line ended at "La Viña". The decks that use them: the committee meeting's
   "Magazine topics: this month", the one-minute announcement of both orientations, the welcome's "Your first
   month", the information workshop's two issue tours and "This month", both writing workshops' "Two magazines, one
-  message", the booth visit's history slide and both histories' newest covers (`cover:`); the committee's videos in
+  message", the booth visit's history slide and both histories' newest covers (`cover:`), and the chairing
+  workshop's "This month's issues" (a `live` issues slide, each issue beside its own cover); the committee's videos in
   the information and writing workshops, the booth visit and both histories (`video` slides); and the story from La
   Viña's audio edition in the recording workshop and the Spanish history (`audio` slides).
 - **The AA Grapevine Statement of Purpose** is on the Grapevine Meeting's slides word for word since the same day
