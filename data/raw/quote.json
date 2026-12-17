@@ -1,12 +1,12 @@
 {
  "source": "quote",
- "updated": "2026-12-17T08:02:45Z",
- "attempted": "2026-12-17T08:02:45Z",
+ "updated": "2026-12-17T14:36:13Z",
+ "attempted": "2026-12-17T14:36:13Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 2,
-  "removed": 2,
+  "added": 0,
+  "removed": 0,
   "held": 0
  },
  "stats": {
@@ -14,7 +14,7 @@
   "parsed": 2,
   "requests": 2,
   "today": "2026-12-17",
-  "new": 2
+  "new": 0
  },
  "items": [
   {

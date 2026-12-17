@@ -1,12 +1,12 @@
 {
  "source": "events_external",
- "updated": "2026-12-16T03:08:02Z",
- "attempted": "2026-12-16T03:08:02Z",
+ "updated": "2026-12-17T14:36:00Z",
+ "attempted": "2026-12-17T14:36:00Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 0,
+  "removed": 1,
   "held": 0
  },
  "stats": {
@@ -15,16 +15,16 @@
   "upcoming_urls": 16,
   "kept_from_cache": 0,
   "fetched": 0,
-  "refreshed": 0,
+  "refreshed": 1,
   "failed": 0,
   "pending": 0,
   "missing": 0,
   "cached": 16,
   "texas": 3,
-  "online_es": 1,
-  "items": 4,
+  "online_es": 0,
+  "items": 3,
   "new": 0,
-  "requests": 37
+  "requests": 38
  },
  "items": [
   {
@@ -140,44 +140,6 @@
     "site": "grapevine",
     "date_text": "January 8, 2027 - January 10, 2027"
    }
-  },
-  {
-   "id": "ev:lvcal:2f32784442fd",
-   "source": "calendar",
-   "kind": "event",
-   "url": "https://www.aalavina.org/get-involved/events/2026-12-16/taller-mensual-lv",
-   "title": "Taller Mensual LV",
-   "summary": "",
-   "lang": "es",
-   "date": "2026-12-16",
-   "first_seen": "2026-11-29T16:33:51Z",
-   "last_seen": "2026-12-13T23:04:33Z",
-   "image": null,
-   "tags": [
-    "online"
-   ],
-   "category": "lv-calendar",
-   "status": "ok",
-   "extra": {
-    "start": "2026-12-16",
-    "end": null,
-    "all_day": true,
-    "location": "Zoom",
-    "city": null,
-    "state": null,
-    "country": null,
-    "region": null,
-    "online_url": "https://us06web.zoom.us/j/81595931777",
-    "platform": "Zoom",
-    "website": null,
-    "organizer": null,
-    "flyer_url": null,
-    "flyer_thumb": null,
-    "scope": "online",
-    "online": true,
-    "site": "lavina",
-    "date_text": "Diciembre 16, 2026"
-   }
   }
  ],
  "first_harvest": "2026-09-23T16:43:55Z",
@@ -262,7 +224,7 @@
    "fails": 0
   },
   "https://www.aagrapevine.org/get-involved/events/2027-01-29/47th-hilton-head-midwinter-conference": {
-   "at": "2026-12-03T09:18:31Z",
+   "at": "2026-12-17T14:35:54Z",
    "ev": {
     "title": "47th Hilton Head Midwinter Conference",
     "date_text": "January 29, 2027 - January 31, 2027",
@@ -271,13 +233,13 @@
     "all_day": true,
     "location_raw": "Hilton Head, South Carolina",
     "website": "https://www.hiltonheadmidwinterconference.com/",
-    "lang": "en",
     "location": "Hilton Head, South Carolina",
     "city": "Hilton Head",
     "state": "SC",
     "country": "USA",
     "online": false,
-    "texas": false
+    "texas": false,
+    "lang": "en"
    },
    "http": 200,
    "fails": 0

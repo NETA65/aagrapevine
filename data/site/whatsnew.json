@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-17T08:02:58Z",
+ "updated": "2026-12-17T14:38:44Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhDLoPHDl6Z",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhDLoPHDl6Z/",
+   "title": "Gracias a todos los Pasos que tanto me ayudaron, pero en especial al Cuarto Paso. Para…",
+   "summary": "Gracias a todos los Pasos que tanto me ayudaron, pero en especial al Cuarto Paso. Para mi todos los Pasos de AA son importantes, pero el que me dio mi libertad fue el Cuarto Pasos de AA. LV enero/febrero 2024, Mi sentencia, Gilberto, San Jose, CA Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-17T12:30:17Z",
+   "first_seen": "2026-12-17T14:31:43Z",
+   "image": "/assets/cache/ig/DhDLoPHDl6Z.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhDLoPHDl6Z",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhDLoPHDl6Z.webp",
+    "embed_url": "https://www.instagram.com/p/DhDLoPHDl6Z/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhDLoPHDl6Z/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Thanks to all the Steps that helped me so much, but especially the Fourth Step. For …",
+     "es": "Gracias a todos los Pasos que tanto me ayudaron, pero en especial al Cuarto Paso. Para…"
+    },
+    "summary": {
+     "en": "Thanks to all the Steps that helped me so much, but especially the Fourth Step. For me all the AA Steps are important, but the one that gave me my freedom was the Fourth Steps of AA. LV January / February 2024, My Judgment, Gilberto, San Jose, CA Daily Quote in www.aalavina.org",
+     "es": "Gracias a todos los Pasos que tanto me ayudaron, pero en especial al Cuarto Paso. Para mi todos los Pasos de AA son importantes, pero el que me dio mi libertad fue el Cuarto Pasos de AA. LV enero/febrero 2024, Mi sentencia, Gilberto, San Jose, CA Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-17T12:30:17Z"
+  },
+  {
+   "id": "ig:DhDLoKUDmgd",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhDLoKUDmgd/",
+   "title": "“Now that my spiritual eyes have begun to open, the world is much fuller.”",
+   "summary": "“Now that my spiritual eyes have begun to open, the world is much fuller.” “The Faint Ember,” Westfield, Massachusetts, July 1997, AA Grapevine Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-17T12:30:16Z",
+   "first_seen": "2026-12-17T14:31:43Z",
+   "image": "/assets/cache/ig/DhDLoKUDmgd.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhDLoKUDmgd",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhDLoKUDmgd.webp",
+    "embed_url": "https://www.instagram.com/p/DhDLoKUDmgd/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhDLoKUDmgd/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Now that my spiritual eyes have begun to open, the world is much fuller.”",
+     "es": "“Ahora que mis ojos espirituales han comenzado a abrirse, el mundo está mucho más lleno.”"
+    },
+    "summary": {
+     "en": "“Now that my spiritual eyes have begun to open, the world is much fuller.” “The Faint Ember,” Westfield, Massachusetts, July 1997, AA Grapevine Daily Quote at www.aagrapevine.org",
+     "es": "“Ahora que mis ojos espirituales han comenzado a abrirse, el mundo está mucho más lleno.” “La débil embajada”, Westfield, Massachusetts, julio de 1997, AA Grapevine Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-17T12:30:16Z"
+  },
   {
    "id": "ig:DhB54gyIQ33",
    "source": "instagram",
@@ -223,50 +311,6 @@
    "wn_date": "2026-12-16T12:30:18Z"
   },
   {
-   "id": "ig:DhAm1SbIXva",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DhAm1SbIXva/",
-   "title": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two…",
-   "summary": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.” “Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
-   "lang": "en",
-   "date": "2026-12-16T12:30:16Z",
-   "first_seen": "2026-12-16T18:09:25Z",
-   "image": "/assets/cache/ig/DhAm1SbIXva.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DhAm1SbIXva",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DhAm1SbIXva.webp",
-    "embed_url": "https://www.instagram.com/p/DhAm1SbIXva/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DhAm1SbIXva/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two…",
-     "es": "“Si quieres ser feliz, ve a una reunión. Si quieres ser el doble de feliz, ve a dos …"
-    },
-    "summary": {
-     "en": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.” “Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
-     "es": "“Si quieres ser feliz, ve a una reunión. Si quieres ser el doble de feliz, ve a dos reuniones.” “Secretario de grupo”, Millbrae, California, julio de 1980, el grupo base: latidos cardíacos de AA Cita diaria en www.aagrapevine.org"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": true,
-   "wn_date": "2026-12-16T12:30:16Z"
-  },
-  {
    "id": "drive:16elK1_dUFIgveN9WjUkh6-riQGFtizmu",
    "source": "drive",
    "kind": "document",
@@ -309,7 +353,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
     ],
-    "modified_text": "4:15 pm"
+    "modified_text": "Dec 16"
    },
    "i18n": {
     "title": {
@@ -1056,7 +1100,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 131,
+    "views": 155,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1102,7 +1146,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 190,
+    "views": 217,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -4041,7 +4085,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 237,
+    "views": 244,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -6154,7 +6198,7 @@
     "duration_sec": 462,
     "playlists": [],
     "is_short": false,
-    "views": 160,
+    "views": 163,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -7148,7 +7192,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 123,
+    "views": 128,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -7194,7 +7238,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 312,
+    "views": 314,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -8167,7 +8211,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 240,
+    "views": 242,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -8371,7 +8415,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-03T12:30:16Z"
   },
   {
@@ -8415,7 +8459,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-03T12:30:15Z"
   },
   {
@@ -8635,35 +8679,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-12-02T12:30:14Z"
-  },
-  {
-   "id": "mail:eepurl.com/Y4rDqpzxMW",
-   "source": "neta65",
-   "kind": "email",
-   "url": "https://eepurl.com/Y4rDqpzxMW",
-   "title": "Notes and Notables 75-44",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-01",
-   "first_seen": "2026-12-10T21:58:00Z",
-   "image": null,
-   "tags": [],
-   "category": null,
-   "status": "ok",
-   "extra": {},
-   "i18n": {
-    "title": {
-     "en": "Notes and Notables 75-44",
-     "es": "Notes and Notables 75-44"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    }
-   },
-   "machine": [],
-   "wn_date": "2026-12-02T05:59:59Z",
-   "is_new": false
   }
  ]
 }

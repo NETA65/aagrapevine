@@ -1,7 +1,7 @@
 {
  "source": "announcements",
- "updated": "2026-12-12T00:38:02Z",
- "attempted": "2026-12-12T00:38:02Z",
+ "updated": "2026-12-17T14:29:32Z",
+ "attempted": "2026-12-17T14:29:32Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -67,7 +67,7 @@
    "lang": "en",
    "date": "2026-11-11",
    "first_seen": "2026-11-11T22:59:13Z",
-   "last_seen": "2026-12-10T08:28:30Z",
+   "last_seen": "2026-12-17T14:29:32Z",
    "image": null,
    "tags": [
     "shop",

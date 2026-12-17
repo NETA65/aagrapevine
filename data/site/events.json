@@ -1,62 +1,7 @@
 {
- "updated": "2026-12-17T03:37:52Z",
+ "updated": "2026-12-17T14:38:44Z",
  "fixture": false,
  "items": [
-  {
-   "id": "ev:lvcal:2f32784442fd",
-   "source": "calendar",
-   "kind": "event",
-   "url": "https://www.aalavina.org/get-involved/events/2026-12-16/taller-mensual-lv",
-   "title": "La Viña Monthly Virtual Workshop (in Spanish)",
-   "summary": "In Spanish, open to all: La Viña and Grapevine books, event news and General Service Office updates.",
-   "lang": "en",
-   "date": "2026-12-16",
-   "first_seen": "2026-11-29T16:33:51Z",
-   "image": null,
-   "tags": [
-    "online"
-   ],
-   "category": "lv-calendar",
-   "status": "ok",
-   "extra": {
-    "start": "2026-12-16",
-    "end": null,
-    "all_day": true,
-    "location": "Zoom",
-    "city": null,
-    "state": null,
-    "country": null,
-    "region": null,
-    "online_url": "https://us06web.zoom.us/j/81595931777",
-    "platform": "Zoom",
-    "website": null,
-    "organizer": null,
-    "flyer_url": null,
-    "flyer_thumb": null,
-    "scope": "online",
-    "online": true,
-    "site": "lavina",
-    "date_text": "Diciembre 16, 2026",
-    "host": "lv",
-    "series_of": "lv-monthly-workshop",
-    "meeting_id": "815 9593 1777",
-    "contact": "lveditorial@aagrapevine.org",
-    "past": false,
-    "slug": "2026-12-16-la-vina-monthly-virtual-workshop-in-spanish"
-   },
-   "machine": [],
-   "i18n": {
-    "title": {
-     "en": "La Viña Monthly Virtual Workshop (in Spanish)",
-     "es": "Taller Mensual y Virtual de La Viña"
-    },
-    "summary": {
-     "en": "In Spanish, open to all: La Viña and Grapevine books, event news and General Service Office updates.",
-     "es": "En español y abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG."
-    }
-   },
-   "is_new": false
-  },
   {
    "id": "ev:manual:2026-12-22-lv-intergroup-meeting-fort-worth",
    "source": "committee",

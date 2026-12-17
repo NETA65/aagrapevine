@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-17T08:02:29Z",
- "attempted": "2026-12-17T08:02:29Z",
+ "updated": "2026-12-17T14:29:32Z",
+ "attempted": "2026-12-17T14:29:32Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
@@ -29,7 +29,7 @@
   "folders": 114,
   "files": 1240,
   "fetched": 1240,
-  "new": 1,
+  "new": 0,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
@@ -288,7 +288,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
     ],
-    "modified_text": "4:15 pm"
+    "modified_text": "Dec 16"
    }
   },
   {
@@ -7955,7 +7955,7 @@
    "lang": "en",
    "date": "2026-11-01",
    "first_seen": "2026-12-10T08:28:30Z",
-   "last_seen": "2026-12-10T08:28:30Z",
+   "last_seen": "2026-12-17T14:29:32Z",
    "image": "https://lh3.googleusercontent.com/d/1RNHIcgXBs-Sc_Un8h_n8YsC4rgouZSgl=w600",
    "tags": [
     "panel-77",
@@ -8317,7 +8317,7 @@
    "lang": "en",
    "date": "2026-10-18",
    "first_seen": "2026-09-30T09:45:34Z",
-   "last_seen": "2026-12-10T08:28:30Z",
+   "last_seen": "2026-12-17T14:29:32Z",
    "image": null,
    "tags": [
     "panel-77",

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-17T08:02:59Z",
- "updated": "2026-12-17T08:02:59Z",
+ "generated": "2026-12-17T14:38:45Z",
+ "updated": "2026-12-17T14:38:45Z",
  "fixture": false,
  "sources": [
   {
@@ -8,10 +8,10 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-17T08:02:29Z",
-   "attempted": "2026-12-17T08:02:29Z",
+   "updated": "2026-12-17T14:29:32Z",
+   "attempted": "2026-12-17T14:29:32Z",
    "count": 1240,
-   "new_7d": 7,
+   "new_7d": 6,
    "error": null,
    "stats": {
     "mode": "html",
@@ -33,7 +33,7 @@
     "folders": 114,
     "files": 1240,
     "fetched": 1240,
-    "new": 1,
+    "new": 0,
     "returned": 0,
     "removed": 0,
     "kept_unverified": 0,
@@ -125,7 +125,7 @@
     }
    },
    "changes": {
-    "added": 1,
+    "added": 0,
     "removed": 0,
     "held": 0
    },
@@ -136,8 +136,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-17T08:02:30Z",
-   "attempted": "2026-12-17T08:02:30Z",
+   "updated": "2026-12-17T14:29:32Z",
+   "attempted": "2026-12-17T14:29:32Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -160,8 +160,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-17T08:02:30Z",
-   "attempted": "2026-12-17T08:02:30Z",
+   "updated": "2026-12-17T14:29:32Z",
+   "attempted": "2026-12-17T14:29:32Z",
    "count": 26,
    "new_7d": 5,
    "error": null,
@@ -183,8 +183,8 @@
    "label": "Grapevine & La Viña articles",
    "label_es": "Artículos de Grapevine y La Viña",
    "ok": true,
-   "updated": "2026-12-16T18:10:58Z",
-   "attempted": "2026-12-16T18:10:58Z",
+   "updated": "2026-12-17T14:33:07Z",
+   "attempted": "2026-12-17T14:33:07Z",
    "count": 391,
    "new_7d": 33,
    "error": null,
@@ -215,8 +215,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-17T08:02:56Z",
-   "attempted": "2026-12-17T08:02:56Z",
+   "updated": "2026-12-17T14:36:07Z",
+   "attempted": "2026-12-17T14:36:07Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -242,8 +242,8 @@
    "label": "Editorial themes (upcoming issues)",
    "label_es": "Temas editoriales (próximos números)",
    "ok": true,
-   "updated": "2026-12-16T18:11:19Z",
-   "attempted": "2026-12-16T18:11:19Z",
+   "updated": "2026-12-17T14:33:28Z",
+   "attempted": "2026-12-17T14:33:28Z",
    "count": 49,
    "new_7d": 0,
    "error": null,
@@ -287,8 +287,8 @@
    "label": "Document library (Grapevine, La Viña and AA)",
    "label_es": "Biblioteca de documentos (La Viña, Grapevine y AA)",
    "ok": true,
-   "updated": "2026-12-16T18:14:15Z",
-   "attempted": "2026-12-16T18:14:15Z",
+   "updated": "2026-12-17T14:38:40Z",
+   "attempted": "2026-12-17T14:38:40Z",
    "count": 103,
    "new_7d": 2,
    "error": null,
@@ -301,16 +301,16 @@
     "pdfs_gone": 13,
     "pdfs_with_details": 141,
     "pdfs_with_thumbs": 141,
-    "last_run_pages": 0,
-    "fetched": 0,
-    "reused": 1,
+    "last_run_pages": 27,
+    "fetched": 27,
+    "reused": 13,
     "new": 0,
     "not_modified": 0,
     "page_errors": 0,
     "discovered": 0,
     "details": 0,
     "heads": 0,
-    "requests": 2,
+    "requests": 29,
     "pruned_pages": 0,
     "queue_remaining": 0,
     "est_days_to_full": 0.0
@@ -327,8 +327,8 @@
    "label": "YouTube videos",
    "label_es": "Videos de YouTube",
    "ok": true,
-   "updated": "2026-12-16T18:07:58Z",
-   "attempted": "2026-12-16T18:07:58Z",
+   "updated": "2026-12-17T14:30:18Z",
+   "attempted": "2026-12-17T14:30:18Z",
    "count": 563,
    "new_7d": 3,
    "error": null,
@@ -354,7 +354,7 @@
     "shorts": 18,
     "approx_dates": 1,
     "playlists": 32,
-    "seconds": 43.1,
+    "seconds": 42.2,
     "warnings": [
      "details stopped: YouTube answered with a bot check (“confirm you’re not a bot”) — nothing is wrong on our side; videos keep their last known details"
     ]
@@ -371,8 +371,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-17T08:02:52Z",
-   "attempted": "2026-12-17T08:02:52Z",
+   "updated": "2026-12-17T14:29:36Z",
+   "attempted": "2026-12-17T14:29:36Z",
    "count": 325,
    "new_7d": 3,
    "error": null,
@@ -389,28 +389,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 274,
       "latest": "2026-12-14T05:15:00Z",
-      "updated": "2026-12-17T08:02:52Z"
+      "updated": "2026-12-17T14:29:36Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 45,
       "latest": "2026-12-11T05:15:00Z",
-      "updated": "2026-12-17T08:02:52Z"
+      "updated": "2026-12-17T14:29:36Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 6,
       "latest": "2026-12-14T05:15:00Z",
-      "updated": "2026-12-17T08:02:52Z"
+      "updated": "2026-12-17T14:29:36Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-12T23:14:26Z",
     "discovered_feeds": [],
-    "seconds": 6.7,
+    "seconds": 4.0,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -427,10 +427,10 @@
    "label": "Instagram posts",
    "label_es": "Publicaciones de Instagram",
    "ok": true,
-   "updated": "2026-12-17T01:25:33Z",
-   "attempted": "2026-12-17T01:25:33Z",
-   "count": 338,
-   "new_7d": 28,
+   "updated": "2026-12-17T14:31:43Z",
+   "attempted": "2026-12-17T14:31:43Z",
+   "count": 339,
+   "new_7d": 29,
    "error": null,
    "stats": {
     "strategy": {
@@ -450,28 +450,28 @@
     "fetched": 12,
     "manual": 0,
     "removal": {
-     "checked": 25,
-     "missing": [
+     "checked": 30,
+     "missing": [],
+     "removed": [
       "DhAm1SbIXva"
-     ],
-     "removed": []
+     ]
     },
-    "thumbs_downloaded": 1,
+    "thumbs_downloaded": 2,
     "pruned": 0,
-    "thumbs_deleted": 0,
-    "new": 1,
-    "total": 338,
+    "thumbs_deleted": 1,
+    "new": 2,
+    "total": 339,
     "per_account": {
      "gv": 172,
-     "lv": 166
+     "lv": 167
     },
-    "requests": 27,
+    "requests": 32,
     "anonymous": true,
     "graph_api": false
    },
    "changes": {
-    "added": 1,
-    "removed": 0,
+    "added": 2,
+    "removed": 1,
     "held": 0
    },
    "held": null
@@ -481,8 +481,8 @@
    "label": "Grapevine Weekly Open meeting",
    "label_es": "Reunión Grapevine Weekly Open",
    "ok": true,
-   "updated": "2026-12-16T18:11:23Z",
-   "attempted": "2026-12-16T18:11:23Z",
+   "updated": "2026-12-17T14:33:33Z",
+   "attempted": "2026-12-17T14:33:33Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -507,9 +507,9 @@
    "label": "GV/LV event calendars",
    "label_es": "Calendarios de eventos de GV/LV",
    "ok": true,
-   "updated": "2026-12-16T18:13:51Z",
-   "attempted": "2026-12-16T18:13:51Z",
-   "count": 4,
+   "updated": "2026-12-17T14:36:00Z",
+   "attempted": "2026-12-17T14:36:00Z",
+   "count": 3,
    "new_7d": 0,
    "error": null,
    "stats": {
@@ -518,20 +518,20 @@
     "upcoming_urls": 16,
     "kept_from_cache": 0,
     "fetched": 0,
-    "refreshed": 0,
+    "refreshed": 1,
     "failed": 0,
     "pending": 0,
     "missing": 0,
     "cached": 16,
     "texas": 3,
-    "online_es": 1,
-    "items": 4,
+    "online_es": 0,
+    "items": 3,
     "new": 0,
-    "requests": 37
+    "requests": 38
    },
    "changes": {
     "added": 0,
-    "removed": 0,
+    "removed": 1,
     "held": 0
    },
    "held": null
@@ -541,8 +541,8 @@
    "label": "The Area's e-mails (NETA 65's Mailchimp archive)",
    "label_es": "Correos del Área (archivo de Mailchimp de NETA 65)",
    "ok": true,
-   "updated": "2026-12-17T01:25:35Z",
-   "attempted": "2026-12-17T01:25:35Z",
+   "updated": "2026-12-17T14:36:03Z",
+   "attempted": "2026-12-17T14:36:03Z",
    "count": 21,
    "new_7d": 21,
    "error": null,
@@ -563,8 +563,8 @@
    "label": "Book of the Month, prices, books & specialty items",
    "label_es": "Libro del mes, precios, libros y artículos especiales",
    "ok": true,
-   "updated": "2026-12-16T18:12:42Z",
-   "attempted": "2026-12-16T18:12:42Z",
+   "updated": "2026-12-17T14:34:49Z",
+   "attempted": "2026-12-17T14:34:49Z",
    "count": 121,
    "new_7d": 0,
    "error": null,
@@ -597,8 +597,8 @@
    "label": "Record your story by phone (Grapevine & La Viña)",
    "label_es": "Graba tu historia por teléfono (La Viña y Grapevine)",
    "ok": true,
-   "updated": "2026-12-16T18:12:59Z",
-   "attempted": "2026-12-16T18:12:59Z",
+   "updated": "2026-12-17T14:35:05Z",
+   "attempted": "2026-12-17T14:35:05Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -622,8 +622,8 @@
    "label": "Grapevine meetings (our Area and nearby)",
    "label_es": "Reuniones de Grapevine (nuestra Área y cercanas)",
    "ok": true,
-   "updated": "2026-12-16T18:13:51Z",
-   "attempted": "2026-12-16T18:13:51Z",
+   "updated": "2026-12-17T14:35:54Z",
+   "attempted": "2026-12-17T14:35:54Z",
    "count": 24,
    "new_7d": 1,
    "error": null,
@@ -653,8 +653,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-17T08:02:45Z",
-   "attempted": "2026-12-17T08:02:45Z",
+   "updated": "2026-12-17T14:36:13Z",
+   "attempted": "2026-12-17T14:36:13Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -663,11 +663,11 @@
     "parsed": 2,
     "requests": 2,
     "today": "2026-12-17",
-    "new": 2
+    "new": 0
    },
    "changes": {
-    "added": 2,
-    "removed": 2,
+    "added": 0,
+    "removed": 0,
     "held": 0
    },
    "held": null
@@ -728,12 +728,12 @@
    }
   ]
  },
- "full_update": "2026-12-16T18:13:54Z",
+ "full_update": "2026-12-17T14:36:03Z",
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2026-12-17T08:02:29Z",
-  "articles_attempted": "2026-12-16T18:10:58Z",
+  "drive_attempted": "2026-12-17T14:29:32Z",
+  "articles_attempted": "2026-12-17T14:33:07Z",
   "unrecognized": 0,
   "issues": [
    {
@@ -1009,11 +1009,11 @@
   ]
  },
  "crawl": {
-  "attempted": "2026-12-16T18:14:15Z",
+  "attempted": "2026-12-17T14:38:40Z",
   "crawled_pages": 3467,
   "est_days_to_full": 0.0,
   "known_pages": 3467,
-  "last_run_pages": 0,
+  "last_run_pages": 27,
   "never_crawled": 0,
   "never_crawled_events": 0,
   "new": 0,
@@ -1023,19 +1023,19 @@
   "pdfs_with_details": 141,
   "pdfs_with_thumbs": 103,
   "queue_remaining": 0,
-  "updated": "2026-12-16T18:14:15Z"
+  "updated": "2026-12-17T14:38:40Z"
  },
  "translations": {
-  "cached": 4595,
+  "cached": 4599,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 1,
-  "from_cache": 4594,
+  "translated_this_run": 4,
+  "from_cache": 4595,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 0.6,
-  "model_seconds": 0.1,
-  "texts_per_second": 1.6,
+  "seconds": 2.8,
+  "model_seconds": 2.0,
+  "texts_per_second": 1.4,
   "glossary_entries": 270,
   "problems": [],
   "file_notes": [],
@@ -1087,14 +1087,14 @@
  "counts": {
   "videos": 563,
   "episodes": 325,
-  "instagram": 338,
+  "instagram": 339,
   "articles": 391,
   "pdfs": 103,
   "drive": 1220,
   "editorial": 49,
   "weekly_open": 2,
   "announcements": 2,
-  "events": 127,
+  "events": 126,
   "whatsnew": 149,
   "shop": 121,
   "writers_archive": 1277,
