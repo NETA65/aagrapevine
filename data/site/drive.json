@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:29:32Z",
+ "updated": "2026-12-17T17:54:42Z",
  "fixture": false,
  "items": [
   {
@@ -198,7 +198,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
     ],
-    "modified_text": "8:34 pm"
+    "modified_text": "Dec 16"
    },
    "i18n": {
     "title": {
@@ -9105,6 +9105,64 @@
     "title": {
      "en": "La Viña Writing Workshop - Grupo Nuevo Horizonte, Fort Worth",
      "es": "Taller de Escritura de La Viña - Grupo Nuevo Horizonte, Fort Worth"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "is_new": false
+  },
+  {
+   "id": "drive:1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR/view",
+   "title": "La Viña Task Force Meeting Notes",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-10-22",
+   "first_seen": "2026-12-17T17:54:42Z",
+   "image": "https://lh3.googleusercontent.com/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "reports",
+   "status": "ok",
+   "extra": {
+    "file_id": "1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR",
+    "mime": "application/pdf",
+    "name": "2026-10-22 La Viña Task Force Meeting Notes.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "reports"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR/view",
+    "preview_url": "https://drive.google.com/file/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_url": "https://drive.google.com/drive/folders/1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
+    ],
+    "modified_text": "6:46 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "La Viña Task Force Meeting Notes",
+     "es": "Notas de la reunión del grupo de trabajo de La Viña"
     },
     "summary": {
      "en": "",

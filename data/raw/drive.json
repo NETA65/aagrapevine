@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-17T14:29:32Z",
- "attempted": "2026-12-17T14:29:32Z",
+ "updated": "2026-12-17T17:54:42Z",
+ "attempted": "2026-12-17T17:54:42Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
@@ -27,9 +27,9 @@
   "loose_skipped": 1,
   "skipped_panels": [],
   "folders": 114,
-  "files": 1240,
-  "fetched": 1240,
-  "new": 0,
+  "files": 1241,
+  "fetched": 1241,
+  "new": 1,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
@@ -38,15 +38,15 @@
    "flyers": 34,
    "booth": 19,
    "slides": 13,
+   "reports": 6,
    "notes": 5,
-   "reports": 5,
    "gsc": 2,
    "announcements": 1,
    "workshops": 1
   },
   "by_kind": {
    "photo": 1203,
-   "document": 20,
+   "document": 21,
    "slides": 13,
    "video_file": 3,
    "announcement": 1
@@ -335,7 +335,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
     ],
-    "modified_text": "8:34 pm"
+    "modified_text": "Dec 16"
    }
   },
   {
@@ -8305,6 +8305,53 @@
      "problem": null
     },
     "modified": "2026-10-31"
+   }
+  },
+  {
+   "id": "drive:1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR/view",
+   "title": "La Viña Task Force Meeting Notes",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-10-22",
+   "first_seen": "2026-12-17T17:54:42Z",
+   "last_seen": "2026-12-17T17:54:42Z",
+   "image": "https://lh3.googleusercontent.com/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "reports",
+   "status": "ok",
+   "extra": {
+    "file_id": "1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR",
+    "mime": "application/pdf",
+    "name": "2026-10-22 La Viña Task Force Meeting Notes.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "reports"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR/view",
+    "preview_url": "https://drive.google.com/file/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1OGJ3xigCbyYxrEKUyqoYep5mdy15phyR=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_url": "https://drive.google.com/drive/folders/1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
+    ],
+    "modified_text": "6:46 am"
    }
   },
   {

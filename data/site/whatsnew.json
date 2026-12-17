@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:38:44Z",
+ "updated": "2026-12-17T17:56:17Z",
  "fixture": false,
  "items": [
   {
@@ -414,7 +414,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
     ],
-    "modified_text": "8:34 pm"
+    "modified_text": "Dec 16"
    },
    "i18n": {
     "title": {
@@ -8327,7 +8327,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-03T15:00:15Z"
   },
   {
@@ -8371,7 +8371,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-03T15:00:15Z"
   },
   {

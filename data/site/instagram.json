@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:31:43Z",
+ "updated": "2026-12-17T17:55:55Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17208,
+   "followers": 17206,
    "posts": 4131,
    "owner_id": "48108439509",
-   "checked": "2026-12-17T14:30:19Z",
+   "checked": "2026-12-17T17:54:46Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -21,7 +21,7 @@
    "followers": 2441,
    "posts": 3158,
    "owner_id": "48275839129",
-   "checked": "2026-12-17T14:30:22Z",
+   "checked": "2026-12-17T17:54:49Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
@@ -2385,7 +2385,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgfZqg1jQIr",
@@ -2428,7 +2428,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgfIf36DY9H",
