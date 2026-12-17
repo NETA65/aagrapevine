@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-16T21:02:27Z",
- "attempted": "2026-12-16T21:02:27Z",
+ "updated": "2026-12-17T01:25:33Z",
+ "attempted": "2026-12-17T01:25:33Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
@@ -28,15 +28,18 @@
   "manual": 0,
   "removal": {
    "checked": 25,
-   "missing": [],
+   "missing": [
+    "DhAm1SbIXva"
+   ],
    "removed": []
   },
+  "thumbs_downloaded": 1,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 337,
+  "new": 1,
+  "total": 338,
   "per_account": {
-   "gv": 171,
+   "gv": 172,
    "lv": 166
   },
   "requests": 27,
@@ -44,6 +47,36 @@
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DhB54gyIQ33",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhB54gyIQ33/",
+   "title": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two…",
+   "summary": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.” “Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-17T00:35:58Z",
+   "first_seen": "2026-12-17T01:25:32Z",
+   "last_seen": "2026-12-17T01:25:32Z",
+   "image": "/assets/cache/ig/DhB54gyIQ33.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhB54gyIQ33",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhB54gyIQ33.webp",
+    "embed_url": "https://www.instagram.com/p/DhB54gyIQ33/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhB54gyIQ33/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DhAqRDsoaVV",
    "source": "instagram",
@@ -10193,9 +10226,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17208,
-   "posts": 4128,
+   "posts": 4129,
    "owner_id": "48108439509",
-   "checked": "2026-12-16T21:01:14Z",
+   "checked": "2026-12-17T01:24:23Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-12T00:40:21Z"
   },
@@ -10207,7 +10240,7 @@
    "followers": 2441,
    "posts": 3156,
    "owner_id": "48275839129",
-   "checked": "2026-12-16T21:01:17Z",
+   "checked": "2026-12-17T01:24:25Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-12T00:40:21Z"
   }
@@ -10412,19 +10445,19 @@
    "checked": "2026-12-13T22:58:40Z"
   },
   "DeeR4sPDeyU": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DeeR4rdDVpY": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DeeVUakDUKu": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "Deg2rh1DZ9g": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "Deg2rpZDc12": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "Deh36chjdpV": {
    "checked": "2026-12-14T08:59:36Z"
@@ -10625,10 +10658,10 @@
    "checked": "2026-12-16T18:08:02Z"
   },
   "DfKDZm5F0bN": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfLKDSDG4Xo": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfMvD6FDQC3": {
    "checked": "2026-12-16T18:08:02Z"
@@ -10682,22 +10715,22 @@
    "checked": "2026-12-14T03:45:17Z"
   },
   "DfXCPa-DcE6": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfXCPc4DZAr": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfXFrJMDcxG": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfYRRWjCWlN": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfZnCS5DR-9": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfZnCc3jSAi": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "Dfa_1ebsYrH": {
    "checked": "2026-12-16T21:01:17Z"
@@ -10739,13 +10772,13 @@
    "checked": "2026-12-14T03:45:17Z"
   },
   "DfhdKf9OLk1": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfhdXRsgman": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfhtdCoDSo7": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DfhtdVPDQTS": {
    "checked": "2026-12-16T21:01:17Z"
@@ -11087,13 +11120,13 @@
    "checked": "2026-12-16T18:08:02Z"
   },
   "Dgm24ibjbjN": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "Dgm24jOjSlF": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DgnIDLdDYuH": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DgnIDL2DXKx": {
    "checked": "2026-12-14T03:45:17Z"
@@ -11132,13 +11165,13 @@
    "checked": "2026-12-16T18:08:02Z"
   },
   "Dgs8IP9v0oc": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DgulRK3IWHr": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "Dguos1KIUh2": {
-   "checked": "2026-12-13T22:58:40Z"
+   "checked": "2026-12-17T01:24:25Z"
   },
   "DgxKEELIacF": {
    "checked": "2026-12-14T08:59:36Z"
@@ -11172,6 +11205,16 @@
   },
   "Dg44cs5jsLK": {
    "checked": "2026-12-16T21:01:17Z"
+  },
+  "DhAm1SbIXva": {
+   "checked": "2026-12-17T01:24:25Z",
+   "missing": "2026-12-17T01:24:25Z"
+  },
+  "Dg5JnVRDh9f": {
+   "checked": "2026-12-17T01:24:25Z"
+  },
+  "Dg5JnQYjlfX": {
+   "checked": "2026-12-17T01:24:25Z"
   }
  }
 }

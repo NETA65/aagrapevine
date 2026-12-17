@@ -1,7 +1,51 @@
 {
- "updated": "2026-12-17T00:40:18Z",
+ "updated": "2026-12-17T01:25:54Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhB54gyIQ33",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhB54gyIQ33/",
+   "title": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two…",
+   "summary": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.” “Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-17T00:35:58Z",
+   "first_seen": "2026-12-17T01:25:32Z",
+   "image": "/assets/cache/ig/DhB54gyIQ33.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhB54gyIQ33",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhB54gyIQ33.webp",
+    "embed_url": "https://www.instagram.com/p/DhB54gyIQ33/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhB54gyIQ33/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two…",
+     "es": "“Si quieres ser feliz, ve a una reunión. Si quieres ser el doble de feliz, ve a dos …"
+    },
+    "summary": {
+     "en": "“If you want to be happy, go to a meeting. If you want to be twice as happy, go to two meetings.” “Group Secretary,” Millbrae, California, July 1980, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+     "es": "“Si quieres ser feliz, ve a una reunión. Si quieres ser el doble de feliz, ve a dos reuniones.” “Secretario de grupo”, Millbrae, California, julio de 1980, el grupo base: latidos cardíacos de AA Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-17T00:35:58Z"
+  },
   {
    "id": "ig:DhAqQ_XIa2v",
    "source": "instagram",
@@ -8603,50 +8647,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-12-01T16:19:09Z"
-  },
-  {
-   "id": "ig:DgaRPo5RAhQ",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgaRPo5RAhQ/",
-   "title": "Did you know that AA Grapevine produces three weekly podcasts as a service to the…",
-   "summary": "Did you know that AA Grapevine produces three weekly podcasts as a service to the fellowship? The AA Grapevine Half Hour Variety Hour every Monday; the Grapevine Weekly Open AA Meeting every Friday; and Reunión abierta seminal de Alcohólicos Anónimos de La Viña (a Spanish language open meeting from La Viña) every Monday. All are available wherever you listen to podcasts, or at…",
-   "lang": "en",
-   "date": "2026-12-01T15:33:11Z",
-   "first_seen": "2026-12-02T04:42:35Z",
-   "image": "/assets/cache/ig/DgaRPo5RAhQ.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgaRPo5RAhQ",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgaRPo5RAhQ.webp",
-    "embed_url": "https://www.instagram.com/p/DgaRPo5RAhQ/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgaRPo5RAhQ/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "Did you know that AA Grapevine produces three weekly podcasts as a service to the…",
-     "es": "¿Sabías que AA Grapevine produce tres podcasts semanales como un servicio al …"
-    },
-    "summary": {
-     "en": "Did you know that AA Grapevine produces three weekly podcasts as a service to the fellowship? The AA Grapevine Half Hour Variety Hour every Monday; the Grapevine Weekly Open AA Meeting every Friday; and Reunión abierta seminal de Alcohólicos Anónimos de La Viña (a Spanish language open meeting from La Viña) every Monday. All are available wherever you listen to podcasts, or at…",
-     "es": "¿Sabías que AA Grapevine produce tres podcasts semanales como servicio al compañerismo? El AA Grapevine Hora media hora Variedad Hora cada lunes; el Grapevine Weekly Open AA Meeting cada viernes; y Reunión abierta seminal de Alcohólicos Anónimos de La Viña (un idioma español abierto reunión de La Viña) cada lunes. Todos están disponibles donde usted escuche podcasts, o en …"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-01T15:33:11Z"
   }
  ]
 }
