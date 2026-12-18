@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-17T23:33:22Z",
- "attempted": "2026-12-17T23:33:22Z",
+ "updated": "2026-12-18T03:38:56Z",
+ "attempted": "2026-12-18T03:38:56Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 3,
   "removed": 0,
   "held": 0
  },
@@ -26,18 +26,18 @@
   "include_loose": false,
   "loose_skipped": 1,
   "skipped_panels": [],
-  "folders": 114,
-  "files": 1241,
-  "fetched": 1241,
-  "new": 0,
+  "folders": 115,
+  "files": 1244,
+  "fetched": 1244,
+  "new": 3,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
   "by_category": {
    "photos": 1160,
-   "flyers": 34,
+   "flyers": 35,
    "booth": 19,
-   "slides": 13,
+   "slides": 15,
    "reports": 6,
    "notes": 5,
    "gsc": 2,
@@ -45,9 +45,9 @@
    "workshops": 1
   },
   "by_kind": {
-   "photo": 1203,
+   "photo": 1204,
    "document": 21,
-   "slides": 13,
+   "slides": 15,
    "video_file": 3,
    "announcement": 1
   },
@@ -111,7 +111,7 @@
    "reused": 1
   },
   "forms": {},
-  "requests": 114,
+  "requests": 115,
   "truncated": false,
   "warnings": [
    "booth folder: 2 file(s) the booth display cannot show — AA’S TWELFTH STEP TOOLS GRAPEVINE AND LA VIÑA.en.vtt, La Viña Su historia y el impacto en la Comunidad Hispana de AA.es.vtt (data/site/booth.json → problems says why)"
@@ -242,6 +242,147 @@
      ],
      "key": "2027-01"
     }
+   }
+  },
+  {
+   "id": "drive:1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV",
+   "source": "drive",
+   "kind": "photo",
+   "url": "https://drive.google.com/file/d/1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV/view",
+   "title": "Technology & Grapevine in PI-CPC - PI & CPC Working Group, 11 AM Central (noon Eastern), on Zoom",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-17",
+   "first_seen": "2026-12-18T03:38:56Z",
+   "last_seen": "2026-12-18T03:38:56Z",
+   "image": "https://lh3.googleusercontent.com/d/1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV=w600",
+   "tags": [
+    "panel-77",
+    "png"
+   ],
+   "category": "flyers",
+   "status": "ok",
+   "extra": {
+    "file_id": "1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV",
+    "mime": "image/png",
+    "name": "Technology & Grapevine in PI-CPC - PI & CPC Working Group, 11 AM Central (noon Eastern), on Zoom.png",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "flyers"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV/view",
+    "preview_url": "https://drive.google.com/file/d/1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV=w600",
+    "image_url": "https://lh3.googleusercontent.com/d/1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV=w1600",
+    "is_image": true,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PNG",
+    "folder_id": "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8",
+    "folder_url": "https://drive.google.com/drive/folders/1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8"
+    ],
+    "modified_text": "6:42 pm"
+   }
+  },
+  {
+   "id": "drive:1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs",
+   "source": "drive",
+   "kind": "slides",
+   "url": "https://drive.google.com/file/d/1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs/view",
+   "title": "Cómo coordinar una reunión de La Viña",
+   "summary": "",
+   "lang": "es",
+   "date": "2026-12-17",
+   "first_seen": "2026-12-18T03:38:56Z",
+   "last_seen": "2026-12-18T03:38:56Z",
+   "image": "https://lh3.googleusercontent.com/d/1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs=w600",
+   "tags": [
+    "panel-77",
+    "pptx"
+   ],
+   "category": "slides",
+   "status": "ok",
+   "extra": {
+    "file_id": "1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs",
+    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "name": "Cómo coordinar una reunión de La Viña.pptx",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "slides"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs/view",
+    "preview_url": "https://drive.google.com/file/d/1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PPTX",
+    "folder_id": "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_url": "https://drive.google.com/drive/folders/1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
+    ],
+    "modified_text": "4:39 pm"
+   }
+  },
+  {
+   "id": "drive:1s51dcU8Ld71YRkexHpSVnnOmZGAFMth6",
+   "source": "drive",
+   "kind": "slides",
+   "url": "https://drive.google.com/file/d/1s51dcU8Ld71YRkexHpSVnnOmZGAFMth6/view",
+   "title": "How to Chair a Grapevine or La Viña Meeting",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-17",
+   "first_seen": "2026-12-18T03:38:56Z",
+   "last_seen": "2026-12-18T03:38:56Z",
+   "image": "https://lh3.googleusercontent.com/d/1s51dcU8Ld71YRkexHpSVnnOmZGAFMth6=w600",
+   "tags": [
+    "panel-77",
+    "pptx"
+   ],
+   "category": "slides",
+   "status": "ok",
+   "extra": {
+    "file_id": "1s51dcU8Ld71YRkexHpSVnnOmZGAFMth6",
+    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "name": "How to Chair a Grapevine or La Viña Meeting.pptx",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "slides"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1s51dcU8Ld71YRkexHpSVnnOmZGAFMth6/view",
+    "preview_url": "https://drive.google.com/file/d/1s51dcU8Ld71YRkexHpSVnnOmZGAFMth6/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1s51dcU8Ld71YRkexHpSVnnOmZGAFMth6",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1s51dcU8Ld71YRkexHpSVnnOmZGAFMth6=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PPTX",
+    "folder_id": "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_url": "https://drive.google.com/drive/folders/1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
+    ],
+    "modified_text": "4:39 pm"
    }
   },
   {

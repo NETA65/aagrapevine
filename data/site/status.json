@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-18T00:41:42Z",
- "updated": "2026-12-18T00:41:42Z",
+ "generated": "2026-12-18T03:39:23Z",
+ "updated": "2026-12-18T03:39:23Z",
  "fixture": false,
  "sources": [
   {
@@ -8,10 +8,10 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-18T00:41:19Z",
-   "attempted": "2026-12-18T00:41:19Z",
-   "count": 1241,
-   "new_7d": 5,
+   "updated": "2026-12-18T03:38:56Z",
+   "attempted": "2026-12-18T03:38:56Z",
+   "count": 1244,
+   "new_7d": 8,
    "error": null,
    "stats": {
     "mode": "html",
@@ -30,18 +30,18 @@
     "include_loose": false,
     "loose_skipped": 1,
     "skipped_panels": [],
-    "folders": 114,
-    "files": 1241,
-    "fetched": 1241,
-    "new": 0,
+    "folders": 115,
+    "files": 1244,
+    "fetched": 1244,
+    "new": 3,
     "returned": 0,
     "removed": 0,
     "kept_unverified": 0,
     "by_category": {
      "photos": 1160,
-     "flyers": 34,
+     "flyers": 35,
      "booth": 19,
-     "slides": 13,
+     "slides": 15,
      "reports": 6,
      "notes": 5,
      "gsc": 2,
@@ -49,9 +49,9 @@
      "workshops": 1
     },
     "by_kind": {
-     "photo": 1203,
+     "photo": 1204,
      "document": 21,
-     "slides": 13,
+     "slides": 15,
      "video_file": 3,
      "announcement": 1
     },
@@ -115,7 +115,7 @@
      "reused": 1
     },
     "forms": {},
-    "requests": 114,
+    "requests": 115,
     "truncated": false,
     "warnings": [
      "booth folder: 2 file(s) the booth display cannot show — AA’S TWELFTH STEP TOOLS GRAPEVINE AND LA VIÑA.en.vtt, La Viña Su historia y el impacto en la Comunidad Hispana de AA.es.vtt (data/site/booth.json → problems says why)"
@@ -125,7 +125,7 @@
     }
    },
    "changes": {
-    "added": 0,
+    "added": 3,
     "removed": 0,
     "held": 0
    },
@@ -136,8 +136,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-18T00:41:19Z",
-   "attempted": "2026-12-18T00:41:19Z",
+   "updated": "2026-12-18T03:38:56Z",
+   "attempted": "2026-12-18T03:38:56Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -160,19 +160,19 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-18T00:41:19Z",
-   "attempted": "2026-12-18T00:41:19Z",
-   "count": 26,
-   "new_7d": 1,
+   "updated": "2026-12-18T03:38:56Z",
+   "attempted": "2026-12-18T03:38:56Z",
+   "count": 27,
+   "new_7d": 2,
    "error": null,
    "stats": {
-    "files": 26,
-    "new": 0,
+    "files": 27,
+    "new": 1,
     "problems": 0,
     "errors": []
    },
    "changes": {
-    "added": 0,
+    "added": 1,
     "removed": 0,
     "held": 0
    },
@@ -215,8 +215,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-18T00:41:25Z",
-   "attempted": "2026-12-18T00:41:25Z",
+   "updated": "2026-12-18T03:39:05Z",
+   "attempted": "2026-12-18T03:39:05Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -371,8 +371,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-18T00:41:22Z",
-   "attempted": "2026-12-18T00:41:22Z",
+   "updated": "2026-12-18T03:39:00Z",
+   "attempted": "2026-12-18T03:39:00Z",
    "count": 325,
    "new_7d": 3,
    "error": null,
@@ -389,28 +389,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 274,
       "latest": "2026-12-14T05:15:00Z",
-      "updated": "2026-12-18T00:41:22Z"
+      "updated": "2026-12-18T03:39:00Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 45,
       "latest": "2026-12-11T05:15:00Z",
-      "updated": "2026-12-18T00:41:22Z"
+      "updated": "2026-12-18T03:39:00Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 6,
       "latest": "2026-12-14T05:15:00Z",
-      "updated": "2026-12-18T00:41:22Z"
+      "updated": "2026-12-18T03:39:00Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-12T23:14:26Z",
     "discovered_feeds": [],
-    "seconds": 3.6,
+    "seconds": 3.4,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -650,8 +650,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-18T00:41:41Z",
-   "attempted": "2026-12-18T00:41:41Z",
+   "updated": "2026-12-18T03:39:21Z",
+   "attempted": "2026-12-18T03:39:21Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -729,7 +729,7 @@
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2026-12-18T00:41:19Z",
+  "drive_attempted": "2026-12-18T03:38:56Z",
   "articles_attempted": "2026-12-17T14:33:07Z",
   "unrecognized": 0,
   "issues": [
@@ -1030,7 +1030,7 @@
   "from_cache": 4599,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 0.1,
+  "seconds": 0.3,
   "model_seconds": 0.0,
   "texts_per_second": null,
   "glossary_entries": 270,
@@ -1087,11 +1087,11 @@
   "instagram": 339,
   "articles": 391,
   "pdfs": 103,
-  "drive": 1221,
+  "drive": 1224,
   "editorial": 49,
   "weekly_open": 2,
   "announcements": 2,
-  "events": 126,
+  "events": 127,
   "whatsnew": 149,
   "shop": 121,
   "writers_archive": 1277,
