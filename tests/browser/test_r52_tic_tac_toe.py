@@ -70,6 +70,12 @@ WORDS = {k: v for f in ("tic-tac-toe.json", "games.json") for k, v in
 PAGE = {"en": "games/tic-tac-toe/", "es": "es/games/tic-tac-toe/"}
 APP = "Alpine.$data(document.querySelector('.ttt-app'))"
 READY = "() => !!document.querySelector('.ttt-app:not([x-ignore]) .ttt-sq') || !!document.querySelector('.ttt-blocked:not([style*=none])')"
+# (Code check, December 17, 2026) the play area in sight: .ttt-app[x-ignore] is visibility: hidden until the script
+# starts, and with reduced motion the site's 0.01 ms transitions on every property let each part inside it TRANSITION
+# back to visible — on a cold start Chrome held those at their start for a while: a square that cannot take the focus
+# (Enter then reached the page itself, and no card opened), a turn line that innerText reads as ""
+SHOWN = ("() => [...document.querySelectorAll('.ttt-app:not([x-ignore]) :is(.ttt-play, .ttt-turn-t, .ttt-sq)')]"
+         ".every((el) => getComputedStyle(el).visibility === 'visible')")
 LIVE = "() => (document.querySelector('[data-gv-live]') || {}).textContent || ''"
 DLG_OPEN = "() => document.querySelector('.ttt-dlg').open"
 DLG_SHUT = "() => !document.querySelector('.ttt-dlg').open"
@@ -88,6 +94,7 @@ def opened(ctx, path: str, errors: list, hash_: str = ""):
     watch(page, errors, "/" + path)
     answered(page.goto(url(path) + hash_, wait_until="load", timeout=60_000), path)
     page.wait_for_function(READY, timeout=20_000)
+    page.wait_for_function(SHOWN, timeout=20_000)
     return page
 
 
@@ -118,6 +125,28 @@ def go_to(page, frm: int, to: int, n: int = 3) -> None:
         page.keyboard.press("ArrowRight" if c1 > c0 else "ArrowLeft")
 
 
+def focus_square(page, i: int) -> None:
+    """The keyboard's focus on square i, and seen there (page.focus never says when an element took none)."""
+    page.focus(sq(i))
+    page.wait_for_function(f"() => document.activeElement && document.activeElement.dataset.i === '{i}'", timeout=3000)
+
+
+def enter_on(page, i: int) -> None:
+    """Enter on square i opens its card. Pressed again only when the focus had left the square before the key came
+    (SHOWN says why it could); a square that keeps the focus and opens no card fails here."""
+    from playwright.sync_api import TimeoutError as Timeout
+    for _ in range(3):
+        focus_square(page, i)
+        page.keyboard.press("Enter")
+        try:
+            page.wait_for_function(DLG_OPEN, timeout=3000)
+            return
+        except Timeout:
+            if page.evaluate(f"() => !!(document.activeElement && document.activeElement.dataset.i === '{i}')"):
+                raise AssertionError(f"Enter on square {i} (with the focus) opened no card") from None
+    raise AssertionError(f"the focus left square {i} before Enter, three times")
+
+
 class Keyboard(unittest.TestCase):
     def test_two_players_win_by_keys_alone(self):
         errors: list[str] = []
@@ -129,7 +158,7 @@ class Keyboard(unittest.TestCase):
             self.assertEqual(page.get_attribute(".ttt-app .ttt-board", "role"), "grid")
             self.assertEqual(page.get_attribute(".ttt-app .ttt-board", "aria-label"), w("ttt.ui.board", n=3, k=3))
             self.assertEqual(page.inner_text(".ttt-turn-t"), w("ttt.ui.turn_name", name=w("ttt.ui.team_grapes")))
-            page.focus(sq(4))
+            focus_square(page, 4)
             at = 4
             # grapes 0, leaves 3, grapes 1, leaves 4, grapes 2: three on the vine across the top
             for cell in (0, 3, 1, 4, 2):
@@ -177,9 +206,7 @@ class Questions(unittest.TestCase):
                             "every empty square shows its card's theme")
             label = page.get_attribute(sq(4), "aria-label")
             self.assertRegex(label, r"^Row 2, column 2: empty, a question on .+")
-            page.focus(sq(4))
-            page.keyboard.press("Enter")
-            page.wait_for_function(DLG_OPEN)
+            enter_on(page, 4)
             page.wait_for_function("() => document.activeElement && document.activeElement.classList.contains('ttt-choice')", timeout=3000)
             s = state(page)
             q = s["q"]["data"]
@@ -203,6 +230,8 @@ class Questions(unittest.TestCase):
             out = q["out"][0]
             self.assertNotEqual(out, q["right"])
             self.assertTrue(page.is_disabled(f'.ttt-choice[data-k="{out}"]'))
+            # (each mark is an x-show: Alpine draws it in the next frame — wait for it, then read it)
+            shown(page, f'.ttt-choice[data-k="{out}"] .ttt-choice-mark.is-out')
             self.assertIn("(" + w("ttt.ui.taken") + ")", page.inner_text(f'.ttt-choice[data-k="{out}"]'))
             self.assertEqual(page.get_attribute(".ttt-help", "aria-disabled"), "true")
             self.assertEqual(page.inner_text(".ttt-q-status").strip(), w("ttt.ui.helped"))
@@ -212,6 +241,8 @@ class Questions(unittest.TestCase):
             page.wait_for_function(f"() => {APP}.q && {APP}.q.phase === 'done'")
             ans = q["choices"][q["right"]]["en"]
             self.assertEqual(page.inner_text(".ttt-q-status").strip(), w("ttt.ui.wrong", a=ans) + " " + w("ttt.ui.wrong_more"))
+            shown(page, f'.ttt-choice[data-k="{q["right"]}"] .ttt-choice-mark.is-right')
+            shown(page, f'.ttt-choice[data-k="{wrong}"] .ttt-choice-mark.is-picked')
             self.assertIn(w("ttt.ui.mark_right"), page.inner_text(f'.ttt-choice[data-k="{q["right"]}"]'))
             self.assertIn(w("ttt.ui.mark_picked"), page.inner_text(f'.ttt-choice[data-k="{wrong}"]'))
             page.wait_for_function("() => document.activeElement && document.activeElement.classList.contains('ttt-cont')", timeout=3000)
