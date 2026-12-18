@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-18T14:01:38Z",
- "attempted": "2026-12-18T14:01:38Z",
+ "updated": "2026-12-18T17:41:49Z",
+ "attempted": "2026-12-18T17:41:49Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
@@ -29,7 +29,7 @@
   "folders": 115,
   "files": 1245,
   "fetched": 1245,
-  "new": 1,
+  "new": 0,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
@@ -288,7 +288,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1PCtA8C1JzZfZ6kjqJwon__S35JYg1EA8"
     ],
-    "modified_text": "6:42 pm"
+    "modified_text": "Dec 17"
    }
   },
   {
