@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T23:34:37Z",
+ "updated": "2026-12-18T14:04:06Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17206,
-   "posts": 4131,
+   "posts": 4134,
    "owner_id": "48108439509",
-   "checked": "2026-12-17T23:33:27Z",
+   "checked": "2026-12-18T14:02:39Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,142 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2441,
-   "posts": 3158,
+   "posts": 3160,
    "owner_id": "48275839129",
-   "checked": "2026-12-17T23:33:30Z",
+   "checked": "2026-12-18T14:02:42Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhF2cZqg3Tr",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhF2cZqg3Tr/",
+   "title": "This week meeting leader Matt welcomes speakers Laurie and Becky. Season 2, Episode 25",
+   "summary": "This week meeting leader Matt welcomes speakers Laurie and Becky. Season 2, Episode 25",
+   "lang": "en",
+   "date": "2026-12-18T13:25:14Z",
+   "first_seen": "2026-12-18T14:04:06Z",
+   "image": "/assets/cache/ig/DhF2cZqg3Tr.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhF2cZqg3Tr",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhF2cZqg3Tr.webp",
+    "embed_url": "https://www.instagram.com/p/DhF2cZqg3Tr/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhF2cZqg3Tr/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "This week meeting leader Matt welcomes speakers Laurie and Becky. Season 2, Episode 25",
+     "es": "Esta semana el líder de la reunión Matt da la bienvenida a los oradores Laurie y Becky. Temporada 2, Episodio 25"
+    },
+    "summary": {
+     "en": "This week meeting leader Matt welcomes speakers Laurie and Becky. Season 2, Episode 25",
+     "es": "Esta semana el líder de la reunión Matt da la bienvenida a los oradores Laurie y Becky. Temporada 2, Episodio 25"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhFwbFTjkFT",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhFwbFTjkFT/",
+   "title": "“We have to keep looking for something better than dullness, better than average living…",
+   "summary": "“We have to keep looking for something better than dullness, better than average living, better than mediocre spirituality.” “The Threat of the Twelve Steps,” Vermont, October 1965, AA Grapevine Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-18T12:30:20Z",
+   "first_seen": "2026-12-18T14:04:06Z",
+   "image": "/assets/cache/ig/DhFwbFTjkFT.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhFwbFTjkFT",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhFwbFTjkFT.webp",
+    "embed_url": "https://www.instagram.com/p/DhFwbFTjkFT/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhFwbFTjkFT/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“We have to keep looking for something better than dullness, better than average living…",
+     "es": "“Tenemos que seguir buscando algo mejor que el aburrimiento, mejor que el promedio de vida …"
+    },
+    "summary": {
+     "en": "“We have to keep looking for something better than dullness, better than average living, better than mediocre spirituality.” “The Threat of the Twelve Steps,” Vermont, October 1965, AA Grapevine Daily Quote at www.aagrapevine.org",
+     "es": "“Tenemos que seguir buscando algo mejor que la dulzura, mejor que la vida media, mejor que la espiritualidad mediocre”. “La amenaza de los Doce Pasos”, Vermont, octubre de 1965, AA Grapevine Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhFwbEkjuCo",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhFwbEkjuCo/",
+   "title": "Sé que tengo muchos defectos pero ahora tengo virtudes antes no conocidas. Intento…",
+   "summary": "Sé que tengo muchos defectos pero ahora tengo virtudes antes no conocidas. Intento ayudar a otros y cuando subo a la tribuna soy más positivo en mi persona. He mejorado mi autoestima, Me quiero, me valoro, me respeto como un ser que Dios ha creado. LV marzo/abril 2024, Despertares, Omar, San Fernando, CA Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-18T12:30:17Z",
+   "first_seen": "2026-12-18T14:04:06Z",
+   "image": "/assets/cache/ig/DhFwbEkjuCo.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhFwbEkjuCo",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhFwbEkjuCo.webp",
+    "embed_url": "https://www.instagram.com/p/DhFwbEkjuCo/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhFwbEkjuCo/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "I know I have many flaws, but now I have virtues not known before. … Attempt",
+     "es": "Sé que tengo muchos defectos pero ahora tengo virtudes antes no conocidas. Intento…"
+    },
+    "summary": {
+     "en": "I know I have many flaws, but now I have virtues not known before. I try to help others and when I go up to the rostrum I am more positive in my person. I have improved my self-esteem, I love, I value, I respect myself as a being that God has created. LV March / April 2024, Wakes, Omar, San Fernando, CA Daily Quote in www.aalavina.org",
+     "es": "Sé que tengo muchos defectos pero ahora tengo virtudes antes no conocidas. Intento ayudar a otros y cuando subo a la tribuna soy más positivo en mi persona. He mejorado mi autoestima, Me quiero, me valoro, me respeto como un ser que Dios ha creado. LV marzo/abril 2024, Despertares, Omar, San Fernando, CA Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhDLoPHDl6Z",
    "source": "instagram",
@@ -2299,7 +2428,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DghtS2xDZhw",
@@ -2342,7 +2471,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgfZqkJjS1T",

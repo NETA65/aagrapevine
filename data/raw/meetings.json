@@ -1,25 +1,25 @@
 {
  "source": "meetings",
- "updated": "2026-12-17T14:35:54Z",
- "attempted": "2026-12-17T14:35:54Z",
+ "updated": "2026-12-18T14:08:30Z",
+ "attempted": "2026-12-18T14:08:30Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 0,
+  "removed": 1,
   "held": 0
  },
  "stats": {
   "offices": 8,
   "offices_ok": 8,
-  "listed": 5925,
+  "listed": 5924,
   "grapevine": 24,
-  "meetings": 24,
-  "in_area": 14,
+  "meetings": 23,
+  "in_area": 13,
   "nearby": 10,
   "inactive": 0,
   "incomplete": 0,
-  "duplicates_merged": 0,
+  "duplicates_merged": 1,
   "kept_from_before": 0,
   "requests": 8
  },
@@ -57,7 +57,7 @@
     "lng": -97.017714,
     "approximate": false,
     "region": "Grand Prairie",
-    "district": null,
+    "district": "District 61",
     "types": [
      "C",
      "GR"
@@ -65,7 +65,8 @@
     "attendance": "in_person",
     "in_area": true,
     "sources": [
-     "aadallas"
+     "aadallas",
+     "fortworthaa"
     ]
    }
   },
@@ -894,51 +895,6 @@
    }
   },
   {
-   "id": "mtg:c9e4ab813d2f",
-   "source": "meetings",
-   "kind": "meeting",
-   "url": "https://fortworthaa.org/meetings/grand-prairie-group-8/",
-   "title": "Grand Prairie",
-   "summary": "",
-   "lang": "en",
-   "date": null,
-   "first_seen": "2026-09-24T22:38:35Z",
-   "last_seen": "2026-12-12T23:20:36Z",
-   "image": null,
-   "tags": [
-    "C",
-    "GR"
-   ],
-   "category": null,
-   "status": "ok",
-   "extra": {
-    "day": 6,
-    "time": "11:00",
-    "end_time": null,
-    "location": "Grand Prairie Group",
-    "address": "921 W Pioneer Pkwy, Grand Prairie, TX 75052",
-    "street": "921 W Pioneer Pkwy",
-    "zip": "75052",
-    "city": "Grand Prairie",
-    "county": "Dallas",
-    "state": "TX",
-    "lat": 32.708949,
-    "lng": -97.017714,
-    "approximate": false,
-    "region": "Grand Prairie",
-    "district": "District 61",
-    "types": [
-     "C",
-     "GR"
-    ],
-    "attendance": "in_person",
-    "in_area": true,
-    "sources": [
-     "fortworthaa"
-    ]
-   }
-  },
-  {
    "id": "mtg:fec207ad8230",
    "source": "meetings",
    "kind": "meeting",
@@ -1137,8 +1093,8 @@
    "method": "feed",
    "key_from": "config",
    "error": null,
-   "updated": "2026-12-17T14:35:05Z",
-   "attempted": "2026-12-17T14:35:05Z",
+   "updated": "2026-12-18T14:07:38Z",
+   "attempted": "2026-12-18T14:07:38Z",
    "note": null
   },
   {
@@ -1151,8 +1107,8 @@
    "method": "feed",
    "key_from": "config",
    "error": null,
-   "updated": "2026-12-17T14:35:05Z",
-   "attempted": "2026-12-17T14:35:05Z",
+   "updated": "2026-12-18T14:07:38Z",
+   "attempted": "2026-12-18T14:07:38Z",
    "note": null
   },
   {
@@ -1165,8 +1121,8 @@
    "method": "page",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-17T14:35:05Z",
-   "attempted": "2026-12-17T14:35:05Z",
+   "updated": "2026-12-18T14:07:38Z",
+   "attempted": "2026-12-18T14:07:38Z",
    "note": null
   },
   {
@@ -1179,8 +1135,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-17T14:35:05Z",
-   "attempted": "2026-12-17T14:35:05Z",
+   "updated": "2026-12-18T14:07:38Z",
+   "attempted": "2026-12-18T14:07:38Z",
    "note": null
   },
   {
@@ -1193,8 +1149,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-17T14:35:05Z",
-   "attempted": "2026-12-17T14:35:05Z",
+   "updated": "2026-12-18T14:07:38Z",
+   "attempted": "2026-12-18T14:07:38Z",
    "note": null
   },
   {
@@ -1207,8 +1163,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-17T14:35:05Z",
-   "attempted": "2026-12-17T14:35:05Z",
+   "updated": "2026-12-18T14:07:38Z",
+   "attempted": "2026-12-18T14:07:38Z",
    "note": null
   },
   {
@@ -1221,8 +1177,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-17T14:35:05Z",
-   "attempted": "2026-12-17T14:35:05Z",
+   "updated": "2026-12-18T14:07:38Z",
+   "attempted": "2026-12-18T14:07:38Z",
    "note": null
   },
   {
@@ -1235,8 +1191,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-17T14:35:05Z",
-   "attempted": "2026-12-17T14:35:05Z",
+   "updated": "2026-12-18T14:07:38Z",
+   "attempted": "2026-12-18T14:07:38Z",
    "note": null
   }
  ],

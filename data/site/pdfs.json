@@ -1,7 +1,66 @@
 {
- "updated": "2026-12-17T14:38:40Z",
+ "updated": "2026-12-18T14:46:55Z",
  "fixture": false,
  "items": [
+  {
+   "id": "pdf:e45f070b7468",
+   "source": "crawl",
+   "kind": "pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+   "title": "Temas de LV 2027 y 2028",
+   "summary": "",
+   "lang": "es",
+   "date": "2026-12-17",
+   "first_seen": "2026-12-18T14:10:16Z",
+   "image": "/assets/cache/pdf/e45f070b7468de5e.webp",
+   "tags": [
+    "guidelines"
+   ],
+   "category": "rlv",
+   "status": "ok",
+   "extra": {
+    "host": "www.aalavina.org",
+    "file_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+    "filename": "Temas_de_LV_2027_2028.pdf",
+    "size_bytes": 2723824,
+    "pages": 3,
+    "thumb": "/assets/cache/pdf/e45f070b7468de5e.webp",
+    "referrers": [
+     {
+      "url": "https://www.aalavina.org/recursos",
+      "title": "Recursos La Viña"
+     },
+     {
+      "url": "https://www.aalavina.org/servicio",
+      "title": "Servicio"
+     }
+    ],
+    "upload_month": "2026-12",
+    "link_texts": [
+     "Temas de LV 2027 y 2028"
+    ],
+    "event_date": null,
+    "doc_lang": "es",
+    "multilingual": null,
+    "section": "recursos y herramientas",
+    "external": false,
+    "orphan": false
+   },
+   "i18n": {
+    "title": {
+     "en": "Topics of LV 2027 and 2028",
+     "es": "Temas de LV 2027 y 2028"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "pdf:b1080bbaa6ff",
    "source": "crawl",
@@ -160,7 +219,7 @@
       "first_seen": "2026-12-05T13:25:37Z",
       "category": "news",
       "tags": [],
-      "is_new": true,
+      "is_new": false,
       "host": "www.aagrapevine.org",
       "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
       "filename": "2027-Price-Increase-Release_anncmt.pdf",
@@ -192,7 +251,7 @@
       "first_seen": "2026-12-05T13:26:47Z",
       "category": "news",
       "tags": [],
-      "is_new": true,
+      "is_new": false,
       "host": "www.aalavina.org",
       "file_url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
       "filename": "ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
@@ -221,7 +280,7 @@
     }
    },
    "machine": [],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "pdf:91dbe822e132",
@@ -2641,16 +2700,14 @@
    "source": "crawl",
    "kind": "pdf",
    "url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
-   "title": "Temas de LV 2026 y 2027",
+   "title": "Fecha límite para enviar tu",
    "summary": "",
    "lang": "es",
    "date": "2026-01-07",
    "first_seen": "2026-09-23T16:34:39Z",
    "image": "/assets/cache/pdf/deb7b50edbf6c7db.webp",
-   "tags": [
-    "guidelines"
-   ],
-   "category": "rlv",
+   "tags": [],
+   "category": "guidelines",
    "status": "ok",
    "extra": {
     "host": "www.aalavina.org",
@@ -2659,37 +2716,28 @@
     "size_bytes": 1893671,
     "pages": 2,
     "thumb": "/assets/cache/pdf/deb7b50edbf6c7db.webp",
-    "referrers": [
-     {
-      "url": "https://www.aalavina.org/recursos",
-      "title": "Recursos La Viña"
-     },
-     {
-      "url": "https://www.aalavina.org/servicio",
-      "title": "Servicio"
-     }
-    ],
+    "referrers": [],
     "upload_month": "2026-01",
-    "link_texts": [
-     "Temas de LV 2026 y 2027"
-    ],
+    "link_texts": [],
     "event_date": null,
     "doc_lang": "es",
-    "section": "recursos y herramientas",
+    "section": null,
     "external": false,
-    "orphan": false
+    "orphan": true
    },
    "i18n": {
     "title": {
-     "en": "LV Themes for 2026 and 2027",
-     "es": "Temas de LV 2026 y 2027"
+     "en": "Deadline to Send Your",
+     "es": "Fecha límite para enviar tu"
     },
     "summary": {
      "en": "",
      "es": ""
     }
    },
-   "machine": [],
+   "machine": [
+    "en"
+   ],
    "is_new": false
   },
   {

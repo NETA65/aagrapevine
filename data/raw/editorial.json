@@ -1,9 +1,9 @@
 {
  "source": "editorial",
  "updated": "2026-12-16T18:11:19Z",
- "attempted": "2026-12-16T18:11:19Z",
- "ok": true,
- "error": null,
+ "attempted": "2026-12-18T14:05:58Z",
+ "ok": false,
+ "error": "lv-themes: page 2: 0 issues but 6 themes with a deadline — has the document's layout changed?",
  "changes": {
   "added": 0,
   "removed": 0,
@@ -22,18 +22,6 @@
    "kept": 19,
    "with_deadline": 0,
    "open": 0
-  },
-  "lv_themes": {
-   "parsed": 12,
-   "kept": 7,
-   "with_deadline": 7,
-   "open": 2,
-   "years": [
-    2026,
-    2027
-   ],
-   "document": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
-   "label": "Temas de LV 2026 y 2027"
   },
   "new": 0
  },

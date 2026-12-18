@@ -1,12 +1,12 @@
 {
  "source": "events_external",
- "updated": "2026-12-17T14:36:00Z",
- "attempted": "2026-12-17T14:36:00Z",
+ "updated": "2026-12-18T14:08:30Z",
+ "attempted": "2026-12-18T14:08:30Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 1,
+  "removed": 0,
   "held": 0
  },
  "stats": {
@@ -15,7 +15,7 @@
   "upcoming_urls": 16,
   "kept_from_cache": 0,
   "fetched": 0,
-  "refreshed": 1,
+  "refreshed": 0,
   "failed": 0,
   "pending": 0,
   "missing": 0,
@@ -24,7 +24,7 @@
   "online_es": 0,
   "items": 3,
   "new": 0,
-  "requests": 38
+  "requests": 37
  },
  "items": [
   {

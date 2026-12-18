@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-18T08:02:50Z",
- "attempted": "2026-12-18T08:02:50Z",
+ "updated": "2026-12-18T14:01:38Z",
+ "attempted": "2026-12-18T14:01:38Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
@@ -27,9 +27,9 @@
   "loose_skipped": 1,
   "skipped_panels": [],
   "folders": 115,
-  "files": 1244,
-  "fetched": 1244,
-  "new": 0,
+  "files": 1245,
+  "fetched": 1245,
+  "new": 1,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
@@ -38,7 +38,7 @@
    "flyers": 35,
    "booth": 19,
    "slides": 15,
-   "reports": 6,
+   "reports": 7,
    "notes": 5,
    "gsc": 2,
    "announcements": 1,
@@ -46,7 +46,7 @@
   },
   "by_kind": {
    "photo": 1204,
-   "document": 21,
+   "document": 22,
    "slides": 15,
    "video_file": 3,
    "announcement": 1
@@ -292,6 +292,53 @@
    }
   },
   {
+   "id": "drive:1H0tjtEleLchmocCzTcIIfVS7jx5u9_t_",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1H0tjtEleLchmocCzTcIIfVS7jx5u9_t_/view",
+   "title": "La Viña Task Force Meeting Notes",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-17",
+   "first_seen": "2026-12-18T14:01:38Z",
+   "last_seen": "2026-12-18T14:01:38Z",
+   "image": "https://lh3.googleusercontent.com/d/1H0tjtEleLchmocCzTcIIfVS7jx5u9_t_=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "reports",
+   "status": "ok",
+   "extra": {
+    "file_id": "1H0tjtEleLchmocCzTcIIfVS7jx5u9_t_",
+    "mime": "application/pdf",
+    "name": "2026-12-17 La Viña Task Force Meeting Notes.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "reports"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1H0tjtEleLchmocCzTcIIfVS7jx5u9_t_/view",
+    "preview_url": "https://drive.google.com/file/d/1H0tjtEleLchmocCzTcIIfVS7jx5u9_t_/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1H0tjtEleLchmocCzTcIIfVS7jx5u9_t_",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1H0tjtEleLchmocCzTcIIfVS7jx5u9_t_=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_url": "https://drive.google.com/drive/folders/1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
+    ],
+    "modified_text": "4:26 am"
+   }
+  },
+  {
    "id": "drive:1B-L3nzPLiE0IQ1hrhMuhO3ku2eTNMILs",
    "source": "drive",
    "kind": "slides",
@@ -335,7 +382,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
     ],
-    "modified_text": "4:39 pm"
+    "modified_text": "Dec 17"
    }
   },
   {
@@ -382,7 +429,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
     ],
-    "modified_text": "4:39 pm"
+    "modified_text": "Dec 17"
    }
   },
   {
