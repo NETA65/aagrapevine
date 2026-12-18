@@ -282,6 +282,10 @@
 # Drive folder flyers/, 2026-12-04, round 44; the flyer of content/events/2027-01-*-neta65-gsr-dcm-orientation-*.md),
 # in the site's own words for the orientations ("Orientación para RSG y MCD", src/_i18n/evkind.json)
 "GSR DCM Orientations": { es: "Orientaciones para RSG y MCD" }
+# The P.I. & C.P.C. Working Group's flyer of its January 9, 2027 meeting on Zoom (a picture of its PDF in the Drive
+# folder flyers/, 2026-12-17, round 52; the flyer of content/events/2027-01-09-pi-cpc-technology-and-grapevine.md): the
+# working group keeps its own name, the meeting is in English (the Spanish title says so), PI/CPC in Spanish is IP/CCP
+"Technology & Grapevine in PI-CPC - PI & CPC Working Group, 11 AM Central (noon Eastern), on Zoom": { es: "La tecnología y Grapevine en IP-CCP (en inglés) - PI & CPC Working Group, 11 a. m. hora del Centro (mediodía del Este), por Zoom" }
 # The 77th General Service Conference's two public documents (the Drive folder 77gsc/, the Documents type "77.ª
 # Conferencia de Servicios Generales", round 46; checked by hand 2026-12-10): the machine wrote "77.º GSC programa
 # preliminar" and left the status grid in English. In AA's own Spanish words (the General Service Office's: "la
