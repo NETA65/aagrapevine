@@ -70,11 +70,14 @@ WORDS = {k: v for f in ("tic-tac-toe.json", "games.json") for k, v in
 PAGE = {"en": "games/tic-tac-toe/", "es": "es/games/tic-tac-toe/"}
 APP = "Alpine.$data(document.querySelector('.ttt-app'))"
 READY = "() => !!document.querySelector('.ttt-app:not([x-ignore]) .ttt-sq') || !!document.querySelector('.ttt-blocked:not([style*=none])')"
-# (Code check, December 17, 2026) the play area in sight: .ttt-app[x-ignore] is visibility: hidden until the script
-# starts, and with reduced motion the site's 0.01 ms transitions on every property let each part inside it TRANSITION
-# back to visible — on a cold start Chrome held those at their start for a while: a square that cannot take the focus
-# (Enter then reached the page itself, and no card opened), a turn line that innerText reads as ""
-SHOWN = ("() => [...document.querySelectorAll('.ttt-app:not([x-ignore]) :is(.ttt-play, .ttt-turn-t, .ttt-sq)')]"
+# (Code check, December 17, 2026) the page in sight: .ttt-app[x-ignore] is visibility: hidden until the script starts,
+# and with reduced motion the site's 0.01 ms transitions on every property let each part inside it TRANSITION back to
+# visible — on a cold start Chrome held those at their start for a while: a square that cannot take the focus (Enter
+# then reached the page itself, and no card opened), words that innerText reads as "" (a turn line, a side's name, the
+# blocked board's first line). So: no visibility transition left anywhere (document.getAnimations()), and the play
+# area, its turn line and its squares visible.
+SHOWN = ("() => !document.getAnimations().some((a) => a.transitionProperty === 'visibility')"
+         " && [...document.querySelectorAll('.ttt-app:not([x-ignore]) :is(.ttt-play, .ttt-turn-t, .ttt-sq)')]"
          ".every((el) => getComputedStyle(el).visibility === 'visible')")
 LIVE = "() => (document.querySelector('[data-gv-live]') || {}).textContent || ''"
 DLG_OPEN = "() => document.querySelector('.ttt-dlg').open"
@@ -93,9 +96,14 @@ def opened(ctx, path: str, errors: list, hash_: str = ""):
     page = ctx.new_page()
     watch(page, errors, "/" + path)
     answered(page.goto(url(path) + hash_, wait_until="load", timeout=60_000), path)
+    ready(page)
+    return page
+
+
+def ready(page) -> None:
+    """The game started (READY) and in sight (SHOWN) — after every page open and reload."""
     page.wait_for_function(READY, timeout=20_000)
     page.wait_for_function(SHOWN, timeout=20_000)
-    return page
 
 
 def shown(page, sel: str, on: bool = True) -> None:
@@ -432,7 +440,7 @@ class Settings(unittest.TestCase):
             self.assertEqual(page.get_attribute(".ttt-app .ttt-board", "aria-label"), w("ttt.ui.board", n=5, k=4))
             # the names come back on a reload with the link (from this browser)
             page.reload(wait_until="load")
-            page.wait_for_function(READY)
+            ready(page)
             self.assertEqual(page.input_value("#ttt-name-0"), "Ana")
             self.assertEqual(page.inner_text(".ttt-side.is-p1 .ttt-side-name"), "Team B")
             # each theme chip's icon is the core's
@@ -825,7 +833,7 @@ class Offline(unittest.TestCase):
             again = ctx.new_page()
             watch(again, errors, "offline")
             answered(again.goto(url(PAGE["en"]), wait_until="load", timeout=60_000), PAGE["en"])
-            again.wait_for_function(READY, timeout=20_000)
+            ready(again)
             s = state(again)
             if s["st"]["turn"] == 1:
                 again.wait_for_function(f"() => {APP}.q && {APP}.q.phase === 'done'", timeout=8000)
