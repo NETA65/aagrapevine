@@ -1,7 +1,7 @@
 {
  "source": "podcasts",
- "updated": "2026-12-18T23:35:44Z",
- "attempted": "2026-12-18T23:35:44Z",
+ "updated": "2026-12-19T08:02:52Z",
+ "attempted": "2026-12-19T08:02:52Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -22,28 +22,28 @@
     "name": "AA Grapevine's Podcast",
     "episodes": 274,
     "latest": "2026-12-14T05:15:00Z",
-    "updated": "2026-12-18T23:35:44Z"
+    "updated": "2026-12-19T08:02:52Z"
    },
    "wo": {
     "ok": true,
     "name": "Grapevine Weekly Open AA Meeting",
     "episodes": 46,
     "latest": "2026-12-18T05:15:00Z",
-    "updated": "2026-12-18T23:35:44Z"
+    "updated": "2026-12-19T08:02:52Z"
    },
    "lvo": {
     "ok": true,
     "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
     "episodes": 6,
     "latest": "2026-12-14T05:15:00Z",
-    "updated": "2026-12-18T23:35:44Z"
+    "updated": "2026-12-19T08:02:52Z"
    }
   },
   "missing_from_feed": 0,
   "gone_checks": 0,
   "discovery_checked": "2026-12-12T23:14:26Z",
   "discovered_feeds": [],
-  "seconds": 3.7,
+  "seconds": 3.2,
   "artwork": 4,
   "artwork_missing": 0,
   "artwork_removed": 0
@@ -398,7 +398,7 @@
    "lang": "en",
    "date": "2026-11-27T05:15:00Z",
    "first_seen": "2026-11-27T09:03:55Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -511,7 +511,7 @@
    "lang": "en",
    "date": "2026-11-20T05:15:00Z",
    "first_seen": "2026-11-20T10:14:33Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -624,7 +624,7 @@
    "lang": "en",
    "date": "2026-11-13T05:15:00Z",
    "first_seen": "2026-11-13T09:42:02Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -737,7 +737,7 @@
    "lang": "en",
    "date": "2026-11-06T05:15:00Z",
    "first_seen": "2026-11-06T09:31:26Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -812,7 +812,7 @@
    "lang": "en",
    "date": "2026-10-30T04:15:00Z",
    "first_seen": "2026-10-30T07:17:30Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -887,7 +887,7 @@
    "lang": "en",
    "date": "2026-10-23T04:15:00Z",
    "first_seen": "2026-10-23T05:03:43Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -962,7 +962,7 @@
    "lang": "en",
    "date": "2026-10-16T04:15:00Z",
    "first_seen": "2026-10-16T09:57:00Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -1037,7 +1037,7 @@
    "lang": "en",
    "date": "2026-10-09T04:15:00Z",
    "first_seen": "2026-10-09T07:30:20Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -1112,7 +1112,7 @@
    "lang": "en",
    "date": "2026-10-02T04:15:00Z",
    "first_seen": "2026-10-02T04:55:26Z",
-   "last_seen": "2026-12-12T00:38:05Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -1187,7 +1187,7 @@
    "lang": "en",
    "date": "2026-09-25T04:15:00Z",
    "first_seen": "2026-09-25T07:13:24Z",
-   "last_seen": "2026-12-12T05:48:37Z",
+   "last_seen": "2026-12-19T08:02:52Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"

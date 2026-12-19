@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:43:31Z",
+ "updated": "2026-12-19T08:02:56Z",
  "fixture": false,
  "items": [
   {
@@ -492,7 +492,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
     ],
-    "modified_text": "4:26 am"
+    "modified_text": "Dec 18"
    },
    "i18n": {
     "title": {
@@ -8395,7 +8395,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-05T02:45:00Z"
   },
   {
