@@ -6,6 +6,10 @@ by). Fixtures in tests/fixtures/editorial/ (offline — nothing here goes to the
   lv_temas_2027_2026.txt  the document's text exactly as pypdfium2 gives it (October 2, 2026), its two pages
                           separated by a form feed: the 2027 page (issues first, then the themes, the title last, the
                           address line with every letter doubled) and the 2026 page (its title is a picture: no year)
+  lv_temas_2027_2028.txt  the next one's, "Temas de LV 2027 y 2028" (December 19, 2026), its three pages: 2027 again,
+                          2028 (the six issues on ONE line, a theme over two lines) and 2028's questions (each issue
+                          with its theme in capitals, then the six texts; no deadlines). The spaces at the ends of its
+                          lines matter: they tell where a text goes on (editorial._raw_lines)
   lv_recursos.html        a trimmed copy of the resources page that links it
 Run:  python -m unittest tests.test_editorial -v   (CI: python -m unittest discover -s tests)
 """
@@ -36,6 +40,22 @@ CFG = {"sources": {"grapevine": {"base": "https://www.aagrapevine.org"},
 TODAY = date(2026, 10, 2)
 
 THEMES_2027 = ["Nuevos", "Apadrinamiento", "Recaídas", "Prisiones", "Hispanos Veteranos en AA", "Celebrando en sobriedad"]
+DOC_2028 = f"{LV}/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf"
+THEMES_2028 = [("2028-01", "Nuevos", "2027-07-30"), ("2028-03", "Veteranos", "2027-09-03"),
+               ("2028-05", "AA y la familia", "2027-10-17"), ("2028-07", "Prisiones", "2027-12-15"),
+               ("2028-09", "El apadrinamiento y los Doce Pasos", "2028-02-02"),
+               ("2028-11", "Pase lo que pase", "2028-04-03")]
+# La Viña's questions for them, as the document prints them (one missing space put back: "…para ti?¿Tuviste…")
+PROMPTS_2028 = [
+    "¿Cómo llegaste a AA?, ¿Qué sugerencias o lecturas fueron importantes para ti? ¿Tuviste recaídas?",
+    "¿Cómo era AA cuando llegaste? ¿Cuáles han sido tus mayores desafíos y alegrías?",
+    "¿Hay otros alcohólicos en tu familia? ¿Alguno en AA? ¿Cómo ha influido el programa en tus relaciones familiares?",
+    "¿Encontraste AA en la cárcel? ¿Cómo te ayudaron las reuniones de AA y la literatura a comenzar tu recuperación? "
+    "¿Cómo continúa tu recuperación después de salir de prisión?",
+    "¿Cómo han cambiado los Doce Pasos tu vida y enriquecido tu sobriedad? ¿Cuál es tu Paso favorito? ¿Cuál te resultó "
+    "más difícil de dar y por qué?",
+    "Ante una enfermedad, un divorcio, una pérdida u otra adversidad, ¿cómo has logrado mantenerte sobrio? ¿Cómo te han "
+    "ayudado el programa y la comunidad de AA en los momentos difíciles?"]
 THEMES_2026 = ["Nuevos", "Jóvenes en AA", "Pase lo que pase", "Prisiones", "El amor al servicio", "La alegría de vivir"]
 
 
@@ -45,6 +65,10 @@ def fx(name: str) -> str:
 
 def pages() -> list[str]:
     return fx("lv_temas_2027_2026.txt").split("\f")
+
+
+def pages_2028() -> list[str]:
+    return fx("lv_temas_2027_2028.txt").split("\f")
 
 
 def remove_line(text: str, line: str) -> str:
@@ -184,6 +208,106 @@ class Parser(unittest.TestCase):
         self.assertEqual(rows[0]["deadline"], "2026-07-30")       # the latest July 30 before January 2027
 
 
+class Themes2028(unittest.TestCase):
+    """"Temas de LV 2027 y 2028" (December 2026): the 2028 page's issues are one line of the text layer, and a third page
+    gives La Viña's questions for each 2028 theme."""
+
+    def parse(self, pgs: list[str]) -> tuple[list[dict], dict]:
+        return E.parse_lv_themes(pgs)
+
+    def test_both_years_and_the_questions(self):
+        rows, meta = self.parse(pages_2028())
+        self.assertEqual((meta["years"], meta["pages"], meta["prompts"]), ([2027, 2028], 2, 6))
+        self.assertNotIn("prompts_unread", meta)
+        self.assertEqual(meta["emails"], {"2027": "lveditorial@aagrapevine.org", "2028": "lveditorial@aagrapevine.org"})
+        # 2027 as the document before it gave it: the same themes, issues and deadlines, no questions
+        self.assertEqual(rows[:6], E.parse_lv_themes(pages())[0][6:])
+        self.assertEqual({r["description"] for r in rows[:6]}, {""})
+        self.assertEqual([(f"{r['issue_year']}-{r['issue_month']:02d}", r["theme"], r["deadline"]) for r in rows[6:]],
+                         THEMES_2028)
+        self.assertEqual([r["description"] for r in rows[6:]], PROMPTS_2028)
+        self.assertEqual(rows[10]["issue_label"], "Septiembre / Octubre 2028")
+
+    def test_the_topics(self):
+        rows, meta = self.parse([p.replace("\n", "\r\n") for p in pages_2028()])       # (as Windows' reader gives it)
+        items = E.rows_to_items(rows, "lv", DOC_2028, {"pdf_url": DOC_2028})
+        it = next(i for i in items if i["extra"]["issue_key"] == "2028-09")
+        self.assertEqual(it["id"], "ed:lv:2028-09:el-apadrinamiento-y-los-doce-pasos")
+        self.assertEqual((it["title"], it["summary"], it["lang"], it["date"]),
+                         ("El apadrinamiento y los Doce Pasos", PROMPTS_2028[4], "es", "2028-02-02"))
+        self.assertEqual(next(i for i in items if i["extra"]["issue_key"] == "2027-09")["summary"], "")
+
+    def test_issues_on_one_line(self):
+        pairs = ["Enero/Febrero", "Marzo/Abril", "Mayo/Junio"]
+        self.assertEqual(E._page_lines("Enero/Febrero Marzo/Abril Mayo/Junio"), pairs)
+        self.assertEqual(E._page_lines("Enero / Febrero  Marzo y Abril"), ["Enero / Febrero", "Marzo y Abril"])
+        for same in ("Enero/Febrero", "Enero/Febrero 2028", "Mayo Junio", "Enero/Febrero Nuevos",
+                     "Los números de Enero/Febrero Marzo/Abril"):
+            self.assertEqual(E._page_lines(same), [same])
+
+    def test_the_questions_each_after_its_issue(self):
+        # the same page in reading order: issue, theme, questions
+        issues = ["Enero/Febrero", "Marzo/Abril", "Mayo/Junio", "Julio/Agosto", "Septiembre/Octubre", "Noviembre/Diciembre"]
+        text = "Temas de la revista para 2028\n" + "\n".join(
+            f"{i}\n{t.upper()}\n{p}" for i, (_k, t, _d), p in zip(issues, THEMES_2028, PROMPTS_2028))
+        rows, meta = self.parse([*pages_2028()[:2], text])
+        self.assertEqual([r["description"] for r in rows[6:]], PROMPTS_2028)
+        self.assertEqual(self.parse([text, *pages_2028()[:2]]), (rows, meta))            # the order of the pages is free
+
+    def test_a_page_of_questions_not_understood_costs_only_the_questions(self):
+        p = pages_2028()[2]
+        cases = {
+            "another theme": (p.replace("VETERANOS", "JÓVENES"), "the theme “JÓVENES” is not the one with the deadline"),
+            "an issue without its theme": (remove_line(p, "VETERANOS"), "is not a theme or a text of its own"),
+            "an issue missing": (remove_line(remove_line(p, "Marzo/Abril"), "VETERANOS"), "5 issues, not the 6"),
+            "two texts run together": (p.replace("recaídas?\n", "recaídas? \n"), "6 issues but 5 texts"),
+            "a text in two pieces": (p.replace("para ti?¿Tuviste \n", "para ti?¿Tuviste\n"), "6 issues but 7 texts"),
+            # one text in two pieces and two others run together: as many texts as issues, but not whole sentences
+            "shifted": (p.replace("para ti?¿Tuviste \n", "para ti?¿Tuviste\n").replace("alegrías?\n", "alegrías? \n"),
+                        "is not whole sentences"),
+        }
+        for name, (bad, words) in cases.items():
+            with self.subTest(name):
+                self.assertNotEqual(bad, p)
+                rows, meta = self.parse([*pages_2028()[:2], bad])
+                self.assertEqual([(f"{r['issue_year']}-{r['issue_month']:02d}", r["theme"], r["deadline"])
+                                  for r in rows[6:]], THEMES_2028)
+                self.assertEqual({r["description"] for r in rows}, {""})
+                self.assertEqual((meta["prompts"], len(meta["prompts_unread"])), (0, 1))
+                self.assertTrue(meta["prompts_unread"][0].startswith("page 3 (2028): "), meta)
+                self.assertIn(words, meta["prompts_unread"][0])
+
+    def test_a_page_of_questions_without_its_title(self):
+        # its title a picture (no text, as the 2026 page's), or of two years: the year whose issues and themes it names
+        p1, p2, p3 = pages_2028()
+        for title in ("", "Temas de la revista para 2027 y 2028"):
+            rows, meta = self.parse([p1, p2, p3.replace("Temas de la revista para 2028", title)])
+            self.assertEqual(([r["description"] for r in rows[6:]], meta["prompts"]), (PROMPTS_2028, 6))
+        # over two lines, or a note that says "fecha límite" without a day: words of no theme — only the questions are lost
+        for title in ("Temas de la revista \npara 2028", "Consulta la fecha límite en la página anterior.\nTemas de la revista para 2028"):
+            rows, meta = self.parse([p1, p2, p3.replace("Temas de la revista para 2028", title)])
+            self.assertEqual((len(rows), meta["prompts"], len(meta["prompts_unread"])), (12, 0, 1))
+
+    def test_half_a_year_without_deadlines_is_a_changed_layout(self):
+        # 2028 on two pages, the second one's "Fecha límite" reworded: an error, so the themes read before stay — never
+        # a page of questions with half of the year's themes gone
+        half = ("Enero/Febrero\nMarzo/Abril\nNuevos\nFecha límite para enviar tu \nhistorial: 30 de julio del 2027\n"
+                "Veteranos\nFecha límite para enviar tu \nhistorial: 3 de septiembre del 2027\nTemas de la revista para 2028")
+        rest = "Mayo/Junio\nAA y la familia\nEnvíala antes del 17 de octubre del 2027\nTemas de la revista para 2028"
+        self.assertEqual(len(self.parse([pages_2028()[0], half])[0]), 8)
+        with self.assertRaisesRegex(E.ThemesError, "page 3: issues of 2028 but no deadlines"):
+            self.parse([pages_2028()[0], half, rest])
+
+    def test_a_year_without_any_deadline_is_a_changed_layout(self):
+        # "Fecha límite" reworded on the 2028 page: never a page of questions, never half of the document
+        p = pages_2028()[1].replace("Fecha límite para enviar tu", "Envíala antes del")
+        for pgs in ([pages_2028()[0], p], [pages_2028()[0], pages_2028()[2]], [p], [pages_2028()[2]]):
+            with self.assertRaisesRegex(E.ThemesError, "issues of 2028 but no deadlines"):
+                self.parse(pgs)
+        with self.assertRaisesRegex(E.ThemesError, "6 issues but 0 themes with a deadline"):       # … its title a picture
+            self.parse([pages_2028()[0], p.replace("Temas de la revista para 2028", "")])
+
+
 class ChangedLayout(unittest.TestCase):
     """Anything not understood is an error (ThemesError): a changed layout is never published half-read."""
 
@@ -214,6 +338,16 @@ class ChangedLayout(unittest.TestCase):
     def test_not_the_themes_document(self):
         self.assertProblem(["Catálogo 2026\nLibros de La Viña\nPrecios"], "no issues with a theme")
         self.assertProblem(["", ""], "no issues with a theme")
+
+    def test_other_words_run_into_a_theme(self):
+        # questions on the page with the deadlines, or its title over two lines before the themes: never part of a theme
+        p = pages_2028()[1]
+        for bad, issue in ((p.replace("Veteranos\n", "¿Cómo llegaste a AA?\nVeteranos\n"), "Marzo/Abril"),
+                           (p.replace("Nuevos\n", "Nuevos\n¿Cómo llegaste a AA?\n"), "Enero/Febrero"),
+                           (p.replace("\nNuevos\n", "\nTemas de la revista\npara 2028\nNuevos\n"), "Enero/Febrero")):
+            self.assertProblem([bad], f"the theme for {issue} could not be read")
+        own = p.replace("Veteranos\n", "¿Qué me metió en AA?\n")                  # a theme that is a question itself
+        self.assertEqual(E.parse_lv_themes([own])[0][1]["theme"], "¿Qué me metió en AA?")
 
     def test_two_themes_for_one_issue(self):
         other = pages()[0].replace("Recaídas", "Recuperación")
@@ -381,6 +515,47 @@ class Collect(unittest.TestCase):
         self.assertEqual((st["parsed"], st["kept"], st["years"], st["document"]), (12, 8, [2026, 2027], DOC))
         self.assertEqual(st["open"], 4)            # Oct 17, 2026 and later (July 30 and Sept 3, 2026 are past)
 
+    def test_the_2028_document_over_the_one_before_it(self):
+        """December 19, 2026: the sync with the new document — 2026's last theme stays (the issue on sale before
+        January's), 2027 keeps its days, 2028 comes with its questions."""
+        day = date(2026, 12, 19)
+        page = fx("lv_recursos.html").replace("2026-01/Temas_de_LV_2027_2026.pdf", "2026-12/Temas_de_LV_2027_2028.pdf") \
+            .replace("Temas de LV 2026 y 2027", "Temas de LV 2027 y 2028")
+        prev = [prev_topic("2026-11", "La alegría de vivir", "2026-04-03"), prev_topic("2027-01", "Nuevos", "2026-07-30"),
+                prev_topic("2027-07", "Prisiones", "2026-12-15"), evergreen("Mi Primer Paso")]
+        fh, fp, calls = fetchers({RESOURCES: page}, pages_2028())
+        res = E.collect(fh, fp, prev, day, CFG, only="lv-themes")
+        self.assertEqual((res["errors"], calls), ([], [RESOURCES, DOC_2028]))
+        self.assertEqual(sorted(i["extra"]["issue_key"] for i in res["fresh"]),
+                         ["2027-01", "2027-03", "2027-05", "2027-07", "2027-09", "2027-11", *(k for k, _, _ in THEMES_2028)])
+        self.assertEqual(sorted(i["id"] for i in res["kept"]), ["ed:lv:2026-11:la-alegria-de-vivir", "ed:lv:any:mi-primer-paso"])
+        st = res["stats"]["lv_themes"]
+        self.assertEqual((st["years"], st["document"], st["label"], st["prompts"], st["open"]),
+                         ([2027, 2028], DOC_2028, "Temas de LV 2027 y 2028", 6, 8))
+        self.assertNotIn("warnings", res["stats"])
+
+    def test_questions_not_read_keep_the_ones_before(self):
+        before = prev_topic("2028-03", "Veteranos", "2027-09-03")
+        before["summary"] = PROMPTS_2028[1]
+        bad = [*pages_2028()[:2], pages_2028()[2].replace("PRISIONES", "CÁRCELES")]
+        fh, fp, _ = fetchers(doc=bad)
+        res = E.collect(fh, fp, [before], date(2026, 12, 19), CFG, only="lv-themes")
+        self.assertEqual(res["errors"], [])
+        self.assertEqual({i["extra"]["issue_key"]: i["summary"] for i in res["fresh"] if i["summary"]},
+                         {"2028-03": PROMPTS_2028[1]})
+        self.assertEqual(len(res["stats"]["warnings"]), 1)
+        self.assertIn("La Viña's questions for its themes not read — page 3 (2028)", res["stats"]["warnings"][0])
+
+    def test_a_document_without_questions_for_a_year_keeps_the_ones_before(self):
+        # the next document ("2028 y 2029") made like this one: its nearer year has no page of questions — 2028's stay
+        # with their themes while their deadlines are still ahead; a theme changed for its issue has none
+        rows = E.rows_to_items(E.parse_lv_themes(pages_2028())[0], "lv", DOC_2028, {"pdf_url": DOC_2028})
+        p = pages_2028()[1].replace("Pase lo que pase", "La gratitud")
+        fh, fp, _ = fetchers(doc=[p])
+        res = E.collect(fh, fp, rows, date(2027, 12, 20), CFG, only="lv-themes")
+        self.assertEqual((res["errors"], res["stats"].get("warnings")), ([], None))
+        self.assertEqual([i["summary"] for i in res["fresh"] if i["extra"]["issue_key"] >= "2028"], [*PROMPTS_2028[:5], ""])
+
     def test_problems_keep_the_previous_dated_topics(self):
         no_link = fx("lv_recursos.html").replace("Temas_de_LV_2027_2026.pdf", "Otro.pdf").replace(
             "Temas de LV 2026 y 2027", "Otro documento")
@@ -515,6 +690,12 @@ class EnglishWords(unittest.TestCase):
         themes = sorted({r["theme"] for r in E.parse_lv_themes(pages())[0]})
         self.assertEqual(len(themes), 10)                                    # 12, "Nuevos" and "Prisiones" both years
         self.assertEqual([t for t in themes if not ov.get(t, "en")], [], "themes left to the machine translation")
+        # … the 2028 document's too, and La Viña's questions for each of its themes
+        rows = E.parse_lv_themes(pages_2028())[0]
+        texts = sorted({r["theme"] for r in rows} | {r["description"] for r in rows if r["description"]})
+        self.assertEqual(len(texts), 10 + 6)                             # (12, "Nuevos" and "Prisiones" both years)
+        self.assertEqual([t for t in texts if not ov.get(t, "en")], [], "left to the machine translation")
+        self.assertEqual(ov.get("Veteranos", "en"), "Old-Timers")             # its questions: "¿Cómo era AA cuando llegaste?"
         # "Veterans", not "Old-Timers": "veteranos" can mean either, and the theme's September–October 2027 issue
         # lines up with Grapevine's October 2027 "AA in the Military" (overrides.yml says why)
         self.assertEqual(ov.get("Hispanos Veteranos en AA", "en"), "Hispanic Veterans in AA")

@@ -96,7 +96,15 @@ BOTH = [PRISON,
         topic("ed:lv:any:miedo", "Cómo trato con el miedo hoy", "lv")]
 GV_ONLY = [BOTH[0], BOTH[1], BOTH[3]]
 UNDATED = [topic("ed:lv:any:miedo", "Cómo trato con el miedo hoy", "lv"), topic("ed:lv:any:rezo", "Como rezo", "lv")]
-CASES = {"both": BOTH, "gv": GV_ONLY, "undated": UNDATED}
+# La Viña's themes of two years (December 2026: 2028's came out, with its questions for each — their English hand-written)
+QUESTIONS = {"es": "¿Cómo era AA cuando llegaste?", "en": "What was AA like when you came in?"}
+TWO_YEARS = [
+    dict(topic("ed:lv:2027-11:veteranos", "Veteranos", "lv", "2027-04-03", issue_key="2027-11"), summary=QUESTIONS["es"],
+         i18n={"title": {"en": "Old-Timers", "es": "Veteranos"}, "summary": QUESTIONS}, machine=[]),
+    topic("ed:lv:2028-01:nuevos", "Nuevos", "lv", "2027-11-25", issue_key="2028-01"),
+    topic("ed:lv:2028-03:familia", "AA y la familia", "lv", "2027-11-26", issue_key="2028-03"),
+    topic("ed:lv:2028-11:pase", "Pase lo que pase", "lv", "2028-04-03", issue_key="2028-11")]
+CASES = {"both": BOTH, "gv": GV_ONLY, "undated": UNDATED, "two years": TWO_YEARS}
 
 
 class Card(unittest.TestCase):
@@ -167,6 +175,27 @@ class Card(unittest.TestCase):
         # a magazine with no dated deadline: its words, no box
         soup = BeautifulSoup(self.pages("gv")["/contribute/"], "html.parser")
         self.assertEqual(len(soup.select("#next-deadlines [data-deadline-next]")), 1)
+
+    def test_a_deadline_a_year_ahead_says_its_year(self):
+        # two "Apr 3" in one list (2027's and 2028's): the date tile of a deadline 365 days or more ahead has its year
+        from bs4 import BeautifulSoup
+        for url in ("/contribute/", "/es/contribute/"):
+            soup = BeautifulSoup(self.pages("two years")[url], "html.parser")
+            with self.subTest(url=url):
+                got = {r["data-deadline"]: r.select_one(".read-num").get_text(" ", strip=True).split()[1:]
+                       for r in soup.select("#deadlines .read-deadline-row:not(.read-deadline-next)")}
+                self.assertEqual(got, {"2027-11-25": ["25"], "2027-11-26": ["26", "2027"], "2028-04-03": ["3", "2028"]})
+
+    def test_la_vinas_questions_with_the_next_deadline(self):
+        # a theme's questions, under the next deadline, in the page's language — and marked as that language: the hand-
+        # written English on the English page was marked lang="es" (and no "auto-translated": nobody's machine wrote it)
+        from bs4 import BeautifulSoup
+        for url, lang in (("/contribute/", "en"), ("/es/contribute/", "es")):
+            soup = BeautifulSoup(self.pages("two years")[url], "html.parser")
+            with self.subTest(url=url):
+                box = soup.select_one("#deadlines .read-deadline-next:not([hidden])")
+                self.assertEqual([p.get("lang") for p in box.find_all("p", string=QUESTIONS[lang])], [lang])
+                self.assertEqual(box.select(".auto-note"), [])
 
     def test_a_machine_translated_theme_says_so(self):
         es, en = card(self.pages("both")["/es/contribute/"]), card(self.pages("both")["/contribute/"])

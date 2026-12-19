@@ -530,8 +530,8 @@ slides:
       SAY: La Viña comes out every two months, so it has six themes a year. Its next deadline: {live:next_deadline_lv}. La Viña also keeps a list of suggested topics with no deadline at all, which I'll show you in a moment. Stories go to La Viña in Spanish.
       DO: If the slide lists no themes yet, say so, and read the next ones from the {lang:es}Temas de La Viña{/lang} list on aalavina.org/recursos instead (it is in Spanish: each theme, its issue and its date).
       ASK: Anyone writing for La Viña today? Which theme calls to you?
-      FACILITATOR TIP: The English glosses are ours, for the English-speaking members in the room; say the theme in Spanish first. If {lang:es}Hispanos Veteranos en AA{/lang} is on the slide, our gloss is 'Hispanic Veterans in AA': '{lang:es}Veteranos{/lang}' can mean long-time members (La Viña's {lang:es}Veteranos{/lang} section is for old-timers) or military veterans, and La Viña's themes list gives only the title. Check La Viña's own description before you explain this theme.
-      UPDATE: nothing to change by hand: the rows come from the committee's website, and themes whose deadline has passed drop off. La Viña publishes next year's themes on aalavina.org/recursos early in the year; they show here once the committee's website has them.
+      FACILITATOR TIP: The English glosses are ours, for the English-speaking members in the room; say the theme in Spanish first. If {lang:es}Hispanos Veteranos en AA{/lang} is on the slide, our gloss is 'Hispanic Veterans in AA': '{lang:es}Veteranos{/lang}' can mean long-time members (La Viña's {lang:es}Veteranos{/lang} section is for old-timers) or military veterans, and La Viña's 2027 themes list gives only the title. Check La Viña's own description before you explain this theme. (The 2028 theme '{lang:es}Veteranos{/lang}' is clear: La Viña's questions for it are about old-timers.)
+      UPDATE: nothing to change by hand: the rows come from the committee's website, and themes whose deadline has passed drop off. La Viña publishes its themes on aalavina.org/recursos far ahead (2028's came out in December 2026); new ones show here once the committee's website has them.
       TRANSITION: 'A few things to know about deadlines.'
 
   - id: "planning-ahead"
@@ -543,7 +543,7 @@ slides:
       - "Themes are optional: a good story is welcome any time"
       - "Missed a deadline? Send it anyway; it may run in a later issue"
       - "La Viña's {lang:es}_temas sugeridos_{/lang} have no deadline: {lang:es}_Mi Primer Paso_, _Lo que me enseñó mi Padrino_…{/lang}"
-      - "Next year's themes: on slides {slide:gv-themes}–{slide:lv-themes} once they're published"
+      - "Coming issues' themes: on slides {slide:gv-themes}–{slide:lv-themes}, as soon as they're published"
     takeaway: "Every deadline, with a countdown: [{live:site}/contribute/](/contribute/)"
     source: "Sources: aagrapevine.org/contribute; GVR Workbook (2026), p. 42; aalavina.org/temas-sugeridos."
     # "Lo que me enseñó mi Padrino" is the title of one of La Viña's suggested topics, quoted as La Viña writes it.
@@ -556,7 +556,7 @@ slides:
     notes: |
       SAY: Here's how the deadlines work. Take the December issue: Grapevine's editors choose its stories in early August, editing and production take about three months, and the issue comes off the press in early November. That's why theme deadlines feel so far ahead. Themes are optional, though, and a good story is welcome any time. If you miss a deadline, send it anyway: Grapevine keeps stories on file and may use yours in a later issue. La Viña keeps a list of suggested topics you can write on at any time of year: my First Step, what my sponsor showed me, how I deal with fear today, my first time working sober, how I found my Higher Power, and more. And our committee's website shows every upcoming deadline with a countdown, so you never have to guess.
       ASK: Who would like a reminder of the next deadline? (Point them to {live:site}/contribute/#deadlines: the link is on the slide. Anyone who wants a reminder can write to grapevine@neta65.org themselves; don't collect email addresses at the workshop.)
-      UPDATE: nothing to change by hand: Grapevine and La Viña publish next year's themes early in the year, and the theme slides show them as soon as the committee's website has them.
+      UPDATE: nothing to change by hand: Grapevine publishes next year's calendar early in the year, and La Viña its themes far ahead (2028's came out in December 2026); the theme slides show them as soon as the committee's website has them.
       TRANSITION: 'Enough listening. Let's write.'
 
   # The deck draws every exercise in green (kit.py's activity(), accent="vine"), whatever the part.
@@ -1209,7 +1209,7 @@ slides:
     title: "Credits & sources"
     sources:
       - "aagrapevine.org: contribute, guidelines (rev. April 2019), submit-your-story, editorial policy, audio-portal, history"
-      - "aalavina.org: {lang:es}guía para contribuciones, enviar a La Viña, temas sugeridos, graba tu historia, Pautas{/lang} (2020), {lang:es}Temas{/lang} 2027"
+      - "aalavina.org: {lang:es}guía para contribuciones, enviar a La Viña, temas sugeridos, graba tu historia, Pautas{/lang} (2020), {lang:es}Temas{/lang} 2027 and 2028"
       - "Grapevine Editorial Calendar 2026–27; GVR Workbook (2026); Writing Workshop Guidelines"
       - "A.A.W.S.: Service Manual 2024–2026; P-52; P-47 (Sept. 2026); SMF-197; F-3 (June 2026); M-39"
       - "Preamble: Copyright © by AA Grapevine, Inc.; reprinted with permission. Responsibility Statement: 1965 International Convention, Toronto"
@@ -1501,7 +1501,7 @@ slides:
       - "The \"Current as of\" date, and the committee meeting on the Thank-you slide ({slide:thank-you}), fill in by themselves"
       - "Find every item to change: {ui:customize} → {ui:your_details} (an empty blank shows in orange)"
     notes: |
-      SAY: Most of this presentation stays true for years. A few things change, and they are all marked. Slides with a 'Current information' eyebrow carry dates, deadlines, phone numbers or addresses; the themes, the deadlines and the two story lines on them come from the committee's website and stay current by themselves. Bracketed text in orange is a blank to fill in each time ({ui:customize} → {ui:your_details}). The themes come from Grapevine's editorial calendar and La Viña's annual themes list; both publish next year's themes early in the year, and the theme slides show them once the committee's website has them. The exercise slides point to the theme slides, so they stay in step with them. Never add prices to a slide: link to the committee's shop page, which updates itself every day.
+      SAY: Most of this presentation stays true for years. A few things change, and they are all marked. Slides with a 'Current information' eyebrow carry dates, deadlines, phone numbers or addresses; the themes, the deadlines and the two story lines on them come from the committee's website and stay current by themselves. Bracketed text in orange is a blank to fill in each time ({ui:customize} → {ui:your_details}). The themes come from Grapevine's editorial calendar and La Viña's annual themes list; Grapevine publishes next year's early in the year, La Viña far ahead (2028's came out in December 2026), and the theme slides show them once the committee's website has them. The exercise slides point to the theme slides, so they stay in step with them. Never add prices to a slide: link to the committee's shop page, which updates itself every day.
       DO: To change a slide for your workshop, use {ui:customize} → {ui:edit}: your changes stay on this device, and resetting the slide brings back the committee's version.
       FACILITATOR TIP: Keep the presentation anonymous when you edit it: service titles only, first name and last initial at most, no personal phones or emails, no photos of people, no Grapevine or La Viña logos or artwork, no cover other than the newest issues' the slides show by themselves, and no other video or recording. The notes are public too. The facilitator pages (this section) are never projected.
       TRANSITION: End of the presentation.

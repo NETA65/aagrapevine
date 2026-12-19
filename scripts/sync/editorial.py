@@ -30,7 +30,8 @@ themes_link) — three PARTS, each read, kept and reported on its own:
 
 * "lv-themes" — La Viña's yearly themes: a document linked from https://www.aalavina.org/recursos
   La Viña puts no issue-by-issue calendar on a web page. Once a year it posts a document (January 2026:
-  "Temas de LV 2026 y 2027" → /sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf) with one page per year:
+  "Temas de LV 2026 y 2027" → /sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf; December 2026: "Temas de LV
+  2027 y 2028" → /sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf) with one page per year:
   "Temas de la revista para 2027", the six bimonthly issues ("Enero/Febrero" … "Noviembre/Diciembre"), each
   with its theme and "Fecha límite para enviar tu historial: 30 de julio del 2026", and at its foot the address
   to send stories to ("Envía tu historial a lveditorial@aagrapevine.org"). The newest link on that page to a
@@ -40,11 +41,17 @@ themes_link) — three PARTS, each read, kept and reported on its own:
   limit (document_pages: a document that crashes or hangs the reader is an error of this part only) and EVERY year in it
   parsed (parse_lv_themes). The text layer of such a designed page is not in reading order — on the 2027 page
   the six issues come first, then the themes with their deadlines, the title last; the 2026 page's title is a
-  picture (no text) — so the issues and the themes are paired in the order they come and then checked: as many
+  picture (no text); on the 2028 page the six issues are ONE line ("Enero/Febrero Marzo/Abril …") — so the issues and the themes are paired in the order they come and then checked: as many
   themes as issues, every deadline readable, the issues and the deadlines in order, each deadline 1–15 months
   before its issue. The year is the page's "Temas de la revista para <year>", else the one the deadlines give
   (the first issue month after the deadline). A line drawn twice in the design comes out with every letter
-  doubled ("EEnnvvííaa ttuu …"): such lines are read once. Anything not understood — no link, a document that
+  doubled ("EEnnvvííaa ttuu …"): such lines are read once.
+  Since the 2028 themes a year can have a second page, without deadlines: the same six issues, each with its theme in
+  capitals and the editors' questions for it ("¿Cómo era AA cuando llegaste? …") — La Viña's prompts, stored as
+  Grapevine's are (the topic's summary; _parse_lv_prompts). The dated page is what the themes stand on: a prompts page
+  that is not understood costs the prompts alone (stats.warnings says so on /status/). The prompts read before stay
+  whenever the document gives none for the same issue and theme: its nearer year has no such page (2027 in this one).
+  Anything not understood — no link, a document that
   cannot be downloaded or read, a changed layout — is an error of this part only: the previous dated La Viña
   topics are kept and the envelope says why (ok=false → /status/).
   These topics are labelled like La Viña's issues everywhere on the site: issue_key is the first month
@@ -55,7 +62,8 @@ themes_link) — three PARTS, each read, kept and reported on its own:
   The theme is Spanish (lang "es"; the English pages show it with lang="es").
 
 Items (kind "topic", see docs/DATA_SCHEMA.md):
-    title = theme, summary = the editors' prompt text, date = deadline (YYYY-MM-DD) or null
+    title = theme, summary = the editors' prompt text (Grapevine's; La Viña's for the years its document gives
+            questions), date = deadline (YYYY-MM-DD) or null
     extra = publication, issue_label, issue_key, deadline, due_text, theme, evergreen, pdf_url, submit_url,
             guidelines_url; La Viña's dated themes: pdf_url = the themes document (to visitors a "document",
             never a "PDF"; it is also the item's url), submit_email = the address that year's page gives;
@@ -137,11 +145,17 @@ GV_TOPICS_MAX = 12             # per list
 # La Viña's yearly themes document (part "lv-themes")
 LV_THEMES_MAX_MB = 20          # the 2026–2027 document is 1.9 MB: two designed pages with photographs
 LV_THEMES_MAX_PAGES = 12       # one page per year: more than this is not the themes document
+LV_PROMPT_MAX_LEN = 500        # La Viña's questions for a theme (the longest of 2028's: 182 characters)
 LV_THEMES_PARSE_S = 60         # the document's reader (a separate process: crawl_pdf.page_texts_isolated) gets this long
 PARTS = ("gv", "lv", "lv-themes")
 _ES_MONTH = r"(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)"
 # "Enero/Febrero", "Noviembre / Diciembre", "Mayo y Junio" (a lone month too, should La Viña ever print one)
 _LV_ISSUE_RE = re.compile(rf"(?i)^{_ES_MONTH}(?:\s*(?:/|-|–|—|&|\by\b)\s*{_ES_MONTH})?\s*:?$")
+# … and all of a page's issues in one line of the text layer (the 2028 page): "Enero/Febrero Marzo/Abril … Noviembre/
+# Diciembre" — pairs of months only, at least two, and nothing else on the line
+_LV_PAIR = rf"{_ES_MONTH}\s*(?:/|-|–|—|&|\by\b)\s*{_ES_MONTH}".replace("(enero", "(?:enero")
+_LV_PAIR_RE = re.compile(rf"(?i){_LV_PAIR}")
+_LV_ISSUES_LINE_RE = re.compile(rf"(?i)^{_LV_PAIR}(?:\s+{_LV_PAIR})+$")
 _LV_DEADLINE_RE = re.compile(r"(?i)\bfecha\s+l[íi]mite\b")
 _LV_TITLE_RE = re.compile(r"(?i)^temas\b.*?(?<!\d)20\d\d(?!\d)")    # "Temas de la revista para 2027" (any year in it)
 LV_THEMES_LINK = r"\btemas\b"  # the default of sources.lavina.themes_link (file names are read with "_" as a space)
@@ -488,11 +502,24 @@ def _undouble(line: str) -> str:
     return " ".join(w[0::2] for w in words)
 
 
+def _raw_lines(text: str) -> list[tuple[str, bool]]:
+    """A page's text → [(line, goes_on)]: each line cleaned, a doubled one read once, a line that is several issues
+    ("Enero/Febrero Marzo/Abril …") as one line each. goes_on: the line ends with a space in the text layer — the
+    design wrapped a sentence of the same text box there; the last line of a text box ends without one."""
+    out: list[tuple[str, bool]] = []
+    for raw in re.split(r"\r\n|\r|\n|\f", text or ""):
+        line = _undouble(clean_text(raw))
+        if _LV_ISSUES_LINE_RE.match(line):
+            out += [(m[0], False) for m in _LV_PAIR_RE.finditer(line)]
+        elif line:
+            out.append((line, raw != raw.rstrip()))
+    return out
+
+
 def _page_lines(text: str) -> list[str]:
-    """A page's text → its lines (cleaned, doubled lines read once), a deadline that the design wraps over two
-    or three lines ("Fecha límite para enviar tu" / "historial: 30 de julio del 2026") joined into one."""
-    lines = [_undouble(clean_text(x)) for x in re.split(r"\r\n|\r|\n|\f", text or "")]
-    lines = [x for x in lines if x]
+    """A page's lines (_raw_lines), a deadline that the design wraps over two or three lines ("Fecha límite para
+    enviar tu" / "historial: 30 de julio del 2026") joined into one."""
+    lines = [ln for ln, _goes_on in _raw_lines(text)]
     out: list[str] = []
     i = 0
     while i < len(lines):
@@ -568,7 +595,8 @@ def _parse_lv_page(text: str, n: int) -> tuple[list[dict], list[str]] | None:
     title_year = titles[0] if len(set(titles)) == 1 else None
     rows: list[dict] = []
     for (m1, m2, printed), (theme, line) in zip(issues, pairs):
-        if not theme or len(theme) > 100:
+        # (words before a "¿" or after a "?", the page's title: a text of the page run into the theme)
+        if not theme or len(theme) > 100 or re.search(r"\S\s*¿|\?\s*\S|(?i:^temas de la revista)", theme):
             raise ThemesError(f"{where}: the theme for {printed} could not be read — has the layout changed?")
         iso, due_text = _lv_deadline(line, title_year, m1)
         if not iso:
@@ -594,20 +622,100 @@ def _parse_lv_page(text: str, n: int) -> tuple[list[dict], list[str]] | None:
     return rows, emails
 
 
+def _undated_issues(text: str) -> list[int]:
+    """The issues (their first months) of a page that names issues but gives no day for any — La Viña's questions for
+    a year's themes, or a page whose deadlines it words differently now. [] for any other page."""
+    lines = _page_lines(text)
+    if any(_LV_DEADLINE_RE.search(ln) and _LV_DAY_MONTH_RE.search(ln) for ln in lines):
+        return []
+    return [MONTHS[m[1].lower()] for m in map(_LV_ISSUE_RE.match, lines) if m]
+
+
+def _prompts_year(text: str, months: list[int], dated: dict[int, dict[int, str]]) -> int | None:
+    """The year of an undated page (_undated_issues gives its months): its title's, else — a title that is a picture,
+    or over two lines — the one year whose issues and themes it names. dated: {year: {month: theme}}, as the pages
+    with deadlines give them. None: no telling."""
+    lines = [ln for ln, _goes_on in _raw_lines(text)]
+    years = {int(y) for ln in lines if _LV_TITLE_RE.match(ln) for y in _YEAR_RE.findall(ln)}
+    if len(years) != 1:
+        words = slugify(" ".join(lines), 10_000)
+        years = {y for y, themes in dated.items()
+                 if months == sorted(themes) and all(slugify(t, 100) in words for t in themes.values())}
+    return years.pop() if len(years) == 1 else None
+
+
+def _parse_lv_prompts(text: str, themes: dict[int, str]) -> dict[int, str]:
+    """A page of prompts ("Temas de la revista para 2028", its second page) → {issue's first month: La Viña's
+    questions for its theme}. themes: that year's themes by the issue's first month, from the page with the deadlines.
+
+    The page names each issue and, under it, its theme in capitals ("EL APADRINAMIENTO Y LOS DOCE PASOS", over two
+    lines); each theme's questions are a text box of their own. In the text layer the boxes come after all the issues
+    (or each after its issue) with nothing between two of them but the end of a box (_raw_lines goes_on), so they are
+    paired with the issues in the order they come, and checked: the same issues as the dated page, each with the same
+    theme, as many boxes as issues, each box whole sentences. The words are La Viña's; only a space its design left
+    out between two questions is put back ("…para ti?¿Tuviste…"). Raises ThemesError when anything does not fit."""
+    months: list[int] = []
+    boxes: list[str] = []
+    theme: list[str] | None = None                       # the lines of the theme being read (None: it is complete)
+    box: list[str] = []
+    for ln, goes_on in _raw_lines(text):
+        m = _LV_ISSUE_RE.match(ln)
+        if m or _LV_TITLE_RE.match(ln) or _EMAIL_RE.search(ln):
+            if theme is not None or box:                 # cut short: an issue without its theme, half a box
+                raise ThemesError(f"“{truncate(' '.join(theme or box), 60)}” is not a theme or a text of its own")
+            if m:
+                months.append(MONTHS[m[1].lower()])
+                theme = []
+            continue
+        if theme is not None:
+            theme.append(ln)
+            want = slugify(themes.get(months[-1], ""), 100)
+            got = slugify(" ".join(theme), 100)
+            if got == want:
+                theme = None
+            elif not want.startswith(got):
+                raise ThemesError(f"the theme “{truncate(' '.join(theme), 60)}” is not the one with the deadline "
+                                  f"(“{themes.get(months[-1], '')}”)")
+            continue
+        box.append(ln)
+        if not goes_on:
+            boxes.append(clean_text(re.sub(r"([.?!])(?=[¿¡])", r"\1 ", " ".join(box))))
+            box = []
+    if theme is not None or box:
+        raise ThemesError(f"“{truncate(' '.join(theme or box), 60)}” is not a theme or a text of its own")
+    if months != sorted(themes):
+        raise ThemesError(f"{len(months)} issues, not the {len(themes)} with a deadline")
+    if len(boxes) != len(months):
+        raise ThemesError(f"{len(months)} issues but {len(boxes)} texts")
+    for b in boxes:
+        if not (re.match(r"[¿¡«“\"(]|[^\W\d_]", b) and (not b[0].isalpha() or b[0].isupper())
+                and re.search(r"[.?!…][»”\")]*$", b) and len(b) <= LV_PROMPT_MAX_LEN):
+            raise ThemesError(f"“{truncate(b, 60)}” is not whole sentences")
+    return dict(zip(months, boxes))
+
+
 def parse_lv_themes(pages: list[str]) -> tuple[list[dict], dict]:
     """La Viña's yearly themes document (its text, page by page) → (rows, meta).
 
     rows (oldest issue first): issue_year, issue_month, issue_month2, issue_label ("Mayo / Junio 2027"), theme,
-    deadline (ISO), due_text ("17 de octubre del 2026"), lang "es", submit_email (the address on that page, else
-    the first one in the document). meta: {"years": [2026, 2027], "pages": 2, "emails": {"2027": "…"}}.
+    deadline (ISO), due_text ("17 de octubre del 2026"), description (La Viña's questions for the theme, when the
+    document has a page of them for that year: _parse_lv_prompts; else ""), lang "es", submit_email (the address on
+    that page, else the first one in the document). meta: {"years": [2026, 2027], "pages": 2, "emails": {"2027":
+    "…"}, "prompts": how many themes have their questions} and, for a page of prompts that could not be read,
+    "prompts_unread": ["page 3 (2028): …"].
     Raises ThemesError when the document is not understood: no themes at all, or a page whose issues, themes and
     deadlines do not pair up (_parse_lv_page) — a changed layout is never published half-read."""
     per_page: list[tuple[list[dict], list[str]]] = []
+    undated: list[tuple[int, str, list[int]]] = []       # (page, its text, its issues): read after the dated pages
     for n, text in enumerate(pages, 1):
+        months = _undated_issues(text)
+        if months:
+            undated.append((n, text, months))
+            continue
         got = _parse_lv_page(text, n)
         if got:
             per_page.append(got)
-    if not per_page:
+    if not per_page and not undated:
         raise ThemesError("no issues with a theme and a deadline in the document — not La Viña's yearly themes, "
                           "or its layout changed")
     first_email = next((e for _, emails in per_page for e in emails), None)
@@ -627,7 +735,25 @@ def parse_lv_themes(pages: list[str]) -> tuple[list[dict], dict]:
             by_key[k] = r
             rows.append(r)
     rows.sort(key=lambda r: (r["issue_year"], r["issue_month"]))
-    return rows, {"years": sorted({r["issue_year"] for r in rows}), "pages": len(per_page), "emails": emails_by_year}
+    meta = {"years": sorted({r["issue_year"] for r in rows}), "pages": len(per_page), "emails": emails_by_year}
+    dated: dict[int, dict[int, str]] = {}
+    for (y, m), r in by_key.items():
+        dated.setdefault(y, {})[m] = r["theme"]
+    for n, text, months in undated:
+        year = _prompts_year(text, months, dated)
+        if not year:
+            _parse_lv_page(text, n)                      # (raises: issues without a deadline)
+            raise ThemesError(f"page {n}: issues but no deadlines — has the document's layout changed?")
+        themes = dated.get(year, {})
+        if set(months) - set(themes):       # an issue with no deadline on any page: a changed layout, not prompts
+            raise ThemesError(f"page {n}: issues of {year} but no deadlines — has the document's layout changed?")
+        try:
+            for month, prompt in _parse_lv_prompts(text, themes).items():
+                by_key[year, month]["description"] = prompt
+        except ThemesError as e:
+            meta.setdefault("prompts_unread", []).append(f"page {n} ({year}): {e}")
+    meta["prompts"] = sum(1 for r in rows if r["description"])
+    return rows, meta
 
 
 def read_document_file(path: str) -> list[str]:
@@ -742,7 +868,7 @@ def collect(fetch_html: Callable[[str], str | None], fetch_pages: Callable[[str]
     suggested topics of a list its page now words so it is not read); refreshed: the parts read successfully (their
     previous topics are replaced); stats: per part (gv also "topics": how many suggested topics its page names) and
     "warnings" (plain English, → /status/: Grapevine's page read without its suggested topics, or with a list of
-    them not read). fetch_html(url) → page text or None; fetch_pages(url) → the themes document's text page by page
+    them not read; La Viña's questions for its themes not read). fetch_html(url) → page text or None; fetch_pages(url) → the themes document's text page by page
     (raises ThemesError)."""
     st = settings(cfg)
     wanted = {"gv": {"gv"}, "lv": {"lv", "lv-themes"}, "lv-themes": {"lv-themes"}}.get(only or "", set(PARTS))
@@ -770,10 +896,19 @@ def collect(fetch_html: Callable[[str], str | None], fetch_pages: Callable[[str]
                                       f"renamed?")
                 rows, meta = parse_lv_themes(fetch_pages(link["url"]))
                 items = _uniq(rows_to_items(rows, "lv", link["url"], {"pdf_url": link["url"]}))
+                # the prompts read before stay while the document gives none for the same issue and theme (the id): it
+                # has no page of them for that year (the nearer one, 2027 in "2027 y 2028"), or one not understood
+                before = {i["id"]: i.get("summary") or "" for i in prev_part}
+                for i in items:
+                    i["summary"] = i["summary"] or before.get(i["id"], "")
+                for problem in meta.get("prompts_unread") or []:
+                    warnings.append(f"lv-themes: La Viña's questions for its themes not read — {problem} — those read "
+                                    f"before stay")
                 # the document replaces the years it covers; a year it no longer lists stays until it leaves the window
                 carried = [i for i in prev_part if str(i["extra"].get("issue_key", ""))[:4] not in
                            {str(y) for y in meta["years"]}]
-                extra_stats = {"years": meta["years"], "document": link["url"], "label": link["label"]}
+                extra_stats = {"years": meta["years"], "document": link["url"], "label": link["label"],
+                               "prompts": meta["prompts"]}
             else:
                 url = st[part]
                 html = fetch_html(url)

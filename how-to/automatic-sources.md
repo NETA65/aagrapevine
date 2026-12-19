@@ -1466,7 +1466,8 @@ sources:
 #### Keep La Viña's yearly themes coming
 
 La Viña puts no issue-by-issue calendar on a web page. Once a year it posts a document (January 2026:
-"Temas de LV 2026 y 2027", file `Temas_de_LV_2027_2026.pdf`). The robot:
+"Temas de LV 2026 y 2027", file `Temas_de_LV_2027_2026.pdf`; December 2026: "Temas de LV 2027 y 2028", file
+`Temas_de_LV_2027_2028.pdf`). The robot:
 
 1. opens `themes_page` and looks at every link to a document (`.pdf`) outside menus, headers and
    footers;
@@ -1479,7 +1480,17 @@ La Viña puts no issue-by-issue calendar on a web page. Once a year it posts a d
    documents) with a time limit of 60 seconds and, on GitHub's Linux computers, 2 GB of memory: a document that
    crashes or hangs the reader only keeps last time's themes ("lv-themes: the document reader stopped: …" on
    `/status/`), never stops the nightly update. It is a safety net for the reader, not a security sandbox (the
-   document comes only from aalavina.org).
+   document comes only from aalavina.org);
+5. reads the page of **questions** a year may have since the 2028 themes ("¿Cómo era AA cuando llegaste? …", one text
+   for each theme, no deadlines): they are the theme's description, as Grapevine's prompts are, and show on
+   `/contribute/` while that theme's deadline is the next one. If that page alone cannot be read, the themes and
+   deadlines are updated all the same, the questions read before stay and `/status/` says "La Viña's questions for its
+   themes not read". They stay too when a newer document has no questions for a year already read.
+
+When a new year's document comes out, write the English of its new themes and questions in
+`data/translations/overrides.yml` ([Translations](translations.md)); until then the English pages show a machine
+translation, marked as one. Compare each theme's questions with the document's page as you do: the robot pairs them by
+their order alone.
 
 Examples (checked with `find_themes_link`) for a resources page with these links:
 

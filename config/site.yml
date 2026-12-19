@@ -829,7 +829,7 @@ sources:
     contribute: "/temas-sugeridos"
     rlv_resources: "/recursos"
     # La Viña's yearly themes ("Temas de la revista para 2027": each bimonthly issue's theme and the day to send
-    # a story by) are a document linked from this page — in January 2026 "Temas de LV 2026 y 2027". Read daily by
+    # a story by) are a document linked from this page — in December 2026 "Temas de LV 2027 y 2028". Read daily by
     # scripts/sync/editorial.py (→ data/site/editorial.json → /contribute/#deadlines, /monthly/, the workshop
     # presentations): the newest link to a document whose file name or text matches themes_link (a regular
     # expression, capitals ignored; "_" in a file name counts as a space) and names a year. If La Viña moves or

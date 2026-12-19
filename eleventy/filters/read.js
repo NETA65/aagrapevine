@@ -579,7 +579,9 @@ function themeView(it, pub, lang, helpers) {
   const machine = ok && hasMachine(it, lang);
   let summary = pick(it, "summary", lang, helpers).trim();
   if (degenerate(summary)) summary = String(it.summary || "").trim();
-  const sumMachine = !!summary && summary !== String(it.summary || "").trim() && hasMachine(it, lang);
+  // (its words in the page's language — hand-written ones too, never only a machine's: La Viña's 2028 prompts)
+  const sumOther = !!summary && summary !== String(it.summary || "").trim();
+  const sumMachine = sumOther && hasMachine(it, lang);
   const key = /^\d{4}-\d{2}$/.test(e.issue_key || "") ? e.issue_key : (parseIssueLabel(e.issue_label) || {}).key || "";
   return {
     item: it, theme,
@@ -587,7 +589,7 @@ function themeView(it, pub, lang, helpers) {
     original: ok && it.lang && it.lang !== lang ? origTheme : "",
     origLang: it.lang || "",
     machine,
-    summary, summaryLang: sumMachine ? lang : it.lang || lang, summaryMachine: sumMachine,
+    summary, summaryLang: sumOther ? lang : it.lang || lang, summaryMachine: sumMachine,
     issueKey: key,
     issueLabel: key ? issueInSentence(key, pub, e.issue_label, lang) : localizeIssueLabel(e.issue_label, lang, pub),
     // Grapevine's suggested topics: "department" (in every issue) or "always_needed" (scripts/sync/editorial.py)
@@ -626,7 +628,9 @@ export function editorialFor(items, pub, helpers, lang, pastN = 3) {
       continue;
     }
     const days = Math.round((dl - today) / 864e5);
-    rows.push({ ...v, deadline: String(e.deadline).slice(0, 10), days, past: days < 0 });
+    // yearMark: the year a date tile says under its day, for a deadline a year or more ahead — La Viña's 2028 themes
+    // came out in December 2026, so its list had two days "Apr 3" (2027's and 2028's)
+    rows.push({ ...v, deadline: String(e.deadline).slice(0, 10), days, past: days < 0, yearMark: days >= 365 ? String(e.deadline).slice(0, 4) : "" });
   }
   const upcoming = rows.filter((r) => !r.past).sort((a, b) =>
     (a.deadline ? 0 : 1) - (b.deadline ? 0 : 1) || String(a.deadline || a.issueKey).localeCompare(String(b.deadline || b.issueKey)) || String(a.issueKey).localeCompare(String(b.issueKey)));
@@ -765,7 +769,8 @@ export function dlCardHeight(ed, card, rows, tiles, words = {}, parts = null) {
   if (shownRows.length) {                                    // one or two columns (@2xl: the card from 42rem)
     const cols = card >= DL_TWO_COLS ? 2 : 1;
     const w = (inner - (cols - 1)) / cols - 0.5 - 3.5 - 0.75;
-    const h = shownRows.map((r) => Math.max(4.6, 1 + textLines(r.theme, w, 1, EM.semi) * 1.375 + (r.original ? 1 : 0)
+    // (the date tile: a third line, the year, for a deadline a year or more ahead)
+    const h = shownRows.map((r) => Math.max(r.yearMark ? 5.6 : 4.6, 1 + textLines(r.theme, w, 1, EM.semi) * 1.375 + (r.original ? 1 : 0)
       + textLines(`${words.forIssue ? words.forIssue(r) : ""} · ${words.due || ""}`, w, 0.75, EM.reg) + (r.deadline ? 1.5 : 0)));
     for (let i = 0; i < h.length; i += cols) P.rows += Math.max(...h.slice(i, i + cols)) + (i ? 0.25 : 0);
     if (rest.length > rows) P.showRows = 2.25;               // "Show all N deadlines"

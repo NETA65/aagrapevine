@@ -69,6 +69,11 @@ TITLE_OVERRIDES: dict[str, str] = {
     "Formulario Pedido de Materiales Gratuitos .pdf": "Formulario de pedido de materiales gratuitos",
     # the page names only the edition ("The 30th Anniversary Edition!"), the file "2023_HG_Heartbeat…"
     "2023_HG_Heartbeat_of_AA_AVAILABLE-NOW.pdf": "The Home Group: Heartbeat of AA (30th Anniversary Edition)",
+    # La Viña's yearly themes: once its Resources page links the next one, the old one has no link text left, its file
+    # name counts as too poor ("Temas" is its one long word) and the words of its first page took over ("Fecha límite
+    # para enviar tu", December 2026)
+    "Temas_de_LV_2027_2026.pdf": "Temas de LV 2026 y 2027",
+    "Temas_de_LV_2027_2028.pdf": "Temas de LV 2027 y 2028",
     # (since round 50, audit content-12) the link says only "Announces A Price Increase" / "AA Grapevine, Inc. Anuncia un
     # incremento de precio": no year, no publisher on the Documents page, next to the price sheets of 2022–2025; the
     # file is AA Grapevine's news release of 2026-12-04 about its 2027 prices. The two titles are each other's

@@ -99,7 +99,7 @@ data-deadline="{{ r.deadline }}" data-t-days="{{ 'read.contrib.due_in' | t(lang)
 {% macro dlRow(r, lang, isLv, cals, cls="") %}
 <div class="read-deadline-row flex items-start gap-3 rounded-xl px-2 py-2{{ (' ' ~ cls) if cls }}" data-deadline-row {% if r.deadline %}{{ dlAttrs(r, lang) }}{% endif %}>
   <span class="read-num grid w-14 shrink-0 place-items-center rounded-xl bg-surface-2 py-1.5 text-center leading-tight">
-    {% if r.deadline %}<span class="text-xs font-semibold uppercase {{ 'text-lv-strong' if isLv else 'text-gv-strong' }}">{{ r.deadline | fmtDate(lang, "monthShort") }}</span><span class="font-display text-xl font-semibold text-ink">{{ r.deadline | fmtDate(lang, "day") }}</span>
+    {% if r.deadline %}<span class="text-xs font-semibold uppercase {{ 'text-lv-strong' if isLv else 'text-gv-strong' }}">{{ r.deadline | fmtDate(lang, "monthShort") }}</span><span class="font-display text-xl font-semibold text-ink">{{ r.deadline | fmtDate(lang, "day") }}</span>{% if r.yearMark %}<span class="text-xs font-semibold text-muted">{{ r.yearMark }}</span>{% endif %}
     {% else %}<span class="py-1.5 text-muted">{% icon "calendar-range", "size-5" %}</span>{% endif %}
   </span>
   <div class="min-w-0 flex-1">

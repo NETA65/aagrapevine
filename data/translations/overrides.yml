@@ -690,6 +690,7 @@
 "Marca Libro de LV": { en: "LV Bookmark" }
 "Libros de La Viña": { en: "La Viña Books" }
 "Temas de LV 2026 y 2027": { en: "LV Themes for 2026 and 2027" }
+"Temas de LV 2027 y 2028": { en: "LV Themes for 2027 and 2028" }
 # …and the themes in it (data/site/editorial.json: /contribute/#deadlines, /monthly/, Home, the presentations, the
 # district report), written by hand 2026-10-02 — EVERY theme of the document, so no page or slide shows a machine
 # gloss for them (tests/test_editorial.py checks it; a new year's document needs its new themes here):
@@ -711,6 +712,21 @@
 "Pase lo que pase": { en: "No Matter What" }
 "El amor al servicio": { en: "The Love of Service" }
 "La alegría de vivir": { en: "The Joy of Living" }
+# … the 2028 themes ("Temas de LV 2027 y 2028", December 2026; by hand 2026-12-19). "Veteranos" alone is "Old-Timers",
+# the name of Grapevine's department (above, the other way round): La Viña's questions for the theme say which meaning
+# it has — "¿Cómo era AA cuando llegaste?" — and its Veteranos section is for long-time members too.
+"Veteranos": { en: "Old-Timers" }
+"AA y la familia": { en: "AA and the Family" }
+"El apadrinamiento y los Doce Pasos": { en: "Sponsorship and the Twelve Steps" }
+# … and La Viña's questions for each 2028 theme (the document's last page: the theme's summary, shown on /contribute/
+# while its deadline is the next one). The Spanish exactly as the sync stores it. "What was AA like when you came in?"
+# and "greatest challenges and joys" are Grapevine's own words for its February 2027 theme "Longtime Members!".
+"¿Cómo llegaste a AA?, ¿Qué sugerencias o lecturas fueron importantes para ti? ¿Tuviste recaídas?": { en: "How did you come to AA? What suggestions or readings were important to you? Did you have relapses?" }
+"¿Cómo era AA cuando llegaste? ¿Cuáles han sido tus mayores desafíos y alegrías?": { en: "What was AA like when you came in? What have been your greatest challenges and joys?" }
+"¿Hay otros alcohólicos en tu familia? ¿Alguno en AA? ¿Cómo ha influido el programa en tus relaciones familiares?": { en: "Are there other alcoholics in your family? Are any of them in AA? How has the program influenced your family relationships?" }
+"¿Encontraste AA en la cárcel? ¿Cómo te ayudaron las reuniones de AA y la literatura a comenzar tu recuperación? ¿Cómo continúa tu recuperación después de salir de prisión?": { en: "Did you find AA in jail? How did AA meetings and literature help you begin your recovery? How does your recovery continue after leaving prison?" }
+"¿Cómo han cambiado los Doce Pasos tu vida y enriquecido tu sobriedad? ¿Cuál es tu Paso favorito? ¿Cuál te resultó más difícil de dar y por qué?": { en: "How have the Twelve Steps changed your life and enriched your sobriety? What is your favorite Step? Which one was hardest for you to take, and why?" }
+"Ante una enfermedad, un divorcio, una pérdida u otra adversidad, ¿cómo has logrado mantenerte sobrio? ¿Cómo te han ayudado el programa y la comunidad de AA en los momentos difíciles?": { en: "Facing an illness, a divorce, a loss or another hardship, how have you managed to stay sober? How have the program and the AA Fellowship helped you in difficult times?" }
 "Libro de trabajo de La Viña": { en: "La Viña Workbook" }
 "La Viña en Instagram": { en: "La Viña on Instagram" }
 "Poster de la App (8.5 x 11)": { en: "App Poster (8.5 x 11)" }
