@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-19T13:41:30Z",
+ "updated": "2026-12-19T16:59:51Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhItQC4jti9",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhItQC4jti9/",
+   "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "lang": "en",
+   "date": "2026-12-19T16:00:17Z",
+   "first_seen": "2026-12-19T16:59:28Z",
+   "image": "/assets/cache/ig/DhItQC4jti9.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhItQC4jti9",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhItQC4jti9.webp",
+    "embed_url": "https://www.instagram.com/p/DhItQC4jti9/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhItQC4jti9/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
+     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y el General …"
+    },
+    "summary": {
+     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. �www.aagrapevine.org/important-updates"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-19T16:00:17Z"
+  },
+  {
+   "id": "ig:DhItQCfDmxP",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhItQCfDmxP/",
+   "title": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina…",
+   "summary": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina de Servicios Generales. www.aalavina.org/actualizaciones-importantes",
+   "lang": "es",
+   "date": "2026-12-19T16:00:16Z",
+   "first_seen": "2026-12-19T16:59:28Z",
+   "image": "/assets/cache/ig/DhItQCfDmxP.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhItQCfDmxP",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhItQCfDmxP.webp",
+    "embed_url": "https://www.instagram.com/p/DhItQCfDmxP/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhItQCfDmxP/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Stay up to date with important news from AA Grapevine, AA La Viña and the … Office",
+     "es": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina…"
+    },
+    "summary": {
+     "en": "Stay up to date with important news from AA Grapevine, AA La Viña and General Service Office. www.aalavina.org/actualizaciones-importantes",
+     "es": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina de Servicios Generales. www.aalavina.org/actualizaciones-importantes"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-19T16:00:16Z"
+  },
   {
    "id": "ig:DhIVOFLDqM3",
    "source": "instagram",
@@ -8683,124 +8771,6 @@
     "title": {
      "en": "77th GSC Preliminary Agenda",
      "es": "Agenda preliminar de la 77.ª Conferencia de Servicios Generales"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    }
-   },
-   "machine": [],
-   "is_new": false,
-   "wn_date": "2026-12-04T12:00:00Z"
-  },
-  {
-   "id": "pdf:2bcbb5abb933",
-   "source": "crawl",
-   "kind": "pdf",
-   "url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
-   "title": "AA Grapevine 2027 price increase (news release)",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-04",
-   "first_seen": "2026-12-05T13:25:37Z",
-   "image": "/assets/cache/pdf/2bcbb5abb933402a.webp",
-   "tags": [],
-   "category": "news",
-   "status": "ok",
-   "extra": {
-    "host": "www.aagrapevine.org",
-    "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
-    "filename": "2027-Price-Increase-Release_anncmt.pdf",
-    "size_bytes": 101591,
-    "pages": 3,
-    "thumb": "/assets/cache/pdf/2bcbb5abb933402a.webp",
-    "referrers": [
-     {
-      "url": "https://www.aagrapevine.org/important-updates",
-      "title": "Important Updates"
-     }
-    ],
-    "upload_month": "2026-12",
-    "link_texts": [
-     "Announces A Price Increase"
-    ],
-    "event_date": null,
-    "doc_lang": "en",
-    "multilingual": true,
-    "section": "IMPORTANT UPDATES",
-    "external": false,
-    "orphan": false,
-    "versions": [
-     {
-      "lang": "en",
-      "id": "pdf:2bcbb5abb933",
-      "url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
-      "title": "AA Grapevine 2027 price increase (news release)",
-      "title_lang": "en",
-      "i18n_title": {
-       "en": "AA Grapevine 2027 price increase (news release)",
-       "es": "Aumento de precios de AA Grapevine en 2027 (comunicado de prensa)"
-      },
-      "machine": [],
-      "source": "gv",
-      "date": "2026-12-04",
-      "first_seen": "2026-12-05T13:25:37Z",
-      "category": "news",
-      "tags": [],
-      "is_new": false,
-      "host": "www.aagrapevine.org",
-      "file_url": "https://www.aagrapevine.org/sites/default/files/2026-12/2027-Price-Increase-Release_anncmt.pdf",
-      "filename": "2027-Price-Increase-Release_anncmt.pdf",
-      "size_bytes": 101591,
-      "pages": 3,
-      "thumb": "/assets/cache/pdf/2bcbb5abb933402a.webp",
-      "upload_month": "2026-12",
-      "referrers": [
-       {
-        "url": "https://www.aagrapevine.org/important-updates",
-        "title": "Important Updates"
-       }
-      ],
-      "orphan": false
-     },
-     {
-      "lang": "es",
-      "id": "pdf:7a6f7915ac54",
-      "url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
-      "title": "Aumento de precios de AA Grapevine en 2027 (comunicado de prensa)",
-      "title_lang": "es",
-      "i18n_title": {
-       "en": "AA Grapevine 2027 price increase (news release)",
-       "es": "Aumento de precios de AA Grapevine en 2027 (comunicado de prensa)"
-      },
-      "machine": [],
-      "source": "lv",
-      "date": "2026-12-04",
-      "first_seen": "2026-12-05T13:26:47Z",
-      "category": "news",
-      "tags": [],
-      "is_new": false,
-      "host": "www.aalavina.org",
-      "file_url": "https://www.aalavina.org/sites/default/files/2026-12/ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
-      "filename": "ESPANOL__2027-Price-Increase-Release_anncmt.pdf",
-      "size_bytes": 90783,
-      "pages": 3,
-      "thumb": "/assets/cache/pdf/7a6f7915ac54af9d.webp",
-      "upload_month": "2026-12",
-      "referrers": [
-       {
-        "url": "https://www.aalavina.org/actualizaciones-importantes",
-        "title": "Actualizaciones Importantes"
-       }
-      ],
-      "orphan": false
-     }
-    ]
-   },
-   "i18n": {
-    "title": {
-     "en": "AA Grapevine 2027 price increase (news release)",
-     "es": "Aumento de precios de AA Grapevine en 2027 (comunicado de prensa)"
     },
     "summary": {
      "en": "",

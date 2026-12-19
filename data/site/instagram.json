@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T13:26:06Z",
+ "updated": "2026-12-19T16:59:28Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17209,
-   "posts": 4136,
+   "followers": 17211,
+   "posts": 4138,
    "owner_id": "48108439509",
-   "checked": "2026-12-19T13:24:39Z",
+   "checked": "2026-12-19T16:58:15Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -18,14 +18,100 @@
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2442,
-   "posts": 3162,
+   "followers": 2443,
+   "posts": 3164,
    "owner_id": "48275839129",
-   "checked": "2026-12-19T13:24:42Z",
+   "checked": "2026-12-19T16:58:17Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhItQC4jti9",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhItQC4jti9/",
+   "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "lang": "en",
+   "date": "2026-12-19T16:00:17Z",
+   "first_seen": "2026-12-19T16:59:28Z",
+   "image": "/assets/cache/ig/DhItQC4jti9.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhItQC4jti9",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhItQC4jti9.webp",
+    "embed_url": "https://www.instagram.com/p/DhItQC4jti9/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhItQC4jti9/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
+     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y el General …"
+    },
+    "summary": {
+     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. �www.aagrapevine.org/important-updates"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhItQCfDmxP",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhItQCfDmxP/",
+   "title": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina…",
+   "summary": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina de Servicios Generales. www.aalavina.org/actualizaciones-importantes",
+   "lang": "es",
+   "date": "2026-12-19T16:00:16Z",
+   "first_seen": "2026-12-19T16:59:28Z",
+   "image": "/assets/cache/ig/DhItQCfDmxP.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhItQCfDmxP",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhItQCfDmxP.webp",
+    "embed_url": "https://www.instagram.com/p/DhItQCfDmxP/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhItQCfDmxP/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Stay up to date with important news from AA Grapevine, AA La Viña and the … Office",
+     "es": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina…"
+    },
+    "summary": {
+     "en": "Stay up to date with important news from AA Grapevine, AA La Viña and General Service Office. www.aalavina.org/actualizaciones-importantes",
+     "es": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina de Servicios Generales. www.aalavina.org/actualizaciones-importantes"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhIVOFLDqM3",
    "source": "instagram",

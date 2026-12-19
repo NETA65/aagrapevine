@@ -1,7 +1,7 @@
 {
  "source": "instagram",
- "updated": "2026-12-19T13:26:06Z",
- "attempted": "2026-12-19T13:26:06Z",
+ "updated": "2026-12-19T16:59:28Z",
+ "attempted": "2026-12-19T16:59:28Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -27,7 +27,7 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 30,
+   "checked": 25,
    "missing": [],
    "removed": []
   },
@@ -35,16 +35,76 @@
   "pruned": 0,
   "thumbs_deleted": 0,
   "new": 2,
-  "total": 344,
+  "total": 346,
   "per_account": {
-   "gv": 175,
-   "lv": 169
+   "gv": 176,
+   "lv": 170
   },
-  "requests": 32,
+  "requests": 27,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DhItQC4jti9",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhItQC4jti9/",
+   "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "lang": "en",
+   "date": "2026-12-19T16:00:17Z",
+   "first_seen": "2026-12-19T16:59:28Z",
+   "last_seen": "2026-12-19T16:59:28Z",
+   "image": "/assets/cache/ig/DhItQC4jti9.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhItQC4jti9",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhItQC4jti9.webp",
+    "embed_url": "https://www.instagram.com/p/DhItQC4jti9/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhItQC4jti9/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhItQCfDmxP",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhItQCfDmxP/",
+   "title": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina…",
+   "summary": "Manténgase al día con las noticias importantes de AA Grapevine, AA La Viña y la Oficina de Servicios Generales. www.aalavina.org/actualizaciones-importantes",
+   "lang": "es",
+   "date": "2026-12-19T16:00:16Z",
+   "first_seen": "2026-12-19T16:59:28Z",
+   "last_seen": "2026-12-19T16:59:28Z",
+   "image": "/assets/cache/ig/DhItQCfDmxP.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhItQCfDmxP",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhItQCfDmxP.webp",
+    "embed_url": "https://www.instagram.com/p/DhItQCfDmxP/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhItQCfDmxP/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DhIVOFLDqM3",
    "source": "instagram",
@@ -10403,10 +10463,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17209,
-   "posts": 4136,
+   "followers": 17211,
+   "posts": 4138,
    "owner_id": "48108439509",
-   "checked": "2026-12-19T13:24:39Z",
+   "checked": "2026-12-19T16:58:15Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-19T13:26:06Z"
   },
@@ -10415,10 +10475,10 @@
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2442,
-   "posts": 3162,
+   "followers": 2443,
+   "posts": 3164,
    "owner_id": "48275839129",
-   "checked": "2026-12-19T13:24:42Z",
+   "checked": "2026-12-19T16:58:17Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-19T13:26:06Z"
   }
@@ -10560,16 +10620,16 @@
    "checked": "2026-12-19T13:24:42Z"
   },
   "DeNAYtXjHk1": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DeNAYsljOml": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DeO1HeJDJa6": {
    "checked": "2026-12-19T13:24:42Z"
   },
   "DeO1HexjHK2": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DeRZ6P6l4nY": {
    "checked": "2026-12-16T09:12:15Z"
@@ -10731,13 +10791,13 @@
    "checked": "2026-12-18T14:02:42Z"
   },
   "DezQX9WydDC": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DezQXalP5_a": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "De1ciZyg92U": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "De1dCpIjQSb": {
    "checked": "2026-12-19T13:24:42Z"
@@ -10764,22 +10824,22 @@
    "checked": "2026-12-16T05:54:19Z"
   },
   "De6moYvjS1p": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "De6-qbSDbyo": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "De6-qavDemq": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "De9HiSMgXPS": {
    "checked": "2026-12-16T09:12:15Z"
   },
   "De9LbN9DR-M": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "De9LbMcjfh1": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "De_wOH8jVeC": {
    "checked": "2026-12-16T05:54:19Z"
@@ -11067,10 +11127,10 @@
    "checked": "2026-12-18T14:02:42Z"
   },
   "Df4gk0xjW3q": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "Df4gkx1DRZe": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "Df4kAmQjZJ4": {
    "checked": "2026-12-19T13:24:42Z"
@@ -11121,7 +11181,7 @@
    "checked": "2026-12-16T05:54:19Z"
   },
   "DgCzwn7Df3N": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DgDE63EjWEl": {
    "checked": "2026-12-19T13:24:42Z"
@@ -11184,7 +11244,7 @@
    "checked": "2026-12-16T09:12:15Z"
   },
   "DgPruqGDSl1": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DgPrurlDajk": {
    "checked": "2026-12-16T09:12:15Z"
@@ -11235,16 +11295,16 @@
    "checked": "2026-12-17T17:54:49Z"
   },
   "DgZ-6LjljZ5": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DgZ-6JOoU_T": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DgaQGHYvw67": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DgaCa2fSoQp": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DgaRPo5RAhQ": {
    "checked": "2026-12-19T13:24:42Z"
@@ -11334,10 +11394,10 @@
    "checked": "2026-12-19T13:24:42Z"
   },
   "DgsAeWnITLi": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "Dgs7cHfyJsA": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "DgulRL7oUpC": {
    "checked": "2026-12-16T18:08:02Z"
@@ -11370,13 +11430,13 @@
    "checked": "2026-12-18T17:41:58Z"
   },
   "Dg2TpzYDuZv": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "Dg2TpyGjorm": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "Dg2YtHmgQ--": {
-   "checked": "2026-12-16T05:54:19Z"
+   "checked": "2026-12-19T16:58:17Z"
   },
   "Dg44cqVDpBV": {
    "checked": "2026-12-16T21:01:17Z"
@@ -11416,6 +11476,9 @@
   },
   "Dg_DROsIzPm": {
    "checked": "2026-12-19T13:24:42Z"
+  },
+  "Dg_DRUTI3mG": {
+   "checked": "2026-12-19T16:58:17Z"
   }
  }
 }
