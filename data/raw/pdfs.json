@@ -1,11 +1,11 @@
 {
  "source": "pdfs",
- "updated": "2026-12-18T14:46:55Z",
- "attempted": "2026-12-18T14:46:55Z",
+ "updated": "2026-12-19T13:41:27Z",
+ "attempted": "2026-12-19T13:41:27Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
@@ -18,16 +18,16 @@
   "pdfs_gone": 13,
   "pdfs_with_details": 142,
   "pdfs_with_thumbs": 142,
-  "last_run_pages": 373,
-  "fetched": 373,
-  "reused": 27,
-  "new": 1,
+  "last_run_pages": 123,
+  "fetched": 123,
+  "reused": 14,
+  "new": 0,
   "not_modified": 0,
-  "page_errors": 1,
-  "discovered": 2,
-  "details": 1,
-  "heads": 1,
-  "requests": 377,
+  "page_errors": 0,
+  "discovered": 0,
+  "details": 0,
+  "heads": 0,
+  "requests": 125,
   "pruned_pages": 0,
   "queue_remaining": 0,
   "est_days_to_full": 0.0
@@ -408,7 +408,7 @@
    "lang": "es",
    "date": "2026-10-15",
    "first_seen": "2026-10-15T12:53:43Z",
-   "last_seen": "2026-12-12T00:45:48Z",
+   "last_seen": "2026-12-15T04:02:02Z",
    "image": "/assets/cache/pdf/a1246e5674cd1445.webp",
    "tags": [],
    "category": "news",
@@ -514,7 +514,7 @@
    "lang": "es",
    "date": "2026-10-14",
    "first_seen": "2026-10-15T12:54:33Z",
-   "last_seen": "2026-12-12T00:46:19Z",
+   "last_seen": "2026-12-19T13:32:23Z",
    "image": "/assets/cache/pdf/d528fc1822c713ba.webp",
    "tags": [],
    "category": "other",
@@ -6276,7 +6276,7 @@
   "known_pages": 3469,
   "crawled_pages": 3469,
   "pdfs": 142,
-  "last_run_pages": 373
+  "last_run_pages": 123
  },
  "hub_problems": []
 }

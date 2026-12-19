@@ -1,18 +1,18 @@
 {
  "source": "meetings",
- "updated": "2026-12-18T14:08:30Z",
- "attempted": "2026-12-18T14:08:30Z",
+ "updated": "2026-12-19T13:30:07Z",
+ "attempted": "2026-12-19T13:30:07Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 1,
+  "removed": 0,
   "held": 0
  },
  "stats": {
   "offices": 8,
   "offices_ok": 8,
-  "listed": 5924,
+  "listed": 5926,
   "grapevine": 24,
   "meetings": 23,
   "in_area": 13,
@@ -1093,8 +1093,8 @@
    "method": "feed",
    "key_from": "config",
    "error": null,
-   "updated": "2026-12-18T14:07:38Z",
-   "attempted": "2026-12-18T14:07:38Z",
+   "updated": "2026-12-19T13:29:20Z",
+   "attempted": "2026-12-19T13:29:20Z",
    "note": null
   },
   {
@@ -1107,8 +1107,8 @@
    "method": "feed",
    "key_from": "config",
    "error": null,
-   "updated": "2026-12-18T14:07:38Z",
-   "attempted": "2026-12-18T14:07:38Z",
+   "updated": "2026-12-19T13:29:20Z",
+   "attempted": "2026-12-19T13:29:20Z",
    "note": null
   },
   {
@@ -1121,8 +1121,8 @@
    "method": "page",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-18T14:07:38Z",
-   "attempted": "2026-12-18T14:07:38Z",
+   "updated": "2026-12-19T13:29:20Z",
+   "attempted": "2026-12-19T13:29:20Z",
    "note": null
   },
   {
@@ -1135,8 +1135,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-18T14:07:38Z",
-   "attempted": "2026-12-18T14:07:38Z",
+   "updated": "2026-12-19T13:29:20Z",
+   "attempted": "2026-12-19T13:29:20Z",
    "note": null
   },
   {
@@ -1149,8 +1149,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-18T14:07:38Z",
-   "attempted": "2026-12-18T14:07:38Z",
+   "updated": "2026-12-19T13:29:20Z",
+   "attempted": "2026-12-19T13:29:20Z",
    "note": null
   },
   {
@@ -1163,8 +1163,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-18T14:07:38Z",
-   "attempted": "2026-12-18T14:07:38Z",
+   "updated": "2026-12-19T13:29:20Z",
+   "attempted": "2026-12-19T13:29:20Z",
    "note": null
   },
   {
@@ -1177,8 +1177,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-18T14:07:38Z",
-   "attempted": "2026-12-18T14:07:38Z",
+   "updated": "2026-12-19T13:29:20Z",
+   "attempted": "2026-12-19T13:29:20Z",
    "note": null
   },
   {
@@ -1191,8 +1191,8 @@
    "method": "feed",
    "key_from": null,
    "error": null,
-   "updated": "2026-12-18T14:07:38Z",
-   "attempted": "2026-12-18T14:07:38Z",
+   "updated": "2026-12-19T13:29:20Z",
+   "attempted": "2026-12-19T13:29:20Z",
    "note": null
   }
  ],

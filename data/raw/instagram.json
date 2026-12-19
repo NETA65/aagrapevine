@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-18T23:37:04Z",
- "attempted": "2026-12-18T23:37:04Z",
+ "updated": "2026-12-19T13:26:06Z",
+ "attempted": "2026-12-19T13:26:06Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "held": 0
  },
@@ -27,23 +27,84 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 25,
+   "checked": 30,
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 2,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 342,
+  "new": 2,
+  "total": 344,
   "per_account": {
-   "gv": 174,
-   "lv": 168
+   "gv": 175,
+   "lv": 169
   },
-  "requests": 27,
+  "requests": 32,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DhIVOFLDqM3",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhIVOFLDqM3/",
+   "title": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic…",
+   "summary": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic, and inconsistent course was in the general direction of progress all the time.” “A Slob’s Guide to Spiritual Growth,” Fairfield, Connecticut, April 1982, AA Grapevine Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-19T12:30:17Z",
+   "first_seen": "2026-12-19T13:26:06Z",
+   "last_seen": "2026-12-19T13:26:06Z",
+   "image": "/assets/cache/ig/DhIVOFLDqM3.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhIVOFLDqM3",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhIVOFLDqM3.webp",
+    "embed_url": "https://www.instagram.com/p/DhIVOFLDqM3/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhIVOFLDqM3/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhIVN9VDhKr",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhIVN9VDhKr/",
+   "title": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un…",
+   "summary": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un privilegio poder formar parte de AA como un todo. LV marzo/abril 2024, Un Privilegio, P.N., Del Valle, TX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-19T12:30:16Z",
+   "first_seen": "2026-12-19T13:26:06Z",
+   "last_seen": "2026-12-19T13:26:06Z",
+   "image": "/assets/cache/ig/DhIVN9VDhKr.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhIVN9VDhKr",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhIVN9VDhKr.webp",
+    "embed_url": "https://www.instagram.com/p/DhIVN9VDhKr/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhIVN9VDhKr/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DhF2cZqg3Tr",
    "source": "instagram",
@@ -10343,11 +10404,11 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17209,
-   "posts": 4134,
+   "posts": 4136,
    "owner_id": "48108439509",
-   "checked": "2026-12-18T23:35:46Z",
+   "checked": "2026-12-19T13:24:39Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
-   "_avatar_checked": "2026-12-12T00:40:21Z"
+   "_avatar_checked": "2026-12-19T13:26:06Z"
   },
   "lv": {
    "username": "alcoholicosanonimos_lv",
@@ -10355,11 +10416,11 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2442,
-   "posts": 3160,
+   "posts": 3162,
    "owner_id": "48275839129",
-   "checked": "2026-12-18T23:35:49Z",
+   "checked": "2026-12-19T13:24:42Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
-   "_avatar_checked": "2026-12-12T00:40:21Z"
+   "_avatar_checked": "2026-12-19T13:26:06Z"
   }
  },
  "removal": {
@@ -10463,7 +10524,7 @@
    "checked": "2026-12-18T17:41:58Z"
   },
   "DeHGu2Yl-6l": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeHMGIfANDj": {
    "checked": "2026-12-18T17:41:58Z"
@@ -10478,25 +10539,25 @@
    "checked": "2026-12-18T17:41:58Z"
   },
   "DeJrhtXF7XV": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeMQUqWjINJ": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeMQUmZjL_1": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeMTwPXjMKc": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeMghbFR3oI": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeMg_x2A8zs": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeMhgvov9lB": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeNAYtXjHk1": {
    "checked": "2026-12-16T03:02:21Z"
@@ -10505,7 +10566,7 @@
    "checked": "2026-12-16T03:02:21Z"
   },
   "DeO1HeJDJa6": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DeO1HexjHK2": {
    "checked": "2026-12-16T03:02:21Z"
@@ -10634,7 +10695,7 @@
    "checked": "2026-12-18T23:35:49Z"
   },
   "Derh5O8l7Ms": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "Detup7GFy91": {
    "checked": "2026-12-18T23:35:49Z"
@@ -10679,7 +10740,7 @@
    "checked": "2026-12-16T03:02:21Z"
   },
   "De1dCpIjQSb": {
-   "checked": "2026-12-15T14:59:59Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "De1dClCjWPr": {
    "checked": "2026-12-18T23:35:49Z"
@@ -11012,10 +11073,10 @@
    "checked": "2026-12-16T03:02:21Z"
   },
   "Df4kAmQjZJ4": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "Df4kAkuja_6": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "Df7FXrgjepx": {
    "checked": "2026-12-18T23:35:49Z"
@@ -11063,28 +11124,28 @@
    "checked": "2026-12-16T05:54:19Z"
   },
   "DgDE63EjWEl": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgDE6_DjYcO": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgFN5hVu6oL": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgFOX_AgVdh": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgFYjKzDTnm": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgFYjK8jRLA": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgFwlMaDVCh": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgFwlSKDQ-6": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgH6W7qAEqF": {
    "checked": "2026-12-16T09:12:15Z"
@@ -11186,10 +11247,10 @@
    "checked": "2026-12-16T05:54:19Z"
   },
   "DgaRPo5RAhQ": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgaY0AUuqgl": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgcjtDziWDk": {
    "checked": "2026-12-16T21:01:17Z"
@@ -11225,13 +11286,13 @@
    "checked": "2026-12-18T14:02:42Z"
   },
   "DgjPIwQGExV": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgkSFvZjTiG": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgkSFsGjZ1_": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DglUqDGGOvy": {
    "checked": "2026-12-16T18:08:02Z"
@@ -11267,10 +11328,10 @@
    "checked": "2026-12-18T17:41:58Z"
   },
   "Dgr_stbgkS2": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgsAeSToTIc": {
-   "checked": "2026-12-16T03:02:21Z"
+   "checked": "2026-12-19T13:24:42Z"
   },
   "DgsAeWnITLi": {
    "checked": "2026-12-16T05:54:19Z"
@@ -11349,6 +11410,12 @@
   },
   "Dg-CCeujkUW": {
    "checked": "2026-12-18T23:35:49Z"
+  },
+  "Dg-nzkFIygD": {
+   "checked": "2026-12-19T13:24:42Z"
+  },
+  "Dg_DROsIzPm": {
+   "checked": "2026-12-19T13:24:42Z"
   }
  }
 }

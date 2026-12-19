@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-19T08:02:56Z",
+ "updated": "2026-12-19T13:41:30Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhIVOFLDqM3",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhIVOFLDqM3/",
+   "title": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic…",
+   "summary": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic, and inconsistent course was in the general direction of progress all the time.” “A Slob’s Guide to Spiritual Growth,” Fairfield, Connecticut, April 1982, AA Grapevine Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-19T12:30:17Z",
+   "first_seen": "2026-12-19T13:26:06Z",
+   "image": "/assets/cache/ig/DhIVOFLDqM3.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhIVOFLDqM3",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhIVOFLDqM3.webp",
+    "embed_url": "https://www.instagram.com/p/DhIVOFLDqM3/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhIVOFLDqM3/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic…",
+     "es": "“Al pelar las capas de la agilidad día a día, me doy cuenta de que mi zigzag, errático …"
+    },
+    "summary": {
+     "en": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic, and inconsistent course was in the general direction of progress all the time.” “A Slob’s Guide to Spiritual Growth,” Fairfield, Connecticut, April 1982, AA Grapevine Daily Quote at www.aagrapevine.org",
+     "es": "“Mi curso de zigzag, errático e inconsistente estaba en la dirección general del progreso todo el tiempo.” “La guía de crecimiento espiritual de un slob”, Fairfield, Connecticut, abril de 1982, AA Grapevine Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-19T12:30:17Z"
+  },
+  {
+   "id": "ig:DhIVN9VDhKr",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhIVN9VDhKr/",
+   "title": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un…",
+   "summary": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un privilegio poder formar parte de AA como un todo. LV marzo/abril 2024, Un Privilegio, P.N., Del Valle, TX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-19T12:30:16Z",
+   "first_seen": "2026-12-19T13:26:06Z",
+   "image": "/assets/cache/ig/DhIVN9VDhKr.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhIVN9VDhKr",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhIVN9VDhKr.webp",
+    "embed_url": "https://www.instagram.com/p/DhIVN9VDhKr/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhIVN9VDhKr/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Today I don't say it's a waste of time to go to meetings, today I say it's an …",
+     "es": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un…"
+    },
+    "summary": {
+     "en": "Today I no longer say that it is a waste of time to go to meetings, today I say that it is a privilege to be part of AA as a whole. LV March / April 2024, a privilege, P.N., from the valley, TX Daily Quote in www.aalavina.org",
+     "es": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un privilegio poder formar parte de AA como un todo. LV marzo/abril 2024, Un Privilegio, P.N., Del Valle, TX Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-19T12:30:16Z"
+  },
   {
    "id": "ig:DhF2cZqg3Tr",
    "source": "instagram",
@@ -160,7 +248,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 33,
+    "views": 88,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -1696,7 +1784,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 174,
+    "views": 184,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1742,7 +1830,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 257,
+    "views": 269,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -4681,7 +4769,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 259,
+    "views": 263,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -6794,7 +6882,7 @@
     "duration_sec": 462,
     "playlists": [],
     "is_short": false,
-    "views": 166,
+    "views": 170,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -7788,7 +7876,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 133,
+    "views": 134,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -8307,7 +8395,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-05T12:30:17Z"
   },
   {
@@ -8351,7 +8439,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-05T12:30:16Z"
   },
   {
@@ -8722,64 +8810,6 @@
    "machine": [],
    "is_new": false,
    "wn_date": "2026-12-04T12:00:00Z"
-  },
-  {
-   "id": "mail:eepurl.com/MR2TxRrJNu",
-   "source": "neta65",
-   "kind": "email",
-   "url": "https://eepurl.com/MR2TxRrJNu",
-   "title": "(Corrected times) 2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-03",
-   "first_seen": "2026-12-10T21:58:00Z",
-   "image": null,
-   "tags": [],
-   "category": null,
-   "status": "ok",
-   "extra": {},
-   "i18n": {
-    "title": {
-     "en": "(Corrected times) 2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
-     "es": "(Corrected times) 2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    }
-   },
-   "machine": [],
-   "wn_date": "2026-12-04T05:59:59Z",
-   "is_new": false
-  },
-  {
-   "id": "mail:eepurl.com/NjLS4iIvO3",
-   "source": "neta65",
-   "kind": "email",
-   "url": "https://eepurl.com/NjLS4iIvO3",
-   "title": "2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-03",
-   "first_seen": "2026-12-10T21:58:00Z",
-   "image": null,
-   "tags": [],
-   "category": null,
-   "status": "ok",
-   "extra": {},
-   "i18n": {
-    "title": {
-     "en": "2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants",
-     "es": "2027 Winter Orientations for new GSRs, DCMs, and Trusted Servants"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    }
-   },
-   "machine": [],
-   "wn_date": "2026-12-04T05:59:59Z",
-   "is_new": false
   }
  ]
 }

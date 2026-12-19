@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:37:04Z",
+ "updated": "2026-12-19T13:26:06Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17209,
-   "posts": 4134,
+   "posts": 4136,
    "owner_id": "48108439509",
-   "checked": "2026-12-18T23:35:46Z",
+   "checked": "2026-12-19T13:24:39Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,99 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2442,
-   "posts": 3160,
+   "posts": 3162,
    "owner_id": "48275839129",
-   "checked": "2026-12-18T23:35:49Z",
+   "checked": "2026-12-19T13:24:42Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhIVOFLDqM3",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhIVOFLDqM3/",
+   "title": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic…",
+   "summary": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic, and inconsistent course was in the general direction of progress all the time.” “A Slob’s Guide to Spiritual Growth,” Fairfield, Connecticut, April 1982, AA Grapevine Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-19T12:30:17Z",
+   "first_seen": "2026-12-19T13:26:06Z",
+   "image": "/assets/cache/ig/DhIVOFLDqM3.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhIVOFLDqM3",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhIVOFLDqM3.webp",
+    "embed_url": "https://www.instagram.com/p/DhIVOFLDqM3/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhIVOFLDqM3/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic…",
+     "es": "“Al pelar las capas de la agilidad día a día, me doy cuenta de que mi zigzag, errático …"
+    },
+    "summary": {
+     "en": "“As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic, and inconsistent course was in the general direction of progress all the time.” “A Slob’s Guide to Spiritual Growth,” Fairfield, Connecticut, April 1982, AA Grapevine Daily Quote at www.aagrapevine.org",
+     "es": "“Mi curso de zigzag, errático e inconsistente estaba en la dirección general del progreso todo el tiempo.” “La guía de crecimiento espiritual de un slob”, Fairfield, Connecticut, abril de 1982, AA Grapevine Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhIVN9VDhKr",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhIVN9VDhKr/",
+   "title": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un…",
+   "summary": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un privilegio poder formar parte de AA como un todo. LV marzo/abril 2024, Un Privilegio, P.N., Del Valle, TX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-19T12:30:16Z",
+   "first_seen": "2026-12-19T13:26:06Z",
+   "image": "/assets/cache/ig/DhIVN9VDhKr.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhIVN9VDhKr",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhIVN9VDhKr.webp",
+    "embed_url": "https://www.instagram.com/p/DhIVN9VDhKr/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhIVN9VDhKr/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Today I don't say it's a waste of time to go to meetings, today I say it's an …",
+     "es": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un…"
+    },
+    "summary": {
+     "en": "Today I no longer say that it is a waste of time to go to meetings, today I say that it is a privilege to be part of AA as a whole. LV March / April 2024, a privilege, P.N., from the valley, TX Daily Quote in www.aalavina.org",
+     "es": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un privilegio poder formar parte de AA como un todo. LV marzo/abril 2024, Un Privilegio, P.N., Del Valle, TX Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhF2cZqg3Tr",
    "source": "instagram",
@@ -2299,7 +2385,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgkSFsGjZ1_",
@@ -2342,7 +2428,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgjPIwQGExV",

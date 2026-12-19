@@ -1,7 +1,7 @@
 {
  "source": "events_external",
- "updated": "2026-12-18T14:08:30Z",
- "attempted": "2026-12-18T14:08:30Z",
+ "updated": "2026-12-19T13:30:07Z",
+ "attempted": "2026-12-19T13:30:07Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -12,7 +12,7 @@
  "stats": {
   "discovery": "sitemap",
   "discovery_complete": true,
-  "upcoming_urls": 16,
+  "upcoming_urls": 15,
   "kept_from_cache": 0,
   "fetched": 0,
   "refreshed": 0,
