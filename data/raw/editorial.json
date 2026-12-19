@@ -1,11 +1,11 @@
 {
  "source": "editorial",
- "updated": "2026-12-16T18:11:19Z",
- "attempted": "2026-12-18T14:05:58Z",
- "ok": false,
- "error": "lv-themes: page 2: 0 issues but 6 themes with a deadline — has the document's layout changed?",
+ "updated": "2026-12-19T19:30:09Z",
+ "attempted": "2026-12-19T19:30:09Z",
+ "ok": true,
+ "error": null,
  "changes": {
-  "added": 0,
+  "added": 6,
   "removed": 0,
   "held": 0
  },
@@ -23,9 +23,184 @@
    "with_deadline": 0,
    "open": 0
   },
-  "new": 0
+  "lv_themes": {
+   "parsed": 12,
+   "kept": 13,
+   "with_deadline": 13,
+   "open": 8,
+   "years": [
+    2027,
+    2028
+   ],
+   "document": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+   "label": "Temas de LV 2027 y 2028",
+   "prompts": 6
+  },
+  "new": 6
  },
  "items": [
+  {
+   "id": "ed:lv:2028-11:pase-lo-que-pase",
+   "source": "lavina",
+   "kind": "topic",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+   "title": "Pase lo que pase",
+   "summary": "Ante una enfermedad, un divorcio, una pérdida u otra adversidad, ¿cómo has logrado mantenerte sobrio? ¿Cómo te han ayudado el programa y la comunidad de AA en los momentos difíciles?",
+   "lang": "es",
+   "date": "2028-04-03",
+   "first_seen": "2026-12-19T19:30:09Z",
+   "last_seen": "2026-12-19T19:30:09Z",
+   "image": null,
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "publication": "lv",
+    "issue_label": "Noviembre / Diciembre 2028",
+    "issue_key": "2028-11",
+    "deadline": "2028-04-03",
+    "theme": "Pase lo que pase",
+    "evergreen": false,
+    "due_text": "3 de abril del 2028",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+    "submit_email": "lveditorial@aagrapevine.org"
+   }
+  },
+  {
+   "id": "ed:lv:2028-09:el-apadrinamiento-y-los-doce-pasos",
+   "source": "lavina",
+   "kind": "topic",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+   "title": "El apadrinamiento y los Doce Pasos",
+   "summary": "¿Cómo han cambiado los Doce Pasos tu vida y enriquecido tu sobriedad? ¿Cuál es tu Paso favorito? ¿Cuál te resultó más difícil de dar y por qué?",
+   "lang": "es",
+   "date": "2028-02-02",
+   "first_seen": "2026-12-19T19:30:09Z",
+   "last_seen": "2026-12-19T19:30:09Z",
+   "image": null,
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "publication": "lv",
+    "issue_label": "Septiembre / Octubre 2028",
+    "issue_key": "2028-09",
+    "deadline": "2028-02-02",
+    "theme": "El apadrinamiento y los Doce Pasos",
+    "evergreen": false,
+    "due_text": "2 de febrero del 2028",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+    "submit_email": "lveditorial@aagrapevine.org"
+   }
+  },
+  {
+   "id": "ed:lv:2028-07:prisiones",
+   "source": "lavina",
+   "kind": "topic",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+   "title": "Prisiones",
+   "summary": "¿Encontraste AA en la cárcel? ¿Cómo te ayudaron las reuniones de AA y la literatura a comenzar tu recuperación? ¿Cómo continúa tu recuperación después de salir de prisión?",
+   "lang": "es",
+   "date": "2027-12-15",
+   "first_seen": "2026-12-19T19:30:09Z",
+   "last_seen": "2026-12-19T19:30:09Z",
+   "image": null,
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "publication": "lv",
+    "issue_label": "Julio / Agosto 2028",
+    "issue_key": "2028-07",
+    "deadline": "2027-12-15",
+    "theme": "Prisiones",
+    "evergreen": false,
+    "due_text": "15 de diciembre del 2027",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+    "submit_email": "lveditorial@aagrapevine.org"
+   }
+  },
+  {
+   "id": "ed:lv:2028-05:aa-y-la-familia",
+   "source": "lavina",
+   "kind": "topic",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+   "title": "AA y la familia",
+   "summary": "¿Hay otros alcohólicos en tu familia? ¿Alguno en AA? ¿Cómo ha influido el programa en tus relaciones familiares?",
+   "lang": "es",
+   "date": "2027-10-17",
+   "first_seen": "2026-12-19T19:30:09Z",
+   "last_seen": "2026-12-19T19:30:09Z",
+   "image": null,
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "publication": "lv",
+    "issue_label": "Mayo / Junio 2028",
+    "issue_key": "2028-05",
+    "deadline": "2027-10-17",
+    "theme": "AA y la familia",
+    "evergreen": false,
+    "due_text": "17 de octubre del 2027",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+    "submit_email": "lveditorial@aagrapevine.org"
+   }
+  },
+  {
+   "id": "ed:lv:2028-03:veteranos",
+   "source": "lavina",
+   "kind": "topic",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+   "title": "Veteranos",
+   "summary": "¿Cómo era AA cuando llegaste? ¿Cuáles han sido tus mayores desafíos y alegrías?",
+   "lang": "es",
+   "date": "2027-09-03",
+   "first_seen": "2026-12-19T19:30:09Z",
+   "last_seen": "2026-12-19T19:30:09Z",
+   "image": null,
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "publication": "lv",
+    "issue_label": "Marzo / Abril 2028",
+    "issue_key": "2028-03",
+    "deadline": "2027-09-03",
+    "theme": "Veteranos",
+    "evergreen": false,
+    "due_text": "3 de septiembre del 2027",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+    "submit_email": "lveditorial@aagrapevine.org"
+   }
+  },
+  {
+   "id": "ed:lv:2028-01:nuevos",
+   "source": "lavina",
+   "kind": "topic",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+   "title": "Nuevos",
+   "summary": "¿Cómo llegaste a AA?, ¿Qué sugerencias o lecturas fueron importantes para ti? ¿Tuviste recaídas?",
+   "lang": "es",
+   "date": "2027-07-30",
+   "first_seen": "2026-12-19T19:30:09Z",
+   "last_seen": "2026-12-19T19:30:09Z",
+   "image": null,
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "publication": "lv",
+    "issue_label": "Enero / Febrero 2028",
+    "issue_key": "2028-01",
+    "deadline": "2027-07-30",
+    "theme": "Nuevos",
+    "evergreen": false,
+    "due_text": "30 de julio del 2027",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
+    "submit_email": "lveditorial@aagrapevine.org"
+   }
+  },
   {
    "id": "ed:gv:2027-12:remote-communities",
    "source": "grapevine",
@@ -86,7 +261,7 @@
    "id": "ed:lv:2027-11:celebrando-en-sobriedad",
    "source": "lavina",
    "kind": "topic",
-   "url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
    "title": "Celebrando en sobriedad",
    "summary": "",
    "lang": "es",
@@ -105,7 +280,7 @@
     "theme": "Celebrando en sobriedad",
     "evergreen": false,
     "due_text": "3 de abril del 2027",
-    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
     "submit_email": "lveditorial@aagrapevine.org"
    }
   },
@@ -141,7 +316,7 @@
    "id": "ed:lv:2027-09:hispanos-veteranos-en-aa",
    "source": "lavina",
    "kind": "topic",
-   "url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
    "title": "Hispanos Veteranos en AA",
    "summary": "",
    "lang": "es",
@@ -160,7 +335,7 @@
     "theme": "Hispanos Veteranos en AA",
     "evergreen": false,
     "due_text": "2 de febrero del 2027",
-    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
     "submit_email": "lveditorial@aagrapevine.org"
    }
   },
@@ -224,7 +399,7 @@
    "id": "ed:lv:2027-07:prisiones",
    "source": "lavina",
    "kind": "topic",
-   "url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
    "title": "Prisiones",
    "summary": "",
    "lang": "es",
@@ -243,7 +418,7 @@
     "theme": "Prisiones",
     "evergreen": false,
     "due_text": "15 de diciembre del 2026",
-    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
     "submit_email": "lveditorial@aagrapevine.org"
    }
   },
@@ -307,7 +482,7 @@
    "id": "ed:lv:2027-05:recaidas",
    "source": "lavina",
    "kind": "topic",
-   "url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
    "title": "Recaídas",
    "summary": "",
    "lang": "es",
@@ -326,7 +501,7 @@
     "theme": "Recaídas",
     "evergreen": false,
     "due_text": "17 de octubre del 2026",
-    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
     "submit_email": "lveditorial@aagrapevine.org"
    }
   },
@@ -987,7 +1162,7 @@
    "id": "ed:lv:2027-03:apadrinamiento",
    "source": "lavina",
    "kind": "topic",
-   "url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
    "title": "Apadrinamiento",
    "summary": "",
    "lang": "es",
@@ -1006,7 +1181,7 @@
     "theme": "Apadrinamiento",
     "evergreen": false,
     "due_text": "3 de septiembre del 2026",
-    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
     "submit_email": "lveditorial@aagrapevine.org"
    }
   },
@@ -1070,7 +1245,7 @@
    "id": "ed:lv:2027-01:nuevos",
    "source": "lavina",
    "kind": "topic",
-   "url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+   "url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
    "title": "Nuevos",
    "summary": "",
    "lang": "es",
@@ -1089,7 +1264,7 @@
     "theme": "Nuevos",
     "evergreen": false,
     "due_text": "30 de julio del 2026",
-    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-01/Temas_de_LV_2027_2026.pdf",
+    "pdf_url": "https://www.aalavina.org/sites/default/files/2026-12/Temas_de_LV_2027_2028.pdf",
     "submit_email": "lveditorial@aagrapevine.org"
    }
   },

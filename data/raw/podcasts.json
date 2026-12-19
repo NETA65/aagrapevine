@@ -1,7 +1,7 @@
 {
  "source": "podcasts",
- "updated": "2026-12-19T16:58:13Z",
- "attempted": "2026-12-19T16:58:13Z",
+ "updated": "2026-12-19T19:29:43Z",
+ "attempted": "2026-12-19T19:29:43Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -22,21 +22,21 @@
     "name": "AA Grapevine's Podcast",
     "episodes": 274,
     "latest": "2026-12-14T05:15:00Z",
-    "updated": "2026-12-19T16:58:13Z"
+    "updated": "2026-12-19T19:29:43Z"
    },
    "wo": {
     "ok": true,
     "name": "Grapevine Weekly Open AA Meeting",
     "episodes": 46,
     "latest": "2026-12-18T05:15:00Z",
-    "updated": "2026-12-19T16:58:13Z"
+    "updated": "2026-12-19T19:29:43Z"
    },
    "lvo": {
     "ok": true,
     "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
     "episodes": 6,
     "latest": "2026-12-14T05:15:00Z",
-    "updated": "2026-12-19T16:58:13Z"
+    "updated": "2026-12-19T19:29:43Z"
    }
   },
   "missing_from_feed": 0,

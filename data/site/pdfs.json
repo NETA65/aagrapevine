@@ -48,7 +48,7 @@
    },
    "i18n": {
     "title": {
-     "en": "Topics of LV 2027 and 2028",
+     "en": "LV Themes for 2027 and 2028",
      "es": "Temas de LV 2027 y 2028"
     },
     "summary": {
@@ -56,9 +56,7 @@
      "es": ""
     }
    },
-   "machine": [
-    "en"
-   ],
+   "machine": [],
    "is_new": true
   },
   {
