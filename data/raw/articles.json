@@ -1,7 +1,7 @@
 {
  "source": "articles",
- "updated": "2026-12-24T14:59:58Z",
- "attempted": "2026-12-24T14:59:58Z",
+ "updated": "2026-12-25T14:57:20Z",
+ "attempted": "2026-12-25T14:57:20Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -12946,7 +12946,7 @@
    "url": "https://www.aagrapevine.org/magazine-issue/january-2027",
    "image": "https://www.aagrapevine.org/sites/default/files/styles/issue_feature_image/public/2026-12/Hero-GV-Jan2027.jpg?itok=PPuXnd1v",
    "hub": "https://www.aagrapevine.org/magazine",
-   "seen": "2026-12-24T14:58:39Z"
+   "seen": "2026-12-25T14:56:05Z"
   },
   "lv:2027-01": {
    "key": "2027-01",
@@ -12963,7 +12963,7 @@
    "url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
    "image": "https://www.aalavina.org/sites/default/files/styles/issue_feature_image/public/2026-12/Hero-LV-EneFeb-2027.jpg?itok=4SsQz03G",
    "hub": "https://www.aalavina.org/la-revista",
-   "seen": "2026-12-24T14:58:51Z"
+   "seen": "2026-12-25T14:56:15Z"
   },
   "gv:2026-12": {
    "label": "December 2026",
@@ -13066,7 +13066,7 @@
  },
  "archive_state": {
   "gv": {
-   "last_run": "2026-12-24T14:59:23Z",
+   "last_run": "2026-12-25T14:56:45Z",
    "pages_last_run": 6,
    "new_last_run": 0,
    "oldest_seen": "2026-11",
@@ -13074,7 +13074,7 @@
    "backfill_days": 120
   },
   "lv": {
-   "last_run": "2026-12-24T14:59:58Z",
+   "last_run": "2026-12-25T14:57:20Z",
    "pages_last_run": 6,
    "new_last_run": 0,
    "oldest_seen": "2026-09",

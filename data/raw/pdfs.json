@@ -1,7 +1,7 @@
 {
  "source": "pdfs",
- "updated": "2026-12-24T15:07:35Z",
- "attempted": "2026-12-24T15:07:35Z",
+ "updated": "2026-12-25T15:05:01Z",
+ "attempted": "2026-12-25T15:05:01Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -26,8 +26,8 @@
   "page_errors": 0,
   "discovered": 0,
   "details": 0,
-  "heads": 20,
-  "requests": 49,
+  "heads": 19,
+  "requests": 48,
   "pruned_pages": 0,
   "queue_remaining": 0,
   "est_days_to_full": 0.0
@@ -43,7 +43,7 @@
    "lang": "es",
    "date": "2026-12-17",
    "first_seen": "2026-12-18T14:10:16Z",
-   "last_seen": "2026-12-18T14:10:55Z",
+   "last_seen": "2026-12-25T15:03:43Z",
    "image": "/assets/cache/pdf/e45f070b7468de5e.webp",
    "tags": [
     "guidelines"

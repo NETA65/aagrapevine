@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-25T00:06:24Z",
- "attempted": "2026-12-25T00:06:24Z",
+ "updated": "2026-12-25T14:56:00Z",
+ "attempted": "2026-12-25T14:56:00Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 3,
   "removed": 0,
   "held": 0
  },
@@ -27,23 +27,114 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 25,
+   "checked": 30,
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 3,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 368,
+  "new": 3,
+  "total": 371,
   "per_account": {
-   "gv": 187,
-   "lv": 181
+   "gv": 189,
+   "lv": 182
   },
-  "requests": 27,
+  "requests": 32,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DhXx_M6IZs0",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhXx_M6IZs0/",
+   "title": "“Older AAs who know the record are unanimous in their feeling that an intelligence…",
+   "summary": "“Older AAs who know the record are unanimous in their feeling that an intelligence greater than ours has surely been at work, else we could never have avoided so many pitfalls, could never have been so happily related to our millions of friends in the outside world.” AA Co-Founder, Bill W., August 1945, “Modesty One Plank for Good Public Relations”, The Language of the Heart Daily Quote at…",
+   "lang": "en",
+   "date": "2026-12-25T12:30:17Z",
+   "first_seen": "2026-12-25T14:56:00Z",
+   "last_seen": "2026-12-25T14:56:00Z",
+   "image": "/assets/cache/ig/DhXx_M6IZs0.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhXx_M6IZs0",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhXx_M6IZs0.webp",
+    "embed_url": "https://www.instagram.com/p/DhXx_M6IZs0/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhXx_M6IZs0/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhXx_P3IZug",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhXx_P3IZug/",
+   "title": "Hoy me doy cuenta que ingresar a AA fue lo mejor que pude haber hecho. Tengo el sincero…",
+   "summary": "Hoy me doy cuenta que ingresar a AA fue lo mejor que pude haber hecho. Tengo el sincero deseo de mantenerme dentro de AA, solo por hoy, y sé que Alcohólicos Anónimos esta conmigo hasta que yo quiera, y por hoy, yo quiero. LV marzo/abril 2024, Momentos Perdidos, Pablo G., Atlanta, GA Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-25T12:30:15Z",
+   "first_seen": "2026-12-25T14:56:00Z",
+   "last_seen": "2026-12-25T14:56:00Z",
+   "image": "/assets/cache/ig/DhXx_P3IZug.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhXx_P3IZug",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhXx_P3IZug.webp",
+    "embed_url": "https://www.instagram.com/p/DhXx_P3IZug/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhXx_P3IZug/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhXvB2gAYSm",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhXvB2gAYSm/",
+   "title": "This week Matt welcomes speakers Beth and Tim. Season 2, episode 26.",
+   "summary": "This week Matt welcomes speakers Beth and Tim. Season 2, episode 26.",
+   "lang": "en",
+   "date": "2026-12-25T12:06:05Z",
+   "first_seen": "2026-12-25T14:56:00Z",
+   "last_seen": "2026-12-25T14:56:00Z",
+   "image": "/assets/cache/ig/DhXvB2gAYSm.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhXvB2gAYSm",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhXvB2gAYSm.webp",
+    "embed_url": "https://www.instagram.com/p/DhXvB2gAYSm/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhXvB2gAYSm/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DhVoqygm0Rt",
    "source": "instagram",
@@ -199,8 +290,8 @@
    "source": "instagram",
    "kind": "post",
    "url": "https://www.instagram.com/p/DhVMd6RArOx/",
-   "title": "Seasons Greetings from AA Grapevine",
-   "summary": "Seasons Greetings from AA Grapevine",
+   "title": "Season’s Greetings from AA Grapevine",
+   "summary": "Season’s Greetings from AA Grapevine",
    "lang": "en",
    "date": "2026-12-24T12:25:36Z",
    "first_seen": "2026-12-24T14:58:34Z",
@@ -11123,9 +11214,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17215,
-   "posts": 4151,
+   "posts": 4153,
    "owner_id": "48108439509",
-   "checked": "2026-12-25T00:05:16Z",
+   "checked": "2026-12-25T14:54:36Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-19T13:26:06Z"
   },
@@ -11135,25 +11226,25 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2442,
-   "posts": 3177,
+   "posts": 3178,
    "owner_id": "48275839129",
-   "checked": "2026-12-25T00:05:19Z",
+   "checked": "2026-12-25T14:54:39Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-19T13:26:06Z"
   }
  },
  "removal": {
   "DdhkB_AOd9a": {
-   "checked": "2026-12-20T17:14:49Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DdjDmnFnGVU": {
-   "checked": "2026-12-20T17:14:49Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DdjfEdcjfEc": {
    "checked": "2026-12-21T21:02:39Z"
   },
   "DdloZc4l7Ic": {
-   "checked": "2026-12-20T17:14:49Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DdmAc51F06J": {
    "checked": "2026-12-25T00:05:19Z"
@@ -11165,13 +11256,13 @@
    "checked": "2026-12-21T21:02:39Z"
   },
   "DdrCh86F-sD": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DdrKBZ_l5JQ": {
    "checked": "2026-12-21T21:02:39Z"
   },
   "DdtWyC6Fyfe": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "Ddtu0JsFzEt": {
    "checked": "2026-12-22T02:05:10Z"
@@ -11318,22 +11409,22 @@
    "checked": "2026-12-24T18:41:42Z"
   },
   "DeWjgBJjADC": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DeW7iGUjEov": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DeW7iK0jAxB": {
-   "checked": "2026-12-20T17:14:49Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DeZIS5pDA5z": {
    "checked": "2026-12-25T00:05:19Z"
   },
   "DeZIS7pDJBn": {
-   "checked": "2026-12-20T17:14:49Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DeZPKFUgWFJ": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DebtFyZDdWT": {
    "checked": "2026-12-21T21:02:39Z"
@@ -11534,19 +11625,19 @@
    "checked": "2026-12-25T00:05:19Z"
   },
   "DfHUeVNg1x4": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DfHemxMF5Zg": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DfHemvRl5Jn": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DfHxaWCgr1P": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DfI20rGOTpu": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DfI2-iJu3-8": {
    "checked": "2026-12-25T00:05:19Z"
@@ -11630,13 +11721,13 @@
    "checked": "2026-12-21T16:59:21Z"
   },
   "Dfa_1ebsYrH": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DfbA8Y2GwNg": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "Dfb6ZgtA-xc": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DfcL1OBDRYS": {
    "checked": "2026-12-22T02:05:10Z"
@@ -11678,7 +11769,7 @@
    "checked": "2026-12-21T16:59:21Z"
   },
   "DfhtdVPDQTS": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "Dfj6N0WDezc": {
    "checked": "2026-12-22T15:07:27Z"
@@ -11924,16 +12015,16 @@
    "checked": "2026-12-24T14:57:13Z"
   },
   "DgU1UagDdFS": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DgU1UaMjen1": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DgVFlwAAQew": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DgVGfDaDc-R": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DgVGfFWja5a": {
    "checked": "2026-12-25T00:05:19Z"
@@ -12023,7 +12114,7 @@
    "checked": "2026-12-21T16:59:21Z"
   },
   "DgnIDLdDYuH": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DgnIDL2DXKx": {
    "checked": "2026-12-21T16:59:21Z"
@@ -12062,13 +12153,13 @@
    "checked": "2026-12-24T18:41:42Z"
   },
   "Dgs8IP9v0oc": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DgulRK3IWHr": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "Dguos1KIUh2": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DgxKEELIacF": {
    "checked": "2026-12-21T21:02:39Z"
@@ -12104,10 +12195,10 @@
    "checked": "2026-12-25T00:05:19Z"
   },
   "Dg5JnVRDh9f": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "Dg5JnQYjlfX": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "Dg7dPiEDimk": {
    "checked": "2026-12-22T02:05:10Z"
@@ -12152,7 +12243,7 @@
    "checked": "2026-12-25T00:05:19Z"
   },
   "DhB54gyIQ33": {
-   "checked": "2026-12-20T23:23:52Z"
+   "checked": "2026-12-25T14:54:39Z"
   },
   "DhDLoKUDmgd": {
    "checked": "2026-12-21T16:59:21Z"

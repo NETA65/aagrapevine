@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:06:24Z",
+ "updated": "2026-12-25T14:56:00Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17215,
-   "posts": 4151,
+   "posts": 4153,
    "owner_id": "48108439509",
-   "checked": "2026-12-25T00:05:16Z",
+   "checked": "2026-12-25T14:54:36Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,142 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2442,
-   "posts": 3177,
+   "posts": 3178,
    "owner_id": "48275839129",
-   "checked": "2026-12-25T00:05:19Z",
+   "checked": "2026-12-25T14:54:39Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhXx_M6IZs0",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhXx_M6IZs0/",
+   "title": "“Older AAs who know the record are unanimous in their feeling that an intelligence…",
+   "summary": "“Older AAs who know the record are unanimous in their feeling that an intelligence greater than ours has surely been at work, else we could never have avoided so many pitfalls, could never have been so happily related to our millions of friends in the outside world.” AA Co-Founder, Bill W., August 1945, “Modesty One Plank for Good Public Relations”, The Language of the Heart Daily Quote at…",
+   "lang": "en",
+   "date": "2026-12-25T12:30:17Z",
+   "first_seen": "2026-12-25T14:56:00Z",
+   "image": "/assets/cache/ig/DhXx_M6IZs0.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhXx_M6IZs0",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhXx_M6IZs0.webp",
+    "embed_url": "https://www.instagram.com/p/DhXx_M6IZs0/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhXx_M6IZs0/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Older AAs who know the record are unanimous in their feeling that an intelligence…",
+     "es": "“Older AAs que conocen el registro son unánimes en su sentimiento de que una inteligencia …"
+    },
+    "summary": {
+     "en": "“Older AAs who know the record are unanimous in their feeling that an intelligence greater than ours has surely been at work, else we could never have avoided so many pitfalls, could never have been so happily related to our millions of friends in the outside world.” AA Co-Founder, Bill W., August 1945, “Modesty One Plank for Good Public Relations”, The Language of the Heart Daily Quote at…",
+     "es": "“Older AAs que conocen el registro son unánimes en su sentimiento de que una inteligencia mayor que la nuestra ha estado seguramente en el trabajo, de lo contrario nunca podríamos haber evitado tantas trampas, nunca podría haber estado tan felizmente relacionada con nuestros millones de amigos en el mundo exterior.” AA cofundador, Bill W., agosto de 1945, “Modesty One Plank for Good Public Relations”, El lenguaje del corazón Cita diaria en …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhXx_P3IZug",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhXx_P3IZug/",
+   "title": "Hoy me doy cuenta que ingresar a AA fue lo mejor que pude haber hecho. Tengo el sincero…",
+   "summary": "Hoy me doy cuenta que ingresar a AA fue lo mejor que pude haber hecho. Tengo el sincero deseo de mantenerme dentro de AA, solo por hoy, y sé que Alcohólicos Anónimos esta conmigo hasta que yo quiera, y por hoy, yo quiero. LV marzo/abril 2024, Momentos Perdidos, Pablo G., Atlanta, GA Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-25T12:30:15Z",
+   "first_seen": "2026-12-25T14:56:00Z",
+   "image": "/assets/cache/ig/DhXx_P3IZug.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhXx_P3IZug",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhXx_P3IZug.webp",
+    "embed_url": "https://www.instagram.com/p/DhXx_P3IZug/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhXx_P3IZug/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Today I realize that entering AA was the best I could have done. I have sincere …",
+     "es": "Hoy me doy cuenta que ingresar a AA fue lo mejor que pude haber hecho. Tengo el sincero…"
+    },
+    "summary": {
+     "en": "Today I realize that entering AA was the best I could have done. I have the sincere desire to stay in AA, just for today, and I know that Alcoholics Anonymous is with me until I want, and for today, I want to. LV March / April 2024, Lost Moments, Pablo G., Atlanta, GA Daily Quote at www.aalavina.org",
+     "es": "Hoy me doy cuenta que ingresar a AA fue lo mejor que pude haber hecho. Tengo el sincero deseo de mantenerme dentro de AA, solo por hoy, y sé que Alcohólicos Anónimos esta conmigo hasta que yo quiera, y por hoy, yo quiero. LV marzo/abril 2024, Momentos Perdidos, Pablo G., Atlanta, GA Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhXvB2gAYSm",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhXvB2gAYSm/",
+   "title": "This week Matt welcomes speakers Beth and Tim. Season 2, episode 26.",
+   "summary": "This week Matt welcomes speakers Beth and Tim. Season 2, episode 26.",
+   "lang": "en",
+   "date": "2026-12-25T12:06:05Z",
+   "first_seen": "2026-12-25T14:56:00Z",
+   "image": "/assets/cache/ig/DhXvB2gAYSm.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhXvB2gAYSm",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhXvB2gAYSm.webp",
+    "embed_url": "https://www.instagram.com/p/DhXvB2gAYSm/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhXvB2gAYSm/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "This week Matt welcomes speakers Beth and Tim. Season 2, episode 26.",
+     "es": "Esta semana Matt da la bienvenida a los oradores Beth y Tim. Temporada 2, episodio 26."
+    },
+    "summary": {
+     "en": "This week Matt welcomes speakers Beth and Tim. Season 2, episode 26.",
+     "es": "Esta semana Matt da la bienvenida a los oradores Beth y Tim. Temporada 2, episodio 26."
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhVoqygm0Rt",
    "source": "instagram",
@@ -246,8 +375,8 @@
    "source": "instagram",
    "kind": "post",
    "url": "https://www.instagram.com/p/DhVMd6RArOx/",
-   "title": "Seasons Greetings from AA Grapevine",
-   "summary": "Seasons Greetings from AA Grapevine",
+   "title": "Season’s Greetings from AA Grapevine",
+   "summary": "Season’s Greetings from AA Grapevine",
    "lang": "en",
    "date": "2026-12-24T12:25:36Z",
    "first_seen": "2026-12-24T14:58:34Z",
@@ -271,12 +400,12 @@
    },
    "i18n": {
     "title": {
-     "en": "Seasons Greetings from AA Grapevine",
-     "es": "Saludos de temporadas de AA Grapevine"
+     "en": "Season’s Greetings from AA Grapevine",
+     "es": "Saludos de Temporada de AA Grapevine"
     },
     "summary": {
-     "en": "Seasons Greetings from AA Grapevine",
-     "es": "Saludos de temporadas de AA Grapevine"
+     "en": "Season’s Greetings from AA Grapevine",
+     "es": "Saludos de Temporada de AA Grapevine"
     }
    },
    "machine": [
@@ -2346,7 +2475,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Dgzu3A1IX1k",
@@ -2389,7 +2518,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Dgzu255oWxF",
@@ -2432,7 +2561,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgxKEELIacF",
