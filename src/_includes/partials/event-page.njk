@@ -1,0 +1,396 @@
+{#- Round 37 · the page of ONE event, or of one monthly series — every event /events/ lists has one (but a committee
+    meeting: its page is /meetings/#committee-meeting), built at every build from the data alone
+    (eleventy/event-pages.js eventPagePlan: which page, its tier, its address; eleventy/event-page-model.js
+    eventPageData: what it says). Included by the two templates that write them — all of their pages indexable and in
+    the sitemap (since round 43):
+      src/pages/event-share-leaf.njk    every event (its Event's structured data when it is a "leaf": share.ld);
+      src/pages/event-share-series.njk  a monthly series' page, /events/series/<key>/.
+    `share` is the page's entry (eventPageData: { lang, path, tier, ld, target, hubPath, head, ev, kind, m … }); its
+    model `share.m` gives the keys, the template translates them (macros/event-page.njk). Everything is written in the
+    page — no script needed to read it.
+
+    AN EVENT'S PAGE (round 54: reworked — the owner: "the event pages look so unorganized … or have extra unneeded
+    information"; until then the day, the place and how to join were said four or five times — hero, lede, card,
+    Quick facts, text — and two thirds of the page were blocks that every page shared):
+      · the Event's structured data FIRST in the body (cmEventPageLd: never a meeting link, ID or code, never a
+        person's name), only for a leaf;
+      · the hero, compact (committee.css .evp-hero: it ends under its buttons): its kind (the eyebrow), the title with
+        its day (h1 — the words of the tab's title and of the breadcrumb's last step), ONE line — the day of the week
+        and the time; over several days: the days of the week, the title has the dates — and, while it is to come, at
+        most three actions: Join on <its platform> ("Join online" when the data names none — or "Ask by e-mail for the
+        Zoom link": committee.js askLink), Add to calendar (the FULL Google / Outlook links, the .ics file) and
+        Directions (a real street address). Once it is over: none;
+      · the breadcrumb on one line (Home › Events › [its series ›] the page: its last step is cut with "…" — a
+        series' name too, when the line is short —, and left out below 40rem: the title is right above), then a
+        banner only when something is open or over: "Details to be confirmed" with WHAT is open (its place, its
+        times: the model's openParts), "This event took place on <day>" with the way on — the next date of its
+        series, the next one of its kind, or what is coming up (one span, out of the page's sitemap date);
+      · the lede — one quiet sentence: what it is, the language it is held in (when its title names it, or the data
+        says Spanish), who organizes it, whose calendar it is from (never its day or its place again);
+      · DETAILS (macros facts — "Quick facts" until round 54), the ONE complete block: when, where (with a map), how
+        to join online (the link, the meeting ID and the passcode — an event file's `passcode:` line, shown here and
+        nowhere else —: data-nosnippet + translate="no", gone once it is over), language, cost, who can come,
+        organized by, questions, and "Part of" (its series, its rule — or "Moved from <day>" —, "All dates"). FIRST
+        in the page under the lede (a phone meets it there); from 64rem the right column, which stays in view as
+        every side column of the site does (main.css sticky-aside: never taller than the window) — where the main
+        column has more than the "About" card to stay beside (hasBeside, below);
+      · "About this event" — article.evp-card: its description only (the whole text while it is to come — without
+        the sentences that say how to join when its Details give the passcode with the link or the meeting ID: the
+        model's `about` —; once it is over its summary without those sentences — withoutJoinDetails — and never
+        its body), then "View flyer" (only for a flyer without a picture), its outside pages, each named for what it
+        is ("Event page on neta65.org", "Grapevine's calendar listing", the event's own website: the model's `links`
+        — once it is over none for the committee's own workshops, the information pages of an event the committee
+        does not organize) and Share. Left out when it has no text, no outside page and no flyer without a picture —
+        and with it the "Automatic translation" note, which is printed only under a translated text (a flyer with a
+        picture is the section below, which then carries the page's Share button; on paper its address prints all
+        the same: .evp-paper-links, in the card or alone);
+      · its flyer: large enough to read while it is to come (macros flyerBig: the column's width up to 28rem — a
+        landscape flyer the whole column —, it opens the viewer); once it is over SMALL again, with "View flyer"
+        (macros flyerSmall — a privacy ruling: a flyer may print a meeting's ID and passcode, or a member's phone);
+      · a series' date: the dates around its own as chips (macros chips), "All dates";
+      · "Useful links" — the rows of its KIND, compact, in the kind's own order (macros useful; the model reads the
+        ONE list, eleventy/event-pages.js EVENT_KINDS resources): its agenda, its presentation with "Start the
+        presentation", the booth display with "Start the display", its Bingo cards made for this event (while it is
+        to come — the workshops, the booth, a GSR/DCM orientation), its guides, the booth's tools. A list of more
+        than six rows shows five and folds the rest ("More resources (N)": a native <details>). The Bingo cards
+        ALONE (an assembly, an ACM) are no card: one quiet line in the page's foot;
+      · "More events" — ONE section, data-lastmod="skip" (it changes with the other events, not with this page): the
+        next of its kind first (tagged), then the events near ITS day; once it is over the next of its kind and past
+        ones like it, their flyers as thumbnails. "See all events" once, in its heading. The committee's meeting as a
+        quiet line;
+      · a workshop's "Similar events" (data-lastmod="skip"; to come or over — the model's `similar`): past events of
+        its kind as small cards with their flyers' thumbnails, then the flyers of OTHER similar events as tiles that
+        open the viewer (macros flyerTiles) — nothing twice, never its own flyer nor one of its own series;
+      · the magazines of its month, only when an issue of that month is out — and on EVERY date of the Grapevine
+        Meeting still to come Grapevine's issue (we read a story from it): its month's when that one is out, else the
+        newest one under its own name;
+      · one line "Subscribe to the calendar" (div#subscribe: /events/#subscribe, a series' date: its series' page's
+        card) — beside it the Bingo cards' line on a page whose kind lists nothing else — and the way back to its
+        card on /events/ (a.evp-back). The flyer viewer (data-nosnippet).
+
+    A SERIES' PAGE (/events/series/<key>/ — round 54: of one family with its dates' pages, the same parts in the same
+    places; until then how to join was in a card and in Details, its next six dates were six cards and then the first
+    six chips, and "Get ready" led with a Bingo card on every series):
+      · the hero, compact: its kind, its title, its rule, and at most three actions — Join on <its platform> (held
+        online) or Directions (a real street address; a series held both ways keeps Join, and the way there is its Details'
+        "Map"), "Add the next date to calendar" (the menu adds that date only), and "Subscribe to every date"
+        (→ #subscribe, the card at the foot of the page). "See all events" is the breadcrumb's and the foot's;
+      · the breadcrumb (its last step: the series' title alone — the site's graph keeps the page's whole title), the
+        lede — what it is, its language when its title names it, and its NEXT date (how often and who organizes it:
+        the hero's line and Details);
+      · DETAILS: what, when (its rule), where with a map, how to join (a real Join button, the meeting ID or code:
+        data-nosnippet + translate="no"), language, cost, who organizes it, who to write to;
+      · "About this event" — article.evp-card: its summary, its outside page named for what it is ("Website:
+        citywidedallasaa.org" — until then "The organizers' website" on a page that names our committee as the
+        organizer), Share; its flyer, large, ONCE;
+      · ONE dates section (#evp-all-dates, where /events/' "See all dates" lands; its heading: evp-dates-h): its next
+        date as a card (to that date's page), then EVERY date to come as chips by year — under each year what changed
+        about its dates (a date moved, one cancelled: its notice, a month the rule skips — through the lists' last
+        month) —, then its dates that are over and still have a page. Its own content: in the page's sitemap date;
+      · "Useful links" (the rows of its kind, as on its dates' pages), "More events" (data-lastmod="skip"), a workshop
+        series' "Similar events", the magazines of its next date's month when an issue of it is out (the Grapevine
+        Meeting: Grapevine's issue always), and the FULL calendar subscription (#subscribe: the hero's button lands on
+        it), then the way back to /events/ (a.evp-back). -#}
+{% import "macros/ui.njk" as ui with context %}
+{% import "macros/event-page.njk" as evp with context %}
+{%- set m = share.m -%}
+{%- set ev = share.ev -%}
+{%- set series = m.mode == "series" -%}
+{%- set tone = ev | eventTone -%}
+{%- set selfAbs = page.url | siteUrl(site) -%}
+{#- (round 50: an event's day and time in its own page's words — its Details' "When": never "see event details" here,
+    on the details themselves) -#}
+{%- set when = m.when -%}
+{%- set title = share.series.title if series else ev.title -%}
+{%- set h1 = title if series else share.head.title -%}
+{%- set kindName = share.kind.label | t(lang) -%}
+{#- (round 50: its Event's inLanguage is the language its Details say — m.held: "English and Spanish" → ["en", "es"]) -#}
+{%- if share.ld %}{%- set ld = ev | cmEventPageLd(site, lang, selfAbs, m.held) -%}{% if ld %}<script type="application/ld+json">{{ ld | rpJson | safe }}</script>{% endif %}{% endif %}
+{#- (round 50) the hero's line: its day for machines too (<time datetime>: m.heroIso, its start), and its " · " never
+    starting a line; (round 54's review) its time with its zone in one piece, a range never cut at its dash (cmGlueWhen) -#}
+{%- set heroLine = m.hero | cmGlueWhen -%}
+{%- set heroSub = ('<time datetime="' + m.heroIso + '">' + heroLine + '</time>') if m.heroIso else heroLine -%}
+{#- (round 54: the kind is named ONE way on the page — this eyebrow and the Details' "What"; none for an event the rules
+    cannot place, nor for a listing of a magazine's calendar: m.eyebrow "") -#}
+{%- set eyebrow = kindName if series else ((m.eyebrow | t(lang)) if m.eyebrow else "") -%}
+{#- The hero's actions (the menu's panel hangs below the hero — committee.css: the hero lets it show while it is open).
+    An event: Join on <platform> / Ask for the link, Add to calendar, Directions — none once it is over. A series' page:
+    Join (held online) or Directions, "Add the next date to calendar" (the menu adds its next date and nothing else) and
+    "Subscribe to every date" (its own button: → #subscribe, the full card at the page's foot, which brings every date). -#}
+{% call ui.pageHero(lang, h1 | cmGlueRange(true) | safe, heroSub, "repeat" if series else "calendar-days", eyebrow, { class: "evp-hero" }) %}
+  {%- if series or not ev.past %}
+  <div class="hero-actions evp-hero-actions">
+    {%- if ev.online %}
+    {#- (round 54's review: ONE wording for the way in — "Join on Zoom" here, on a series' page and on its dates' pages
+        alike, and on the Details' own button; "Join online" only when the data names no platform) -#}
+    <a class="btn-light" href="{{ ev.online }}" target="_blank" rel="noopener">{% icon "video", "size-4" %} {{ ("committee.meeting.join" | t(lang, { platform: ev.platform })) if ev.platform else ("committee.events.join_online" | t(lang)) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+    {%- elif ev.askLink %}
+    {#- (round 46) online, its link shared on request: "Ask by e-mail for the Zoom link", an e-mail to its contact -#}
+    <a class="btn-light" href="{{ ev.askLink.href }}" data-ev-ask>{% icon "mail", "size-4" %} {{ ev.askLink.label }}</a>
+    {%- endif %}
+    <details class="cm-menu">
+      <summary class="{{ 'btn-on-dark' if (ev.online or ev.askLink) else 'btn-light' }}">{% icon "calendar-plus", "size-4" %} {{ ("evpage.add_next" if series else "common.add_to_calendar") | t(lang) }}</summary>
+      <div class="cm-menu-panel">
+        <a href="{{ ev.gcal }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+        <a href="{{ ev.outlook }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+        <button type="button" data-cm-ics="{{ ev.icsData | json }}" data-cm-js>{% icon "download", "size-4" %} {{ "committee.cal.ics_file" | t(lang) }}</button>
+        <p class="cm-menu-note" data-cm-js>{{ ("committee.cal.reminder_day" if ev.allDay else "committee.cal.reminder_timed") | t(lang) }}</p>
+      </div>
+    </details>
+    {#- (three actions at most: a series held online AND at a street address keeps Join, "Add the next date" and
+        "Subscribe to every date" — the way there is its Details' "Map" link then; an event's page has no fourth) -#}
+    {%- if m.directions and not (series and ev.online) %}
+    <a class="btn-on-dark" href="{{ m.directions }}" target="_blank" rel="noopener">{% icon "map", "size-4" %} {{ "evpage.directions" | t(lang) }}<span class="sr-only"> — {{ "evpage.map_aria" | t(lang, { place: ev.location }) }} ({{ "common.external" | t(lang) }})</span></a>
+    {%- endif %}
+    {#- (a series' page: every date at once — the calendar subscription, the card at the foot of the page) -#}
+    {%- if series %}
+    <a class="btn-on-dark" href="#subscribe">{% icon "calendar-sync", "size-4" %} {{ "evpage.sub_every" | t(lang) }}</a>
+    {%- endif %}
+  </div>
+  {%- endif %}
+{% endcall %}
+
+{#- ============================================================ THE BODY (round 54: an event's page and a series'
+     page are one family — the same parts in the same places) -#}
+{#- (the body is as wide as the hero's title column: no blank strip on the right from 1280px) -#}
+<div class="container-page section pt-5 sm:pt-6 evp-page">
+  {#- (its last step: the page's own title — with its day —, as the site's graph names it: base.njk) -#}
+  {{ evp.crumbs(m.crumbs, title if series else share.head.title) }}
+  {{ evp.banners(m.banners) }}
+  {{ evp.lede(m.lede, m.lede.title, share.kind.phrase | t(lang)) }}
+
+  {#- its own words: the whole description while it is to come (a meeting ID, Meet code, passcode or meeting address
+      in it: never quoted by search engines — cmNoSnippet); once it is over, its summary without how to join -#}
+  {#- (a series' page: the series' own summary) -#}
+  {#- (round 54) …and while it is to come, beside a COMPLETE "Join online" row in its Details — the link or the meeting
+      ID AND the passcode, an event file's `passcode:` line —, its text WITHOUT the sentences that say how to join
+      (the model's `about`: its Markdown read line by line, lists and links kept; a paragraph left with nothing goes):
+      Details says it all, once. Every other event's text is printed exactly as it is written (m.about is null). -#}
+  {%- set evBody = m.about.body if m.about else ev.body -%}
+  {%- set evSummary = m.about.summary if m.about else ev.summary -%}
+  {%- set hasText = share.series.summary if series else (m.summary if ev.past else (evBody or evSummary)) -%}
+  {%- set flyerOnly = m.flyer and not m.flyer.thumb -%}
+  {%- set hasAbout = hasText or flyerOnly or (m.links | length) -%}
+  {%- set hasMain = series or hasAbout or m.flyer or (m.chips | length) or (m.useful | length) -%}
+  <div class="evp-top{{ ' is-solo' if not hasMain }}">
+    {#- Details first in the page (a phone, a screen reader and a search engine meet them right under the lede); from
+        64rem the right column (committee.css .evp-top), in view while the main column scrolls — the site's own rule
+        for a side column, main.css sticky-aside (round 54's review: never taller than the window, it ends above the
+        language banner, off at 130 %+ text). Alone on the page (is-solo) it is no side column.
+        (round 54's second review) …and it stays in view only where the main column has MORE than the "About" card
+        to stay beside — the flyer's own section (a flyer with a picture), a series' date's chips, useful links, a
+        series' page (its dates): hasBeside. Beside the About card alone the main column is shorter than the Details
+        (the four Area Chairs meetings: a 240px card beside a 562px one), nothing scrolls beside them, and the rule
+        only capped the column at the window's height — its last row under the fade, a scrollbar of its own — where
+        the whole card was in the page before round 54. -#}
+    {%- set hasBeside = series or (m.flyer and m.flyer.thumb) or (m.chips | length) or (m.useful | length) -%}
+    <div class="evp-top-facts{{ ' sticky-aside' if (hasMain and hasBeside) }}">{{ evp.facts(m.facts) }}</div>
+    {%- if hasMain %}
+    <div class="evp-top-main min-w-0">
+      {%- if hasAbout %}
+      <article class="card card-pad evp-card{{ ' evp-series-card' if series }} ev-accent ev-tone-{{ tone }}" aria-labelledby="evp-about-h">
+        {#- (round 54's second review: its icon steps aside at 150 % text on a phone under 24rem — lt-fold, the house
+            class: areas/access.css —, where "More information" / "Más información" broke its last letter beside it) -#}
+        <h2 id="evp-about-h" class="card-h"><span class="text-gv lt-fold">{% icon "text", "size-5" %}</span>{{ ("evpage.sec.about" if hasText else "evpage.sec.info") | t(lang) }}</h2>
+        {%- set foreign = not ev.ownWords and ev.item.lang and ev.item.lang != lang and ev.item.lang != "und" and not (ev.item | machineFor(lang)) -%}
+        {% if series %}
+        <p class="evp-text mt-3 text-[0.95rem] leading-relaxed text-muted">{{ share.series.summary | escape | cmNoSnippet | cmGlueTimes | safe }}</p>
+        {% elif ev.past %}
+        {% if m.summary %}<p class="evp-text mt-3 text-[0.95rem] leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ m.summary | excerpt(2000) | escape | cmNoSnippet | cmGlueTimes | safe }}</p>{% endif %}
+        {% elif evBody %}
+        {#- (round 50, print-5) on paper each link of its text prints its address after its words ("Agenda
+            (docs.google.com/document/d/…)"): the md filter's `paper` option, as the bulletin's posts (committee.css) -#}
+        <div class="evp-text prose-site cm-md mt-3 max-w-none text-[0.95rem]"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ evBody | md({ h: 3, lang: lang, name: ev.title, paper: { site: site.url, page: selfAbs } }) | cmNoSnippet | cmGlueTimes | safe }}</div>
+        {% elif evSummary %}
+        <p class="evp-text mt-3 text-[0.95rem] leading-relaxed text-muted"{% if foreign %} lang="{{ ev.item.lang }}"{% endif %}>{{ evSummary | excerpt(2000) | escape | cmNoSnippet | cmGlueTimes | safe }}</p>
+        {% endif %}
+        {#- (round 54: the original-language mark and "Automatic translation" only under a text they speak of — a page
+            whose title alone was translated showed "EN" and the note over nothing) -#}
+        {% if hasText and not ev.ownWords and ((ev.item | machineFor(lang)) or foreign) %}<p class="mt-1.5 flex flex-wrap items-center gap-1.5">{{ ui.langPill(ev.item, lang) }}{{ ui.autoNote(ev.item, lang) }}</p>{% endif %}
+        {#- (round 50, print-5) on paper the buttons are left off the sheet: the flyer's and the outside pages' addresses
+            instead, to type in -#}
+        {%- if m.flyer or (m.links | length) %}
+        <p class="evp-paper-links hidden print:block mt-3 text-sm text-ink">
+          {%- if m.flyer %}<span class="block">{{ "committee.events.flyer" | t(lang) }}: <span class="break-all" translate="no">{{ m.flyer.view | paperUrl(site) }}</span></span>{% endif %}
+          {#- (a site's home page — "Website: citywidedallasaa.org" — is its address already: printed once.
+              (round 54's second review) …and the two names that END with the host — "Event website: {host}",
+              "Website: {host}" — never say it twice: when the address is more than the bare host, the name's words
+              and then the address in the host's place, "Event website: aaelpaso.org/home" — it printed "Event
+              website: aaelpaso.org: aaelpaso.org/home". Every other name keeps ": <address>" after it.) -#}
+          {%- for l in m.links %}{% set lPaper = l.href | paperUrl(site) %}{% set lEndsInHost = l.key == "evpage.link.event_site" or l.key == "evpage.link.website" %}<span class="block">{% if lEndsInHost and lPaper != l.host %}{{ l.key | t(lang, { host: "" }) }}<span class="break-all" translate="no">{{ lPaper }}</span>{% else %}{{ l.key | t(lang, { host: l.host }) }}{% if lPaper != l.host %}: <span class="break-all" translate="no">{{ lPaper }}</span>{% endif %}{% endif %}</span>{% endfor -%}
+        </p>
+        {%- endif %}
+        <div class="evp-btns evp-card-btns">
+          {#- ("View flyer" only when the flyer has no picture to show below: a picture AND a button opened one file) -#}
+          {% if flyerOnly %}{{ ui.flyerButton(m.flyer, title, lang) }}{% endif %}
+          {%- for l in m.links %}
+          <a class="btn-secondary btn-sm{{ ' ev-org-btn' if l.main }}" href="{{ l.href }}" target="_blank" rel="noopener">{% icon "external-link", "size-4" %} <span>{{ l.key | t(lang, { host: l.host }) }}</span> <span aria-hidden="true">↗</span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+          {%- endfor %}
+          <button type="button" class="btn-ghost btn-sm" data-js-only data-share="{{ selfAbs }}" data-share-title="{{ title }}" data-share-text="{{ when }}">{% icon "share-2", "size-4" %}<span>{{ "common.share" | t(lang) }}</span></button>
+        </div>
+      </article>
+      {%- elif m.flyer %}
+      {#- (no card: nothing is written about it and its flyer is the picture below, which is left off paper — the
+          flyer's address prints all the same, as in a card: an event whose flyer is all the page has, once it is
+          over, printed no way to it) -#}
+      <p class="evp-paper-links hidden print:block text-sm text-ink"><span class="block">{{ "committee.events.flyer" | t(lang) }}: <span class="break-all" translate="no">{{ m.flyer.view | paperUrl(site) }}</span></span></p>
+      {%- endif %}
+
+      {#- its flyer: large enough to read while the event is to come; once it is over small again, with "View flyer"
+          (m.flyer.small — a privacy ruling of round 54's review: macros flyerSmall). A page with no "About" card
+          (its flyer is all it has) keeps its Share button here. -#}
+      {%- if m.flyer and m.flyer.thumb %}
+      {%- set flyerShare = null if hasAbout else { url: selfAbs, title: title, text: when } -%}
+      {%- if m.flyer.small %}{{ evp.flyerSmall(m.flyer, title, flyerShare) }}{% else %}{{ evp.flyerBig(m.flyer, title, flyerShare) }}{% endif %}
+      {%- endif %}
+
+      {#- a series' page: ONE dates section — its next date as a card, EVERY date still to come by year (each a link to
+          its own page, a moved one marked; under each year what changed: a date moved, one cancelled — its notice —, a
+          month the rule skips), then its dates that are over and still have a page (events.json keeps them 90 days:
+          the only links to some of those pages). /events/' "See all dates" lands here (#evp-all-dates). Its own
+          content: in the page's sitemap date. -#}
+      {%- if series and (m.every or (m.pastDates | length)) %}
+      <section id="evp-all-dates" class="card card-pad evp-dates" aria-labelledby="evp-dates-h">
+        <h2 id="evp-dates-h" class="card-h"><span class="text-gv">{% icon "calendar-range", "size-5" %}</span>{{ "evpage.sec.dates_h" | t(lang) }}</h2>
+        {%- if m.nextDate %}{{ evp.minis([m.nextDate], false, "evp-minis-1 evp-next-date") }}{% endif %}
+        {%- if m.every %}
+        {#- (off paper: "Pick a date to open its page." says nothing on a sheet) -#}
+        <p class="mt-4 text-sm text-muted print:hidden">{{ "evpage.sec.all_dates_sub" | t(lang) }}</p>
+        {%- for y in m.every.years %}
+        {%- if (y.dates | length) or (y.notes | length) %}
+        <h3 class="evp-all-year">{{ y.year }}</h3>
+        {%- if y.dates | length %}
+        <ul class="ev-series-dates evp-chip-list" role="list">
+          {%- for d in y.dates %}
+          <li>{% if d.href %}<a class="ev-series-date" href="{{ d.href }}">{% else %}<span class="ev-series-date">{% endif %}<time datetime="{{ d.iso }}">{{ d.label }}</time><span class="sr-only">{{ d.tail }}</span>{% if d.moved %} <span class="ev-series-moved">{{ "evlist.moved" | t(lang) }}</span>{% endif %}{% if d.href %}</a>{% else %}</span>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- if y.notes | length %}
+        <ul class="ev-series-notes evp-all-notes" role="list">
+          {%- for n in y.notes %}
+          {%- set nIcon = { cancelled: "calendar-x", moved: "calendar-sync", skipped: "calendar-minus" }[n.type] %}
+          <li>{% icon nIcon, "mt-0.5 size-4 shrink-0" %}<span>
+            {%- if n.type == "moved" %}{% if n.href %}<a class="link" href="{{ n.href }}">{% endif %}{{ "evlist.note_moved" | t(lang, { from: n.from, to: n.to }) }}{% if n.href %}</a>{% endif %}
+            {%- elif n.type == "cancelled" %}<a class="link" href="{{ n.href }}">{{ "evlist.note_cancelled" | t(lang, { day: n.day }) }}</a>
+            {%- else %}{{ "evlist.note_skipped" | t(lang, { day: n.day }) }}{% endif -%}
+          </span></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- endif %}
+        {%- endfor %}
+        {%- endif %}
+        {%- if m.pastDates | length %}
+        <h3 id="evp-pastdates-h" class="evp-all-year">{{ "evpage.sec.past_dates" | t(lang) }}</h3>
+        <ul class="ev-series-dates evp-chip-list evp-past-dates" role="list">
+          {%- for d in m.pastDates %}
+          <li><a class="ev-series-date" href="{{ d.href }}"><time datetime="{{ d.iso }}">{{ d.label }}</time><span class="sr-only">{{ d.tail }}</span></a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </section>
+      {%- endif %}
+
+      {#- a series' date: the dates around its own (they change with the series, not with this page: out of the sitemap's
+          date). One heading for them all — "Dates around this one": on a date that is over the list starts with that
+          past date itself, so it was never "Next dates" (round 54's review). -#}
+      {%- if m.chips | length %}
+      <section class="card card-pad evp-chips" aria-labelledby="evp-dates-h" data-lastmod="skip">
+        <h2 id="evp-dates-h" class="card-h"><span class="text-gv">{% icon "calendar-range", "size-5" %}</span>{{ "evpage.sec.dates_near" | t(lang) }}</h2>
+        {{ evp.chips(m.chips, m.seriesHref) }}
+      </section>
+      {%- endif %}
+
+      {{ evp.useful(m.useful) }}
+    </div>
+    {%- endif %}
+  </div>
+
+  {#- the other events (they change with those events, not with this page: out of the sitemap's date) -#}
+  {%- set nm = m.meeting -%}
+  {%- if (m.more | length) or nm %}
+  <div class="evp-more" data-lastmod="skip">
+    <section aria-labelledby="evp-coming-h">
+      {{ evp.head("evp-coming-h", "evpage.sec.more_events" | t(lang), "", "calendar-days", "", "/events/" | lurl(lang), "committee.events.page_all" | t(lang)) }}
+      {#- (the grid's columns fit the count from 64rem: one card alone its own width, two or four two to a row, three
+          three to a row. Between 40rem and 64rem every count is two to a row — three cards are two and one there) -#}
+      {%- set n = m.more | length -%}
+      {% if n %}{{ evp.minis(m.more, true, "evp-minis-1" if n == 1 else ("sm:grid-cols-2" if (n == 2 or n == 4) else "sm:grid-cols-2 lg:grid-cols-3")) }}{% endif %}
+      {#- (round 39) data-gv-meeting: rolled on to the next date in the browser once this one is over — also in a copy saved
+          for offline use (app.js GV.meetingLines; "weekday": the build's whenLabel, no year) -#}
+      {#- (the committee's meeting of the event's own month, with its year — or the next one: the model's `meeting`) -#}
+      {% if nm and nm.href %}<p class="mt-4 flex items-start gap-2 text-sm text-muted">{% icon "users", "mt-0.5 size-4 shrink-0 text-faint" %}<a class="link tap-link" href="{{ nm.href }}">{{ "evpage.sec.month_meeting" | t(lang, { when: nm.when }) }}</a></p>
+      {%- elif nm %}<p class="mt-4 flex items-start gap-2 text-sm text-muted">{% icon "users", "mt-0.5 size-4 shrink-0 text-faint" %}<a class="link tap-link" href="{{ '/meetings/#committee-meeting' | lurl(lang) }}"><span data-gv-meeting="{{ meeting.rule | json }}" data-at="{{ nm.start }}" data-tpl="{{ 'evpage.sec.next_meeting' | t(lang, { when: '{date} · {time}' }) }}" data-date="weekday">{{ "evpage.sec.next_meeting" | t(lang, { when: nm.when }) }}</span></a></p>{% endif %}
+    </section>
+  </div>
+  {%- endif %}
+
+  {#- a workshop's similar events (the model's `similar`; they change with those events: out of the sitemap's date):
+      past ones of its kind as cards with their flyers' thumbnails, then the flyers of other similar events as tiles
+      (round 54's second review: over ONE tile the tiles' heading is for one — "Flyer of another similar event";
+      "Flyers of other similar events" stood over a single flyer on the five writing workshops' pages) -#}
+  {%- set sim = m.similar -%}
+  {%- if sim %}
+  <section class="evp-similar" aria-labelledby="evp-similar-h" data-lastmod="skip">
+    {{ evp.head("evp-similar-h", "evpage.sec.similar" | t(lang), "", "history", "", "/documents/?cat=flyer" | lurl(lang), "evpage.sec.flyers_all" | t(lang)) }}
+    {%- set n = sim.events | length -%}
+    {% if n %}{{ evp.minis(sim.events, true, "evp-minis-1" if n == 1 else ("sm:grid-cols-2" if n == 2 else "sm:grid-cols-2 lg:grid-cols-3")) }}{% endif %}
+    {%- if sim.flyers | length %}
+    <h3 class="evp-similar-sub">{{ ("evpage.sec.flyer_one" if (sim.flyers | length) == 1 else "evpage.sec.flyers") | t(lang) }}</h3>
+    {{ evp.flyerTiles(sim.flyers) }}
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  {#- the magazines of its month, only when an issue of that month is out (the model: never two "Coming soon" tiles,
+      never once it is over); on the Grapevine Meeting's pages — its series' page and every date of it still to come,
+      whatever its month (m.latest) — Grapevine's issue too (we read a story from it): its month's among them when it
+      is out, else Grapevine's newest issue, alone and under its own name when no issue of its month is out -#}
+  {%- set mo = m.month -%}
+  {%- set newest = (db.articles.items | homeLatestIssue(m.latest, 0, db.articles.issues, lang)) if m.latest else null -%}
+  {%- set showNewest = newest and newest.key and not (mo and mo.gv and mo.key == newest.key) -%}
+  {%- if mo or showNewest %}
+  {#- (the month inside a sentence: "The magazines in December 2026", "Las revistas de diciembre de 2026") -#}
+  {%- set monthName = ev.monthLabel if lang == "en" else (ev.monthLabel.charAt(0) | lower) + ev.monthLabel.slice(1) -%}
+  {%- set moH = ("evpage.sec.month_h" | t(lang)) if (mo and mo.current) else ("evpage.sec.month_h_of" | t(lang, { month: monthName })) -%}
+  {%- set moEyebrow = ("evpage.sec.month" | t(lang)) if (mo and mo.current) else ("evpage.sec.month_of" | t(lang, { month: monthName })) -%}
+  {%- set tiles = (1 if (mo and mo.gv) else 0) + (1 if (mo and mo.lv) else 0) + (1 if showNewest else 0) -%}
+  <section class="evp-month" aria-labelledby="evp-month-h" data-lastmod="skip">
+    {{ evp.head("evp-month-h", moH if mo else ("evpage.sec.newest_h" | t(lang, { mag: "Grapevine" if m.latest == "gv" else "La Viña" })), moEyebrow if mo else "", "book-open", "", mo.toolkit if mo else "", ("evpage.sec.toolkit" | t(lang, { month: monthName })) if (mo and mo.toolkit) else "") }}
+    <div class="mt-5 grid gap-3{{ ' evp-minis-1' if tiles == 1 else (' sm:grid-cols-2' if tiles == 2 else ' sm:grid-cols-2 lg:grid-cols-3') }}">
+      {% if mo and mo.gv %}{{ evp.issue(mo.gv, "gv") }}{% endif %}
+      {% if mo and mo.lv %}{{ evp.issue(mo.lv, "lv") }}{% endif %}
+      {#- (round 50: the newest issue is out — it has its stories —, never "Coming soon": without its page yet, /read/'s
+          section of it) -#}
+      {% if showNewest %}
+      {%- set newestUrl = newest.url if newest.url else (("/read/#" + m.latest + "-current") | lurl(lang)) %}
+      {{ evp.issue({ label: newest.label | homeIssueLabel(lang), theme: newest.topic, themeLang: newest.topicLang, url: newestUrl, ext: (true if newest.url else false), cover: newest.cover, soon: false }, m.latest, "evpage.sec.latest" | t(lang)) }}{% endif %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {#- one line to the calendar subscription (the full card is /events/' and a series' page's) and the way back -#}
+  {#- (round 54's review) The Bingo cards made for this event, when they are ALL its kind's page would list (m.bingo: an
+      Area assembly, an ACM — the committee brings a table): one quiet line here, beside the calendar's, never a
+      "Useful links" card of its own for one row. The same link as the row's (the builder filled in: data-evp-bingo). -#}
+  {%- set bingoLine -%}
+  {%- if m.bingo %}<a class="tap-link evp-foot-bingo inline-flex items-center gap-1.5" href="{{ m.bingo }}" data-evp-bingo>{% icon "grid-3x3", "size-4 shrink-0" %}<span>{{ "evpage.sec.bingo" | t(lang) }}</span></a>{% endif %}
+  {%- endset -%}
+  {%- if series %}
+  {#- a series' page: the full calendar subscription (the hero's "Subscribe to every date" lands on it) -#}
+  <div id="subscribe" class="evp-sub">{% cmSubscribe lang, site %}</div>
+  {#- (a series whose kind lists the Bingo cards alone — none today: the same line under the card, off paper as the
+      card is — a link without its address) -#}
+  {%- if m.bingo %}<p class="evp-foot-more mt-5 print:hidden">{{ bingoLine | safe }}</p>{% endif %}
+  <p class="mt-5"><a class="link tap-link evp-back inline-flex items-center gap-1.5" href="{{ share.target }}">{% icon "arrow-left", "size-4 shrink-0" %}{{ "evpage.back" | t(lang) }}</a></p>
+  {%- else %}
+  <div id="subscribe" class="evp-foot">
+    <a class="link tap-link inline-flex items-center gap-1.5 font-semibold" href="{{ (m.seriesHref + '#subscribe') if m.seriesHref else ('/events/#subscribe' | lurl(lang)) }}">{% icon "calendar-sync", "size-4 shrink-0" %}{{ "evpage.subscribe" | t(lang) }}{% icon "arrow-right", "size-4 shrink-0" %}</a>
+    {{ bingoLine | safe }}
+  </div>
+  <p class="mt-1"><a class="link tap-link evp-back inline-flex items-center gap-1.5" href="{{ share.target }}">{% icon "arrow-left", "size-4 shrink-0" %}{{ "evpage.back" | t(lang) }}</a></p>
+  {%- endif %}
+</div>
+
+<div data-nosnippet>{% cmPreviewDialog lang %}</div>

@@ -1,0 +1,1334 @@
+{
+ "source": "manual_events",
+ "updated": "2026-12-25T12:08:43Z",
+ "attempted": "2026-12-25T12:08:43Z",
+ "ok": true,
+ "error": null,
+ "changes": {
+  "added": 0,
+  "removed": 0,
+  "held": 0
+ },
+ "stats": {
+  "files": 28,
+  "new": 0,
+  "problems": 0,
+  "errors": []
+ },
+ "items": [
+  {
+   "id": "ev:manual:2027-11-10-gv-area-chairs-service-meeting",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-11-10-gv-area-chairs-service-meeting",
+   "title": "Grapevine Area Chairs Service Meeting",
+   "summary": "One of AA Grapevine's four 2027 service meetings for Area Grapevine chairs, on Zoom. 4–5 PM Eastern · 3–4 PM Central · 2–3 PM Mountain · 1–2 PM Pacific. Anyone interested is welcome to join: write to grapevine@neta65.org for the Zoom link.",
+   "lang": "en",
+   "date": "2027-11-10T21:00:00Z",
+   "first_seen": "2026-12-10T21:57:54Z",
+   "last_seen": "2026-12-25T00:05:10Z",
+   "image": null,
+   "tags": [
+    "grapevine",
+    "area-chairs"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-11-10T21:00:00Z",
+    "end": "2027-11-10T22:00:00Z",
+    "all_day": false,
+    "location": null,
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "One of AA Grapevine's four 2027 service meetings for Area Grapevine chairs, on Zoom.\n\n4–5 PM Eastern · 3–4 PM Central · 2–3 PM Mountain · 1–2 PM Pacific.\n\nAnyone interested is welcome to join: write to grapevine@neta65.org for the Zoom link.",
+    "slug": "2027-11-10-gv-area-chairs-service-meeting",
+    "file": "content/events/2027-11-10-gv-area-chairs-service-meeting.md",
+    "type": "service-meeting",
+    "online": true,
+    "platform": "Zoom",
+    "contact": "grapevine@neta65.org",
+    "host": "gv",
+    "own_i18n": {
+     "title": {
+      "es": "Reunión de servicio de coordinadores de Grapevine de Área (en inglés)"
+     },
+     "summary": {
+      "es": "Una de las cuatro reuniones de servicio de 2027 de AA Grapevine para los coordinadores de Grapevine de las Áreas, por Zoom. 4–5 p. m. hora del Este · 3–4 p. m. hora del Centro · 2–3 p. m. hora de la Montaña · 1–2 p. m. hora del Pacífico. Si te interesa, puedes unirte: escribe a grapevine@neta65.org para pedir el enlace de Zoom."
+     },
+     "body_md": {
+      "es": "Una de las cuatro reuniones de servicio de 2027 de AA Grapevine para los coordinadores de Grapevine de las Áreas, por Zoom.\n\n4–5 p. m. hora del Este · 3–4 p. m. hora del Centro · 2–3 p. m. hora de la Montaña · 1–2 p. m. hora del Pacífico.\n\nSi te interesa, puedes unirte: escribe a grapevine@neta65.org para pedir el enlace de Zoom."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-10-10-neta65-fall-acm",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-10-10-neta65-fall-acm",
+   "title": "Fall ACM 2027",
+   "summary": "NETA 65's fall Area Committee Meeting (ACM), three weeks after the Fall Assembly. The host group will be announced.",
+   "lang": "en",
+   "date": "2027-10-10T17:00:00Z",
+   "first_seen": "2026-10-26T14:35:09Z",
+   "last_seen": "2026-12-22T08:02:49Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "acm",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-10-10T17:00:00Z",
+    "end": "2027-10-10T22:00:00Z",
+    "all_day": false,
+    "location": "Venue to be announced",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "NETA 65's fall Area Committee Meeting (ACM), three weeks after the Fall Assembly. The host group will be announced.",
+    "slug": "2027-10-10-neta65-fall-acm",
+    "file": "content/events/2027-10-10-neta65-fall-acm.md",
+    "tentative": true,
+    "own_i18n": {
+     "title": {
+      "es": "ACM de Otoño 2027"
+     },
+     "summary": {
+      "es": "La reunión de otoño del Comité de Área de NETA 65 (ACM), tres semanas después de la Asamblea de Otoño. El grupo anfitrión se anunciará más adelante."
+     },
+     "body_md": {
+      "es": "La reunión de otoño del Comité de Área de NETA 65 (ACM), tres semanas después de la Asamblea de Otoño. El grupo anfitrión se anunciará más adelante."
+     },
+     "location": {
+      "es": "Lugar por anunciarse"
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-09-17-neta65-fall-assembly",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/fall-assembly-service-workshop-assembly/",
+   "title": "NETA 65 Fall Assembly & Service Workshop 2027",
+   "summary": "Area 65 assembly (Panel 77). District 64 has confirmed as co-host. Saturday: all day (times to be announced). Sunday: 8 AM to 12 PM. Friday night: no activity at the hotel; the host districts may hold something at a nearby group (to be confirmed).",
+   "lang": "en",
+   "date": "2027-09-17",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "assembly",
+    "neta65",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-09-17",
+    "end": "2027-09-19",
+    "all_day": true,
+    "location": "DoubleTree by Hilton Fort Worth South Hotel & Conference Center, 100 Altamesa Blvd East, Fort Worth, TX 76134",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": "Fort Worth",
+    "state": "TX",
+    "body_md": "Area 65 assembly (Panel 77). District 64 has confirmed as co-host.\n\nSaturday: all day (times to be announced). Sunday: 8 AM to 12 PM. Friday night: no activity at the hotel; the host districts may hold something at a nearby group (to be confirmed).",
+    "slug": "2027-09-17-neta65-fall-assembly",
+    "file": "content/events/2027-09-17-neta65-fall-assembly.md",
+    "tentative": true,
+    "own_i18n": {
+     "title": {
+      "es": "Asamblea de Otoño y Taller de Servicio 2027 de NETA 65"
+     },
+     "summary": {
+      "es": "Asamblea del Área 65 (Panel 77). El Distrito 64 confirmó que será coanfitrión. Sábado: todo el día (los horarios se anunciarán). Domingo: de 8 a. m. a 12 p. m. Viernes por la noche: no habrá actividad en el hotel; los distritos anfitriones podrían organizar algo en un grupo cercano (por confirmar)."
+     },
+     "body_md": {
+      "es": "Asamblea del Área 65 (Panel 77). El Distrito 64 confirmó que será coanfitrión.\n\nSábado: todo el día (los horarios se anunciarán). Domingo: de 8 a. m. a 12 p. m. Viernes por la noche: no habrá actividad en el hotel; los distritos anfitriones podrían organizar algo en un grupo cercano (por confirmar)."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-08-11-gv-area-chairs-service-meeting",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-08-11-gv-area-chairs-service-meeting",
+   "title": "Grapevine Area Chairs Service Meeting",
+   "summary": "One of AA Grapevine's four 2027 service meetings for Area Grapevine chairs, on Zoom. 4–5 PM Eastern · 3–4 PM Central · 2–3 PM Mountain · 1–2 PM Pacific. Anyone interested is welcome to join: write to grapevine@neta65.org for the Zoom link.",
+   "lang": "en",
+   "date": "2027-08-11T20:00:00Z",
+   "first_seen": "2026-12-10T21:57:54Z",
+   "last_seen": "2026-12-25T00:05:10Z",
+   "image": null,
+   "tags": [
+    "grapevine",
+    "area-chairs"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-08-11T20:00:00Z",
+    "end": "2027-08-11T21:00:00Z",
+    "all_day": false,
+    "location": null,
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "One of AA Grapevine's four 2027 service meetings for Area Grapevine chairs, on Zoom.\n\n4–5 PM Eastern · 3–4 PM Central · 2–3 PM Mountain · 1–2 PM Pacific.\n\nAnyone interested is welcome to join: write to grapevine@neta65.org for the Zoom link.",
+    "slug": "2027-08-11-gv-area-chairs-service-meeting",
+    "file": "content/events/2027-08-11-gv-area-chairs-service-meeting.md",
+    "type": "service-meeting",
+    "online": true,
+    "platform": "Zoom",
+    "contact": "grapevine@neta65.org",
+    "host": "gv",
+    "own_i18n": {
+     "title": {
+      "es": "Reunión de servicio de coordinadores de Grapevine de Área (en inglés)"
+     },
+     "summary": {
+      "es": "Una de las cuatro reuniones de servicio de 2027 de AA Grapevine para los coordinadores de Grapevine de las Áreas, por Zoom. 4–5 p. m. hora del Este · 3–4 p. m. hora del Centro · 2–3 p. m. hora de la Montaña · 1–2 p. m. hora del Pacífico. Si te interesa, puedes unirte: escribe a grapevine@neta65.org para pedir el enlace de Zoom."
+     },
+     "body_md": {
+      "es": "Una de las cuatro reuniones de servicio de 2027 de AA Grapevine para los coordinadores de Grapevine de las Áreas, por Zoom.\n\n4–5 p. m. hora del Este · 3–4 p. m. hora del Centro · 2–3 p. m. hora de la Montaña · 1–2 p. m. hora del Pacífico.\n\nSi te interesa, puedes unirte: escribe a grapevine@neta65.org para pedir el enlace de Zoom."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-07-18-neta65-summer-acm",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-07-18-neta65-summer-acm",
+   "title": "Summer ACM 2027",
+   "summary": "NETA 65's summer Area Committee Meeting (ACM), three weeks after the Summer Assembly. The host group will be announced.",
+   "lang": "en",
+   "date": "2027-07-18T17:00:00Z",
+   "first_seen": "2026-10-26T14:35:09Z",
+   "last_seen": "2026-12-22T08:02:49Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "acm",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-07-18T17:00:00Z",
+    "end": "2027-07-18T22:00:00Z",
+    "all_day": false,
+    "location": "Venue to be announced",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "NETA 65's summer Area Committee Meeting (ACM), three weeks after the Summer Assembly. The host group will be announced.",
+    "slug": "2027-07-18-neta65-summer-acm",
+    "file": "content/events/2027-07-18-neta65-summer-acm.md",
+    "tentative": true,
+    "own_i18n": {
+     "title": {
+      "es": "ACM de Verano 2027"
+     },
+     "summary": {
+      "es": "La reunión de verano del Comité de Área de NETA 65 (ACM), tres semanas después de la Asamblea de Verano. El grupo anfitrión se anunciará más adelante."
+     },
+     "body_md": {
+      "es": "La reunión de verano del Comité de Área de NETA 65 (ACM), tres semanas después de la Asamblea de Verano. El grupo anfitrión se anunciará más adelante."
+     },
+     "location": {
+      "es": "Lugar por anunciarse"
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-06-25-neta65-summer-assembly",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/summer-assembly-delegates-report-back/",
+   "title": "NETA 65 Summer Assembly 2027",
+   "summary": "Area 65 assembly (Panel 77), hosted by District 91.",
+   "lang": "en",
+   "date": "2027-06-25",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "assembly",
+    "neta65",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-06-25",
+    "end": "2027-06-27",
+    "all_day": true,
+    "location": "Venue to be announced",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "Area 65 assembly (Panel 77), hosted by District 91.",
+    "slug": "2027-06-25-neta65-summer-assembly",
+    "file": "content/events/2027-06-25-neta65-summer-assembly.md",
+    "tentative": true,
+    "own_i18n": {
+     "title": {
+      "es": "Asamblea de Verano 2027 de NETA 65"
+     },
+     "summary": {
+      "es": "Asamblea del Área 65 (Panel 77); el Distrito 91 es el anfitrión."
+     },
+     "body_md": {
+      "es": "Asamblea del Área 65 (Panel 77); el Distrito 91 es el anfitrión."
+     },
+     "location": {
+      "es": "Lugar por anunciarse"
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-05-27-dallas-gathering-of-eagles",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://www.dallasgatheringofeagles.org/",
+   "title": "41st Annual Dallas Gathering of Eagles",
+   "summary": "An Alcoholics Anonymous and Al-Anon convention held in Dallas every Memorial Day weekend: speakers, panels, workshops, meetings, and AA history and archives. It opens on Thursday, May 27, at 6:30 PM with a kick-off dinner (a separate $50 ticket; limited seating). Advance registration is $40 ($5 for Alateen). On its website: registration, schedule and hotel (group rate until May 13, 2027).",
+   "lang": "en",
+   "date": "2027-05-27",
+   "first_seen": "2026-12-24T14:16:50Z",
+   "last_seen": "2026-12-24T14:16:50Z",
+   "image": null,
+   "tags": [
+    "convention"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-05-27",
+    "end": "2027-05-30",
+    "all_day": true,
+    "location": "Renaissance Dallas North Hotel, 1590 LBJ Freeway, Dallas, TX 75234",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": "Dallas",
+    "state": "TX",
+    "body_md": "An Alcoholics Anonymous and Al-Anon convention held in Dallas every Memorial Day weekend: speakers, panels, workshops, meetings, and AA history and archives.\n\nIt opens on Thursday, May 27, at 6:30 PM with a kick-off dinner (a separate $50 ticket; limited seating). Advance registration is $40 ($5 for Alateen).\n\nOn its website: [registration](https://www.dallasgatheringofeagles.org/register), [schedule](https://www.dallasgatheringofeagles.org/copy-of-schedule) and [hotel](https://www.dallasgatheringofeagles.org/map) (group rate until May 13, 2027).",
+    "slug": "2027-05-27-dallas-gathering-of-eagles",
+    "file": "content/events/2027-05-27-dallas-gathering-of-eagles.md",
+    "organizer": "Dallas Gathering of Eagles",
+    "organizer_url": "https://www.dallasgatheringofeagles.org/",
+    "own_i18n": {
+     "title": {
+      "es": "41.ª convención anual Dallas Gathering of Eagles"
+     },
+     "summary": {
+      "es": "Convención de AA y Al-Anon, cada año en Dallas el fin de semana de Memorial Day: oradores, paneles, talleres, reuniones, historia y archivos de AA. Empieza el jueves 27 de mayo a las 6:30 p. m. con una cena (boleto aparte de 50 dólares; cupo limitado). Inscripción anticipada: 40 dólares (5 para Alateen). En su sitio: inscripción, programa y hotel (tarifa de grupo hasta el 13 de mayo de 2027)."
+     },
+     "body_md": {
+      "es": "Convención de AA y Al-Anon, cada año en Dallas el fin de semana de Memorial Day: oradores, paneles, talleres, reuniones, historia y archivos de AA.\n\nEmpieza el jueves 27 de mayo a las 6:30 p. m. con una cena (boleto aparte de 50 dólares; cupo limitado). Inscripción anticipada: 40 dólares (5 para Alateen).\n\nEn su sitio: [inscripción](https://www.dallasgatheringofeagles.org/register), [programa](https://www.dallasgatheringofeagles.org/copy-of-schedule) y [hotel](https://www.dallasgatheringofeagles.org/map) (tarifa de grupo hasta el 13 de mayo de 2027)."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-05-12-gv-area-chairs-service-meeting",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-05-12-gv-area-chairs-service-meeting",
+   "title": "Grapevine Area Chairs Service Meeting",
+   "summary": "One of AA Grapevine's four 2027 service meetings for Area Grapevine chairs, on Zoom. 4–5 PM Eastern · 3–4 PM Central · 2–3 PM Mountain · 1–2 PM Pacific. Anyone interested is welcome to join: write to grapevine@neta65.org for the Zoom link.",
+   "lang": "en",
+   "date": "2027-05-12T20:00:00Z",
+   "first_seen": "2026-12-10T21:57:54Z",
+   "last_seen": "2026-12-25T00:05:10Z",
+   "image": null,
+   "tags": [
+    "grapevine",
+    "area-chairs"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-05-12T20:00:00Z",
+    "end": "2027-05-12T21:00:00Z",
+    "all_day": false,
+    "location": null,
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "One of AA Grapevine's four 2027 service meetings for Area Grapevine chairs, on Zoom.\n\n4–5 PM Eastern · 3–4 PM Central · 2–3 PM Mountain · 1–2 PM Pacific.\n\nAnyone interested is welcome to join: write to grapevine@neta65.org for the Zoom link.",
+    "slug": "2027-05-12-gv-area-chairs-service-meeting",
+    "file": "content/events/2027-05-12-gv-area-chairs-service-meeting.md",
+    "type": "service-meeting",
+    "online": true,
+    "platform": "Zoom",
+    "contact": "grapevine@neta65.org",
+    "host": "gv",
+    "own_i18n": {
+     "title": {
+      "es": "Reunión de servicio de coordinadores de Grapevine de Área (en inglés)"
+     },
+     "summary": {
+      "es": "Una de las cuatro reuniones de servicio de 2027 de AA Grapevine para los coordinadores de Grapevine de las Áreas, por Zoom. 4–5 p. m. hora del Este · 3–4 p. m. hora del Centro · 2–3 p. m. hora de la Montaña · 1–2 p. m. hora del Pacífico. Si te interesa, puedes unirte: escribe a grapevine@neta65.org para pedir el enlace de Zoom."
+     },
+     "body_md": {
+      "es": "Una de las cuatro reuniones de servicio de 2027 de AA Grapevine para los coordinadores de Grapevine de las Áreas, por Zoom.\n\n4–5 p. m. hora del Este · 3–4 p. m. hora del Centro · 2–3 p. m. hora de la Montaña · 1–2 p. m. hora del Pacífico.\n\nSi te interesa, puedes unirte: escribe a grapevine@neta65.org para pedir el enlace de Zoom."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-04-11-neta65-spring-acm",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-04-11-neta65-spring-acm",
+   "title": "Spring ACM 2027",
+   "summary": "NETA 65's spring Area Committee Meeting (ACM), three weeks after the Spring Assembly. The host group will be announced.",
+   "lang": "en",
+   "date": "2027-04-11T17:00:00Z",
+   "first_seen": "2026-10-26T14:35:09Z",
+   "last_seen": "2026-12-22T08:02:49Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "acm",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-04-11T17:00:00Z",
+    "end": "2027-04-11T22:00:00Z",
+    "all_day": false,
+    "location": "Venue to be announced",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "NETA 65's spring Area Committee Meeting (ACM), three weeks after the Spring Assembly. The host group will be announced.",
+    "slug": "2027-04-11-neta65-spring-acm",
+    "file": "content/events/2027-04-11-neta65-spring-acm.md",
+    "tentative": true,
+    "own_i18n": {
+     "title": {
+      "es": "ACM de Primavera 2027"
+     },
+     "summary": {
+      "es": "La reunión de primavera del Comité de Área de NETA 65 (ACM), tres semanas después de la Asamblea de Primavera. El grupo anfitrión se anunciará más adelante."
+     },
+     "body_md": {
+      "es": "La reunión de primavera del Comité de Área de NETA 65 (ACM), tres semanas después de la Asamblea de Primavera. El grupo anfitrión se anunciará más adelante."
+     },
+     "location": {
+      "es": "Lugar por anunciarse"
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-03-19-neta65-spring-assembly",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/spring-assembly/",
+   "title": "NETA 65 Spring Assembly 2027",
+   "summary": "Area 65 assembly (Panel 77), co-hosted by Districts 53 and 55.",
+   "lang": "en",
+   "date": "2027-03-19",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "assembly",
+    "neta65",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-03-19",
+    "end": "2027-03-21",
+    "all_day": true,
+    "location": "DoubleTree by Hilton Hotel Dallas Near the Galleria, 4099 Valley View Ln, Dallas, TX 75244",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": "Dallas",
+    "state": "TX",
+    "body_md": "Area 65 assembly (Panel 77), co-hosted by Districts 53 and 55.",
+    "slug": "2027-03-19-neta65-spring-assembly",
+    "file": "content/events/2027-03-19-neta65-spring-assembly.md",
+    "own_i18n": {
+     "title": {
+      "es": "Asamblea de Primavera 2027 de NETA 65"
+     },
+     "summary": {
+      "es": "Asamblea del Área 65 (Panel 77); los Distritos 53 y 55 son los anfitriones."
+     },
+     "body_md": {
+      "es": "Asamblea del Área 65 (Panel 77); los Distritos 53 y 55 son los anfitriones."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-02-21-neta65-winter-acm",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-02-21-neta65-winter-acm",
+   "title": "Winter ACM 2027",
+   "summary": "NETA 65's winter Area Committee Meeting (ACM).",
+   "lang": "en",
+   "date": "2027-02-21T18:00:00Z",
+   "first_seen": "2026-10-26T14:35:09Z",
+   "last_seen": "2026-12-22T08:02:49Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "acm",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-02-21T18:00:00Z",
+    "end": "2027-02-21T23:00:00Z",
+    "all_day": false,
+    "location": "Mid-Cities Group, 300 West Pipeline Rd, Hurst, TX 76053",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": "Hurst",
+    "state": "TX",
+    "body_md": "NETA 65's winter Area Committee Meeting (ACM).",
+    "slug": "2027-02-21-neta65-winter-acm",
+    "file": "content/events/2027-02-21-neta65-winter-acm.md",
+    "own_i18n": {
+     "title": {
+      "es": "ACM de Invierno 2027"
+     },
+     "summary": {
+      "es": "La reunión de invierno del Comité de Área de NETA 65 (ACM)."
+     },
+     "body_md": {
+      "es": "La reunión de invierno del Comité de Área de NETA 65 (ACM)."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-01-31-neta65-gsr-dcm-orientation-east",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-01-31-neta65-gsr-dcm-orientation-east",
+   "title": "GSR/DCM Orientation 2027 — East",
+   "summary": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+   "lang": "en",
+   "date": "2027-01-31T19:00:00Z",
+   "first_seen": "2026-11-19T09:44:37Z",
+   "last_seen": "2026-12-25T00:05:10Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "gsr-dcm-orientation",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-01-31T19:00:00Z",
+    "end": "2027-01-31T23:30:00Z",
+    "all_day": false,
+    "location": "Downtown Suburban Group, 1700 E Front St., Tyler, TX 75702",
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+    "flyer_thumb": null,
+    "city": "Tyler",
+    "state": "TX",
+    "body_md": "NETA 65's East Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Downtown Suburban Group in Tyler or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+    "slug": "2027-01-31-neta65-gsr-dcm-orientation-east",
+    "file": "content/events/2027-01-31-neta65-gsr-dcm-orientation-east.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
+    "passcode": "748714",
+    "own_i18n": {
+     "title": {
+      "es": "Orientación para RSG y MCD 2027 — Este"
+     },
+     "summary": {
+      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
+     },
+     "body_md": {
+      "es": "La Orientación Este de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Downtown Suburban Group de Tyler o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://www.aalavina.org/get-involved/events/2027-01-29/xlii-reunion-de-aa-zona-norte-de-texas-aa-un-camino-la-vida",
+   "title": "XLII North Texas Zone A.A. Gathering (in Spanish) — Longview",
+   "summary": "The XLII North Texas Zone A.A. Gathering (XLII Reunión de A.A. Zona Norte de Texas), “A.A. un camino a la vida”, held in Spanish. The times have not been announced yet: see the listing on La Viña's calendar.",
+   "lang": "en",
+   "date": "2027-01-29",
+   "first_seen": "2026-12-15T10:24:57Z",
+   "last_seen": "2026-12-22T15:06:38Z",
+   "image": null,
+   "tags": [
+    "la-vina",
+    "convention"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-01-29",
+    "end": "2027-01-31",
+    "all_day": true,
+    "location": "Maude Cobb Convention & Activity Center, 100 Grand Blvd, Longview, TX 75604",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": "Longview",
+    "state": "TX",
+    "body_md": "The XLII North Texas Zone A.A. Gathering (XLII Reunión de A.A. Zona Norte de Texas), “A.A. un camino a la vida”, held in Spanish. The times have not been announced yet: see the listing on La Viña's calendar.",
+    "slug": "2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino",
+    "file": "content/events/2027-01-29-xlii-reunion-de-a-a-zona-norte-de-texas-a-a-un-camino.md",
+    "type": "calendar",
+    "language": "es",
+    "organizer": "A.A. Zona Norte de Texas",
+    "own_i18n": {
+     "title": {
+      "es": "XLII Reunión de A.A. Zona Norte de Texas — A.A. un camino a la vida"
+     },
+     "summary": {
+      "es": "La XLII Reunión de A.A. Zona Norte de Texas, «A.A. un camino a la vida», en español. Los horarios aún no se han anunciado: consulta el anuncio en el calendario de La Viña."
+     },
+     "body_md": {
+      "es": "La XLII Reunión de A.A. Zona Norte de Texas, «A.A. un camino a la vida», en español. Los horarios aún no se han anunciado: consulta el anuncio en el calendario de La Viña."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-01-24-neta65-gsr-dcm-orientation-west",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-01-24-neta65-gsr-dcm-orientation-west",
+   "title": "GSR/DCM Orientation 2027 — West",
+   "summary": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+   "lang": "en",
+   "date": "2027-01-24T19:00:00Z",
+   "first_seen": "2026-11-19T09:44:37Z",
+   "last_seen": "2026-12-25T00:05:10Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "gsr-dcm-orientation",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-01-24T19:00:00Z",
+    "end": "2027-01-24T23:30:00Z",
+    "all_day": false,
+    "location": "Eastland Group, 302 North College Ave, Eastland, TX 76448",
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+    "flyer_thumb": null,
+    "city": "Eastland",
+    "state": "TX",
+    "body_md": "NETA 65's West Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Eastland Group in Eastland or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+    "slug": "2027-01-24-neta65-gsr-dcm-orientation-west",
+    "file": "content/events/2027-01-24-neta65-gsr-dcm-orientation-west.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
+    "passcode": "748714",
+    "own_i18n": {
+     "title": {
+      "es": "Orientación para RSG y MCD 2027 — Oeste"
+     },
+     "summary": {
+      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
+     },
+     "body_md": {
+      "es": "La Orientación Oeste de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Eastland Group de Eastland o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-01-17-neta65-gsr-dcm-orientation-central",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-01-17-neta65-gsr-dcm-orientation-central",
+   "title": "GSR/DCM Orientation 2027 — Central",
+   "summary": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship. Meeting ID 858 8611 9524, passcode 748714. Bilingual, with Spanish interpretation. All NETA 65 AA members are welcome. Agenda (a Word document).",
+   "lang": "en",
+   "date": "2027-01-17T19:00:00Z",
+   "first_seen": "2026-11-19T09:44:37Z",
+   "last_seen": "2026-12-25T00:05:10Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "gsr-dcm-orientation",
+    "panel-77"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-01-17T19:00:00Z",
+    "end": "2027-01-17T23:30:00Z",
+    "all_day": false,
+    "location": "Lewisville Group, 1305 S. State Hwy 121, Bldg A Suite 105, Lewisville, TX 75067",
+    "online_url": "https://us02web.zoom.us/j/85886119524?pwd=ayRr3J0xv1HLx7zI0ysa0s7HF8VcWw.1",
+    "flyer_url": "https://drive.google.com/file/d/1MfXXMpHMe-wrSZxO2-1E1YzFdfu1VVvh/view",
+    "flyer_thumb": null,
+    "city": "Lewisville",
+    "state": "TX",
+    "body_md": "NETA 65's Central Orientation for General Service Representatives (GSRs) and District Committee Members (DCMs), one of the Area's three in 2027. Come in person to the Lewisville Group in Lewisville or join on Zoom, which opens at 12:45 PM for fellowship.\n\nMeeting ID 858 8611 9524, passcode 748714.\n\nBilingual, with Spanish interpretation. All NETA 65 AA members are welcome.\n\n[Agenda](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit) (a Word document).",
+    "slug": "2027-01-17-neta65-gsr-dcm-orientation-central",
+    "file": "content/events/2027-01-17-neta65-gsr-dcm-orientation-central.md",
+    "confirmed": true,
+    "language": "both",
+    "meeting_id": "858 8611 9524",
+    "passcode": "748714",
+    "own_i18n": {
+     "title": {
+      "es": "Orientación para RSG y MCD 2027 — Central"
+     },
+     "summary": {
+      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo. ID de reunión 858 8611 9524, código de acceso 748714. Bilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos. Agenda…"
+     },
+     "body_md": {
+      "es": "La Orientación Central de NETA 65 para Representantes de Servicios Generales (RSG) y Miembros del Comité de Distrito (MCD). Ven en persona al Lewisville Group de Lewisville o únete por Zoom, que abre a las 12:45 p. m. para el compañerismo.\n\nID de reunión 858 8611 9524, código de acceso 748714.\n\nBilingüe, con interpretación al español. Todos los miembros de AA de NETA 65 son bienvenidos.\n\n[Agenda (programa)](https://docs.google.com/document/d/121148q5kdmLv1IFaEsjLKkFLvGudEqOv/edit), en un documento de Word."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-01-13-gv-area-chairs-service-meeting",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-01-13-gv-area-chairs-service-meeting",
+   "title": "Grapevine Area Chairs Service Meeting",
+   "summary": "One of AA Grapevine's four 2027 service meetings for Area Grapevine chairs, on Zoom. 4–5 PM Eastern · 3–4 PM Central · 2–3 PM Mountain · 1–2 PM Pacific. Anyone interested is welcome to join: write to grapevine@neta65.org for the Zoom link.",
+   "lang": "en",
+   "date": "2027-01-13T21:00:00Z",
+   "first_seen": "2026-12-10T21:57:54Z",
+   "last_seen": "2026-12-25T00:05:10Z",
+   "image": null,
+   "tags": [
+    "grapevine",
+    "area-chairs"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-01-13T21:00:00Z",
+    "end": "2027-01-13T22:00:00Z",
+    "all_day": false,
+    "location": null,
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "One of AA Grapevine's four 2027 service meetings for Area Grapevine chairs, on Zoom.\n\n4–5 PM Eastern · 3–4 PM Central · 2–3 PM Mountain · 1–2 PM Pacific.\n\nAnyone interested is welcome to join: write to grapevine@neta65.org for the Zoom link.",
+    "slug": "2027-01-13-gv-area-chairs-service-meeting",
+    "file": "content/events/2027-01-13-gv-area-chairs-service-meeting.md",
+    "type": "service-meeting",
+    "online": true,
+    "platform": "Zoom",
+    "contact": "grapevine@neta65.org",
+    "host": "gv",
+    "own_i18n": {
+     "title": {
+      "es": "Reunión de servicio de coordinadores de Grapevine de Área (en inglés)"
+     },
+     "summary": {
+      "es": "Una de las cuatro reuniones de servicio de 2027 de AA Grapevine para los coordinadores de Grapevine de las Áreas, por Zoom. 4–5 p. m. hora del Este · 3–4 p. m. hora del Centro · 2–3 p. m. hora de la Montaña · 1–2 p. m. hora del Pacífico. Si te interesa, puedes unirte: escribe a grapevine@neta65.org para pedir el enlace de Zoom."
+     },
+     "body_md": {
+      "es": "Una de las cuatro reuniones de servicio de 2027 de AA Grapevine para los coordinadores de Grapevine de las Áreas, por Zoom.\n\n4–5 p. m. hora del Este · 3–4 p. m. hora del Centro · 2–3 p. m. hora de la Montaña · 1–2 p. m. hora del Pacífico.\n\nSi te interesa, puedes unirte: escribe a grapevine@neta65.org para pedir el enlace de Zoom."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2027-01-09-pi-cpc-technology-and-grapevine",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2027-01-09-pi-cpc-technology-and-grapevine",
+   "title": "Technology & Grapevine in PI/CPC",
+   "summary": "An online meeting of the P.I. & C.P.C. Working Group on technology and the Grapevine in Public Information (PI) and Cooperation with the Professional Community (CPC). 12 PM Eastern · 11 AM Central · 10 AM Mountain · 9 AM Pacific. Meeting ID 833 2428 3764, passcode 411. \"Together, Carrying AA's Message of Recovery into the Public Square\": ideas and initiatives shared from around the globe, with…",
+   "lang": "en",
+   "date": "2027-01-09T17:00:00Z",
+   "first_seen": "2026-12-18T03:38:56Z",
+   "last_seen": "2026-12-25T05:33:57Z",
+   "image": null,
+   "tags": [
+    "pi-cpc",
+    "grapevine",
+    "technology"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2027-01-09T17:00:00Z",
+    "end": null,
+    "all_day": false,
+    "location": null,
+    "online_url": "https://us02web.zoom.us/j/83324283764?pwd=j56xHxnahnqmKI6ul7qweu1Sa4TR45.1",
+    "flyer_url": "https://drive.google.com/file/d/1dE_guO1oQlgEQbEwoSnCJVHlG912nLrV/view",
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "An online meeting of the P.I. & C.P.C. Working Group on technology and the Grapevine in Public Information (PI) and Cooperation with the Professional Community (CPC).\n\n12 PM Eastern · 11 AM Central · 10 AM Mountain · 9 AM Pacific.\n\nMeeting ID 833 2428 3764, passcode 411.\n\n\"Together, Carrying AA's Message of Recovery into the Public Square\": ideas and initiatives shared from around the globe, with Al-Anon participation.",
+    "slug": "2027-01-09-pi-cpc-technology-and-grapevine",
+    "file": "content/events/2027-01-09-pi-cpc-technology-and-grapevine.md",
+    "type": "service-meeting",
+    "language": "en",
+    "organizer": "P.I. & C.P.C. Working Group",
+    "meeting_id": "833 2428 3764",
+    "passcode": "411",
+    "own_i18n": {
+     "title": {
+      "es": "La tecnología y Grapevine en IP/CCP (en inglés)"
+     },
+     "summary": {
+      "es": "Reunión en línea del P.I. & C.P.C. Working Group sobre la tecnología y Grapevine en Información Pública (IP) y Cooperación con la Comunidad Profesional (CCP). 12 p. m. hora del Este · 11 a. m. hora del Centro · 10 a. m. hora de la Montaña · 9 a. m. hora del Pacífico. ID de reunión 833 2428 3764, código de acceso 411. «Juntos, llevando el mensaje de recuperación de AA a la plaza pública»: ideas e…"
+     },
+     "body_md": {
+      "es": "Reunión en línea del P.I. & C.P.C. Working Group sobre la tecnología y Grapevine en Información Pública (IP) y Cooperación con la Comunidad Profesional (CCP).\n\n12 p. m. hora del Este · 11 a. m. hora del Centro · 10 a. m. hora de la Montaña · 9 a. m. hora del Pacífico.\n\nID de reunión 833 2428 3764, código de acceso 411.\n\n«Juntos, llevando el mensaje de recuperación de AA a la plaza pública»: ideas e iniciativas de todo el mundo, con la participación de Al-Anon."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-12-22-lv-intergroup-meeting-fort-worth",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2026-12-22-lv-intergroup-meeting-fort-worth",
+   "title": "La Viña Intergroup Meeting (in Spanish) — Fort Worth",
+   "summary": "A La Viña intergroup meeting, held in Spanish at the Spanish Intergroup office in Fort Worth (3224 W Seminary Dr).",
+   "lang": "en",
+   "date": "2026-12-23T00:00:00Z",
+   "first_seen": "2026-11-19T21:00:34Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "intergroup",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-12-23T00:00:00Z",
+    "end": "2026-12-23T03:00:00Z",
+    "all_day": false,
+    "location": "Spanish Intergroup, 3224 W Seminary Dr, Fort Worth, TX 76133",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": "Fort Worth",
+    "state": "TX",
+    "body_md": "A La Viña intergroup meeting, held in Spanish at the Spanish Intergroup office in Fort Worth (3224 W Seminary Dr).",
+    "slug": "2026-12-22-lv-intergroup-meeting-fort-worth",
+    "file": "content/events/2026-12-22-lv-intergroup-meeting-fort-worth.md",
+    "organizer": "Fort Worth Spanish Intergroup",
+    "organizer_url": "https://aaftworthhispano.org/",
+    "own_i18n": {
+     "title": {
+      "es": "Reunión de Intergrupo de La Viña — Fort Worth"
+     },
+     "summary": {
+      "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal Hispana de Fort Worth (3224 W Seminary Dr)."
+     },
+     "body_md": {
+      "es": "Reunión de Intergrupo de La Viña, en español, en la Oficina Intergrupal Hispana de Fort Worth (3224 W Seminary Dr)."
+     },
+     "location": {
+      "es": "Oficina Intergrupal Hispana de Fort Worth, 3224 W Seminary Dr, Fort Worth, TX 76133"
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-12-12-lv-writing-workshop-fort-worth",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2026-12-12-lv-writing-workshop-fort-worth",
+   "title": "La Viña Writing Workshop (in Spanish) — Fort Worth",
+   "summary": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
+   "lang": "en",
+   "date": "2026-12-13T01:00:00Z",
+   "first_seen": "2026-10-27T06:15:45Z",
+   "last_seen": "2026-12-23T08:02:31Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-12-13T01:00:00Z",
+    "end": "2026-12-13T03:00:00Z",
+    "all_day": false,
+    "location": "Grupo Nuevo Horizonte, 3302 N Main St, Fort Worth, TX 76106",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1bQus_1upkr1-eI8v-22C3NLrSIv-3F5i/view",
+    "flyer_thumb": null,
+    "city": "Fort Worth",
+    "state": "TX",
+    "body_md": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Nuevo Horizonte in Fort Worth: guidelines for contributing to La Viña, how to write your story, new products, trivia, and questions and answers, with members sharing what it was like to see their story published.",
+    "slug": "2026-12-12-lv-writing-workshop-fort-worth",
+    "file": "content/events/2026-12-12-lv-writing-workshop-fort-worth.md",
+    "organizer": "District 90 La Viña Committee",
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Escritura de La Viña — Fort Worth"
+     },
+     "summary": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
+     },
+     "body_md": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Nuevo Horizonte de Fort Worth: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-11-28-lv-writing-workshop-garland",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2026-11-28-lv-writing-workshop-garland",
+   "title": "La Viña Writing Workshop (in Spanish) — Garland",
+   "summary": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Volver a Vivir in Garland and organized by the District 87 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, a raffle, and questions and answers, with members sharing what it was like to see their story published.",
+   "lang": "en",
+   "date": "2026-11-29T01:00:00Z",
+   "first_seen": "2026-10-27T06:15:45Z",
+   "last_seen": "2026-12-23T08:02:31Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-11-29T01:00:00Z",
+    "end": "2026-11-29T03:00:00Z",
+    "all_day": false,
+    "location": "Grupo Volver a Vivir, 2913 S. Fifth St., Garland, TX 75041",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1AM5FZfV6EcYGNlHGFLlsd6X3HUSvEIJD/view",
+    "flyer_thumb": null,
+    "city": "Garland",
+    "state": "TX",
+    "body_md": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Volver a Vivir in Garland and organized by the District 87 La Viña committee: guidelines for contributing to La Viña, how to write your story, new products, trivia, a raffle, and questions and answers, with members sharing what it was like to see their story published.",
+    "slug": "2026-11-28-lv-writing-workshop-garland",
+    "file": "content/events/2026-11-28-lv-writing-workshop-garland.md",
+    "cancelled": true,
+    "organizer": "District 87 La Viña Committee",
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Escritura de La Viña — Garland"
+     },
+     "summary": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Volver a Vivir de Garland. Lo organiza el Comité Permanente de La Viña del Distrito 87: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, una rifa y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
+     },
+     "body_md": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Volver a Vivir de Garland. Lo organiza el Comité Permanente de La Viña del Distrito 87: pautas para colaborar con La Viña, cómo escribir tu experiencia, productos nuevos, trivia, una rifa y preguntas y respuestas; compañeros comparten cómo fue ver publicada su experiencia en La Viña."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-11-10-neta65-delegate-town-hall",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/delegate-conference-connect-town-hall-2/",
+   "title": "Delegate — Conference Connect Town Hall",
+   "summary": "The last of this year's four Conference365 town halls with the Delegate, on Zoom. Learn how to submit a proposed agenda item, share what's on your mind about the General Service Conference, and hear any General Service Board news our Southwest Region trustee has shared with the Delegate. Attendance is optional. Questions? delegate@neta65.org. Zoom meeting ID 445 571 1924, passcode 051617.",
+   "lang": "en",
+   "date": "2026-11-11T01:00:00Z",
+   "first_seen": "2026-10-26T14:35:09Z",
+   "last_seen": "2026-12-22T08:02:49Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "delegate",
+    "town-hall"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-11-11T01:00:00Z",
+    "end": "2026-11-11T02:00:00Z",
+    "all_day": false,
+    "location": null,
+    "online_url": "https://us02web.zoom.us/j/4455711924?pwd=RDF0MTYweXFEdG5uT1hITGlsSHczUT09&omn=88181840080",
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "The last of this year's four Conference365 town halls with the Delegate, on Zoom. Learn how to submit a proposed agenda item, share what's on your mind about the General Service Conference, and hear any General Service Board news our Southwest Region trustee has shared with the Delegate. Attendance is optional. Questions? delegate@neta65.org.\n\nZoom meeting ID 445 571 1924, passcode 051617.",
+    "slug": "2026-11-10-neta65-delegate-town-hall",
+    "file": "content/events/2026-11-10-neta65-delegate-town-hall.md",
+    "meeting_id": "445 571 1924",
+    "own_i18n": {
+     "title": {
+      "es": "Reunión Informativa de la Delegada — Conference Connect"
+     },
+     "summary": {
+      "es": "La última de las cuatro reuniones informativas Conference365 del año con la Delegada, por Zoom. Aprende a proponer un punto para la agenda, comparte tus inquietudes sobre la Conferencia y escucha noticias de la Junta de Servicios Generales que el custodio regional del Suroeste haya dado a la Delegada. ¿Preguntas? delegate@neta65.org. ID de reunión de Zoom 445 571 1924, código de acceso 051617."
+     },
+     "body_md": {
+      "es": "La última de las cuatro reuniones informativas Conference365 del año con la Delegada, por Zoom. Aprende a proponer un punto para la agenda, comparte tus inquietudes sobre la Conferencia y escucha noticias de la Junta de Servicios Generales que el custodio regional del Suroeste haya dado a la Delegada. ¿Preguntas? delegate@neta65.org. ID de reunión de Zoom 445 571 1924, código de acceso 051617."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-11-07-lv-information-workshop-longview",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/la-vina-information-workshop/",
+   "title": "La Viña Information Workshop (in Spanish) — Longview",
+   "summary": "A Spanish-language information session about La Viña, AA's Spanish-language magazine, hosted by Grupo Solo por Hoy in Longview.",
+   "lang": "en",
+   "date": "2026-11-08T01:00:00Z",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-11-08T01:00:00Z",
+    "end": "2026-11-08T03:00:00Z",
+    "all_day": false,
+    "location": "Grupo Solo por Hoy, 2035 South High, Longview, TX 75602",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1HkCXP1c8rsPeLfve6eZXbMGjifD07MJf/view",
+    "flyer_thumb": null,
+    "city": "Longview",
+    "state": "TX",
+    "body_md": "A Spanish-language information session about La Viña, AA's Spanish-language magazine, hosted by Grupo Solo por Hoy in Longview.",
+    "slug": "2026-11-07-lv-information-workshop-longview",
+    "file": "content/events/2026-11-07-lv-information-workshop-longview.md",
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Información de La Viña — Longview"
+     },
+     "summary": {
+      "es": "Taller informativo en español sobre La Viña, la revista de AA en español, en el Grupo Solo por Hoy de Longview."
+     },
+     "body_md": {
+      "es": "Taller informativo en español sobre La Viña, la revista de AA en español, en el Grupo Solo por Hoy de Longview."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-10-26-lv-writing-workshop-tyler",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/la-vina-writing-workshop-4/",
+   "title": "La Viña Writing Workshop (in Spanish) — Tyler",
+   "summary": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Libro Grande in Tyler.",
+   "lang": "en",
+   "date": "2026-10-27T00:00:00Z",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-10-27T00:00:00Z",
+    "end": "2026-10-27T02:00:00Z",
+    "all_day": false,
+    "location": "Grupo Libro Grande, 623 West Bow, Tyler, TX 75702",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1gghtYzCE6Dl_IQ5_7yLueZviIK_nZqwN/view",
+    "flyer_thumb": null,
+    "city": "Tyler",
+    "state": "TX",
+    "body_md": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo Libro Grande in Tyler.",
+    "slug": "2026-10-26-lv-writing-workshop-tyler",
+    "file": "content/events/2026-10-26-lv-writing-workshop-tyler.md",
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Escritura de La Viña — Tyler"
+     },
+     "summary": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Libro Grande de Tyler."
+     },
+     "body_md": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo Libro Grande de Tyler."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-10-18-neta65-fall-acm-plano",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2026-10-18-neta65-fall-acm-plano",
+   "title": "Fall ACM",
+   "summary": "NETA 65's fall Area Committee Meeting (ACM), hosted by the ODAAT Group in Plano.",
+   "lang": "en",
+   "date": "2026-10-18T18:00:00Z",
+   "first_seen": "2026-10-16T20:52:28Z",
+   "last_seen": "2026-12-20T08:02:27Z",
+   "image": null,
+   "tags": [
+    "neta65",
+    "acm"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-10-18T18:00:00Z",
+    "end": "2026-10-18T22:00:00Z",
+    "all_day": false,
+    "location": "ODAAT Group, 2109 W. Parker Rd #728, Plano, TX 75023",
+    "online_url": null,
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": "Plano",
+    "state": "TX",
+    "body_md": "NETA 65's fall Area Committee Meeting (ACM), hosted by the ODAAT Group in Plano.",
+    "slug": "2026-10-18-neta65-fall-acm-plano",
+    "file": "content/events/2026-10-18-neta65-fall-acm-plano.md",
+    "own_i18n": {
+     "title": {
+      "es": "ACM de Otoño"
+     },
+     "summary": {
+      "es": "La reunión de otoño del Comité de Área de NETA 65 (ACM), en el ODAAT Group de Plano."
+     },
+     "body_md": {
+      "es": "La reunión de otoño del Comité de Área de NETA 65 (ACM), en el ODAAT Group de Plano."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-10-17-lv-recording-workshop-duncanville",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/lv-recording-workshop/",
+   "title": "La Viña Recording Workshop (in Spanish) — Duncanville",
+   "summary": "A Spanish-language workshop on recording your story for La Viña, hosted by Grupo Progreso Latino in Duncanville.",
+   "lang": "en",
+   "date": "2026-10-18T00:00:00Z",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-10-18T00:00:00Z",
+    "end": "2026-10-18T02:00:00Z",
+    "all_day": false,
+    "location": "Grupo Progreso Latino, 101 East Camp Wisdom Rd., Duncanville, TX 75116",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1TXlPGaUB6ExTctdVSIJxxa8VTTomvFoH/view",
+    "flyer_thumb": null,
+    "city": "Duncanville",
+    "state": "TX",
+    "body_md": "A Spanish-language workshop on recording your story for La Viña, hosted by Grupo Progreso Latino in Duncanville.",
+    "slug": "2026-10-17-lv-recording-workshop-duncanville",
+    "file": "content/events/2026-10-17-lv-recording-workshop-duncanville.md",
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Grabación de La Viña — Duncanville"
+     },
+     "summary": {
+      "es": "Taller en español para aprender a grabar tu historia para La Viña, en el Grupo Progreso Latino de Duncanville."
+     },
+     "body_md": {
+      "es": "Taller en español para aprender a grabar tu historia para La Viña, en el Grupo Progreso Latino de Duncanville."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-10-07-lv-writing-workshop-mansfield",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/la-vina-writing-workshop-3/",
+   "title": "La Viña Writing Workshop (in Spanish) — Mansfield",
+   "summary": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo 7 Defectos y 7 Virtudes in Mansfield.",
+   "lang": "en",
+   "date": "2026-10-08T01:00:00Z",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-10-08T01:00:00Z",
+    "end": "2026-10-08T03:00:00Z",
+    "all_day": false,
+    "location": "Grupo 7 Defectos y 7 Virtudes, 287 Frontage Road, Mansfield, TX 76063",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1w5NfXJshkEVBmNXK-nMdmEUxqrbDgDQj/view",
+    "flyer_thumb": null,
+    "city": "Mansfield",
+    "state": "TX",
+    "body_md": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo 7 Defectos y 7 Virtudes in Mansfield.",
+    "slug": "2026-10-07-lv-writing-workshop-mansfield",
+    "file": "content/events/2026-10-07-lv-writing-workshop-mansfield.md",
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Escritura de La Viña — Mansfield"
+     },
+     "summary": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo 7 Defectos y 7 Virtudes de Mansfield."
+     },
+     "body_md": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo 7 Defectos y 7 Virtudes de Mansfield."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-10-03-gv-writing-workshop-arlington",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/grapevine-writing-workshop-6/",
+   "title": "Grapevine Writing Workshop — Arlington",
+   "summary": "Learn how to write your story for Grapevine and La Viña, and hear from members who have been published. Hosted by the Primary Purpose Group in Arlington. It was a hybrid workshop: in person and on Zoom.",
+   "lang": "en",
+   "date": "2026-10-03T19:00:00Z",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "grapevine"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-10-03T19:00:00Z",
+    "end": "2026-10-03T22:00:00Z",
+    "all_day": false,
+    "location": "Primary Purpose Group – Arlington, 1802 West Division Street, Arlington, TX 76012",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1n8FzYA1h3DeamjI9Pp5mxCyrZFz0Oweu/view",
+    "flyer_thumb": null,
+    "city": "Arlington",
+    "state": "TX",
+    "body_md": "Learn how to write your story for Grapevine and La Viña, and hear from members who have been published. Hosted by the Primary Purpose Group in Arlington. It was a hybrid workshop: in person and on Zoom.",
+    "slug": "2026-10-03-gv-writing-workshop-arlington",
+    "file": "content/events/2026-10-03-gv-writing-workshop-arlington.md",
+    "confirmed": true,
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Escritura de Grapevine (en inglés) — Arlington"
+     },
+     "summary": {
+      "es": "Aprende a escribir tu historia para Grapevine y La Viña, y escucha a miembros que ya han sido publicados. En el Grupo Primary Purpose de Arlington. Fue un taller híbrido: en persona y por Zoom."
+     },
+     "body_md": {
+      "es": "Aprende a escribir tu historia para Grapevine y La Viña, y escucha a miembros que ya han sido publicados. En el Grupo Primary Purpose de Arlington. Fue un taller híbrido: en persona y por Zoom."
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-09-26-lv-writing-workshop-fort-worth",
+   "source": "committee",
+   "kind": "event",
+   "url": "https://neta65.org/event/lv-writing-workshop/",
+   "title": "La Viña Writing Workshop (in Spanish) — Fort Worth",
+   "summary": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo La Nueva Esperanza in Fort Worth.",
+   "lang": "en",
+   "date": "2026-09-27T00:00:00Z",
+   "first_seen": "2026-09-24T11:10:08Z",
+   "last_seen": "2026-12-25T12:08:43Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-09-27T00:00:00Z",
+    "end": "2026-09-27T02:00:00Z",
+    "all_day": false,
+    "location": "Grupo La Nueva Esperanza, 3401 E Belknap, Fort Worth, TX 76111",
+    "online_url": null,
+    "flyer_url": "https://drive.google.com/file/d/1iib2vqUCFpZ-T2oj_EDJU96mSt3P8k0j/view",
+    "flyer_thumb": null,
+    "city": "Fort Worth",
+    "state": "TX",
+    "body_md": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo La Nueva Esperanza in Fort Worth.",
+    "slug": "2026-09-26-lv-writing-workshop-fort-worth",
+    "file": "content/events/2026-09-26-lv-writing-workshop-fort-worth.md",
+    "confirmed": true,
+    "own_i18n": {
+     "title": {
+      "es": "Taller de Escritura de La Viña — Fort Worth"
+     },
+     "summary": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo La Nueva Esperanza de Fort Worth."
+     },
+     "body_md": {
+      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo La Nueva Esperanza de Fort Worth."
+     }
+    }
+   }
+  }
+ ],
+ "first_harvest": "2026-09-24T06:47:35Z"
+}

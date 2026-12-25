@@ -1,0 +1,517 @@
+{
+  "ttt.title": { "en": "Three on the Vine", "es": "Tres en racimo" },
+  "ttt.meta_desc": {
+    "en": "Tic-tac-toe on a vine: grapes and leaves take turns, and each square hides a question about Grapevine, La Viña and AA. One player or two.",
+    "es": "Tres en raya en una vid: uvas y hojas se turnan, y cada casilla esconde una pregunta sobre La Viña, Grapevine y AA. Para una o dos personas."
+  },
+  "ttt.eyebrow": { "en": "Games · Three on the Vine", "es": "Juegos · Tres en racimo" },
+  "ttt.hero_sub": {
+    "en": "Tic-tac-toe grown on a vine: grapes and vine leaves take turns to get three in a row — and every square hides a question about Grapevine, La Viña and AA. Play the computer, or a friend.",
+    "es": "El gato de siempre (tres en raya), sembrado en una vid: uvas y hojas se turnan para hacer tres en línea, y cada casilla esconde una pregunta sobre La Viña, Grapevine y AA. Juega contra la computadora o con otra persona."
+  },
+  "ttt.hero_play": { "en": "Play now", "es": "Jugar ahora" },
+  "ttt.hero_setup": { "en": "Make it yours", "es": "Personalízalo" },
+  "ttt.hero_rules": { "en": "How to play", "es": "Cómo se juega" },
+  "search.kw.tic_tac_toe": {
+    "en": "tic tac toe tic-tac-toe noughts and crosses three in a row four in a row three on the vine grapes leaves trivia questions game two players computer teams projector print printable board pieces question cards table set cut out",
+    "es": "tres en raya tres en línea gato totito ta-te-ti tateti michi triqui tres en racimo uvas hojas preguntas juego dos jugadores computadora equipos proyector imprimir tablero fichas tarjetas de preguntas recortar mesa"
+  },
+
+  "ttt.play_eyebrow": { "en": "At the table", "es": "En la mesa" },
+  "ttt.play_title": { "en": "Play", "es": "A jugar" },
+  "ttt.play_sub": {
+    "en": "Choose a square, answer its question, and your piece grows there. Get three in a row to win.",
+    "es": "Elige una casilla, responde su pregunta y tu ficha crecerá ahí. Gana quien haga tres en línea."
+  },
+  "ttt.next_game": { "en": "Next game", "es": "Siguiente partida" },
+  "ttt.new_series": { "en": "New series", "es": "Nueva serie" },
+  "ttt.draws": { "en": "Draws", "es": "Empates" },
+  "ttt.score_label": { "en": "Score", "es": "Marcador" },
+  "ttt.turn_badge": { "en": "Turn", "es": "Turno" },
+  "ttt.now_title": { "en": "This game", "es": "Esta partida" },
+  "ttt.now_change": { "en": "Change the settings", "es": "Cambiar la configuración" },
+  "ttt.blocked": {
+    "en": "There are not enough question cards for these choices to start a game.",
+    "es": "No hay suficientes tarjetas de preguntas con estas opciones para empezar una partida."
+  },
+  "ttt.blocked_go": { "en": "Choose more themes", "es": "Elegir más temas" },
+  "ttt.pending": {
+    "en": "Your new settings start with the next series.",
+    "es": "Tu nueva configuración empieza con la próxima serie."
+  },
+  "ttt.pending_go": { "en": "Start a new series now", "es": "Empezar una serie nueva ahora" },
+
+  "ttt.nojs_text": {
+    "en": "The game needs JavaScript to play. Here is how a finished game looks: the grapes got three on the vine on a diagonal, and each empty square shows the icon of the question it hides. Below it, one of those question cards with its answer marked.",
+    "es": "El juego necesita JavaScript para jugarse. Así se ve una partida terminada: las uvas hicieron tres en racimo en diagonal, y cada casilla vacía muestra el ícono de la pregunta que esconde. Debajo, una de esas tarjetas con su respuesta marcada."
+  },
+  "ttt.sample": { "en": "A sample game", "es": "Una partida de muestra" },
+  "ttt.sample_board": {
+    "en": "A finished sample game on a 3 by 3 vineyard: grapes on the diagonal from the top right to the bottom left, three on the vine; leaves in the top left and the bottom middle squares.",
+    "es": "Una partida de muestra terminada en una vid de 3 por 3: uvas en la diagonal de arriba a la derecha a abajo a la izquierda, tres en racimo; hojas en las casillas de arriba a la izquierda y de abajo al centro."
+  },
+  "ttt.sample_card": { "en": "A sample question card", "es": "Una tarjeta de muestra" },
+  "ttt.sample_right": { "en": "the right answer", "es": "la respuesta correcta" },
+  "ttt.sample_none": { "en": "The sample game is not available right now.", "es": "La partida de muestra no está disponible en este momento." },
+
+  "ttt.setup_eyebrow": { "en": "Your game", "es": "Tu juego" },
+  "ttt.setup_title": { "en": "Make it yours", "es": "Personalízalo" },
+  "ttt.setup_sub": {
+    "en": "Players, the board, the twists and the question cards. Your choices stay in this browser; a link keeps them too (never the names).",
+    "es": "Las personas que juegan, el tablero, las variantes y las tarjetas de preguntas. Tu configuración se queda en este navegador; un enlace también la guarda (nunca los nombres)."
+  },
+  "ttt.g_players": { "en": "Who plays", "es": "Quién juega" },
+  "ttt.f_players": { "en": "Players", "es": "Personas" },
+  "ttt.players_1": { "en": "1 player — against the computer", "es": "1 persona: contra la computadora" },
+  "ttt.players_2": { "en": "2 players or 2 teams", "es": "2 personas o 2 equipos" },
+  "ttt.players_help": {
+    "en": "Two players pass the phone or share one screen; on a projector, the room splits into two teams.",
+    "es": "Dos personas se pasan el teléfono o comparten una pantalla; con un proyector, el grupo se divide en dos equipos."
+  },
+  "ttt.f_ai": { "en": "The computer", "es": "La computadora" },
+  "ttt.ai_help": {
+    "en": "Easy makes mistakes; Hard never loses on a plain 3 × 3 board (no Questions, no Harvest). The computer answers the questions too — right about 55 %, 75 % or 90 % of the time.",
+    "es": "En Fácil se equivoca; en Difícil nunca pierde en un tablero de 3 × 3 sin variantes (sin Preguntas ni Cosecha). La computadora también responde las preguntas: acierta más o menos el 55 %, el 75 % o el 90 % de las veces."
+  },
+  "ttt.f_names": { "en": "Names (if you like)", "es": "Nombres (si quieres)" },
+  "ttt.names_help": {
+    "en": "First names or team names only, 20 letters at most. They stay in this browser and are never put in a link.",
+    "es": "Solo nombres de pila o de equipo, 20 letras como máximo. Se quedan en este navegador y nunca van en un enlace."
+  },
+  "ttt.f_start": { "en": "Who starts", "es": "Quién empieza" },
+  "ttt.start_help": {
+    "en": "“Take turns”: each game the other side starts — it keeps a series fair.",
+    "es": "«Por turnos»: en cada partida empieza el otro lado; así la serie es pareja."
+  },
+  "ttt.f_best": { "en": "Series", "es": "Serie" },
+  "ttt.best_1": { "en": "1 game", "es": "1 partida" },
+  "ttt.best_3": { "en": "Best of 3", "es": "Al mejor de 3" },
+  "ttt.best_5": { "en": "Best of 5", "es": "Al mejor de 5" },
+  "ttt.best_help": {
+    "en": "A draw counts as one of the games. The series ends as soon as nobody can catch up.",
+    "es": "Un empate cuenta como una de las partidas. La serie termina en cuanto un lado ya no puede alcanzar al otro."
+  },
+  "ttt.g_board": { "en": "The vineyard", "es": "La vid" },
+  "ttt.f_size": { "en": "Size", "es": "Tamaño" },
+  "ttt.size_3": { "en": "3 × 3 · three in a row", "es": "3 × 3 · tres en línea" },
+  "ttt.size_4": { "en": "4 × 4 · four in a row", "es": "4 × 4 · cuatro en línea" },
+  "ttt.size_5": { "en": "5 × 5 · four in a row", "es": "5 × 5 · cuatro en línea" },
+  "ttt.size_help": {
+    "en": "Every size is a draw with perfect play, so it is fair. The bigger ones keep a group busy longer.",
+    "es": "Todos los tamaños terminan en empate si se juega a la perfección: es un juego parejo. Los más grandes entretienen más tiempo a un grupo."
+  },
+  "ttt.f_pieces": { "en": "Pieces", "es": "Fichas" },
+  "ttt.pieces_vine": { "en": "Grapes & leaves", "es": "Uvas y hojas" },
+  "ttt.pieces_table": { "en": "Coffee & books", "es": "Café y libros" },
+  "ttt.pieces_help": {
+    "en": "Each side has its own shape and icon (a circle and a diamond), not only its own colour.",
+    "es": "Cada lado tiene su propia forma y su ícono (un círculo y un rombo), no solo su color."
+  },
+  "ttt.g_twists": { "en": "Twists", "es": "Variantes" },
+  "ttt.f_questions": { "en": "Questions", "es": "Preguntas" },
+  "ttt.questions_help": {
+    "en": "Every empty square hides a question card. Answer it right and your piece grows there; not quite, and the square gets a fresh card and the turn passes.",
+    "es": "Cada casilla vacía esconde una tarjeta con una pregunta. Si respondes bien, tu ficha crece ahí; si no, la casilla recibe otra tarjeta y el turno pasa."
+  },
+  "ttt.f_harvest": { "en": "Harvest", "es": "Cosecha" },
+  "ttt.harvest_help": {
+    "en": "Each side keeps three pieces at most (four on the bigger vineyards): grow one more and your oldest is harvested. It shows as wilting on your turn. The board never fills up; after 60 turns it is a draw (on 4 × 4 many games go that long).",
+    "es": "Cada lado tiene tres fichas como máximo (cuatro en las vides más grandes): si haces crecer otra, se cosecha la más antigua. En tu turno se ve marchita. El tablero nunca se llena; después de 60 turnos es empate (en 4 × 4 muchas partidas llegan a los 60)."
+  },
+  "ttt.g_cards": { "en": "Question cards", "es": "Tarjetas de preguntas" },
+  "ttt.cards_off": {
+    "en": "Turn on Questions (above) to use the cards.",
+    "es": "Activa Preguntas (arriba) para usar las tarjetas."
+  },
+  "ttt.cards_print_only": {
+    "en": "Questions are off in the game on the screen: these choices are for the printed cards only (Print a table set, below).",
+    "es": "Las preguntas están desactivadas en el juego de la pantalla: estas opciones son solo para las tarjetas impresas (Imprime un juego para la mesa, abajo)."
+  },
+  "ttt.f_qlang": { "en": "Language of the cards", "es": "Idioma de las tarjetas" },
+  "ttt.qlang_both": { "en": "Both", "es": "Ambos" },
+  "ttt.qlang_help": {
+    "en": "“Both” shows each card in English and in Spanish — for a bilingual table.",
+    "es": "«Ambos» muestra cada tarjeta en español y en inglés: para una mesa bilingüe."
+  },
+  "ttt.f_qlevel": { "en": "Level of the questions", "es": "Nivel de las preguntas" },
+  "ttt.qlevel_easy": { "en": "Easy", "es": "Fáciles" },
+  "ttt.qlevel_medium": { "en": "Medium", "es": "Intermedias" },
+  "ttt.qlevel_hard": { "en": "Hard", "es": "Difíciles" },
+  "ttt.qlevel_help": {
+    "en": "Easy: what most members know, 3 answers to choose from. Medium: a little more, 3 answers. Hard: 4 answers.",
+    "es": "Fáciles: lo que sabe la mayoría de los miembros, con 3 respuestas para elegir. Intermedias: un poco más, con 3 respuestas. Difíciles: 4 respuestas."
+  },
+  "ttt.f_themes": { "en": "Themes", "es": "Temas" },
+  "ttt.themes_help": {
+    "en": "Each theme says how many cards it has with these choices. Turn off the ones you don't want.",
+    "es": "Cada tema dice cuántas tarjetas tiene con estas opciones. Desactiva los que no quieras."
+  },
+  "ttt.g_print": { "en": "Print a table set", "es": "Imprime un juego para la mesa" },
+  "ttt.print_intro": {
+    "en": "For a table with no screen: a board with its pieces to cut out, and question cards that the person beside you reads aloud.",
+    "es": "Para una mesa sin pantalla: un tablero con sus fichas para recortar, y tarjetas de preguntas que lee en voz alta la persona de al lado."
+  },
+  "ttt.f_pwhat": { "en": "What to print", "es": "Qué imprimir" },
+  "ttt.pwhat_both": { "en": "Both", "es": "Las dos cosas" },
+  "ttt.pwhat_board": { "en": "Board & pieces", "es": "Tablero y fichas" },
+  "ttt.pwhat_cards": { "en": "Question cards", "es": "Tarjetas de preguntas" },
+  "ttt.f_psize": { "en": "Board size", "es": "Tamaño del tablero" },
+  "ttt.psize_3": { "en": "3 × 3", "es": "3 × 3" },
+  "ttt.psize_4": { "en": "4 × 4", "es": "4 × 4" },
+  "ttt.psize_5": { "en": "5 × 5", "es": "5 × 5" },
+  "ttt.psize_help": {
+    "en": "At first, the size of the game above. The pieces are the game's own (The vineyard).",
+    "es": "Al principio, el tamaño del juego de arriba. Las fichas son las del juego (La vid)."
+  },
+  "ttt.f_plang": { "en": "Language", "es": "Idioma" },
+  "ttt.plang_help": {
+    "en": "Of the cards and of the rules on the board's page. “Both”: each card in English and in Spanish.",
+    "es": "De las tarjetas y de las reglas en la página del tablero. «Ambos»: cada tarjeta en español y en inglés."
+  },
+  "ttt.f_pcount": { "en": "How many cards", "es": "Cuántas tarjetas" },
+  "ttt.ui.pcount_all": { "en": "All ({n})", "es": "Todas ({n})" },
+  "ttt.pcount_help": {
+    "en": "8 cards a page, to cut apart. The level and the themes are the ones in Question cards (above).",
+    "es": "8 tarjetas por página, para recortar. El nivel y los temas son los de Tarjetas de preguntas (arriba)."
+  },
+  "ttt.print_btn": { "en": "Print, or save it as a document", "es": "Imprimir o guardar como documento" },
+  "ttt.print_help": {
+    "en": "In the print window, choose your printer, or save it as a document to keep or to send.",
+    "es": "En la ventana de impresión, elige tu impresora, o guárdalo como documento para tenerlo o enviarlo."
+  },
+  "ttt.ui.print_line": { "en": "{pages}: {what}.", "es": "{pages}: {what}." },
+  "ttt.ui.print_what_board": { "en": "the board and its pieces", "es": "el tablero con sus fichas" },
+  "ttt.ui.print_what_cards": { "en": "{n} question cards", "es": "{n} tarjetas de preguntas" },
+  "ttt.ui.print_what_cards_one": { "en": "1 question card", "es": "1 tarjeta de preguntas" },
+  "ttt.ui.print_what_both": {
+    "en": "the board and its pieces, and {n} question cards",
+    "es": "el tablero con sus fichas, y {n} tarjetas de preguntas"
+  },
+  "ttt.ui.print_what_both_one": {
+    "en": "the board and its pieces, and 1 question card",
+    "es": "el tablero con sus fichas, y 1 tarjeta de preguntas"
+  },
+  "ttt.ui.print_short": {
+    "en": "Only {n} cards fit these choices: all of them print.",
+    "es": "Solo {n} tarjetas cumplen estas opciones: se imprimen todas."
+  },
+  "ttt.ui.print_short_one": { "en": "Only 1 card fits these choices: it prints.", "es": "Solo 1 tarjeta cumple estas opciones: se imprime." },
+  "ttt.ui.print_none": {
+    "en": "No question card fits these choices. Turn a theme on, or choose another level, in Question cards (above).",
+    "es": "Ninguna tarjeta cumple estas opciones. Activa un tema o elige otro nivel en Tarjetas de preguntas (arriba)."
+  },
+  "ttt.ui.print_empty": {
+    "en": "Nothing to print with these choices. Choose what to print in “Print a table set” on the page.",
+    "es": "Con estas opciones no hay nada que imprimir. Elige qué imprimir en «Imprime un juego para la mesa», en la página."
+  },
+  "ttt.print_nojs": {
+    "en": "Below them, a board with its pieces to cut out and the rules, ready to print as it is. Turn JavaScript on to choose its size and to print question cards too.",
+    "es": "Debajo, un tablero con sus fichas para recortar y las reglas, listo para imprimir tal como está. Activa JavaScript para elegir el tamaño e imprimir también tarjetas de preguntas."
+  },
+  "ttt.sample_print": { "en": "A board to print", "es": "Un tablero para imprimir" },
+  "ttt.g_link": { "en": "Keep it, share it", "es": "Guárdalo, compártelo" },
+
+  "ttt.how_eyebrow": { "en": "The rules", "es": "Las reglas" },
+  "ttt.how_title": { "en": "How to play", "es": "Cómo se juega" },
+  "ttt.how_sub": {
+    "en": "The tic-tac-toe everybody knows, with three twists you can switch on or off.",
+    "es": "El gato que todos conocen, con tres variantes que puedes activar o desactivar."
+  },
+  "ttt.how1": {
+    "en": "Grapes and leaves take turns. Get three in a row — across, down or on a diagonal — on a 3 × 3 vineyard; four in a row on 4 × 4 and 5 × 5.",
+    "es": "Uvas y hojas se turnan. Gana quien haga tres en línea (horizontal, vertical o en diagonal) en una vid de 3 × 3; cuatro en línea en las de 4 × 4 y 5 × 5."
+  },
+  "ttt.how2": {
+    "en": "Questions: each empty square shows the small icon of its card's theme, so you can choose by topic. Answer right and your piece grows there. Not quite: no harm done — the square gets a fresh card and the turn passes.",
+    "es": "Preguntas: cada casilla vacía muestra el ícono del tema de su tarjeta, así puedes elegir por tema. Si respondes bien, tu ficha crece ahí. Si no, no pasa nada: la casilla recibe otra tarjeta y el turno pasa."
+  },
+  "ttt.how3": {
+    "en": "Ask for help, once a game for each side: one wrong answer is taken away. Asking for help is something we all do.",
+    "es": "Pide ayuda (una vez por partida cada lado): se quita una respuesta equivocada. Pedir ayuda es algo que todos hacemos."
+  },
+  "ttt.how4": {
+    "en": "Harvest: each side keeps three pieces (four on the bigger vineyards). Grow one more and your oldest is harvested — on your turn it shows as wilting. After 60 turns it is a draw.",
+    "es": "Cosecha: cada lado tiene tres fichas (cuatro en las vides más grandes). Si haces crecer otra, se cosecha la más antigua; en tu turno se ve marchita. Después de 60 turnos es empate."
+  },
+  "ttt.how5": {
+    "en": "Against the computer: it answers its questions too, and the screen says plainly whether it was right.",
+    "es": "Contra la computadora: también responde sus preguntas, y la pantalla dice claramente si acertó."
+  },
+  "ttt.how6": {
+    "en": "A series is the best of 1, 3 or 5 games. With “Take turns”, each game the other side starts.",
+    "es": "Una serie es al mejor de 1, 3 o 5 partidas. Con «Por turnos», en cada partida empieza el otro lado."
+  },
+  "ttt.keys_title": { "en": "With a keyboard", "es": "Con el teclado" },
+  "ttt.keys1": {
+    "en": "Arrow keys move between the squares; Home and End go to the ends of a row. Enter or Space chooses a square.",
+    "es": "Las flechas mueven entre las casillas; Inicio y Fin van a los extremos de una fila. Enter o Espacio eligen una casilla."
+  },
+  "ttt.keys2": {
+    "en": "In a question: 1 to 4 (or A to D) answer, H asks for help, Esc goes back to the board.",
+    "es": "En una pregunta: del 1 al 4 (o de la A a la D) responden, H pide ayuda y Esc vuelve al tablero."
+  },
+
+  "ttt.tips_eyebrow": { "en": "The AA way", "es": "Al estilo de AA" },
+  "ttt.tips_title": { "en": "Tips for a table, a booth or a social", "es": "Consejos para una mesa, un stand o una convivencia" },
+  "ttt.tips_sub": {
+    "en": "A game is a way to welcome people and get them talking about Grapevine and La Viña. Keep it light.",
+    "es": "Un juego es una manera de dar la bienvenida y de que la gente hable de La Viña y Grapevine. Que sea algo ligero."
+  },
+  "ttt.tip1_t": { "en": "At our table", "es": "En nuestra mesa" },
+  "ttt.tip1": {
+    "en": "Leave a tablet on the table with the board up: two visitors play, and the cards start a conversation about the magazines. No tablet? Print a table set.",
+    "es": "Deja una tableta en la mesa con el tablero abierto: dos visitantes juegan, y las tarjetas abren una conversación sobre las revistas. ¿Sin tableta? Imprime un juego para la mesa."
+  },
+  "ttt.tip2_t": { "en": "Two teams on a projector", "es": "Dos equipos con un proyector" },
+  "ttt.tip2": {
+    "en": "Open presentation mode on a laptop: the room splits into the grapes and the leaves, and each team agrees on its answer.",
+    "es": "Abre el modo presentación en una computadora: el grupo se divide en uvas y hojas, y cada equipo se pone de acuerdo en su respuesta."
+  },
+  "ttt.tip3_t": { "en": "Ask first", "es": "Pregunta primero" },
+  "ttt.tip3": {
+    "en": "Check with the event's organizers before you set up a game, and keep it for before or after — the meeting comes first.",
+    "es": "Consulta con los organizadores del evento antes de poner un juego, y que sea antes o después: la reunión es primero."
+  },
+  "ttt.tip4_t": { "en": "Without Wi-Fi", "es": "Sin wifi" },
+  "ttt.tip4": {
+    "en": "Open this page once with a connection (or “Save key pages for offline” in the Aa menu): it keeps working at the table without one.",
+    "es": "Abre esta página una vez con conexión (o «Guardar páginas clave» en el menú Aa): en la mesa sigue funcionando sin ella."
+  },
+  "ttt.tip_anon": {
+    "en": "First names or team names only, and only with the person's OK. Nothing is sold, and nobody pays to play.",
+    "es": "Solo nombres de pila o de equipo, y solo si la persona está de acuerdo. No se vende nada y nadie paga por jugar."
+  },
+  "ttt.next_title": { "en": "Keep going", "es": "Sigue adelante" },
+  "ttt.next_sub": { "en": "More for your table and your group.", "es": "Más para tu mesa y tu grupo." },
+  "ttt.ns_story": {
+    "en": "Your own experience belongs in our meeting in print: write or record a story for Grapevine or La Viña.",
+    "es": "Tu propia experiencia tiene lugar en nuestra reunión impresa: escribe o graba una historia para La Viña o Grapevine."
+  },
+  "ttt.ns_story_cta": { "en": "Share your story", "es": "Comparte tu historia" },
+  "ttt.ns_events": {
+    "en": "The assemblies, workshops and meetings where our table goes.",
+    "es": "Las asambleas, los talleres y las reuniones adonde va nuestra mesa."
+  },
+  "ttt.ns_events_cta": { "en": "See the events", "es": "Ver los eventos" },
+  "ttt.ns_about": {
+    "en": "Our booth display, and how the committee serves at events.",
+    "es": "Nuestra exhibición del stand y cómo sirve el comité en los eventos."
+  },
+  "ttt.ns_about_cta": { "en": "About the committee", "es": "Sobre el comité" },
+
+  "ttt.ui.team_grapes": { "en": "Grapes", "es": "Uvas" },
+  "ttt.ui.team_leaves": { "en": "Leaves", "es": "Hojas" },
+  "ttt.ui.team_coffee": { "en": "Coffee", "es": "Café" },
+  "ttt.ui.team_books": { "en": "Books", "es": "Libros" },
+  "ttt.ui.piece_grapes": { "en": "grape", "es": "uva" },
+  "ttt.ui.piece_leaves": { "en": "leaf", "es": "hoja" },
+  "ttt.ui.piece_coffee": { "en": "cup of coffee", "es": "taza de café" },
+  "ttt.ui.piece_books": { "en": "book", "es": "libro" },
+  "ttt.ui.a_grapes": { "en": "a grape", "es": "una uva" },
+  "ttt.ui.a_leaves": { "en": "a leaf", "es": "una hoja" },
+  "ttt.ui.a_coffee": { "en": "a cup of coffee", "es": "una taza de café" },
+  "ttt.ui.a_books": { "en": "a book", "es": "un libro" },
+  "ttt.ui.you": { "en": "You", "es": "Tú" },
+  "ttt.ui.computer": { "en": "The computer", "es": "La computadora" },
+  "ttt.ui.computer_short": { "en": "Computer", "es": "Computadora" },
+  "ttt.ui.name_for": { "en": "Name for the {team}", "es": "Nombre ({team})" },
+  "ttt.ui.name_you": { "en": "Your name ({team})", "es": "Tu nombre ({team})" },
+  "ttt.ui.first": { "en": "{name} first", "es": "Empieza {name}" },
+  "ttt.ui.first_you": { "en": "You first", "es": "Empiezas tú" },
+  "ttt.ui.first_computer": { "en": "The computer first", "es": "Empieza la computadora" },
+  "ttt.ui.first_grapes": { "en": "The grapes first", "es": "Empiezan las uvas" },
+  "ttt.ui.first_leaves": { "en": "The leaves first", "es": "Empiezan las hojas" },
+  "ttt.ui.first_coffee": { "en": "Coffee first", "es": "Empieza el café" },
+  "ttt.ui.first_books": { "en": "The books first", "es": "Empiezan los libros" },
+  "ttt.ui.take_turns": { "en": "Take turns", "es": "Por turnos" },
+  "ttt.ui.level_easy": { "en": "Easy", "es": "Fácil" },
+  "ttt.ui.level_medium": { "en": "Medium", "es": "Intermedio" },
+  "ttt.ui.level_hard": { "en": "Hard", "es": "Difícil" },
+
+  "ttt.ui.theme_grapevine": { "en": "Grapevine", "es": "Grapevine" },
+  "ttt.ui.theme_lavina": { "en": "La Viña", "es": "La Viña" },
+  "ttt.ui.theme_history": { "en": "AA history", "es": "Historia de AA" },
+  "ttt.ui.theme_books": { "en": "The books", "es": "Los libros" },
+  "ttt.ui.theme_steps": { "en": "The Steps", "es": "Los Pasos" },
+  "ttt.ui.theme_traditions": { "en": "The Traditions", "es": "Las Tradiciones" },
+  "ttt.ui.theme_concepts": { "en": "The Concepts", "es": "Los Conceptos" },
+  "ttt.ui.theme_service": { "en": "Service", "es": "Servicio" },
+  "ttt.ui.theme_fun": { "en": "Just for fun", "es": "Por diversión" },
+  "ttt.ui.cards_ready": { "en": "{n} cards in reach.", "es": "{n} tarjetas disponibles." },
+  "ttt.ui.cards_short": {
+    "en": "Only {n} cards with these choices — 3 at least are needed. Turn on more themes or choose another level.",
+    "es": "Solo hay {n} tarjetas con estas opciones y se necesitan 3 como mínimo. Activa más temas o elige otro nivel."
+  },
+  "ttt.ui.cards_short_one": {
+    "en": "Only 1 card with these choices — 3 at least are needed. Turn on more themes or choose another level.",
+    "es": "Solo hay 1 tarjeta con estas opciones y se necesitan 3 como mínimo. Activa más temas o elige otro nivel."
+  },
+  "ttt.ui.cards_none": {
+    "en": "No cards with these choices — 3 at least are needed. Turn on a theme or choose another level.",
+    "es": "No hay tarjetas con estas opciones y se necesitan 3 como mínimo. Activa algún tema o elige otro nivel."
+  },
+  "ttt.ui.theme_n": { "en": "{theme}: {n} cards", "es": "{theme}: {n} tarjetas" },
+  "ttt.ui.theme_n_one": { "en": "{theme}: 1 card", "es": "{theme}: 1 tarjeta" },
+
+  "ttt.ui.board": {
+    "en": "The vineyard, {n} by {n}: {k} in a row wins",
+    "es": "La vid, {n} por {n}: gana quien haga {k} en línea"
+  },
+  "ttt.ui.cell_empty": { "en": "Row {r}, column {c}: empty", "es": "Fila {r}, columna {c}: vacía" },
+  "ttt.ui.cell_card": { "en": "Row {r}, column {c}: empty, a question on {theme}", "es": "Fila {r}, columna {c}: vacía, una pregunta de {theme}" },
+  "ttt.ui.cell_piece": { "en": "Row {r}, column {c}: {piece}", "es": "Fila {r}, columna {c}: {piece}" },
+  "ttt.ui.cell_piece_who": { "en": "Row {r}, column {c}: {piece}, {name}", "es": "Fila {r}, columna {c}: {piece}, {name}" },
+  "ttt.ui.cell_win": { "en": "in the winning line", "es": "en la línea ganadora" },
+  "ttt.ui.cell_wilting": { "en": "wilting: it goes when they grow another", "es": "marchita: sale cuando crezca otra" },
+  "ttt.ui.cell_last": { "en": "the last one grown", "es": "la última que creció" },
+  "ttt.ui.wilting": { "en": "Wilting", "es": "Marchita" },
+
+  "ttt.ui.turn_you": { "en": "Your turn — choose a square.", "es": "Te toca: elige una casilla." },
+  "ttt.ui.turn_name": { "en": "{name}, your turn — choose a square.", "es": "Turno de {name}: elige una casilla." },
+  "ttt.ui.thinking": { "en": "The computer is thinking…", "es": "La computadora está pensando…" },
+  "ttt.ui.answering": { "en": "{name}, answer the question…", "es": "{name}, responde la pregunta…" },
+  "ttt.ui.answering_you": { "en": "Answer the question…", "es": "Responde la pregunta…" },
+  "ttt.ui.win3": { "en": "Three on the vine!", "es": "¡Tres en racimo!" },
+  "ttt.ui.win4": { "en": "Four on the vine!", "es": "¡Cuatro en racimo!" },
+  "ttt.ui.wins_you": { "en": "You win.", "es": "Ganaste." },
+  "ttt.ui.wins_name": { "en": "{name} wins.", "es": "Gana {name}." },
+  "ttt.ui.wins_grapes": { "en": "The grapes win.", "es": "Ganan las uvas." },
+  "ttt.ui.wins_leaves": { "en": "The leaves win.", "es": "Ganan las hojas." },
+  "ttt.ui.wins_coffee": { "en": "Coffee wins.", "es": "Gana el café." },
+  "ttt.ui.wins_books": { "en": "The books win.", "es": "Ganan los libros." },
+  "ttt.ui.wins_computer": {
+    "en": "The computer wins this one. Easy Does It — try again.",
+    "es": "Esta la ganó la computadora. Tómalo con calma: ¿jugamos otra?"
+  },
+  "ttt.ui.draw_full": { "en": "A draw — everybody stays on the vine.", "es": "Empate: todos se quedan en la vid." },
+  "ttt.ui.draw_long": { "en": "A long harvest — a draw.", "es": "Una cosecha larga: empate." },
+  "ttt.ui.game_of": { "en": "Game {n} of {best}", "es": "Partida {n} de {best}" },
+  "ttt.ui.game_one": { "en": "One game", "es": "Una partida" },
+  "ttt.ui.best_of": { "en": "Best of {best}", "es": "Al mejor de {best}" },
+  "ttt.ui.series_you": { "en": "You win the series, {a} to {b}!", "es": "¡Ganaste la serie, {a} a {b}!" },
+  "ttt.ui.series_name": { "en": "{name} wins the series, {a} to {b}!", "es": "¡{name} gana la serie, {a} a {b}!" },
+  "ttt.ui.series_grapes": { "en": "The grapes win the series, {a} to {b}!", "es": "¡Las uvas ganan la serie, {a} a {b}!" },
+  "ttt.ui.series_leaves": { "en": "The leaves win the series, {a} to {b}!", "es": "¡Las hojas ganan la serie, {a} a {b}!" },
+  "ttt.ui.series_coffee": { "en": "Coffee wins the series, {a} to {b}!", "es": "¡El café gana la serie, {a} a {b}!" },
+  "ttt.ui.series_books": { "en": "The books win the series, {a} to {b}!", "es": "¡Los libros ganan la serie, {a} a {b}!" },
+  "ttt.ui.series_computer": {
+    "en": "The computer takes the series, {a} to {b}. One Day at a Time — a new series?",
+    "es": "La computadora gana la serie, {a} a {b}. Un día a la vez: ¿otra serie?"
+  },
+  "ttt.ui.series_tie": {
+    "en": "The series is shared, {a} to {b} — everybody stays on the vine.",
+    "es": "La serie queda empatada, {a} a {b}: todos se quedan en la vid."
+  },
+  "ttt.ui.score_sr": { "en": "{name}: {n} games won", "es": "{name}: {n} partidas ganadas" },
+  "ttt.ui.score_sr_one": { "en": "{name}: 1 game won", "es": "{name}: 1 partida ganada" },
+  "ttt.ui.score_turn": { "en": "(turn)", "es": "(turno)" },
+  "ttt.ui.now_line": { "en": "{players} · {size} · {twists}", "es": "{players} · {size} · {twists}" },
+  "ttt.ui.now_1p": { "en": "You against the computer ({level})", "es": "Tú contra la computadora ({level})" },
+  "ttt.ui.now_2p": { "en": "Two players", "es": "Dos personas" },
+  "ttt.ui.now_plain": { "en": "no twists", "es": "sin variantes" },
+  "ttt.ui.now_q": { "en": "Questions ({level})", "es": "Preguntas ({level})" },
+  "ttt.ui.now_h": { "en": "Harvest", "es": "Cosecha" },
+
+  "ttt.ui.q_for_you": { "en": "Your question", "es": "Tu pregunta" },
+  "ttt.ui.q_for_name": { "en": "A question for {name}", "es": "Una pregunta para {name}" },
+  "ttt.ui.q_for_computer": { "en": "The computer's question", "es": "La pregunta de la computadora" },
+  "ttt.ui.q_where": { "en": "row {r}, column {c}", "es": "fila {r}, columna {c}" },
+  "ttt.ui.choice_sr": { "en": "Answer {k}", "es": "Respuesta {k}" },
+  "ttt.ui.taken": { "en": "taken away", "es": "descartada" },
+  "ttt.ui.help": { "en": "Ask for help", "es": "Pide ayuda" },
+  "ttt.ui.help_hint": {
+    "en": "Takes away one wrong answer — once a game for each side.",
+    "es": "Quita una respuesta equivocada, una vez por partida cada lado."
+  },
+  "ttt.ui.help_used": { "en": "Help already asked for in this game.", "es": "Ya se pidió ayuda en esta partida." },
+  "ttt.ui.helped": { "en": "One wrong answer was taken away.", "es": "Se quitó una respuesta equivocada." },
+  "ttt.ui.back": { "en": "Choose another square", "es": "Elegir otra casilla" },
+  "ttt.ui.choosing": { "en": "The computer is choosing an answer…", "es": "La computadora está eligiendo una respuesta…" },
+  "ttt.ui.right": { "en": "Right! You grow {apiece} there.", "es": "¡Correcto! Haces crecer {apiece} ahí." },
+  "ttt.ui.right_name": { "en": "Right, {name}! You grow {apiece} there.", "es": "¡Correcto, {name}! Haces crecer {apiece} ahí." },
+  "ttt.ui.wrong": { "en": "Not quite — the answer is “{a}”.", "es": "Casi. La respuesta es «{a}»." },
+  "ttt.ui.wrong_more": { "en": "The square gets a fresh card, and the turn passes.", "es": "La casilla recibe otra tarjeta y el turno pasa." },
+  "ttt.ui.computer_right": { "en": "The computer chose “{c}” — right!", "es": "La computadora eligió «{c}»: ¡correcto!" },
+  "ttt.ui.computer_wrong": {
+    "en": "The computer chose “{c}” — not quite. The answer is “{a}”.",
+    "es": "La computadora eligió «{c}»: casi. La respuesta es «{a}»."
+  },
+  "ttt.ui.mark_right": { "en": "right answer", "es": "respuesta correcta" },
+  "ttt.ui.mark_picked": { "en": "chosen", "es": "elegida" },
+  "ttt.ui.note": { "en": "Did you know?", "es": "¿Sabías esto?" },
+  "ttt.ui.continue": { "en": "Continue", "es": "Continuar" },
+  "ttt.ui.keys": {
+    "en": "Keys: 1–{n} answer · H help · Esc back to the board",
+    "es": "Teclas: 1–{n} responden · H ayuda · Esc vuelve al tablero"
+  },
+
+  "ttt.ui.said_grow": { "en": "{name}: {apiece} on row {r}, column {c}.", "es": "{name}: {apiece} en la fila {r}, columna {c}." },
+  "ttt.ui.said_harvest": {
+    "en": "{name}: harvest — the oldest piece leaves row {r}, column {c}.",
+    "es": "{name}: cosecha, la ficha más antigua sale de la fila {r}, columna {c}."
+  },
+  "ttt.ui.said_wilting": {
+    "en": "{name}: the oldest piece, row {r}, column {c}, is wilting — it goes when another one grows.",
+    "es": "{name}: la ficha más antigua, fila {r}, columna {c}, está marchita: sale cuando crezca otra."
+  },
+  "ttt.ui.said_reshuffle": {
+    "en": "Every card has been played — the cards are shuffled again.",
+    "es": "Ya salieron todas las tarjetas: se barajan otra vez."
+  },
+  "ttt.ui.said_taken": { "en": "That square is taken.", "es": "Esa casilla está ocupada." },
+  "ttt.ui.said_new": { "en": "A new game. {line}", "es": "Una partida nueva. {line}" },
+  "ttt.ui.said_pending": { "en": "Your new settings start with the next series.", "es": "Tu nueva configuración empieza con la próxima serie." },
+  "ttt.ui.said_present": { "en": "Presentation mode", "es": "Modo presentación" },
+
+  "ttt.sheet.title": { "en": "Three on the Vine", "es": "Tres en racimo" },
+  "ttt.sheet.sub_board": { "en": "Board and pieces", "es": "Tablero y fichas" },
+  "ttt.sheet.sub_cards": { "en": "Question cards", "es": "Tarjetas de preguntas" },
+  "ttt.sheet.size_3": { "en": "3 × 3, three in a row", "es": "3 × 3, tres en línea" },
+  "ttt.sheet.size_4": { "en": "4 × 4, four in a row", "es": "4 × 4, cuatro en línea" },
+  "ttt.sheet.size_5": { "en": "5 × 5, four in a row", "es": "5 × 5, cuatro en línea" },
+  "ttt.sheet.board": { "en": "An empty board of {n} × {n} squares", "es": "Un tablero vacío de {n} × {n} casillas" },
+  "ttt.sheet.how_h": { "en": "How to play at the table", "es": "Cómo jugar en la mesa" },
+  "ttt.sheet.how1_vine": {
+    "en": "Cut out the pieces. One side plays the grapes, the other the leaves.",
+    "es": "Recorta las fichas. Un lado juega con las uvas; el otro, con las hojas."
+  },
+  "ttt.sheet.how1_table": {
+    "en": "Cut out the pieces. One side plays the coffee cups, the other the books.",
+    "es": "Recorta las fichas. Un lado juega con las tazas de café; el otro, con los libros."
+  },
+  "ttt.sheet.how2_3": {
+    "en": "Take turns placing a piece. Three in a row wins: across, down or on a diagonal.",
+    "es": "Túrnense para poner una ficha. Gana quien haga tres en línea: horizontal, vertical o en diagonal."
+  },
+  "ttt.sheet.how2_4": {
+    "en": "Take turns placing a piece. Four in a row wins: across, down or on a diagonal.",
+    "es": "Túrnense para poner una ficha. Gana quien haga cuatro en línea: horizontal, vertical o en diagonal."
+  },
+  "ttt.sheet.how3": {
+    "en": "With the question cards: before you place a piece, the person beside you reads you the top card. Answer right and you place it; not quite, and the turn passes.",
+    "es": "Con las tarjetas: antes de poner tu ficha, la persona de al lado te lee la tarjeta de arriba. Si aciertas, la pones; si no, el turno pasa."
+  },
+  "ttt.sheet.how4": {
+    "en": "The answer is printed upside down at the foot of each card: the reader turns the card around to check.",
+    "es": "La respuesta está impresa al revés al pie de cada tarjeta: quien lee gira la tarjeta para verla."
+  },
+  "ttt.sheet.how5": {
+    "en": "A full board with no winner is a draw: everybody stays on the vine.",
+    "es": "Si el tablero se llena sin ganador, es empate: todos se quedan en la vid."
+  },
+  "ttt.sheet.pieces_h": { "en": "Pieces to cut out", "es": "Fichas para recortar" },
+  "ttt.sheet.pieces_n": { "en": "{n} of each side, spares included", "es": "{n} de cada lado, con repuestos" },
+  "ttt.sheet.answer": { "en": "Answer", "es": "Respuesta" },
+  "ttt.sheet.note": { "en": "Did you know?", "es": "¿Sabías esto?" },
+  "ttt.sheet.card_of": { "en": "Card {from} of {total} · Code {code}", "es": "Tarjeta {from} de {total} · Código {code}" },
+  "ttt.sheet.cards_of": { "en": "Cards {from}–{to} of {total} · Code {code}", "es": "Tarjetas {from}–{to} de {total} · Código {code}" },
+  "ttt.sheet.theme_grapevine": { "en": "Grapevine", "es": "Grapevine" },
+  "ttt.sheet.theme_lavina": { "en": "La Viña", "es": "La Viña" },
+  "ttt.sheet.theme_history": { "en": "AA history", "es": "Historia de AA" },
+  "ttt.sheet.theme_books": { "en": "The books", "es": "Los libros" },
+  "ttt.sheet.theme_steps": { "en": "The Steps", "es": "Los Pasos" },
+  "ttt.sheet.theme_traditions": { "en": "The Traditions", "es": "Las Tradiciones" },
+  "ttt.sheet.theme_concepts": { "en": "The Concepts", "es": "Los Conceptos" },
+  "ttt.sheet.theme_service": { "en": "Service", "es": "Servicio" },
+  "ttt.sheet.theme_fun": { "en": "Just for fun", "es": "Por diversión" }
+}

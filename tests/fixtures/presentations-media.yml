@@ -1,0 +1,51 @@
+# The tests' own videos and recordings — the shape of config/site.yml site.media, with keys and Drive ids of their
+# own (made up: no Drive file has them). The sample decks (tests/fixtures/presentations) and the checker's samples
+# (tests/test_presentations.py media_deck) play these, so the committee can rename, replace or remove an entry of
+# config/site.yml site.media without breaking a test of the code (scripts/ops/gate_tests.py: nothing the committee
+# edits may keep the site from updating). The checks of the site's own entries are in
+# tests/test_presentations_media.py (StreamedNeverCopied, the Code check's).
+#
+# PRESENTATIONS_MEDIA=tests/fixtures/presentations-media.yml makes the checker (tests/test_presentations.py and its
+# twin eleventy/filters/presentations.js) and the build read this file instead of site.media — together with
+# PRESENTATIONS_DIR=tests/fixtures/presentations for a build of the sample decks. The posters and captions are the
+# site's own files (src/assets); the browser checks answer the made-up Drive ids with tiny files of their own
+# (tests/browser/test_r39_media_slides.py): nothing here is ever fetched from a Drive.
+sample-video:
+  kind: video
+  drive: "SAMPLEvideoNotADriveFile01"
+  youtube: "SAMPLEvid01"
+  lang: en
+  pub: gv
+  seconds: 316
+  width: 1920
+  height: 1080
+  title: { en: "AA’s Twelfth Step Tools: Grapevine and La Viña", es: "Herramientas de AA para el Paso Doce: Grapevine y La Viña" }
+  credit: { en: "Video © AA Grapevine, Inc.", es: "Video © AA Grapevine, Inc." }
+  poster: "/assets/img/media/gv-twelfth-step-tools.webp"
+  captions:
+    - { lang: en, label: "English", src: "/assets/captions/gv-twelfth-step-tools.en.vtt" }
+sample-video-es:
+  kind: video
+  drive: "SAMPLEvideoEsNotADriveFile02"
+  youtube: "SAMPLEvid02"
+  lang: es
+  pub: lv
+  seconds: 488
+  width: 1280
+  height: 720
+  burned_in: en
+  title: { en: "La Viña: its history and its impact on AA’s Hispanic community", es: "La Viña: su historia y el impacto en la comunidad hispana de AA" }
+  credit: { en: "Video © AA Grapevine, Inc. (La Viña)", es: "Video © AA Grapevine, Inc. (La Viña)" }
+  poster: "/assets/img/media/lv-su-historia.webp"
+  captions:
+    - { lang: es, label: "Español (automáticos)", src: "/assets/captions/lv-su-historia.es.vtt", automatic: true }
+sample-audio:
+  kind: audio
+  drive: "SAMPLEaudioNotADriveFile03"
+  lang: es
+  pub: lv
+  seconds: 292
+  title: { en: "“Carrito chocón” — a story from La Viña’s audio edition", es: "«Carrito chocón» — una historia de la edición en audio de La Viña" }
+  issue: { en: "La Viña, January–February 2020", es: "La Viña, enero–febrero de 2020" }
+  credit: { en: "Audio © AA Grapevine, Inc. (La Viña, January–February 2020).", es: "Audio © AA Grapevine, Inc. (La Viña, enero–febrero de 2020)." }
+  poster: "/assets/img/media/lv-2020-01-cover.webp"

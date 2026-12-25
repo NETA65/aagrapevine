@@ -1,0 +1,1879 @@
+# =====================================================================
+#  "How to Chair a Grapevine or La Viña Meeting" — the committee's chairing workshop, as a web presentation on
+#  /orientation/ (Presentations). Read by src/_data/presentations.js, played by src/assets/js/presentations.js;
+#  tests/test_presentations.py and tests/test_presentations_chairing.py check it.
+#
+#  What it is (round 52, December 2026, the owner's request): a thorough workshop for any AA member who chairs, or
+#  will chair, a meeting built around Grapevine or La Viña — a discussion meeting, a speaker meeting, a La Viña or a
+#  bilingual meeting, a book study — faithful to the Twelve Traditions and to AA Grapevine's and La Viña's own
+#  guidance. Every idea is a suggestion that respects each group's autonomy (Tradition Four), never a rule.
+#
+#  Where the facts come from: the round-52 fact base (aagrapevine-ops\r52\research\chairing-facts.md / .json: every
+#  excerpt checked against its source). The backbone is the Grapevine Workbook (2026), p. 52, "Starting Grapevine
+#  Literature Meetings" (two popular formats and four others), AA's pamphlet The A.A. Group (P-16, rev. April 2026),
+#  P-52, MG-25 / F-211 / F-228 (safety), P-47 (anonymity, rev. September 2026), F-3 (self-support), the Manual del
+#  RLV (2025), Grapevine's copyright and reprint policy (rev. 8/2024) and the two weekly open meetings' flyers. Each
+#  slide's notes end with their SOURCES. What the sources do NOT support is never said as AA's: "no cross-talk", a
+#  fixed time per share and "who you see here…" are group customs; "the chair shares first" is a practical tip; a
+#  story of 500–1,200 words is our own suggestion; June as "Grapevine Month" is one Area's idea others have tried;
+#  hybrid set-up tips are ours; "Safety and A.A.: Our Common Welfare" (SMF-209) is discontinued and never cited.
+#
+#  Quotations (word for word, each with its credit line, as the other decks have them): the AA Preamble (as
+#  committee-meeting.yml has it), the Responsibility Statement, Tradition Two's short form (P-52, p. 17, the
+#  A.A.W.S. credit as information-workshop.yml writes it) and one sentence of P-16 (p. 15). Nothing of AA
+#  Grapevine's is quoted: no story, no Discussion Topic, not the Statement of Purpose (named and linked:
+#  aagrapevine.org/about-us; our Grapevine Meeting's own deck reads it). The plural that names the list of AA groups
+#  on /meetings/ is never used: "meetings that use Grapevine", "a meeting with Grapevine or La Viña".
+#
+#  Versions (Customize → Version), each adding up exactly: full (75 minutes), hour (60: leaves out the deep dives —
+#  three more Workbook formats, the Preamble's slide, the sample announcement, the second table of theme nights —
+#  and gives many slides a little less time), short (30: a district or Area session, `only`), visit (15: a home
+#  group's business meeting, "start a meeting with Grapevine or La Viña", `only`). The role-play (6 minutes) starts
+#  switched off, for a longer slot. The agenda's rows work out their times (`from`); the full version's written
+#  times are the ones the player computes (tests/test_presentations_core.py). The facilitator pages (Customize →
+#  Prepare) hold the checklist, the timing plan, a one-page summary to leave with a group, the worksheet, three
+#  sample scripts (one in Spanish, for La Viña), the chair's quick card, the online & hybrid checklist, the
+#  tough-moment cards and the credits.
+#
+#  Reviewed in round 52 (aagrapevine-ops\r52\notes\deck-en-repair.md): the Conference-approval question answered
+#  (P-52, pp. 6–7); the safety rows for unwanted advances and another addiction; audio and copyright wording as the
+#  policy says it ("our practice" marked); La Viña in the 30-minute version; the visit's own questions and summary.
+#  The newest covers show on "This month's issues" only (the owner's decision of November 28, 2026).
+#
+#  Its PowerPoint copy is in the committee's Drive `slides` folder since December 17, 2026 (`drive_title`); a copy
+#  does not follow later changes: it is made again when the deck changes. Content stays English (as every English
+#  deck); the card, the versions and the blanks' labels are in both languages. Its Spanish twin, written by hand for
+#  La Viña, is taller-de-coordinacion.yml.
+#
+#  Check it after every change:
+#    .venv\Scripts\python.exe tests\test_presentations.py config\presentations\chairing-workshop.yml
+# =====================================================================
+
+id: "chairing-workshop"
+order: 14
+lang: "en"
+title: "How to Chair a Grapevine or La Viña Meeting"
+short: "Chairing Workshop"
+eyebrow: "Chairing Workshop"
+footer: "NETA 65 Grapevine & La Viña Committee · {live:panel}"
+minutes: 75
+icon: "armchair"
+tone: "grape"
+drive_title: "How to Chair a Grapevine or La Viña Meeting"
+
+card:
+  title:
+    en: "How to Chair a Grapevine or La Viña Meeting"
+    es: "Cómo coordinar una reunión con La Viña o Grapevine (en inglés)"
+  summary:
+    en: "For anyone who chairs a discussion, speaker, La Viña or bilingual meeting: ten formats built around our meeting in print, a meeting from opening to closing, ideas to make it your group's own, and the chair's toolbox for hard moments, in the spirit of the Traditions."
+    es: "Para quien coordina una reunión de discusión, de orador, de La Viña o bilingüe: diez formatos con nuestra reunión impresa, una reunión de la apertura al cierre, ideas para que sea de tu grupo y herramientas para los momentos difíciles, en el espíritu de las Tradiciones."
+  audience:
+    en: "For GVRs, RLVs, group chairs and any AA member who will lead a meeting, a discussion meeting or a speaker meeting, in person, online or hybrid: a workshop, a district or Area session, or a visit to a home group's business meeting."
+    es: "Para RLV, GVR, coordinadores de grupo y cualquier miembro de AA que vaya a coordinar una reunión, de discusión o con oradores, en persona, en línea o híbrida: un taller, una sesión de distrito o de Área, o una visita a la reunión administrativa de un grupo."
+
+# The versions. The full one is every slide that is not switched off (the role-play starts off: switch it on in
+# Customize → Slides for a longer slot, about 6 minutes more). "hour" leaves out the deep dives and gives many slides
+# a little less time (their `version_minutes: { hour: … }`). "short" and "visit" list their slides (`only`), with
+# their own minutes where they differ. Every version adds up exactly to its minutes.
+presets:
+  - id: "full"
+    label: { en: "Full workshop (about 75 minutes)", es: "Taller completo (unos 75 minutos)" }
+    minutes: 75
+  - id: "hour"
+    label: { en: "One hour (about 60 minutes)", es: "Una hora (unos 60 minutos)" }
+    minutes: 60
+    hide: ["fmt-three-more", "preamble", "announcement-script", "service-nights"]
+    note:
+      en: "Leaves out the deep dives: three more Workbook formats, the Preamble's slide, the sample announcement and the second table of theme nights; a shorter activity and shorter questions."
+      es: "Deja fuera lo más detallado: tres formatos más del Libro de trabajo, la diapositiva del Preámbulo, el anuncio de ejemplo y la segunda tabla de noches temáticas; la actividad y las preguntas son más cortas."
+  - id: "short"
+    label: { en: "30-minute version (a district or Area session)", es: "Versión de 30 minutos (una sesión de distrito o de Área)" }
+    minutes: 30
+    only: ["title", "about", "agenda", "part-1", "aa-names-it", "why-grapevine", "group-decides", "part-2", "tradition-two",
+           "chair-does", "part-3", "formats-overview", "fmt-discussion-topic", "fmt-speaker", "fmt-la-vina-bilingual", "part-4",
+           "run-of-show", "opening-options", "the-reading", "sharing", "seventh-tradition", "closing-options", "part-6",
+           "toolbox-room", "toolbox-safety", "copyright-anonymity", "questions", "part-8", "start-one", "come-and-see",
+           "responsibility", "thank-you"]
+    note:
+      en: "The essentials: why, the chair's role, the formats in one table, La Viña and bilingual meetings, a meeting from opening to closing, the hard moments, and questions. No activity."
+      es: "Lo esencial: por qué, el papel de quien coordina, los formatos en una tabla, las reuniones de La Viña y bilingües, una reunión de la apertura al cierre, los momentos difíciles y preguntas. Sin actividad."
+  - id: "visit"
+    label: { en: "15-minute visit (a home group's business meeting)", es: "Visita de 15 minutos (la reunión administrativa de un grupo)" }
+    minutes: 15
+    only: ["title", "about", "aa-names-it", "why-grapevine", "this-months-issues", "group-decides", "formats-overview",
+           "fmt-discussion-topic", "questions", "start-one", "come-and-see", "thank-you"]
+    note:
+      en: "Start a meeting with Grapevine or La Viña: why, the formats, a topic ready in this month's issues, and how to begin. Then questions."
+      es: "Empezar una reunión con La Viña o Grapevine: por qué, los formatos, un tema listo en las revistas de este mes y cómo empezar. Luego, preguntas."
+
+# The presenter's blanks (Customize → Your details, kept on their device). An empty one shows as an orange [hint].
+fillins:
+  - key: "date"
+    label: { en: "Date", es: "Fecha" }
+    hint: "Month DD, YYYY"
+  - key: "place"
+    label: { en: "Place, or online", es: "Lugar, o en línea" }
+    hint: "Place, or online"
+  - key: "host_group"
+    label: { en: "Host group or district", es: "Grupo o distrito anfitrión" }
+    hint: "host group or district"
+  - key: "presenter"
+    label: { en: "Presenter's service position", es: "Puesto de servicio de quien presenta" }
+    hint: "Service position"
+    default: "Area 65 Grapevine / La Viña Chair"
+    shared: true
+  - key: "first_name"
+    label: { en: "Your first name (only in your notes)", es: "Tu nombre de pila (solo en tus notas)" }
+    hint: "first name"
+    shared: true
+    notes_only: true
+  - key: "end_time"
+    label: { en: "End time", es: "Hora de término" }
+    hint: "end time"
+  - key: "basket_for"
+    label: { en: "Who today's basket supports (host group or district)", es: "A quién sostiene la canasta de hoy (grupo o distrito)" }
+    hint: "the host group or district"
+  - key: "practice_issue"
+    label: { en: "The issue used in the activity", es: "La revista que se usa en la actividad" }
+    hint: "Month YYYY"
+
+slides:
+  # ===================================================================
+  #  OPENING
+  # ===================================================================
+  - id: "title"
+    layout: "title"
+    eyebrow: "NETA 65 · Grapevine & La Viña Committee"
+    title: "How to Chair a Grapevine or La Viña Meeting"
+    subtitle: "Our meeting in print, in your meeting: formats, a meeting from start to finish, and the chair's toolbox"
+    lines: ["{fill:presenter} · {live:panel}", "{fill:date} · {fill:place} · hosted by {fill:host_group}"]
+    minutes: 0.5
+    version_notes:
+      short: "30-MINUTE VERSION: the Welcome slide is not in this version. Unless the room has just done so, open with a moment of silence, and ask everyone not to photograph, screenshot or record anyone, before you begin."
+      visit: "15-MINUTE VISIT (a home group's business meeting): you are the group's guest. Contact its chair beforehand, as many district reps do, and ask for your place on the agenda; a group may decline a visit, and that is its prerogative. Keep to your time, and leave the decision to the group. NO SCREEN? Most business meetings have none: print this version's script ({ui:print} → Speaker script), hold up the newest issues, and leave the one-page summary, 'Starting a meeting with Grapevine or La Viña' ({ui:customize} → {ui:prepare})."
+    notes: |
+      {not:short,visit} SAY: (Show this slide while people arrive.) Welcome, everyone, and thank you for coming. My name is {fill:first_name}, I'm an alcoholic, and I serve as {fill:presenter}, {live:panel}. Today is about chairing a meeting with Grapevine or La Viña at its heart: why groups do it, the formats that work, a meeting from the opening to the closing, how to make it your group's own, and what a chair can do when a moment gets hard. Whether you've chaired a hundred meetings or you're nervous about your first, you're in the right room.
+      {only:short} SAY: Welcome, everyone, and thank you for having us. My name is {fill:first_name}, I'm an alcoholic, and I serve as {fill:presenter}, {live:panel}. In the next half hour: why groups build meetings around Grapevine and La Viña, the chair's role, the formats, a meeting from start to finish, and the hard moments. Let's open with a moment of silence. (Pause.) Thank you. Please don't photograph, screenshot or record anyone today.
+      {only:visit} SAY: Thank you for having me at your business meeting. My name is {fill:first_name}, I'm an alcoholic, and I serve as {fill:presenter}. I have about fifteen minutes on one idea your group might like: a meeting built around Grapevine or La Viña, AA's meeting in print. I'm here to share information, not to ask for anything: your group conscience decides.
+      {not:visit} DO: Before you start, fill in the blanks ({ui:customize} → {ui:your_details}) and look over the checklist in {ui:customize} → {ui:prepare}: it is never shown to the room. Choose your version in {ui:customize} → {ui:version}: the full workshop (75 minutes), one hour, 30 minutes, or a 15-minute visit. Have the newest Grapevine and La Viña in your hand, and the printed worksheets on the tables.
+      {only:visit} DO: Fill in the blanks ({ui:customize} → {ui:your_details}), print this version's speaker script ({ui:print} → Speaker script) and a few copies of the one-page summary to leave with the group ({ui:customize} → {ui:prepare}), and have the newest Grapevine and La Viña in your hand.
+      FACILITATOR TIP: This presentation and its notes are public on the committee's website. Use service positions, never full names; first names stay in your own notes.
+      SOURCES: The round-52 fact base of the NETA 65 Grapevine & La Viña Committee (every fact with its source, named on each slide's notes); Grapevine Workbook (2026), p. 47 (contact a group's chair before a visit; a group may decline, which is its prerogative).
+      {not:short,visit} TRANSITION: A few things first, so everyone feels at home.
+      {only:short} TRANSITION: First, who is presenting, and what this session is and isn't.
+      {only:visit} TRANSITION: First, who I am, and what I'm not here to do.
+
+  - id: "welcome"
+    layout: "bullets"
+    title: "Welcome"
+    items:
+      - "**We open as many meetings do:** a moment of silence, and the Serenity Prayer for those who wish"
+      - "**Anonymity:** please don't photograph, screenshot or record anyone; leave what you hear here when you go"
+      - "**Online:** your first name only (rename yourself, or type it in the chat); cameras are up to you"
+      - "Phones on silent · we finish by {fill:end_time} · questions welcome, and there's time for them at the end"
+      - "Every idea today is a suggestion: your group conscience decides"
+    takeaway: "All are welcome, whether you chair every week or have never chaired."
+    minutes: 1.5
+    version_minutes: { hour: 1 }
+    notes: |
+      SAY: Let's open the way many of our meetings do, with a moment of silence for the alcoholic who still suffers, followed, for those who wish, by the Serenity Prayer. (Pause about ten seconds, then lead the prayer.) Thank you. Notice what just happened: that was already part of today's workshop. How a meeting opens is one of the first things a chair carries, and a group chooses.
+      SAY: A few things so this goes well. Anonymity: please don't take photos of people, screenshots, or recordings, and leave what you hear in this room here when you go. Online, use your first name only. Phones on silent; we finish by {fill:end_time}. And please hear everything today as a suggestion. Our groups decide for themselves.
+      DO: If the host group usually opens differently, follow its custom: this is its room. Online, make sure nobody is recording, and ask a helper to watch the chat for questions.
+      TIP: 'Those who wish' keeps the invitation open: some members prefer not to pray, and silence is always welcome.
+      SOURCES: P-16 (The A.A. Group, rev. April 2026), p. 15 (the chair's opening: a moment of silence and/or the Serenity Prayer; anonymity outside the room; leave any confidences behind, in our words here); MG-25 (Safety & A.A. Groups, 9/26), p. 2 and P-47 (Anonymity — Our Spiritual Foundation, rev. September 2026), p. 12 (reminders about photos and screenshots).
+      TRANSITION: Before we go on, I want to be clear about who is presenting today.
+
+  - id: "about"
+    layout: "bullets"
+    title: "About this workshop"
+    items:
+      - "Presented by the **NETA 65 Grapevine & La Viña Committee**, trusted servants of Area 65"
+      - "**Not an official AA Grapevine, Inc. presentation**; this workshop is not Conference-approved literature"
+      - "Built from AA's and AA Grapevine's own literature: the sources are on the slides and in the notes"
+      - "We share experience and information; we don't speak for AA as a whole, or for any group"
+      - "Nothing here is a rule: each group decides its own format (Tradition Four)"
+    takeaway: "Take what helps, and leave the rest."
+    minutes: 1
+    version_minutes: { short: 0.75 }
+    notes: |
+      SAY: This workshop comes from our Area's Grapevine and La Viña committee, a group of trusted servants, not from AA Grapevine, Inc., the publisher of the magazines. The workshop itself isn't Conference-approved literature (the magazines are another question, and we'll come to it), and nobody here speaks for AA as a whole. What we can do is share what AA's own pamphlets and AA Grapevine's own Workbook say, with the source for each fact, and the experience of members who chair meetings like these.
+      {not:short} SAY: The Grapevine Workbook itself says its ideas are suggestions, not orders, and invites us to take what helps and leave the rest. That's the spirit of today too. Your group's conscience decides its format; a chair serves it.
+      {only:visit} SAY: So I'm not here to ask your group for anything. I'm here to share an idea, and to leave it with you.
+      FACILITATOR TIP: If someone asks 'where does that come from?', point to the small source line on the slide, or read the SOURCES line of the notes. If you don't know, say so; never guess about the magazines or AA.
+      SOURCES: Grapevine Workbook (2026), p. 3 (its ideas are not orders: take what helps) and p. 52 (keep the spirit of the Fourth Tradition); Traditions Two and Four, P-52, p. 17; P-16, p. 13 (AA members decide the format of their meetings).
+      {not:short,visit} TRANSITION: Here's the plan for our time together.
+      {only:short} TRANSITION: Here's the plan for our half hour.
+      {only:visit} TRANSITION: Let's start with AA's own words about meetings like these.
+
+  # The times are minutes from the start; with `from` the player works each one out for the version shown. The
+  # written times are the full version's (tests/test_presentations_core.py compares them). The 30-minute version has
+  # its own rows (no Parts 5 and 7; its questions come before Part 8).
+  - id: "agenda"
+    layout: "agenda"
+    title: "Our time together"
+    items:
+      - { time: "0:00", title: "Welcome and opening", from: "title" }
+      - { time: "0:06", title: "Part 1 · Our meeting in print, in your meeting", from: "part-1" }
+      - { time: "0:11", title: "Part 2 · The chair: a trusted servant", from: "part-2" }
+      - { time: "0:17", title: "Part 3 · Formats: pick one, make it yours", from: "part-3" }
+      - { time: "0:28", title: "Part 4 · A meeting, start to finish", from: "part-4" }
+      - { time: "0:42", title: "Part 5 · Make it yours", from: "part-5" }
+      - { time: "0:49", title: "Part 6 · When it gets hard: the chair's toolbox", from: "part-6" }
+      - { time: "0:56", title: "Part 7 · Practice: build your format", from: "part-7" }
+      - { time: "1:06", title: "Part 8 · Next steps, resources and your questions", from: "part-8" }
+      - { time: "1:14", title: "We close together", from: "responsibility" }
+    version_fields:
+      short:
+        title: "Our half hour"
+        items:
+          - { time: "0:00", title: "Welcome", from: "title" }
+          - { time: "0:02", title: "Part 1 · Our meeting in print, in your meeting", from: "part-1" }
+          - { time: "0:05", title: "Part 2 · The chair: a trusted servant", from: "part-2" }
+          - { time: "0:07", title: "Part 3 · Formats", from: "part-3" }
+          - { time: "0:12", title: "Part 4 · A meeting, start to finish", from: "part-4" }
+          - { time: "0:20", title: "Part 5 · When it gets hard", from: "part-6" }
+          - { time: "0:24", title: "Part 6 · Next steps", from: "part-8" }
+          - { time: "0:27", title: "Questions, and we close together", from: "questions" }
+    minutes: 0.75
+    version_minutes: { short: 0.5 }
+    notes: |
+      {not:short} SAY: Here's our plan. First, why groups build meetings around our meeting in print. Then the chair's role, as a trusted servant. Then the heart of it: ten formats to choose from, and a meeting from the opening to the closing. Then ways to make it your group's own, and what a chair can do when a moment gets hard. Then you'll build a format yourselves, in small groups, and we'll close with questions and next steps.
+      {only:short} SAY: Here's our half hour: why, the chair's role, the formats, a meeting from start to finish, the hard moments, and your questions. The full workshop, with an activity, is on the committee's website, and so are the handouts.
+      DO: The times on the slide follow the version you chose and the slides you switched on or off; you don't need to change them.
+      {not:short,hour} RUNNING LATE? Choose 'One hour' in {ui:customize} → {ui:version}: it leaves out the deep dives and keeps every part.
+      {only:hour} RUNNING LATE? Shorten the talking, never the activity's sharing back.
+      {only:short} PART NUMBERS: this version numbers its parts 1 to 6 (the full workshop's Parts 5 and 7 are not in it), so its slides say 'Part 5' for the hard moments and 'Part 6' for next steps.
+      SOURCES: The plan of this presentation (the times are worked out by the player for the version shown).
+      {not:short} TRANSITION: Let's get to know the room a little.
+      {only:short} TRANSITION: Part one: why a meeting with Grapevine or La Viña?
+
+  - id: "icebreaker"
+    layout: "qa"
+    title: "To start: your meetings"
+    prompts:
+      - "What's one meeting you've loved, and what made it work?"
+      - "Have you been to a meeting that used Grapevine or La Viña? What happened there?"
+      - "What would make you nervous about chairing?"
+    note: "Two or three answers, briefly; first names only. Passing is always fine."
+    minutes: 2.5
+    version_minutes: { hour: 2 }
+    notes: |
+      SAY: Before I talk, I'd love to hear from you. Think of one meeting you've loved: what made it work? Has anyone been to a meeting that used Grapevine or La Viña? And, honestly, what would make you nervous about chairing? Let's hear from two or three people, briefly.
+      DO: Write the 'nervous' answers on a whiteboard or keep a list: come back to them in Part 6, the chair's toolbox, and in the questions at the end. Online, invite answers in the chat too. In a large room, ask people to turn to a neighbor for half a minute first. In the one-hour version, take two answers.
+      FACILITATOR TIP: Listen for what people already know. Someone who has chaired a meeting that uses Grapevine or La Viña at their home group is a gift to the room: invite them to share their experience later, in Part 3.
+      WATCH FOR: answers that name a member or a group's private business. Gently move on: first names, and our own experience.
+      SOURCES: Our own suggestion for opening a workshop. P-16, p. 29 (a group inventory question: are all members given the opportunity to speak?).
+      TRANSITION: Thank you. Let's look at why a group might build a meeting around our meeting in print.
+
+  # ===================================================================
+  #  PART 1 · Our meeting in print, in your meeting
+  # ===================================================================
+  - id: "part-1"
+    layout: "section"
+    number: 1
+    accent: "gv"
+    title: "Our meeting in print, in your meeting"
+    subtitle: "Why groups build meetings around Grapevine and La Viña"
+    minutes: 0.25
+    notes: |
+      SAY: Part one. Grapevine calls itself our meeting in print, and La Viña is our meeting in print in Spanish. So it's natural that many groups bring the magazine right into the meeting itself. Let's see what AA's own literature says about that, and why groups do it.
+      SOURCES: P-52 (Grapevine & La Viña: Our Meetings in Print and Other Media, 2026; the A.A.W.S. credit lines name it as the committee's other decks do, AA Grapevine and La Viña: Our Meetings in Print), pp. 3–4; 12 Ways Grapevine Helps (2021).
+      TRANSITION: First, AA's own pamphlet about the group.
+
+  # A.A.W.S. literature: word for word, with its credit line (P-16, rev. April 2026, p. 15: checked against the text).
+  - id: "aa-names-it"
+    layout: "quote"
+    accent: "gv"
+    title: "AA's own pamphlet names this kind of meeting"
+    quote: "AA Grapevine/La Viña. These are meetings where A.A. topics from the AA Grapevine or La Viña may be discussed."
+    credit: "Reprinted from _The A.A. Group … Where It All Begins_ (P-16), p. 15, with permission of Alcoholics Anonymous World Services, Inc."
+    minutes: 0.75
+    version_minutes: { visit: 1, short: 0.5 }
+    version_fields:
+      visit: { eyebrow: "A meeting with Grapevine or La Viña" }
+    notes: |
+      SAY: AA's pamphlet The A.A. Group lists the kinds of meetings groups hold: discussion, speaker, beginners, Step and Tradition meetings, and this one. (Read the quotation aloud.) So a meeting built around Grapevine or La Viña isn't something new or unusual: it's one of the meeting types AA's own literature names.
+      {not:short} SAY: The same pamphlet says background for many topic meetings comes from AA's literature and from the Grapevine.
+      TIP: Keep the quotation word for word, with its credit line: it's A.A.W.S. literature.
+      SOURCES: P-16 (The A.A. Group … Where It All Begins, rev. April 2026), p. 15 (this sentence) and p. 14 (topic meetings draw on AA literature and the AA Grapevine); in Spanish SP-16 ({lang:es}El grupo de AA{/lang}, rev. December 2026), pp. 14–15.
+      TRANSITION: And why do groups choose it?
+
+  - id: "why-grapevine"
+    layout: "bullets"
+    title: "Why a meeting with Grapevine or La Viña?"
+    items:
+      - "Groups say it keeps the sharing on AA experience and AA's principles"
+      - "The magazine reads like a meeting: the Preamble, the stories, the Serenity Prayer, and a discussion topic every month"
+      - "Every Grapevine prints the Steps, the Traditions, the Preamble and the Serenity Prayer: the readings are in your hand"
+      - "La Viña: groups use it for theme meetings, members' stories, and the Steps and Traditions"
+      - "The Conference encouraged Grapevine workshops (1978) and meetings that use Grapevine (1988)"
+      - "**“Conference-approved?”** No single issue can be; since 1986 the Conference recognizes Grapevine as AA's international journal; that recognition extends to La Viña"
+    source: "Sources: Grapevine Workbook (2026), p. 52; 12 Ways Grapevine Helps; GVR Handbook (rev. 2024), p. 7; {lang:es}Manual del RLV{/lang} (2025), p. 6; M-39, pp. 53, 55; P-52, pp. 6–7; Service Manual (2026–2028), p. 86."
+    minutes: 1.5
+    version_minutes: { hour: 1.25, short: 1.25 }
+    version_fields:
+      visit: { eyebrow: "A meeting with Grapevine or La Viña" }
+    notes: |
+      SAY: Why do groups do it? AA Grapevine's own Workbook says groups find many advantages in discussion meetings based on Grapevine or La Viña: the discussion stays on solid AA sharing and on AA's principles. Every story is an AA member's experience, strength and hope, so the topic is already one of ours.
+      {not:short} SAY: The magazine even reads like a meeting: the Preamble, the stories, the Serenity Prayer, and a discussion topic every month; every Grapevine prints the Steps and the Traditions too, so a chair with only the magazine in hand has the readings. La Viña's manual for its representatives says groups use La Viña for theme meetings, members' stories and articles, and the Steps and Traditions.
+      {only:short} SAY: The magazine even reads like a meeting, and every Grapevine prints the Steps, the Traditions, the Preamble and the Serenity Prayer.
+      {not:short,visit} IF TIME, SAY: This isn't new. In 1978 the General Service Conference suggested Grapevine workshops at Area functions, and in 1988 it encouraged Areas to keep holding Grapevine workshops, Grape-a-thons and meetings that use Grapevine. Some GVRs have helped start meetings like these at their own groups.
+      SAY: And a question you'll hear at almost every group conscience: is Grapevine Conference-approved? No monthly issue can go through that process. So in 1986 the Conference recognized the Grapevine as AA's international journal, and that recognition extends to La Viña; over the years it has encouraged the Fellowship to use both. The accurate words: 'recognized by the Conference as AA's international journal', not 'Conference-approved literature'.
+      ASK: Does anyone's group already do this? What do you read?
+      FACILITATOR TIP: A group that reads only Conference-approved literature at its meetings is within its rights (Tradition Four). Share the facts as useful information for its group conscience, and let the group decide.
+      TIP: Say 'meetings that use Grapevine', 'a meeting with Grapevine or La Viña': on our website the plural name is the list of AA groups in our Area that use Grapevine.
+      SOURCES: Grapevine Workbook (2026), p. 52; 12 Ways Grapevine Helps (flyer, 2021) and {lang:es}12 maneras{/lang} (2021); Grapevine Representative Handbook (rev. 8/06/24), pp. 6–7; {lang:es}Manual del Representante de La Viña{/lang} (2025), p. 6; A.A. Advisory Actions (M-39), pp. 53 (1978) and 55 (1988); P-52 (2026), pp. 6–7 (the 1986 Advisory Action: the Conference recognizes the Grapevine as the international journal of AA; Advisory Actions have encouraged the use of Grapevine and La Viña); The A.A. Service Manual (2026–2028), p. 86 (the recognition extends to La Viña).
+      {not:short} TRANSITION: And every month, a topic is waiting.
+      {only:short} TRANSITION: But your group decides, not the magazine and not the chair.
+
+  # The issues of the month, each beside its own cover (the player shows them: a `live` issues slide).
+  - id: "this-months-issues"
+    layout: "live"
+    kind: "issues"
+    title: "This month's issues: a topic is ready"
+    intro: "Each issue has a theme, and each one a discussion topic for meetings:"
+    minutes: 1
+    version_fields:
+      visit: { eyebrow: "A meeting with Grapevine or La Viña" }
+    notes: |
+      SAY: Here are this month's issues and their themes: Grapevine, {live:gv_issue}, and La Viña, {live:lv_issue}. Every Grapevine has a Discussion Topic, and every La Viña a {lang:es}Tema de discusión{/lang}: a topic for meetings, ready to use. If your group has the issue on its literature table, the next meeting's topic is already there.
+      DO: Hold up a printed Grapevine and a La Viña while you talk. If you have more copies, pass them around now.
+      IF TIME, SAY: Coming next: Grapevine's {live:gv_next_issue}, and La Viña's {live:lv_next_issue}.
+      STAYS CURRENT: the issues, their themes and their covers come from the committee website and change on the first of the month by themselves.
+      SOURCES: Grapevine Workbook (2026), p. 30 (in every issue: the Discussion Topic); aalavina.org/la-revista (in every issue: the {lang:es}Tema de discusión{/lang}); the committee website (this month's issues).
+      TRANSITION: One thing before any format: who decides.
+
+  - id: "group-decides"
+    layout: "columns"
+    style: "cards"
+    title: "Your group decides: suggestions, never rules"
+    columns:
+      - heading: "The group decides"
+        accent: "gv"
+        text: "AA members decide the format of their own meetings, open or closed. The group conscience chooses; the chair follows it."
+      - heading: "Every group is different"
+        accent: "vine"
+        text: "Each group finds its own way (Tradition Four). What works in one room may not suit another, and that's fine."
+      - heading: "Suggestions, not orders"
+        accent: "lv"
+        text: "AA Grapevine's own Workbook asks its servants to respect each group's autonomy: a group that isn't interested is within its rights."
+    takeaway: "Every idea in this workshop is a suggestion for your group conscience."
+    source: "Sources: P-16, pp. 11, 13; Tradition Four (P-52, p. 17); Grapevine Workbook (2026), pp. 3, 52."
+    minutes: 1
+    version_fields:
+      visit: { eyebrow: "A meeting with Grapevine or La Viña" }
+    notes: |
+      SAY: Before any format, one principle. AA's pamphlet on the group says that, open or closed, AA meetings are run by AA members, who decide the format of their meetings. Each group is unique and finds its own way: that's Tradition Four, each group is autonomous. AA Grapevine's own Workbook says the same to us as Grapevine servants: keep the spirit of the Fourth Tradition in mind when working with groups. Some groups will be less interested, and that is their right in AA.
+      SAY: So everything you'll hear today is a menu, not a recipe. A chair doesn't change a group's format on their own; the group conscience does, usually at its business meeting.
+      {only:visit} SAY: That's why I'm here at your business meeting, and not at your meeting itself: if your group wants to try this, it's yours to decide.
+      ASK: In your group, where does a change of format get decided?
+      SOURCES: P-16, p. 13 (AA members determine the format of their meetings), p. 11 (each group finds its own way); Tradition Four (short form), P-52, p. 17; Grapevine Workbook (2026), p. 3 (not orders) and p. 52 (the spirit of the Fourth Tradition; less interested groups).
+      {not:visit} TRANSITION: So what is a chair? Part two.
+      {only:visit} TRANSITION: Here are the formats groups use, in one table.
+
+  # ===================================================================
+  #  PART 2 · The chair: a trusted servant
+  # ===================================================================
+  - id: "part-2"
+    layout: "section"
+    number: 2
+    accent: "grape"
+    title: "The chair: a trusted servant"
+    subtitle: "What a chair does, who helps, and the Traditions in the room"
+    minutes: 0.25
+    notes: |
+      SAY: Part two: the chair. In AA a title brings no authority or honor; it describes a service. Let's look at what that means for the member who leads a meeting.
+      SOURCES: P-16, p. 19 (titles in AA describe services and responsibilities).
+      TRANSITION: It starts with Tradition Two.
+
+  # A.A.W.S. literature: word for word, with its credit line as information-workshop.yml writes a Tradition's.
+  - id: "tradition-two"
+    layout: "quote"
+    accent: "grape"
+    title: "Tradition Two"
+    quote: "For our group purpose there is but one ultimate authority — a loving God as He may express Himself in our group conscience. Our leaders are but trusted servants; they do not govern."
+    credit: "— Tradition Two (short form)\nReprinted from AA Grapevine and La Viña: Our Meetings in Print (P-52), p. 17, with permission of Alcoholics Anonymous World Services, Inc."
+    minutes: 0.75
+    notes: |
+      SAY: (Read the Tradition aloud, slowly.) For a chair, the last words carry the whole service: our leaders are but trusted servants; they do not govern. The chair doesn't own the meeting. The group conscience decides how the meeting runs, and the chair serves it for an hour: opening it, keeping it safe and on time, and handing it back.
+      SAY: The long form of Tradition Nine says it too: true leaders in AA are trusted and experienced servants who get no real authority from their titles. And many groups rotate the chair, so the service is passed around for all to share.
+      TIP: Keep the quotation word for word, with its credit line: it's A.A.W.S. literature.
+      SOURCES: Tradition Two (short form), P-52 (2026), p. 17, with the A.A.W.S. credit line as the committee's decks write it; Tradition Nine (long form) and rotation, P-16, pp. 28, 45.
+      TRANSITION: So what does a chair actually do?
+
+  - id: "chair-does"
+    layout: "columns"
+    style: "panels"
+    title: "What a chair does, and doesn't"
+    columns:
+      - heading: "A chair does"
+        accent: "vine"
+        items:
+          - "Opens with the group's own format"
+          - "Chooses or announces the topic"
+          - "Invites readers and a timekeeper"
+          - "Welcomes newcomers and visitors"
+          - "Keeps the focus on recovery, gently"
+          - "Closes on time"
+      - heading: "A chair doesn't"
+        accent: "grape"
+        items:
+          - "Govern: the group conscience decides"
+          - "Change the format alone"
+          - "Counsel, diagnose or give advice"
+          - "Speak for AA, Grapevine or La Viña"
+          - "Need to be perfect, or an expert"
+    takeaway: "How much sobriety does a chair need? Each group decides for itself."
+    source: "Sources: P-16, pp. 13, 15, 19, 41; Traditions Two and Eight (P-52, p. 17)."
+    minutes: 1.5
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: In a discussion meeting, AA's pamphlet says, a member serving as leader or chair opens the meeting with the group's format and selects a topic. Most chairs also invite readers, ask someone to keep time, welcome newcomers and visitors, and may remind the room of anonymity. And the chair may ask everyone to keep the discussion to recovery from alcoholism.
+      SAY: What a chair doesn't do matters just as much. A chair doesn't govern, and doesn't change the group's format alone. A chair isn't a counselor: AA doesn't give medical or professional advice. A chair doesn't speak for AA, or for Grapevine. And a chair doesn't need to be perfect. A nervous chair who follows the format is doing it right.
+      {not:short} SAY: How long sober should a chair be? Each group decides the sobriety it asks for any position. AA's pamphlet suggests at least a year for the group's chairperson office, the officer who serves for months; many groups rotate who leads a single meeting, with their own guidelines.
+      {only:short} IF ASKED (about sobriety): each group decides; AA's pamphlet suggests at least a year for the group's chairperson office, the officer who serves for months.
+      {not:short} ASK: What's one thing you've seen a chair do that made you feel welcome?
+      SOURCES: P-16, p. 13 (the chair opens with the group's format, selects a topic; may ask to keep to recovery), p. 15 (opening, readers, anonymity), p. 19 (each group sets the sobriety for its positions), p. 20 (the chairperson office), p. 41 (AA provides no medical or social services); Traditions Two and Eight (P-52, p. 17).
+      {not:short} TRANSITION: A chair doesn't do it alone.
+      {only:short} TRANSITION: Now the heart of it: the formats. Part three.
+
+  - id: "roles"
+    layout: "table"
+    title: "The chair doesn't do it alone"
+    header: ["Service", "What it brings to the meeting"]
+    rows:
+      - ["Chair", "Opens with the format, announces the topic, keeps the meeting safe and on time"]
+      - ["Readers", "The opening readings and the story: different readers help newcomers feel part of the group"]
+      - ["Timekeeper", "A gentle signal, so everyone who wishes has a turn"]
+      - ["Greeter", "No newcomer or visitor goes unwelcomed (some ask before a hug)"]
+      - ["GVR or RLV", "A 1–2 minute announcement: the newest issue, its theme, a deadline"]
+      - ["Tech host (online)", "Admits people, mutes, watches the chat: a safety service"]
+      - ["Treasurer", "The basket, and any digital option the group chose"]
+    widths: [2, 7]
+    first_col_bold: true
+    source: "Sources: P-16, pp. 13, 15, 20, 23–24; MG-25, pp. 2–3; Grapevine Workbook (2026), p. 33; F-3 (June 2026), p. 12."
+    minutes: 1.5
+    notes: |
+      SAY: A meeting is a team. The chair opens and closes. Readers read: AA's pamphlet says having different members or visitors do the reading helps newcomers especially feel part of the group. A timekeeper gives a gentle signal, so everyone who wishes gets a turn. Greeters make sure no newcomer or visitor goes unwelcomed; after an inventory, one group asked its greeters to ask before hugging anyone at the door.
+      SAY: Your GVR or RLV gives a short announcement about the magazines: the Workbook says one or two minutes, with a different angle each time. Online, many groups have a tech host, a service position for safety: admitting people, muting, watching the chat. And the treasurer looks after the basket.
+      ASK: Which of these does your group already have? Which one could a newcomer take on?
+      TIP: A small group may combine services: the chair keeps time, the GVR greets. What matters is that each is someone's, and that the services rotate.
+      SOURCES: P-16, p. 15 (different readers help newcomers), pp. 20 and 24 (greeters), p. 23 (GVRs and RLVs announce new issues), p. 28 (rotation); MG-25 (9/26), p. 2 (ask before hugging), p. 3 (safety-related service positions online); Grapevine Workbook (2026), p. 33 (a 1–2 minute announcement); F-3 (June 2026), p. 12 (digital options).
+      TRANSITION: And the Traditions are in the room with us.
+
+  - id: "traditions-in-the-room"
+    layout: "table"
+    title: "The Traditions in the room"
+    header: ["Tradition", "What it looks like in a meeting"]
+    rows:
+      - ["1 · Unity", "Our common welfare first: a safe, welcoming meeting"]
+      - ["3 · Membership", "Anyone with a desire to stop drinking is welcome, also someone who has been drinking"]
+      - ["5 · Primary purpose", "The focus on recovery, and on the newcomer"]
+      - ["6 · No endorsements", "Grapevine and La Viña are AA's own magazines; no selling or promoting outside businesses"]
+      - ["7 · Self-support", "The basket is the group's; AA Grapevine takes no contributions"]
+      - ["8 · Nonprofessional", "We share experience; we don't counsel, diagnose or advise"]
+      - ["10 · Outside issues", "AA has no opinion on outside issues (politics, causes, medication): the chair gently brings the sharing back to recovery"]
+      - ["11 · Attraction", "Tell about the magazines, don't pitch them; no photos or recordings of members"]
+      - ["12 · Anonymity", "Leave what you hear here when you go; principles before personalities"]
+    widths: [2.4, 7]
+    first_col_bold: true
+    source: "Sources: the Twelve Traditions (short form), P-52, p. 17, in our words; P-16, pp. 13, 15, 23, 45; F-3, p. 12; F-211, p. 2."
+    minutes: 2
+    version_minutes: { hour: 1.5 }
+    notes: |
+      SAY: Here are the Traditions as a chair meets them, in our own words. One: our common welfare comes first, so the meeting is safe and welcoming. Three: the only requirement is a desire to stop drinking, so someone who has been drinking is welcome too, as long as the meeting can go on. Five: our primary purpose, the alcoholic who still suffers.
+      SAY: Six: Grapevine and La Viña are AA's own magazines, not outside enterprises: the long form of Tradition Nine even calls the Grapevine AA's principal newspaper. But a group doesn't endorse or promote any outside business. Seven: the basket is the group's, and AA Grapevine takes no contributions; we'll come back to that. Eight: we're not professionals. Ten: AA as a whole has no opinion on outside issues; that doesn't silence a member's own experience, it just means the chair brings the sharing back to recovery. Eleven: attraction rather than promotion: a GVR tells about the magazines and how to subscribe, without a pitch; and no photos or recordings of members. Twelve: anonymity, principles before personalities.
+      ASK: Which of these have you seen tested in a meeting? (Take one or two answers; Part 6 has the tools.)
+      TIP: You don't need to recite the Traditions to chair well. You need to recognize them when a moment calls for one.
+      SOURCES: The Twelve Traditions (short form), P-52, p. 17 (paraphrased; the short forms are also in every Grapevine issue, GVR Handbook p. 7); Tradition Nine (long form), P-16, p. 45; F-3 (June 2026), p. 12 (AA Grapevine, Inc. takes no contributions); MG-25, p. 1 (outside businesses); F-211, p. 2 (AA has no opinion on outside issues, including medication); P-16, p. 13 (the chair may ask to keep to recovery from alcoholism), p. 15 (leave any confidences behind, in our words), p. 23 and P-52, p. 12 (GVRs and RLVs explain how to subscribe).
+      TRANSITION: Now the heart of it: the formats. Part three.
+
+  # ===================================================================
+  #  PART 3 · Formats: pick one, make it yours
+  # ===================================================================
+  - id: "part-3"
+    layout: "section"
+    number: 3
+    accent: "vine"
+    title: "Formats: pick one, make it yours"
+    subtitle: "Ten ways to build a meeting around our meeting in print"
+    minutes: 0.25
+    notes: |
+      SAY: Part three, the formats. The Grapevine Workbook names two popular formats and four more; AA's pamphlet adds the speaker meeting; the Workbook also tells of groups studying Grapevine books; and our committee holds a meeting of its own every month.
+      {not:short,hour} SAY: Here they are in one table, then one at a time.
+      {only:hour} SAY: Here they are in one table, then most of them one at a time.
+      {only:short} SAY: Here they are in one table, then the two most groups start with, and La Viña's.
+      SOURCES: Grapevine Workbook (2026), p. 52 (the six formats), pp. 19 and 39 (Grapevine books in meetings); P-16, pp. 14–15 (speaker meetings).
+      TRANSITION: Ten formats, in one table.
+
+  - id: "formats-overview"
+    layout: "table"
+    title: "Ten formats to choose from"
+    header: ["Format", "In a sentence"]
+    rows:
+      - ["Discussion Topic", "Read the issue's Discussion Topic (La Viña's {lang:es}Tema de discusión{/lang}), then share on it"]
+      - ["_The Language of the Heart_", "Read one of Bill W.'s Grapevine writings, then share on it"]
+      - ["Pass the issue", "Members pass a recent issue around and read selections, then share"]
+      - ["An audio story", "Listen to a story from the official app, site or channel, then share"]
+      - ["A Grapevine quote", "A quote from the magazine is the topic"]
+      - ["The Special Section", "The theme of the issue's featured section is the topic"]
+      - ["A story read aloud", "One member reads a story; the sharing follows"]
+      - ["A speaker meeting", "One or two speakers share, on a Grapevine or La Viña theme"]
+      - ["La Viña · bilingual", "A meeting in Spanish with La Viña, or a story in each language"]
+      - ["A book study", "A Grapevine or La Viña book, a chapter or a story at a time"]
+    widths: [2.6, 7]
+    first_col_bold: true
+    source: "Sources: Grapevine Workbook (2026), pp. 19, 39, 52; P-16, pp. 14–15; {lang:es}Manual del RLV{/lang} (2025), p. 6."
+    minutes: 1.5
+    version_minutes: { hour: 1.25, short: 1.5, visit: 2 }
+    version_fields:
+      visit: { eyebrow: "A meeting with Grapevine or La Viña" }
+    notes: |
+      SAY: Here are ten formats. The first two, the Discussion Topic from an issue and a meeting on The Language of the Heart, are the two the Grapevine Workbook calls popular. The next four are the Workbook's other ideas: pass a recent issue around, listen to an audio story, take a quote from Grapevine as the topic, or the theme of an issue's Special Section. Then a story read aloud, which is what our committee's own Grapevine Meeting does; a speaker meeting with a Grapevine or La Viña theme; a meeting in Spanish with La Viña, or a bilingual one; and a book study with one of Grapevine's or La Viña's books.
+      {only:short,visit} SAY: Every one of them starts with the same things: an opening, a reading, sharing, the basket, and a closing. Your group picks what fits.
+      {not:short} ASK: Which one sounds most like your group?
+      TIP: A group can rotate formats: the Discussion Topic on the first week, a speaker on the last, a book study in between.
+      SOURCES: Grapevine Workbook (2026), p. 52 (the two popular formats and four others), p. 19 and p. 39 (books used in meetings); P-16, p. 14 (speaker meetings; topic meetings from AA literature and the Grapevine) and p. 15 (the 'AA Grapevine/La Viña' meeting type); {lang:es}Manual del RLV{/lang} (2025), p. 6 (La Viña in theme meetings).
+      TRANSITION: The first popular one: the Discussion Topic.
+
+  # No covers here (round 52 review): "This month's issues" already shows them, and the presenter holds up the
+  # printed issue at its Discussion Topic page; the fewer covers on screen, the plainer the copyright slide's "Don't".
+  - id: "fmt-discussion-topic"
+    layout: "bullets"
+    title: "Format: the Discussion Topic from the issue"
+    items:
+      - "Every Grapevine carries a **Discussion Topic**; every La Viña a {lang:es}**Tema de discusión**{/lang}"
+      - "One of the two formats the Grapevine Workbook calls popular"
+      - "The chair names the issue, reads the topic aloud from their own copy, and opens the floor"
+      - "Grapevine's own sample topic invites groups to use it in a discussion meeting"
+      - "Easy to start: the topic changes with every issue"
+    source: "Sources: Grapevine Workbook (2026), pp. 30, 52; aalavina.org/la-revista."
+    minutes: 1.5
+    version_minutes: { short: 1.25 }
+    version_fields:
+      visit: { eyebrow: "A meeting with Grapevine or La Viña" }
+    notes: |
+      SAY: The easiest place to start. Every Grapevine has a regular department called Discussion Topic, and every La Viña has its {lang:es}Tema de discusión{/lang}. The Workbook names it as one of the two popular formats, and the sample topic it prints even ends by inviting groups to use it in a discussion meeting. The chair names the issue, reads the topic aloud from their own copy, and opens the floor. Next month, a new issue, a new topic.
+      DO: Hold up the newest issue and find its Discussion Topic page, so people see where it is; pass it around if you have copies.
+      TIP: Read the topic from your own copy: the printed magazine, the app or the website. Don't photocopy it for the room or put it on a screen.
+      SOURCES: Grapevine Workbook (2026), p. 30 (in every issue: Discussion Topic), p. 52 (a popular format; the sample box's invitation, read from the page); aalavina.org/la-revista ('{lang:es}Tema de discusión{/lang}' in every issue; '{lang:es}para reuniones{/lang}' on aalavina.org).
+      {not:short,visit} TRANSITION: The other popular format: The Language of the Heart.
+      {only:short} TRANSITION: Another format many groups love: the speaker meeting.
+      {only:visit} TRANSITION: So how could your group begin?
+
+  - id: "fmt-language-of-the-heart"
+    layout: "bullets"
+    title: "Format: a meeting on _The Language of the Heart_"
+    items:
+      - "Bill W.'s Grapevine writings, collected in one book, in three languages ({lang:es}_El Lenguaje del Corazón_{/lang} in Spanish)"
+      - "The second format the Grapevine Workbook calls popular"
+      - "Our suggestion: read one piece, or part of one, aloud; then share on it"
+      - "Go in order, or choose a piece for a Step, a Tradition or a season"
+      - "The group buys the book once its business meeting approves it"
+    source: "Sources: Grapevine Workbook (2026), pp. 39, 52; P-52, p. 11."
+    minutes: 1
+    notes: |
+      SAY: The second popular format is a meeting on The Language of the Heart, the collection of all of Bill W.'s writings for the Grapevine, published in three languages; in Spanish it is {lang:es}El Lenguaje del Corazón{/lang}. The Workbook names it, without a fixed script, so here is our suggestion: read one piece, or part of one, aloud, then open the floor. Some groups go straight through the book; others choose a piece that fits a Step, a Tradition or the season.
+      TIP: The group buys the book: the Workbook suggests ordering only after the group has approved the expense.
+      SOURCES: Grapevine Workbook (2026), p. 52 (a popular format), p. 39 (order after the group approves); P-52, p. 11 (Bill W.'s Grapevine essays, in three languages); SP-52, p. 11 ({lang:es}El lenguaje del corazón{/lang}, as SP-52 prints it; the stores list it as {lang:es}El Lenguaje del Corazón{/lang}, and so do our slides). The steps of the meeting are our suggestion, not Grapevine's.
+      {not:hour} TRANSITION: Three more ideas from the Workbook.
+      {only:hour} TRANSITION: Another Workbook idea: listening together.
+
+  - id: "fmt-three-more"
+    layout: "columns"
+    style: "cards"
+    title: "Three more from the Grapevine Workbook"
+    columns:
+      - heading: "Pass the issue"
+        accent: "vine"
+        text: "Members pass a recent issue around the room; each reads a selection, then members share on the reading. Passing on a turn to read is always fine."
+      - heading: "A Grapevine quote"
+        accent: "gv"
+        text: "A quote from Grapevine is the topic: read it from your own copy or the app. The same idea works with La Viña."
+      - heading: "The Special Section"
+        accent: "lv"
+        text: "Several stories in each issue share one theme, and the theme is the topic. This month: Grapevine, {live:gv_theme}; La Viña, {live:lv_theme}."
+    source: "Sources: Grapevine Workbook (2026), pp. 28, 52; P-16, p. 15."
+    minutes: 1.25
+    notes: |
+      SAY: Three more ideas straight from the Workbook. Pass the issue: a recent issue goes around the room, each member reads a selection, and then members share their experience on what was read. AA's pamphlet says having different members read helps newcomers especially feel part of the group. A Grapevine quote: one quote from the magazine is the whole topic. And the Special Section: each issue gathers several stories on one theme, and the theme becomes the topic.
+      TIP: Pass the issue works best with shorter pieces: a letter, a short story, a page each. Anyone may pass on a turn to read; never put a newcomer on the spot.
+      TIP: The Workbook names a quote from Grapevine; the same idea works with a quote from La Viña. Grapevine's website also carries a Daily Quote: one place to find one, read from the site or the app.
+      SOURCES: Grapevine Workbook (2026), p. 52 (the four other formats), p. 28 (several stories on one theme in each issue); P-16, p. 15 (different readers help newcomers); P-52, p. 9 (the Daily Quote on the websites); this month's themes from the committee website.
+      TRANSITION: Another Workbook idea: listening together.
+
+  - id: "fmt-audio-story"
+    layout: "bullets"
+    title: "Format: an audio story"
+    items:
+      - "The meeting listens to an audio story, then shares on what it heard"
+      - "Every issue of both magazines has an audio version, in the apps and on the websites"
+      - "Short stories by members, read in their own voices, on Grapevine's YouTube channel"
+      - "Play it from the official app, website or channel, or a download the website offers"
+      - "Never copy, share or record it for others · online, share the official link"
+    source: "Sources: Grapevine Workbook (2026), p. 52; P-52, pp. 9–10; aagrapevine.org/audio-portal; Grapevine Copyright and Reprints Policy (rev. 8/2024)."
+    minutes: 1
+    notes: |
+      SAY: The Workbook's next idea: the meeting listens to an audio story and shares on what it heard. Both magazines publish an audio version of every issue, in their apps and on their websites, and Grapevine's Audio Project publishes short stories, six to eight minutes, recorded by members, on its YouTube channel. In a room, play the story from the official app, website or channel, through a speaker everyone can hear.
+      SAY: One firm line: AA Grapevine's policy says permission to reproduce any Grapevine audio is not granted. The websites do offer some stories as downloads; what you never do is copy the file for others, share or post it, or record it.
+      DO: For an online meeting, share the official link in the chat and give everyone a few minutes to listen: since the policy doesn't grant permission to reproduce its audio, that's the safe way online. For anything more, ask AA Grapevine first: licensing@aagrapevine.org.
+      TIP: Test the sound in the room before the meeting starts, and have the story's title and issue ready to announce.
+      SOURCES: Grapevine Workbook (2026), p. 52 (listen to an audio story and share); P-52, p. 9 (the websites' audio stories, in downloadable MP3 format), p. 10 (audio of every issue, in the apps and on the websites); aagrapevine.org/audio-portal (short stories, 6–8 minutes, on YouTube); Grapevine Copyright and Reprints Policy (rev. 8/2024: permission to reproduce any Grapevine audio is not granted); aagrapevine.org/copyright_reprint_policy and /contact-us (licensing@aagrapevine.org, for reprint permissions and copyright questions).
+      TRANSITION: The format our own committee uses every month.
+
+  - id: "fmt-story-read-aloud"
+    layout: "bullets"
+    title: "Format: a story read aloud"
+    items:
+      - "One member reads a story from Grapevine or La Viña aloud, then starts the sharing"
+      - "Our committee's **Grapevine Meeting** does it every 1st Wednesday: next, {live:grapevine_meeting_next}"
+      - "Its whole script, from welcome to closing: [a presentation of its own](/orientation/?present=grapevine-meeting)"
+      - "Any story works: the newest issue, the Story Archive (with the Complete subscription), a book"
+      - "A story is one member's experience, not AA policy"
+    source: "Sources: grapevine-meeting (the committee's Grapevine Meeting); P-52, p. 3; Grapevine Workbook (2026), p. 17."
+    minutes: 1
+    notes: |
+      SAY: A format our committee uses every month. At the Grapevine Meeting, on the first Wednesday at seven on Google Meet, a member reads a story from AA Grapevine aloud and then starts the sharing on it. Its whole script, with the AA Grapevine Statement of Purpose, the reading, the sharing and the closing, is a presentation of its own on our website: the link is on the slide. Come and see one, and borrow what you like.
+      SAY: The story can come from the newest issue, from the online Story Archive, or from one of the books. And remember what the magazine itself says: a story is one member's experience, not a statement of AA policy. Members will disagree with a story sometimes, and that's a fine thing to share about.
+      TIP: One thing not to borrow: our Grapevine Meeting is a committee's online meeting with no expenses, so it passes no basket. At your group, keep your group's own Seventh Tradition basket ({slide:seventh-tradition}).
+      TIP: Part 4 has the details of choosing and reading the story ({slide:the-reading}).
+      SOURCES: The committee's Grapevine Meeting (config/presentations/grapevine-meeting.yml: its script, the first Wednesday, 7:00 PM Central, Google Meet; no expenses, so no basket); P-52, p. 3 (articles are not statements of AA policy); Grapevine Workbook (2026), p. 17 (the Story Archive comes with the GV Complete subscription).
+      TRANSITION: And a format many groups love: the speaker meeting.
+
+  - id: "fmt-speaker"
+    layout: "bullets"
+    title: "Format: a speaker meeting with a Grapevine or La Viña theme"
+    items:
+      - "One or two members, asked ahead of time, share what they were like, what happened and what they're like now"
+      - "A theme from the magazine: the issue's theme, a Step, a Tradition, or the speaker's own story in Grapevine or La Viña"
+      - "Grapevine's weekly open meeting: a host and two speakers, {live:gv_open_meeting}"
+      - "La Viña's, in Spanish: a chair and two speakers, {live:lv_open_meeting}"
+      - "Your group's speakers: heard in person, not recorded"
+    source: "Sources: P-16, p. 14; P-47 (Sept. 2026), p. 11; the two weekly open meetings' flyers; aagrapevine.org/audio-portal."
+    minutes: 1.5
+    version_minutes: { hour: 1.25, short: 1.25 }
+    notes: |
+      SAY: In a speaker meeting, AA's pamphlet says, one or more members chosen beforehand share, as the Big Book describes, what they were like, what happened and what they are like now. Some groups, by their group conscience, ask speakers for a minimum of continuous sobriety. Speaker meetings are often open meetings.
+      SAY: To give it a Grapevine or La Viña flavor, choose a theme from the magazine: the issue's theme, a Step or a Tradition. Or invite a member whose story appeared in Grapevine or La Viña, if they're happy to say so, and only by first name. AA Grapevine's own weekly open meeting is a model: a host and two speakers each week, among them Grapevine article contributors, AA members and trusted servants. La Viña's weekly open meeting, in Spanish, has a chair and two speakers too.
+      {not:short,hour} SAY: One thing to know: Grapevine and La Viña record their own weekly meetings for their podcasts. At your group, AA's experience, since a 1980 Conference resolution, is that talks are best given in person rather than as recordings, so personalities don't come before principles. And neither magazine collects recordings of speakers at AA meetings. So our suggestion: don't record your speakers.
+      {only:short,hour} SAY: And our suggestion: don't record your speakers. AA's experience is that talks are best given in person, so personalities don't come before principles.
+      TIP: Ask the speaker a week ahead, tell them the time they have, and introduce them by first name only.
+      SOURCES: P-16, p. 14 (speaker meetings; minimum sobriety by group conscience; often open); Grapevine Weekly Open AA Meeting page and flyer (a host and two speakers, recorded for the podcast); La Viña's {lang:es}Reunión abierta{/lang} flyer (a chair and two speakers, recorded); P-47 (Anonymity — Our Spiritual Foundation, rev. September 2026), p. 11 (talks in person rather than recordings, 1980 Conference); aagrapevine.org/audio-portal and aalavina.org/graba-tu-historia (no recordings of speakers collected).
+      TRANSITION: Now La Viña, and meetings in two languages.
+
+  - id: "fmt-la-vina-bilingual"
+    layout: "columns"
+    style: "panels"
+    title: "Format: La Viña in Spanish, or a bilingual meeting"
+    columns:
+      - heading: "A La Viña meeting"
+        accent: "lv"
+        items:
+          - "La Viña's {lang:es}Tema de discusión{/lang}, a theme, or a story read aloud"
+          - "Groups use La Viña for theme meetings, members' stories, and the Steps and Traditions"
+          - "Many groups give an issue to newcomers and to members celebrating an anniversary"
+          - "The group's RLV announces each new issue"
+      - heading: "A bilingual meeting"
+        accent: "gv"
+        items:
+          - "One story in each language: from Grapevine and from La Viña"
+          - "Issues in English and Spanish help with beginners and visitors"
+          - "A member interprets, if the group can: after each share, or quietly alongside"
+          - "The chair says the opening in both languages, or asks two readers"
+    source: "Sources: {lang:es}Manual del RLV{/lang} (2025), p. 6; Grapevine Workbook (2026), pp. 9, 21; MG-25, pp. 1–2; GVR Handbook (rev. 2024), p. 10."
+    minutes: 1.5
+    version_minutes: { hour: 1.25, short: 1 }
+    notes: |
+      {not:short} SAY: La Viña is AA's magazine in Spanish, and La Viña's manual for its representatives says groups use it for theme meetings, to read members' stories and other articles, and to study the Steps and Traditions; many groups give an issue to newcomers and to members celebrating an anniversary. A La Viña meeting can use any of the formats we've seen: its {lang:es}Tema de discusión{/lang}, a theme, a story read aloud.
+      {not:short} SAY: A bilingual meeting is a lovely idea for groups with Spanish speakers: our suggestion is one story in each language, one from Grapevine and one from La Viña. The Workbook says having issues in both languages helps especially in Twelfth Step work with beginners and visitors. And AA's safety guidelines ask groups to consider language interpretation, including sign language, to be more accessible.
+      {only:short} SAY: La Viña is AA's magazine in Spanish, and groups use it the same ways: its {lang:es}Tema de discusión{/lang}, a theme, a story read aloud. A bilingual meeting can read one story in each language, one from Grapevine and one from La Viña, with a member interpreting if the group can. The handouts include a sample script in Spanish.
+      EN ESPAÑOL (if Spanish speakers are present): {lang:es}Una reunión de La Viña puede usar el Tema de discusión, un tema o una historia leída en voz alta. En una reunión bilingüe, una historia en cada idioma.{/lang}
+      TIP: AA's safety guidelines say that being made to feel unwelcome or excluded, for one's native language among other things, is not an 'outside issue'. A welcome in both languages is part of the chair's service.
+      TIP: Our committee's Spanish workshop, '{lang:es}[Cómo coordinar una reunión de La Viña](/orientation/?present=taller-de-coordinacion){/lang}', tells this from La Viña's side, with three sample scripts in Spanish (a Tema de discusión meeting, a speaker meeting, a bilingual one); this deck's handouts have one too ({ui:customize} → {ui:prepare}).
+      SOURCES: {lang:es}Manual del Representante de La Viña{/lang} (2025), p. 6 (how groups use La Viña; issues for newcomers and anniversaries; the RLV announces each issue); Grapevine Workbook (2026), p. 9 (issues in both languages help with beginners and visitors), p. 21 (RLVs serve Spanish-speaking groups); MG-25 (9/26), p. 1 (being made to feel unwelcome or excluded is not an outside issue; discrimination by native language), p. 2 (language interpretation, including sign language); GVR Handbook (rev. 8/06/24), p. 10 (English-speaking groups give La Viña to new Spanish-language groups). One story in each language, and the ways to interpret, are our suggestions.
+      {not:short} TRANSITION: The last format: a book study.
+      {only:short} TRANSITION: Part four: a meeting, from the opening to the closing.
+
+  - id: "fmt-book-study"
+    layout: "bullets"
+    title: "Format: a book study with Grapevine or La Viña"
+    items:
+      - "_Young & Sober_ in young people's meetings; _Making Amends_ in a Ninth Step meeting; _Voices of Women in AA_ at a women's group"
+      - "_The Home Group: Heartbeat of AA_, _Into Action_, _Our Twelve Steps_, _Our Twelve Traditions_, _Beginners' Book_"
+      - "La Viña: {lang:es}_Nuestros Doce Pasos_{/lang} for Step meetings, {lang:es}_Mujeres en AA_, _El Lenguaje del Corazón_{/lang}"
+      - "A story or a chapter a week, read aloud, then sharing"
+      - "The group buys the books once its business meeting approves"
+    source: "Sources: Grapevine Workbook (2026), pp. 19, 39; Grapevine and La Viña Catalog 2026, p. 19; titles as the official stores list them (our Shop page)."
+    minutes: 1
+    notes: |
+      SAY: Grapevine's and La Viña's books are collections of members' stories, and they make good book studies. The Workbook mentions Young & Sober read and discussed in young people's meetings, Making Amends in a Ninth Step meeting, Voices of Women in AA in a women's group's literature meeting, and Into Action in literature meetings. Grapevine suggests The Home Group: Heartbeat of AA for starting a meeting. For a Spanish-speaking group, AA Grapevine's catalog calls {lang:es}Nuestros Doce Pasos{/lang} a valuable resource for Step meetings.
+      SAY: The rhythm is simple: one story or one chapter a week, read aloud, then sharing.
+      TIP: The titles on the slide are as the official stores list them; our committee website's Shop page links to both stores. A group buys books as a group expense, decided by its business meeting.
+      SOURCES: Grapevine Workbook (2026), p. 19 (Young & Sober; Making Amends), p. 39 (Voices of Women in AA; Into Action; order after the group approves); aagrapevine.org (The Home Group, 30th anniversary edition: suggested for starting an AA meeting); Grapevine and La Viña Catalog 2026, p. 19 ({lang:es}Nuestros Doce Pasos{/lang} for Step meetings); the titles from the committee website's store data.
+      TRANSITION: Whatever the format, every meeting has the same bones. Part four.
+
+  # ===================================================================
+  #  PART 4 · A meeting, start to finish
+  # ===================================================================
+  - id: "part-4"
+    layout: "section"
+    number: 4
+    accent: "lv"
+    title: "A meeting, start to finish"
+    subtitle: "The run of show, and the chair's words at each step"
+    minutes: 0.25
+    notes: |
+      SAY: Part four. Whatever format your group chooses, a meeting has the same bones: an opening, a welcome, the reading or the speaker, the sharing, the basket, announcements and a closing. Let's walk through them as the chair.
+      SOURCES: P-16, pp. 15–16 (suggested AA meeting procedures).
+      TRANSITION: First, how the hour divides.
+
+  - id: "run-of-show"
+    layout: "table"
+    title: "Run of show: 30, 60 or 90 minutes"
+    header: ["Part of the meeting", "30 min", "60 min", "90 min"]
+    rows:
+      - ["Opening: silence, a prayer, a reading", "2", "4", "5"]
+      - ["Welcome newcomers and visitors", "1", "2", "3"]
+      - ["The reading, or the speakers", "5", "10", "25"]
+      - ["Sharing on the topic", "16", "34", "44"]
+      - ["Seventh Tradition", "1", "2", "3"]
+      - ["Announcements (GVR or RLV: 1–2 minutes)", "2", "5", "5"]
+      - ["Closing", "3", "3", "5"]
+    widths: [5, 1.3, 1.3, 1.3]
+    first_col_bold: true
+    takeaway: "Sharing is the heart of it: protect its time."
+    source: "Sources: our suggestion, from P-16, pp. 15–16, and the committee's Grapevine Meeting; the sample scripts are in the handouts."
+    minutes: 2
+    version_minutes: { hour: 1.5, short: 1.25 }
+    notes: |
+      SAY: Here's one way to divide the time; your group's clock may differ. In an hour: about four minutes for the opening, two to welcome newcomers and visitors, ten for the reading, a little over half an hour of sharing, two for the basket, five for announcements, and three to close. In half an hour, everything shrinks except the sharing, which still gets about half the time. In ninety minutes there's room for two speakers, or a longer story and more sharing.
+      {not:short} SAY: For a one-hour meeting at seven, that's: 7:00 the opening; 7:04 welcome; 7:06 the reading; 7:16 the sharing; 7:48 last shares; 7:50 the basket; 7:52 announcements; 7:57 the closing, and out by eight.
+      TIP: The reading's ten minutes stretch with the format: a Discussion Topic is read in a few minutes, so its sample script gives the sharing more time; a speaker takes about twenty, and the sharing gets less.
+      DO: Point people to the sample scripts in their handouts: a Discussion Topic meeting, a speaker meeting, and one for La Viña, in Spanish, each for sixty minutes, on the same clock.
+      TIP: The numbers are our suggestion, not AA's. What AA's pamphlet does say is that no one type or format is the best, and that a chair usually opens with the Preamble and a few remarks.
+      SOURCES: P-16, pp. 15–16 (suggested meeting procedures: the opening, the readings, the basket, the closing); the committee's Grapevine Meeting (its hour); the timings are our suggestion.
+      TRANSITION: The opening, then.
+
+  - id: "opening-options"
+    layout: "columns"
+    style: "cards"
+    title: "The opening: your group's choice"
+    columns:
+      - heading: "Silence and a prayer"
+        accent: "grape"
+        text: "A moment of silence for the alcoholic who still suffers; the Serenity Prayer, for those who wish."
+      - heading: "A reading"
+        accent: "gv"
+        text: "The AA Preamble, first printed in the Grapevine in 1947; the AA Grapevine Statement of Purpose, from [aagrapevine.org/about-us](https://www.aagrapevine.org/about-us), or La Viña's at a La Viña meeting; or the group's own readings."
+      - heading: "A few words from the chair"
+        accent: "lv"
+        text: "Welcome; open or closed; anonymity; the group's safety line, if it has one."
+    takeaway: "The group conscience chooses the opening; the chair follows it."
+    source: "Sources: P-16, p. 15; P-52, pp. 4–5; 12 Ways Grapevine Helps; Safety Card (F-211); F-228, p. 3."
+    minutes: 1.5
+    version_minutes: { hour: 1.25, short: 1.25 }
+    notes: |
+      SAY: AA's pamphlet says the chair usually opens with the AA Preamble and a few remarks; some groups call for a moment of silence, the Serenity Prayer, or both; others read from the Big Book.
+      {not:short,hour} SAY: Grapevine has a story in all of this: the Preamble was written by one of Grapevine's first editors, from the Big Book's Foreword, and first printed in the June 1947 Grapevine; and the Serenity Prayer began appearing in early Grapevines as it came into general AA use.
+      SAY: A meeting built around the magazine might read the AA Grapevine Statement of Purpose as well as, or in place of, the Preamble: it says what the magazine is for, and the Preamble says what AA is. Our committee's Grapevine Meeting reads it in place of the Preamble; your group conscience chooses. At a La Viña meeting, La Viña's own Statement of Purpose does the same. Whatever the readings, have different members read them: it helps newcomers feel part of the group.
+      {not:short,hour} SAY: Then a few words from the chair: welcome, whether the meeting is open or closed, a reminder about anonymity, and, if the group has one, its safety line. AA's Safety Card and safety flyer offer sample words that groups may use or adapt; words like these: our group tries to keep this meeting safe, so that everyone here can focus on getting and staying sober.
+      {only:short,hour} SAY: Then a few words from the chair: welcome, open or closed, anonymity, and the group's safety line, if it has one.
+      TIP: Read the Statement of Purpose from aagrapevine.org/about-us or your own copy; La Viña's is printed in P-52 and, in Spanish, in SP-52 (p. 4). They are AA Grapevine's words: read them from the source rather than making copies for the room.
+      SOURCES: P-16, p. 15 (the chair's opening; different readers); P-52, p. 5 (the Preamble's origin, June 1947), p. 4 (La Viña's Statement of Purpose; SP-52, p. 4, in Spanish); Grapevine Workbook (2026), p. 29 (written as a description of what AA is and is not); 12 Ways Grapevine Helps (the Serenity Prayer in early Grapevines); Safety Card (F-211), p. 1 (optional: groups may use, choose a section of, or adapt its text) and F-228 (Safety and A.A. flyer), p. 3 (sample opening words; the words in the notes are ours); the committee's Grapevine Meeting (the Statement of Purpose in place of the Preamble).
+      {not:hour,short} TRANSITION: Here is the Preamble, as it reads today.
+      {only:hour} TRANSITION: Then the welcome.
+      {only:short} TRANSITION: Then the heart of it: the reading.
+
+  # The Preamble, word for word, with AA Grapevine's credit line, exactly as committee-meeting.yml has it.
+  - id: "preamble"
+    layout: "quote"
+    accent: "grape"
+    title: "One opening: the AA Preamble"
+    optional: true
+    quote: "Alcoholics Anonymous® is a fellowship of people who share their experience, strength and hope with each other that they may solve their common problem and help others to recover from alcoholism. The only requirement for membership is a desire to stop drinking. There are no dues or fees for A.A. membership; we are self-supporting through our own contributions. A.A. is not allied with any sect, denomination, politics, organization or institution; does not wish to engage in any controversy; neither endorses nor opposes any causes. Our primary purpose is to stay sober and help other alcoholics to achieve sobriety."
+    credit: "Copyright © by AA Grapevine, Inc.; reprinted with permission. Revised per 2021 General Service Conference."
+    minutes: 1
+    notes: |
+      SAY: Could I have a volunteer to read the Preamble, as a reader would at a meeting? (Wait a moment; if nobody offers, read it yourself.) Thank you. Notice the line under it: AA Grapevine holds its copyright, so wherever it's printed, that credit line goes beneath it. It was first written as a description of what AA is and is not, not as a preamble; groups liked it so much that it became a way to open their meetings.
+      DO: Asking for a volunteer is part of the demonstration: a chair asks, waits a moment, and never puts anyone on the spot.
+      TIP: Read it word for word, as it is on the slide: its wording was revised per the 2021 General Service Conference, as the credit line says.
+      SOURCES: The Preamble and its credit line, as P-52 (2026), p. 2, prints them; P-52, p. 5 (its origin); Grapevine Workbook (2026), p. 29 (a description of what AA is and is not); The A.A. Service Manual (2026–2028), p. 24 (the credit line beneath it).
+      TRANSITION: After the opening, the welcome.
+
+  - id: "welcome-newcomers"
+    layout: "bullets"
+    title: "Welcome newcomers and visitors"
+    items:
+      - "“Is anyone here for the first time, or visiting?” First names only, and no pressure"
+      - "“You don't have to share: listening is plenty”"
+      - "Say whether the meeting is open or closed, kindly, so visitors know"
+      - "Greeters at the door, so nobody goes unwelcomed"
+      - "Many groups give a newcomer an issue to take home"
+    source: "Sources: P-16, pp. 13, 24; {lang:es}Manual del RLV{/lang} (2025), p. 6; Grapevine Workbook (2026), p. 41."
+    minutes: 1
+    notes: |
+      SAY: Then the welcome. Ask if anyone is here for the first time, or visiting, and welcome them by first name. Make it easy: nobody has to raise a hand, and nobody has to share. Listening is plenty.
+      SAY: Say whether the meeting is open or closed. A closed meeting is for AA members, or anyone with a drinking problem who has a desire to stop drinking; an open meeting welcomes anyone interested in AA, and nonalcoholics come as observers. And many groups give a newcomer an issue of Grapevine or La Viña to take home, or put one in a welcome kit.
+      TIP: If someone says it's their first AA meeting, a member can sit with them afterward. Never ask a newcomer for a phone number in front of the room, or in a chat.
+      SOURCES: P-16, p. 13 (open and closed meetings), p. 24 (greeters, so no newcomer or visitor goes unwelcomed); {lang:es}Manual del RLV{/lang} (2025), p. 6 (issues for newcomers and anniversaries); Grapevine Workbook (2026), p. 41 (an issue in a newcomer's welcome kit, discussed first at the business meeting).
+      TRANSITION: Now the reading: the heart of a meeting with Grapevine or La Viña.
+
+  - id: "the-reading"
+    layout: "bullets"
+    title: "The reading: choosing and reading the story"
+    items:
+      - "Choose it a week ahead: from the newest issue, or any issue the group likes"
+      - "Our suggestion: about 500 to 1,200 words, under ten minutes aloud"
+      - "Read it from your own copy: the printed issue, the app or the website"
+      - "Give its title, issue and byline as printed: a first name and last initial, or a town"
+      - "Our practice: no copies for the room, never on a shared screen or in a chat"
+    takeaway: "Ask a reader ahead of time; anyone may pass."
+    source: "Sources: Grapevine Copyright and Reprints Policy (rev. 8/2024); P-16, p. 8; Grapevine Workbook (2026), p. 17; Guidelines for Contributing to Grapevine; the committee's Grapevine Meeting (our practice)."
+    minutes: 1.5
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: Choose the story a week ahead, so you can ask a reader and read it yourself first. Our suggestion is a story of about 500 to 1,200 words: under ten minutes aloud, leaving plenty of time to share. That's our rule of thumb; Grapevine's stories themselves run longer and shorter.
+      SAY: Read it from your own copy: the printed magazine, the app or the website. Give the title, the issue and the byline as the magazine printed it, usually a first name and last initial, or a town: in print, AA members are identified by first name and last initial only.
+      {not:short} SAY: Here's our committee's practice, under AA Grapevine's copyright policy: no copies of the story for the room, and never on a shared screen or pasted in a chat. The policy lets you, as an individual, print an article or e-mail it to a friend, with its copyright notice; reproducing it for others needs AA Grapevine's permission. The story's title, its issue, or the link to it on the magazine's website can always be shared.
+      {only:short} SAY: Our committee's practice, under AA Grapevine's copyright policy: no copies for the room, never on a shared screen or in a chat. The title, the issue or the official link can always be shared.
+      {not:short} SAY: Looking for a story on a Step, a Tradition or a topic? Grapevine's Story Archive, part of the GV Complete subscription, holds over 30,000 stories since 1944, searchable by topic, date, state and format.
+      {not:short} ASK: Who reads at your group: the chair, or a member asked ahead?
+      SOURCES: Grapevine Workbook (2026), p. 17 (the Story Archive: over 30,000 stories since 1944, searchable by year or issue, topic, state and format, with the GV Complete subscription); Grapevine Copyright and Reprints Policy (rev. 8/2024: an individual may print or e-mail an article with the notice; reproducing needs permission); P-16, p. 8 (first names and last initials in print); Guidelines for Contributing to Grapevine (rev. April 2019: manuscripts of 300 to 1,800 words); the committee's Grapevine Meeting (500 to 1,200 words, our suggestion; never on a screen or in a chat).
+      TRANSITION: After the reading, the sharing.
+
+  - id: "sharing"
+    layout: "bullets"
+    title: "Leading the sharing"
+    items:
+      - "Open the floor with one question from the topic"
+      - "A timekeeper and the length your group chose: many ask 3 to 5 minutes"
+      - "Cross-talk? Follow your group's custom: many ask for none"
+      - "Off the topic? Gently back to recovery from alcoholism"
+      - "Silence is fine: wait, repeat the question, or share first yourself"
+      - "Last turns to those who haven't spoken; thank each by first name"
+    takeaway: "The aim: everyone who wishes has a turn."
+    source: "Sources: P-16, pp. 13, 29; the committee's Grapevine Meeting. Times and cross-talk are group customs."
+    minutes: 2
+    version_minutes: { hour: 1.5, short: 1.5 }
+    notes: |
+      SAY: Open the floor with one question from the topic: 'What in the story spoke to you?' works every time. Many groups ask for three to five minutes a share and have a timekeeper give a gentle signal. Many ask for no cross-talk: we don't comment on each other's shares. Those are customs each group chooses, not AA rules; follow your group's.
+      SAY: AA's pamphlet says the chair may ask everyone to keep the discussion to recovery from alcoholism. If a share drifts to outside issues, thank the member and bring the meeting back to the topic, gently.
+      SAY: Silence happens, and it's fine: count to ten in your head, repeat the question, and, if you like, share first yourself to get things going. That's a practical tip, not a rule. Near the end, give the last turns to people who haven't spoken yet.
+      {not:short} ASK: What does your group do when nobody speaks?
+      TIP: Thank each member by first name after they share. It tells the room they were heard.
+      SOURCES: P-16, p. 13 (the chair may ask to keep to recovery from alcoholism), p. 29 (inventory: are all members given the opportunity to speak?); the committee's Grapevine Meeting (3 to 5 minutes a share; no cross-talk as its custom). No AA source states a fixed time per share, 'no cross-talk' or 'the chair shares first': they are customs and tips.
+      TRANSITION: Then the basket.
+
+  - id: "seventh-tradition"
+    layout: "bullets"
+    title: "The basket: the Seventh Tradition"
+    items:
+      - "The basket is the group's: rent, coffee, literature (Grapevine and La Viña too), meeting lists, AA's services"
+      - "AA Grapevine, Inc. takes no contributions: subscriptions, books and other items support it"
+      - "La Viña is supported by the General Service Board, as a service to the Fellowship (2001 Conference)"
+      - "Carry the Message ({lang:es}Lleva el Mensaje{/lang}): a gift certificate becomes a subscription for an alcoholic in need"
+      - "A digital option beside the basket? Some groups have one: the group decides"
+    takeaway: "Never a basket “for Grapevine”. Today's basket, if any: {fill:basket_for}."
+    source: "Sources: P-16, p. 16; F-3 (June 2026), pp. 7, 12–13; P-52, pp. 7–10; {lang:es}Manual del RLV{/lang} (2025), p. 10."
+    minutes: 1.5
+    version_minutes: { short: 1.25 }
+    notes: |
+      SAY: The Seventh Tradition. A group may pass the basket, and members are encouraged to take part: the money is the group's, for its rent, refreshments, literature, Grapevine literature included, meeting lists and the support of AA's services.
+      SAY: Here is what surprises people. AA Grapevine, Inc. takes no contributions, from groups or from members: it's supported by its subscriptions, books and other items. So never pass a basket 'for Grapevine'. La Viña has not yet reached the circulation to cover its costs: in 2001 the Conference recommended that it go on being supported by the General Service Board, as a service to the Fellowship.
+      {not:short} SAY: A group supports the magazines by buying subscriptions and books and using them in Twelfth Step work, and by Carry the Message, {lang:es}Lleva el Mensaje{/lang} in Spanish: a gift certificate from the official store, which AA Grapevine or La Viña turns into a subscription for an alcoholic who can't afford one. That's a purchase the group decides on, never a donation.
+      {only:short} SAY: Carry the Message, on the slide, is a purchase the group decides on, never a donation.
+      SAY: Today's basket, if one is passed, supports {fill:basket_for}.
+      DO: Describe Carry the Message in a sentence: describe, never sell. No prices on the slide, no appeal.
+      TIP: Some groups use a digital payment option beside the basket: AA's self-support pamphlet says the group decides which one, and a trusted servant looks after it.
+      SOURCES: P-16, p. 16 (passing the basket); F-3 (Self-Support, June 2026), p. 7 (Grapevine literature among a group's expenses), p. 12 (AA Grapevine, Inc. is not set up to take contributions; digital options), pp. 12–13 (subscriptions, gift certificates, Carry the Message); P-52, pp. 7–8 (the 2001 Conference: La Viña 'supported by the General Service Board as a service to the Fellowship'), pp. 9–10 (shortfalls covered by the General Service Board; Carry the Message); {lang:es}Manual del RLV{/lang} (2025), p. 10 (La Viña has not yet reached the circulation to cover its costs).
+      {not:short} TRANSITION: Then the announcements.
+      {only:short} TRANSITION: And the closing.
+
+  - id: "announcements"
+    layout: "bullets"
+    title: "Announcements: short and AA's own"
+    items:
+      - "The GVR or RLV: 1 to 2 minutes, a different angle each time"
+      - "Hold up the newest issue; name its theme, a section or two story titles"
+      - text: "Story deadlines to write for:"
+        items: ["Grapevine: {live:next_deadline_gv}", "La Viña: {live:next_deadline_lv}"]
+      - "AA announcements only: a group's anniversary, a district workshop"
+      - "Flyers with first names only; nothing promoted from outside AA"
+    source: "Sources: Grapevine Workbook (2026), p. 33; GVR Handbook (rev. 2024), p. 5; P-16, pp. 8, 23; P-52, p. 12; Tradition Six."
+    minutes: 1
+    notes: |
+      SAY: Announcements keep a meeting connected to AA as a whole. The Workbook says GVRs find regular announcements raise interest, and that there's only so much to say in one or two minutes, so many rotate their angle: hold up the issue, name its featured section, read two or three titles from the table of contents, or mention a theme coming up to write for. Explaining how to subscribe is part of the service too: described, never pitched.
+      SAY: Keep the announcements to AA's own: a group's anniversary, a district workshop, an Area event. Flyers that the public might see carry first names only, and nothing from outside AA is promoted.
+      IF TIME, SAY: The next story deadlines of both magazines are on the slide, with the issue and the theme each one is for.
+      SOURCES: Grapevine Workbook (2026), p. 33 (1–2 minute announcements; rotating topics; holding up an issue); GVR Handbook (rev. 8/06/24), p. 5 (titles from the table of contents, a joke from At Wit's End); P-16, p. 23 (GVRs and RLVs announce new issues and explain how members can order their own subscriptions), p. 8 (first names on flyers the public might see); P-52, p. 12 (reps can show members how to subscribe); Tradition Six (P-52, p. 17); the committee website (the next deadlines).
+      {not:hour} TRANSITION: Here's a one-minute announcement you can borrow.
+      {only:hour} TRANSITION: And the closing.
+
+  - id: "announcement-script"
+    layout: "text"
+    style: "script"
+    accent: "lv"
+    title: "A one-minute GVR or RLV announcement"
+    optional: true
+    body: |
+      **Say it in your own words:**
+
+      “Hi, I'm ‹first name›, our group's ‹GVR / RLV›. This month's Grapevine: {live:gv_issue}. And La Viña: {live:lv_issue}. Have a story? Grapevine's next deadline: {live:next_deadline_gv}. La Viña's: {live:next_deadline_lv}. The issues are on the literature table: take a look after the meeting.”
+    minutes: 0.75
+    notes: |
+      SAY: Here's an announcement you can borrow. Fill in your first name and your service, and say it in your own words. The issues and the deadlines come from our website, so this slide is always this month's.
+      DO: Invite a GVR or RLV in the room to read it aloud, as practice.
+      TIP: Keep it under a minute, and never read anyone's full name.
+      SOURCES: Grapevine Workbook (2026), p. 33; the committee website (this month's issues and the next deadlines).
+      TRANSITION: And the closing.
+
+  - id: "closing-options"
+    layout: "columns"
+    style: "cards"
+    title: "The closing: your group's choice"
+    columns:
+      - heading: "The Responsibility Statement"
+        accent: "grape"
+        text: "Written by a Grapevine editor for the 1965 International Convention in Toronto; many AA meetings and assemblies close with it."
+      - heading: "Silence and a prayer"
+        accent: "gv"
+        text: "A moment of silence, then a prayer, for those who wish."
+      - heading: "The group's own custom"
+        accent: "lv"
+        text: "The Declaration of Unity, another AA text, or simply “Keep coming back!”"
+    takeaway: "End on time, and stay a few minutes for newcomers' questions."
+    source: "Sources: P-16, p. 15; 12 Ways Grapevine Helps; Grapevine Workbook (2026), p. 29; P-16, back cover."
+    minutes: 1
+    version_minutes: { short: 0.75 }
+    notes: |
+      SAY: The closing. AA's pamphlet says many meetings close with a moment of silence followed by a prayer, or the Responsibility Declaration, or another AA text. The Responsibility Statement has a Grapevine story too: another Grapevine editor wrote it for the 1965 International Convention in Toronto, and in 1971 the Conference affirmed both its spirit and its wording. We'll close with it today. Others close with the Declaration of Unity, printed on the back of AA's group pamphlet, or simply with 'Keep coming back!'
+      DO: Whatever the group's closing, end on time. Then stay a few minutes: that's often when a newcomer asks the question that matters.
+      SOURCES: P-16, p. 15 (many meetings close with silence and a prayer, or the Responsibility Declaration); 12 Ways Grapevine Helps (written by another Grapevine editor, 1965); Grapevine Workbook (2026), p. 29 (the 1971 Conference affirmed its spirit and wording); P-16, p. 52 (the Declaration of Unity).
+      {not:short} TRANSITION: Part five: making it your group's own.
+      {only:short} TRANSITION: Part five: when a moment gets hard.
+
+  # ===================================================================
+  #  PART 5 · Make it yours
+  # ===================================================================
+  - id: "part-5"
+    layout: "section"
+    number: 5
+    accent: "gv"
+    title: "Make it yours"
+    subtitle: "Length, place, open or closed, accessibility, and theme nights"
+    minutes: 0.25
+    notes: |
+      SAY: Part five: making it your group's own. The same bones can be a half-hour meeting at noon or a ninety-minute speaker night, in a church hall or on a screen. Here are the choices, and some ideas groups have tried.
+      SOURCES: P-16, p. 11 (each group finds its own way).
+      TRANSITION: Three choices every group makes.
+
+  - id: "make-it-yours"
+    layout: "columns"
+    style: "panels"
+    title: "Three choices your group makes"
+    columns:
+      - heading: "How long"
+        accent: "gv"
+        items:
+          - "30, 60 or 90 minutes"
+          - "The run of show stretches; the sharing keeps about half the time"
+          - "A longer meeting: two speakers, or two stories"
+      - heading: "Where"
+        accent: "vine"
+        items:
+          - "In person, online or hybrid"
+          - "The Traditions apply in every setting"
+          - "Online meetings aren't streamed to the public"
+      - heading: "Open or closed"
+        accent: "lv"
+        items:
+          - "Closed: AA members, or anyone with a desire to stop drinking"
+          - "Open: anyone interested in AA; nonalcoholics as observers"
+          - "Say which at the start"
+    source: "Sources: P-16, p. 13; F-228, p. 4; P-47 (Sept. 2026), p. 12."
+    minutes: 1.5
+    version_minutes: { hour: 1 }
+    notes: |
+      SAY: Three choices. How long: thirty, sixty or ninety minutes; the run of show stretches, and the sharing keeps about half the time. Where: in person, online or hybrid; AA's safety flyer reminds us that the principles that apply in person apply on the phone, online and on social media too, and AA's anonymity pamphlet notes that online AA meetings are not streamed to the general public. And open or closed: AA's definitions are on the slide. A closed meeting is for AA members, or anyone with a drinking problem who has a desire to stop drinking; an open meeting is for anyone interested in AA's program, and nonalcoholics may attend as observers.
+      TIP: A speaker meeting is often open; a meeting where members share deeply may be closed. The group decides, and the chair says which at the start, kindly.
+      TIP: Wherever the group meets, a church hall, a clubhouse or a treatment center, AA members have found it important to consider the facility's own rules and safety guidelines too; questions about them are best talked over with the facility.
+      SOURCES: P-16, p. 13 (open and closed meetings, AA's definitions), p. 14 (speaker meetings often open); F-228 (Safety and A.A. flyer), p. 4 (the same principles in every setting); P-47 (Anonymity — Our Spiritual Foundation, rev. September 2026), p. 12 (online meetings not streamed to the public); MG-25 (9/26), p. 3 (a facility's rules and safety guidelines).
+      TRANSITION: Online and hybrid need a little more care.
+
+  - id: "online-hybrid"
+    layout: "columns"
+    style: "panels"
+    title: "Online and hybrid"
+    columns:
+      - heading: "Online"
+        accent: "gv"
+        items:
+          - "A tech host or co-host: admits people, mutes, watches the chat"
+          - "No recording, and say so; no photos or screenshots"
+          - "First names: each member chooses how anonymous to be"
+          - "The story read aloud: never on the shared screen or in the chat (our practice)"
+          - "Prayers: the chair aloud, everyone else muted"
+      - heading: "Hybrid"
+        accent: "vine"
+        items:
+          - "One person watches the online room for raised hands"
+          - "A microphone near the reader and each sharer"
+          - "Take turns: the room, then online"
+          - "The basket in the room, and the group's digital option"
+    takeaway: "The handouts have an online and hybrid checklist."
+    source: "Sources: MG-25 (9/26), pp. 2–3; P-47 (Sept. 2026), p. 12; F-3, p. 12. The hybrid set-up tips are our suggestions."
+    minutes: 1.5
+    version_minutes: { hour: 1 }
+    notes: |
+      SAY: Online, many groups have a tech host or co-host, a safety service: AA's safety guidelines say some online groups created safety-related service positions and adjusted their security settings after harassment. Say at the start that the meeting is not recorded, and remind people that photos and screenshots aren't in keeping with anonymity. Each member chooses their own level of anonymity online: a full name and a camera, or a first name and the camera off.
+      {not:hour} SAY: The story is read aloud from the reader's own copy, never put on the shared screen or pasted in the chat; official links are fine. And for the prayers, unmuting everyone at once makes an echo: the chair says it aloud, everyone else along with their microphones muted.
+      {not:hour} SAY: Hybrid meetings, part in a room and part online, are newer, and AA's literature mentions them only for anonymity and safety. From experience: have one person watch the online room for raised hands, put a microphone near the reader and each sharer, and take turns between the room and the screen. Those tips are ours.
+      {only:hour} SAY: The story is read aloud from the reader's own copy, never on the shared screen or in the chat: our committee's practice. The hybrid tips on the slide are ours, from experience: AA's literature mentions hybrid meetings only for anonymity and safety.
+      DO: Point to the online and hybrid checklist in the handouts.
+      SOURCES: MG-25 (Safety & A.A. Groups, 9/26), p. 2 (each member chooses their level of anonymity; photos and screenshots reminders), p. 3 (safety-related service positions, security settings); P-47 (rev. September 2026), p. 12; F-3 (June 2026), p. 12 (digital options; the group decides); the committee meeting's practice (the chair says the prayer aloud). Hybrid set-up tips: our suggestions, not AA guidance.
+      TRANSITION: Making the meeting welcoming for everyone.
+
+  - id: "accessibility"
+    layout: "bullets"
+    title: "A meeting everyone can join"
+    items:
+      - "Read every reading aloud: never assume everyone reads along"
+      - "Audio of every issue of both magazines, in the apps and on the websites"
+      - "Large print: some books, such as _The Language of the Heart_ and _The Best of Bill_"
+      - "Grapevine's YouTube channel has members' stories signed in ASL by professional interpreters"
+      - "La Viña in Spanish; interpretation, sign language included, where the group can"
+    takeaway: "A safe, welcoming and accessible meeting place: a question from AA's group inventory."
+    source: "Sources: P-52, p. 10; Grapevine Workbook (2026), p. 22; aagrapevine.org (ASL announcement); MG-25, p. 2; P-16, p. 29."
+    minutes: 1
+    version_minutes: { hour: 0.75 }
+    notes: |
+      SAY: A chair can make a meeting easier to join. Read every reading aloud: some members can't read small print, or don't read English, or don't read at all. Both magazines have an audio version of every issue, in their apps and on their websites, for members who prefer to listen. Some books come in large print, like The Language of the Heart and The Best of Bill, as the store lists them. Grapevine's YouTube channel has a playlist called American Sign Language: Deaf members' stories, signed by professional interpreters to protect anonymity. And AA's safety guidelines ask whether we could offer language interpretation, including sign language.
+      TIP: Only say what's true: the magazines themselves aren't in large print or in sign language. And remember the room: a ramp, a seat near the speaker, a microphone.
+      SOURCES: P-52, p. 10 (audio of every issue); Grapevine Workbook (2026), p. 22 (written and audio versions; recording a story by phone); the store's list (large-print editions); aagrapevine.org/announcement-asl-videos (the ASL playlist); MG-25 (9/26), p. 2 (language interpretation, including sign language); P-16, p. 29 (inventory: a safe, attractive and accessible meeting place).
+      TRANSITION: And now the fun part: theme nights.
+
+  - id: "theme-nights"
+    layout: "table"
+    title: "Theme nights: ideas groups have tried"
+    header: ["Night", "The idea"]
+    rows:
+      - ["June and July", "June: “Grapevine Month” in some areas; July: La Viña's anniversary, with La Viña or a bilingual meeting"]
+      - ["Anniversary night", "A gift subscription for members celebrating a year, if the group decides"]
+      - ["Newcomer night", "_Beginners' Book_, or an issue in each newcomer's welcome kit"]
+      - ["The year's special issues", "July's Annual Prison Issue, for a corrections commitment; Young & Sober; November's Classic Grapevine"]
+      - ["Your group's birthday", "Stories from your area, from the year your group began"]
+      - ["A history night", "The Traditions took shape in the Grapevine's pages: [our history presentation](/orientation/?present=history-grapevine-la-vina)"]
+      - ["A Grape-a-thon", "A day of discussion meetings on Grapevine articles: Steps, Traditions, Concepts"]
+    widths: [3, 7]
+    first_col_bold: true
+    source: "Sources: Grapevine Workbook (2026), pp. 17, 37, 41, 60; Grapevine Editorial Calendar 2026–27; 12 Ways Grapevine Helps; M-39, p. 55."
+    minutes: 1.5
+    version_minutes: { hour: 1 }
+    notes: |
+      SAY: Some ideas groups have tried. June: one Area assembly voted to make June 'Grapevine Month', and other areas have tried the idea since; in 1988 the Conference suggested Grapevine consider an awareness month. July: La Viña celebrates its anniversary, a good month for a meeting with La Viña or a bilingual one. An anniversary night: a Sunday meeting in California gives members celebrating one year a Grapevine or La Viña gift subscription; Grapevine suggests a subscription as an anniversary gift.
+      SAY: A newcomer night with the Beginners' Book, or an issue in each newcomer's welcome kit. Your group's birthday: one group pulled the stories from its area published the year it was founded and made a presentation of them at its anniversary. And a Grape-a-thon: a day of discussion meetings on Grapevine articles, Steps, Traditions, Concepts and more.
+      {not:hour} SAY: The year's special issues: every July an Annual Prison Issue, for a corrections commitment; Young & Sober, for a young people's meeting; and every November, Classic Grapevine. And a history night: Bill W. worked out the Traditions in the Grapevine's pages, and five slogans first appeared there in their well-known graphic form; our history presentation tells the rest.
+      TIP: Who pays for a gift subscription is the group conscience's decision; the Workbook suggests ordering once the group has approved the expense.
+      SOURCES: Grapevine Workbook (2026), p. 60 (Grapevine Month; La Viña's anniversary in July; Grape-a-thons), p. 37 (anniversary gift subscriptions), p. 41 (welcome kits), p. 17 (a group's anniversary presentation), p. 39 (order after approval); 12 Ways Grapevine Helps (a subscription as an anniversary gift); M-39, p. 55 (1988: an awareness month); Grapevine Editorial Calendar 2026 and 2027 (July: the Annual Prison Issue; Young & Sober, June 2026 and September 2027; November: Classic Grapevine, from the Story Archive); 12 Ways Grapevine Helps, items 4–5 (five slogans in their graphic form, 1956 and 1957; the Traditions in the pages of the Grapevine, early 1950s); history-grapevine-la-vina.yml, the committee's history presentation. June is not an official AA observance.
+      {not:hour} TRANSITION: And seven more nights, for service and fun.
+      {only:hour} TRANSITION: Part six: when a moment gets hard.
+
+  - id: "service-nights"
+    layout: "table"
+    title: "More nights: service, and a little fun"
+    header: ["Night", "The idea"]
+    rows:
+      - ["Writing night", "Each member starts their own story, with [our Writing Workshop](/orientation/?present=writing-workshop)"]
+      - ["Recording night", "[Our Recording Workshop](/orientation/?present=recording-workshop): how to record your own story later, alone, by phone or in the browser"]
+      - ["If Walls Could Talk", "Send Grapevine a photo of your meeting room, with no people in it"]
+      - ["Carry the Message night", "The group decides to give a Carry the Message gift"]
+      - ["A meeting inside", "Your group's commitment at a treatment or correctional facility: a story, and issues left behind where allowed"]
+      - ["Traditions night", "Grapevine's Traditions Checklist: one Tradition, its questions, then sharing"]
+      - ["Games after the meeting", "A social with [our Games page](/games/): after the meeting, never during it"]
+    widths: [3, 7]
+    first_col_bold: true
+    source: "Sources: Grapevine Workbook (2026), pp. 24, 27, 36, 41, 58; GVR Handbook (rev. 2024), p. 10; Traditions Checklist (rev. 2018), p. 1; Guidelines for Contributing to Grapevine; F-3, pp. 12–13."
+    minutes: 1.5
+    notes: |
+      SAY: More ideas. A writing night with our Writing Workshop, where each member starts their own story; or a recording night with our Recording Workshop, on how each member can record their own story later, alone, by phone or in the browser: nobody records anyone at the meeting. Grapevine and La Viña workshops can be held at almost any AA event. 'If Walls Could Talk' is Grapevine's gallery of meeting places: send a photo of your meeting room, with no people in it. A Carry the Message night, when the group decides to give a gift subscription to an alcoholic in need.
+      SAY: A meeting inside: some facilities allow AA groups to bring in meetings, and groups often leave their copies of Grapevine and La Viña behind. First ask your intergroup office or the Area's corrections and treatment committee, and follow the facility's rules.
+      SAY: A Traditions night with Grapevine's Traditions Checklist: its questions first ran in Grapevine with a series on the Traditions from 1969 to 1971, and many groups now use them for discussion. And after the meeting, never during it, a social with the games on our website: they're made for AA tables and fellowship nights.
+      TIP: A photo of the room is a lovely service project: just make sure nobody is in it, and nothing on the walls names a member.
+      TIP: Carry the Message subscriptions also reach members in correctional facilities, treatment centers and hospitals, and members who are homebound.
+      SOURCES: Grapevine Workbook (2026), p. 58 (workshops at almost any AA event, among them a 'Record Your Story' workshop); recording-workshop.yml and writing-workshop.yml (each member records or sends only their own story; never record anyone else at a meeting); aagrapevine.org/audio-portal (Grapevine does not collect recordings from speakers at AA meetings); p. 36 and Guidelines for Contributing to Grapevine (rev. April 2019: photos of meetings without people, 'If Walls Could Talk'), p. 27 and the Grapevine Traditions Checklist (rev. July 2018), p. 1; F-3 (June 2026), pp. 12–13, and P-52, p. 10 (Carry the Message, also for members in facilities and homebound); Grapevine Workbook (2026), p. 24 (issues taken along to service commitments at treatment or correctional facilities), p. 41 (some facilities allow AA groups to bring in meetings; groups often leave issues behind; ask the local intergroup office or the Area's Corrections and Treatment Committee), GVR Handbook (rev. 8/06/24), p. 10 (La Viña into prisons and hospitals), MG-25 (9/26), p. 3 (the rules of any facility where a meeting is held); the committee website's workshops and Games page.
+      TRANSITION: Part six: when a moment gets hard.
+
+  # ===================================================================
+  #  PART 6 · When it gets hard: the chair's toolbox
+  # ===================================================================
+  - id: "part-6"
+    layout: "section"
+    number: 6
+    accent: "grape"
+    title: "When it gets hard: the chair's toolbox"
+    subtitle: "What a chair can do, and the principle behind it"
+    minutes: 0.25
+    # The 30-minute version has no Parts 5 and 7: its parts count 1 to 6 (this is its fifth)
+    version_fields:
+      short: { number: 5 }
+    notes: |
+      SAY: Now the part people ask about most. Every chair meets a hard moment sooner or later. AA's pamphlet says almost every group problem can be solved by an informed group conscience, AA's principles and the Traditions, and that humor, patience, courtesy and a willingness to listen work far better than arguments. Here are some tools.
+      {not:short} DO: Look back at the 'nervous about chairing' answers from the start: point out where each one is answered.
+      SOURCES: P-16, p. 31.
+      TRANSITION: First, the everyday moments.
+
+  - id: "toolbox-room"
+    layout: "table"
+    title: "The everyday moments"
+    header: ["When…", "The chair can…", "Why"]
+    rows:
+      - ["A share runs long", "Let the timekeeper signal; then “Thank you, ‹name›”", "Everyone gets a turn"]
+      - ["Cross-talk", "Kindly restate the group's format", "The group conscience"]
+      - ["Outside issues", "Thank them, and bring it back to recovery", "Tradition 10"]
+      - ["A share about another addiction", "Welcome them; kindly ask all to keep to recovery from alcoholism", "Traditions 3 and 5"]
+      - ["A share sells something", "Thank them; a private word after the meeting", "Tradition 6"]
+      - ["Silence", "Wait; repeat the question; share yourself", "Patience"]
+      - ["Someone disagrees with the story", "It's one member's experience, not AA policy", "Principles, not personalities"]
+    widths: [3, 4.5, 2.5]
+    first_col_bold: true
+    source: "Sources: P-16, pp. 13, 18, 29, 31; MG-25, p. 1; P-52, p. 3; Traditions Three, Five, Six, Ten and Twelve (P-52, p. 17)."
+    minutes: 2.5
+    version_minutes: { hour: 2, short: 1.5 }
+    version_fields:
+      short: { eyebrow: "Part 5 · When it gets hard: the chair's toolbox" }
+    notes: |
+      SAY: A share runs long: let the timekeeper give the agreed signal, and when the member finishes, thank them by name and call on the next hand. If many hands are up, ask everyone for a little less time. Cross-talk: kindly restate the group's own format: 'In this meeting we share our own experience and don't comment on each other's shares.' Outside issues, like politics or other causes: thank them and bring it back to recovery; the chair may ask everyone to keep to recovery from alcoholism.
+      {not:short} SAY: A share about another addiction: the member is welcome, and so is anyone with a desire to stop drinking. Kindly ask everyone to keep to recovery from alcoholism: experience with alcohol is what all of us have in common, and AA's pamphlet says it's misleading to hint that AA knows what to do about other addictions.
+      {not:short} SAY: A share that sells something, a business, a service, an app: AA's safety guidelines say loans, employment and services for fees are outside the purpose of an AA group, and Tradition Six says a group endorses no outside enterprise. Thank them, move on, and have a private word afterward. Silence: wait, repeat the question, or share yourself. And a member who disagrees with the story is sharing too: a story is one member's experience, not AA policy.
+      {only:short} SAY: The rest are on the slide: another addiction, a sales pitch, a silence, a disagreement with the story. In each, the chair stays kind and brings the meeting back to its one purpose.
+      {not:short} ASK: Which of these have you seen handled well? What did the chair say?
+      SOURCES: P-16, p. 13 (the chair may ask to keep to recovery from alcoholism), p. 18 (experience with alcohol is what all AA members have in common; misleading to hint that AA knows what to do about drug addiction), p. 29 (all given the opportunity to speak), p. 31 (patience, courtesy, humor); MG-25 (9/26), p. 1 (investments, loans, employment and services for fees are outside an AA group's purpose); P-52, p. 3 (articles are not AA policy); Traditions Three, Five, Six and Ten (P-52, p. 17).
+      TRANSITION: And the harder moments: safety.
+
+  - id: "toolbox-safety"
+    layout: "table"
+    title: "Safety: the harder moments"
+    header: ["When…", "The chair can…", "Why"]
+    rows:
+      - ["Someone has been drinking", "Welcome them; if they disrupt, a calm word, or ask them to come back when they can take part", "Traditions 3 and 1"]
+      - ["Someone disrupts", "Follow the safety plan: the group may ask them to leave", "Our common welfare"]
+      - ["An emergency", "Call 911 first: it matters more than the meeting", "Safety first"]
+      - ["A newcomer in crisis", "Listen; if anyone is in danger, call 911; stay with them; help comes from professionals", "Tradition 8"]
+      - ["Unwanted advances, often toward a newcomer", "A calm, clear word; stay with the newcomer; the group may ask the person to leave", "Our common welfare"]
+      - ["An anonymity break", "A quiet word after; a reminder at the next opening", "Traditions 11 and 12"]
+      - ["Trouble online", "The host mutes or removes; admit from the waiting room", "A safety service"]
+    widths: [3, 6.2, 2.3]
+    first_col_bold: true
+    takeaway: "Anonymity is never a cloak for unsafe or illegal behavior."
+    source: "Sources: MG-25, pp. 1–3; Safety Card (F-211), pp. 1–2; P-16, pp. 9, 31, 41; P-47, p. 10."
+    minutes: 2.5
+    version_minutes: { hour: 2, short: 1.5 }
+    version_fields:
+      short: { eyebrow: "Part 5 · When it gets hard: the chair's toolbox" }
+    notes: |
+      {not:short,hour} SAY: Safety. Since the only requirement for membership is a desire to stop drinking, groups try to be warm and welcoming to the alcoholic who hasn't stopped yet. If that person disrupts the meeting, Bill W. wrote in 1969 that a group can ask someone to quiet down, go elsewhere, or come back when they're better able to take part. AA's optional Safety Card says that if anyone endangers another person or disrupts the group's efforts to carry the message, the group may ask that person to leave the meeting. No group can bar anyone from AA itself.
+      {only:short,hour} SAY: Safety. Someone who has been drinking is welcome; if they disrupt, a calm word, and the group may ask them to leave the meeting, though no group can bar anyone from AA itself.
+      SAY: An emergency matters more than the meeting: call 911, and don't hesitate. A newcomer in crisis: we're not professionals, and AA gives no medical advice. If anyone may be in danger, it's an emergency: call 911. Otherwise listen, and help them reach a sponsor, a trusted friend or a professional; our suggestion is that two members stay with them, never one alone. An anonymity break, a photo or a name repeated: a quiet word afterward, and a reminder at the next opening. Online, the host can mute or remove someone and admit people from the waiting room.
+      {not:short} SAY: And the one AA's safety pieces name first: sexual harassment and predatory behavior, often toward a newcomer. The Safety Card says unwanted sexual advances conflict with carrying the AA message and with AA's principles. A calm, clear word; members stay with the newcomer; follow the group's safety plan, and the group may ask the person to leave the meeting. Calling the authorities when someone's safety is at risk doesn't go against any Tradition: anonymity is not a cloak for unsafe or illegal behavior.
+      {only:short} SAY: And the one AA's safety pieces name first: unwanted advances, often toward a newcomer. A calm, clear word; members stay with the newcomer; the group may ask the person to leave the meeting; and calling the authorities when someone's safety is at risk goes against no Tradition.
+      DO: Ask the host group, before the workshop, whether it has a safety plan, and mention it here.
+      TIP: Point people to the Safety Card (F-211) and AA's safety guidelines (MG-25) on aa.org: a group can adapt the card's words for its opening.
+      SOURCES: MG-25 (A.A. Guidelines: Safety & A.A. Groups, 9/26), p. 1 (Bill W., 1969; sexual harassment and predatory behavior among the concerns groups have addressed), p. 2 (no one barred from membership; speak to someone they trust, the group, or a professional; emergencies: don't hesitate to call; the authorities when someone's safety is at risk), p. 3 (online safety); Safety Card for A.A. Groups (F-211, rev. 4/22), p. 1 (asked to leave the meeting; anonymity is not a cloak), p. 2 (predatory behaviors and unwanted sexual advances conflict with carrying the message; no medical advice; a sponsor, members, a trusted friend or a professional); F-228, pp. 2–3 (warm toward the alcoholic who hasn't stopped drinking; unwanted advances); P-16, p. 9 (repeat no one's sharing), p. 41 (no medical or social services); P-47 (rev. September 2026), p. 10. 'Two members, never one alone' is our suggestion.
+      TRANSITION: Two last things every chair protects: copyright and anonymity.
+
+  - id: "copyright-anonymity"
+    layout: "columns"
+    style: "panels"
+    title: "Copyright and anonymity: do and don't"
+    columns:
+      - heading: "Do"
+        accent: "vine"
+        items:
+          - "Read aloud from your own copy: print, app or website"
+          - "Give the title, issue and byline as printed"
+          - "Share the official link in a chat"
+          - "Play audio from the official app, site or channel"
+          - "Ask AA Grapevine first: licensing@aagrapevine.org"
+      - heading: "Don't"
+        accent: "grape"
+        items:
+          - "Copy, scan or post a story for others"
+          - "Put a story on a shared screen or in a chat (our practice)"
+          - "Copy, share or record Grapevine audio"
+          - "Copy logos, artwork, covers or cartoons onto your flyers or screens"
+          - "Record your speakers (AA's experience: talks in person)"
+          - "Print full names on anything public"
+    source: "Sources: Grapevine Copyright and Reprints Policy (rev. 8/2024); Service Manual (2026–2028), p. 85; P-16, p. 8; P-47 (Sept. 2026), p. 11. “Our practice”: our committee's, under the policy."
+    minutes: 1.5
+    version_minutes: { short: 1.25 }
+    version_fields:
+      short: { eyebrow: "Part 5 · When it gets hard: the chair's toolbox" }
+    notes: |
+      SAY: Grapevine and La Viña's stories belong to AA Grapevine, Inc. As an individual, you may read an article, print it for yourself, or e-mail it to a friend with its copyright notice. Reproducing it for others, copies for the room, posting it, putting it in other media, needs AA Grapevine's permission. So read aloud from your own copy, give the title and byline as printed, and share the official link. Our committee's practice goes one step further: never a story on a shared screen or in a chat.
+      SAY: AA Grapevine's policy grants no permission to reproduce its audio, its cartoons, its logo or its artwork: play audio from the official app, website or channel, and keep logos, covers and cartoons off your group's flyers and screens. And for anonymity: AA's experience is that talks are best given in person, so our suggestion is not to record speakers; and first names only on anything the public might see.
+      FACILITATOR TIP: Someone may notice that this workshop shows the newest covers, on its slide of this month's issues. They show with AA Grapevine's credit, as our committee decided for its website and presentations, the way our home page shows them. A group that wants to show any asks AA Grapevine first.
+      TIP: When in doubt, ask: AA Grapevine's address for reprints and copyright questions is on the slide.
+      SOURCES: Grapevine Copyright and Reprints Policy (rev. 8/2024: individual use; permission to reproduce; audio never; cartoons never; logo and artwork only as expressly permitted in advance); aagrapevine.org/copyright_reprint_policy and /contact-us (licensing@aagrapevine.org: reprint permissions and copyright inquiries); The A.A. Service Manual (2026–2028), p. 85 (logos and artwork); P-16, p. 8 (first names and last initials); P-47 (rev. September 2026), p. 11 (talks in person rather than recordings). 'Never on a screen or in a chat' is our committee's practice under the policy; the newest covers on these slides are shown by the committee's decision of November 28, 2026 (config/presentations/README.md).
+      {not:short} TRANSITION: Enough listening: your turn. Part seven.
+      {only:short} TRANSITION: Part six: next steps.
+
+  # ===================================================================
+  #  PART 7 · Practice
+  # ===================================================================
+  - id: "part-7"
+    layout: "section"
+    number: 7
+    accent: "vine"
+    title: "Practice: build your format"
+    subtitle: "Small groups, the worksheet, and the chair's first sentence"
+    minutes: 0.25
+    notes: |
+      SAY: Part seven. You've seen the formats, the bones of a meeting and the toolbox. Now you'll put a meeting together yourselves, in small groups, on the worksheet in your handouts.
+      DO: Make sure every table has worksheets, pens and an issue of Grapevine or La Viña.
+      SOURCES: The meeting format worksheet (handouts: {ui:customize} → {ui:prepare}).
+      TRANSITION: Here's how it works.
+
+  - id: "build-your-format"
+    layout: "activity"
+    title: "Build your format"
+    steps:
+      - "Groups of 3 or 4 (online: breakout rooms, or one group at a time)"
+      - "Take the format on your table's card, or choose one from Part 3"
+      - "Worksheet page 2: how you open, the heart of it, how you close"
+      - "Write the chair's first sentence"
+      - "Share back: your meeting in one minute"
+      - "Page 1 (when, where, who does what): finish it at home, with your group"
+    duration: 10
+    materials: ["The meeting format worksheet", "A format card on each table", "An issue of Grapevine or La Viña: {fill:practice_issue}", "Pens"]
+    takeaway: "**Take it home:** your group's business meeting decides."
+    minutes: 10
+    version_minutes: { hour: 7 }
+    version_fields:
+      hour:
+        duration: 7
+    notes: |
+      SAY: In groups of three or four, build a meeting. Take the format on your table's card, or choose another from Part 3, and a length. Then fill in page 2 of the worksheet: how you'll open, the heart of the meeting, and how you'll close. Last, write the very first sentence your chair will say. Page 1, the day, the place and who does what, is for you to finish at home with your group. In a few minutes, each group will tell us its meeting in one minute.
+      {not:hour} DO: Six minutes to build, then four for the groups to share back, about a minute each (with many groups, ask three or four).
+      {only:hour} DO: Four minutes to build, then three to share back: ask two or three groups.
+      DO: Before the workshop, write one format on a card for each table, a mix of the ten (the one-page summary in the handouts lists them), so no time goes to choosing; a group may still swap it.
+      DO: Online, use breakout rooms if your platform has them; on Google Meet without them, build one format together, with the room calling out choices while you fill in the worksheet on a shared screen ({ui:customize} → {ui:prepare}), or save the worksheet as a document beforehand ({ui:customize} → {ui:prepare} → {ui:print}) and send it with the meeting link.
+      FACILITATOR TIP: Walk around and listen. Encourage groups to choose a format their own group might really use, and remind them the worksheet is a suggestion to take to their group's business meeting, not a decision.
+      SOURCES: Our own activity; Grapevine Workbook (2026), pp. 26 and 52 (know the group conscience first; the spirit of the Fourth Tradition).
+      TRANSITION: (If the role-play is switched on:) Now the chair's first minute. (Otherwise:) Part eight: next steps.
+
+  # Starts switched off: a longer slot switches it on (Customize → Slides), about 6 minutes more.
+  - id: "role-play"
+    layout: "activity"
+    title: "Role-play: the first minute, and a tough moment"
+    optional: true
+    starts_off: true
+    steps:
+      - "In pairs: one chairs, one is the room"
+      - "The chair's first minute: welcome, opening, the topic"
+      - "The room draws a tough-moment card, and plays it kindly"
+      - "The chair responds; then swap"
+      - "Back together: one thing that worked"
+    duration: 6
+    materials: ["The tough-moment cards (handouts)", "A timer"]
+    takeaway: "There's no perfect answer: kindness, the Traditions and the group's own format."
+    minutes: 6
+    notes: |
+      SAY: Optional, and fun. In pairs: one of you chairs, the other is the room. The chair gives the first minute of the meeting you just built: the welcome, the opening and the topic. Then the room draws one of the tough-moment cards and plays it, kindly: a long share, a long silence, a share that sells something. The chair responds, using the toolbox. Then swap.
+      DO: Two minutes each way, a minute of opening, then the card and the chair's answer; two minutes for the debrief. Print the tough-moment cards and cut them apart beforehand ({ui:customize} → {ui:prepare} → {ui:print}).
+      WATCH FOR: role-play that gets real. Nobody plays a member they know, and nobody shares a real member's story. The crisis card always ends with the safety answer: if anyone may be in danger, call 911, and members stay with them. The card about unwanted advances is played as the newcomer telling the chair, never acted out.
+      SOURCES: Our own activity; the situations from Part 6 (MG-25, pp. 1–3; F-211, pp. 1–2; P-16, pp. 13, 18, 31).
+      TRANSITION: Part eight: next steps.
+
+  # ===================================================================
+  #  PART 8 · Next steps, resources and your questions
+  # ===================================================================
+  - id: "part-8"
+    layout: "section"
+    number: 8
+    accent: "lv"
+    title: "Next steps"
+    subtitle: "How to begin, where to see one, and where to read more"
+    minutes: 0.25
+    # The 30-minute version has no Parts 5 and 7: its parts count 1 to 6 (this is its sixth)
+    version_fields:
+      short: { number: 6 }
+    notes: |
+      SAY: Next steps: how a group can begin, where you can see a meeting like this, and where to read more.
+      SOURCES: The committee website; P-16; the Grapevine Workbook (2026).
+      TRANSITION: How a group can begin.
+
+  - id: "start-one"
+    layout: "bullets"
+    title: "Starting one at your group"
+    items:
+      - "Talk it over at your group's business meeting first: the group conscience decides"
+      - "Choose a format and a night; try it for a month or two"
+      - "Copies: a group subscription is a group expense, ordered once the group approves it"
+      - "Ask your GVR or RLV, your district, or our committee: {live:email}"
+      - "Take a group conscience again later, and keep what works"
+    source: "Sources: Grapevine Workbook (2026), pp. 26, 39, 41; F-3 (June 2026), p. 7; P-16, p. 14; GVR Handbook (rev. 2024), p. 6."
+    minutes: 1
+    version_minutes: { visit: 1.5 }
+    # In the visit the presenter is AT the group's business meeting: its own title and first line
+    version_fields:
+      short: { eyebrow: "Part 6 · Next steps" }
+      visit:
+        eyebrow: "A meeting with Grapevine or La Viña"
+        title: "If your group decides to try it"
+        items:
+          - "Your group conscience decides: today, or at a later business meeting"
+          - "Choose a format and a night; try it for a month or two"
+          - "Copies: a group subscription is a group expense, ordered once the group approves it"
+          - "Ask your GVR or RLV, your district, or our committee: {live:email}"
+          - "Take a group conscience again later, and keep what works"
+    notes: |
+      {not:visit} SAY: If your group would like to try this, start where the group decides: its business meeting. The Workbook says that's the place to start, and to know what the group has already decided, especially about its money. Choose a format and a night, and try it for a month or two. Copies of the magazine are an ordinary group expense, like other literature: order them once the group has approved it. Your GVR or RLV can help, and so can your district or our committee. After a while, take the group's conscience again, and keep what works.
+      {only:visit} SAY: If your group would like to try this, it's yours to decide, today or at a later business meeting. Choose a format and a night, and try it for a month or two. Copies of the magazine are an ordinary group expense, like other literature: order them once the group has approved it. Your GVR or RLV can help, and so can your district or our committee. After a while, take the group's conscience again, and keep what works.
+      {only:visit} SAY: I'll leave a one-page summary with your secretary: the formats, how to begin, the copyright do's and don'ts, and how to reach us. Thank you for listening.
+      {only:visit} DO: Print the summary beforehand ({ui:customize} → {ui:prepare}: 'Starting a meeting with Grapevine or La Viña'), a few copies.
+      SOURCES: Grapevine Workbook (2026), p. 26 (know the group conscience first, especially about money), p. 39 (order after the group approves), p. 41 (the business meeting is the place to start); F-3 (June 2026), p. 7 (Grapevine literature among a group's expenses); P-16, p. 14 (business meetings); GVR Handbook (rev. 8/06/24), p. 6 (GVRs have helped start meetings around Grapevine articles).
+      TRANSITION: And where can you see one?
+
+  - id: "come-and-see"
+    layout: "bullets"
+    title: "Come and see one"
+    items:
+      - "Our **Grapevine Meeting**, a story read aloud and sharing on it: 1st Wednesday, {live:grapevine_meeting_time}, Google Meet · next: {live:grapevine_meeting_next}"
+      - "Grapevine's weekly open meeting, a host and two speakers: {live:gv_open_meeting}"
+      - "La Viña's weekly open meeting, in Spanish: {live:lv_open_meeting}"
+      - "AA groups in our Area that use Grapevine: [{live:site}/meetings/](/meetings/#grapevine-meetings)"
+      - "Our committee meets {live:meeting_rule}, {live:meeting_time} · next: {live:meeting_next}"
+    takeaway: "Every AA member is welcome at all of them."
+    source: "Sources: the committee website (Meetings and Events pages); aagrapevine.org/grapevine-weekly-open; La Viña's {lang:es}Reunión abierta{/lang} flyer."
+    minutes: 1
+    version_fields:
+      short: { eyebrow: "Part 6 · Next steps" }
+      visit: { eyebrow: "A meeting with Grapevine or La Viña" }
+    notes: |
+      SAY: The best way to learn to chair is to watch a meeting like this. Our own Grapevine Meeting is on the first Wednesday at seven, on Google Meet: a member reads a story from AA Grapevine and starts the sharing. AA Grapevine holds a weekly open meeting online, with a host and two speakers, and La Viña has its own in Spanish; both are on our Meetings page. The same page lists AA groups in our Area that use Grapevine in their meetings. And our committee meets every month; every AA member is welcome.
+      DO: Say the next dates aloud: the Grapevine Meeting, {live:grapevine_meeting_next}; the committee, {live:meeting_next}.
+      TIP: Borrow freely from our Grapevine Meeting, with one exception: it's a committee's online meeting with no expenses, so it passes no basket. At your group, keep your group's own Seventh Tradition basket.
+      STAYS CURRENT: the dates, times and the two weekly meetings come from the committee website.
+      SOURCES: The committee website ({live:site}/meetings/ and /events/); aagrapevine.org/grapevine-weekly-open and its flyer; La Viña's {lang:es}Reunión abierta{/lang} flyer (aalavina.org); the committee's Grapevine Meeting (no expenses, so no basket).
+      {not:short,visit} TRANSITION: And workshops coming up near you.
+      {only:short,visit} TRANSITION: Your questions.
+
+  - id: "workshops-ahead"
+    layout: "live"
+    kind: "events"
+    title: "Workshops coming up"
+    intro: "The next workshops on our Events page, in English and in Spanish:"
+    options: { filter: "workshops", limit: 4 }
+    minutes: 0.75
+    notes: |
+      SAY: These are the next workshops on our Events page, in English and in Spanish. Each row opens its details. If your district would like this chairing workshop, or any other, write to us.
+      DO: If the list is empty, the slide sends people to the Events page: say so, and give the committee's address, {live:email}.
+      SOURCES: The committee website's Events page ({live:site}/events/).
+      TRANSITION: Where to read more.
+
+  - id: "resources"
+    layout: "resources"
+    title: "Where to read more"
+    links:
+      - { label: "The Grapevine Workbook and GVR tools", url: "https://www.aagrapevine.org/gvr-resources", note: "Starting meetings with Grapevine: p. 52" }
+      - { label: "La Viña: {lang:es}Manual del RLV{/lang} and resources", url: "https://www.aalavina.org/recursos", note: "{lang:es}En español{/lang}" }
+      - { label: "The A.A. Group (P-16)", url: "https://www.aa.org/aa-groupwhere-it-all-begins", note: "Meeting types, the chair, group conscience" }
+      - { label: "Safety & A.A. Groups (MG-25)", url: "https://www.aa.org/aa-guidelines-safety-and-aa-groups", note: "And the Safety Card (F-211)" }
+      - { label: "Our Meetings in Print (P-52)", url: "https://www.aa.org/aa-grapevine-and-la-vina-our-meetings-print", note: "The magazines, the Traditions" }
+      - { label: "Grapevine's copyright and reprints policy", url: "https://www.aagrapevine.org/copyright_reprint_policy", note: "Before you copy anything" }
+      - { label: "Our committee", url: "grapevine@neta65.org", note: "Questions, or to host this workshop" }
+    minutes: 1
+    notes: |
+      SAY: Here's where to read more. The Grapevine Workbook, with its page on starting meetings with Grapevine, is on Grapevine's resources page for GVRs; La Viña's manual for RLVs is on its resources page, in Spanish. AA's pamphlet The A.A. Group covers meeting types, the chair and the group conscience. AA's safety guidelines and the optional Safety Card are on aa.org. Our Meetings in Print tells the magazines' story, with the Traditions. And before you copy anything, Grapevine's copyright policy. Our committee is happy to help, or to bring this workshop to your group or district.
+      DO: Leave this slide up during questions, so people can copy the addresses.
+      FACILITATOR TIP: These addresses were checked in December 2026. Click each once before your workshop.
+      SOURCES: aagrapevine.org/gvr-resources (the Workbook); aalavina.org/recursos ({lang:es}Manual del RLV{/lang}); aa.org product pages for P-16, MG-25 and the Safety Card (F-211, aa.org/safety-card-aa-groups), and P-52; aagrapevine.org/copyright_reprint_policy.
+      TRANSITION: Your questions.
+
+  - id: "questions"
+    layout: "qa"
+    accent: "grape"
+    title: "Questions, and what you'll try"
+    prompts:
+      - "What will you try first at your group?"
+      - "Which hard moment still worries you?"
+      - "What would help: a co-chair, a sponsor's experience, our committee?"
+    note: "Questions about one group's own situation are best answered after the workshop."
+    minutes: 3.5
+    version_minutes: { hour: 2.5, short: 2, visit: 2.5 }
+    # In the visit, the conversation IS about one group (its business meeting): prompts of its own
+    version_fields:
+      visit:
+        title: "Your questions"
+        prompts:
+          - "Would your group like to try one?"
+          - "Which format fits your group?"
+          - "Who could chair the first one?"
+        note: "Your group conscience decides, today or later."
+    notes: |
+      {not:visit} SAY: Questions, and sharing. What will you try first at your group? Which hard moment still worries you? And what would help you chair with confidence?
+      {only:visit} SAY: Any questions about the idea? Would your group like to try one, which format might fit, and who could chair the first one? Whatever your group decides is the right answer.
+      IF ASKED ('Is Grapevine Conference-approved?'): no single issue can go through that process; since 1986 the Conference has recognized the Grapevine as AA's international journal, and that extends to La Viña. A group that reads only Conference-approved literature at its meetings is within its rights: share the facts, and let it decide.
+      DO: Read questions from the chat aloud, online. Keep each answer short; offer to talk afterward when a question needs more.
+      FACILITATOR TIP: If you don't know, say so and point to the source: P-16, the Workbook, the safety guidelines, or AA Grapevine's own pages. Never guess, and never decide for a group.
+      SOURCES: The sources on each slide; P-16, p. 31 (patience and a willingness to listen); P-52 (2026), pp. 6–7, and The A.A. Service Manual (2026–2028), p. 86 (the Conference's recognition of the Grapevine, extended to La Viña); Tradition Four (P-52, p. 17).
+      {not:visit} TRANSITION: Let's close together.
+      {only:visit} TRANSITION: Thank you for having me.
+
+  - id: "responsibility"
+    layout: "quote"
+    accent: "grape"
+    eyebrow: "Closing"
+    title: "We close together"
+    quote: "I am responsible. When anyone, anywhere, reaches out for help, I want the hand of A.A. always to be there. And for that: I am responsible."
+    credit: "— Responsibility Statement, written for the 1965 International Convention, Toronto"
+    minutes: 1
+    notes: |
+      SAY: Thank you all for your willingness to serve. A chair is a hand reaching out, every time a meeting opens on time with the coffee ready and a story in hand. This statement, written for the 1965 International Convention by a Grapevine editor, says it best. Please join me in the Responsibility Statement. (Read it together, slowly.)
+      DO: Read it exactly as shown. If the host group closes differently, follow its custom.
+      SOURCES: The Responsibility Statement, as P-52 and P-16 print it; 12 Ways Grapevine Helps (written by a Grapevine editor for the 1965 convention in Toronto); Grapevine Workbook (2026), p. 29.
+      TRANSITION: Move to the last slide and leave it up while people leave.
+
+  - id: "thank-you"
+    layout: "closing"
+    title: "Thank you for your service"
+    message: "Every meeting that opens on time, with a story in hand, carries the message."
+    lines:
+      - "NETA 65 Grapevine & La Viña Committee"
+      - "{live:email} · {live:site}"
+      - "Scan the code for this presentation; its handouts are in {ui:customize} → {ui:prepare}"
+    qr: "/orientation/#pres-chairing-workshop"
+    minutes: 0.5
+    notes: |
+      {not:visit} SAY: Thank you for coming, and thank you to {fill:host_group} for hosting.
+      {only:visit} SAY: Thank you for having me at your business meeting.
+      SAY: The code opens this presentation on our website. Its handouts, the worksheet, the sample scripts, the quick card, the online checklist and a one-page summary, are there too: open {ui:customize}, then {ui:prepare}, and print the ones you want. If you'd like help, or this workshop at your group or district, write to us at grapevine@neta65.org. Keep coming back.
+      DO: Leave this slide up while people leave. Stay a few minutes for private questions. Collect feedback in person, never on a sign-in sheet with names.
+      FACILITATOR TIP: The pages after this one are for you ({ui:customize} → {ui:prepare}): they are never projected.
+      SOURCES: The committee website ({live:site}/orientation/).
+      TRANSITION: End of the workshop.
+
+  # ===================================================================
+  #  APPENDIX · For facilitators (never projected: Customize → Prepare)
+  # ===================================================================
+  - id: "facilitators"
+    layout: "section"
+    facilitator: true
+    number: "A"
+    accent: "navy"
+    title: "For facilitators"
+    subtitle: "Preparation, timing, the handouts and the sources"
+    notes: |
+      NOT PRESENTED: the workshop ends with the 'Thank you' slide. These pages are in {ui:customize} → {ui:prepare}, where you can read and print them.
+      WHAT'S HERE: a checklist for before the workshop; the timing of the four versions; the handouts (a one-page summary to leave with a group, the meeting format worksheet, three sample scripts, one in Spanish for La Viña, the chair's quick card, the online and hybrid checklist, and the tough-moment cards); and the credits and sources.
+
+  - id: "before-the-workshop"
+    layout: "bullets"
+    checklist: true
+    facilitator: true
+    eyebrow: "For facilitators"
+    accent: "navy"
+    title: "Before the workshop"
+    items:
+      - "Agree with the host group or district on the date, the place or link, the language and the length: they decide"
+      - "Choose the version ({ui:customize} → {ui:version}) and fill in the orange blanks ({ui:customize} → {ui:your_details})"
+      - "Print the worksheet for everyone, the one-page summary, and the scripts, quick card, online checklist and tough-moment cards"
+      - "Bring the newest Grapevine and La Viña, a few older issues, and a format card for each table"
+      - "Ask a timekeeper and, online, a tech host; nobody records"
+      - "Know the room's safety plan and the facility's rules: the exits, who calls 911, who stays with someone in crisis"
+      - "No screen (most business meetings)? Print this version's script ({ui:print} → Speaker script) and hold up the issues"
+      - "Look over the slides that stay current: this month's issues ({slide:this-months-issues}), the meetings ({slide:come-and-see}), the workshops ({slide:workshops-ahead})"
+      - "A longer slot? Switch on the role-play ({ui:customize} → {ui:slides}): about 6 minutes more"
+    notes: |
+      WHEN: a week before, and again the day before.
+      STEP 1: A workshop happens because a group or district asks for one: the host decides the date, the place, the language and the length. The committee suggests and supports. For a visit to a home group, contact its chair first, as many district reps do; a group may decline, which is its prerogative. In Spanish, use our La Viña workshop, '{lang:es}[Cómo coordinar una reunión de La Viña](/orientation/?present=taller-de-coordinacion){/lang}'.
+      STEP 2: Choose the version: the full workshop (75 minutes), one hour, 30 minutes for a district or Area session, or the 15-minute visit to a home group's business meeting. Fill in the date, the place, the host, the end time, the issue for the activity and today's basket ({ui:customize} → {ui:your_details}).
+      STEP 3: Print ({ui:customize} → {ui:prepare} → {ui:print}): the worksheet, two pages, one per person; the one-page summary, a few copies to leave with groups; the three sample scripts; the chair's quick card; the online and hybrid checklist; and, for the role-play, the tough-moment cards, cut apart. For the activity, write one format on a card for each table, a mix of the ten.
+      STEP 4: Ask the host about its safety plan and its customs: how it opens and closes, its basket. Follow them in its room. AA members have found it important to know the facility's own rules and safety guidelines too.
+      NO SCREEN: a home group's business meeting often has no projector. Print this version's speaker script ({ui:print} → Speaker script), hold up the newest issues, and leave the one-page summary with the group's secretary.
+      FACILITATOR TIP: Keep the workshop anonymous: service positions only, no full names, no photos of people, no recordings. Never put a Grapevine or La Viña story on the screen: read from your own copy, as the slides suggest.
+      SOURCES: Grapevine Workbook (2026), p. 47 (contact a group's chair before a visit; a group may decline, which is its prerogative); MG-25 (9/26), p. 3 (a facility's rules and safety guidelines).
+
+  # Each segment's minutes as the versions' slides add up (their `minutes`, or `version_minutes`); the agenda's rows.
+  # Change a slide's time and this table together (tests/test_presentations_chairing.py adds them up).
+  - id: "timing"
+    layout: "table"
+    facilitator: true
+    eyebrow: "For facilitators"
+    accent: "navy"
+    title: "Timing: the four versions"
+    header: ["Segment (minutes)", "Full: 75", "Hour: 60", "Short: 30", "Visit: 15"]
+    rows:
+      - ["Welcome and opening", "6¼", "5¼", "1¾", "1½"]
+      - ["Part 1 · Our meeting in print", "4½", "4¼", "3", "4½"]
+      - ["Part 2 · The chair", "6", "5½", "2¼", "–"]
+      - ["Part 3 · Formats", "11½", "9½", "5¼", "3½"]
+      - ["Part 4 · A meeting, start to finish", "13½", "10½", "7½", "–"]
+      - ["Part 5 · Make it yours", "7¼", "4", "–", "–"]
+      - ["Part 6 · When it gets hard", "6¾", "5¾", "4½", "–"]
+      - ["Part 7 · Build your format", "10¼", "7¼", "–", "–"]
+      - ["Part 8 · Next steps, questions, closing", "9", "8", "5¾", "5½"]
+    widths: [5, 1.4, 1.4, 1.4, 1.4]
+    first_col_bold: true
+    notes: |
+      SAY: Four plans. The full workshop runs about 75 minutes; with the role-play switched on ({ui:customize} → {ui:slides}), about 81. 'One hour' leaves out the deep dives (three more Workbook formats, the Preamble's slide, the sample announcement and the second table of theme nights) and gives many slides a little less time; the activity is 7 minutes instead of 10. 'Short' is 30 minutes for a district or Area session: the essentials, La Viña and bilingual meetings included, no activity; its parts count 1 to 6 (the full workshop's Parts 6 and 8 are its Parts 5 and 6). 'Visit' is 15 minutes at a home group's business meeting: why, the formats, a topic ready in this month's issues, how to begin, and questions. In detail, full minutes (hour, short, visit): Welcome and opening – 6¼ (5¼, 1¾, 1½); Part 1 · Our meeting in print – 4½ (4¼, 3, 4½); Part 2 · The chair – 6 (5½, 2¼, –); Part 3 · Formats – 11½ (9½, 5¼, 3½); Part 4 · A meeting, start to finish – 13½ (10½, 7½, –); Part 5 · Make it yours – 7¼ (4, –, –); Part 6 · When it gets hard – 6¾ (5¾, 4½, –); Part 7 · Build your format – 10¼ (7¼, –, –); Part 8 · Next steps, questions, closing – 9 (8, 5¾, 5½).
+      DO: Ask a trusted servant to keep time, separate from the presenter.
+      FACILITATOR TIP: These minutes match the agenda slide (minutes from the start) and the TIME line in each slide's notes: choose the version you present ({ui:customize} → {ui:version}), and the presentation works the times out for it and for the slides you switch on or off. Running over? Shorten the talking, never the activity's sharing back.
+
+  # A page to leave with a group (the visit, a district session): the formats, how to begin, the copyright do's and
+  # don'ts, the Conference question and how to reach us, on one portrait page. Named, never quoted: no Grapevine text.
+  - id: "leave-behind"
+    layout: "text"
+    facilitator: true
+    handout: true
+    print: "portrait"
+    eyebrow: "Handout · to leave with a group"
+    title: "Starting a meeting with Grapevine or La Viña"
+    body: |-
+      **Ten formats to choose from** (the Grapevine Workbook, p. 52, and AA's pamphlet _The A.A. Group_):
+
+      - The Discussion Topic of an issue (La Viña's {lang:es}Tema de discusión{/lang}), then sharing on it
+      - _The Language of the Heart_: one of Bill W.'s Grapevine writings, then sharing
+      - Pass the issue: members read selections from a recent issue, then share
+      - An audio story, from the official app, website or channel, then sharing
+      - A quote from the magazine as the topic
+      - The theme of an issue's Special Section as the topic
+      - A story read aloud, then sharing
+      - A speaker meeting with a Grapevine or La Viña theme (heard in person, not recorded)
+      - A meeting in Spanish with La Viña, or a bilingual one
+      - A book study with a Grapevine or La Viña book
+
+      **How to begin:** talk it over at your business meeting: the group conscience decides · choose a format and a night, and try it for a month or two · copies are a group expense, ordered once the group approves · ask your GVR or RLV, your district, or our committee · take a group conscience again later, and keep what works.
+
+      **Copyright and anonymity:** read aloud from your own copy (print, app or website), with the title, issue and byline as printed · share official links; never copy, scan or post a story · never copy, share or record Grapevine audio · no logos, artwork, covers or cartoons on your flyers · our suggestion: don't record speakers; first names only on anything public.
+
+      **Is Grapevine “Conference-approved”?** No single issue can go through that process; since 1986 the Conference has recognized the Grapevine as AA's international journal, and that recognition extends to La Viña.
+
+      **Questions, or this workshop for your group or district:** {live:email} · {live:site}
+
+      From the NETA 65 Grapevine & La Viña Committee; not an official AA Grapevine, Inc. publication. Every idea is a suggestion: your group conscience decides.
+    notes: |
+      SAY: (Not presented.) A one-page summary to leave with a group: after the 15-minute visit to a business meeting, or at a district or Area session. It sums up the formats, how to begin, the copyright and anonymity do's and don'ts, the Conference question, and how to reach us.
+      DO: Print a few copies ({ui:customize} → {ui:prepare} → {ui:print}), portrait, and leave them with the group's secretary or GVR. Its words are the committee's own: groups may copy it freely.
+      SOURCES: Grapevine Workbook (2026), p. 52 (the formats), pp. 26, 39, 41 (how to begin); P-16, pp. 14–15; Grapevine Copyright and Reprints Policy (rev. 8/2024); P-47 (rev. September 2026), p. 11; P-52 (2026), pp. 6–7, and The A.A. Service Manual (2026–2028), p. 86 (the Conference's recognition, extended to La Viña).
+
+  # The participants' worksheet (Prepare → Print): cards to write in, two portrait pages, as the writing workshop's
+  # story planner. A handout's cards print with ruled lines that start under a heading and ONE line of prompt, so
+  # each prompt stays one short line (about 28 characters); the menus to choose from go in the box under the cards,
+  # which prints as plain text (a paragraph that ends with ":" prints as a line to write on).
+  - id: "worksheet-1"
+    layout: "columns"
+    style: "cards"
+    facilitator: true
+    handout: true
+    print: "portrait"
+    eyebrow: "Handout · print both pages for each person"
+    title: "Meeting format worksheet (1 of 2)"
+    columns:
+      - heading: "Our meeting"
+        accent: "navy"
+        text: "When, where, open or closed?"
+      - heading: "Our format"
+        accent: "navy"
+        text: "Which one? How long?"
+      - heading: "Who does what?"
+        accent: "navy"
+        text: "Chair, readers, timekeeper…"
+    takeaway: |-
+      **The ten formats:** Discussion Topic · _The Language of the Heart_ · pass the issue · an audio story · a quote · the Special Section · a story read aloud · a speaker · La Viña or bilingual · a book study
+
+      **The services:** chair · readers · timekeeper · greeter · GVR or RLV · tech host (online) · treasurer
+    notes: |
+      SAY: (Not presented.) Page 1 of the meeting format worksheet, for the activity 'Build your format' ({slide:build-your-format}): when and where the meeting is, its format and length, and who does what, with the ten formats and the services listed under the cards. In the activity, groups fill in page 2 and take this page home to finish with their group.
+      DO: Print both pages for each person ({ui:customize} → {ui:prepare} → {ui:print}), portrait, Letter-size paper; they can go double-sided. A few extra copies for members to take home to their group's business meeting.
+      FACILITATOR TIP: The worksheet is a help, not a form: it's the group conscience that decides, and some groups will change everything on it. That's the point.
+
+  - id: "worksheet-2"
+    layout: "columns"
+    style: "cards"
+    facilitator: true
+    handout: true
+    print: "portrait"
+    eyebrow: "Handout · print both pages for each person"
+    title: "Meeting format worksheet (2 of 2)"
+    columns:
+      - heading: "How we open"
+        accent: "navy"
+        text: "Silence, prayer, a reading?"
+      - heading: "The heart of it"
+        accent: "navy"
+        text: "The reading, topic, sharing"
+      - heading: "How we close"
+        accent: "navy"
+        text: "The basket, then the closing"
+    takeaway: |-
+      **Think about:** a safety line · the Preamble or a Statement of Purpose · minutes for each share · your custom on cross-talk · announcements (GVR or RLV) · the Responsibility Statement, or your own closing
+
+      **The chair's first sentence:**
+
+      **We'll take it to our business meeting on:**
+    notes: |
+      SAY: (Not presented.) Page 2 of the worksheet, the one groups fill in during the activity: how the meeting opens, its heart, and how it closes, with a few things to think about, and lines for the chair's first sentence and the date of the group's business meeting.
+      DO: Print it with page 1 ({ui:customize} → {ui:prepare} → {ui:print}), portrait.
+
+  # Three sample scripts (60 minutes): a text page each, to print, portrait. ‹Words like this› are the reader's own.
+  # No story, Discussion Topic or Statement of Purpose is printed in them: they are named, and read from the
+  # reader's own copy. Their times follow the run of show's 60-minute column (sharing to 0:50, closing at 0:57).
+  - id: "script-discussion"
+    layout: "text"
+    facilitator: true
+    handout: true
+    print: "portrait"
+    eyebrow: "Handout · a sample, to adapt"
+    title: "Sample script: a Discussion Topic meeting (60 minutes)"
+    body: |-
+      **0:00 · Opening.** “Welcome to the ‹name› meeting of the ‹group› group of Alcoholics Anonymous. My name is ‹first name›, I'm an alcoholic, and I'm your chair today. This is a ‹closed / open› meeting. Let's open with a moment of silence for the alcoholic who still suffers, followed by the Serenity Prayer, for those who wish.”
+
+      **0:02 · A reading.** “I've asked ‹first name› to read the AA Preamble.” (Or the group's own reading. A different member each week.)
+
+      **0:04 · Welcome.** “Is anyone here for the first time, or visiting from another group? … Welcome. You don't have to share today: listening is plenty. Please remember anonymity, and leave what you hear in this room here when you go.”
+
+      **0:06 · The topic.** “Today's topic is the Discussion Topic from the ‹month› issue of Grapevine.” (Read it aloud from your own copy, with its issue. Never copies for the room.)
+
+      **0:10 · Sharing.** “The floor is open. Please keep shares to about ‹3–5› minutes, so everyone who wishes has a turn; ‹first name› will keep time. Who would like to start?” (Wait. Thank each member by first name.)
+
+      **0:48 · Last shares.** “We have time for one or two more. Is there anyone who hasn't shared yet?”
+
+      **0:50 · Seventh Tradition.** “As our Seventh Tradition suggests, our group pays its own way: the basket is passed for our group's expenses.”
+
+      **0:52 · Announcements.** “Our GVR has a one-minute announcement.” Then: “Any other AA announcements?”
+
+      **0:57 · Closing.** “Thank you to our readers and to everyone who shared. Those who wish, please join me in the Responsibility Statement.” … “Keep coming back!”
+    notes: |
+      SAY: (Not presented.) A sample script for a one-hour Discussion Topic meeting, the first popular format of the Grapevine Workbook. Every line is a suggestion: the group conscience decides its own opening, readings, times and closing. Its clock is the run of show's: a Discussion Topic is read in a few minutes, so the sharing gets the time a longer story would take.
+      DO: Print it for anyone who will chair ({ui:customize} → {ui:prepare} → {ui:print}), portrait. Groups can copy it and change it freely: it is our own wording, apart from the readings it names.
+      SOURCES: P-16, pp. 15–16 (suggested meeting procedures; leave any confidences behind, in our words here); Grapevine Workbook (2026), p. 52; the committee's Grapevine Meeting. The readings named (the Preamble, the Responsibility Statement) are read as printed, with their credit lines, from the group's own copies.
+
+  - id: "script-speaker"
+    layout: "text"
+    facilitator: true
+    handout: true
+    print: "portrait"
+    eyebrow: "Handout · a sample, to adapt"
+    title: "Sample script: a speaker meeting (60 minutes)"
+    body: |-
+      **0:00 · Opening.** “Welcome to the ‹name› speaker meeting of the ‹group› group of Alcoholics Anonymous. I'm ‹first name›, an alcoholic, and I'm your chair today. This is an ‹open› meeting: visitors are welcome. Let's open with a moment of silence, followed by the Serenity Prayer, for those who wish.” Then the group's reading.
+
+      **0:04 · Welcome.** “Is anyone here for the first time? Welcome. Please don't take photos or recordings: our speakers share in person, and we don't record them.”
+
+      **0:06 · The theme.** “Our theme today comes from Grapevine: ‹the issue's theme, a Step or a Tradition›.”
+
+      **0:07 · The speaker.** “Our speaker is ‹first name›, from ‹home group›.” The speaker shares what it was like, what happened, and what it's like now (about ‹20› minutes; agree on the time beforehand).
+
+      **0:28 · Sharing.** “Thank you, ‹first name›. The floor is open for sharing on what we heard, about ‹3› minutes each.” (Or a second speaker.)
+
+      **0:50 · Seventh Tradition.** “The basket is passed for our group's expenses.”
+
+      **0:52 · Announcements.** “Our GVR or RLV has a short announcement.” Then: “Any other AA announcements?”
+
+      **0:57 · Closing.** “Thank you, ‹first name›, and everyone who shared.” The group's closing. “Keep coming back!”
+    notes: |
+      SAY: (Not presented.) A sample script for a one-hour speaker meeting with a Grapevine or La Viña theme. Ask the speaker a week ahead, agree on the time, and introduce them by first name only. If they are happy to say their story appeared in Grapevine or La Viña, they may; the chair doesn't announce it for them.
+      DO: Print it for anyone who will chair a speaker meeting ({ui:customize} → {ui:prepare} → {ui:print}), portrait.
+      SOURCES: P-16, p. 14 (speaker meetings, often open; minimum sobriety by group conscience); P-47 (rev. September 2026), p. 11 (talks in person rather than recordings); the Grapevine and La Viña weekly open meetings (a host or chair and two speakers) as models.
+
+  # The La Viña sample, in Spanish (`lang: "es"`): La Viña first, "tú" to one person and "ustedes" to the room, AA's
+  # official Spanish terms (SP-16: coordinador, reunión cerrada / abierta, Séptima Tradición, pasar la canasta). Its
+  # notes stay in English, as the writing workshop's Spanish handouts.
+  - id: "guion-la-vina"
+    layout: "text"
+    facilitator: true
+    handout: true
+    print: "portrait"
+    lang: "es"
+    eyebrow: "Para imprimir · un ejemplo, para adaptar"
+    title: "Guion de muestra: una reunión de La Viña (60 minutos)"
+    body: |-
+      **0:00 · Apertura.** «Bienvenidos y bienvenidas a la reunión ‹nombre› del grupo ‹nombre› de Alcohólicos Anónimos. Me llamo ‹nombre›, soy alcohólico(a) y hoy me toca coordinar. Esta es una reunión ‹cerrada / abierta›. Empecemos con un momento de silencio por el alcohólico que aún sufre y, quienes lo deseen, con la Oración de la Serenidad.»
+
+      **0:02 · Lectura.** «Le pedí a ‹nombre› que nos lea el Preámbulo de AA.» (O la lectura de costumbre del grupo. Cada semana, alguien distinto.)
+
+      **0:04 · Bienvenida.** «¿Hay alguien que venga por primera vez, o que nos visite de otro grupo? … ¡Bienvenidos! No tienen que compartir: escuchar es suficiente. Recordemos el anonimato: lo que escuchemos aquí, dejémoslo aquí al salir.»
+
+      **0:06 · El tema.** «El tema de hoy es el Tema de discusión de La Viña de ‹meses y año›.» (Léelo en voz alta de tu propio ejemplar, o pide que alguien lea una historia de La Viña. Nunca hagas copias para la sala.)
+
+      **0:12 · Compartimos.** «Ahora compartimos. Les pedimos compartir unos ‹3 a 5› minutos, para que todos tengan su turno; ‹nombre› nos ayuda con el tiempo. ¿Quién quiere empezar?»
+
+      **0:48 · Últimas participaciones.** «Tenemos tiempo para una o dos más. ¿Alguien que todavía no haya compartido?»
+
+      **0:50 · Séptima Tradición.** «Siguiendo la Séptima Tradición, nuestro grupo se mantiene a sí mismo: pasamos la canasta para los gastos del grupo.»
+
+      **0:52 · Anuncios.** «Nuestro RLV tiene un anuncio de un minuto.» Luego: «¿Algún otro anuncio de AA?»
+
+      **0:57 · Cierre.** «Gracias a quienes leyeron y a todos los que compartieron. Quienes lo deseen, acompáñenme con la Declaración de la Responsabilidad.» … «¡Sigan viniendo!»
+    notes: |
+      SAY: (Not presented.) The sample script for a one-hour La Viña meeting, in Spanish, with La Viña's {lang:es}Tema de discusión{/lang} as the topic (or a story from La Viña read aloud). It uses AA's own Spanish words: {lang:es}coordinar, reunión cerrada o abierta, Séptima Tradición, pasar la canasta, RLV{/lang}.
+      DO: Print it for a Spanish-speaking chair ({ui:customize} → {ui:prepare} → {ui:print}), portrait. Our Spanish workshop for La Viña has more ('{lang:es}[Cómo coordinar una reunión de La Viña](/orientation/?present=taller-de-coordinacion){/lang}').
+      SOURCES: SP-16 ({lang:es}El grupo de AA{/lang}, rev. December 2026), pp. 13–17 (the official Spanish terms; the suggested procedure; {lang:es}«dejen aquí, cuando salgan de esta sala, cualquier confidencia que oigan decir»{/lang}, in our words here); aalavina.org/la-revista (the {lang:es}Tema de discusión{/lang} in every issue); {lang:es}Manual del RLV{/lang} (2025), p. 6. The readings named are read as printed, from the group's own copies.
+
+  - id: "quick-card"
+    layout: "columns"
+    style: "panels"
+    facilitator: true
+    handout: true
+    eyebrow: "Handout · keep it with your readings"
+    title: "The chair's quick card"
+    columns:
+      - heading: "Do"
+        accent: "vine"
+        items:
+          - "Arrive early: know the format, the readers, the timekeeper"
+          - "Open on time, close on time"
+          - "Welcome newcomers and visitors by first name"
+          - "Read the story from your own copy"
+          - "Keep the focus on recovery, gently"
+          - "Thank each person who shares"
+          - "Know the safety plan; call 911 in an emergency"
+          - "Stay after for newcomers' questions"
+      - heading: "Don't"
+        accent: "grape"
+        items:
+          - "Lecture, counsel or give advice"
+          - "Put a story on a screen or in a chat (our practice)"
+          - "Pass a basket “for Grapevine”"
+          - "Record speakers, or allow photos of members"
+          - "Promote anything outside AA"
+          - "Repeat what someone shared"
+          - "Change the group's format on your own"
+          - "Worry about being perfect"
+    notes: |
+      SAY: (Not presented.) The chair's quick card: eight do's and eight don'ts, one page, to keep with the group's readings. It sums up Parts 2, 4 and 6 of the workshop. 'Our practice' marks the committee's own reading of AA Grapevine's copyright policy; not recording speakers is our suggestion, from AA's experience that talks are best given in person.
+      DO: Print one per person ({ui:customize} → {ui:prepare} → {ui:print}); it prints landscape, as the slide shows it.
+      SOURCES: P-16, pp. 9, 13, 15, 41; Traditions Two, Six, Seven, Eight, Eleven and Twelve (P-52, p. 17); F-3 (June 2026), p. 12; MG-25 (9/26), p. 2; P-47 (rev. September 2026), p. 11; Grapevine Copyright and Reprints Policy (rev. 8/2024).
+
+  - id: "online-checklist"
+    layout: "bullets"
+    checklist: true
+    facilitator: true
+    handout: true
+    print: "portrait"
+    eyebrow: "Handout · for online and hybrid meetings"
+    title: "Online and hybrid checklist"
+    items:
+      - "Before: the link from the group's own account; a host and a co-host; a waiting room or 'ask to join'"
+      - "Before: test the sound and screen sharing; the readings ready; official links ready for the chat"
+      - "At the start: the meeting is not recorded; no photos or screenshots; first names (each member chooses)"
+      - "At the start: how to raise a hand; muted unless speaking"
+      - "Our suggestion: turn on the platform's live captions, for members who are Deaf or hard of hearing"
+      - "Our suggestion: members who join by phone can't see the chat or a raised hand: call on them by name"
+      - "The reading: aloud, from the reader's own copy; never on the shared screen or in the chat (our practice)"
+      - "Prayers and readings: the chair aloud, everyone else muted (an echo otherwise)"
+      - "Trouble: the host mutes or removes; admits people one by one if needed"
+      - "The basket: the group's digital option, if it chose one"
+      - "Hybrid: one person watches the online room; a microphone near the reader and each sharer"
+      - "After: the host stays for newcomers' questions, then ends the call for everyone"
+    notes: |
+      SAY: (Not presented.) A checklist for online and hybrid meetings, from AA's safety and anonymity guidance and our committee's own experience on Google Meet. The hybrid tips, the captions and the phone callers are our suggestions: AA's literature mentions hybrid meetings only for anonymity and safety.
+      DO: Print one for the chair and one for the tech host ({ui:customize} → {ui:prepare} → {ui:print}), portrait. The tick boxes stay on your device when you use it on screen.
+      SOURCES: MG-25 (9/26), pp. 2–3 (each member's level of anonymity; reminders about photos and screenshots; safety service positions and security settings; language interpretation, including sign language, for accessibility); P-47 (rev. September 2026), p. 12; MG-18 (A.A. Guidelines: The Internet, rev. 6/26), p. 3; F-3 (June 2026), p. 12 (digital options); the committee's Grapevine Meeting and committee meeting (the prayer said aloud by the chair; the host stays until the end). Captions and phone callers: our suggestions.
+
+  # Cards for the role-play (it starts switched off): three pages of four, each card a panel down the page (cut
+  # them apart). The situations are Part 6's.
+  - id: "tough-moments-1"
+    layout: "columns"
+    style: "panels"
+    facilitator: true
+    handout: true
+    eyebrow: "Handout · for the role-play: cut the cards apart"
+    title: "Tough-moment cards (1 of 3)"
+    columns:
+      - heading: "A long share"
+        accent: "grape"
+        text: "A member has shared for nine minutes, and three hands are up."
+      - heading: "Silence"
+        accent: "grape"
+        text: "You open the floor, and nobody speaks for twenty seconds."
+      - heading: "Outside issues"
+        accent: "grape"
+        text: "A share turns to politics, and the room gets tense."
+      - heading: "Something for sale"
+        accent: "grape"
+        text: "A member's share ends with a plug for their business."
+    notes: |
+      SAY: (Not presented.) Four of the twelve tough-moment cards for the optional role-play ({slide:role-play}), from the situations of Part 6. Cut them apart; the 'room' in each pair draws one and plays it, kindly.
+      DO: Print all three pages ({ui:customize} → {ui:prepare} → {ui:print}), one set per four pairs, and cut along the panels.
+      SOURCES: P-16, pp. 13, 29, 31; MG-25 (9/26), p. 1; Traditions Six and Ten (P-52, p. 17).
+
+  - id: "tough-moments-2"
+    layout: "columns"
+    style: "panels"
+    facilitator: true
+    handout: true
+    eyebrow: "Handout · for the role-play: cut the cards apart"
+    title: "Tough-moment cards (2 of 3)"
+    columns:
+      - heading: "Cross-talk"
+        accent: "navy"
+        text: "Someone answers the last share directly: “What you should do is…”"
+      - heading: "Someone who has been drinking"
+        accent: "navy"
+        text: "A visitor is loud and keeps interrupting the shares."
+      - heading: "A newcomer in crisis"
+        accent: "navy"
+        text: "After the meeting, a newcomer says they don't feel safe tonight."
+      - heading: "Trouble online"
+        accent: "navy"
+        text: "A stranger joins the online meeting and posts offensive messages in the chat."
+    notes: |
+      SAY: (Not presented.) Four more tough-moment cards for the role-play ({slide:role-play}).
+      DO: Print it with the other pages ({ui:customize} → {ui:prepare} → {ui:print}), and cut along the panels.
+      WATCH FOR: the crisis card. Its answer always includes the safety line: if anyone may be in danger, it's an emergency, call 911, and members stay with them until help comes. If anyone in the room seems affected, step out of the role-play: a real member always comes before the exercise.
+      SOURCES: MG-25 (9/26), pp. 1–3 (emergencies: don't hesitate to call); Safety Card for A.A. Groups (F-211), pp. 1–2; F-228, p. 3; P-16, p. 41; Tradition Eight (P-52, p. 17).
+
+  - id: "tough-moments-3"
+    layout: "columns"
+    style: "panels"
+    facilitator: true
+    handout: true
+    eyebrow: "Handout · for the role-play: cut the cards apart"
+    title: "Tough-moment cards (3 of 3)"
+    columns:
+      - heading: "Unwanted advances"
+        accent: "lv"
+        text: "After the meeting, a newcomer quietly tells you a member keeps pressing them for a date."
+      - heading: "Another addiction"
+        accent: "lv"
+        text: "A visitor shares only about another drug, and asks the room what to do."
+      - heading: "Someone left out"
+        accent: "lv"
+        text: "A member says nobody talks to them because their English isn't strong."
+      - heading: "An anonymity break"
+        accent: "lv"
+        text: "A member posts a photo of the group, faces and all, on social media."
+    notes: |
+      SAY: (Not presented.) The last four tough-moment cards for the role-play ({slide:role-play}): the harder ones AA's safety pieces name, and two from the everyday table.
+      DO: Print it with the other pages ({ui:customize} → {ui:prepare} → {ui:print}), and cut along the panels.
+      WATCH FOR: the card about unwanted advances is played as the newcomer telling the chair, never acted out; its answer: a calm, clear word, members stay with the newcomer, the group's safety plan, and the authorities if anyone's safety is at risk. The 'left out' card: being made to feel unwelcome is not an outside issue, and a welcome in both languages is part of the chair's service.
+      SOURCES: MG-25 (9/26), p. 1 (sexual harassment and predatory behavior; being made to feel unwelcome or excluded is not an outside issue), p. 2 (speak to someone they trust; the authorities); F-211, p. 2 (predatory behaviors and unwanted sexual advances conflict with carrying the message); P-16, p. 13 and p. 18 (keep to recovery from alcoholism; AA doesn't know what to do about drug addiction); P-47 (rev. September 2026), p. 12 (photos and screenshots); Traditions Three, Five and Twelve (P-52, p. 17).
+
+  - id: "credits"
+    layout: "credits"
+    facilitator: true
+    eyebrow: "For facilitators"
+    title: "Credits & sources"
+    sources:
+      - "_The A.A. Group … Where It All Begins_ (P-16, rev. April 2026): pp. 8–9, 11, 13–16, 18–20, 23–24, 28–31, 41, 45; the sentence on p. 15 reprinted with permission of Alcoholics Anonymous World Services, Inc."
+      - "Tradition Two (short form): reprinted from AA Grapevine and La Viña: Our Meetings in Print (P-52), p. 17, with permission of Alcoholics Anonymous World Services, Inc.; the other Traditions are paraphrased in our words from P-52, p. 17. P-52 (now titled Grapevine & La Viña: Our Meetings in Print and Other Media, 2026), pp. 2–12"
+      - "Safety: A.A. Guidelines: Safety & A.A. Groups (MG-25, 9/26); Safety Card for A.A. Groups (F-211); Safety and A.A. flyer (F-228); A.A. Guidelines: The Internet (MG-18, rev. 6/26)"
+      - "_Anonymity — Our Spiritual Foundation_ (P-47, rev. September 2026), pp. 9–12; Self-Support (F-3, June 2026), pp. 7, 12–13; A.A. Advisory Actions (M-39), pp. 53, 55; The A.A. Service Manual (2026–2028), pp. 24, 84–86, 133"
+      - "AA Grapevine: The Grapevine Workbook (2026), pp. 3, 9, 17, 19, 21–22, 24, 26–30, 33, 36–37, 39, 41, 47, 52, 58, 60; Grapevine Editorial Calendar 2026 and 2027; Grapevine Representative Handbook (rev. 8/06/24); 12 Ways Grapevine Helps; Traditions Checklist (rev. 2018); Guidelines for Contributing; Copyright and Reprints Policy (rev. 8/2024); aagrapevine.org: grapevine-weekly-open, audio-portal, contact-us, the ASL announcement"
+      - "La Viña: {lang:es}Manual del Representante de La Viña{/lang} (2025), pp. 6, 10; aalavina.org: la-revista, lleva-el-mensaje, the {lang:es}Reunión abierta{/lang} flyer; {lang:es}12 maneras{/lang}"
+      - "The AA Preamble: Copyright © by AA Grapevine, Inc.; reprinted with permission. Revised per 2021 General Service Conference. Responsibility Statement: written for the 1965 International Convention, Toronto"
+      - "Book titles as the official stores list them (the committee website's Shop page); Grapevine and La Viña Catalog 2026, p. 19"
+      - "Our committee's Grapevine Meeting (its own presentation); dates, issues, meetings and workshops: the committee website, {live:site}, as of the date on the title slide"
+    note: |-
+      Presented by the NETA 65 Grapevine & La Viña Committee; not an official AA Grapevine, Inc. presentation.
+      Grapevine and La Viña are trademarks of AA Grapevine, Inc. The names are used only to identify the magazines. No logos or artwork are reproduced, except the newest issues' covers, each shown with its credit; no story is quoted.
+      A.A.W.S. quotations are reprinted with permission of Alcoholics Anonymous World Services, Inc. This presentation was prepared for local service use. It is not AA Conference-approved literature and does not speak for AA as a whole or for AA Grapevine, Inc.
+    disclaimer: true
+    notes: |
+      NOT PRESENTED: this page keeps the record of where the words and facts come from (the committee's round-52 fact base, every excerpt checked against its source).
+      SAY (if someone asks): Everything in this workshop comes from AA's pamphlets and guidelines and from AA Grapevine's and La Viña's own pages and Workbook. Where something is only our committee's suggestion, the slide or the notes say so. When in doubt, those sources are the final word.
+      COPYRIGHT: AA Grapevine, Inc. owns all Grapevine and La Viña content. The only words of AA Grapevine's on the slides are the Preamble, with its credit line; the AA Grapevine Statement of Purpose is named and linked, never quoted here. The A.A.W.S. quotations (Tradition Two; one sentence of P-16) carry their credit lines.
+      NOT CITED: 'Safety and A.A.: Our Common Welfare' (SMF-209) is discontinued on aa.org; this workshop cites MG-25, F-211 and F-228 instead.

@@ -1,0 +1,168 @@
+{
+  "wheel.title": { "en": "Prize Wheel", "es": "Rueda de premios" },
+  "wheel.meta_desc": {
+    "en": "A prize wheel for our table: 2, 4 or 8 small prizes, spun on a phone or a laptop, offline once opened — or printed to spin by hand. Nothing is sold.",
+    "es": "Una rueda de premios para nuestra mesa: 2, 4 u 8 premios pequeños, en un teléfono o una computadora, sin conexión una vez abierta, o impresa. No se vende nada."
+  },
+  "wheel.eyebrow": { "en": "Games · Prize Wheel", "es": "Juegos · Rueda de premios" },
+  "wheel.hero_sub": {
+    "en": "Spin for a small prize at our table — a Grapevine book wrapped for a blind date, candy, a bookmark. Every spin is fair.",
+    "es": "Gira por un premio pequeño en nuestra mesa: un libro de La Viña envuelto para una cita a ciegas, dulces, un separador. Cada giro es justo."
+  },
+  "wheel.hero_spin": { "en": "Spin the wheel", "es": "Girar la rueda" },
+  "wheel.hero_setup": { "en": "Make it yours", "es": "Personalízala" },
+  "wheel.hero_sample": { "en": "See the sample wheel", "es": "Ver la rueda de muestra" },
+  "search.kw.prize_wheel": {
+    "en": "prize wheel spin wheel game prizes candy bookmark sticker blind date booth table door prize print offline",
+    "es": "rueda de premios ruleta girar juego premios dulces separador calcomanía cita a ciegas mesa stand imprimir sin conexión"
+  },
+
+  "wheel.play_eyebrow": { "en": "At the table", "es": "En la mesa" },
+  "wheel.play_title": { "en": "Spin it", "es": "Gírala" },
+  "wheel.play_sub": {
+    "en": "Tap the wheel or Spin — or press Space or Enter. The prize is chosen fairly before the wheel turns.",
+    "es": "Toca la rueda o Girar, o presiona Espacio o Enter. El premio se elige de forma justa antes de que la rueda gire."
+  },
+  "wheel.nojs_text": {
+    "en": "The wheel needs JavaScript to spin. Here is the ready-made wheel, which you can print as it is and spin by hand with a brass fastener.",
+    "es": "La rueda necesita JavaScript para girar. Aquí tienes la rueda ya lista, que puedes imprimir tal como está y girar a mano con un broche de dos patas (encuadernador)."
+  },
+  "wheel.sample": { "en": "Sample wheel", "es": "Rueda de muestra" },
+  "wheel.spin": { "en": "Spin", "es": "Girar" },
+  "wheel.spin_again": { "en": "Spin again", "es": "Girar otra vez" },
+  "wheel.wheel_btn": { "en": "Spin the wheel", "es": "Girar la rueda" },
+  "wheel.sound": { "en": "Tick sound while it spins", "es": "Sonido de clic mientras gira" },
+  "wheel.history_title": { "en": "Spins so far", "es": "Giros hasta ahora" },
+  "wheel.history_sub": {
+    "en": "Every spin on this device since the count last started over: how often each prize came up, and the last 20.",
+    "es": "Todos los giros en este dispositivo desde que la cuenta empezó de nuevo: cuántas veces salió cada premio y los últimos 20."
+  },
+  "wheel.history_none": { "en": "No spins yet.", "es": "Todavía no hay giros." },
+  "wheel.history_counts": { "en": "Each prize", "es": "Cada premio" },
+  "wheel.history_last": { "en": "The last 20 spins, newest first", "es": "Los últimos 20 giros, el más reciente primero" },
+  "wheel.history_clear": { "en": "Start the count over", "es": "Empezar la cuenta de nuevo" },
+  "wheel.clear_q": {
+    "en": "Start the count over? Every spin so far on this device is cleared.",
+    "es": "¿Empezar la cuenta de nuevo? Se borran todos los giros hasta ahora en este dispositivo."
+  },
+  "wheel.clear_yes": { "en": "Yes, start over", "es": "Sí, empezar de nuevo" },
+  "wheel.clear_no": { "en": "Keep the count", "es": "Conservar la cuenta" },
+
+  "wheel.setup_eyebrow": { "en": "Your wheel", "es": "Tu rueda" },
+  "wheel.setup_title": { "en": "Make it yours", "es": "Personalízala" },
+  "wheel.setup_sub": {
+    "en": "Choose the prizes, the look and what to print. The wheel above changes as you go.",
+    "es": "Elige los premios, el aspecto y qué imprimir. La rueda de arriba cambia mientras eliges."
+  },
+  "wheel.g_prizes": { "en": "Prizes", "es": "Premios" },
+  "wheel.g_look": { "en": "Look", "es": "Aspecto" },
+  "wheel.g_print": { "en": "Print", "es": "Imprimir" },
+  "wheel.f_segments": { "en": "How many prizes", "es": "Cuántos premios" },
+  "wheel.f_own": { "en": "Your own words…", "es": "Tus propias palabras…" },
+  "wheel.f_own_help": {
+    "en": "Up to 28 characters. Small things only — nothing anyone has to pay for.",
+    "es": "Hasta 28 caracteres. Solo cosas pequeñas: nada por lo que alguien tenga que pagar."
+  },
+  "wheel.f_long": {
+    "en": "These words are too long for this many prizes on this screen: shorten them, or choose fewer prizes.",
+    "es": "Estas palabras son demasiado largas para tantos premios en esta pantalla: acórtalas o elige menos premios."
+  },
+  "wheel.fill": { "en": "Fill from presets", "es": "Usar los premios sugeridos" },
+  "wheel.shuffle": { "en": "Shuffle order", "es": "Mezclar el orden" },
+  "wheel.fill_help": {
+    "en": "“Fill from presets” puts the ready-made prizes back; “Shuffle order” mixes the ones on the wheel.",
+    "es": "«Usar los premios sugeridos» vuelve a poner los premios sugeridos; «Mezclar el orden» mezcla los que están en la rueda."
+  },
+  "wheel.f_title_help": { "en": "Above the wheel, on the screen and on paper.", "es": "Arriba de la rueda, en la pantalla y en papel." },
+  "wheel.f_lang": { "en": "Language of the wheel", "es": "Idioma de la rueda" },
+  "wheel.f_colors_help": {
+    "en": "The site's colors, every word at a contrast of 4.5:1 or more — or the ink saver for printing: white segments and black lines.",
+    "es": "Los colores del sitio, cada palabra con un contraste de 4.5:1 o más, o el ahorro de tinta para imprimir: segmentos blancos y líneas negras."
+  },
+  "wheel.f_format": { "en": "What to print", "es": "Qué imprimir" },
+  "wheel.fmt_wheel": { "en": "Wheel", "es": "Rueda" },
+  "wheel.fmt_pointer": { "en": "Wheel + pointer", "es": "Rueda + flecha" },
+  "wheel.fmt_sign": { "en": "Prize sign", "es": "Letrero de premios" },
+  "wheel.fmt_wheel_help": {
+    "en": "One page: the wheel as big as the paper allows, with a cut line and a mark for a brass fastener in the middle.",
+    "es": "Una página: la rueda tan grande como lo permite el papel, con una línea para cortar y una marca en el centro para un broche de dos patas (encuadernador)."
+  },
+  "wheel.fmt_pointer_help": {
+    "en": "Two pages: the wheel, then a pointer and a stand to cut out and fold.",
+    "es": "Dos páginas: la rueda y luego una flecha y un soporte para recortar y doblar."
+  },
+  "wheel.fmt_sign_help": {
+    "en": "One page: a big list of the wheel's prizes to set up on the table.",
+    "es": "Una página: una lista grande de los premios de la rueda para poner en la mesa."
+  },
+
+  "wheel.tips_eyebrow": { "en": "The AA way", "es": "Al estilo de AA" },
+  "wheel.tips_title": { "en": "Using the wheel at our table", "es": "Cómo usar la rueda en nuestra mesa" },
+  "wheel.tips_sub": {
+    "en": "A spin is a way to start a conversation about Grapevine and La Viña. Keep it light.",
+    "es": "Un giro es una manera de empezar una conversación sobre La Viña y Grapevine. Que sea algo ligero."
+  },
+  "wheel.tip1_t": { "en": "Small prizes, nothing sold", "es": "Premios pequeños, nada se vende" },
+  "wheel.tip1": {
+    "en": "Literature, a magazine, a bookmark, candy, a sticker. Nobody pays to spin, and no prize is ever money or something to buy.",
+    "es": "Literatura, una revista, un separador, dulces, una calcomanía. Nadie paga por girar, y ningún premio es dinero ni algo que comprar."
+  },
+  "wheel.tip2_t": { "en": "Blind date with a Grapevine", "es": "Cita a ciegas con La Viña" },
+  "wheel.tip2": {
+    "en": "Wrap a Grapevine book or a past magazine in paper and write a hint on it — the prize is a surprise until it is opened.",
+    "es": "Envuelve en papel un libro de La Viña o una edición pasada de la revista y escribe una pista encima: el premio es una sorpresa hasta que se abre."
+  },
+  "wheel.tip3_t": { "en": "Without Wi-Fi", "es": "Sin wifi" },
+  "wheel.tip3": {
+    "en": "Open this page once at home with a connection: it keeps working at the table without one. Presentation mode keeps the screen on.",
+    "es": "Abre esta página una vez en casa con conexión: en la mesa sigue funcionando sin ella. El modo presentación mantiene la pantalla encendida."
+  },
+  "wheel.tip4_t": { "en": "A wheel on paper", "es": "Una rueda en papel" },
+  "wheel.tip4": {
+    "en": "No screen? Print the wheel and its pointer on card stock, push a brass fastener through the middle and spin it by hand.",
+    "es": "¿No hay pantalla? Imprime la rueda y su flecha en cartulina, pasa un broche de dos patas por el centro y gírala a mano."
+  },
+  "wheel.tip_anon": {
+    "en": "First names only, and only with the person's OK. No photos of people at the table.",
+    "es": "Solo nombres de pila, y solo si la persona está de acuerdo. Nada de fotos de personas en la mesa."
+  },
+  "wheel.next_title": { "en": "Keep going", "es": "Sigue adelante" },
+  "wheel.next_sub": { "en": "More for your table and your group.", "es": "Más para tu mesa y tu grupo." },
+  "wheel.ns_shop": { "en": "The magazines and books to bring as prizes, and their prices at the stores.", "es": "Las revistas y los libros para llevar como premios, y sus precios en las tiendas." },
+  "wheel.ns_shop_cta": { "en": "See the shop", "es": "Ver la tienda" },
+  "wheel.ns_events": { "en": "The assemblies, workshops and meetings where our table goes.", "es": "Las asambleas, los talleres y las reuniones adonde va nuestra mesa." },
+  "wheel.ns_events_cta": { "en": "See the events", "es": "Ver los eventos" },
+  "wheel.ns_about": { "en": "Our booth display, and how the committee serves at events.", "es": "Nuestra exhibición del stand y cómo sirve el comité en los eventos." },
+  "wheel.ns_about_cta": { "en": "About the committee", "es": "Sobre el comité" },
+
+  "wheel.ui.slot": { "en": "Prize {n}", "es": "Premio {n}" },
+  "wheel.ui.own": { "en": "Prize {n}: your own words", "es": "Premio {n}: tus propias palabras" },
+  "wheel.ui.ready": { "en": "Ready — tap the wheel or Spin.", "es": "Lista: toca la rueda o Girar." },
+  "wheel.ui.spinning": { "en": "Spinning…", "es": "Girando…" },
+  "wheel.ui.prizes_sr": { "en": "{n} prizes on the wheel: {list}.", "es": "{n} premios en la rueda: {list}." },
+  "wheel.ui.count": { "en": "{n}×", "es": "{n}×" },
+  "wheel.ui.spins_one": { "en": "1 spin", "es": "1 giro" },
+  "wheel.ui.spins_many": { "en": "{n} spins", "es": "{n} giros" },
+  "wheel.ui.cleared": { "en": "The count starts over.", "es": "La cuenta empieza de nuevo." },
+  "wheel.ui.page_n": { "en": "Page {n} of {total}", "es": "Página {n} de {total}" },
+  "wheel.ui.preview_label": { "en": "What prints: page {n} of {total}", "es": "Lo que se imprime: página {n} de {total}" },
+
+  "wheel.sheet.title": { "en": "Spin the wheel!", "es": "¡Gira la rueda!" },
+  "wheel.sheet.prize": { "en": "Prize {n}", "es": "Premio {n}" },
+  "wheel.sheet.wheel_alt": { "en": "Prize wheel: {list}", "es": "Rueda de premios: {list}" },
+  "wheel.sheet.cut": {
+    "en": "Cut along the dashed line, glue it to card stock, and push a brass fastener through the mark in the middle.",
+    "es": "Recorta por la línea punteada, pégala en cartulina y pasa un broche de dos patas (encuadernador) por la marca del centro."
+  },
+  "wheel.sheet.pointer_title": { "en": "The pointer and its stand", "es": "La flecha y su soporte" },
+  "wheel.sheet.pointer_steps": {
+    "en": "1. Cut out the pointer and the stand. 2. Fold the stand on the lines into a triangle and glue the tab under it. 3. Glue the pointer to the top of the stand, its tip over the wheel. 4. Spin the wheel by hand: the prize is the one under the tip.",
+    "es": "1. Recorta la flecha y el soporte. 2. Dobla el soporte por las líneas en forma de triángulo y pega la pestaña por debajo. 3. Pega la flecha arriba del soporte, con la punta sobre la rueda. 4. Gira la rueda a mano: el premio es el que queda bajo la punta."
+  },
+  "wheel.sheet.pointer": { "en": "Pointer", "es": "Flecha" },
+  "wheel.sheet.stand": { "en": "Stand", "es": "Soporte" },
+  "wheel.sheet.fold": { "en": "fold", "es": "doblar" },
+  "wheel.sheet.glue": { "en": "glue", "es": "pegar" },
+  "wheel.sheet.sign_title": { "en": "Spin for a prize!", "es": "¡Gira por un premio!" },
+  "wheel.sheet.sign_sub": { "en": "It's free — one spin each.", "es": "Es gratis: un giro por persona." }
+}

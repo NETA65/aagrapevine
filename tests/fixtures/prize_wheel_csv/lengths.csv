@@ -1,0 +1,6 @@
+id,on,default,en,es,notes
+long-en,yes,,A Grapevine book for you today!,Un libro,29 characters and more in English
+long-es,yes,,A book,Un libro de La Viña para ti hoy,more than 28 in Spanish
+exact,yes,,Abcdefghijklmnopqrstuvwxyz12,Abcdefghijklmnopqrstuvwxyzñ1,28 each (ñ is one)
+nothing,yes,,,,no words at all
+spaces,yes,,"  Candy   bar  ",   ,white space is one space; a blank language is not offered

@@ -1,0 +1,17 @@
+id,on,theme,level,en,es,hint_en,hint_es,notes
+gv-grapevine,yes,grapevine,1,Grapevine,Grapevine,"AA's international journal, since June 1944","La revista internacional de AA, desde junio de 1944",the factbase
+lv-lavina,Sí,lavina,1,La Viña,La Viña,AA's magazine in Spanish,La revista de AA en español,
+bk-heart,YES,Books,3,Language of the Heart,El Lenguaje del Corazón,Bill W.'s Grapevine writings in one book,Los escritos de Bill W. en un libro,
+st-inventory,,steps,2,inventory,inventario,Step Four: a searching and fearless moral ___,Paso Cuatro: un minucioso ___ moral,
+tr-self,1,traditions,3,self-supporting,automantenimiento,,,
+co-trustees,y,concepts,2,trustees,custodios,,,
+sl-one-day,true,slogans,2,One Day at a Time,Un Día a la Vez,,,
+sv-newcomer,si,service,2,newcomer,recién llegado,"Someone new to AA, always welcome",,
+cm-gvr,yes,committee,2,GVR,,A Grapevine representative,,English only
+ev-taller,yes,events,1,,taller,,Una reunión para aprender,Spanish only
+fn-coffee,yes,fun,1,coffee,café,,,
+#draft,yes,fun,1,draft,borrador,,,a draft row
+,,,,,,,,
+fn-off,no,fun,1,switched off,apagado,,,
+fn-spaces,yes,fun,1,"  Easy   Does   It  ",Poco a poco,,,
+fn-nino,yes,fun,1,child,niño,,,

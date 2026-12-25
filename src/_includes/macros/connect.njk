@@ -1,0 +1,35 @@
+{#- WAYS TO STAY CONNECTED (round 51) — the pieces more than one page shows. Import with context (they read `site`):
+      {% import "macros/connect.njk" as connect with context %}
+
+    readAloud(lang, opts) — "Grapevine Read Aloud" (config/site.yml links.gv_read_aloud): an extension for Chrome on a
+      computer that reads the stories of aagrapevine.org aloud (a voice and a speed to choose, the sentence lit as it
+      is read, a jump to any sentence) — for a story with no audio, to follow along while listening, or to hear it in
+      another voice. A flat note, the same shape as /read/'s subscribers note it sits under there: the icon, the
+      words, one button to its Chrome Web Store page (a new tab). Its small print says what a visitor should know
+      before adding an extension: who made it — our committee's volunteers (the owner's words, round 51), not AA
+      Grapevine, Inc. — and that it runs on aagrapevine.org alone and collects nothing (its store page says so). On /es/ the words add that it reads Grapevine's stories, in
+      English — never La Viña's (aalavina.org) — and the extension's name is marked lang="en". An empty setting
+      leaves the note out everywhere.
+      Shown on /read/ (under the subscribers note: where the stories open), /listen/#read-aloud (after the episodes:
+      for a story that has no audio) and /accessibility/#audio (listening instead of reading).
+      opts.tag    its title's element: "p" (default — inside a section whose heading already names the place, as
+                  the subscribers note's), "h2" (a section of its own: give opts.hid, the id its section is labelled
+                  by) or "h3" (under a section's h2)
+      opts.hid    the title's id
+      opts.class  extra classes for the box (its spacing) -#}
+{% macro readAloud(lang, opts = {}) %}
+{%- set u = site.links.gv_read_aloud if site.links else "" -%}
+{%- if u -%}
+{%- set tag = opts.tag or "p" -%}
+{%- set name = "Grapevine Read Aloud" if lang == "en" else '<span lang="en">Grapevine Read Aloud</span>' -%}
+<div class="read-aloud flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-surface-2 p-5 sm:flex-row sm:flex-wrap sm:items-center sm:p-6{{ ' ' + opts.class if opts.class }}">
+  <span class="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-gv ring-1 ring-line" aria-hidden="true">{% icon "speech", "size-5" %}</span>
+  <div class="flex-1 [--text-col-min:10em]">
+    <{{ tag }}{% if opts.hid %} id="{{ opts.hid }}"{% endif %} class="{{ 'font-semibold' if tag == 'p' else 'font-display text-lg font-semibold leading-snug' }} text-ink">{{ "connect.ra_title" | t(lang) }}</{{ tag }}>
+    <p class="measure mt-1 text-sm leading-relaxed text-muted">{{ "connect.ra_text" | t(lang, { name: name }) | safe }}</p>
+    <p class="measure mt-2 text-xs leading-relaxed text-muted">{{ "connect.ra_fine" | t(lang) }}</p>
+  </div>
+  <a class="btn-secondary shrink-0" href="{{ u }}" target="_blank" rel="noopener"{% if lang != "en" %} hreflang="en"{% endif %}>{% icon "puzzle", "size-4" %} {{ "connect.ra_cta" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+</div>
+{%- endif -%}
+{% endmacro %}

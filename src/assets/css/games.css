@@ -1,0 +1,7 @@
+/* /assets/css/games.css — the Games section's hub (areas/games.css: the hub's cards and the builder frame the new games
+   share, classes gm-*), only on its page: /games/ (pageStyles in src/pages/games.njk). A game's own page links its
+   own entry instead, which imports areas/games.css first and then its own area (src/assets/css/<game>.css), so every
+   page links ONE page-area stylesheet. One of the page-area stylesheets: see "Page-area styles" at the end of
+   main.css. @reference reads main.css (theme, variants, utilities for @apply) without writing any of it here. */
+@reference "./main.css";
+@import "./areas/games.css";

@@ -1,0 +1,9 @@
+/* /assets/css/word-search.css — the Word Search (areas/games.css: the builder frame and the paper every new game
+   shares, classes gm-*; then areas/word-search.css: the word search's own sheet and builder bits, classes wds-), only
+   on its page: /games/word-search/ (pageStyles in src/pages/games-word-search.njk). The page links this one
+   stylesheet (tests/test_page_weight.py AREA_INCLUDES: this entry carries the "games" area). One of the page-area
+   stylesheets: see "Page-area styles" at the end of main.css. @reference reads main.css (theme, variants, utilities
+   for @apply) without writing any of it here. */
+@reference "./main.css";
+@import "./areas/games.css";
+@import "./areas/word-search.css";

@@ -1,0 +1,7 @@
+id,on,theme,level,q_en,a_en,x1_en,x2_en,x3_en,note_en,q_es,a_es,x1_es,x2_es,x3_es,note_es,source,notes
+word-pdf,yes,grapevine,1,Where is the Workbook PDF?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+word-donation,yes,grapevine,1,A question?,Right,A donation,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+word-price,yes,grapevine,1,A question?,Right,Wrong one,Wrong two,Wrong three,,¿Cuál es el precio?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+word-name,yes,grapevine,1,Who was Bill Wilson?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+word-drink,yes,grapevine,1,A question?,Right,Wrong one,Wrong two,Wrong three,Have a drink.,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+word-site,yes,grapevine,1,A quiz about Grapevine?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
