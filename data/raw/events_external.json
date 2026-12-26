@@ -1,7 +1,7 @@
 {
  "source": "events_external",
- "updated": "2026-12-25T15:00:40Z",
- "attempted": "2026-12-25T15:00:40Z",
+ "updated": "2026-12-26T14:24:30Z",
+ "attempted": "2026-12-26T14:24:30Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -15,7 +15,7 @@
   "upcoming_urls": 14,
   "kept_from_cache": 0,
   "fetched": 0,
-  "refreshed": 0,
+  "refreshed": 1,
   "failed": 0,
   "pending": 0,
   "missing": 0,
@@ -24,7 +24,7 @@
   "online_es": 0,
   "items": 3,
   "new": 0,
-  "requests": 43
+  "requests": 38
  },
  "items": [
   {
@@ -245,7 +245,7 @@
    "fails": 0
   },
   "https://www.aagrapevine.org/get-involved/events/2027-02-19/meeting-paradise-2027": {
-   "at": "2026-12-12T00:43:59Z",
+   "at": "2026-12-26T14:24:24Z",
    "ev": {
     "title": "Meeting in Paradise 2027",
     "date_text": "February 19, 2027 - February 21, 2027",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:54:52Z",
+ "updated": "2026-12-26T14:20:15Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17214,
-   "posts": 4153,
+   "followers": 17218,
+   "posts": 4154,
    "owner_id": "48108439509",
-   "checked": "2026-12-25T23:53:42Z",
+   "checked": "2026-12-26T14:18:48Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,99 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2443,
-   "posts": 3178,
+   "posts": 3179,
    "owner_id": "48275839129",
-   "checked": "2026-12-25T23:53:45Z",
+   "checked": "2026-12-26T14:18:51Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhaWyI1oSiF",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhaWyI1oSiF/",
+   "title": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y…",
+   "summary": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y claro, mi recuperación se inicia con la practica de los Doce Pasos en todos mis asuntos. LV marzo/abril 2024, Recuerdos de la Pandemia, Martin L., Fresno, CA Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-26T12:30:16Z",
+   "first_seen": "2026-12-26T14:20:15Z",
+   "image": "/assets/cache/ig/DhaWyI1oSiF.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhaWyI1oSiF",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhaWyI1oSiF.webp",
+    "embed_url": "https://www.instagram.com/p/DhaWyI1oSiF/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhaWyI1oSiF/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "I have no doubt that my recovery has been built through service in AA, and …",
+     "es": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y…"
+    },
+    "summary": {
+     "en": "I have no doubt that my recovery has been built through the service in AA, and of course, my recovery begins with the practice of the Twelve Steps in all my affairs. LV March / April 2024, pandemic memories, Martin L., ash, CA Daily Quote in www.aalavina.org",
+     "es": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y claro, mi recuperación se inicia con la practica de los Doce Pasos en todos mis asuntos. LV marzo/abril 2024, Recuerdos de la Pandemia, Martin L., Fresno, CA Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhaWyEhIW96",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhaWyEhIW96/",
+   "title": "“Our mistakes of yesterday can be stepping stones for tomorrow if we do something about…",
+   "summary": "“Our mistakes of yesterday can be stepping stones for tomorrow if we do something about them today.” “Patience Helps,” New York, New York, September 1947, AA Grapevine Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-26T12:30:16Z",
+   "first_seen": "2026-12-26T14:20:15Z",
+   "image": "/assets/cache/ig/DhaWyEhIW96.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhaWyEhIW96",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhaWyEhIW96.webp",
+    "embed_url": "https://www.instagram.com/p/DhaWyEhIW96/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhaWyEhIW96/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Our mistakes of yesterday can be stepping stones for tomorrow if we do something about…",
+     "es": "“Nuestros errores de ayer pueden ser piedras de paso para mañana si hacemos algo sobre …"
+    },
+    "summary": {
+     "en": "“Our mistakes of yesterday can be stepping stones for tomorrow if we do something about them today.” “Patience Helps,” New York, New York, September 1947, AA Grapevine Daily Quote at www.aagrapevine.org",
+     "es": "“Nuestros errores de ayer pueden ser pisando piedras para mañana si hacemos algo sobre ellos hoy.” “Ayuda a la paciencia”, Nueva York, Nueva York, septiembre de 1947, AA Grapevine Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhXx_M6IZs0",
    "source": "instagram",
@@ -2346,7 +2432,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Dg2TpzYDuZv",
@@ -2389,7 +2475,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Dg2TpyGjorm",
@@ -2432,7 +2518,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DgzyG07g6v6",

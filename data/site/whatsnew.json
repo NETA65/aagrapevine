@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-25T15:05:05Z",
+ "updated": "2026-12-26T14:29:13Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhaWyEhIW96",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhaWyEhIW96/",
+   "title": "“Our mistakes of yesterday can be stepping stones for tomorrow if we do something about…",
+   "summary": "“Our mistakes of yesterday can be stepping stones for tomorrow if we do something about them today.” “Patience Helps,” New York, New York, September 1947, AA Grapevine Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-26T12:30:16Z",
+   "first_seen": "2026-12-26T14:20:15Z",
+   "image": "/assets/cache/ig/DhaWyEhIW96.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhaWyEhIW96",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhaWyEhIW96.webp",
+    "embed_url": "https://www.instagram.com/p/DhaWyEhIW96/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhaWyEhIW96/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Our mistakes of yesterday can be stepping stones for tomorrow if we do something about…",
+     "es": "“Nuestros errores de ayer pueden ser piedras de paso para mañana si hacemos algo sobre …"
+    },
+    "summary": {
+     "en": "“Our mistakes of yesterday can be stepping stones for tomorrow if we do something about them today.” “Patience Helps,” New York, New York, September 1947, AA Grapevine Daily Quote at www.aagrapevine.org",
+     "es": "“Nuestros errores de ayer pueden ser pisando piedras para mañana si hacemos algo sobre ellos hoy.” “Ayuda a la paciencia”, Nueva York, Nueva York, septiembre de 1947, AA Grapevine Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-26T12:30:16Z"
+  },
+  {
+   "id": "ig:DhaWyI1oSiF",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhaWyI1oSiF/",
+   "title": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y…",
+   "summary": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y claro, mi recuperación se inicia con la practica de los Doce Pasos en todos mis asuntos. LV marzo/abril 2024, Recuerdos de la Pandemia, Martin L., Fresno, CA Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-26T12:30:16Z",
+   "first_seen": "2026-12-26T14:20:15Z",
+   "image": "/assets/cache/ig/DhaWyI1oSiF.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhaWyI1oSiF",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhaWyI1oSiF.webp",
+    "embed_url": "https://www.instagram.com/p/DhaWyI1oSiF/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhaWyI1oSiF/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "I have no doubt that my recovery has been built through service in AA, and …",
+     "es": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y…"
+    },
+    "summary": {
+     "en": "I have no doubt that my recovery has been built through the service in AA, and of course, my recovery begins with the practice of the Twelve Steps in all my affairs. LV March / April 2024, pandemic memories, Martin L., ash, CA Daily Quote in www.aalavina.org",
+     "es": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y claro, mi recuperación se inicia con la practica de los Doce Pasos en todos mis asuntos. LV marzo/abril 2024, Recuerdos de la Pandemia, Martin L., Fresno, CA Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-26T12:30:16Z"
+  },
   {
    "id": "ig:DhXx_M6IZs0",
    "source": "instagram",
@@ -160,7 +248,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 30,
+    "views": 122,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -938,7 +1026,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 104,
+    "views": 119,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -1158,7 +1246,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 60,
+    "views": 68,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1204,7 +1292,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 279,
+    "views": 289,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2666,7 +2754,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 207,
+    "views": 213,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -4142,7 +4230,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 211,
+    "views": 212,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -4188,7 +4276,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 341,
+    "views": 344,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -6878,7 +6966,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-12T13:16:24Z"
   },
   {
@@ -6922,7 +7010,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-12T12:30:16Z"
   },
   {
@@ -6966,7 +7054,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-12T12:30:16Z"
   },
   {
@@ -7127,7 +7215,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 300,
+    "views": 305,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -8071,154 +8159,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-12-08T12:24:35Z"
-  },
-  {
-   "id": "gv:2027-01:5-years-1000-calls",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2027/jan/5-years-1000-calls",
-   "title": "5 Years, 1000 Calls",
-   "summary": "Two members share hope through the phone, no matter how high the fence or how far apart they might be",
-   "lang": "en",
-   "date": "2026-12-08",
-   "first_seen": "2026-12-08T19:43:29Z",
-   "image": "https://www.aagrapevine.org/sites/default/files/styles/card_image/public/2026-12/GettyImages-2189999461.jpg?itok=bmt-hEDa",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "January 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Spiritual Awakenings",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
-    "topic": "Spiritual Awakenings",
-    "section": "Our Personal Stories",
-    "author": "Fredmun R.B.",
-    "author_location": null,
-    "subtitle": "Two members share hope through the phone, no matter how high the fence or how far apart they might be",
-    "teaser": "I’m incredibly grateful to my Higher Power for bringing Kurt into my life.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "unknown",
-     "city": null,
-     "county": null,
-     "counties": [],
-     "state": null,
-     "country": null,
-     "label_en": null,
-     "label_es": null
-    },
-    "pub_date": "2026-12-08"
-   },
-   "i18n": {
-    "title": {
-     "en": "5 Years, 1000 Calls",
-     "es": "5 Años, 1000 llamadas"
-    },
-    "summary": {
-     "en": "Two members share hope through the phone, no matter how high the fence or how far apart they might be",
-     "es": "Dos miembros comparten la esperanza a través del teléfono, no importa lo alto que sea la cerca o lo lejos que sean"
-    },
-    "section": {
-     "en": "Our Personal Stories",
-     "es": "Nuestras historias personales"
-    },
-    "topic": {
-     "en": "Spiritual Awakenings",
-     "es": "Despertares espirituales"
-    },
-    "issue_theme": {
-     "en": "Spiritual Awakenings",
-     "es": "Despertares espirituales"
-    },
-    "issue_label": {
-     "en": "January 2027",
-     "es": "Enero 2027"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-08T12:00:00Z"
-  },
-  {
-   "id": "gv:2027-01:aa-news",
-   "source": "grapevine",
-   "kind": "article",
-   "url": "https://www.aagrapevine.org/magazine/2027/jan/aa-news",
-   "title": "AA News",
-   "summary": "Welcome to the new year",
-   "lang": "en",
-   "date": "2026-12-08",
-   "first_seen": "2026-12-08T19:43:29Z",
-   "image": null,
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "January 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Spiritual Awakenings",
-    "issue_url": "https://www.aagrapevine.org/magazine-issue/january-2027",
-    "topic": "Spiritual Awakenings",
-    "section": "In Every Issue",
-    "author": null,
-    "author_location": null,
-    "subtitle": "Welcome to the new year",
-    "teaser": "Grapevine talks with our General Service Board Chair, Scott H.",
-    "free": false,
-    "online_exclusive": false,
-    "department": true,
-    "geo": {
-     "scope": "unknown",
-     "city": null,
-     "county": null,
-     "counties": [],
-     "state": null,
-     "country": null,
-     "label_en": null,
-     "label_es": null
-    },
-    "pub_date": "2026-12-08"
-   },
-   "i18n": {
-    "title": {
-     "en": "AA News",
-     "es": "Noticias AA"
-    },
-    "summary": {
-     "en": "Welcome to the new year",
-     "es": "Bienvenido al nuevo año"
-    },
-    "section": {
-     "en": "In Every Issue",
-     "es": "En cada edición"
-    },
-    "topic": {
-     "en": "Spiritual Awakenings",
-     "es": "Despertares espirituales"
-    },
-    "issue_theme": {
-     "en": "Spiritual Awakenings",
-     "es": "Despertares espirituales"
-    },
-    "issue_label": {
-     "en": "January 2027",
-     "es": "Enero 2027"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-08T12:00:00Z"
   }
  ]
 }
