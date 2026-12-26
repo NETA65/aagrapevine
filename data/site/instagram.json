@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T14:20:15Z",
+ "updated": "2026-12-26T17:40:49Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17218,
-   "posts": 4154,
+   "posts": 4155,
    "owner_id": "48108439509",
-   "checked": "2026-12-26T14:18:48Z",
+   "checked": "2026-12-26T17:39:38Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,99 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2443,
-   "posts": 3179,
+   "posts": 3180,
    "owner_id": "48275839129",
-   "checked": "2026-12-26T14:18:51Z",
+   "checked": "2026-12-26T17:39:41Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:Dhau0QjIZR7",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhau0QjIZR7/",
+   "title": "We are here to help! Please contact Customer Service Monday through Friday between 9:00…",
+   "summary": "We are here to help! Please contact Customer Service Monday through Friday between 9:00 a.m. and 5:30 p.m. EST at the following numbers: English: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (International) Spanish: (800) 640-8781 (U.S.) / +1 (570) 567-0437 (International) French: (212) 870-3456 For all subscription-related inquiries, including new subscriptions, address changes, and other…",
+   "lang": "en",
+   "date": "2026-12-26T16:00:17Z",
+   "first_seen": "2026-12-26T17:40:49Z",
+   "image": "/assets/cache/ig/Dhau0QjIZR7.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhau0QjIZR7",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhau0QjIZR7.webp",
+    "embed_url": "https://www.instagram.com/p/Dhau0QjIZR7/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhau0QjIZR7/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "We are here to help! Please contact Customer Service Monday through Friday between 9:00…",
+     "es": "¡Estamos aquí para ayudar! Por favor contacte al Servicio de Atención al Cliente de lunes a viernes entre 9:00 …"
+    },
+    "summary": {
+     "en": "We are here to help! Please contact Customer Service Monday through Friday between 9:00 a.m. and 5:30 p.m. EST at the following numbers: English: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (International) Spanish: (800) 640-8781 (U.S.) / +1 (570) 567-0437 (International) French: (212) 870-3456 For all subscription-related inquiries, including new subscriptions, address changes, and other…",
+     "es": "¡Estamos aquí para ayudar! Póngase en contacto con el Servicio al Cliente de lunes a viernes entre 9:00 a. m. y 5:30 p. m. EST en los siguientes números: Inglés: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (Internacional) Español: (800) 640-8781 (U.S.) / +1 (570) 567-0437 (International) Francés: (212) 870-3456 Para todas las consultas relacionadas con la suscripción, incluyendo nuevas suscripciones, cambios de dirección y otros …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dhau0LyITlK",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhau0LyITlK/",
+   "title": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre…",
+   "summary": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre las 9:00 a. m. y las 5:30 p. m. EST por los siguientes números: Español: (800) 640-8781 (EE.UU.) / +1 (570) 567-0437 (Internacional) Inglés: (800) 631-6025 (EE. UU.) / +1 (570) 567-0431 (internacional) Francés: (212) 870-3456 Para todas las consultas relacionadas con las suscripciones, incluidas nuevas…",
+   "lang": "es",
+   "date": "2026-12-26T16:00:16Z",
+   "first_seen": "2026-12-26T17:40:49Z",
+   "image": "/assets/cache/ig/Dhau0LyITlK.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhau0LyITlK",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhau0LyITlK.webp",
+    "embed_url": "https://www.instagram.com/p/Dhau0LyITlK/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhau0LyITlK/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "We're here to help! Contact Customer Service Monday through Friday between …",
+     "es": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre…"
+    },
+    "summary": {
+     "en": "We're here to help! Contact Customer Service from Monday to Friday between 9:00 a.m. and 5:30 p.m. EST for the following numbers: Spanish: (800) 640-8781 (USA) / +1 (570) 567-0437 (International) English: (800) 631-6025 (EE. UU.) / +1 (570) 567-0431 (international) French: (212) 870-3456 For all subscription-related queries, including new …",
+     "es": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre las 9:00 a. m. y las 5:30 p. m. EST por los siguientes números: Español: (800) 640-8781 (EE.UU.) / +1 (570) 567-0437 (Internacional) Inglés: (800) 631-6025 (EE. UU.) / +1 (570) 567-0431 (internacional) Francés: (212) 870-3456 Para todas las consultas relacionadas con las suscripciones, incluidas nuevas…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhaWyI1oSiF",
    "source": "instagram",

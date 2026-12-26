@@ -1,20 +1,39 @@
 {
  "source": "area_emails",
- "updated": "2026-12-25T00:06:27Z",
- "attempted": "2026-12-25T00:06:27Z",
+ "updated": "2026-12-26T17:40:52Z",
+ "attempted": "2026-12-26T17:40:52Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
  "stats": {
   "listed": 20,
-  "new": 0,
-  "kept": 21
+  "new": 1,
+  "kept": 22
  },
  "items": [
+  {
+   "id": "mail:eepurl.com/jIOm4FQZDv",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/jIOm4FQZDv",
+   "title": "NETA65 UpWord Newsletter - Winter 2027",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-26",
+   "first_seen": "2026-12-26T17:40:52Z",
+   "last_seen": "2026-12-26T17:40:52Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "position": 0
+   }
+  },
   {
    "id": "mail:eepurl.com/DZ2kE6YDML",
    "source": "neta65",

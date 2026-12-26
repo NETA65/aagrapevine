@@ -1,7 +1,7 @@
 {
  "source": "instagram",
- "updated": "2026-12-26T14:20:15Z",
- "attempted": "2026-12-26T14:20:15Z",
+ "updated": "2026-12-26T17:40:49Z",
+ "attempted": "2026-12-26T17:40:49Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -27,7 +27,7 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 30,
+   "checked": 25,
    "missing": [],
    "removed": []
   },
@@ -35,16 +35,76 @@
   "pruned": 0,
   "thumbs_deleted": 0,
   "new": 2,
-  "total": 373,
+  "total": 375,
   "per_account": {
-   "gv": 190,
-   "lv": 183
+   "gv": 191,
+   "lv": 184
   },
-  "requests": 32,
+  "requests": 27,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:Dhau0QjIZR7",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhau0QjIZR7/",
+   "title": "We are here to help! Please contact Customer Service Monday through Friday between 9:00…",
+   "summary": "We are here to help! Please contact Customer Service Monday through Friday between 9:00 a.m. and 5:30 p.m. EST at the following numbers: English: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (International) Spanish: (800) 640-8781 (U.S.) / +1 (570) 567-0437 (International) French: (212) 870-3456 For all subscription-related inquiries, including new subscriptions, address changes, and other…",
+   "lang": "en",
+   "date": "2026-12-26T16:00:17Z",
+   "first_seen": "2026-12-26T17:40:49Z",
+   "last_seen": "2026-12-26T17:40:49Z",
+   "image": "/assets/cache/ig/Dhau0QjIZR7.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhau0QjIZR7",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhau0QjIZR7.webp",
+    "embed_url": "https://www.instagram.com/p/Dhau0QjIZR7/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhau0QjIZR7/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:Dhau0LyITlK",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhau0LyITlK/",
+   "title": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre…",
+   "summary": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre las 9:00 a. m. y las 5:30 p. m. EST por los siguientes números: Español: (800) 640-8781 (EE.UU.) / +1 (570) 567-0437 (Internacional) Inglés: (800) 631-6025 (EE. UU.) / +1 (570) 567-0431 (internacional) Francés: (212) 870-3456 Para todas las consultas relacionadas con las suscripciones, incluidas nuevas…",
+   "lang": "es",
+   "date": "2026-12-26T16:00:16Z",
+   "first_seen": "2026-12-26T17:40:49Z",
+   "last_seen": "2026-12-26T17:40:49Z",
+   "image": "/assets/cache/ig/Dhau0LyITlK.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhau0LyITlK",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhau0LyITlK.webp",
+    "embed_url": "https://www.instagram.com/p/Dhau0LyITlK/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhau0LyITlK/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DhaWyEhIW96",
    "source": "instagram",
@@ -11274,9 +11334,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17218,
-   "posts": 4154,
+   "posts": 4155,
    "owner_id": "48108439509",
-   "checked": "2026-12-26T14:18:48Z",
+   "checked": "2026-12-26T17:39:38Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   },
@@ -11286,9 +11346,9 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2443,
-   "posts": 3179,
+   "posts": 3180,
    "owner_id": "48275839129",
-   "checked": "2026-12-26T14:18:51Z",
+   "checked": "2026-12-26T17:39:41Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   }
@@ -11325,16 +11385,16 @@
    "checked": "2026-12-25T14:54:39Z"
   },
   "Ddtu0JsFzEt": {
-   "checked": "2026-12-22T02:05:10Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Ddv7k9OF7rC": {
-   "checked": "2026-12-22T02:05:10Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DdygX2jF-xX": {
-   "checked": "2026-12-22T02:05:10Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Ddy4Z87jW7P": {
-   "checked": "2026-12-22T02:05:10Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Dd1FKtnl87t": {
    "checked": "2026-12-26T14:18:51Z"
@@ -11871,22 +11931,22 @@
    "checked": "2026-12-22T15:07:27Z"
   },
   "DfromhGjVoF": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Dfsp1MUDaKC": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Dfsp1OuDapB": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Dft_KG2AJow": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DfuNZRDDf6q": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DfuNZdJDU2m": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DfulbWiDW-F": {
    "checked": "2026-12-23T15:00:49Z"
@@ -11928,13 +11988,13 @@
    "checked": "2026-12-23T00:22:31Z"
   },
   "Df2T1uGDeYd": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Df2T1mZDc1U": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Df2vR7sjasG": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "Df4gk0xjW3q": {
    "checked": "2026-12-24T00:12:25Z"
@@ -12147,13 +12207,13 @@
    "checked": "2026-12-25T23:53:45Z"
   },
   "DghtSu6jaJR": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DgfZqkJjS1T": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DghtS2xDZhw": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DgjPIwQGExV": {
    "checked": "2026-12-23T18:58:38Z"
@@ -12186,13 +12246,13 @@
    "checked": "2026-12-25T23:53:45Z"
   },
   "Dgoxn__AIZn": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DgoyJ1duBne": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DgpbrdFDYY-": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DgpbranDZon": {
    "checked": "2026-12-23T00:22:31Z"
@@ -12225,7 +12285,7 @@
    "checked": "2026-12-25T23:53:45Z"
   },
   "Dguos9-oZdf": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DgxKEEuIfbj": {
    "checked": "2026-12-26T14:18:51Z"
@@ -12312,13 +12372,13 @@
    "checked": "2026-12-25T18:41:39Z"
   },
   "DhFwbEkjuCo": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DhFwbFTjkFT": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DhF2cZqg3Tr": {
-   "checked": "2026-12-22T15:07:27Z"
+   "checked": "2026-12-26T17:39:41Z"
   },
   "DhIVN9VDhKr": {
    "checked": "2026-12-23T15:00:49Z"
@@ -12355,6 +12415,12 @@
   },
   "DhNezvaDqe5": {
    "checked": "2026-12-25T18:41:39Z"
+  },
+  "DhQDmiWjuPP": {
+   "checked": "2026-12-26T17:39:41Z"
+  },
+  "DhQDmmlDmrj": {
+   "checked": "2026-12-26T17:39:41Z"
   }
  }
 }

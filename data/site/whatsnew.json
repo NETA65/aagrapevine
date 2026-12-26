@@ -1,7 +1,124 @@
 {
- "updated": "2026-12-26T14:29:13Z",
+ "updated": "2026-12-26T17:41:12Z",
  "fixture": false,
  "items": [
+  {
+   "id": "mail:eepurl.com/jIOm4FQZDv",
+   "source": "neta65",
+   "kind": "email",
+   "url": "https://eepurl.com/jIOm4FQZDv",
+   "title": "NETA65 UpWord Newsletter - Winter 2027",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-26",
+   "first_seen": "2026-12-26T17:40:52Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {},
+   "i18n": {
+    "title": {
+     "en": "NETA65 UpWord Newsletter - Winter 2027",
+     "es": "NETA65 UpWord Newsletter - Winter 2027"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "wn_date": "2026-12-26T17:40:52Z",
+   "is_new": true
+  },
+  {
+   "id": "ig:Dhau0QjIZR7",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhau0QjIZR7/",
+   "title": "We are here to help! Please contact Customer Service Monday through Friday between 9:00…",
+   "summary": "We are here to help! Please contact Customer Service Monday through Friday between 9:00 a.m. and 5:30 p.m. EST at the following numbers: English: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (International) Spanish: (800) 640-8781 (U.S.) / +1 (570) 567-0437 (International) French: (212) 870-3456 For all subscription-related inquiries, including new subscriptions, address changes, and other…",
+   "lang": "en",
+   "date": "2026-12-26T16:00:17Z",
+   "first_seen": "2026-12-26T17:40:49Z",
+   "image": "/assets/cache/ig/Dhau0QjIZR7.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhau0QjIZR7",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhau0QjIZR7.webp",
+    "embed_url": "https://www.instagram.com/p/Dhau0QjIZR7/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhau0QjIZR7/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "We are here to help! Please contact Customer Service Monday through Friday between 9:00…",
+     "es": "¡Estamos aquí para ayudar! Por favor contacte al Servicio de Atención al Cliente de lunes a viernes entre 9:00 …"
+    },
+    "summary": {
+     "en": "We are here to help! Please contact Customer Service Monday through Friday between 9:00 a.m. and 5:30 p.m. EST at the following numbers: English: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (International) Spanish: (800) 640-8781 (U.S.) / +1 (570) 567-0437 (International) French: (212) 870-3456 For all subscription-related inquiries, including new subscriptions, address changes, and other…",
+     "es": "¡Estamos aquí para ayudar! Póngase en contacto con el Servicio al Cliente de lunes a viernes entre 9:00 a. m. y 5:30 p. m. EST en los siguientes números: Inglés: (800) 631-6025 (U.S.) / +1 (570) 567-0431 (Internacional) Español: (800) 640-8781 (U.S.) / +1 (570) 567-0437 (International) Francés: (212) 870-3456 Para todas las consultas relacionadas con la suscripción, incluyendo nuevas suscripciones, cambios de dirección y otros …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-26T16:00:17Z"
+  },
+  {
+   "id": "ig:Dhau0LyITlK",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhau0LyITlK/",
+   "title": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre…",
+   "summary": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre las 9:00 a. m. y las 5:30 p. m. EST por los siguientes números: Español: (800) 640-8781 (EE.UU.) / +1 (570) 567-0437 (Internacional) Inglés: (800) 631-6025 (EE. UU.) / +1 (570) 567-0431 (internacional) Francés: (212) 870-3456 Para todas las consultas relacionadas con las suscripciones, incluidas nuevas…",
+   "lang": "es",
+   "date": "2026-12-26T16:00:16Z",
+   "first_seen": "2026-12-26T17:40:49Z",
+   "image": "/assets/cache/ig/Dhau0LyITlK.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhau0LyITlK",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhau0LyITlK.webp",
+    "embed_url": "https://www.instagram.com/p/Dhau0LyITlK/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhau0LyITlK/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "We're here to help! Contact Customer Service Monday through Friday between …",
+     "es": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre…"
+    },
+    "summary": {
+     "en": "We're here to help! Contact Customer Service from Monday to Friday between 9:00 a.m. and 5:30 p.m. EST for the following numbers: Spanish: (800) 640-8781 (USA) / +1 (570) 567-0437 (International) English: (800) 631-6025 (EE. UU.) / +1 (570) 567-0431 (international) French: (212) 870-3456 For all subscription-related queries, including new …",
+     "es": "¡Estamos aquí para ayudar! Comuníquese con Servicio al Cliente de lunes a viernes entre las 9:00 a. m. y las 5:30 p. m. EST por los siguientes números: Español: (800) 640-8781 (EE.UU.) / +1 (570) 567-0437 (Internacional) Inglés: (800) 631-6025 (EE. UU.) / +1 (570) 567-0431 (internacional) Francés: (212) 870-3456 Para todas las consultas relacionadas con las suscripciones, incluidas nuevas…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-26T16:00:16Z"
+  },
   {
    "id": "ig:DhaWyEhIW96",
    "source": "instagram",
@@ -8027,138 +8144,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-12-08T21:05:12Z"
-  },
-  {
-   "id": "ig:DgsAeWnITLi",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgsAeWnITLi/",
-   "title": "\"Tuve que perder a mi familia para poder entender que tenía un problema con mi manera de…",
-   "summary": "\"Tuve que perder a mi familia para poder entender que tenía un problema con mi manera de vivir. Tuve que llegar a un grupo donde empecé a comprender y a escuchar a otras personas como yo. Y ahora ya tengo tres años sobrio. Gracias a Dios\" LV enero/febrero 2024, Ausente, Alonso, L., San Jose, CA Cita Diaria en www.aalavina.org",
-   "lang": "es",
-   "date": "2026-12-08T12:30:16Z",
-   "first_seen": "2026-12-08T19:40:37Z",
-   "image": "/assets/cache/ig/DgsAeWnITLi.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgsAeWnITLi",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgsAeWnITLi.webp",
-    "embed_url": "https://www.instagram.com/p/DgsAeWnITLi/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgsAeWnITLi/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "\"I had to lose my family so I could understand that I had a problem with my … way",
-     "es": "\"Tuve que perder a mi familia para poder entender que tenía un problema con mi manera de…"
-    },
-    "summary": {
-     "en": "\"I had to lose my family so I could understand that I had a problem with my way of living. I had to get to a group where I started to understand and listen to other people like me. And now I'm three years sober. Thanks to God\" LV January / February 2024, absent, Alonso, L., San Jose, CA Daily Quote in www.aalavina.org",
-     "es": "\"Tuve que perder a mi familia para poder entender que tenía un problema con mi manera de vivir. Tuve que llegar a un grupo donde empecé a comprender y a escuchar a otras personas como yo. Y ahora ya tengo tres años sobrio. Gracias a Dios\" LV enero/febrero 2024, Ausente, Alonso, L., San Jose, CA Cita Diaria en www.aalavina.org"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-08T12:30:16Z"
-  },
-  {
-   "id": "ig:DgsAeSToTIc",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgsAeSToTIc/",
-   "title": "“The place to start in achieving an informed group conscience is with myself.”",
-   "summary": "“The place to start in achieving an informed group conscience is with myself.” “We’ve Made a Decision—Don’t Confuse Us with the Facts,” Alamogordo, New Mexico, February 1985, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
-   "lang": "en",
-   "date": "2026-12-08T12:30:15Z",
-   "first_seen": "2026-12-08T19:40:37Z",
-   "image": "/assets/cache/ig/DgsAeSToTIc.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgsAeSToTIc",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgsAeSToTIc.webp",
-    "embed_url": "https://www.instagram.com/p/DgsAeSToTIc/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgsAeSToTIc/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“The place to start in achieving an informed group conscience is with myself.”",
-     "es": "“El lugar para empezar a lograr una conciencia de grupo informada está conmigo mismo”."
-    },
-    "summary": {
-     "en": "“The place to start in achieving an informed group conscience is with myself.” “We’ve Made a Decision—Don’t Confuse Us with the Facts,” Alamogordo, New Mexico, February 1985, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
-     "es": "“El lugar para empezar a lograr una conciencia de grupo informada está conmigo mismo”. “Hemos tomado una decisión: no nos confundas con los hechos”, Alamogordo, Nuevo México, febrero de 1985, El grupo base: Latido cardíaco de AA Cita diaria en www.aagrapevine.org"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-08T12:30:15Z"
-  },
-  {
-   "id": "ig:Dgr_stbgkS2",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/Dgr_stbgkS2/",
-   "title": "AA Grapevine on Instagram",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-08T12:24:35Z",
-   "first_seen": "2026-12-08T19:40:37Z",
-   "image": "/assets/cache/ig/Dgr_stbgkS2.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "Dgr_stbgkS2",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/Dgr_stbgkS2.webp",
-    "embed_url": "https://www.instagram.com/p/Dgr_stbgkS2/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/Dgr_stbgkS2/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "AA Grapevine on Instagram",
-     "es": "AA Grapevine en Instagram"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-08T12:24:35Z"
   }
  ]
 }
