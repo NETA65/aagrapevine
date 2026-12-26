@@ -1,7 +1,7 @@
 {
  "source": "announcements",
- "updated": "2026-12-24T14:56:25Z",
- "attempted": "2026-12-24T14:56:25Z",
+ "updated": "2026-12-26T08:02:35Z",
+ "attempted": "2026-12-26T08:02:35Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -27,7 +27,7 @@
    "lang": "en",
    "date": "2027-01-01",
    "first_seen": "2026-10-02T04:55:24Z",
-   "last_seen": "2026-12-19T08:02:33Z",
+   "last_seen": "2026-12-26T08:02:35Z",
    "image": null,
    "tags": [
     "prices",
