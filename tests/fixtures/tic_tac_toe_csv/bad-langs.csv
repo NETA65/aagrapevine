@@ -1,0 +1,5 @@
+id,on,theme,level,q_en,a_en,x1_en,x2_en,x3_en,note_en,q_es,a_es,x1_es,x2_es,x3_es,note_es,source,notes
+en-half,yes,grapevine,1,A question?,Right,Wrong one,Wrong two,,,¿Una pregunta?,Correcta,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,
+note-alone,yes,grapevine,1,A question?,Right,Wrong one,Wrong two,Wrong three,,,,,,,Una nota.,crossword.csv,
+no-language,yes,grapevine,1,,,,,,,,,,,,,crossword.csv,
+es-half,yes,grapevine,1,A question?,Right,Wrong one,Wrong two,Wrong three,,¿Una pregunta?,,Falsa uno,Falsa dos,Falsa tres,,crossword.csv,

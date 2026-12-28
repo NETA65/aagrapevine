@@ -1,0 +1,7 @@
+id,on,default,en,es,notes
+,yes,yes,Candy,Dulces,no id
+Candy Bar,yes,,Candy bar,Barra de dulce,capitals and a space
+candy-,yes,,Candy too,Dulces también,a dash at the end
+sticker,yes,,Sticker,Calcomanía,
+sticker,yes,,Big sticker,Calcomanía grande,the same id again
+abcdefghijklmnopqrstuvwxyz-abcdefghijklmnopqrstuvwxyz,yes,,Long id,Id largo,49 characters and more

@@ -1,0 +1,246 @@
+---js
+// (JavaScript front matter, as the events' own pages: the pagination's `before` and the page's data are functions. The
+// imports are read from the project's top folder, where every build runs.)
+import { committeeDatesPage } from "./eleventy/filters/committee.js";
+import { committeePageModel } from "./eleventy/event-page-model.js";
+
+// one page per language — and none while the committee meeting has no date to come (no meeting: in the settings)
+const pagination = {
+  data: "languages", size: 1, alias: "lang",
+  before: (langs, full) => langs.filter((l) => committeeDatesPage(full.db.events.items, full.site, l).dates.length),
+};
+const permalink = (data) => committeeDatesPage(data.db.events.items, data.site, data.lang).path + "index.html";
+const layout = "layouts/base.njk";
+// under Events in the menu and the breadcrumb (base.njk: Home → Events → this page)
+const pageKey = "events";
+// the "Add to calendar" menus, their .ics files, Share and the flyers' viewer (src/assets/js/committee.js)
+const pageScripts = ["/assets/js/committee.js"];
+// its title ("<the meeting's title> — Every third Wednesday of the month": no date, so it stays the same month after
+// month), the tab title's tail, its description (how often, where, its next date: ≤ 160 characters, never how to
+// join) and its share picture (the committee's card: its flyer prints how to join, eventSharePicture): committee.js
+// committeeDatesPage. (Eleventy first runs these with stand-in data to see what they read: no page then, so no head —
+// "" until the real run.)
+const cdOf = (data) => committeeDatesPage(data.db?.events?.items, data.site, data.lang);
+const headOf = (data, k) => (cdOf(data).head || {})[k] || "";
+const eleventyComputed = {
+  cd: (data) => cdOf(data),
+  // (round 54) which dates get a full card, the next date's flyer and the other events (event-page-model.js)
+  cm: (data) => committeePageModel(data, data.lang),
+  title: (data) => headOf(data, "title"),
+  headTitle: (data) => headOf(data, "headTitle"),
+  titleTail: (data) => headOf(data, "titleTail"),
+  description: (data) => headOf(data, "description"),
+  ogImage: (data) => headOf(data, "ogImage") || null,
+};
+---
+{#- Round 38 · the committee meeting's dates page, /events/series/committee-meeting/ (/es/…) — as each monthly
+    series has its page (/events/series/<key>/, event-share-series.njk). Since the events list's redesign /events/
+    shows the committee meeting as ONE card, its next date; here is EVERY committee meeting still to come
+    (committee.js committeeDatesPage: the dates /events/ and the calendar files have, through config/site.yml
+    events_until's month).
+    Round 54: the page of ONE family with the other series' pages (partials/event-page.njk: the same parts in the same
+    places) — until then a lone "Quick facts" card and 24 full cards, twelve of them (2028) with nothing of their own,
+    8,000–10,000px tall; an eyebrow and a lede about the web page, not the meeting; the meeting's code on no screen:
+      · the hero, compact (committee.css .evp-hero): its kind, the meeting's title, its rule and where; Join on <the
+        platform>, "Add the next date to calendar" (that date's menu) and "Subscribe to every date" (→ #subscribe);
+      · the breadcrumb, the lede — what the meeting is and its NEXT date (committeeDatesPage head.nextText);
+      · on paper, how to join (p.evp-paper-join: the print stylesheet leaves the buttons off the sheet);
+      · DETAILS (macros/event-page.njk facts): what, when, where, how to join (a real Join button and the meeting's
+        code: data-nosnippet + translate="no"), cost, who organizes it, who to write to. No Language row: the meeting's
+        languages are a sentence — "English and Spanish speakers are welcome" says who is welcome, not that it is held
+        in both (round 50);
+      · "About this event": who may come (config/site.yml meeting.note), its languages, how the hour goes (the guest
+        speaker's part until speaker_until, then the rest: committee.meeting.speaker_until), "Meeting details"
+        (/meetings/#committee-meeting says the rest: how it runs, the chair) and Share; the NEXT date's flyer, large;
+      · ONE dates section (#evp-all-dates), by year: a FULL card (committee.css .cm-event, as /events/ had one) only for
+        a date with a guest speaker or a flyer of its own (cm.full: event-page-model.js committeePageModel) — its date,
+        its time, its guest speaker, their service position and topic (config/site.yml meeting.speakers: on the page,
+        never in the structured data), Add to calendar, View flyer (a button: no flyer tile — the page shows ONE flyer
+        large, the next date's), Share —; every other date a compact row: its day
+        and time, Add to calendar and Share. EVERY date keeps its anchor and its expiry on its <li>
+        (#ev-committee-YYYY-MM-DD, data-cm-expire: its Share link and an old /events/#ev-committee-… link land on it,
+        committee.js cmEvents; a date over between two builds goes by itself). The rows of a year share one line —
+        "Guest speakers for these dates will be announced" — and one "View flyer" (the meeting's own flyer);
+      · "Useful links": the meeting's presentation, with "Start the presentation" (cm.useful — as every other kind
+        that has a presentation; none while the site has no such deck); the next date is marked "Next date" on its
+        card or its row, as a series' page marks its own;
+      · "More events" (data-lastmod="skip"), the full calendar subscription (#subscribe) and the way back.
+    Indexable, in the sitemap with its twin, in the site search (eleventy/filters/library.js) — the rules of a series'
+    page; no Event markup (a monthly meeting online: /events/ gives none either) — each date's day for machines all the
+    same (<time datetime>: its start, the site's wall time with its offset). -#}
+{% import "macros/ui.njk" as ui with context %}
+{% import "macros/events.njk" as evm with context %}
+{% import "macros/event-page.njk" as evp with context %}
+{%- set m = site.meeting -%}
+{%- set pf = { platform: cd.platform } -%}
+{%- set next = cd.next -%}
+{%- set selfAbs = page.url | siteUrl(site) -%}
+{%- set tone = next | eventTone -%}
+{%- set join = m | cmJoin(lang) -%}
+{#- (the Spanish title is long: "NETA 65" stays together beside the grapes; the English one has no room for that on a phone) -#}
+{% call ui.pageHero(lang, next.title | cmGlueRange(lang == "es") | safe, (cd.rule + " · " + ("committee.events.online_on" | t(lang, pf))) | escape, "repeat", "evkind.committee-meeting.label" | t(lang), { class: "evp-hero" }) %}
+  <div class="hero-actions evp-hero-actions">
+    {%- if next.online %}
+    <a class="btn-light" href="{{ next.online }}" target="_blank" rel="noopener">{% icon "video", "size-4" %} {{ "committee.meeting.join" | t(lang, pf) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+    {%- endif %}
+    <details class="cm-menu">
+      <summary class="{{ 'btn-on-dark' if next.online else 'btn-light' }}">{% icon "calendar-plus", "size-4" %} {{ "evpage.add_next" | t(lang) }}</summary>
+      <div class="cm-menu-panel">
+        <a href="{{ next.gcal }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Google Calendar<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+        <a href="{{ next.outlook }}" target="_blank" rel="noopener">{% icon "calendar", "size-4" %} Outlook.com<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+        <button type="button" data-cm-ics="{{ next.icsData | json }}" data-cm-js>{% icon "download", "size-4" %} {{ "committee.cal.ics_file" | t(lang) }}</button>
+        <p class="cm-menu-note" data-cm-js>{{ "committee.cal.reminder_timed" | t(lang) }}</p>
+      </div>
+    </details>
+    <a class="btn-on-dark" href="#subscribe">{% icon "calendar-sync", "size-4" %} {{ "evpage.sub_every" | t(lang) }}</a>
+  </div>
+{% endcall %}
+
+<div class="container-page section pt-5 sm:pt-6 evp-page">
+  {{ evp.crumbs([{ key: "nav.home", href: "/" | lurl(lang) }, { key: "nav.events", href: "/events/" | lurl(lang) }], next.title) }}
+  {#- what the meeting is, and its next date (never the page's own features: until round 54 "Every date still to come
+      … each with its own calendar entry, its flyer and a link to share"). (round 54's second review) It ends at the
+      guest speaker: WHO is welcome is the committee's own note (config/site.yml meeting.note — it may change, or be
+      left empty), the first words of the card right under it; the intro said it a second time, in words of its own -#}
+  <p class="evp-lede">{{ "evlist.cm_dates_lede" | t(lang, pf) }}{% if cd.head.nextText %} {{ cd.head.nextText }}{% endif %}</p>
+  {#- (round 50, print-1) on paper, how to join — the room's address and its code (the print stylesheet leaves the
+      buttons off the sheet). Hidden on every screen; never quoted by search engines (data-nosnippet — (round 54's
+      second review) on the two spans that hold the room's address and the code too: Google honours the attribute on
+      span, div and section only, and the <p> alone left both open to a snippet). The room's
+      address prints ONCE: the Details' own print-only line (macros facts, .evp-fact-paper) is left out here — the
+      join row's `paper: false`, below -#}
+  {%- if next.online %}
+  <p class="evp-paper-join hidden print:block mt-3 font-semibold text-ink" data-nosnippet>{{ "committee.meeting.join" | t(lang, pf) }}: <span translate="no" data-nosnippet>{{ next.online | paperUrl(site) }}</span>{% if join.id %} · {{ join.idLabel }} <span translate="no" data-nosnippet>{{ join.id }}</span>{% endif %}</p>
+  {%- endif %}
+
+  {%- set cmFacts = [
+    { k: "what", vKey: "evkind.committee-meeting.label" },
+    { k: "when", v: cd.rule },
+    { k: "where", v: "", vOnline: cd.platform },
+    { k: "join", platform: "", on: cd.platform, href: next.online, id: join.id, idKey: join.idKey, paper: false },
+    { k: "cost", vKey: "evpage.free" },
+    { k: "organizer", v: (site.committee_es if (lang == "es" and site.committee_es) else site.committee), href: "/about/" | lurl(lang) },
+    { k: "contact", v: site.contact_email, mail: true }
+  ] -%}
+  <div class="evp-top">
+    {#- (in view beside the dates, as every side column of the site: main.css sticky-aside) -#}
+    <div class="evp-top-facts sticky-aside">{{ evp.facts(cmFacts) }}</div>
+    <div class="evp-top-main min-w-0">
+      {%- set mNote = m | pick(lang, "note") -%}
+      {%- set evg = m | cmEvening(lang) -%}
+      <article class="card card-pad evp-card evp-series-card ev-accent ev-tone-{{ tone }}" aria-labelledby="evp-about-h">
+        <h2 id="evp-about-h" class="card-h"><span class="text-gv">{% icon "text", "size-5" %}</span>{{ "evpage.sec.about" | t(lang) }}</h2>
+        <p class="evp-text mt-3 text-[0.95rem] leading-relaxed text-muted">{% if mNote %}{{ mNote }} {% endif %}{{ "committee.meeting.tip_lang" | t(lang) }}</p>
+        {% if evg.until %}<p class="evp-text mt-2 text-[0.95rem] leading-relaxed text-muted">{{ "committee.meeting.speaker_until" | t(lang, { until: evg.until, end: evg.end }) }}</p>{% endif %}
+        <div class="evp-btns evp-card-btns">
+          <a class="btn-secondary btn-sm" href="{{ '/meetings/#committee-meeting' | lurl(lang) }}">{% icon "info", "size-4" %} {{ "committee.events.meeting_details" | t(lang) }}</a>
+          <button type="button" class="btn-ghost btn-sm" data-js-only data-share="{{ selfAbs }}" data-share-title="{{ next.title }}" data-share-text="{{ cd.rule }}">{% icon "share-2", "size-4" %}<span>{{ "common.share" | t(lang) }}</span></button>
+        </div>
+      </article>
+
+      {#- the next date's flyer, large (its card below then shows no second copy of it) -#}
+      {%- if cm.flyer and cm.flyer.thumb %}{{ evp.flyerBig(cm.flyer, next.title + " — " + next.dateLabel) }}{% endif %}
+
+      {#- every date, by year. The cards' "Add to calendar" note: ONE copy of its words, on the section
+          (data-cm-note-timed; evm.calMenu). The page comes with every card drawn (cm-cv-all: committee.css), not
+          skipped until it comes near as on /events/: a link to a later date (its Share button, an old
+          /events/#ev-committee-… link sent on here) was placed by the skipped cards' guessed heights and landed past its
+          card. Once the landing has settled (2 s after load) committee.js datesSettle takes the class off
+          (data-cm-cv-settle). Without JavaScript the class stays. -#}
+      <section id="evp-all-dates" class="card card-pad evp-dates cm-cv-all" data-cm-cv-settle aria-labelledby="cm-dates-h" data-cm-note-timed="{{ 'committee.cal.reminder_timed' | t(lang) }}" data-cm-note-day="{{ 'committee.cal.reminder_day' | t(lang) }}">
+        <h2 id="cm-dates-h" class="card-h"><span class="text-gv">{% icon "calendar-range", "size-5" %}</span>{{ "evpage.sec.dates_h" | t(lang) }}</h2>
+        {%- for y in cd.years %}
+        <h3 class="evp-all-year">{{ y.year }}</h3>
+        {%- set fulls = [] -%}{%- set rows = [] -%}
+        {%- for ev in y.dates %}{% if ev.anchor in cm.full %}{% if fulls.push(ev) %}{% endif %}{% else %}{% if rows.push(ev) %}{% endif %}{% endif %}{% endfor -%}
+        {%- if fulls | length %}
+        <ol class="grid grid-cols-1 gap-3" role="list">
+          {%- for ev in fulls %}
+          {%- set shareUrl = selfAbs + "#" + ev.anchor %}
+          {%- set isNext = ev.anchor == next.anchor and cm.flyer and cm.flyer.thumb %}
+          <li id="{{ ev.anchor }}" data-cm-expire="{{ ev.expireIso }}">
+            <article class="card cm-event evp-cm-card ev-accent ev-tone-{{ tone }}">
+              <div class="cm-date-tile max-sm:hidden" aria-hidden="true">
+                <span class="cm-tile-mon">{{ ev.tile.mon }}</span>
+                <span class="cm-tile-day">{{ ev.tile.day }}</span>
+                {% if lang != "es" %}<span class="cm-tile-wd">{{ ev.tile.wd }}</span>{% endif %}
+              </div>
+              <div class="min-w-0 flex-1">
+                {#- (a phone: the date once — its heading —, Share at its right; until round 54 a strip above it said
+                    the date a second time)
+                    (round 54's second review) its "View flyer", below, says its DATE to who hears the link alone
+                    (ui.flyerButton's tail: "View flyer: Wednesday, February 17, 2027"), as its Share button does —
+                    eleven cards and a year's rows each had a link named "View flyer", to twelve different flyers -#}
+                {#- (round 54's review) the next date is marked, as a series' page marks its own ("Next date") -#}
+                {% if ev.anchor == next.anchor %}<span class="evp-mini-tag is-next">{{ "evpage.sec.next_date" | t(lang) }}</span>{% endif %}
+                <div class="flex items-start justify-between gap-3">
+                  <h4 class="h-card text-lg sm:text-xl"><time datetime="{{ ev.startMs | cmLocalIso }}">{{ ev.dateLabel }}</time></h4>
+                  <button type="button" class="btn-ghost -my-1.5 -mr-2 size-11 shrink-0 p-0 sm:hidden" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}" aria-label="{{ 'common.share' | t(lang) }}: {{ ev.dateLabel }}">{% icon "share-2", "size-4" %}</button>
+                </div>
+                <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+                  <li class="inline-flex items-center gap-1.5">{% icon "clock-3", "size-4 text-faint" %} {{ ev.timeLabel }}</li>
+                  {#- its guest speaker, their service position and the topic (committee.js normalizeEvents: ev.speaker —
+                      on the page, as the owner approved, never in structured data), on a line of its own at any text
+                      size ([--text-col-min:100%]: main.css; its words keep the usual 7em beside the microphone) -#}
+                  {% if ev.speaker %}<li class="flex min-w-0 basis-full items-start gap-1.5 [--text-col-min:100%]">{% icon "mic", "cm-spk-ic mt-0.5 size-4 shrink-0 text-faint" %}<span class="min-w-0 [--text-col-min:7em]"><span class="font-medium text-ink">{{ "committee.meeting.speaker" | t(lang, { name: ev.speaker.name }) }}</span>{% if ev.speaker.topic %} — “{{ ev.speaker.topic }}”{% endif %}{% if ev.speaker.position %}<span class="mt-0.5 block text-[0.8125rem] leading-snug">{{ ev.speaker.position }}</span>{% endif %}</span></li>{% endif %}
+                </ul>
+                <div class="cm-ev-actions">
+                  <div class="cm-ev-btns">
+                  {{ evm.calMenu(ev) }}
+                  {% if not isNext %}{{ ui.flyerButton(ev.flyer, ev.title + " — " + ev.dateLabel, lang, "btn-secondary btn-sm", ev.dateLabel) }}{% endif %}
+                  </div>
+                  <button type="button" class="btn-ghost btn-sm max-xl:px-2.5 max-sm:hidden" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}">{% icon "share-2", "size-4" %}<span class="max-xl:sr-only">{{ "common.share" | t(lang) }}</span><span class="sr-only">: {{ ev.dateLabel }}</span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+        {%- if rows | length %}
+        {#- the dates with nothing of their own yet: a row each (its anchor and expiry kept), one line and one flyer
+            for them all (its "View flyer" says their YEAR to who hears the link alone: ui.flyerButton's tail) -#}
+        <p class="evp-cm-later{{ ' mt-4' if (fulls | length) }}">{% icon "mic", "mt-0.5 size-4 shrink-0 text-faint" %}<span>{{ "evlist.cm_speakers_later" | t(lang) }}</span>{{ ui.flyerButton(rows[0].flyer, next.title, lang, "link tap-link evp-cm-flyer", y.year) }}</p>
+        <ol class="evp-cm-rows" role="list">
+          {%- for ev in rows %}
+          {%- set shareUrl = selfAbs + "#" + ev.anchor %}
+          <li id="{{ ev.anchor }}" data-cm-expire="{{ ev.expireIso }}" class="evp-cm-row">
+            <p class="evp-cm-when">{% if ev.anchor == next.anchor %}<span class="block basis-full"><span class="evp-mini-tag is-next">{{ "evpage.sec.next_date" | t(lang) }}</span></span>{% endif %}<time class="font-semibold text-ink" datetime="{{ ev.startMs | cmLocalIso }}">{{ ev.dateLabel }}</time><span class="text-sm text-muted">{{ ev.timeLabel }}</span></p>
+            {#- (its two buttons stay together: beside its day where there is room, else on a line of their own, at the
+                right — committee.css .evp-cm-row. A <div>, since round 54's second review: it holds the calendar
+                menu's <details>, which a <span> may not — its class gives it its box either way) -#}
+            <div class="evp-cm-acts">
+            {{ evm.calMenu(ev) }}
+            <button type="button" class="btn-ghost size-11 shrink-0 p-0" data-js-only data-share="{{ shareUrl }}" data-share-title="{{ ev.title }}" data-share-text="{{ ev.shareWhen }}" aria-label="{{ 'common.share' | t(lang) }}: {{ ev.dateLabel }}">{% icon "share-2", "size-4" %}</button>
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+        {%- endfor %}
+      </section>
+
+      {#- (round 54's review) "Useful links", as on every other kind's page that has a presentation: the meeting's own
+          (cm.useful — event-page-model.js committeePageModel: its title its card on /orientation/, "Start the
+          presentation" its action), under the dates; no section while the site has no such presentation -#}
+      {{ evp.useful(cm.useful) }}
+    </div>
+  </div>
+
+  {#- the other events (they change with those events, not with this page: out of the sitemap's date) -#}
+  {%- if cm.more | length %}
+  <div class="evp-more" data-lastmod="skip">
+    <section aria-labelledby="evp-coming-h">
+      {{ evp.head("evp-coming-h", "evpage.sec.more_events" | t(lang), "", "calendar-days", "", "/events/" | lurl(lang), "committee.events.page_all" | t(lang)) }}
+      {%- set n = cm.more | length -%}
+      {{ evp.minis(cm.more, false, "evp-minis-1" if n == 1 else ("sm:grid-cols-2" if n == 2 else "sm:grid-cols-2 lg:grid-cols-3")) }}
+    </section>
+  </div>
+  {%- endif %}
+
+  {#- the full calendar subscription (the hero's "Subscribe to every date" lands on it) and the way back -#}
+  <div id="subscribe" class="evp-sub">{% cmSubscribe lang, site %}</div>
+  <p class="mt-5"><a class="link tap-link evp-back inline-flex items-center gap-1.5" href="{{ '/events/' | lurl(lang) }}">{% icon "arrow-left", "size-4 shrink-0" %}{{ "evpage.back" | t(lang) }}</a></p>
+</div>
+
+<div data-nosnippet>{% cmPreviewDialog lang %}</div>

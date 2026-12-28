@@ -1,0 +1,31 @@
+{#- What search engines and link previews read of a forwarding page — the small stand-alone page at an old address that
+    sends the visitor on to the page it became (announcements-redirect.njk … event-share-redirect.njk, meeting.njk,
+    monthly-past.njk): since round 43 one partial for all of them, in their <head> after the script that keeps the ?query
+    and the #anchor. The including page sets:
+      lang, target   the page it leads to: a path in its language, no #anchor ("/bulletin/" | lurl(lang));
+      refresh        the meta refresh's address when it has an #anchor (target + "#steps"), else unset;
+      noRefresh      true: the page has its own (partials/forward-fresh.njk, which library- and portfolio-redirect use);
+      headTitle, headTail, headDesc   the TARGET's own name in its head (an ordinary page's: its titleKey through the
+                     headTitleOf filter), what follows its " · " (unset: as tabTitle gives it) and its description, and
+                     headImage its share picture (unset: the committee's card) — exactly the words of the target's own
+                     head (tests/test_r43_seo.py compares them).
+    · An instant meta refresh (0 seconds) and a canonical to the target: "Google Search interprets instant meta refresh
+      redirects as permanent redirects" (its Redirects page, November 2026), and the canonical — never with a #anchor —
+      lets the old address's links count for the target. Until round 43 they carried a robots "noindex" too, which
+      blocks the old address instead of letting it count as its target. Search Console lists such an address as "Page
+      with redirect": that is right, and it never gets to zero. Never in the sitemap, the site search or a link of the site.
+    · The Open Graph and X tags of the target (partials/share-tags.njk; og:url its address), so an old link shared in
+      WhatsApp or on Facebook still shows its card. No structured data: the target has its own. -#}
+{%- set L = lang -%}
+{%- set shareTitle = headTitle -%}
+{%- set shareDesc = headDesc -%}
+{%- set shareUrl = target | siteUrl(site) -%}
+{%- set shareImg = (headImage | shareImage(site)) or (site | shareCard(lang)) -%}
+{%- if not noRefresh %}<meta http-equiv="refresh" content="0; url={{ refresh or target }}">{#- the HTML base plugin adds the path prefix here #}
+{% endif -%}
+<link rel="canonical" href="{{ shareUrl }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include "partials/icon-links.njk" %}
+<title>{{ headTitle | tabTitle(site, lang, headTail) }}</title>
+<meta name="description" content="{{ shareDesc }}">
+  {% include "partials/share-tags.njk" %}

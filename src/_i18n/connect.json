@@ -1,0 +1,17 @@
+{
+  "connect.ra_title": {
+    "en": "Listen to Grapevine's written stories",
+    "es": "Escucha las historias escritas de Grapevine"
+  },
+  "connect.ra_text": {
+    "en": "{name}, a free extension for Chrome on a computer, reads aloud the stories you open on aagrapevine.org: when a story has no audio, to follow along word by word, or to hear it in another voice. Choose the voice and the speed; each sentence lights up as it is read.",
+    "es": "{name}, una extensión gratuita para Chrome en la computadora, lee en voz alta las historias que abres en aagrapevine.org, en inglés: cuando una historia no tiene audio, para seguir la lectura palabra por palabra o para oírla con otra voz. Elige la voz y la velocidad; cada oración se resalta mientras se lee."
+  },
+  "connect.ra_fine": {
+    "en": "Made by our committee's volunteers, not by AA Grapevine, Inc. It works only on aagrapevine.org and collects nothing.",
+    "es": "Hecha por voluntarios de nuestro comité, no por AA Grapevine, Inc. Funciona solo en aagrapevine.org (no en aalavina.org), no recoge ningún dato y está en inglés."
+  },
+  "connect.ra_cta": { "en": "Add to Chrome", "es": "Agregar a Chrome" },
+  "connect.gg_link": { "en": "E-mail group", "es": "Grupo de correo" },
+  "connect.wa_link": { "en": "La Viña on WhatsApp", "es": "La Viña en WhatsApp" }
+}

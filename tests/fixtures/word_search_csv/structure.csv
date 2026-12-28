@@ -1,0 +1,7 @@
+id,theme,level,en,es,hint_en
+fn-comma,fun,1,"Easy, Does It",Poco a poco,"A slogan, slow down"
+fn-quote,fun,1,"Say ""hi""",Di hola,
+fn-lines,fun,1,"Keep It
+Simple",Hazlo sencillo,
+fn-unclosed,fun,1,"never closed,hola
+fn-after,fun,1,after,después

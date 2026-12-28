@@ -1,0 +1,6 @@
+id,on,default,en,es,notes
+candy,yes,yes,Candy,Dulces,
+candy-2,yes,,CANDY,Caramelos,the same English words (capitals ignored)
+sweets,yes,,Sweets,dulces,the same Spanish words
+off-candy,no,,Candy,Dulces,off: takes no part
+bad-candy,yes,,Candy,Dulces,maybe

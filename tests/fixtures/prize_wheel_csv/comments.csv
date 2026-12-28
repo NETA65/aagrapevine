@@ -1,0 +1,6 @@
+﻿id,on,default,en,es,notes
+
+#draft,yes,yes,Draft,Borrador,a comment row
+  ,  ,  ,  ,  ,  
+candy,yes,yes,Candy,Dulces,"a ""quoted"" note"
+# a note,,,,,

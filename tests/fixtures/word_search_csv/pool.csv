@@ -1,0 +1,66 @@
+id,on,theme,level,en,es,hint_en,hint_es,notes
+gv-grapevine,yes,grapevine,1,Grapevine,Grapevine,"AA's international journal, first published in June 1944","La revista internacional de AA, desde junio de 1944",owner's list; first issue June 1944 (factbase f019)
+gv-magazine,yes,grapevine,1,magazine,revista,Grapevine and La Viña each publish one,La Viña y Grapevine publican una cada una,owner's list
+gv-stories,yes,grapevine,1,stories,historias,Members write these for the magazine,Los miembros las escriben para la revista,owner's list
+gv-art,yes,grapevine,1,art,arte,Drawings and paintings,Dibujos y pinturas,owner's list
+gv-jokes,yes,grapevine,1,jokes,chistes,Something to make you laugh,Algo para hacerte reír,owner's list
+gv-quote,yes,grapevine,1,quote,cita,The Grapevine app has one every day,La aplicación de La Viña tiene una cada día,owner's list; the app's Daily Quote (factbase f373)
+gv-photos,yes,grapevine,1,photos,fotos,Pictures taken with a camera,Imágenes tomadas con una cámara,owner's list
+gv-podcast,yes,grapevine,2,podcast,podcast,"Episodes to listen to, like a radio show","Episodios para escuchar, como un programa de radio",owner's list
+gv-instagram,yes,grapevine,2,Instagram,Instagram,An app for sharing photos,Una aplicación para compartir fotos,owner's list
+gv-inspiration,yes,grapevine,3,inspiration,inspiración,What a good story can give you,Lo que te puede dar una buena historia,owner's list
+gv-meeting-in-print,yes,grapevine,3,meeting in print,reunión impresa,What the Grapevine calls itself: our ___,Así se describe Grapevine: nuestra ___,Grapevine's own line: Our Meeting in Print
+gv-subscription,yes,grapevine,2,subscription,suscripción,"Every issue, in print, digital or both","Cada número, impreso, digital o los dos",print / digital / complete (factbase f370)
+gv-digital,yes,grapevine,1,digital,digital,A subscription you read on a screen,Una suscripción que se lee en pantalla,
+gv-app,yes,grapevine,1,app,aplicación,Grapevine and La Viña have one for your phone,La Viña y Grapevine tienen una para tu teléfono,factbase f373
+gv-audio,yes,grapevine,1,audio,audio,Stories you can listen to,Historias que puedes escuchar,
+gv-archive,yes,grapevine,2,archive,archivo,Grapevine's Story ___: stories from past issues,El ___ de historias de Grapevine: números pasados,
+gv-cartoon,yes,grapevine,2,cartoon,caricatura,"A funny drawing, often with a caption","Un dibujo gracioso, a menudo con una leyenda",
+gv-editor,yes,grapevine,2,editor,editor,The person who oversees the magazine's pages,Quien supervisa las páginas de la revista,
+gv-cover,yes,grapevine,1,cover,portada,The front of each issue,El frente de cada número,
+lv-lavina,yes,lavina,1,La Viña,La Viña,"AA's magazine in Spanish, since 1996","La revista de AA en español, desde 1996",owner's list (lavina); first issue 1996 (factbase f194 f195)
+lv-spanish,yes,lavina,1,Spanish,español,La Viña is AA's magazine in this language,La Viña es la revista de AA en este idioma,
+lv-bimonthly,yes,lavina,3,bimonthly,bimestral,"La Viña comes out every two months: it is ___","La Viña sale cada dos meses: es ___",
+lv-rlv,yes,lavina,2,RLV,RLV,A La Viña representative,Representante de La Viña,
+lv-best-of-la-vina,yes,books,3,,Lo Mejor de La Viña,,Un libro de La Viña con historias de la revista,La Viña's store (data/site/shop.json)
+bk-books,yes,books,1,books,libros,Grapevine and La Viña publish many of them,La Viña y Grapevine publican muchos,owner's list
+bk-epub,yes,books,2,EPUB,EPUB,A digital book you read on a phone or e-reader,Un libro digital para leer en el teléfono,owner's list
+bk-literature,yes,books,2,literature,literatura,Books and pamphlets that carry the message,Libros y folletos que llevan el mensaje,owner's list
+bk-language-of-the-heart,yes,books,3,Language of the Heart,El Lenguaje del Corazón,Bill W.'s Grapevine writings in one book,Los escritos de Bill W. en Grapevine en un libro,both stores' books (data/site/shop.json); factbase f169
+bk-emotional-sobriety,yes,books,3,Emotional Sobriety,Sobriedad Emocional,"A Grapevine book, also in a second volume",Un libro de La Viña y Grapevine,both stores' books (data/site/shop.json)
+bk-prayer-and-meditation,yes,books,3,Prayer and Meditation,Oración y Meditación,A Grapevine book named for Step Eleven's two practices,Un libro con las dos prácticas del Paso Once,both stores' books; Step Eleven
+bk-best-of-bill,yes,books,2,Best of Bill,Lo Mejor de Bill,A short book of Bill W.'s writings,Un libro breve con escritos de Bill W.,both stores' books (data/site/shop.json)
+bk-one-on-one,yes,books,2,One on One,Frente a Frente,A book about sponsorship in AA,Un libro sobre el apadrinamiento en AA,both stores' books (One on One: AA Sponsorship in Action)
+bk-spiritual-awakenings,yes,books,3,Spiritual Awakenings,Despertares,A Grapevine book of journeys of the spirit,Un libro de La Viña: ___ espirituales,both stores' books (Spiritual Awakenings: Journeys of the Spirit; Despertares espirituales)
+st-steps,yes,steps,1,steps,pasos,Twelve of them guide our recovery,Doce de ellos guían nuestra recuperación,
+st-powerless,yes,steps,2,powerless,impotentes,Step One: we admitted we were ___ over alcohol,Paso Uno: admitimos que éramos ___ ante el alcohol,the Twelve Steps
+st-sanity,yes,steps,2,sanity,sano juicio,Step Two: a Power that could restore us to ___,Paso Dos: un Poder que podría devolvernos el ___,the Twelve Steps
+st-decision,yes,steps,2,decision,decisión,Step Three begins: Made a ___,Lo que tomamos en el Paso Tres,the Twelve Steps
+st-inventory,yes,steps,2,inventory,inventario,Step Four: a searching and fearless moral ___,Paso Cuatro: un minucioso ___ moral,the Twelve Steps
+st-defects,yes,steps,2,defects,defectos,Step Six: ready to have God remove these ___,Paso Seis: dispuestos a dejar estos ___,the Twelve Steps (defects of character)
+st-humbly,yes,steps,2,humbly,humildemente,Step Seven: we ___ asked Him to remove our shortcomings,Paso Siete: ___ le pedimos que nos liberase,the Twelve Steps
+st-amends,yes,steps,2,amends,reparar,Steps Eight and Nine: making these,Paso Ocho: dispuestos a ___ el daño causado,the Twelve Steps
+st-prayer,yes,steps,1,prayer,oración,Step Eleven: through ___ and meditation,Paso Once: a través de la ___ y la meditación,the Twelve Steps
+st-meditation,yes,steps,2,meditation,meditación,Step Eleven: through prayer and ___,Paso Once: a través de la oración y la ___,the Twelve Steps
+st-awakening,yes,steps,2,awakening,despertar,Step Twelve: having had a spiritual ___,Paso Doce: habiendo obtenido un ___ espiritual,the Twelve Steps
+st-honesty,yes,steps,1,honesty,honestidad,A spiritual principle: telling the truth,Un principio espiritual: decir la verdad,
+tr-traditions,yes,traditions,2,traditions,tradiciones,Twelve of them keep AA groups together,Doce de ellas mantienen unidos a los grupos,
+tr-unity,yes,traditions,1,unity,unidad,Tradition One: personal recovery depends upon AA ___,Primera Tradición: la recuperación depende de la ___,the Twelve Traditions
+tr-anonymity,yes,traditions,2,anonymity,anonimato,Tradition Twelve: the spiritual foundation of the Traditions,Duodécima Tradición: la base espiritual de las Tradiciones,the Twelve Traditions
+tr-attraction,yes,traditions,2,attraction,atracción,Tradition Eleven: ___ rather than promotion,Undécima Tradición: más bien ___ que promoción,the Twelve Traditions
+tr-autonomous,yes,traditions,2,autonomous,autónomo,Tradition Four: each group should be ___,Cuarta Tradición: cada grupo debe ser ___,the Twelve Traditions
+tr-principles,yes,traditions,2,principles,principios,Tradition Twelve: ___ before personalities,Duodécima Tradición: los ___ antes que las personalidades,the Twelve Traditions
+tr-self-supporting,yes,traditions,3,self-supporting,automantenimiento,Tradition Seven: every group ought to be fully ___,Séptima Tradición: cada grupo se mantiene a sí mismo,the Twelve Traditions
+tr-group-conscience,yes,traditions,3,group conscience,conciencia de grupo,Tradition Two: God may express Himself in our ___,Segunda Tradición: Dios se expresa en nuestra ___,the Twelve Traditions
+tr-trusted-servants,yes,traditions,3,trusted servants,servidores,Tradition Two: our leaders are but ___,Segunda Tradición: los líderes son ___ de confianza,the Twelve Traditions
+co-concepts,yes,concepts,2,concepts,conceptos,Twelve of them describe AA's world service,Doce de ellos describen el servicio mundial de AA,
+co-conference,yes,concepts,2,Conference,Conferencia,The General Service ___ meets every year,La ___ de Servicios Generales se reúne cada año,
+co-trustees,yes,concepts,2,trustees,custodios,Members of the General Service Board,Miembros de la Junta de Servicios Generales,
+co-delegate,yes,concepts,1,delegate,delegado,Each Area sends one to the Conference,Cada Área envía uno a la Conferencia,
+co-participation,yes,concepts,3,participation,participación,Concept Four: the Right of ___,Cuarto Concepto: el Derecho de ___,the Twelve Concepts
+co-appeal,yes,concepts,2,appeal,apelación,Concept Five: the Right of ___,Quinto Concepto: el Derecho de ___,the Twelve Concepts
+sl-one-day-at-a-time,yes,slogans,2,One Day at a Time,Un Día a la Vez,A slogan about living just for today,Un lema sobre vivir solo por hoy,
+sl-first-things-first,yes,slogans,3,First Things First,Primero lo Primero,A slogan about what matters most,Un lema sobre lo más importante,
+sl-live-and-let-live,yes,slogans,3,Live and Let Live,Vive y Deja Vivir,A slogan about accepting others,Un lema sobre aceptar a los demás,
+sl-easy-does-it,yes,slogans,2,Easy Does It,Poco a Poco,"A slogan: slow down, take it easy","Un lema: sin prisa, con calma",
+fn-markup,yes,fun,1,<b>Bold</b> & Co,<i>Itálica</i>,</script><script>__h1=1</script>,"a@b""><img src=x onerror=__h2=1>",words that are markup: the pages print them as words

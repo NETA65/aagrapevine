@@ -1,0 +1,8 @@
+/* /assets/css/raffle.css — the Raffle number picker (areas/games.css: the builder frame every game shares, classes gm-*;
+   then areas/raffle.css: the drawing, the big number, presentation mode, the printed results list, classes rfl-),
+   only on its page: /games/raffle/ (pageStyles in src/pages/games-raffle.njk). One of the page-area stylesheets: see
+   "Page-area styles" at the end of main.css. @reference reads main.css (theme, variants, utilities for @apply)
+   without writing any of it here. */
+@reference "./main.css";
+@import "./areas/games.css";
+@import "./areas/raffle.css";

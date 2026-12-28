@@ -1,0 +1,360 @@
+{#- Round 37 · the parts of an event's own page and a monthly series' page (src/_includes/partials/event-page.njk —
+    src/pages/event-share-leaf.njk, event-share-series.njk). Each part draws a piece of the page's
+    model (eleventy/event-page-model.js: `share.m`), translating its keys (src/_i18n/evpage.json, evkind.json).
+    Imported WITH CONTEXT ({% import "macros/event-page.njk" as evp with context %}): they read the page's `lang`.
+    The styles: areas/committee.css, "Round 37 · an event's own page" (.evp-*). -#}
+{% import "macros/ui.njk" as ui with context %}
+
+{#- The visible breadcrumb: Home › Events › [its series ›] the page — the same steps as the site's graph's (base.njk's
+    BreadcrumbList, from the same list: ldTrail). The page itself last, not a link (aria-current). (round 54) ONE line:
+    its last step is cut with "…" when it is long, and below 40rem it is left out of sight (the title is right above it
+    — it wrapped to two or three lines there): still read to who listens (committee.css .evp-crumbs). -#}
+{% macro crumbs(list, here) %}
+<nav class="evp-crumbs" aria-label="{{ 'evpage.crumb' | t(lang) }}">
+  <ol role="list">
+    {%- for c in list %}
+    <li><a class="link tap-link" href="{{ c.href }}">{{ (c.key | t(lang)) if c.key else c.label }}</a>{% icon "chevron-right", "size-3.5 shrink-0 text-faint" %}</li>
+    {%- endfor %}
+    <li class="evp-crumb-here"><span aria-current="page">{{ here }}</span></li>
+  </ol>
+</nav>
+{% endmacro %}
+
+{#- The intro at the top. An event's page (round 54): ONE quiet sentence — what it is ("… is an AA writing workshop."),
+    then the language it is held in (when its title names it — the sentence leaves "(in Spanish)" / "(en inglés)" out
+    of the title and says it here: "It is held in Spanish.", "Es en inglés." — or the data says Spanish), who organizes
+    it and whose calendar it is from; its day, time and place are the hero's and the Details'. A date of a series that
+    goes on keeps the present tense once it is over (what the series IS; its banner says the date took place). A
+    series' page: what it is, its language when its title names it, and its next date ("Next: …", last; how often and
+    who organizes it: its hero's line and its Details). What a person, a search engine and an AI answer read first —
+    written in the page, never a script's. Never a meeting link, ID or code.
+    (round 54's second review) The next date's TIME stays in one piece with its zone and the sentence's full stop — a
+    box of its own (inline-block, as the Details' "When" and the cards: cmGlueWhen) that moves to the next line whole:
+    on a phone the sentence broke as "7:00 – 8:00" | "PM CST.", "2:00–3:00 p." | "m. CST.". The model says which words
+    are the time (l.nextTime: the sentence's last words, "" when it ends with none — a day only, a range of days, a
+    date the host moved) — nothing here guesses where a time starts —, and the sentence's own words are unchanged, to
+    the character: only the box is added round its end. -#}
+{% macro lede(l, title, phrase) %}
+{%- set vars = { title: title, phrase: phrase } -%}
+{%- set nextWords = ("evpage.lede.next" | t(lang, { next: l.next })) if l.next else "" -%}
+{%- set nextEnd = (l.nextTime + ".") if (l.next and l.nextTime) else "" -%}
+<p class="evp-lede">{{ l.key | t(lang, vars) }}
+  {%- if l.held %} {{ l.held | t(lang) }}{% endif %}
+  {%- if l.org %} {{ l.orgKey | t(lang, { org: l.org }) }}{% endif %}
+  {%- if l.cal %} {{ l.cal | t(lang) }}{% endif %}
+  {%- if nextEnd and nextWords.endsWith(nextEnd) %} {{ nextWords.slice(0, nextWords.length - nextEnd.length) }}<span class="inline-block">{{ nextEnd }}</span>
+  {%- elif nextWords %} {{ nextWords }}{% endif %}</p>
+{% endmacro %}
+
+{#- Details ("Quick facts" until round 54): a definition list — the ONE complete block of an event's page (the model's
+    facts: what, when, where with a map for an event still to come at a real address, how to join online, language,
+    cost, who can come, who organizes it, who to write to, the series it is part of). (round 50) An event's "When" is a
+    <time datetime> (f.iso: its start, the site's wall time with its offset, or its day) — every event page's day for
+    machines, with or without an Event —, and its " · " stays at the end of the day's line, never starting the time's.
+    How to join (k "join": only while the event is to come — the model): the platform, a real link — its button says
+    what the hero's says, "Join on Zoom" (f.on: the platform's name; none in the data: "Join online") —, the meeting ID
+    and the passcode (the record's own field: since round 54 an event file's `passcode: "…"` line — the model gives
+    it only with a link or an ID, and this row is the ONE place of the site that prints it) — each in
+    data-nosnippet + translate="no" (never quoted by a search engine, never
+    "translated") —, or "Ask by e-mail for the Zoom link" (an e-mail to its contact: committee.js askLink) with the
+    address itself as words under it (.evp-fact-mail: who cannot open a mailto: link, and the printed sheet, still have
+    it — and the page then has no "Questions" row with the same address: the model). On paper a button is left off the
+    sheet (main.css) and the link's address printed in its place (.evp-fact-paper, print only).
+    A row's label is its own when the model gives one (f.labelKey: "Organizó", an event that is over — but a date of a
+    series that goes on keeps "Organiza", as its lede does), else its kind's.
+    "When" is written in pieces that break well (cmGlueWhen: the time with its zone in one piece, a range never cut at
+    its dash).
+    On a phone a value that is a link starts on its label's line (committee.css: .evp-facts dd > a.tap-link).
+    "Part of" (k "series"): its series' page, its rule — a date the host moved: "Moved from <the usual day>" — and
+    "All dates" (the series' page's #evp-all-dates). -#}
+{% macro facts(list) %}
+<section class="card card-pad evp-facts-card" aria-labelledby="evp-facts-h">
+  <h2 id="evp-facts-h" class="card-h"><span class="text-gv">{% icon "info", "size-5" %}</span>{{ "evpage.facts.h" | t(lang) }}</h2>
+  <dl class="evp-facts">
+    {%- for f in list %}
+    <div{% if f.k == "join" %} class="evp-fact-join"{% endif %}>
+      <dt>{{ (f.labelKey or ("evpage.facts." + f.k)) | t(lang) }}</dt>
+      <dd>
+        {%- if f.k == "join" %}
+        {#- (the button's words: the hero's own — "Join on Zoom", or "Join online" when the data names no platform) -#}
+        {%- set joinWords = ("committee.meeting.join" | t(lang, { platform: f.on })) if f.on else ("committee.events.join_online" | t(lang)) -%}
+        {%- if f.platform %}<span class="evp-fact-line is-first">{% icon "video", "size-4 shrink-0 text-faint" %}<span>{{ ("evpage.facts.join_on" | t(lang, { platform: f.platform })) if f.platform != "-" else ("committee.events.online" | t(lang)) }}</span></span>{% endif %}
+        {%- if f.href %}<a class="btn-primary btn-sm evp-join" href="{{ f.href }}" target="_blank" rel="noopener" data-nosnippet translate="no">{% icon "video", "size-4 shrink-0" %}<span translate="yes">{{ joinWords }}</span><span class="sr-only" translate="yes"> ({{ 'common.external' | t(lang) }})</span></a>
+        {#- (on paper the button is left off the sheet — main.css — and its address is printed instead, to type in;
+            f.paper false: the page prints it in a line of its own — the committee meeting's dates page) -#}
+        {%- if f.paper != false %}<span class="evp-fact-paper hidden print:block" data-nosnippet>{{ joinWords }}: <span class="break-all" translate="no">{{ f.href | paperUrl(site) }}</span></span>{% endif %}
+        {#- (the link on request: the button opens an e-mail; the address as words under it, on paper too) -#}
+        {%- elif f.ask %}<a class="btn-secondary btn-sm evp-join" href="{{ f.ask.href }}" data-ev-ask>{% icon "mail", "size-4 shrink-0" %}<span>{{ f.ask.label }}</span></a>
+        {%- if f.ask.mail %}<span class="evp-fact-mail" translate="no">{{ f.ask.mail | replace("@", "@<wbr>") | safe }}</span>{% endif %}{% endif %}
+        {%- if f.id %}<span class="evp-fact-code">{{ f.idKey | t(lang) }} <span class="inline-block whitespace-nowrap font-mono font-medium text-ink" translate="no" data-nosnippet>{{ f.id }}</span></span>{% endif %}
+        {%- if f.passcode %}<span class="evp-fact-code">{{ "committee.meeting.passcode" | t(lang) }} <span class="inline-block whitespace-nowrap font-mono font-medium text-ink" translate="no" data-nosnippet>{{ f.passcode }}</span></span>{% endif %}
+        {%- elif f.k == "series" %}
+        <a class="link tap-link font-semibold" href="{{ f.href }}">{{ f.v }}</a>
+        {%- if f.moved %}<span class="evp-fact-line">{% icon "calendar-sync", "size-4 shrink-0 text-faint" %}<span>{{ "evpage.facts.moved" | t(lang, { day: f.moved }) }}</span></span>
+        {%- elif f.rule %}<span class="evp-fact-line">{% icon "repeat", "size-4 shrink-0 text-faint" %}<span>{{ f.rule }}</span></span>{% endif %}
+        <a class="evp-map" href="{{ f.all }}">{% icon "calendar-days", "size-4 shrink-0" %}<span>{{ "evpage.sec.all_dates" | t(lang) }}</span></a>
+        {%- elif f.vKey %}{{ f.vKey | t(lang) }}
+        {%- elif f.mail %}<a class="link tap-link break-words" href="mailto:{{ f.v }}" translate="no">{{ f.v | replace("@", "@<wbr>") | safe }}</a>
+        {%- elif f.href %}<a class="link tap-link" href="{{ f.href }}"{% if f.ext %} target="_blank" rel="noopener"{% endif %}>{{ f.v }}{% if f.ext %}<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span>{% endif %}</a>
+        {%- elif f.iso %}<time datetime="{{ f.iso }}">{{ f.v | cmGlueWhen | safe }}</time>
+        {%- elif f.k == "when" %}{{ f.v | cmGlueWhen | safe }}
+        {%- else %}{{ f.v }}{% endif %}
+        {%- if f.vOnline %}<span class="evp-fact-line{{ ' is-first' if not f.v }}">{% icon "video", "size-4 shrink-0 text-faint" %}<span>{{ ("committee.events.online_on" | t(lang, { platform: f.vOnline })) if f.vOnline != "-" else ("committee.events.online" | t(lang)) }}</span></span>{% endif %}
+        {%- if f.map %}<a class="evp-map" href="{{ f.map }}" target="_blank" rel="noopener">{% icon "map", "size-4 shrink-0" %}<span>{{ "evpage.map" | t(lang) }}</span><span class="sr-only"> — {{ "evpage.map_aria" | t(lang, { place: f.v }) }} ({{ 'common.external' | t(lang) }})</span></a>{% endif %}
+      </dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>
+{% endmacro %}
+
+{#- The banners above the lede — only when something is open or over (round 54):
+      b.tentative  "Details to be confirmed." and WHAT is open, as far as the data knows (a key: the place, the times,
+                   both — or the general sentence);
+      b.past       { key, day, next ({ href, title }) | null, lone, all (/events/) }: "This event took place on <day>."
+                   — the page's own content — and the way on, in ONE span that is data-lastmod="skip" (it names
+                   ANOTHER event: when that one passes or is renamed, this page has not changed — eleventy/lastmod.js)
+                   and off paper (print:hidden: a link without its address): "The next one: <the next date of its
+                   series, by its day — or the next event of its kind, by its title>", else — a workshop with none
+                   of its kind to come (lone) — "No other workshop of this kind is on the calendar yet." and "See what
+                   is coming up", else that link alone.
+    (Until round 54 also "One date of <its series>": now the Details' "Part of" row.) -#}
+{% macro banners(b) %}
+{%- if b.past or b.tentative %}
+<div class="evp-banners">
+  {%- if b.past %}
+  <p class="evp-banner is-past">{% icon "history", "size-5 shrink-0" %}<span><strong>{{ b.past.key | t(lang, { day: b.past.day }) }}</strong>
+    <span class="evp-banner-on print:hidden" data-lastmod="skip">{% if b.past.next %}{{ "evpage.status.next_one" | t(lang) }} <a class="link tap-link font-semibold" href="{{ b.past.next.href }}">{{ b.past.next.title }}</a>
+    {%- else %}{% if b.past.lone %}{{ "evpage.status.no_other_workshop" | t(lang) }} {% endif %}<a class="link tap-link font-semibold" href="{{ b.past.all }}">{{ "evpage.status.see_coming" | t(lang) }}</a>{% endif %}</span></span></p>
+  {%- endif %}
+  {%- if b.tentative %}
+  <p class="evp-banner is-tbc">{% icon "calendar-clock", "size-5 shrink-0" %}<span><strong>{{ "committee.events.tentative" | t(lang) }}.</strong> {{ b.tentative | t(lang) }}</span></p>
+  {%- endif %}
+</div>
+{%- endif %}
+{% endmacro %}
+
+{#- A section's heading: an eyebrow, the h2, an optional line under it and an optional link on its right
+    (ui.sectionHead's look, with an id for aria-labelledby). Its icon steps aside at 150 % on a phone narrower than
+    384px (foldIcon: round 38b, "Próximo: Orientación para RSG y MCD" beside it pushed the page 6px sideways). -#}
+{% macro head(id, title, eyebrow="", icon="", sub="", href="", linkLabel="") %}
+{{ ui.sectionHead(title, sub, href, linkLabel, icon, { eyebrow: eyebrow, id: id, lang: lang, foldIcon: true }) }}
+{% endmacro %}
+
+{#- Other events as small cards (their own pages): the date tile, the title, the day and time, the place or "Online on
+    …", "Details to be confirmed" (r.tentative: what is still open — its tooltip and its words for who listens; none
+    on a card whose own line says "Venue to be announced" and nothing else is open), the flyer's thumbnail when
+    `thumbs`. (round 54) A card's `tag` says what it is among an event's "More events": "next" — the next event of the
+    page's kind (its label carries id="evp-next-h") —, "past" — one that is over —, on a series' page "date": its next
+    date; the tile's day of the week only when the model gives one (none in Spanish: "DIC 22 mar"); the card's parts
+    start at its top (committee.css .evp-mini). Its day and time break well (cmGlueWhen: "7:00 – 8:00 PM CST" in one
+    piece), and so does its title (cmGlueRange: the long dash with the word before it, "(in Spanish)" whole). At
+    115 %+ text or with relaxed spacing the words (a flex-1 column) go under the date tile when they'd get less than
+    7em beside it — at 115 % also less than their longest word (round 55) —, 9em at 130 %+, 12em with relaxed spacing at
+    any text size (main.css's text-column rule, areas/access.css .cm-mini-card — round 38b; the 12em: round 54's second
+    review). A card with a flyer's thumbnail puts it under the date tile in a cell under 24.5rem (committee.css
+    .evp-mini-cell), at 115 % and with relaxed spacing too. -#}
+{% macro minis(list, thumbs=false, cols="sm:grid-cols-2 lg:grid-cols-3") %}
+<ul class="mt-5 grid gap-3 {{ cols }}" role="list">
+  {%- for r in list %}
+  {#- (its cell is a size container: a card with a flyer's thumbnail puts it under the date tile where the cell is
+      narrow — committee.css .evp-mini-cell) -#}
+  <li class="evp-mini-cell">
+    <a href="{{ r.href }}" class="card card-link cm-mini-card evp-mini ev-accent ev-tone-{{ r.tone }} group h-full">
+      <span class="cm-date-tile{{ ' cm-tile-range' if r.tile.range }}" aria-hidden="true"><span class="cm-tile-mon">{{ r.tile.mon }}</span><span class="cm-tile-day">{{ r.tile.day }}</span>{% if r.tile.wd %}<span class="cm-tile-wd">{{ r.tile.wd }}</span>{% endif %}</span>
+      <span class="min-w-0 flex-1">
+        {%- if r.tag == "next" %}<span id="evp-next-h" class="evp-mini-tag is-next">{{ "evpage.sec.next_kind" | t(lang) }}</span>
+        {%- elif r.tag == "past" %}<span class="evp-mini-tag">{{ "evpage.sec.past_tag" | t(lang) }}</span>
+        {%- elif r.tag == "date" %}<span class="evp-mini-tag is-next">{{ "evpage.sec.next_date" | t(lang) }}</span>{% endif %}
+        {#- (round 50: its day for machines — a <time datetime>, its start —, its " · " never starting a line) -#}
+        {%- set rWhen -%}{% if r.iso %}<time datetime="{{ r.iso }}">{% endif %}{{ r.when | cmGlueWhen | safe }}{% if r.iso %}</time>{% endif %}{%- endset -%}
+        {%- if r.title %}
+        {#- (round 54's review: its title breaks as the page's own does — cmGlueRange: never a line that starts with
+            the long dash, "— Tyler", nor "(in" | "Spanish)") -#}
+        <span class="block font-display text-lg font-semibold leading-snug text-ink group-hover:text-gv">{{ r.title | cmGlueRange | safe }}</span>
+        <span class="mt-0.5 block text-sm text-muted">{{ rWhen | safe }}</span>
+        {%- else %}
+        {#- (a date of the series the page is about: its day and time are its name) -#}
+        <span class="block font-semibold leading-snug text-ink group-hover:text-gv">{{ rWhen | safe }}</span>
+        {%- endif %}
+        {% if r.location %}<span class="mt-1 flex items-start gap-1.5 text-sm text-muted{{ ' italic' if r.locationTba }}">{% set rIcon = "hourglass" if r.locationTba else "map-pin" %}{% icon rIcon, "mt-0.5 size-4 shrink-0 text-faint" %}<span class="min-w-0">{{ r.location }}</span></span>
+        {% elif r.isOnline %}<span class="mt-1 flex items-start gap-1.5 text-sm text-muted">{% icon "video", "mt-0.5 size-4 shrink-0 text-faint" %}<span class="min-w-0">{{ ("committee.events.online_on" | t(lang, { platform: r.platform })) if r.platform else ("committee.events.online" | t(lang)) }}</span></span>{% endif %}
+        {% if r.tentative %}<span class="mt-1.5 block">{{ ui.tentativeBadge(lang, r.tentative) }}</span>{% endif %}
+      </span>
+      {% if thumbs and r.thumb %}<img class="evp-mini-thumb" src="{{ r.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: r.title }) }}" aria-hidden="true" width="72" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.alt=''">{% endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{% endmacro %}
+
+{#- (round 54) "Useful links" on an event's page and a series' page: the rows of its KIND, compact, in the kind's own
+    order (the model's `useful`, from eleventy/event-pages.js EVENT_KINDS resources: its agenda, its presentation, the
+    booth display, its Bingo cards, its guides, the rep's and the booth's tools — until then a card each, the first two
+    a third of the page). A row: its icon, its title (a link: .evp-res-link — the Bingo row's is the builder filled in
+    for this event, data-evp-bingo), one line, its own links under it, and its ACTION as a small button (.evp-row-act:
+    "Start the presentation" → /orientation/?present=<id>, "Start the display" → /about/?booth=start; a deck in the
+    other language than the page's says so there). Nothing to list: no section.
+    (round 54's review, amendment A6) A long list is folded: the first FIVE rows show; with MORE THAN SIX rows the rest
+    are in ONE native <details class="evp-rows-more">, closed, right under the list — "More resources (N)", N the rows
+    it holds — the same li.evp-row markup inside (a writing workshop's page listed 10 or 11 rows, the booth's 7: 900 to
+    1,400px of general links on a phone between the event's own facts and "More events"). Six rows or fewer: no fold
+    (never one that would hold a single row). Nothing is removed and no script is needed: every row is in the page, in
+    the kind's order, for search engines, for who reads without JavaScript and on paper's rule (the section is off
+    paper already). The fold's look: committee.css .evp-rows-more.
+    (round 54's second review) A presentation's row (r.id "deck") says what it is to who hears its link alone —
+    "Grapevine Meeting — presentation", hidden words after its title: the title is the presentation's own, which is
+    the meeting's name, and the breadcrumb and "Part of" link the series' page under the very same name (three links
+    named "Grapevine Meeting" to two places). The deck's row only; no attribute on the link, nothing to see changes;
+    its button's own hidden words keep the bare title. -#}
+{% macro usefulRows(list) %}
+  <ul class="evp-rows" role="list">
+    {%- for r in list %}
+    {%- set rTitle = (r.labelKey | t(lang)) if r.labelKey else r.label -%}
+    <li class="evp-row{{ ' evp-bingo' if r.bingo }}{{ ' has-act' if r.act }}">
+      <span class="evp-res-icon" aria-hidden="true">{% icon r.icon, "size-5" %}</span>
+      <div class="evp-row-main min-w-0">
+        <h3 class="evp-res-h">{% if r.href %}<a class="evp-res-link" href="{{ r.href }}"{% if r.ext %} target="_blank" rel="noopener"{% endif %}{% if r.bingo %} data-evp-bingo{% endif %}>{{ rTitle }}{% if r.id == "deck" %}<span class="sr-only"> — {{ "evpage.res.deck_sr" | t(lang) }}</span>{% endif %}{% if r.ext %}<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span>{% endif %}</a>{% else %}{{ rTitle }}{% endif %}</h3>
+        {% if r.textKey %}<p class="mt-0.5 text-sm leading-relaxed text-muted">{{ r.textKey | t(lang) }}</p>
+        {%- elif r.text %}<p class="mt-0.5 text-sm leading-relaxed text-muted">{{ r.text }}</p>{% endif %}
+        {%- if r.links | length %}
+        <ul class="evp-res-links" role="list">
+          {%- for l in r.links %}
+          {#- (its words in ONE box: the link is a flex row on a phone — .tap-link —, which set "(in Spanish)" beside a
+              guide's title as a second column, and took the space between them) -#}
+          <li><a class="link tap-link" href="{{ (l.href | lurl(lang)) if l.file else l.href }}"{% if l.ext %} target="_blank" rel="noopener"{% endif %}{% if l.lang %} lang="{{ l.lang }}"{% endif %}><span>{{ (l.labelKey | t(lang, l.vars)) if l.labelKey else l.label }}{% if l.note %} <span lang="{{ lang }}">{{ l.note | t(lang) }}</span>{% endif %}</span>{% if l.ext %}<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span>{% endif %}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+      {#- (its action: the words say what starts — "Start the presentation — Writing Workshop" to who hears the link alone) -#}
+      {%- if r.act %}
+      <a class="btn-secondary btn-sm evp-row-act" href="{{ r.act.href }}">{% icon "play", "size-4 shrink-0" %}<span>{{ r.act.labelKey | t(lang) }}{% if r.act.note %} {{ r.act.note | t(lang) }}{% endif %}<span class="sr-only"> — {{ rTitle }}</span></span></a>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+{% endmacro %}
+
+{% macro useful(list) %}
+{%- if list | length %}
+{#- (A6: five rows, then the fold — only when it would hold two rows or more) -#}
+{%- set shown = 5 if (list | length) > 6 else (list | length) -%}
+<section class="card card-pad evp-useful" aria-labelledby="evp-prep-h">
+  <h2 id="evp-prep-h" class="card-h"><span class="text-gv">{% icon "compass", "size-5" %}</span>{{ "evpage.sec.prep" | t(lang) }}</h2>
+  {{ usefulRows(list.slice(0, shown)) }}
+  {%- if (list | length) > shown %}
+  <details class="evp-rows-more">
+    <summary>{% icon "plus", "size-4 shrink-0 text-gv" %}<span class="min-w-0">{{ "evpage.sec.more_res" | t(lang, { n: (list | length) - shown }) }}</span>{% icon "chevron-down", "evp-rows-more-chev size-4 shrink-0" %}</summary>
+    {{ usefulRows(list.slice(shown)) }}
+  </details>
+  {%- endif %}
+</section>
+{%- endif %}
+{% endmacro %}
+
+{#- (round 54) The flyers of OTHER similar events, under a workshop's "Similar events" (the model's similar.flyers:
+    never its own, a date's of its own series, a cancelled event's, nor one of an event the page shows as a card): a
+    small tile each — the flyer's picture (its words, "Flyer: <title>", for image searches: the title is heard once; a
+    picture that does not load shows its icon), its event's title and day (a flyer of no event of the lists: its own
+    title) —, opened in the site's viewer (data-cm-preview: committee.js CM.preview, the page's {% cmPreviewDialog %}),
+    without JavaScript in a new tab. The picture is shown whole on white once loaded (is-loaded: committee.css
+    .evp-flyer-pic, as .cm-flyer-thumb).
+    (round 54's second review) Its title breaks as the page's own and the cards' do (cmGlueRange: the long dash with
+    the word before it, "(in Spanish)" whole — a tile started a line with "— Fort Worth" and split "(in" | "Spanish)");
+    the filter escapes the text itself. Its lines: committee.css .evp-flyer-title. -#}
+{% macro flyerTiles(list) %}
+<ul class="evp-flyers" role="list">
+  {%- for f in list %}
+  <li>
+    <a class="evp-flyer" href="{{ f.view }}" target="_blank" rel="noopener" data-cm-preview="{{ f.preview }}" data-cm-title="{{ f.title }}" data-cm-open="{{ f.view }}">
+      <span class="evp-flyer-pic">{% if f.thumb %}<img src="{{ f.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: f.title }) }}" aria-hidden="true" width="240" height="320" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('is-loaded')" onerror="this.alt=''">{% endif %}<span class="evp-flyer-fallback" aria-hidden="true">{% icon "file-image", "size-8" %}</span></span>
+      <span class="evp-flyer-words"><span class="evp-flyer-title"{% if f.titleLang %} lang="{{ f.titleLang }}"{% endif %}>{{ f.title | cmGlueRange | safe }}</span>{% if f.when %}<span class="evp-flyer-when">{{ f.when }}</span>{% endif %}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{% endmacro %}
+
+{#- (round 54) A series' date among its neighbours, as chips (the model's `chips`: the date before it, its own — marked,
+    not a link —, the next three), then "All dates" (the series' page's list). Until then six cards. -#}
+{% macro chips(list, seriesHref) %}
+<ul class="ev-series-dates evp-chip-list" role="list">
+  {%- for d in list %}
+  <li{% if d.current %} class="is-next"{% endif %}>{% if d.href %}<a class="ev-series-date" href="{{ d.href }}">{% else %}<span class="ev-series-date"{% if d.current %} aria-current="date"{% endif %}>{% endif %}<time datetime="{{ d.iso }}">{{ d.label }}</time><span class="sr-only">{{ d.tail }}</span>{% if d.current %} <span class="ev-series-moved">{{ "evpage.sec.this_date" | t(lang) }}</span>{% elif d.moved %} <span class="ev-series-moved">{{ "evlist.moved" | t(lang) }}</span>{% endif %}{% if d.href %}</a>{% else %}</span>{% endif %}</li>
+  {%- endfor %}
+  {% if seriesHref %}<li><a class="link tap-link evp-chip-all" href="{{ seriesHref }}#evp-all-dates">{{ "evpage.sec.all_dates" | t(lang) }}{% icon "arrow-right", "size-4 shrink-0" %}</a></li>{% endif %}
+</ul>
+{% endmacro %}
+
+{#- (round 54) An event's own flyer, large enough to read: the main column's width up to 28rem — a landscape flyer
+    (wider than tall, known once its picture is loaded: is-wide) the column's whole width, up to 62.5rem: the
+    picture's own 1000px at the default text size (at the site's larger text it grows with the words, as a portrait
+    one does) —, in its own shape (no 3:4 box once it is loaded), opened in the site's viewer (data-cm-preview:
+    committee.js CM.preview, the page's {% cmPreviewDialog %}; without JavaScript in a new tab), "View full size" under
+    it. Until then a 120px thumbnail
+    in the card and a "View flyer" button for the same file. A picture that does not load leaves the tile with its
+    icon: still the way to the flyer. f: { view, preview, thumb (Google's picture of it, 1000px wide) }.
+    (Its onload compares with "<", never ">": a ">" inside a tag ends the tag for whatever reads the page's text
+    without an HTML parser — the tests' own readers, a crawler's — and the script's words would be read as the page's.) -#}
+{#- share (round 54's review): the page's Share button — { url, title, text } — when the page has no "About" card to
+    carry it (an event whose flyer is all it has: the Committee Crash lost its Share button with its card), else none. -#}
+{% macro flyerShare(share) %}
+{%- if share %}<button type="button" class="btn-ghost btn-sm" data-js-only data-share="{{ share.url }}" data-share-title="{{ share.title }}" data-share-text="{{ share.text }}">{% icon "share-2", "size-4" %}<span>{{ "common.share" | t(lang) }}</span></button>{% endif -%}
+{% endmacro %}
+
+{% macro flyerBig(f, title, share=null) %}
+<section class="card card-pad evp-flyer-sec" aria-labelledby="evp-flyer-h">
+  <h2 id="evp-flyer-h" class="card-h"><span class="text-gv">{% icon "file-image", "size-5" %}</span>{{ "evpage.sec.flyer" | t(lang) }}</h2>
+  <a class="evp-flyer-big" href="{{ f.view }}" target="_blank" rel="noopener" data-cm-preview="{{ f.preview }}" data-cm-title="{{ title }}" data-cm-open="{{ f.view }}">
+    <span class="evp-flyer-big-pic"><img src="{{ f.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: title }) }}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('is-loaded');if(this.naturalHeight<this.naturalWidth)this.parentNode.parentNode.classList.add('is-wide')" onerror="this.alt='';this.parentNode.classList.add('is-broken')"><span class="evp-flyer-fallback" aria-hidden="true">{% icon "file-image", "size-8" %}</span></span>
+    <span class="evp-flyer-big-cap">{% icon "maximize-2", "size-4 shrink-0" %}<span>{{ "evpage.flyer_full" | t(lang) }}</span></span>
+  </a>
+  {%- if share %}<div class="evp-btns">{{ flyerShare(share) }}</div>{% endif %}
+</section>
+{% endmacro %}
+
+{#- (round 54's review — a privacy ruling) The flyer of an event that is OVER, small again: a tile about 7.5rem wide (its
+    card's own 320px picture, as before round 54 — a.evp-flyer-small: not readable in place) with "View flyer" beside
+    it; a tap on either opens the site's viewer (data-cm-preview; without JavaScript a new tab). Several flyers print
+    what the page's own words never give — a Zoom meeting ID with its passcode, a member's first name and personal
+    phone number —, and the page of a day that is over is no place to set them out large. The picture is named for
+    image searches (its alt) and the tile for who listens (aria-label), as a card's flyer tile (ui.flyerThumb); a
+    picture that does not load leaves the tile its icon. f: { view, preview, thumb (the 320px picture: the model) }.
+    (round 54's second review) A landscape flyer's tile takes the picture's shape (is-wide, known once the picture is
+    loaded — as the large flyer: committee.css .evp-flyer-small .evp-flyer-pic.is-wide): in the 3:4 tile it was a strip
+    with two thirds of the tile empty. (Its onload compares with "<", never ">": flyerBig's note, above.) -#}
+{% macro flyerSmall(f, title, share=null) %}
+<section class="card card-pad evp-flyer-sec" aria-labelledby="evp-flyer-h">
+  <h2 id="evp-flyer-h" class="card-h"><span class="text-gv">{% icon "file-image", "size-5" %}</span>{{ "evpage.sec.flyer" | t(lang) }}</h2>
+  <div class="evp-flyer-small-row">
+    <a class="evp-flyer-small" href="{{ f.view }}" target="_blank" rel="noopener" data-cm-preview="{{ f.preview }}" data-cm-title="{{ title }}" data-cm-open="{{ f.view }}" aria-label="{{ 'committee.events.view_flyer_of' | t(lang, { title: title }) }}">
+      <span class="evp-flyer-pic"><img src="{{ f.thumb }}" alt="{{ 'committee.events.flyer_alt' | t(lang, { title: title }) }}" width="240" height="320" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('is-loaded');if(this.naturalHeight<this.naturalWidth)this.parentNode.classList.add('is-wide')" onerror="this.alt=''"><span class="evp-flyer-fallback" aria-hidden="true">{% icon "file-image", "size-8" %}</span></span>
+    </a>
+    <div class="evp-btns">{{ ui.flyerButton(f, title, lang) }}{{ flyerShare(share) }}</div>
+  </div>
+</section>
+{% endmacro %}
+
+{#- A magazine issue as a tile (the event's month — or the newest issue): its cover, the magazine and the issue, its
+    theme, "See this issue" (its page on the magazine's site — since round 50, for an issue that is out before its page
+    is known, where it can be read: /read/'s newest issue, x.ext false, or the magazine's issues page), or "Coming soon"
+    while it is not out.
+    (round 54's second review) "See this issue" says WHICH to who hears the link alone — ": Grapevine, January 2027",
+    hidden words after the visible ones and before "(opens a new tab)": a page with two magazines' tiles had two
+    links of one name to two magazines. -#}
+{% macro issue(x, pub, eyebrow="") %}
+{%- set mag = "Grapevine" if pub == "gv" else "La Viña" -%}
+<article class="card evp-issue cm-tone-{{ pub }}">
+  <span class="evp-issue-cover">{% if x.cover %}<img src="{{ x.cover }}" alt="{{ 'committee.photos.cover_alt' | t(lang, { mag: mag, issue: x.label }) if x.label else mag }}" aria-hidden="true" width="96" height="137" loading="lazy" decoding="async" onerror="this.alt=''">{% else %}<span class="evp-issue-blank" aria-hidden="true">{% icon "book-open", "size-7" %}</span>{% endif %}</span>
+  <div class="min-w-0">
+    <p class="eyebrow">{{ (eyebrow + " · " + mag) if eyebrow else mag }}</p>
+    <h3 class="h-card mt-1">{{ (x.label.charAt(0) | upper) + x.label.slice(1) if x.label else mag }}</h3>
+    {% if x.theme %}<p class="mt-1 text-sm leading-relaxed text-ink"{% if x.themeLang and x.themeLang != lang %} lang="{{ x.themeLang }}"{% endif %}>{{ x.theme }}{% if x.soon %} — <span class="font-semibold">{{ "evpage.sec.issue_soon" | t(lang) }}</span>{% endif %}</p>{% endif %}
+    {%- set issueSr %}{% if x.label %}<span class="sr-only">: {{ mag }}, {{ x.label }}</span>{% endif %}{% endset -%}
+    {% if x.url and x.ext === false %}<a class="link tap-link mt-1 inline-flex items-center gap-1 text-sm font-semibold" href="{{ x.url }}">{{ "evpage.sec.issue_read" | t(lang) }}{{ issueSr | safe }}{% icon "arrow-right", "size-4 shrink-0" %}</a>
+    {% elif x.url %}<a class="link tap-link mt-1 inline-flex items-center gap-1 text-sm font-semibold" href="{{ x.url }}" target="_blank" rel="noopener">{{ "evpage.sec.issue_read" | t(lang) }}{{ issueSr | safe }}{% icon "arrow-up-right", "size-4 shrink-0" %}<span class="sr-only"> ({{ 'common.external' | t(lang) }})</span></a>
+    {% elif not x.theme %}<p class="mt-1 text-sm font-semibold text-muted">{{ "evpage.sec.issue_soon" | t(lang) }}</p>{% endif %}
+  </div>
+</article>
+{% endmacro %}

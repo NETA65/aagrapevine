@@ -1,0 +1,11 @@
+id,on,default,en,es,notes
+blind-date,yes,yes,Blind date with a Grapevine,Cita a ciegas con La Viña,"wrapped, a surprise"
+candy,,yes,Candy,Dulces,
+bookmark,yes,yes,Bookmark,Separador,
+sticker,yes,y,Sticker,Calcomanía,
+markup,yes,yes,<b>Pen</b> & 'q',"</script><i>x</i>",page must print these as words
+only-en,yes,,Name a Grapevine book,,English only
+only-es,yes,,,¡Choca esos cinco!,Spanish only
+spin-again,yes,sí,Spin again,Gira otra vez,
+pen,no,yes,Pen,Bolígrafo,switched off: not offered
+try-again,yes,no,Try again,Inténtalo otra vez,

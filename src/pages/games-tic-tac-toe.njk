@@ -1,0 +1,683 @@
+---
+pagination: { data: languages, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'en' else '/es/' }}games/tic-tac-toe/index.html"
+layout: layouts/base.njk
+pageKey: games
+titleKey: ttt.title
+descKey: ttt.meta_desc
+bodyClass: gm-page ttt-page
+gamesWords: true
+pageScripts: ["/assets/js/games-core.js", "/assets/js/games-ui.js", "/assets/js/tic-tac-toe-core.js", "/assets/js/tic-tac-toe.js"]
+pageStyles: ["/assets/css/tic-tac-toe.css"]
+---
+{#- /games/tic-tac-toe/ — THREE ON THE VINE (Committee › Games, round 52; /es/games/tic-tac-toe/ "Tres en racimo", a play on
+    "tres en raya": a racimo is a bunch of grapes). Tic-tac-toe grown on a vine, for 1 player (against the computer) or 2
+    players / 2 teams on one screen: grapes and vine leaves (or coffee and books) take turns to get three in a row (four
+    on 4 × 4 and 5 × 5), with three twists, each a switch: QUESTIONS (on at first: every empty square hides a question
+    card about Grapevine, La Viña, AA history, the books, the Steps, the Traditions, the Concepts, service or something
+    fun — answer it right to grow your piece there), HARVEST (each side keeps K pieces; the oldest goes) and the
+    vineyard's SIZE. pageKey "games": the menu marks Committee › Games, the breadcrumb search engines read is Home ›
+    Games › Three on the Vine.
+    Flow (docs: ui.njk): hero (Play · Make it yours; without JavaScript: How to play · the sample) → the committee bar
+    and the games bar under it (gamesNav) → without JavaScript the note and the sample game (the build plays it with the
+    very same core: eleventy/filters/tic-tac-toe.js tttSample) → #play (the scoreboard, the turn line, the board, Next
+    game · New series, the question dialog; beside it from 1024px the game's line and presentation mode) → #setup (who
+    plays, the vineyard, the twists, the question cards, PRINT A TABLE SET — the board & pieces page and the question
+    cards on paper: SPEC §G.4 —, the link) → #how (the rules in plain words, the keys: plain
+    HTML, there without JavaScript too) → #tips → next steps. No page nav.
+    The logic: src/assets/js/tic-tac-toe-core.js (window.GVTicTacToe); the screen: src/assets/js/tic-tac-toe.js (Alpine
+    `ticTacToe`); the shared helpers: games-core.js, games-ui.js (gamesWords: the games.ui.* words for them, base.njk);
+    the words: src/_i18n/tic-tac-toe.json (ttt.*; ttt.ui.*: the script's, handed over in #ttt-data with the cards); the
+    look: src/assets/css/areas/tic-tac-toe.css (ttt-, after areas/games.css's gm- frame: /assets/css/tic-tac-toe.css).
+    The question cards: content/games/tic-tac-toe.csv (content/games/README.md "Three on the Vine"), read and checked at
+    build → the `ticTacToe` global. Settings and names stay in this browser ("gv-games:tic-tac-toe"); a copied link holds
+    the settings, NEVER the names. Offline: the service worker keeps the page once it has opened, and "Save key pages
+    for offline" keeps it for good (src/pages/sw.11ty.js). Every word from the CSV or typed goes in as text (autoescape
+    here; x-text / textContent in the script), never as HTML. Printing: the script fills the print-only #ttt-print
+    (.gm-print, a child of <main>) with the set's pages (areas/games.css's frame; areas/tic-tac-toe.css "THE PAPER");
+    every page carries the title, the Meetings & contact strip (while the owner requires it: round 44, the switch
+    greyed out and on) and "© <year> <site>". Without JavaScript the build's sample sheet — a 3 × 3 board with its
+    pieces and the rules (tttPrintSample) — prints alone, as it is. The owner's guide: how-to/tic-tac-toe.md. -#}
+{% import "macros/ui.njk" as ui with context %}
+{% import "macros/games.njk" as gm with context %}
+{%- set otherLang = "en" if lang == "es" else "es" -%}
+{%- set sample = ticTacToe | tttSample(lang) -%}
+{#- the print stage's no-JS sample sheet: the board & pieces page of a 3 × 3 set (eleventy/filters/tic-tac-toe.js
+    tttPrintSample: GVTicTacToe.printPlan's sizes) -#}
+{%- set psheet = ticTacToe | tttPrintSample(lang) -%}
+{#- each theme's small icon on an empty square (tic-tac-toe-core.js THEME_ICONS — tests/browser/test_r52_tic_tac_toe.py
+    holds the two to each other), in the core's order -#}
+{%- set themeIcons = [["grapevine", "newspaper"], ["lavina", "languages"], ["history", "history"], ["books", "library"], ["steps", "footprints"],
+  ["traditions", "scroll-text"], ["concepts", "landmark"], ["service", "hand-helping"], ["fun", "smile"]] -%}
+
+{#- Every theme's icon, one shown at a time by the square's (or the card's) data-theme (areas/tic-tac-toe.css) -#}
+{% macro themeIconSet() %}{% for t in themeIcons %}{% icon t[1], "ttt-th is-" + t[0] %}{% endfor %}{% endmacro %}
+{#- A piece's four icons — the first side's and the second's, of both sets —, one shown by its class (is-p0 / is-p1) and
+    the play area's data-pieces (vine / table) -#}
+{% macro pieceIcons() %}{% icon "grape", "ttt-ic is-a is-vine" %}{% icon "coffee", "ttt-ic is-a is-table" %}{% icon "leaf", "ttt-ic is-b is-vine" %}{% icon "book-open", "ttt-ic is-b is-table" %}{% endmacro %}
+
+{#- ======== The board & pieces page as the build draws it (the no-JS sample, which prints as it is): the same markup the
+    script builds for a set's first page (tic-tac-toe.js boardPage), the same stylesheet (areas/tic-tac-toe.css "THE
+    PAPER"); its sizes are the core's (GVTicTacToe.boardPlan: inches). The board is an SVG of n × n squares; the pieces
+    are squares to cut out (dashed lines), each with its side's shape (a circle, a diamond) and icon in thin lines of
+    ink. The © line's year is the build's: data-lastmod="skip". ======== -#}
+{% macro boardSheet(sh, L) %}
+{%- set b = sh.board -%}
+<article class="gm-sheet ttt-sheet" data-kind="board" data-pieces="{{ sh.pieces }}" data-langs="1" lang="{{ L }}" style="--pw:{{ sh.box.page.w }}in;--ph:{{ sh.box.page.h }}in;--m:{{ sh.box.margin }}in">
+  <header class="gm-sheet-head">
+    <span class="gm-sheet-logo" aria-hidden="true">{% icon "grapes", "ttt-logo-svg" %}</span>
+    <div class="gm-sheet-titles"><p class="gm-sheet-title">{{ "ttt.sheet.title" | t(L) }}</p><p class="gm-sheet-sub">{{ "ttt.sheet.sub_board" | t(L) }} · {{ ("ttt.sheet.size_" + b.n) | t(L) }}</p></div>
+  </header>
+  <div class="gm-sheet-body ttt-pb" style="--side:{{ b.side }}in;--how:{{ b.how.w }}in;--gap:{{ b.gap }}in;--tile:{{ b.tile }}in;--cols:{{ b.cols }};--rows:{{ b.rows }};--ic:{{ b.icon }}in;--sw:{{ b.sw }}">
+    <div class="ttt-pb-top">
+      <svg class="ttt-pboard" viewBox="0 0 {{ b.n }} {{ b.n }}" role="img" aria-label="{{ 'ttt.sheet.board' | t(L, { n: b.n }) }}">
+        <rect class="ttt-pboard-frame" x="0" y="0" width="{{ b.n }}" height="{{ b.n }}" rx="0.05" vector-effect="non-scaling-stroke"></rect>
+        {%- for i in range(1, b.n) %}<line x1="{{ i }}" y1="0" x2="{{ i }}" y2="{{ b.n }}" vector-effect="non-scaling-stroke"></line><line x1="0" y1="{{ i }}" x2="{{ b.n }}" y2="{{ i }}" vector-effect="non-scaling-stroke"></line>{% endfor %}
+      </svg>
+      <div class="ttt-phow" data-langs="1">
+        <div class="ttt-phow-in" lang="{{ L }}">
+          <p class="ttt-phow-h">{{ "ttt.sheet.how_h" | t(L) }}</p>
+          <ol class="ttt-phow-list">
+            {%- for key in ["how1_" + sh.pieces, "how2_" + (3 if b.k == 3 else 4), "how3", "how4", "how5"] %}<li>{{ ("ttt.sheet." + key) | t(L) }}</li>{% endfor -%}
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="ttt-pieces">
+      <p class="ttt-pieces-h">{% icon "scissors", "ttt-pieces-ic" %}<span>{{ "ttt.sheet.pieces_h" | t(L) }} · {{ "ttt.sheet.pieces_n" | t(L, { n: b.per }) }}</span></p>
+      <div class="ttt-tiles">
+        {%- for tl in b.tiles %}<span class="ttt-tile is-p{{ tl.p }}{{ ' is-t' if tl.t }}{{ ' is-l' if tl.l }}" style="grid-area:{{ tl.r + 1 }}/{{ tl.c + 1 }}"><span class="ttt-tile-sh"></span>{% icon sh.icons[tl.p], "ttt-tile-ic" %}</span>{% endfor -%}
+      </div>
+    </div>
+  </div>
+  {{ gm.contactStrip(bingo.info, L, sh.box.area.w) }}
+  <footer class="gm-sheet-foot"><p class="gm-sheet-meta">{{ "games.sheet.page_of" | t(L, { n: 1, total: 1 }) }}</p>{% if games.copyright %}<p class="gm-sheet-copy" data-lastmod="skip">{{ games.copyright }}</p>{% endif %}</footer>
+</article>
+{% endmacro %}
+
+{#- Hero: the game first (btn-light → the board), then making it yours — both need JavaScript; without it, the rules and
+    the sample -#}
+{% call ui.pageHero(lang, "ttt.title" | t(lang), "ttt.hero_sub" | t(lang), "grape", "ttt.eyebrow" | t(lang)) %}
+  <div class="hero-actions">
+    <a class="btn-light" href="#play" data-js-only>{% icon "grape", "size-4" %} {{ "ttt.hero_play" | t(lang) }}</a>
+    <a class="btn-on-dark" href="#setup" data-js-only>{% icon "sliders-horizontal", "size-4" %} {{ "ttt.hero_setup" | t(lang) }}</a>
+    <a class="btn-light" href="#how" data-nojs-only>{% icon "book-open-text", "size-4" %} {{ "ttt.hero_rules" | t(lang) }}</a>
+  </div>
+{% endcall %}
+
+{% gamesNav lang, "tic-tac-toe", games.shown %}
+
+<div class="gm-builder ttt-builder">
+  {#- without JavaScript: the note, a finished sample game (the build played it with the core itself) and one of its
+      question cards with the answer marked -#}
+  <div class="gm-nojs ttt-nojs section container-page pt-10 sm:pt-12" data-nojs-only>
+    <div class="panel-muted gm-nojs-note">
+      <p class="card-h"><span>{% icon "info", "size-5" %}</span>{{ "games.ui.nojs_title" | t(lang) }}</p>
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "ttt.nojs_text" | t(lang) }}</p>
+      {%- if psheet.ok %}
+      <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "ttt.print_nojs" | t(lang) }}</p>
+      {%- endif %}
+    </div>
+    {%- if sample.ok %}
+    <div class="ttt-sample" id="sample" role="group" aria-label="{{ 'ttt.sample' | t(lang) }}" data-pieces="vine">
+      <div class="ttt-board-wrap">
+        <div class="ttt-board is-sample" role="img" aria-label="{{ 'ttt.sample_board' | t(lang) }}" style="--n:{{ sample.n }}">
+          {%- for r in range(0, sample.n) %}
+          <div class="ttt-row">
+            {%- for c in range(0, sample.n) %}{% set cell = sample.cells[r * sample.n + c] %}
+            <div class="ttt-cell"><span class="ttt-sq{{ ' is-win' if cell.win }}" data-theme="{{ cell.theme if cell.piece == -1 }}">
+              {%- if cell.piece == -1 and cell.icon %}<span class="ttt-hint">{% icon cell.icon, "ttt-th is-on" %}</span>{% endif -%}
+              {%- if cell.piece != -1 %}<span class="ttt-pc is-p{{ cell.piece }} is-still">{{ pieceIcons() }}</span>{% endif -%}
+            </span></div>
+            {%- endfor %}
+          </div>
+          {%- endfor %}
+        </div>
+        {%- if sample.line | length > 1 %}
+        {%- set a = sample.line[0] %}{% set b = sample.line[sample.line | length - 1] %}
+        <svg class="ttt-vine is-on" viewBox="0 0 {{ sample.n * 100 }} {{ sample.n * 100 }}" aria-hidden="true" focusable="false">
+          <line class="ttt-vine-halo" x1="{{ (a % sample.n) * 100 + 50 }}" y1="{{ (a / sample.n) | int * 100 + 50 }}" x2="{{ (b % sample.n) * 100 + 50 }}" y2="{{ (b / sample.n) | int * 100 + 50 }}"/>
+          <line class="ttt-vine-path" x1="{{ (a % sample.n) * 100 + 50 }}" y1="{{ (a / sample.n) | int * 100 + 50 }}" x2="{{ (b % sample.n) * 100 + 50 }}" y2="{{ (b / sample.n) | int * 100 + 50 }}"/>
+        </svg>
+        {%- endif %}
+      </div>
+      {%- set sq = sample.question %}
+      {%- if sq %}
+      <div class="card ttt-sample-card" role="group" aria-labelledby="ttt-sample-q">
+        <p class="ttt-q-meta"><span class="ttt-q-ic" aria-hidden="true">{% icon sq.icon, "ttt-th is-on" %}</span><span>{{ "ttt.sample_card" | t(lang) }} · {{ ("ttt.ui.theme_" + sq.theme) | t(lang) }}</span></p>
+        <p class="ttt-q-text" id="ttt-sample-q">{{ sq.q[lang] }}</p>
+        <ol class="ttt-choices" role="list">
+          {%- for ch in sq.choices %}
+          <li><span class="ttt-choice{{ ' is-right' if loop.index0 == sq.right }}"><span class="ttt-choice-k" aria-hidden="true">{{ "ABCD"[loop.index0] }}</span><span class="ttt-choice-t">{{ ch[lang] }}</span>
+            {%- if loop.index0 == sq.right %}<span class="ttt-choice-mark">{% icon "check", "size-4" %}<span>{{ "ttt.sample_right" | t(lang) }}</span></span>{% endif %}</span></li>
+          {%- endfor %}
+        </ol>
+        {%- if sq.note[lang] %}<p class="ttt-q-note"><strong>{{ "ttt.ui.note" | t(lang) }}</strong> {{ sq.note[lang] }}</p>{% endif %}
+      </div>
+      {%- endif %}
+    </div>
+    {%- else %}
+    <p class="mt-4 text-muted">{{ "ttt.sample_none" | t(lang) }}</p>
+    {%- endif %}
+    {#- a board to print as it is (the print stage's sample sheet; areas/games.css: .gm-nojs > .gm-sample prints alone) -#}
+    {%- if psheet.ok %}
+    <div class="gm-sample ttt-psample" role="group" aria-label="{{ 'ttt.sample_print' | t(lang) }}">
+      <div class="gm-sample-stage">{{ boardSheet(psheet, lang) }}</div>
+    </div>
+    {%- endif %}
+  </div>
+
+  {#- (outside the component: shown when tic-tac-toe.js did not run — the component comes with x-ignore, which the
+      script takes away on alpine:init; without the script Alpine leaves it alone, and areas/tic-tac-toe.css hides it) -#}
+  <div class="container-page ttt-alert-wrap" data-js-only>
+    <div class="card card-pad gm-alert ttt-alert-load" x-data x-show="!window.GVTicTacToeReady" x-cloak role="alert">
+      <div>
+        <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+        <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+        <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ttt-app" data-js-only x-ignore x-data="ticTacToe('{{ lang }}')">
+    {#- (only on paper: the browser's own Print when the set has no page to print — no card fits the choices) -#}
+    <div class="ttt-print-empty" aria-hidden="true">
+      <p class="ttt-print-empty-h">{{ "ttt.title" | t(lang) }} · {{ "ttt.g_print" | t(lang) }}</p>
+      <p x-text="printNote() || ui('print_empty')"></p>
+    </div>
+    <div class="container-page" x-show="broken" x-cloak>
+      <div class="card card-pad gm-alert ttt-alert" role="alert">
+        <div>
+          <p class="card-h"><span>{% icon "triangle-alert", "size-5" %}</span>{{ "games.ui.broken_title" | t(lang) }}</p>
+          <p class="mt-2 max-w-2xl leading-relaxed text-muted">{{ "games.ui.broken_text" | t(lang) }}</p>
+          <button type="button" class="btn-secondary btn-sm mt-4" onclick="location.reload()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.reload" | t(lang) }}</button>
+        </div>
+      </div>
+    </div>
+    {#- ================= The game =================
+        .ttt-play is what presentation mode shows (full screen, or the page's own full view where the browser has none
+        for an element — an iPhone): the title, the scoreboard, the turn line, the board, the buttons and the question
+        dialog (a native <dialog>, inside it so it shows in full screen too). The board is a grid (role="grid") with ONE
+        Tab stop: the arrows move between its squares (tic-tac-toe.js cellKey); each square says in words what is on it.
+        While the computer plays, a question is open or the game is over, a square says aria-disabled — never disabled,
+        which would drop the keyboard's focus. -#}
+    <section id="play" class="section container-page pt-10 sm:pt-12 ttt-play-sec" aria-labelledby="play-title" x-show="!broken">
+      {{ ui.sectionHead("ttt.play_title" | t(lang), "ttt.play_sub" | t(lang), "", "", "grape", { eyebrow: "ttt.play_eyebrow" | t(lang), tone: "text-grape", id: "play-title", lang: lang }) }}
+      <div class="ttt-play-grid">
+        <div class="ttt-play" x-ref="play" :data-pieces="gs.pieces || 'vine'" :class="{ 'is-presenting': presenting, 'is-own': ownView }" :role="presenting ? 'dialog' : null" :aria-modal="ownView ? 'true' : null" :aria-label="presenting ? word('present') : null">
+          <p class="ttt-title" x-show="presenting" x-cloak>{{ "ttt.title" | t(lang) }}</p>
+          {#- the scoreboard: each side's piece, name and wins; whose turn in words ("Turn"), not by colour alone. A screen
+              reader hears each side as one line ("Grapes: 1 game won (turn)" — scoreSr), not the loose name, badge and
+              number -#}
+          <div class="ttt-score" role="group" aria-label="{{ 'ttt.score_label' | t(lang) }}">
+            {%- for p in [0, 1] %}
+            <div class="ttt-side is-p{{ p }}" :class="{ 'is-turn': isTurn({{ p }}) }">
+              <span class="sr-only" x-text="scoreSr({{ p }})"></span>
+              <span class="ttt-mini ttt-pc is-p{{ p }} is-still" aria-hidden="true">{{ pieceIcons() }}</span>
+              <span class="ttt-side-t" aria-hidden="true">
+                <span class="ttt-side-name" x-text="shortName({{ p }})"></span>
+                <span class="ttt-turn-badge" x-show="isTurn({{ p }})" x-cloak>{% icon "chevrons-down", "size-3.5" %}{{ "ttt.turn_badge" | t(lang) }}</span>
+              </span>
+              <span class="ttt-side-n" x-text="wins({{ p }})" aria-hidden="true">0</span>
+            </div>
+            {%- if p == 0 %}
+            <div class="ttt-draws"><span class="ttt-draws-l">{{ "ttt.draws" | t(lang) }}</span><span class="ttt-draws-n" x-text="sr ? sr.draws : 0">0</span></div>
+            {%- endif %}
+            {%- endfor %}
+          </div>
+          <p class="ttt-game-line" x-text="gameLine()"></p>
+          <p class="ttt-turn" x-show="!blocked" :class="{ 'is-over': st && st.over, 'is-win': st && st.over && st.winner >= 0 }">
+            <span class="ttt-mini ttt-pc is-still" :class="'is-p' + turnPiece()" x-show="turnPiece() >= 0" aria-hidden="true">{{ pieceIcons() }}</span>
+            <span class="ttt-turn-t" x-text="turnLine()"></span>
+          </p>
+
+          <div class="ttt-board-box">
+            <div class="ttt-board-wrap" :class="{ 'is-blocked': blocked }">
+              <div class="ttt-board" role="grid" x-ref="board" x-show="!blocked" :aria-label="boardLabel()" :aria-rowcount="n()" :aria-colcount="n()" :style="'--n:' + n()" :data-n="n()">
+                <template x-for="r in n()" :key="'r' + n() + ':' + r">
+                  <div class="ttt-row" role="row">
+                    <template x-for="c in n()" :key="'c' + n() + ':' + r + ':' + c">
+                      <div class="ttt-cell" role="gridcell" x-data="{ i: cellOf(r, c) }">
+                        <button type="button" class="ttt-sq" :data-i="i" :data-theme="themeOf(i)" :tabindex="focus === i ? 0 : -1"
+                          :aria-label="cellLabel(i)" :aria-disabled="playable(i) ? null : 'true'" :data-tip="themeOf(i) ? themeWord(themeOf(i)) : null"
+                          :class="{ 'is-open': playable(i), 'is-win': isWin(i), 'is-wilting': wiltingCell() === i, 'is-last': isLast(i) }"
+                          @click="choose(i)" @keydown="cellKey($event, i)" @focus="focus = i">
+                          <span class="ttt-hint" aria-hidden="true">{{ themeIconSet() }}</span>
+                          <template x-if="pieceAt(i) !== -1">
+                            <span class="ttt-pc" :class="'is-p' + pieceAt(i)" aria-hidden="true">{{ pieceIcons() }}</span>
+                          </template>
+                          <template x-if="fall && fall.cell === i">
+                            <span class="ttt-pc ttt-fall" :class="'is-p' + fall.player" aria-hidden="true">{{ pieceIcons() }}</span>
+                          </template>
+                          <span class="ttt-wilt" aria-hidden="true">{% icon "hourglass", "size-4" %}<span class="ttt-wilt-t">{{ "ttt.ui.wilting" | t(lang) }}</span></span>
+                        </button>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+              </div>
+              <svg class="ttt-vine" x-ref="vine" aria-hidden="true" focusable="false"></svg>
+              <div class="ttt-party" x-ref="party" aria-hidden="true"></div>
+              {#- Questions with too few cards: no game — say why, and where to change it -#}
+              <div class="ttt-blocked" x-show="blocked" x-cloak role="status">
+                <p class="ttt-blocked-t">{% icon "circle-alert", "size-5 shrink-0" %}<span>{{ "ttt.blocked" | t(lang) }}</span></p>
+                <p class="gm-help" x-text="readyLine()"></p>
+                <a class="btn-secondary btn-sm" href="#ttt-cards">{% icon "arrow-down", "size-4" %} {{ "ttt.blocked_go" | t(lang) }}</a>
+              </div>
+            </div>
+          </div>
+
+          {#- (Questions on) what the small icons on the empty squares mean: the themes of the cards on the board, in the
+              themes' order — the squares' names say it to a screen reader -#}
+          <ul class="ttt-key" role="list" aria-hidden="true" x-show="!blocked && boardThemes().length" x-cloak>
+            <template x-for="t in boardThemes()" :key="t">
+              <li class="ttt-key-i" :data-theme="t"><span class="ttt-hint">{{ themeIconSet() }}</span><span x-text="themeWord(t)"></span></li>
+            </template>
+          </ul>
+          <p class="ttt-series" x-show="sr && sr.over && seriesLine()" x-cloak>{% icon "trophy", "size-5 shrink-0" %}<span x-text="seriesLine()"></span></p>
+          <div class="ttt-controls">
+            <button type="button" class="btn-primary ttt-next" x-ref="nextBtn" x-show="st && st.over && sr && !sr.over" x-cloak @click="nextGame()">{% icon "arrow-right", "size-4" %} {{ "ttt.next_game" | t(lang) }}</button>
+            <button type="button" class="ttt-new" :class="sr && sr.over ? 'btn-primary' : 'btn-secondary'" x-ref="seriesBtn" @click="newSeries(false)">{% icon "rotate-ccw", "size-4" %} {{ "ttt.new_series" | t(lang) }}</button>
+            <button type="button" class="btn-ghost btn-sm ttt-leave" x-show="presenting" x-cloak @click="present(false)">{% icon "minimize-2", "size-4" %} {{ "games.ui.present_exit" | t(lang) }}</button>
+          </div>
+          <p class="ttt-note" x-show="note" x-cloak>{% icon "shuffle", "size-4 shrink-0" %}<span x-text="note"></span></p>
+          <div class="ttt-pending" x-show="pending" x-cloak>
+            <p>{% icon "sliders-horizontal", "size-4 shrink-0" %}<span>{{ "ttt.pending" | t(lang) }}</span></p>
+            <button type="button" class="btn-secondary btn-sm" @click="newSeries(false)">{{ "ttt.pending_go" | t(lang) }}</button>
+          </div>
+          {#- "© 2026 grapevine.neta65.org", small (in presentation mode the last thing on the screen) -#}
+          <p class="ttt-copy" x-text="copyright()"></p>
+
+          {#- The question (Questions on): modal while it is open. Its name is the question, its description the line
+              above it (whose question, the theme, the square). The choices are buttons (1–4 or A–D on a keyboard); one
+              "Ask for help" took away is disabled in its place, "(taken away)"; after an answer every choice says
+              aria-disabled, the right one is marked ✓ "right answer" and the one chosen ✗ "chosen" (not colour alone),
+              the status line says the verdict (role="status") and Continue has the focus. Esc: back to the board before
+              an answer (tic-tac-toe.js cancel). -#}
+          <dialog class="ttt-dlg" x-ref="dlg" aria-labelledby="ttt-q-h" aria-describedby="ttt-q-meta" @cancel="cancel($event)" @close="closed()" @keydown="dlgKey($event)">
+            <div class="ttt-dlg-card" :data-theme="q ? q.data.theme : ''" :data-phase="q ? q.phase : ''">
+              <p class="ttt-q-meta" id="ttt-q-meta">
+                <span class="ttt-q-ic" aria-hidden="true">{{ themeIconSet() }}</span>
+                <span class="ttt-q-who" x-text="qWho()"></span>
+                <span class="ttt-q-where"><span x-text="qTheme()"></span> · <span x-text="qWhere()"></span></span>
+              </p>
+              <h2 class="ttt-q-text" id="ttt-q-h" tabindex="-1" x-ref="qText">
+                <span class="ttt-q-main" :lang="qLangs()[0]" x-text="qText(0)"></span>
+                <span class="ttt-q-alt" x-show="both()" :lang="qLangs()[1]" x-text="qText(1)"></span>
+              </h2>
+              <ol class="ttt-choices" role="list">
+                <template x-for="(c, i) in (q ? q.data.choices : [])" :key="(q ? q.data.id + ':' + q.data.cell : '') + ':' + i">
+                  <li>
+                    <button type="button" class="ttt-choice" :data-k="i" :class="choiceState(i)" :disabled="isOut(i)" :aria-disabled="q && q.phase !== 'ask' ? 'true' : null" @click="answer(i)">
+                      <span class="ttt-choice-k" aria-hidden="true" x-text="letter(i)"></span>
+                      {#- (the marks under the answer, in its column: on a narrow phone with large text they wrap with it and
+                          never squeeze it to a letter a line) -#}
+                      <span class="ttt-choice-t">
+                        <span :lang="qLangs()[0]" x-text="choiceText(i, 0)"></span>
+                        <span class="ttt-choice-alt" x-show="both()" :lang="qLangs()[1]" x-text="choiceText(i, 1)"></span>
+                        <span class="ttt-choice-mark is-right" x-show="choiceState(i) === 'is-right'">{% icon "check", "size-5" %}<span x-text="ui('mark_right')"></span></span>
+                        <span class="ttt-choice-mark is-picked" x-show="choiceState(i) === 'is-picked'">{% icon "x", "size-5" %}<span x-text="ui('mark_picked')"></span></span>
+                        <span class="ttt-choice-mark is-out" x-show="choiceState(i) === 'is-out'" x-text="'(' + ui('taken') + ')'"></span>
+                      </span>
+                    </button>
+                  </li>
+                </template>
+              </ol>
+              <p class="ttt-q-status" role="status" :class="[q && q.phase === 'done' ? (q.right ? 'is-right' : 'is-wrong') : '', qStatus() ? '' : 'is-empty']">
+                <span class="ttt-q-status-ic" x-show="q && q.phase === 'done' && q.right" aria-hidden="true">{% icon "sparkles", "size-5" %}</span>
+                <span class="ttt-q-status-ic" x-show="q && q.phase === 'choosing'" aria-hidden="true">{% icon "loader", "size-5 ttt-spin" %}</span>
+                <span x-text="qStatus()"></span>
+              </p>
+              <div class="ttt-q-note" x-show="hasNote()">
+                <p><strong>{{ "ttt.ui.note" | t(lang) }}</strong> <span :lang="qLangs()[0]" x-text="noteText(0)"></span></p>
+                <p class="ttt-q-alt" x-show="both() && noteText(1)" :lang="qLangs()[1]" x-text="noteText(1)"></p>
+              </div>
+              <div class="ttt-q-tools" x-show="q && q.phase === 'ask'">
+                <button type="button" class="btn-secondary btn-sm ttt-help" :aria-disabled="helpOff() ? 'true' : null" aria-describedby="ttt-help-hint" @click="askHelp()">{% icon "life-buoy", "size-4" %} {{ "ttt.ui.help" | t(lang) }}</button>
+                <button type="button" class="btn-ghost btn-sm ttt-back" @click="leaveQuestion()">{% icon "arrow-left", "size-4" %} {{ "ttt.ui.back" | t(lang) }}</button>
+                <p class="gm-help ttt-help-hint" id="ttt-help-hint" x-text="helpUsed() ? ui('help_used') : ui('help_hint')"></p>
+              </div>
+              <div class="ttt-q-go" x-show="q && q.phase === 'done'">
+                <button type="button" class="btn-primary ttt-cont" x-ref="contBtn" @click="goOn()">{{ "ttt.ui.continue" | t(lang) }} {% icon "arrow-right", "size-4" %}</button>
+              </div>
+              <p class="ttt-q-keys" x-show="q && q.phase === 'ask'" x-text="q ? ui('keys', { n: q.data.choices.length }) : ''"></p>
+            </div>
+          </dialog>
+        </div>
+
+        <div class="ttt-aside">
+          <div class="card card-pad ttt-table">
+            <h3 class="h-card">{{ "ttt.now_title" | t(lang) }}</h3>
+            <p class="ttt-now" x-text="nowLine()"></p>
+            <a class="link ttt-now-go" href="#setup">{% icon "sliders-horizontal", "size-4" %} {{ "ttt.now_change" | t(lang) }}</a>
+            <button type="button" class="btn-secondary ttt-present-btn" x-ref="presentBtn" @click="present(true)">{% icon "maximize-2", "size-4" %} {{ "games.ui.present" | t(lang) }}</button>
+            <p class="gm-help ttt-offline">{% icon "wifi-off", "size-4 shrink-0" %}<span>{{ "games.ui.offline" | t(lang) }}</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {#- ================= Make it yours =================
+        The games' builder frame (areas/games.css: gm-group, gm-seg, gm-chips …), in two columns from 1024px. Every change
+        goes through GVTicTacToe.normalize; before the first move of a series it starts again at once, later the board
+        says the new settings start with the next series. Kept in this browser; a link holds them (never the names). -#}
+    <section id="setup" class="section section-band ttt-setup-sec" aria-labelledby="setup-title" x-show="!broken">
+      <div class="container-page">
+        {{ ui.sectionHead("ttt.setup_title" | t(lang), "ttt.setup_sub" | t(lang), "", "", "sliders-horizontal", { eyebrow: "ttt.setup_eyebrow" | t(lang), tone: "text-lv", id: "setup-title", lang: lang }) }}
+        {#- (a change after the series' first move waits for the next series: said here too — the board's own notice is
+            out of sight from here — and it stays in sight under the header while the settings scroll by) -#}
+        <div class="ttt-pending ttt-pending-setup" x-show="pending" x-cloak>
+          <p>{% icon "sliders-horizontal", "size-4 shrink-0" %}<span>{{ "ttt.pending" | t(lang) }}</span></p>
+          <button type="button" class="btn-secondary btn-sm" @click="newSeries(false)">{{ "ttt.pending_go" | t(lang) }}</button>
+        </div>
+        <div class="ttt-setup">
+          {#- 1. Who plays -#}
+          <fieldset class="card gm-group">
+            <legend class="gm-legend"><span class="step-num" aria-hidden="true">1</span><span>{{ "ttt.g_players" | t(lang) }}</span></legend>
+            <div class="gm-fields">
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-players-l">{{ "ttt.f_players" | t(lang) }}</p>
+                <div class="gm-seg ttt-seg-wide" role="group" aria-labelledby="ttt-players-l" aria-describedby="ttt-players-help">
+                  <button type="button" :aria-pressed="String(s.players === 1)" @click="set('players', 1)">{% icon "user", "size-4" %} {{ "ttt.players_1" | t(lang) }}</button>
+                  <button type="button" :aria-pressed="String(s.players === 2)" @click="set('players', 2)">{% icon "users", "size-4" %} {{ "ttt.players_2" | t(lang) }}</button>
+                </div>
+                <p id="ttt-players-help" class="gm-help">{{ "ttt.players_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row" x-show="s.players === 1">
+                <p class="gm-label" id="ttt-ai-l">{{ "ttt.f_ai" | t(lang) }}</p>
+                <div class="gm-seg" role="group" aria-labelledby="ttt-ai-l" aria-describedby="ttt-ai-help">
+                  {%- for lv in ["easy", "medium", "hard"] %}
+                  <button type="button" :aria-pressed="String(s.ai === '{{ lv }}')" @click="set('ai', '{{ lv }}')">{{ ("ttt.ui.level_" + lv) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+                <p id="ttt-ai-help" class="gm-help">{{ "ttt.ai_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label">{{ "ttt.f_names" | t(lang) }}</p>
+                <div class="ttt-names">
+                  {%- for p in [0, 1] %}
+                  <div class="ttt-name"{% if p == 1 %} x-show="s.players === 2"{% endif %}>
+                    <label class="ttt-name-l" for="ttt-name-{{ p }}"><span class="ttt-mini ttt-pc is-p{{ p }} is-still" aria-hidden="true">{{ pieceIcons() }}</span><span x-text="nameLabel({{ p }})"></span></label>
+                    <input id="ttt-name-{{ p }}" class="input" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ttt-names-help" x-effect="keepName($el, {{ p }})" @input="setName({{ p }}, $event.target.value)">
+                  </div>
+                  {%- endfor %}
+                </div>
+                <p id="ttt-names-help" class="gm-anon-note mt-2">{% icon "shield-check", "size-4 shrink-0 text-vine" %}<span>{{ "ttt.names_help" | t(lang) }}</span></p>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-start-l">{{ "ttt.f_start" | t(lang) }}</p>
+                <div class="gm-seg" role="group" aria-labelledby="ttt-start-l" aria-describedby="ttt-start-help">
+                  <button type="button" :aria-pressed="String(s.start === 'p1')" @click="set('start', 'p1')" x-text="startWord(0)"></button>
+                  <button type="button" :aria-pressed="String(s.start === 'p2')" @click="set('start', 'p2')" x-text="startWord(1)"></button>
+                  <button type="button" :aria-pressed="String(s.start === 'alternate')" @click="set('start', 'alternate')">{{ "ttt.ui.take_turns" | t(lang) }}</button>
+                </div>
+                <p id="ttt-start-help" class="gm-help">{{ "ttt.start_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-best-l">{{ "ttt.f_best" | t(lang) }}</p>
+                <div class="gm-seg" role="group" aria-labelledby="ttt-best-l" aria-describedby="ttt-best-help">
+                  {%- for b in [1, 3, 5] %}
+                  <button type="button" :aria-pressed="String(s.best === {{ b }})" @click="set('best', {{ b }})">{{ ("ttt.best_" + b) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+                <p id="ttt-best-help" class="gm-help">{{ "ttt.best_help" | t(lang) }}</p>
+              </div>
+            </div>
+          </fieldset>
+
+          {#- 2. The vineyard -#}
+          <fieldset class="card gm-group">
+            <legend class="gm-legend"><span class="step-num" aria-hidden="true">2</span><span>{{ "ttt.g_board" | t(lang) }}</span></legend>
+            <div class="gm-fields">
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-size-l">{{ "ttt.f_size" | t(lang) }}</p>
+                <div class="gm-seg ttt-seg-wide" role="group" aria-labelledby="ttt-size-l" aria-describedby="ttt-size-help">
+                  {%- for n in [3, 4, 5] %}
+                  <button type="button" :aria-pressed="String(s.size === {{ n }})" @click="set('size', {{ n }})">{{ ("ttt.size_" + n) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+                <p id="ttt-size-help" class="gm-help">{{ "ttt.size_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-pieces-l">{{ "ttt.f_pieces" | t(lang) }}</p>
+                <div class="gm-chips" role="group" aria-labelledby="ttt-pieces-l" aria-describedby="ttt-pieces-help">
+                  <button type="button" class="chip" :aria-pressed="String(s.pieces === 'vine')" @click="set('pieces', 'vine')">{% icon "grape", "size-4" %}{% icon "leaf", "size-4" %}{{ "ttt.pieces_vine" | t(lang) }}</button>
+                  <button type="button" class="chip" :aria-pressed="String(s.pieces === 'table')" @click="set('pieces', 'table')">{% icon "coffee", "size-4" %}{% icon "book-open", "size-4" %}{{ "ttt.pieces_table" | t(lang) }}</button>
+                </div>
+                <p id="ttt-pieces-help" class="gm-help">{{ "ttt.pieces_help" | t(lang) }}</p>
+              </div>
+            </div>
+          </fieldset>
+
+          {#- 3. Twists -#}
+          <fieldset class="card gm-group">
+            <legend class="gm-legend"><span class="step-num" aria-hidden="true">3</span><span>{{ "ttt.g_twists" | t(lang) }}</span></legend>
+            <div class="gm-fields">
+              <div class="gm-field-row">
+                <label class="gm-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="ttt-q-help" :checked="s.questions" @change="set('questions', $event.target.checked)"><span>{% icon "circle-help", "size-4 inline -mt-0.5 text-grape" %} {{ "ttt.f_questions" | t(lang) }}</span></label>
+                <p id="ttt-q-help" class="gm-help gm-indent">{{ "ttt.questions_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row">
+                <label class="gm-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="ttt-h-help" :checked="s.harvest" @change="set('harvest', $event.target.checked)"><span>{% icon "sprout", "size-4 inline -mt-0.5 text-vine" %} {{ "ttt.f_harvest" | t(lang) }}</span></label>
+                <p id="ttt-h-help" class="gm-help gm-indent">{{ "ttt.harvest_help" | t(lang) }}</p>
+              </div>
+            </div>
+          </fieldset>
+
+          {#- 4. Question cards: their language (apart from the page's), level and themes — each chip with its count. With
+              Questions off they still choose the printed cards (5): greyed out only when no card prints -#}
+          <fieldset class="card gm-group" id="ttt-cards" :disabled="!s.questions && s.pwhat === 'board'">
+            <legend class="gm-legend"><span class="step-num" aria-hidden="true">4</span><span>{{ "ttt.g_cards" | t(lang) }}</span></legend>
+            <div class="gm-fields">
+              <p class="gm-help" x-show="!s.questions && s.pwhat === 'board'" x-cloak>{{ "ttt.cards_off" | t(lang) }}</p>
+              <p class="gm-help ttt-cards-print" x-show="!s.questions && s.pwhat !== 'board'" x-cloak>{{ "ttt.cards_print_only" | t(lang) }}</p>
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-qlang-l">{{ "ttt.f_qlang" | t(lang) }}</p>
+                <div class="gm-chips" role="group" aria-labelledby="ttt-qlang-l" aria-describedby="ttt-qlang-help">
+                  {%- for l in [lang, otherLang] %}
+                  <button type="button" class="chip" lang="{{ l }}" :aria-pressed="String(s.qlang === '{{ l }}')" @click="set('qlang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
+                  {%- endfor %}
+                  <button type="button" class="chip" :aria-pressed="String(s.qlang === 'both')" @click="set('qlang', 'both')">{% icon "languages", "size-4" %}{{ "ttt.qlang_both" | t(lang) }}</button>
+                </div>
+                <p id="ttt-qlang-help" class="gm-help">{{ "ttt.qlang_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-qlevel-l">{{ "ttt.f_qlevel" | t(lang) }}</p>
+                <div class="gm-seg" role="group" aria-labelledby="ttt-qlevel-l" aria-describedby="ttt-qlevel-help">
+                  {%- for lv in ["easy", "medium", "hard"] %}
+                  <button type="button" :aria-pressed="String(s.qlevel === '{{ lv }}')" @click="set('qlevel', '{{ lv }}')">{{ ("ttt.qlevel_" + lv) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+                <p id="ttt-qlevel-help" class="gm-help">{{ "ttt.qlevel_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-themes-l">{{ "ttt.f_themes" | t(lang) }}</p>
+                <div class="gm-chips ttt-themes" role="group" aria-labelledby="ttt-themes-l" aria-describedby="ttt-themes-help ttt-ready">
+                  {%- for t in themeIcons %}
+                  <button type="button" class="chip" data-theme="{{ t[0] }}" :aria-pressed="String(!isOff('{{ t[0] }}'))" :aria-label="themeSr('{{ t[0] }}')" @click="toggleTheme('{{ t[0] }}')">{% icon t[1], "size-4" %}<span>{{ ("ttt.ui.theme_" + t[0]) | t(lang) }}</span><span class="gm-chip-n" x-text="themeCount('{{ t[0] }}')"></span></button>
+                  {%- endfor %}
+                </div>
+                <p id="ttt-themes-help" class="gm-help">{{ "ttt.themes_help" | t(lang) }}</p>
+                <p id="ttt-ready" class="gm-count ttt-ready" :class="readyNow().ok ? '' : 'is-short'" aria-live="polite" x-text="readyLine()"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          {#- 5. Print a table set (SPEC §G.4: for a table with no screen) — what prints, the board's size (at first the
+              game's), the language (at first the cards'), how many cards and their code (the same code, the same cards),
+              the Meetings & contact strip (greyed out and on while the owner requires it on every page: round 44), the
+              paper; Print (tic-tac-toe.js printNow: the pages in #ttt-print, then GVGamesUI.print). The pieces, the
+              cards' level and themes are the game's (above). Never a different game on the screen (GVTicTacToe
+              PRINT_KEYS) -#}
+          <fieldset class="card gm-group ttt-print-group" id="ttt-printset">
+            <legend class="gm-legend"><span class="step-num" aria-hidden="true">5</span><span>{{ "ttt.g_print" | t(lang) }}</span></legend>
+            <div class="gm-fields">
+              <p class="gm-help ttt-print-intro">{{ "ttt.print_intro" | t(lang) }}</p>
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-pwhat-l">{{ "ttt.f_pwhat" | t(lang) }}</p>
+                <div class="gm-seg" role="group" aria-labelledby="ttt-pwhat-l">
+                  {%- for o in ["board", "cards", "both"] %}
+                  <button type="button" :aria-pressed="String(s.pwhat === '{{ o }}')" @click="set('pwhat', '{{ o }}')">{{ ("ttt.pwhat_" + o) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+              </div>
+              <div class="gm-field-row" x-show="s.pwhat !== 'cards'">
+                <p class="gm-label" id="ttt-psize-l">{{ "ttt.f_psize" | t(lang) }}</p>
+                <div class="gm-seg" role="group" aria-labelledby="ttt-psize-l" aria-describedby="ttt-psize-help">
+                  {%- for n in [3, 4, 5] %}
+                  <button type="button" :aria-pressed="String(printSize() === {{ n }})" @click="set('psize', {{ n }})">{{ ("ttt.psize_" + n) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+                <p id="ttt-psize-help" class="gm-help">{{ "ttt.psize_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-plang-l">{{ "ttt.f_plang" | t(lang) }}</p>
+                <div class="gm-chips" role="group" aria-labelledby="ttt-plang-l" aria-describedby="ttt-plang-help">
+                  {%- for l in [lang, otherLang] %}
+                  <button type="button" class="chip" lang="{{ l }}" :aria-pressed="String(printLang() === '{{ l }}')" @click="set('plang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
+                  {%- endfor %}
+                  <button type="button" class="chip" :aria-pressed="String(printLang() === 'both')" @click="set('plang', 'both')">{% icon "languages", "size-4" %}{{ "ttt.qlang_both" | t(lang) }}</button>
+                </div>
+                <p id="ttt-plang-help" class="gm-help">{{ "ttt.plang_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row" x-show="s.pwhat !== 'board'">
+                <p class="gm-label" id="ttt-pcount-l">{{ "ttt.f_pcount" | t(lang) }}</p>
+                <div class="gm-seg" role="group" aria-labelledby="ttt-pcount-l" aria-describedby="ttt-pcount-help">
+                  {%- for n in [9, 18, 27, 36] %}
+                  <button type="button" :aria-pressed="String(s.pcount === {{ n }})" @click="set('pcount', {{ n }})">{{ n }}</button>
+                  {%- endfor %}
+                  <button type="button" :aria-pressed="String(s.pcount === 0)" @click="set('pcount', 0)" x-text="allLabel()"></button>
+                </div>
+                <p id="ttt-pcount-help" class="gm-help">{{ "ttt.pcount_help" | t(lang) }}</p>
+              </div>
+              <div class="gm-field-row" x-show="s.pwhat !== 'board'">
+                <label class="gm-label" for="ttt-pcode">{{ "games.ui.code" | t(lang) }}</label>
+                <div class="gm-code-row">
+                  <input id="ttt-pcode" class="input gm-code" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="ttt-pcode-help" :aria-invalid="codeErr ? 'true' : null" :value="codeDraft" @input="codeDraft = $event.target.value" @change="codeDone()" @keydown.enter.prevent="codeDone()">
+                  <button type="button" class="btn-secondary btn-sm" @click="newCode()">{% icon "dices", "size-4" %} {{ "games.ui.new_code" | t(lang) }}</button>
+                </div>
+                <p id="ttt-pcode-help" class="gm-help"><span x-show="!codeErr">{{ "games.ui.code_help" | t(lang) }}</span><span class="is-err" x-show="codeErr" x-cloak>{{ "games.ui.code_bad" | t(lang) }}</span></p>
+              </div>
+              {{ gm.infoSwitch(lang) }}
+              <div class="gm-field-row">
+                <p class="gm-label" id="ttt-paper-l">{{ "games.ui.paper" | t(lang) }}</p>
+                <div class="gm-chips" role="group" aria-labelledby="ttt-paper-l">
+                  {%- for p in ["letter", "a4"] %}
+                  <button type="button" class="chip" :aria-pressed="String(s.paper === '{{ p }}')" @click="set('paper', '{{ p }}')">{{ ("games.ui.paper_" + p) | t(lang) }}</button>
+                  {%- endfor %}
+                </div>
+              </div>
+              <div class="ttt-print-go">
+                <div class="gm-actions">
+                  <button type="button" class="btn-primary gm-print-btn ttt-print-btn" x-ref="printBtn" :disabled="!printOk()" :aria-disabled="busy ? 'true' : null" @click="printNow()">{% icon "printer", "size-4" %} {{ "ttt.print_btn" | t(lang) }}</button>
+                </div>
+                <p class="gm-sheet-line" x-show="printOk()" x-text="printLine()"></p>
+                {#- (fewer cards than asked, or none: said when it changes) -#}
+                <p class="gm-help ttt-print-note" role="status" :class="printOk() ? '' : 'is-err'" x-text="printNote()"></p>
+                <p class="gm-busy" x-show="busy" x-cloak role="status">{{ "games.ui.busy" | t(lang) }}</p>
+                <div class="gm-pdf">
+                  <p class="gm-help">{% icon "file-down", "size-4 shrink-0" %}<span>{{ "ttt.print_help" | t(lang) }}</span></p>
+                  <details class="gm-pdf-more">
+                    <summary>{{ "games.ui.print_more" | t(lang) }}</summary>
+                    <p class="gm-help">{{ "games.ui.print_help_more" | t(lang) }}</p>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          {#- Keep it, share it: the link (never the names), Start over -#}
+          <div class="card gm-group ttt-keep">
+            <h3 class="gm-legend"><span class="step-num" aria-hidden="true">{% icon "link", "size-4" %}</span><span>{{ "ttt.g_link" | t(lang) }}</span></h3>
+            <div class="gm-fields">
+              <div class="gm-actions">
+                <button type="button" class="btn-secondary btn-sm" @click="copyLink($el)">{% icon "link", "size-4" %} {{ "games.ui.copy_link" | t(lang) }}</button>
+                <button type="button" class="btn-ghost btn-sm" x-ref="overBtn" @click="askStartOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.start_over" | t(lang) }}</button>
+              </div>
+              <label class="sr-only" for="ttt-link">{{ "games.ui.link_field" | t(lang) }}</label>
+              <input id="ttt-link" class="input gm-link-field" type="text" readonly hidden x-ref="linkField">
+              <div class="gm-confirm" x-show="asking" x-cloak role="group" aria-labelledby="ttt-over-q" @keydown.escape.prevent.stop="keepSettings()">
+                <p id="ttt-over-q" class="gm-confirm-q">{{ "games.ui.over_q" | t(lang) }}</p>
+                <div class="gm-confirm-btns">
+                  <button type="button" class="btn-ghost btn-sm text-danger" @click="startOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.over_yes" | t(lang) }}</button>
+                  <button type="button" class="btn-secondary btn-sm" x-ref="overNo" @click="keepSettings()">{{ "games.ui.over_no" | t(lang) }}</button>
+                </div>
+              </div>
+              <p class="gm-saved gm-help">{% icon "lock", "size-3 inline -mt-0.5" %} {{ "games.ui.saved_note" | t(lang) }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{#- ================= How to play (plain HTML: there without JavaScript too) ================= -#}
+<section id="how" class="section container-page" aria-labelledby="how-title">
+  {{ ui.sectionHead("ttt.how_title" | t(lang), "ttt.how_sub" | t(lang), "", "", "book-open-text", { eyebrow: "ttt.how_eyebrow" | t(lang), tone: "text-gv", id: "how-title", lang: lang }) }}
+  <div class="ttt-how">
+    <ol class="ttt-rules">
+      {%- for r in [["grape", "bg-grape-soft text-grape"], ["circle-help", "bg-gv-soft text-gv"], ["life-buoy", "bg-lv-soft text-lv"], ["sprout", "bg-vine-soft text-vine"], ["monitor", "bg-gv-soft text-gv"], ["trophy", "bg-grape-soft text-grape"]] %}
+      <li class="card card-pad ttt-rule">
+        <span class="ttt-rule-ic {{ r[1] }}" aria-hidden="true">{% icon r[0], "size-5" %}</span>
+        <p class="ttt-rule-t">{{ ("ttt.how" + loop.index) | t(lang) }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+    <div class="card card-pad ttt-keys">
+      <h3 class="h-card flex items-center gap-2">{% icon "keyboard", "size-5 text-gv" %}<span>{{ "ttt.keys_title" | t(lang) }}</span></h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted">{{ "ttt.keys1" | t(lang) }}</p>
+      <p class="mt-2 text-sm leading-relaxed text-muted">{{ "ttt.keys2" | t(lang) }}</p>
+    </div>
+  </div>
+</section>
+
+{#- ================= Tips ================= -#}
+<section id="tips" class="section section-band" aria-labelledby="tips-title">
+  <div class="container-page">
+    {{ ui.sectionHead("ttt.tips_title" | t(lang), "ttt.tips_sub" | t(lang), "", "", "lightbulb", { eyebrow: "ttt.tips_eyebrow" | t(lang), tone: "text-vine", id: "tips-title", lang: lang }) }}
+    <ul class="grid-cards-4" role="list">
+      {%- for tip in [["handshake", "bg-grape-soft text-grape"], ["presentation", "bg-gv-soft text-gv"], ["calendar-check", "bg-lv-soft text-lv"], ["wifi-off", "bg-vine-soft text-vine"]] %}
+      <li class="card card-pad">
+        <span class="grid size-11 place-items-center rounded-xl {{ tip[1] }}">{% icon tip[0], "size-5" %}</span>
+        <h3 class="h-card mt-3">{{ ("ttt.tip" + loop.index + "_t") | t(lang) }}</h3>
+        <p class="mt-1 text-sm leading-relaxed text-muted">{{ ("ttt.tip" + loop.index) | t(lang) }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="mt-6 flex max-w-3xl items-start gap-2 text-sm leading-relaxed text-muted">{% icon "shield-check", "mt-0.5 size-4 shrink-0 text-vine" %}<span>{{ "ttt.tip_anon" | t(lang) }}</span></p>
+  </div>
+</section>
+
+{#- ================= Next steps ================= -#}
+<section id="next" class="section" aria-labelledby="next-title">
+  <div class="container-page">
+    {{ ui.sectionHead("ttt.next_title" | t(lang), "ttt.next_sub" | t(lang), "", "", "compass", { eyebrow: "common.next_steps" | t(lang), id: "next-title", lang: lang }) }}
+    {{ ui.nextSteps([
+      { href: "/games/" | lurl(lang), title: "games.more" | t(lang), text: ui.gamesMore("tic-tac-toe", lang), cta: "games.more_cta" | t(lang), icon: "dices", tone: "grape" },
+      { href: "/contribute/" | lurl(lang), title: "nav.contribute" | t(lang), text: "ttt.ns_story" | t(lang), cta: "ttt.ns_story_cta" | t(lang), icon: "pen-line", tone: "lv" },
+      { href: "/events/" | lurl(lang), title: "nav.events" | t(lang), text: "ttt.ns_events" | t(lang), cta: "ttt.ns_events_cta" | t(lang), icon: "calendar-days", tone: "gv" },
+      { href: "/about/" | lurl(lang), title: "nav.about" | t(lang), text: "ttt.ns_about" | t(lang), cta: "ttt.ns_about_cta" | t(lang), icon: "info", tone: "vine" }
+    ], lang) }}
+  </div>
+</section>
+
+{#- ================= For the script =================
+    The question cards (ticTacToe.items, checked at build), the script's words (ttt.ui.*, the page's language) and a
+    printed set's words in both languages (ttt.sheet.*: a set's language is chosen apart from the page's) in #ttt-data;
+    the icons the celebration and the printed pages copy (#ttt-icons: copied by the script, never written as HTML —
+    the pieces, the grapes of a page's head, the scissors, each theme's); the print-only container (#ttt-print: a
+    child of <main>, so the print rules leave out everything else — areas/games.css). -#}
+<script type="application/json" id="ttt-data">{{ {
+  items: ticTacToe.items or [],
+  ui: "ttt.ui." | tGroup(lang),
+  sheet: { en: "ttt.sheet." | tGroup("en"), es: "ttt.sheet." | tGroup("es") }
+} | jsonScript | safe }}</script>
+<template id="ttt-icons">
+  {%- for i in ["grape", "leaf", "coffee", "book-open", "grapes", "scissors"] %}
+  <span data-i="{{ i }}">{% icon i, "ttt-ic" %}</span>
+  {%- endfor %}
+  {%- for t in themeIcons %}
+  <span data-i="{{ t[1] }}">{% icon t[1], "ttt-ic" %}</span>
+  {%- endfor %}
+</template>
+<div id="ttt-print" class="gm-print ttt-print" aria-hidden="true"></div>
