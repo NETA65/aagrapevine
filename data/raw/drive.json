@@ -1,7 +1,7 @@
 {
  "source": "drive",
- "updated": "2026-12-28T17:56:54Z",
- "attempted": "2026-12-28T17:56:54Z",
+ "updated": "2026-12-28T22:21:23Z",
+ "attempted": "2026-12-28T22:21:23Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -295,6 +295,147 @@
    }
   },
   {
+   "id": "drive:1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1",
+   "source": "drive",
+   "kind": "slides",
+   "url": "https://drive.google.com/file/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1/view",
+   "title": "Getting Ready for the Conference - Grapevine and La Viña",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-28",
+   "first_seen": "2026-11-29T17:00:13Z",
+   "last_seen": "2026-12-27T23:43:54Z",
+   "image": "https://lh3.googleusercontent.com/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1=w600",
+   "tags": [
+    "panel-77",
+    "pptx"
+   ],
+   "category": "slides",
+   "status": "ok",
+   "extra": {
+    "file_id": "1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1",
+    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "name": "Getting Ready for the Conference - Grapevine and La Viña.pptx",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "slides"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1/view",
+    "preview_url": "https://drive.google.com/file/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PPTX",
+    "folder_id": "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_url": "https://drive.google.com/drive/folders/1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
+    ],
+    "modified_text": "10:18 am"
+   }
+  },
+  {
+   "id": "drive:1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U",
+   "source": "drive",
+   "kind": "slides",
+   "url": "https://drive.google.com/file/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U/view",
+   "title": "Grapevine and La Viña Monthly Committee Meeting",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-28",
+   "first_seen": "2026-10-02T04:55:24Z",
+   "last_seen": "2026-12-26T08:02:35Z",
+   "image": "https://lh3.googleusercontent.com/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U=w600",
+   "tags": [
+    "panel-77",
+    "pptx"
+   ],
+   "category": "slides",
+   "status": "ok",
+   "extra": {
+    "file_id": "1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U",
+    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "name": "Grapevine and La Viña Monthly Committee Meeting.pptx",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "slides"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U/view",
+    "preview_url": "https://drive.google.com/file/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PPTX",
+    "folder_id": "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_url": "https://drive.google.com/drive/folders/1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
+    ],
+    "modified_text": "10:18 am"
+   }
+  },
+  {
+   "id": "drive:1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid",
+   "source": "drive",
+   "kind": "slides",
+   "url": "https://drive.google.com/file/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid/view",
+   "title": "Welcome to Panel 77 - New GVRs and RLVs",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-28",
+   "first_seen": "2026-11-29T17:00:13Z",
+   "last_seen": "2026-12-27T23:43:54Z",
+   "image": "https://lh3.googleusercontent.com/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid=w600",
+   "tags": [
+    "panel-77",
+    "pptx"
+   ],
+   "category": "slides",
+   "status": "ok",
+   "extra": {
+    "file_id": "1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid",
+    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "name": "Welcome to Panel 77 - New GVRs and RLVs.pptx",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "slides"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid/view",
+    "preview_url": "https://drive.google.com/file/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "PPTX",
+    "folder_id": "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_url": "https://drive.google.com/drive/folders/1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
+    ],
+    "modified_text": "10:18 am"
+   }
+  },
+  {
    "id": "drive:1uU4-lI69ra01qRMw7CQzpX5datG7yYi4",
    "source": "drive",
    "kind": "photo",
@@ -436,53 +577,6 @@
    }
   },
   {
-   "id": "drive:1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1",
-   "source": "drive",
-   "kind": "slides",
-   "url": "https://drive.google.com/file/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1/view",
-   "title": "Getting Ready for the Conference - Grapevine and La Viña",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-27",
-   "first_seen": "2026-11-29T17:00:13Z",
-   "last_seen": "2026-12-27T23:43:54Z",
-   "image": "https://lh3.googleusercontent.com/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1=w600",
-   "tags": [
-    "panel-77",
-    "pptx"
-   ],
-   "category": "slides",
-   "status": "ok",
-   "extra": {
-    "file_id": "1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1",
-    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    "name": "Getting Ready for the Conference - Grapevine and La Viña.pptx",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "slides"
-    ],
-    "album": null,
-    "view_url": "https://drive.google.com/file/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1/view",
-    "preview_url": "https://drive.google.com/file/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1HSrnAGVQoxdrHlEjCSUBXUg1K-pv8bH1=w600",
-    "image_url": null,
-    "is_image": false,
-    "is_video": false,
-    "is_pdf": false,
-    "file_type": "PPTX",
-    "folder_id": "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
-    "folder_url": "https://drive.google.com/drive/folders/1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
-    ],
-    "modified_text": "Dec 27"
-   }
-  },
-  {
    "id": "drive:1HtW2m-bdULsFwUrES3jdbrh6pOWSM37A",
    "source": "drive",
    "kind": "slides",
@@ -561,53 +655,6 @@
     "preview_url": "https://drive.google.com/file/d/19AFUSD2tNh07ryL4VHoAzyfPSLQQt2L6/preview",
     "download_url": "https://drive.google.com/uc?export=download&id=19AFUSD2tNh07ryL4VHoAzyfPSLQQt2L6",
     "thumb_url": "https://lh3.googleusercontent.com/d/19AFUSD2tNh07ryL4VHoAzyfPSLQQt2L6=w600",
-    "image_url": null,
-    "is_image": false,
-    "is_video": false,
-    "is_pdf": false,
-    "file_type": "PPTX",
-    "folder_id": "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
-    "folder_url": "https://drive.google.com/drive/folders/1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
-    ],
-    "modified_text": "Dec 27"
-   }
-  },
-  {
-   "id": "drive:1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U",
-   "source": "drive",
-   "kind": "slides",
-   "url": "https://drive.google.com/file/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U/view",
-   "title": "Grapevine and La Viña Monthly Committee Meeting",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-27",
-   "first_seen": "2026-10-02T04:55:24Z",
-   "last_seen": "2026-12-26T08:02:35Z",
-   "image": "https://lh3.googleusercontent.com/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U=w600",
-   "tags": [
-    "panel-77",
-    "pptx"
-   ],
-   "category": "slides",
-   "status": "ok",
-   "extra": {
-    "file_id": "1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U",
-    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    "name": "Grapevine and La Viña Monthly Committee Meeting.pptx",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "slides"
-    ],
-    "album": null,
-    "view_url": "https://drive.google.com/file/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U/view",
-    "preview_url": "https://drive.google.com/file/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1dtI6ThnHzigLUFLl6N8D6iQYrZXuSX3U=w600",
     "image_url": null,
     "is_image": false,
     "is_video": false,
@@ -1031,53 +1078,6 @@
     "preview_url": "https://drive.google.com/file/d/13UFYhs4Raxn-UwLJ5N6Gr3_g890VNtlc/preview",
     "download_url": "https://drive.google.com/uc?export=download&id=13UFYhs4Raxn-UwLJ5N6Gr3_g890VNtlc",
     "thumb_url": "https://lh3.googleusercontent.com/d/13UFYhs4Raxn-UwLJ5N6Gr3_g890VNtlc=w600",
-    "image_url": null,
-    "is_image": false,
-    "is_video": false,
-    "is_pdf": false,
-    "file_type": "PPTX",
-    "folder_id": "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
-    "folder_url": "https://drive.google.com/drive/folders/1uOtbv5oBKKx67J8UbBknIVgkuBHj475A",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1uOtbv5oBKKx67J8UbBknIVgkuBHj475A"
-    ],
-    "modified_text": "Dec 27"
-   }
-  },
-  {
-   "id": "drive:1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid",
-   "source": "drive",
-   "kind": "slides",
-   "url": "https://drive.google.com/file/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid/view",
-   "title": "Welcome to Panel 77 - New GVRs and RLVs",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-27",
-   "first_seen": "2026-11-29T17:00:13Z",
-   "last_seen": "2026-12-27T23:43:54Z",
-   "image": "https://lh3.googleusercontent.com/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid=w600",
-   "tags": [
-    "panel-77",
-    "pptx"
-   ],
-   "category": "slides",
-   "status": "ok",
-   "extra": {
-    "file_id": "1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid",
-    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    "name": "Welcome to Panel 77 - New GVRs and RLVs.pptx",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "slides"
-    ],
-    "album": null,
-    "view_url": "https://drive.google.com/file/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid/view",
-    "preview_url": "https://drive.google.com/file/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid=w600",
     "image_url": null,
     "is_image": false,
     "is_video": false,
