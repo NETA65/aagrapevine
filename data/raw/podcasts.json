@@ -1,7 +1,7 @@
 {
  "source": "podcasts",
- "updated": "2026-12-28T15:08:14Z",
- "attempted": "2026-12-28T15:08:14Z",
+ "updated": "2026-12-28T17:56:58Z",
+ "attempted": "2026-12-28T17:56:58Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -22,21 +22,21 @@
     "name": "AA Grapevine's Podcast",
     "episodes": 276,
     "latest": "2026-12-28T05:15:00Z",
-    "updated": "2026-12-28T15:08:14Z"
+    "updated": "2026-12-28T17:56:58Z"
    },
    "wo": {
     "ok": true,
     "name": "Grapevine Weekly Open AA Meeting",
     "episodes": 47,
     "latest": "2026-12-25T05:15:00Z",
-    "updated": "2026-12-28T15:08:14Z"
+    "updated": "2026-12-28T17:56:58Z"
    },
    "lvo": {
     "ok": true,
     "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
     "episodes": 8,
     "latest": "2026-12-28T05:15:00Z",
-    "updated": "2026-12-28T15:08:14Z"
+    "updated": "2026-12-28T17:56:58Z"
    }
   },
   "missing_from_feed": 0,
@@ -285,7 +285,7 @@
    "lang": "en",
    "date": "2026-12-14T05:15:00Z",
    "first_seen": "2026-12-14T08:42:56Z",
-   "last_seen": "2026-12-21T16:58:17Z",
+   "last_seen": "2026-12-28T17:56:58Z",
    "image": "https://artwork.captivate.fm/0ad84761-e27d-40a0-be3f-982e28f5cfed/NA7eDTnRxVFYjt4qJyGSFDog.jpeg",
    "tags": [
     "season-11"
@@ -321,7 +321,7 @@
    "lang": "es",
    "date": "2026-12-14T05:15:00Z",
    "first_seen": "2026-12-14T08:42:56Z",
-   "last_seen": "2026-12-21T16:58:17Z",
+   "last_seen": "2026-12-28T17:56:58Z",
    "image": "https://artwork.captivate.fm/6e33ab9e-e4c7-40bf-ab3e-d19e4f5a4429/LV-Podcast-logo.jpg",
    "tags": [
     "season-1"

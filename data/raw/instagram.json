@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2026-12-27T23:45:11Z",
- "attempted": "2026-12-27T23:45:11Z",
+ "updated": "2026-12-28T17:59:28Z",
+ "attempted": "2026-12-28T17:59:28Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 4,
   "removed": 0,
   "held": 0
  },
@@ -27,23 +27,144 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 25,
+   "checked": 30,
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 4,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 379,
+  "new": 4,
+  "total": 383,
   "per_account": {
-   "gv": 193,
-   "lv": 186
+   "gv": 195,
+   "lv": 188
   },
-  "requests": 27,
+  "requests": 32,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DhfgX7GDgJg",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhfgX7GDgJg/",
+   "title": "Pero al encontrar el camino de regreso, su sentido del humor descubre una libertad…",
+   "summary": "Pero al encontrar el camino de regreso, su sentido del humor descubre una libertad bendita y pueden alcanzar un estado de gracia que les permite reírse de sí mismos: la cumbre del conocimiento de sí mismos. Bienvenida, Felices, Alegres Y Libres (Spanish Edition) (p. 11). AA Grapevine. Kindle Edition. Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-28T12:30:17Z",
+   "first_seen": "2026-12-28T17:59:27Z",
+   "last_seen": "2026-12-28T17:59:27Z",
+   "image": "/assets/cache/ig/DhfgX7GDgJg.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhfgX7GDgJg",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhfgX7GDgJg.webp",
+    "embed_url": "https://www.instagram.com/p/DhfgX7GDgJg/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhfgX7GDgJg/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhfgXzbDq5E",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhfgXzbDq5E/",
+   "title": "“Our Traditions are set down on paper. But they were written first in our hearts. For…",
+   "summary": "“Our Traditions are set down on paper. But they were written first in our hearts. For each of us knows, instinctively I think, that AA is not ours to do with as we please. We are but caretakers to preserve the spiritual quality of our Fellowship; keep it whole for those who will come after us and have need of what has so generously been given to us.” AA Co-Founder, Bill W., November 1950, “AA Is…",
+   "lang": "en",
+   "date": "2026-12-28T12:30:15Z",
+   "first_seen": "2026-12-28T17:59:27Z",
+   "last_seen": "2026-12-28T17:59:27Z",
+   "image": "/assets/cache/ig/DhfgXzbDq5E.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhfgXzbDq5E",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhfgXzbDq5E.webp",
+    "embed_url": "https://www.instagram.com/p/DhfgXzbDq5E/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhfgXzbDq5E/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhfdAwdOVd_",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhfdAwdOVd_/",
+   "title": "Esta semana (temporada 1, episodio 8), la líder Paz recibe a los ponentes Hector y Sergio.",
+   "summary": "Esta semana (temporada 1, episodio 8), la líder Paz recibe a los ponentes Hector y Sergio.",
+   "lang": "es",
+   "date": "2026-12-28T12:02:00Z",
+   "first_seen": "2026-12-28T17:59:27Z",
+   "last_seen": "2026-12-28T17:59:27Z",
+   "image": "/assets/cache/ig/DhfdAwdOVd_.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhfdAwdOVd_",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhfdAwdOVd_.webp",
+    "embed_url": "https://www.instagram.com/p/DhfdAwdOVd_/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhfdAwdOVd_/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:Dhfb_OcAjmo",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhfb_OcAjmo/",
+   "title": "In a special year-end episode, hear a game between the podcast team and the magazine…",
+   "summary": "In a special year-end episode, hear a game between the podcast team and the magazine team. Happy New Year to all.",
+   "lang": "en",
+   "date": "2026-12-28T11:54:58Z",
+   "first_seen": "2026-12-28T17:59:27Z",
+   "last_seen": "2026-12-28T17:59:27Z",
+   "image": "/assets/cache/ig/Dhfb_OcAjmo.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhfb_OcAjmo",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhfb_OcAjmo.webp",
+    "embed_url": "https://www.instagram.com/p/Dhfb_OcAjmo/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhfb_OcAjmo/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DhdTm_KjgF9",
    "source": "instagram",
@@ -11452,10 +11573,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17215,
-   "posts": 4157,
+   "followers": 17214,
+   "posts": 4159,
    "owner_id": "48108439509",
-   "checked": "2026-12-27T23:44:00Z",
+   "checked": "2026-12-28T17:58:00Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   },
@@ -11465,9 +11586,9 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2444,
-   "posts": 3182,
+   "posts": 3184,
    "owner_id": "48275839129",
-   "checked": "2026-12-27T23:44:03Z",
+   "checked": "2026-12-28T17:58:02Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   }
@@ -11573,7 +11694,7 @@
    "checked": "2026-12-27T18:22:55Z"
   },
   "DeHGu2Yl-6l": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeHMGIfANDj": {
    "checked": "2026-12-27T18:22:55Z"
@@ -11588,25 +11709,25 @@
    "checked": "2026-12-27T14:43:13Z"
   },
   "DeJrhtXF7XV": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeMQUqWjINJ": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeMQUmZjL_1": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeMTwPXjMKc": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeMghbFR3oI": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeMg_x2A8zs": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeMhgvov9lB": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeNAYtXjHk1": {
    "checked": "2026-12-24T14:57:13Z"
@@ -11615,7 +11736,7 @@
    "checked": "2026-12-24T00:12:25Z"
   },
   "DeO1HeJDJa6": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DeO1HexjHK2": {
    "checked": "2026-12-24T00:12:25Z"
@@ -11744,7 +11865,7 @@
    "checked": "2026-12-27T23:44:03Z"
   },
   "Derh5O8l7Ms": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "Detup7GFy91": {
    "checked": "2026-12-27T23:44:03Z"
@@ -11789,7 +11910,7 @@
    "checked": "2026-12-24T00:12:25Z"
   },
   "De1dCpIjQSb": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "De1dClCjWPr": {
    "checked": "2026-12-27T23:44:03Z"
@@ -12122,10 +12243,10 @@
    "checked": "2026-12-24T00:12:25Z"
   },
   "Df4kAmQjZJ4": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "Df4kAkuja_6": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "Df7FXrgjepx": {
    "checked": "2026-12-27T18:22:55Z"
@@ -12170,19 +12291,19 @@
    "checked": "2026-12-24T14:57:13Z"
   },
   "DgCzwn7Df3N": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgDE63EjWEl": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgDE6_DjYcO": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgFN5hVu6oL": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgFOX_AgVdh": {
-   "checked": "2026-12-23T18:58:38Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgFYjKzDTnm": {
    "checked": "2026-12-27T23:44:03Z"
@@ -12233,7 +12354,7 @@
    "checked": "2026-12-24T14:57:13Z"
   },
   "DgPruqGDSl1": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgPrurlDajk": {
    "checked": "2026-12-24T14:57:13Z"
@@ -12284,16 +12405,16 @@
    "checked": "2026-12-25T23:53:45Z"
   },
   "DgZ-6LjljZ5": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgZ-6JOoU_T": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgaQGHYvw67": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgaCa2fSoQp": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgaRPo5RAhQ": {
    "checked": "2026-12-27T23:44:03Z"
@@ -12383,10 +12504,10 @@
    "checked": "2026-12-27T18:22:55Z"
   },
   "DgsAeWnITLi": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "Dgs7cHfyJsA": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DgulRL7oUpC": {
    "checked": "2026-12-24T18:41:42Z"
@@ -12419,13 +12540,13 @@
    "checked": "2026-12-26T23:34:45Z"
   },
   "Dg2TpzYDuZv": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "Dg2TpyGjorm": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "Dg2YtHmgQ--": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "Dg44cqVDpBV": {
    "checked": "2026-12-25T00:05:19Z"
@@ -12467,7 +12588,7 @@
    "checked": "2026-12-27T18:22:55Z"
   },
   "Dg_DRUTI3mG": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DhAm1bzIQt9": {
    "checked": "2026-12-24T18:41:42Z"
@@ -12509,7 +12630,7 @@
    "checked": "2026-12-27T23:44:03Z"
   },
   "DhItQC4jti9": {
-   "checked": "2026-12-24T00:12:25Z"
+   "checked": "2026-12-28T17:58:02Z"
   },
   "DhK6AzGDjz4": {
    "checked": "2026-12-24T14:57:13Z"

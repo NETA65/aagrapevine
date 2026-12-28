@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-28T15:08:10Z",
- "attempted": "2026-12-28T15:08:10Z",
+ "updated": "2026-12-28T17:56:54Z",
+ "attempted": "2026-12-28T17:56:54Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
@@ -29,7 +29,7 @@
   "folders": 115,
   "files": 1246,
   "fetched": 1246,
-  "new": 1,
+  "new": 0,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,

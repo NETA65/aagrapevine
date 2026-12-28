@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-27T14:48:17Z",
+ "updated": "2026-12-28T18:02:57Z",
  "fixture": false,
- "checked": "2026-12-27T14:48:06Z",
+ "checked": "2026-12-28T18:02:46Z",
  "gv": {
   "page_url": "https://www.aagrapevine.org/audio-portal",
   "phone": "(559) 726-1216",
@@ -39,7 +39,7 @@
     "url": "https://youtube.com/playlist?list=PL32cyZpp2liDpgykERimevsGVor06iC0u"
    }
   ],
-  "checked": "2026-12-27T14:48:06Z"
+  "checked": "2026-12-28T18:02:46Z"
  },
  "lv": {
   "page_url": "https://www.aalavina.org/graba-tu-historia",
@@ -61,6 +61,6 @@
    "MP3"
   ],
   "no_speakers": true,
-  "checked": "2026-12-27T14:48:17Z"
+  "checked": "2026-12-28T18:02:57Z"
  }
 }

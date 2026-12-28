@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T23:45:11Z",
+ "updated": "2026-12-28T17:59:28Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17215,
-   "posts": 4157,
+   "followers": 17214,
+   "posts": 4159,
    "owner_id": "48108439509",
-   "checked": "2026-12-27T23:44:00Z",
+   "checked": "2026-12-28T17:58:00Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,185 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2444,
-   "posts": 3182,
+   "posts": 3184,
    "owner_id": "48275839129",
-   "checked": "2026-12-27T23:44:03Z",
+   "checked": "2026-12-28T17:58:02Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhfgX7GDgJg",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhfgX7GDgJg/",
+   "title": "Pero al encontrar el camino de regreso, su sentido del humor descubre una libertad…",
+   "summary": "Pero al encontrar el camino de regreso, su sentido del humor descubre una libertad bendita y pueden alcanzar un estado de gracia que les permite reírse de sí mismos: la cumbre del conocimiento de sí mismos. Bienvenida, Felices, Alegres Y Libres (Spanish Edition) (p. 11). AA Grapevine. Kindle Edition. Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-28T12:30:17Z",
+   "first_seen": "2026-12-28T17:59:27Z",
+   "image": "/assets/cache/ig/DhfgX7GDgJg.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhfgX7GDgJg",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhfgX7GDgJg.webp",
+    "embed_url": "https://www.instagram.com/p/DhfgX7GDgJg/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhfgX7GDgJg/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "But when you find the way back, your sense of humor discovers … freedom",
+     "es": "Pero al encontrar el camino de regreso, su sentido del humor descubre una libertad…"
+    },
+    "summary": {
+     "en": "But by finding the way back, their sense of humor discovers a blessed freedom and can reach a state of grace that allows them to laugh at themselves: the summit of self-knowledge. Welcome, Felices, Alegres and Libres (Spanish Edition) (p. 11). AA Grapevine. Kindle Edition. Daily Quote in www.aalavina.org",
+     "es": "Pero al encontrar el camino de regreso, su sentido del humor descubre una libertad bendita y pueden alcanzar un estado de gracia que les permite reírse de sí mismos: la cumbre del conocimiento de sí mismos. Bienvenida, Felices, Alegres Y Libres (Spanish Edition) (p. 11). AA Grapevine. Kindle Edition. Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhfgXzbDq5E",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhfgXzbDq5E/",
+   "title": "“Our Traditions are set down on paper. But they were written first in our hearts. For…",
+   "summary": "“Our Traditions are set down on paper. But they were written first in our hearts. For each of us knows, instinctively I think, that AA is not ours to do with as we please. We are but caretakers to preserve the spiritual quality of our Fellowship; keep it whole for those who will come after us and have need of what has so generously been given to us.” AA Co-Founder, Bill W., November 1950, “AA Is…",
+   "lang": "en",
+   "date": "2026-12-28T12:30:15Z",
+   "first_seen": "2026-12-28T17:59:27Z",
+   "image": "/assets/cache/ig/DhfgXzbDq5E.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhfgXzbDq5E",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhfgXzbDq5E.webp",
+    "embed_url": "https://www.instagram.com/p/DhfgXzbDq5E/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhfgXzbDq5E/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Our Traditions are set down on paper. But they were written first in our hearts. For…",
+     "es": "“Nuestras Tradiciones están establecidas en papel. Pero fueron escritos primero en nuestros corazones. Para …"
+    },
+    "summary": {
+     "en": "“Our Traditions are set down on paper. But they were written first in our hearts. For each of us knows, instinctively I think, that AA is not ours to do with as we please. We are but caretakers to preserve the spiritual quality of our Fellowship; keep it whole for those who will come after us and have need of what has so generously been given to us.” AA Co-Founder, Bill W., November 1950, “AA Is…",
+     "es": "“Nuestras Tradiciones están establecidas en papel. Pero fueron escritos primero en nuestros corazones. Para cada uno de nosotros sabe, instintivamente creo, que AA no es nuestro que hacer con lo que queremos. No somos más que cuidadores para preservar la calidad espiritual de nuestro compañerismo; mantenerla entera para aquellos que vendrán tras nosotros y tienen necesidad de lo que se nos ha dado tan generosamente.” AA cofundador, Bill W., noviembre de 1950, \"AA es …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhfdAwdOVd_",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhfdAwdOVd_/",
+   "title": "Esta semana (temporada 1, episodio 8), la líder Paz recibe a los ponentes Hector y Sergio.",
+   "summary": "Esta semana (temporada 1, episodio 8), la líder Paz recibe a los ponentes Hector y Sergio.",
+   "lang": "es",
+   "date": "2026-12-28T12:02:00Z",
+   "first_seen": "2026-12-28T17:59:27Z",
+   "image": "/assets/cache/ig/DhfdAwdOVd_.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhfdAwdOVd_",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhfdAwdOVd_.webp",
+    "embed_url": "https://www.instagram.com/p/DhfdAwdOVd_/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhfdAwdOVd_/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "This week (season 1, episode 8), the Paz leader receives Hector and Sergio speakers.",
+     "es": "Esta semana (temporada 1, episodio 8), la líder Paz recibe a los ponentes Hector y Sergio."
+    },
+    "summary": {
+     "en": "This week (season 1, episode 8), the Paz leader receives Hector and Sergio speakers.",
+     "es": "Esta semana (temporada 1, episodio 8), la líder Paz recibe a los ponentes Hector y Sergio."
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dhfb_OcAjmo",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhfb_OcAjmo/",
+   "title": "In a special year-end episode, hear a game between the podcast team and the magazine…",
+   "summary": "In a special year-end episode, hear a game between the podcast team and the magazine team. Happy New Year to all.",
+   "lang": "en",
+   "date": "2026-12-28T11:54:58Z",
+   "first_seen": "2026-12-28T17:59:27Z",
+   "image": "/assets/cache/ig/Dhfb_OcAjmo.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhfb_OcAjmo",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhfb_OcAjmo.webp",
+    "embed_url": "https://www.instagram.com/p/Dhfb_OcAjmo/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhfb_OcAjmo/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "In a special year-end episode, hear a game between the podcast team and the magazine…",
+     "es": "En un episodio especial de fin de año, escuchar un juego entre el equipo de podcast y la revista …"
+    },
+    "summary": {
+     "en": "In a special year-end episode, hear a game between the podcast team and the magazine team. Happy New Year to all.",
+     "es": "En un episodio especial de fin de año, escuchar un juego entre el equipo de podcast y el equipo de la revista. Feliz Año Nuevo para todos."
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhdTm_KjgF9",
    "source": "instagram",
@@ -2303,7 +2475,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Dg7hLpZuR5l",

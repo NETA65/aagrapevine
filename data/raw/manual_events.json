@@ -1,17 +1,17 @@
 {
  "source": "manual_events",
- "updated": "2026-12-28T15:08:10Z",
- "attempted": "2026-12-28T15:08:10Z",
+ "updated": "2026-12-28T17:56:54Z",
+ "attempted": "2026-12-28T17:56:54Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
-  "removed": 1,
+  "added": 0,
+  "removed": 0,
   "held": 0
  },
  "stats": {
   "files": 29,
-  "new": 1,
+  "new": 0,
   "problems": 0,
   "errors": []
  },

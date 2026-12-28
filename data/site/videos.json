@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-27T14:43:08Z",
+ "updated": "2026-12-28T17:57:58Z",
  "fixture": false,
  "playlists": [
   {
    "id": "PLGD7-MIA-fHs",
    "title": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
    "lang": "es",
-   "count": 7,
+   "count": 8,
    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
    "url": "https://www.youtube.com/playlist?list=PLGD7-MIA-fHs",
    "i18n": {
@@ -36,7 +36,7 @@
    "id": "PL32cyZpp2liBJo_5EY1huEiM1lxjFnqBJ",
    "title": "Grapevine Weekly Open AA Meeting",
    "lang": "en",
-   "count": 46,
+   "count": 47,
    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
    "url": "https://www.youtube.com/playlist?list=PL32cyZpp2liBJo_5EY1huEiM1lxjFnqBJ",
    "i18n": {
@@ -183,7 +183,7 @@
    "id": "PL32cyZpp2liBOcLY6M6rEh1qFL7MKSFI7",
    "title": "American Sign Language",
    "lang": "en",
-   "count": 25,
+   "count": 26,
    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
    "url": "https://www.youtube.com/playlist?list=PL32cyZpp2liBOcLY6M6rEh1qFL7MKSFI7",
    "i18n": {
@@ -215,7 +215,7 @@
    "id": "PL32cyZpp2liATl4raiWYN1v51F_CPqQDq",
    "title": "AA Grapevine's Podcast",
    "lang": "en",
-   "count": 274,
+   "count": 275,
    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
    "url": "https://www.youtube.com/playlist?list=PL32cyZpp2liATl4raiWYN1v51F_CPqQDq",
    "i18n": {
@@ -521,6 +521,92 @@
  ],
  "items": [
   {
+   "id": "yt:Bv7WDQ0y22M",
+   "source": "youtube",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Bv7WDQ0y22M",
+   "title": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña 24 de Diciembre de 2026 [Temporada 1, ...",
+   "summary": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 24 de Diciembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…",
+   "lang": "es",
+   "date": "2026-12-28T05:23:35Z",
+   "first_seen": "2026-12-28T17:57:58Z",
+   "image": "https://i.ytimg.com/vi/Bv7WDQ0y22M/hqdefault.jpg",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "video_id": "Bv7WDQ0y22M",
+    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
+    "duration_sec": 3584,
+    "playlists": [
+     "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
+    ],
+    "is_short": false,
+    "views": 20,
+    "is_live_recording": false,
+    "date_approx": false
+   },
+   "i18n": {
+    "title": {
+     "en": "Weekly Open Meeting of Alcoholics Anonymous of La Viña December 24, 2026 [Season 1, ...",
+     "es": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña 24 de Diciembre de 2026 [Temporada 1, ..."
+    },
+    "summary": {
+     "en": "In this podcast of La Viña, you will listen to the recording of our open meeting of AA in Spanish of December 24, 2026. We meet every Thursday at 12:00 noon, Eastern time, and we hope you can join us. The Zoom code is 871 2036 8287 and the password is 238047. The meeting is recorded and will later be available on all podcast platforms. This …",
+     "es": "En este podcast de La Viña, escucharás la grabación de nuestra reunión abierta de AA en español del 24 de Diciembre de 2026. Nos reunimos todos los jueves a las 12:00 del mediodía, hora del Este, y esperamos que puedas acompañarnos. El código de Zoom es 871 2036 8287 y la contraseña es 238047. La reunión es grabada y estará disponible posteriormente en todas las plataformas de pódcast. Esta…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "yt:DIfk0iLYkQk",
+   "source": "youtube",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=DIfk0iLYkQk",
+   "title": "Sobriety Squabble [Season 11, Episode 26]",
+   "summary": "A special treat for the last episode of 2026: A game show of AA trivia. Don is the game show host and the Ink Stained Wretches go up against the Pod People — Chris, Jon and Paola from Grapevine and La Viña magazines vs. Olis, Sam and Bob from the Half Hour Variety Hour podcast. Play along. If you enjoy this podcast, please tell at least one friend. Word of mouth is the best way to communicate…",
+   "lang": "en",
+   "date": "2026-12-28T05:20:24Z",
+   "first_seen": "2026-12-28T17:57:58Z",
+   "image": "https://i.ytimg.com/vi/DIfk0iLYkQk/hqdefault.jpg",
+   "tags": [
+    "season-11"
+   ],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "video_id": "DIfk0iLYkQk",
+    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
+    "duration_sec": 1830,
+    "playlists": [
+     "AA Grapevine's Podcast"
+    ],
+    "is_short": false,
+    "views": 44,
+    "is_live_recording": false,
+    "date_approx": false,
+    "season": 11,
+    "episode": 26
+   },
+   "i18n": {
+    "title": {
+     "en": "Sobriety Squabble [Season 11, Episode 26]",
+     "es": "Sobriedad Squabble [Temporada 11, Episodio 26]"
+    },
+    "summary": {
+     "en": "A special treat for the last episode of 2026: A game show of AA trivia. Don is the game show host and the Ink Stained Wretches go up against the Pod People — Chris, Jon and Paola from Grapevine and La Viña magazines vs. Olis, Sam and Bob from the Half Hour Variety Hour podcast. Play along. If you enjoy this podcast, please tell at least one friend. Word of mouth is the best way to communicate…",
+     "es": "Un regalo especial para el último episodio de 2026: Un show de juego de AA trivia. Don es el anfitrión de la serie de juegos y las Wretches de tinta suben contra el pueblo Pod — Chris, Jon y Paola de las revistas Grapevine y La Viña vs. Olis, Sam y Bob de la hora media del podcast de Variedad. Juega. Si disfrutas de este podcast, por favor di al menos un amigo. Palabra de boca es la mejor manera de comunicar …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
    "id": "yt:C5pEAB0THak",
    "source": "youtube",
    "kind": "video",
@@ -541,12 +627,12 @@
    "extra": {
     "video_id": "C5pEAB0THak",
     "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
-    "duration_sec": null,
+    "duration_sec": 2921,
     "playlists": [
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 167,
+    "views": 205,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -587,12 +673,12 @@
    "extra": {
     "video_id": "YVnnjwr_u2Y",
     "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
-    "duration_sec": null,
+    "duration_sec": 650,
     "playlists": [
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 129,
+    "views": 137,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -635,7 +721,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 80,
+    "views": 86,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -680,7 +766,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 297,
+    "views": 309,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -727,7 +813,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 220,
+    "views": 227,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -772,7 +858,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 215,
+    "views": 216,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -817,7 +903,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 349,
+    "views": 354,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -864,7 +950,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 306,
+    "views": 307,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -907,7 +993,7 @@
     "duration_sec": 462,
     "playlists": [],
     "is_short": false,
-    "views": 185,
+    "views": 188,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -995,7 +1081,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 357,
+    "views": 361,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1042,7 +1128,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 260,
+    "views": 261,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -1087,7 +1173,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 167,
+    "views": 168,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1132,7 +1218,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 432,
+    "views": 436,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1269,7 +1355,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 143,
+    "views": 144,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1362,7 +1448,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 292,
+    "views": 294,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -1405,7 +1491,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 336,
+    "views": 337,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1450,7 +1536,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 242,
+    "views": 244,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1542,7 +1628,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 232,
+    "views": 233,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -1587,7 +1673,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 338,
+    "views": 339,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1720,7 +1806,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 364,
+    "views": 366,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -1766,7 +1852,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 331,
+    "views": 333,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -1856,7 +1942,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 360,
+    "views": 361,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -2629,7 +2715,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 395,
+    "views": 396,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2721,7 +2807,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 538,
+    "views": 540,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2768,7 +2854,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 447,
+    "views": 449,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -2813,7 +2899,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 382,
+    "views": 383,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2996,7 +3082,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 255,
+    "views": 256,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3088,7 +3174,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 255,
+    "views": 257,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3177,7 +3263,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 254,
+    "views": 255,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -3361,7 +3447,7 @@
      "La Viña"
     ],
     "is_short": true,
-    "views": 316,
+    "views": 317,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -3448,7 +3534,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 188,
+    "views": 189,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -3540,7 +3626,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 288,
+    "views": 289,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -3587,7 +3673,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 222,
+    "views": 223,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3632,7 +3718,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 306,
+    "views": 307,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -3679,7 +3765,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 282,
+    "views": 283,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3768,7 +3854,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 293,
+    "views": 295,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -3862,7 +3948,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 210,
+    "views": 211,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -4043,7 +4129,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 281,
+    "views": 282,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -4221,7 +4307,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 327,
+    "views": 328,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -4266,7 +4352,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 291,
+    "views": 292,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -4311,7 +4397,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 305,
+    "views": 306,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -4446,7 +4532,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 286,
+    "views": 288,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -4538,7 +4624,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 268,
+    "views": 269,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -5224,7 +5310,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 380,
+    "views": 383,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -5271,7 +5357,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 338,
+    "views": 339,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -5316,7 +5402,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 254,
+    "views": 256,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -5363,7 +5449,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 645,
+    "views": 647,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -5408,7 +5494,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 376,
+    "views": 379,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -5500,7 +5586,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 300,
+    "views": 302,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -5547,7 +5633,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 321,
+    "views": 326,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -5592,7 +5678,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 461,
+    "views": 465,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -5639,7 +5725,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 474,
+    "views": 475,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -5770,7 +5856,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 368,
+    "views": 369,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -5862,7 +5948,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 304,
+    "views": 305,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -5909,7 +5995,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 554,
+    "views": 555,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -5954,7 +6040,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 324,
+    "views": 325,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -6001,7 +6087,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 500,
+    "views": 503,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -6046,7 +6132,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 347,
+    "views": 348,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -6093,7 +6179,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 879,
+    "views": 885,
     "is_live_recording": true,
     "date_approx": false,
     "season": 1,
@@ -6138,7 +6224,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 372,
+    "views": 373,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -6230,7 +6316,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 678,
+    "views": 691,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -6320,7 +6406,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 389,
+    "views": 391,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -6623,7 +6709,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 393,
+    "views": 395,
     "is_live_recording": false,
     "date_approx": false,
     "season": 10,
@@ -6709,7 +6795,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 329,
+    "views": 330,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -6754,7 +6840,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 337,
+    "views": 338,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -6799,7 +6885,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 386,
+    "views": 387,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -7420,7 +7506,7 @@
      "STAYING SOBER"
     ],
     "is_short": false,
-    "views": 217,
+    "views": 218,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -7627,7 +7713,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 252,
+    "views": 254,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -7711,7 +7797,7 @@
     "duration_sec": 44,
     "playlists": [],
     "is_short": true,
-    "views": 2059,
+    "views": 2060,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -7754,7 +7840,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 292,
+    "views": 293,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -7799,7 +7885,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 300,
+    "views": 303,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -7844,7 +7930,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 257,
+    "views": 259,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -7934,7 +8020,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 361,
+    "views": 363,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -7979,7 +8065,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 364,
+    "views": 365,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -8069,7 +8155,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 550,
+    "views": 551,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -8159,7 +8245,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 370,
+    "views": 371,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -8294,7 +8380,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 360,
+    "views": 361,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -8384,7 +8470,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 446,
+    "views": 448,
     "is_live_recording": false,
     "date_approx": false,
     "season": 9,
@@ -8475,7 +8561,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 765,
+    "views": 767,
     "is_live_recording": true,
     "date_approx": false,
     "season": 9,
@@ -9052,7 +9138,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 326,
+    "views": 327,
     "is_live_recording": false,
     "date_approx": false,
     "season": 8,
@@ -9230,7 +9316,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 408,
+    "views": 409,
     "is_live_recording": false,
     "date_approx": false,
     "season": 8,
@@ -10186,7 +10272,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 374,
+    "views": 375,
     "is_live_recording": false,
     "date_approx": false,
     "season": 8,
@@ -10454,7 +10540,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 334,
+    "views": 335,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -11036,7 +11122,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 313,
+    "views": 314,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -11081,7 +11167,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 370,
+    "views": 372,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -11126,7 +11212,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 477,
+    "views": 501,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -11171,7 +11257,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 436,
+    "views": 437,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -11261,7 +11347,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 380,
+    "views": 381,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -11898,7 +11984,7 @@
      "Sober Women"
     ],
     "is_short": false,
-    "views": 317,
+    "views": 318,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -12451,7 +12537,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 606,
+    "views": 609,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -12584,7 +12670,7 @@
      "La Viña"
     ],
     "is_short": false,
-    "views": 4150,
+    "views": 4167,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -12672,7 +12758,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 403,
+    "views": 404,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -13457,7 +13543,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 219,
+    "views": 220,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -13502,7 +13588,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 312,
+    "views": 313,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -13547,7 +13633,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 395,
+    "views": 396,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -13592,7 +13678,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 264,
+    "views": 265,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -13680,7 +13766,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 425,
+    "views": 426,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -13768,7 +13854,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 905,
+    "views": 906,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -13854,7 +13940,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 350,
+    "views": 351,
     "is_live_recording": false,
     "date_approx": false,
     "season": 7,
@@ -13899,7 +13985,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 342,
+    "views": 345,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -13944,7 +14030,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 373,
+    "views": 374,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14032,7 +14118,7 @@
      "Grapevine and La Viña Apps"
     ],
     "is_short": true,
-    "views": 747,
+    "views": 748,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -14075,7 +14161,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 361,
+    "views": 362,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14120,7 +14206,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 539,
+    "views": 540,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14165,7 +14251,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 356,
+    "views": 358,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14210,7 +14296,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 436,
+    "views": 437,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14345,7 +14431,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 354,
+    "views": 355,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14390,7 +14476,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 448,
+    "views": 452,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14435,7 +14521,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 907,
+    "views": 917,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14480,7 +14566,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 513,
+    "views": 517,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14525,7 +14611,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 360,
+    "views": 362,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14570,7 +14656,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 285,
+    "views": 287,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14615,7 +14701,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 507,
+    "views": 511,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14660,7 +14746,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 473,
+    "views": 474,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14705,7 +14791,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 302,
+    "views": 305,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14750,7 +14836,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 335,
+    "views": 338,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14795,7 +14881,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 367,
+    "views": 368,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14840,7 +14926,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 620,
+    "views": 621,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -14971,7 +15057,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 440,
+    "views": 441,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -15016,7 +15102,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 405,
+    "views": 406,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -15061,7 +15147,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 375,
+    "views": 376,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -15393,7 +15479,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 323,
+    "views": 326,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -15438,7 +15524,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 150,
+    "views": 151,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -15528,7 +15614,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 205,
+    "views": 207,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -15753,7 +15839,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 567,
+    "views": 572,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -16023,7 +16109,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 658,
+    "views": 663,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -16518,7 +16604,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 209,
+    "views": 214,
     "is_live_recording": false,
     "date_approx": false,
     "season": 2,
@@ -16739,7 +16825,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 60,
+    "views": 61,
     "is_live_recording": false,
     "date_approx": false,
     "season": 2,
@@ -17234,7 +17320,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 549,
+    "views": 551,
     "is_live_recording": false,
     "date_approx": false,
     "season": 3,
@@ -17369,7 +17455,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 47,
+    "views": 48,
     "is_live_recording": false,
     "date_approx": false,
     "season": 3,
@@ -17594,7 +17680,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 140,
+    "views": 141,
     "is_live_recording": false,
     "date_approx": false,
     "season": 3,
@@ -19035,7 +19121,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 44,
+    "views": 45,
     "is_live_recording": false,
     "date_approx": false,
     "season": 4,
@@ -19125,7 +19211,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 154,
+    "views": 157,
     "is_live_recording": false,
     "date_approx": false,
     "season": 4,
@@ -19215,7 +19301,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 91,
+    "views": 92,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -19305,7 +19391,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 56,
+    "views": 57,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -19395,7 +19481,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 151,
+    "views": 153,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -19440,7 +19526,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 267,
+    "views": 270,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -19485,7 +19571,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 128,
+    "views": 129,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -19530,7 +19616,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 50,
+    "views": 51,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -19575,7 +19661,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 193,
+    "views": 197,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -19665,7 +19751,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 168,
+    "views": 169,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -19710,7 +19796,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 65,
+    "views": 66,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -19755,7 +19841,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 279,
+    "views": 280,
     "is_live_recording": false,
     "date_approx": false,
     "season": 6,
@@ -20070,7 +20156,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 41,
+    "views": 54,
     "is_live_recording": false,
     "date_approx": false,
     "season": 4,
@@ -20426,7 +20512,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 49,
+    "views": 50,
     "is_live_recording": false,
     "date_approx": false,
     "season": 5,
@@ -20956,7 +21042,7 @@
      "Grapevine and La Viña Apps"
     ],
     "is_short": false,
-    "views": 3626,
+    "views": 3627,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -22608,7 +22694,7 @@
      "La Viña"
     ],
     "is_short": false,
-    "views": 1873,
+    "views": 1874,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -22649,7 +22735,7 @@
      "Many Roads to Spirituality"
     ],
     "is_short": false,
-    "views": 6631,
+    "views": 6632,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -23262,7 +23348,7 @@
      "From Relapse to Recovery"
     ],
     "is_short": false,
-    "views": 2081,
+    "views": 2082,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -23344,7 +23430,7 @@
      "From Relapse to Recovery"
     ],
     "is_short": false,
-    "views": 2451,
+    "views": 2452,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -23508,7 +23594,7 @@
      "From Relapse to Recovery"
     ],
     "is_short": false,
-    "views": 6452,
+    "views": 6453,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -23547,7 +23633,7 @@
     "duration_sec": 87,
     "playlists": [],
     "is_short": false,
-    "views": 873,
+    "views": 875,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -23834,7 +23920,7 @@
      "Zoom \"How to\" Instructionals"
     ],
     "is_short": false,
-    "views": 4493,
+    "views": 4494,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24163,7 +24249,7 @@
      "CTM"
     ],
     "is_short": false,
-    "views": 7038,
+    "views": 7040,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24327,7 +24413,7 @@
      "CTM"
     ],
     "is_short": false,
-    "views": 14902,
+    "views": 14904,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24533,7 +24619,7 @@
      "GVR/RLV"
     ],
     "is_short": false,
-    "views": 1565,
+    "views": 1567,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24816,7 +24902,7 @@
      "Sponsorship: “Willing to go to any length.”"
     ],
     "is_short": false,
-    "views": 3061,
+    "views": 3062,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24898,7 +24984,7 @@
      "Sponsorship: “Willing to go to any length.”"
     ],
     "is_short": false,
-    "views": 3193,
+    "views": 3194,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -24980,7 +25066,7 @@
      "Sponsorship: “Willing to go to any length.”"
     ],
     "is_short": false,
-    "views": 6889,
+    "views": 6890,
     "is_live_recording": false,
     "date_approx": false
    },
