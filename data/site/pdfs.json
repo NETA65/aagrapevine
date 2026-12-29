@@ -821,7 +821,8 @@
     "doc_lang": "es",
     "section": "SUSCRIPciones y productos",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices_on": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -979,7 +980,8 @@
     "doc_lang": "es",
     "section": "SUSCRIPciones y productos",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices_on": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -1085,7 +1087,8 @@
     "doc_lang": "en",
     "section": "SUBSCRIPTION and product",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices_on": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -1686,7 +1689,8 @@
      "gvr",
      "rlv"
     ],
-    "same_file": true
+    "same_file": true,
+    "old_prices_on": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -2306,7 +2310,8 @@
     "kits": [
      "gvr",
      "rlv"
-    ]
+    ],
+    "old_prices_on": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -3541,7 +3546,8 @@
     "doc_lang": "en",
     "section": "SUBSCRIPTION and product",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices_on": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -3595,7 +3601,8 @@
     "doc_lang": "en",
     "section": "SUBSCRIPTION and product",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices_on": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -3649,7 +3656,8 @@
     "doc_lang": "en",
     "section": "SUBSCRIPTION and product",
     "external": false,
-    "orphan": false
+    "orphan": false,
+    "old_prices_on": "2027-01-01"
    },
    "i18n": {
     "title": {
@@ -5688,7 +5696,7 @@
       "title_lang": "en",
       "i18n_title": {
        "en": "Sold-out book is Back in stock!",
-       "es": "¡El libro agotado está en stock!"
+       "es": "¡El libro que estaba agotado ya está disponible de nuevo!"
       },
       "machine": [
        "es"
@@ -5726,7 +5734,7 @@
       "title_lang": "en",
       "i18n_title": {
        "en": "Sold-out book is Back in stock!",
-       "es": "¡El libro agotado está en stock!"
+       "es": "¡El libro que estaba agotado ya está disponible de nuevo!"
       },
       "machine": [
        "es"
@@ -5764,7 +5772,7 @@
       "title_lang": "en",
       "i18n_title": {
        "en": "Sold-out book is Back in stock!",
-       "es": "¡El libro agotado está en stock!"
+       "es": "¡El libro que estaba agotado ya está disponible de nuevo!"
       },
       "machine": [
        "es"
@@ -5799,7 +5807,7 @@
    "i18n": {
     "title": {
      "en": "Sold-out book is Back in stock!",
-     "es": "¡El libro agotado está en stock!"
+     "es": "¡El libro que estaba agotado ya está disponible de nuevo!"
     },
     "summary": {
      "en": "",
@@ -6271,7 +6279,7 @@
    },
    "i18n": {
     "title": {
-     "en": "Book: Under the Same Roof",
+     "en": "Book: One Big Tent",
      "es": "Libro Bajo el Mismo Techo"
     },
     "summary": {
@@ -6436,7 +6444,7 @@
    },
    "i18n": {
     "title": {
-     "en": "Guidelines for Collaborating With LV",
+     "en": "Guidelines for Contributing to LV",
      "es": "Pautas para Colaborar con LV"
     },
     "summary": {
@@ -6444,9 +6452,7 @@
      "es": ""
     }
    },
-   "machine": [
-    "en"
-   ],
+   "machine": [],
    "is_new": false
   },
   {
@@ -6893,16 +6899,14 @@
    "i18n": {
     "title": {
      "en": "One Big Tent",
-     "es": "Una gran tienda"
+     "es": "Bajo el Mismo Techo"
     },
     "summary": {
      "en": "",
      "es": ""
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": false
   },
   {

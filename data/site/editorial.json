@@ -287,7 +287,7 @@
     },
     "summary": {
      "en": "December is a great time of year to reach out to alcoholics and help others. What are the ways you stay sane and grateful during the holidays and New Year’s? Share your best sober holiday stories!",
-     "es": "Diciembre es un gran momento del año para llegar a los alcohólicos y ayudar a otros. ¿Cuáles son las formas de permanecer sano y agradecido durante las fiestas y Año Nuevo? ¡Comparte tus mejores historias de fiestas sobrias!"
+     "es": "Diciembre es una excelente época para tender la mano a los alcohólicos y ayudar a otros. ¿Qué haces para mantener la cordura y la gratitud durante las fiestas y el Año Nuevo? ¡Comparte tus mejores historias de fiestas sobrias!"
     },
     "issue_label": {
      "en": "December 2027",
@@ -332,7 +332,7 @@
     },
     "summary": {
      "en": "Do you live far from AA meetings? Are you a loner? Stationed far away? Do you have a language or cultural barrier? Are you homebound? Do you use online meetings? Are you involved in Remote Community service? Tell us how you stay sober.",
-     "es": "¿Vives lejos de las reuniones de AA? ¿Eres un solitario? ¿Estado lejos? ¿Tiene un idioma o una barrera cultural? ¿Estás en casa? ¿Usas reuniones en línea? ¿Está involucrado en el servicio de la comunidad remota? Cuéntanos cómo te mantienes sobrio."
+     "es": "¿Vives lejos de las reuniones de AA? ¿Eres un miembro solitario? ¿Estás destinado en un lugar lejano? ¿Tienes una barrera de idioma o cultural? ¿No puedes salir de casa? ¿Usas reuniones en línea? ¿Participas en el servicio de Comunidades Remotas? Cuéntanos cómo te mantienes sobrio."
     },
     "issue_label": {
      "en": "December 2027",
@@ -419,16 +419,14 @@
     },
     "summary": {
      "en": "Did you ever serve in the military sober? Were you ever stationed overseas or on a ship while trying to stay sober? What were AA meetings like in the military? What were some of the challenges? Did you find AA while serving? Tell us about being in AA while serving your country.",
-     "es": "¿Has servido alguna vez en el sobrio militar? ¿Alguna vez estuvo estacionado en el extranjero o en un barco mientras trataba de mantenerse sobrio? ¿Cómo eran las reuniones de AA en el ejército? ¿Cuáles fueron algunos de los desafíos? ¿Encontraste AA mientras servías? Háblenos de estar en AA mientras sirve a su país."
+     "es": "¿Hiciste alguna vez el servicio militar estando sobrio? ¿Te destinaron al extranjero o a un barco mientras tratabas de mantenerte sobrio? ¿Cómo eran las reuniones de AA en las fuerzas armadas? ¿Cuáles fueron algunos de los desafíos? ¿Encontraste AA mientras servías? Cuéntanos cómo es estar en AA mientras sirves a tu país."
     },
     "issue_label": {
      "en": "October 2027",
      "es": "Octubre 2027"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": false
   },
   {
@@ -502,20 +500,18 @@
    "i18n": {
     "title": {
      "en": "Young & Sober",
-     "es": "Joven y sobrio"
+     "es": "Jóvenes y sobrios"
     },
     "summary": {
      "en": "Did you come into AA at an early age? What was that like? What were the challenges? Do you go to Young People’s AA (YPAA) meetings, dances or conferences? How have they helped you?",
-     "es": "¿Has entrado en AA a una edad temprana? ¿Cómo fue eso? ¿Cuáles fueron los desafíos? ¿Usted va a las reuniones, bailes o conferencias de Young People’s AA (YPAA)? ¿Cómo te han ayudado?"
+     "es": "¿Llegaste a AA siendo muy joven? ¿Cómo fue? ¿Cuáles fueron los desafíos? ¿Vas a reuniones, bailes o conferencias de jóvenes en AA (YPAA)? ¿Cómo te han ayudado?"
     },
     "issue_label": {
      "en": "September 2027",
      "es": "Septiembre 2027"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": false
   },
   {
@@ -551,7 +547,7 @@
     },
     "summary": {
      "en": "What are some challenges you have getting older in AA? Are you in assisted living? How do you get to AA meetings? How do you stay connected to the Fellowship? Did you get sober later in life? Do you do service reaching out to senior members? Share your experiences",
-     "es": "¿Cuáles son algunos desafíos que tienes envejeciendo en AA? ¿Estás en la vida asistida? ¿Cómo llegas a las reuniones de AA? ¿Cómo te mantienes conectado a la Comunidad? ¿Te has sobrio más tarde en la vida? ¿Haces servicio al llegar a los miembros mayores? Comparte tus experiencias"
+     "es": "¿Qué desafíos tienes al envejecer en AA? ¿Vives en una residencia con asistencia? ¿Cómo llegas a las reuniones de AA? ¿Cómo te mantienes conectado con la Comunidad? ¿Lograste la sobriedad ya mayor? ¿Haces servicio para acercarte a los miembros mayores? Comparte tus experiencias."
     },
     "issue_label": {
      "en": "August 2027",
@@ -1091,7 +1087,7 @@
    },
    "i18n": {
     "title": {
-     "en": "A Ninth Step Repair That Changed My Life",
+     "en": "A Ninth Step Amends That Changed My Life",
      "es": "Una reparación de Noveno Paso que cambió mi vida"
     },
     "summary": {
@@ -1099,9 +1095,7 @@
      "es": ""
     }
    },
-   "machine": [
-    "en"
-   ],
+   "machine": [],
    "is_new": false
   },
   {
@@ -1125,7 +1119,7 @@
    },
    "i18n": {
     "title": {
-     "en": "An Anecdote of Your First 90 Days",
+     "en": "An Anecdote from Your First 90 Days",
      "es": "Una anécdota de tus primeros 90 días"
     },
     "summary": {
@@ -1133,9 +1127,7 @@
      "es": ""
     }
    },
-   "machine": [
-    "en"
-   ],
+   "machine": [],
    "is_new": false
   },
   {
@@ -1871,20 +1863,18 @@
    "i18n": {
     "title": {
      "en": "What’s on Your Mind?",
-     "es": "¿Qué hay en tu mente?"
+     "es": "¿En qué estás pensando?"
     },
     "summary": {
      "en": "Have thoughtful ideas about meetings, sponsorship, sobriety, Traditions or anything AA? Tell us how you really feel. “What’s On Your mind?” is one of our most popular columns. This is your chance to share exactly what’s on your mind. We want to know.",
-     "es": "¿Tiene ideas reflexivas sobre las reuniones, padrinazgo, sobriedad, Tradiciones o algo AA? Cuéntanos cómo te sientes. “¿Qué hay en tu mente?” es una de nuestras columnas más populares. Esta es tu oportunidad de compartir exactamente lo que hay en tu mente. Queremos saberlo."
+     "es": "¿Tienes ideas sobre las reuniones, el padrinazgo, la sobriedad, las Tradiciones o cualquier tema de AA? Dinos lo que de verdad piensas. «¿En qué estás pensando?» es una de nuestras columnas más populares. Esta es tu oportunidad de contar exactamente lo que piensas. Queremos saberlo."
     },
     "issue_label": {
      "en": "March 2027",
      "es": "Marzo 2027"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": false
   },
   {
@@ -1958,7 +1948,7 @@
    "i18n": {
     "title": {
      "en": "Longtime Members!",
-     "es": "¡Miembros de mucho tiempo!"
+     "es": "¡Miembros con muchos años en AA!"
     },
     "summary": {
      "en": "Let’s hear from our longtimers! What was AA like when you came in? What have you learned over the years? What have been your greatest challenges and joys? Share your stories.",

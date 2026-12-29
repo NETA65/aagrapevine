@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29T16:03:23Z",
- "updated": "2026-12-29T16:03:23Z",
+ "generated": "2026-12-29T17:39:38Z",
+ "updated": "2026-12-29T17:39:38Z",
  "fixture": false,
  "sources": [
   {
@@ -8,8 +8,8 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-29T15:52:44Z",
-   "attempted": "2026-12-29T15:52:44Z",
+   "updated": "2026-12-29T17:37:15Z",
+   "attempted": "2026-12-29T17:37:15Z",
    "count": 1246,
    "new_7d": 1,
    "error": null,
@@ -137,8 +137,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-29T15:52:44Z",
-   "attempted": "2026-12-29T15:52:44Z",
+   "updated": "2026-12-29T17:37:15Z",
+   "attempted": "2026-12-29T17:37:15Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -161,19 +161,19 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-29T15:52:44Z",
-   "attempted": "2026-12-29T15:52:44Z",
-   "count": 29,
-   "new_7d": 2,
+   "updated": "2026-12-29T17:37:15Z",
+   "attempted": "2026-12-29T17:37:15Z",
+   "count": 30,
+   "new_7d": 3,
    "error": null,
    "stats": {
-    "files": 29,
-    "new": 0,
+    "files": 30,
+    "new": 1,
     "problems": 0,
     "errors": []
    },
    "changes": {
-    "added": 0,
+    "added": 1,
     "removed": 0,
     "held": 0
    },
@@ -216,8 +216,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-29T15:59:08Z",
-   "attempted": "2026-12-29T15:59:08Z",
+   "updated": "2026-12-29T17:39:17Z",
+   "attempted": "2026-12-29T17:39:17Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -329,8 +329,8 @@
    "label": "YouTube videos",
    "label_es": "Videos de YouTube",
    "ok": true,
-   "updated": "2026-12-29T15:53:27Z",
-   "attempted": "2026-12-29T15:53:27Z",
+   "updated": "2026-12-29T17:38:00Z",
+   "attempted": "2026-12-29T17:38:00Z",
    "count": 570,
    "new_7d": 3,
    "error": null,
@@ -339,7 +339,7 @@
     "rss_feeds": 36,
     "rss_failed": 0,
     "rss_404": 1,
-    "backfill": "not due (last 2026-12-28T17:57:23Z)",
+    "backfill": "skipped (--no-backfill)",
     "playlist_feeds": 32,
     "shorts_probes": 0,
     "details_pending": 0,
@@ -356,7 +356,7 @@
     "shorts": 18,
     "approx_dates": 1,
     "playlists": 32,
-    "seconds": 39.6
+    "seconds": 40.8
    },
    "changes": {
     "added": 0,
@@ -370,8 +370,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-29T15:52:48Z",
-   "attempted": "2026-12-29T15:52:48Z",
+   "updated": "2026-12-29T17:37:19Z",
+   "attempted": "2026-12-29T17:37:19Z",
    "count": 331,
    "new_7d": 3,
    "error": null,
@@ -388,28 +388,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 276,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2026-12-29T15:52:48Z"
+      "updated": "2026-12-29T17:37:19Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 47,
       "latest": "2026-12-25T05:15:00Z",
-      "updated": "2026-12-29T15:52:48Z"
+      "updated": "2026-12-29T17:37:19Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 8,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2026-12-29T15:52:48Z"
+      "updated": "2026-12-29T17:37:19Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-27T14:42:24Z",
     "discovered_feeds": [],
-    "seconds": 3.2,
+    "seconds": 3.6,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -426,10 +426,10 @@
    "label": "Instagram posts",
    "label_es": "Publicaciones de Instagram",
    "ok": true,
-   "updated": "2026-12-29T15:54:52Z",
-   "attempted": "2026-12-29T15:54:52Z",
-   "count": 385,
-   "new_7d": 29,
+   "updated": "2026-12-29T17:39:13Z",
+   "attempted": "2026-12-29T17:39:13Z",
+   "count": 387,
+   "new_7d": 31,
    "error": null,
    "stats": {
     "strategy": {
@@ -449,7 +449,7 @@
     "fetched": 12,
     "manual": 0,
     "removal": {
-     "checked": 30,
+     "checked": 25,
      "missing": [],
      "removed": []
     },
@@ -457,12 +457,12 @@
     "pruned": 0,
     "thumbs_deleted": 0,
     "new": 2,
-    "total": 385,
+    "total": 387,
     "per_account": {
-     "gv": 196,
-     "lv": 189
+     "gv": 197,
+     "lv": 190
     },
-    "requests": 32,
+    "requests": 27,
     "anonymous": true,
     "graph_api": false
    },
@@ -650,8 +650,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-29T15:59:13Z",
-   "attempted": "2026-12-29T15:59:13Z",
+   "updated": "2026-12-29T17:39:32Z",
+   "attempted": "2026-12-29T17:39:32Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -729,7 +729,7 @@
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2026-12-29T15:52:44Z",
+  "drive_attempted": "2026-12-29T17:37:15Z",
   "articles_attempted": "2026-12-29T15:56:14Z",
   "unrecognized": 0,
   "issues": [
@@ -1023,17 +1023,17 @@
   "updated": "2026-12-29T16:03:18Z"
  },
  "translations": {
-  "cached": 4684,
+  "cached": 4633,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 4,
-  "from_cache": 4680,
+  "translated_this_run": 22,
+  "from_cache": 4609,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 2.8,
-  "model_seconds": 2.0,
-  "texts_per_second": 1.4,
-  "glossary_entries": 270,
+  "seconds": 3.6,
+  "model_seconds": 3.0,
+  "texts_per_second": 6.1,
+  "glossary_entries": 275,
   "problems": [],
   "file_notes": [],
   "kept_original": [
@@ -1084,7 +1084,7 @@
  "counts": {
   "videos": 570,
   "episodes": 331,
-  "instagram": 385,
+  "instagram": 387,
   "articles": 391,
   "pdfs": 104,
   "drive": 1225,

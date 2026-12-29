@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-29T16:03:22Z",
+ "updated": "2026-12-29T17:39:37Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhidNq1IYZh",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhidNq1IYZh/",
+   "title": "End the year on a smart note with savings you can see.",
+   "summary": "End the year on a smart note with savings you can see. This vibrant promo is all about locking in end-of-year deals before the price increase hits, plus free shipping to make it even easier to stock up. www.aagrapevine.org/store",
+   "lang": "en",
+   "date": "2026-12-29T16:00:23Z",
+   "first_seen": "2026-12-29T17:39:13Z",
+   "image": "/assets/cache/ig/DhidNq1IYZh.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhidNq1IYZh",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhidNq1IYZh.webp",
+    "embed_url": "https://www.instagram.com/p/DhidNq1IYZh/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhidNq1IYZh/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "End the year on a smart note with savings you can see.",
+     "es": "Fin del año en una nota inteligente con ahorros que puedes ver."
+    },
+    "summary": {
+     "en": "End the year on a smart note with savings you can see. This vibrant promo is all about locking in end-of-year deals before the price increase hits, plus free shipping to make it even easier to stock up. www.aagrapevine.org/store",
+     "es": "Fin del año en una nota inteligente con ahorros que puedes ver. Este promo vibrante es todo sobre el bloqueo de ofertas de fin de año antes de que el aumento de precios golpes, más el envío libre para hacer que sea aún más fácil de almacenar. www.aagrapevine.org/store"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-29T16:00:23Z"
+  },
+  {
+   "id": "ig:DhidNkEIf7b",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhidNkEIf7b/",
+   "title": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año!",
+   "summary": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año! Como los precios subirán con la llegada del nuevo año, ¡esta es tu oportunidad para comprar con antelación, ahorrar en tus productos favoritos de AA La Viña y, además, disfrutar de envío GRATIS en todos los pedidos dentro de Estados Unidos y Canadá! Compra hoy mismo y aprovecha los descuentos antes de que se terminen…",
+   "lang": "es",
+   "date": "2026-12-29T16:00:22Z",
+   "first_seen": "2026-12-29T17:39:13Z",
+   "image": "/assets/cache/ig/DhidNkEIf7b.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhidNkEIf7b",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhidNkEIf7b.webp",
+    "embed_url": "https://www.instagram.com/p/DhidNkEIf7b/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhidNkEIf7b/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Time is running out to take advantage of our end-of-year savings offer!",
+     "es": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año!"
+    },
+    "summary": {
+     "en": "Time is running out to take advantage of our end-of-year savings offer! As prices will rise with the arrival of the new year, this is your chance to purchase in advance, save on your favorite AA La Viña products and also enjoy FREE shipping on all orders within the United States and Canada! Buy today and take advantage of the discounts before … is finished",
+     "es": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año! Como los precios subirán con la llegada del nuevo año, ¡esta es tu oportunidad para comprar con antelación, ahorrar en tus productos favoritos de AA La Viña y, además, disfrutar de envío GRATIS en todos los pedidos dentro de Estados Unidos y Canadá! Compra hoy mismo y aprovecha los descuentos antes de que se terminen…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-29T16:00:22Z"
+  },
   {
    "id": "ig:DhiFKs-oXHK",
    "source": "instagram",
@@ -598,7 +686,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 47,
+    "views": 46,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -651,11 +739,11 @@
    "i18n": {
     "title": {
      "en": "Sobriety Squabble [Season 11, Episode 26]",
-     "es": "Sobriedad Squabble [Temporada 11, Episodio 26]"
+     "es": "Concurso de sobriedad [Temporada 11, Episodio 26]"
     },
     "summary": {
      "en": "A special treat for the last episode of 2026: A game show of AA trivia. Don is the game show host and the Ink Stained Wretches go up against the Pod People — Chris, Jon and Paola from Grapevine and La Viña magazines vs. Olis, Sam and Bob from the Half Hour Variety Hour podcast. Play along. If you enjoy this podcast, please tell at least one friend. Word of mouth is the best way to communicate…",
-     "es": "Un regalo especial para el último episodio de 2026: Un show de juego de AA trivia. Don es el anfitrión de la serie de juegos y las Wretches de tinta suben contra el pueblo Pod — Chris, Jon y Paola de las revistas Grapevine y La Viña vs. Olis, Sam y Bob de la hora media del podcast de Variedad. Juega. Si disfrutas de este podcast, por favor di al menos un amigo. Palabra de boca es la mejor manera de comunicar …"
+     "es": "Un regalo especial para el último episodio de 2026: un concurso de preguntas sobre AA. Don es el presentador, y los «Ink Stained Wretches» se enfrentan a los «Pod People»: Chris, Jon y Paola, de las revistas Grapevine y La Viña, contra Olis, Sam y Bob, del podcast Half Hour Variety Hour. Juega con ellos. Si te gusta este podcast, cuéntaselo al menos a un amigo. El boca a boca es la mejor manera de comunicar…"
     }
    },
    "machine": [
@@ -701,11 +789,11 @@
    "i18n": {
     "title": {
      "en": "Sobriety Squabble [Season 11, Episode 26]",
-     "es": "Sobriedad Squabble [Temporada 11, Episodio 26]"
+     "es": "Concurso de sobriedad [Temporada 11, Episodio 26]"
     },
     "summary": {
      "en": "A special treat for the last episode of 2026: A game show of AA trivia. Don is the game show host and the Ink Stained Wretches go up against the Pod People — Chris, Jon and Paola from Grapevine and La Viña magazines vs. Olis, Sam and Bob from the Half Hour Variety Hour podcast. Play along. If you enjoy this podcast, please tell at least one friend. Word of mouth is the best way to communicate…",
-     "es": "Un regalo especial para el último episodio de 2026: Un show de juego de AA trivia. Don es el anfitrión de la serie de juegos y las Wretches de tinta suben contra el pueblo Pod — Chris, Jon y Paola de las revistas Grapevine y La Viña vs. Olis, Sam y Bob de la hora media del podcast de Variedad. Juega. Si disfrutas de este podcast, por favor di al menos un amigo. Palabra de boca es la mejor manera de comunicar …"
+     "es": "Un regalo especial para el último episodio de 2026: un concurso de preguntas sobre AA. Don es el presentador, y los «Ink Stained Wretches» se enfrentan a los «Pod People»: Chris, Jon y Paola, de las revistas Grapevine y La Viña, contra Olis, Sam y Bob, del podcast Half Hour Variety Hour. Juega con ellos. Si te gusta este podcast, cuéntaselo al menos a un amigo. El boca a boca es la mejor manera de comunicar…"
     }
    },
    "machine": [
@@ -961,7 +1049,7 @@
      "es": "La persona que estaba condenada a muerte por alcoholismo hoy es un ser íntegro y útil en…"
     },
     "summary": {
-     "en": "The person who was sentenced to death for alcoholism today is an integral and useful being in society. LV March / April 2024, Safe Port, Cristian O., Beautiful. Son., MX Daily Quote in www.aalavina.org",
+     "en": "The person who was sentenced to death for alcoholism today is an integral and useful being in society. LV March / April 2024, Safe Harbor, Cristian O., Hermosillo. Son., MX Daily Quote in www.aalavina.org",
      "es": "La persona que estaba condenada a muerte por alcoholismo hoy es un ser íntegro y útil en la sociedad. LV marzo/abril 2024, Puerto Seguro, Cristian O., Hermosillo. Son., MX Cita Diaria en www.aalavina.org"
     }
    },
@@ -1994,7 +2082,7 @@
      "es": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y…"
     },
     "summary": {
-     "en": "I have no doubt that my recovery has been built through the service in AA, and of course, my recovery begins with the practice of the Twelve Steps in all my affairs. LV March / April 2024, pandemic memories, Martin L., ash, CA Daily Quote in www.aalavina.org",
+     "en": "I have no doubt that my recovery has been built through the service in AA, and of course, my recovery begins with the practice of the Twelve Steps in all my affairs. LV March / April 2024, pandemic memories, Martin L., Fresno, CA Daily Quote in www.aalavina.org",
      "es": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y claro, mi recuperación se inicia con la practica de los Doce Pasos en todos mis asuntos. LV marzo/abril 2024, Recuerdos de la Pandemia, Martin L., Fresno, CA Cita Diaria en www.aalavina.org"
     }
    },
@@ -2162,7 +2250,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 217,
+    "views": 219,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -2990,11 +3078,11 @@
    },
    "i18n": {
     "title": {
-     "en": "Today I need to give strength and life to the words left by our co-founder, the Dr. Bob …",
+     "en": "Today I need to give strength and life to the words left by our co-founder, Dr. Bob…",
      "es": "Hoy necesito darle fuerza y vida a las palabras que dejó nuestro cofundador, el Dr. Bob…"
     },
     "summary": {
-     "en": "Today I need to give strength and life to the words left by our co-founder, the Dr. Bob: Love and service. By doing this service, if anything else fails us, this guarantees us a next relapse. All our services are important, and I must not forget. LV March / April 2024, remove your hand, Rafael A., Layton, UT Daily Quote in www.aalavina.org",
+     "en": "Today I need to give strength and life to the words left by our co-founder, Dr. Bob: Love and service. By doing this service, if anything else should fail us, this protects us from another relapse. All our services are important, and I must not forget. LV March / April 2024, Extend Your Hand, Rafael A., Layton, UT Daily Quote in www.aalavina.org",
      "es": "Hoy necesito darle fuerza y vida a las palabras que dejó nuestro cofundador, el Dr. Bob: Amor y servicio. Haciendo este servicio, si algo más nos fallara, esto nos garantiza de una próxima recaída. Todos nuestros servicios son importantes, y no debo olvidarlo. LV marzo/abril 2024, Extiéndele la Mano, Rafael A., Layton, UT Cita Diaria en www.aalavina.org"
     }
    },
@@ -3160,7 +3248,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 91,
+    "views": 92,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -3512,7 +3600,7 @@
    "kind": "post",
    "url": "https://www.instagram.com/p/DhItQC4jti9/",
    "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
    "lang": "en",
    "date": "2026-12-19T16:00:17Z",
    "first_seen": "2026-12-19T16:59:28Z",
@@ -3540,8 +3628,8 @@
      "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y el General …"
     },
     "summary": {
-     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
-     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. �www.aagrapevine.org/important-updates"
+     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
+     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. www.aagrapevine.org/important-updates"
     }
    },
    "machine": [
@@ -3672,7 +3760,7 @@
      "es": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un…"
     },
     "summary": {
-     "en": "Today I no longer say that it is a waste of time to go to meetings, today I say that it is a privilege to be part of AA as a whole. LV March / April 2024, a privilege, P.N., from the valley, TX Daily Quote in www.aalavina.org",
+     "en": "Today I no longer say that it is a waste of time to go to meetings, today I say that it is a privilege to be part of AA as a whole. LV March / April 2024, a privilege, P.N., Del Valle, TX Daily Quote in www.aalavina.org",
      "es": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un privilegio poder formar parte de AA como un todo. LV marzo/abril 2024, Un Privilegio, P.N., Del Valle, TX Cita Diaria en www.aalavina.org"
     }
    },
@@ -4474,7 +4562,7 @@
    "url": "https://drive.google.com/file/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu/view",
    "title": "Calendario 2028 merged",
    "summary": "",
-   "lang": "en",
+   "lang": "es",
    "date": "2026-12-16",
    "first_seen": "2026-12-17T00:39:51Z",
    "image": "https://lh3.googleusercontent.com/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu=w600",
@@ -4514,8 +4602,8 @@
    },
    "i18n": {
     "title": {
-     "en": "Calendario 2028 merged",
-     "es": "Calendario 2028 fusionado"
+     "en": "Calendar 2028 Merged",
+     "es": "Calendario 2028 merged"
     },
     "summary": {
      "en": "",
@@ -4523,7 +4611,7 @@
     }
    },
    "machine": [
-    "es"
+    "en"
    ],
    "is_new": true,
    "wn_date": "2026-12-16T12:00:00Z"
@@ -5316,7 +5404,7 @@
     },
     "summary": {
      "en": "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…",
-     "es": "Robert está bebiendo se convirtió en mantenimiento, tratando de evitar los batidos y sentirse enfermo. Indefenso y agotado buscó ayuda médica y fue introducido suavemente a AA. Le dice a Olis y Sam que aunque \"se fue\" de la universidad, en sobriedad ha sido capaz de ganar un título maestro. Los tres hablan de la vida también enmienda. En Comentarios de los oyentes escuchamos de Brad, Trevor, Anne, Barbara y Don …"
+     "es": "Robert ya solo bebía para mantenerse, para evitar los temblores y no sentirse enfermo. Desesperado y agotado, buscó ayuda médica y allí le presentaron AA con delicadeza. Les cuenta a Olis y Sam que, aunque dejó la universidad por la bebida, en sobriedad ha podido obtener una maestría. Los tres hablan también de las enmiendas vivas. En los comentarios de los oyentes escuchamos a Brad, Trevor, Anne, Barbara y Don…"
     }
    },
    "machine": [
@@ -5366,7 +5454,7 @@
     },
     "summary": {
      "en": "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…",
-     "es": "Robert está bebiendo se convirtió en mantenimiento, tratando de evitar los batidos y sentirse enfermo. Indefenso y agotado buscó ayuda médica y fue introducido suavemente a AA. Le dice a Olis y Sam que aunque \"se fue\" de la universidad, en sobriedad ha sido capaz de ganar un título maestro. Los tres hablan de la vida también enmienda. En Comentarios de los oyentes escuchamos de Brad, Trevor, Anne, Barbara y Don …"
+     "es": "Robert ya solo bebía para mantenerse, para evitar los temblores y no sentirse enfermo. Desesperado y agotado, buscó ayuda médica y allí le presentaron AA con delicadeza. Les cuenta a Olis y Sam que, aunque dejó la universidad por la bebida, en sobriedad ha podido obtener una maestría. Los tres hablan también de las enmiendas vivas. En los comentarios de los oyentes escuchamos a Brad, Trevor, Anne, Barbara y Don…"
     }
    },
    "machine": [
@@ -6270,11 +6358,11 @@
    },
    "i18n": {
     "title": {
-     "en": "Disarmed",
+     "en": "Unchained",
      "es": "Desencadenado"
     },
     "summary": {
-     "en": "His mother managed to release him from prison; from alcohol, he would have to be released",
+     "en": "His mother managed to free him from jail; from alcohol, he would have to free himself",
      "es": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él"
     },
     "section": {
@@ -6348,7 +6436,7 @@
    },
    "i18n": {
     "title": {
-     "en": "Ejecting Roots",
+     "en": "Putting Down Roots",
      "es": "Echando raíces"
     },
     "summary": {
@@ -6664,7 +6752,7 @@
      "es": "Juntos podemos"
     },
     "summary": {
-     "en": "Getting to a drunk meeting, it was not an impediment to feeling the strength of the group",
+     "en": "Arriving drunk at a meeting didn't keep him from feeling the strength of the group",
      "es": "Llegar a una reunión borracho, no fue impedimento para sentir la fuerza del grupo"
     },
     "section": {
@@ -6820,7 +6908,7 @@
      "es": "Los milagros"
     },
     "summary": {
-     "en": "A desperate mother prayed to the inhabited Christ asking to save her son",
+     "en": "A desperate mother prayed to the Purple Christ, asking him to save her son",
      "es": "Una madre, desesperada, le rezaba al Cristo morado pidiendo que salve a su hijo"
     },
     "section": {
@@ -6898,7 +6986,7 @@
      "es": "Mi elixir y yo"
     },
     "summary": {
-     "en": "Dear readers, I greet you Cirilo S. I am an alcoholic patient. Today I am sober thanks to God and the help of Alcoholics Anonymous.",
+     "en": "Dear readers, greetings from Cirilo S. I am an alcoholic. Today I am sober thanks to God and the help of Alcoholics Anonymous.",
      "es": "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos."
     },
     "section": {
@@ -7211,7 +7299,7 @@
      "es": "Por él, por mí"
     },
     "summary": {
-     "en": "Getting away from his son broke his heart, but he knew he had to recover to walk back to his side",
+     "en": "Leaving her son broke her heart, but she knew she had to recover to walk by his side again",
      "es": "Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado"
     },
     "section": {
@@ -7289,11 +7377,11 @@
    },
    "i18n": {
     "title": {
-     "en": "Down the Floors",
+     "en": "At Rock Bottom",
      "es": "Por los suelos"
     },
     "summary": {
-     "en": "Peace begins when it stops running away from itself",
+     "en": "Peace begins when she stops running from herself",
      "es": "La paz comienza cuando deja de huir de sí misma"
     },
     "section": {
@@ -7376,7 +7464,7 @@
      "es": "Recién llegada"
     },
     "summary": {
-     "en": "Share helped heal, but also to recognize what I couldn't see before",
+     "en": "Sharing helped her heal, and also recognize what she couldn't see before",
      "es": "Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver"
     },
     "section": {
@@ -7684,7 +7772,7 @@
    },
    "i18n": {
     "title": {
-     "en": "Let's Go",
+     "en": "Letting Go",
      "es": "Soltando"
     },
     "summary": {
@@ -7995,94 +8083,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-12-12T13:16:24Z"
-  },
-  {
-   "id": "ig:Dg2TpyGjorm",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/Dg2TpyGjorm/",
-   "title": "Cuando llego a AA con dos DUI y una hija que apenas tenía nueve meses, al escuchar a los…",
-   "summary": "Cuando llego a AA con dos DUI y una hija que apenas tenía nueve meses, al escuchar a los AA hablando de sus experiencias yo hacía puente de comprensión con ellos, entonces decía :\"A lo mejor sí tengo problemas\",... LV enero/febrero 2024, Puente de Comprensión, Belen P., Othello, WA Cita Diaria en www.aalavina.org",
-   "lang": "es",
-   "date": "2026-12-12T12:30:16Z",
-   "first_seen": "2026-12-12T23:16:32Z",
-   "image": "/assets/cache/ig/Dg2TpyGjorm.webp",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "Dg2TpyGjorm",
-    "account": "lv",
-    "username": "alcoholicosanonimos_lv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/Dg2TpyGjorm.webp",
-    "embed_url": "https://www.instagram.com/p/Dg2TpyGjorm/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/Dg2TpyGjorm/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "When I came to AA with two DUIs and a daughter who was barely nine months old, listening to the …s.",
-     "es": "Cuando llego a AA con dos DUI y una hija que apenas tenía nueve meses, al escuchar a los…"
-    },
-    "summary": {
-     "en": "When I came to AA with two DUIs and a daughter who was barely nine months old, listening to the AA talking about their experiences I made a bridge of understanding with them, then I said, \"Maybe I have problems,\"... LV January / February 2024, bridge of understanding, Belen P., Othello, WA Daily Quote in www.aalavina.org",
-     "es": "Cuando llego a AA con dos DUI y una hija que apenas tenía nueve meses, al escuchar a los AA hablando de sus experiencias yo hacía puente de comprensión con ellos, entonces decía :\"A lo mejor sí tengo problemas\",... LV enero/febrero 2024, Puente de Comprensión, Belen P., Othello, WA Cita Diaria en www.aalavina.org"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-12T12:30:16Z"
-  },
-  {
-   "id": "ig:Dg2TpzYDuZv",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/Dg2TpzYDuZv/",
-   "title": "“Simple gratitude compels us all to be mindful of the needs of others and to work in the…",
-   "summary": "“Simple gratitude compels us all to be mindful of the needs of others and to work in the ways and through the means developed by the AA movement to try to reach some of the millions of our fellow alcoholics who are still suffering in the hell from which we have escaped.” “How Autonomous Can You Be?” Paterson, New Jersey, August 1960, The Home Group: Heartbeat of AA Daily Quote at…",
-   "lang": "en",
-   "date": "2026-12-12T12:30:16Z",
-   "first_seen": "2026-12-12T23:16:32Z",
-   "image": "/assets/cache/ig/Dg2TpzYDuZv.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "Dg2TpzYDuZv",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/Dg2TpzYDuZv.webp",
-    "embed_url": "https://www.instagram.com/p/Dg2TpzYDuZv/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/Dg2TpzYDuZv/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“Simple gratitude compels us all to be mindful of the needs of others and to work in the…",
-     "es": "“La gratitud simple nos obliga a todos a ser conscientes de las necesidades de los demás y a trabajar en el …"
-    },
-    "summary": {
-     "en": "“Simple gratitude compels us all to be mindful of the needs of others and to work in the ways and through the means developed by the AA movement to try to reach some of the millions of our fellow alcoholics who are still suffering in the hell from which we have escaped.” “How Autonomous Can You Be?” Paterson, New Jersey, August 1960, The Home Group: Heartbeat of AA Daily Quote at…",
-     "es": "“Simple gratitud nos obliga a todos a ser conscientes de las necesidades de los demás y a trabajar en los caminos y a través de los medios desarrollados por el movimiento AA para tratar de llegar a algunos de los millones de nuestros compañeros alcohólicos que todavía están sufriendo en el infierno del que hemos escapado”. ¿Cómo puede ser autónomo? Paterson, nuevo Jersey, agosto de 1960, el grupo base: latido del corazón de AA Cita diaria en …"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-12T12:30:16Z"
   }
  ]
 }

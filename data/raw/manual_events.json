@@ -1,17 +1,17 @@
 {
  "source": "manual_events",
- "updated": "2026-12-29T15:52:44Z",
- "attempted": "2026-12-29T15:52:44Z",
+ "updated": "2026-12-29T17:37:15Z",
+ "attempted": "2026-12-29T17:37:15Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
  "stats": {
-  "files": 29,
-  "new": 0,
+  "files": 30,
+  "new": 1,
   "problems": 0,
   "errors": []
  },
@@ -926,6 +926,52 @@
      },
      "location": {
       "es": "Oficina Intergrupal Hispana de Fort Worth, 3224 W Seminary Dr, Fort Worth, TX 76133"
+     }
+    }
+   }
+  },
+  {
+   "id": "ev:manual:2026-12-16-la-vina-monthly-virtual-workshop-in-spanish",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2026-12-16-la-vina-monthly-virtual-workshop-in-spanish",
+   "title": "La Viña Monthly Virtual Workshop (in Spanish)",
+   "summary": "In Spanish, open to all: La Viña and Grapevine books, event news and General Service Office updates.",
+   "lang": "en",
+   "date": "2026-12-16T20:00:00Z",
+   "first_seen": "2026-12-29T17:37:15Z",
+   "last_seen": "2026-12-29T17:37:15Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-12-16T20:00:00Z",
+    "end": "2026-12-16T21:00:00Z",
+    "all_day": false,
+    "location": null,
+    "online_url": "https://us06web.zoom.us/j/81595931777",
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "In Spanish, open to all: La Viña and Grapevine books, event news and General Service Office updates.",
+    "slug": "2026-12-16-la-vina-monthly-virtual-workshop-in-spanish",
+    "file": "content/events/2026-12-16-la-vina-monthly-virtual-workshop-in-spanish.md",
+    "host": "lv",
+    "meeting_id": "815 9593 1777",
+    "own_i18n": {
+     "title": {
+      "es": "Taller Mensual y Virtual de La Viña"
+     },
+     "summary": {
+      "es": "En español y abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG."
+     },
+     "body_md": {
+      "es": "En español y abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG."
      }
     }
    }

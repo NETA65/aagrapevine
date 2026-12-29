@@ -1,7 +1,7 @@
 {
  "source": "youtube",
- "updated": "2026-12-29T15:53:27Z",
- "attempted": "2026-12-29T15:53:27Z",
+ "updated": "2026-12-29T17:38:00Z",
+ "attempted": "2026-12-29T17:38:00Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -14,7 +14,7 @@
   "rss_feeds": 36,
   "rss_failed": 0,
   "rss_404": 1,
-  "backfill": "not due (last 2026-12-28T17:57:23Z)",
+  "backfill": "skipped (--no-backfill)",
   "playlist_feeds": 32,
   "shorts_probes": 0,
   "details_pending": 0,
@@ -31,7 +31,7 @@
   "shorts": 18,
   "approx_dates": 1,
   "playlists": 32,
-  "seconds": 39.6
+  "seconds": 40.8
  },
  "items": [
   {
@@ -57,7 +57,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 47,
+    "views": 46,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -121,7 +121,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 217,
+    "views": 219,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -184,7 +184,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 91,
+    "views": 92,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -636,7 +636,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 145,
+    "views": 146,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -8610,7 +8610,7 @@
      "La Viña"
     ],
     "is_short": false,
-    "views": 4167,
+    "views": 4168,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -16577,7 +16577,7 @@
      "Audios de La Viña del 2019"
     ],
     "is_short": false,
-    "views": 2210,
+    "views": 2211,
     "is_live_recording": false,
     "date_approx": false
    }

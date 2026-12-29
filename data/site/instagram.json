@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:54:52Z",
+ "updated": "2026-12-29T17:39:13Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17214,
-   "posts": 4160,
+   "posts": 4161,
    "owner_id": "48108439509",
-   "checked": "2026-12-29T15:53:28Z",
+   "checked": "2026-12-29T17:38:01Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,99 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2444,
-   "posts": 3185,
+   "posts": 3186,
    "owner_id": "48275839129",
-   "checked": "2026-12-29T15:53:31Z",
+   "checked": "2026-12-29T17:38:04Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhidNq1IYZh",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhidNq1IYZh/",
+   "title": "End the year on a smart note with savings you can see.",
+   "summary": "End the year on a smart note with savings you can see. This vibrant promo is all about locking in end-of-year deals before the price increase hits, plus free shipping to make it even easier to stock up. www.aagrapevine.org/store",
+   "lang": "en",
+   "date": "2026-12-29T16:00:23Z",
+   "first_seen": "2026-12-29T17:39:13Z",
+   "image": "/assets/cache/ig/DhidNq1IYZh.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhidNq1IYZh",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhidNq1IYZh.webp",
+    "embed_url": "https://www.instagram.com/p/DhidNq1IYZh/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhidNq1IYZh/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "End the year on a smart note with savings you can see.",
+     "es": "Fin del año en una nota inteligente con ahorros que puedes ver."
+    },
+    "summary": {
+     "en": "End the year on a smart note with savings you can see. This vibrant promo is all about locking in end-of-year deals before the price increase hits, plus free shipping to make it even easier to stock up. www.aagrapevine.org/store",
+     "es": "Fin del año en una nota inteligente con ahorros que puedes ver. Este promo vibrante es todo sobre el bloqueo de ofertas de fin de año antes de que el aumento de precios golpes, más el envío libre para hacer que sea aún más fácil de almacenar. www.aagrapevine.org/store"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhidNkEIf7b",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhidNkEIf7b/",
+   "title": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año!",
+   "summary": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año! Como los precios subirán con la llegada del nuevo año, ¡esta es tu oportunidad para comprar con antelación, ahorrar en tus productos favoritos de AA La Viña y, además, disfrutar de envío GRATIS en todos los pedidos dentro de Estados Unidos y Canadá! Compra hoy mismo y aprovecha los descuentos antes de que se terminen…",
+   "lang": "es",
+   "date": "2026-12-29T16:00:22Z",
+   "first_seen": "2026-12-29T17:39:13Z",
+   "image": "/assets/cache/ig/DhidNkEIf7b.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhidNkEIf7b",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhidNkEIf7b.webp",
+    "embed_url": "https://www.instagram.com/p/DhidNkEIf7b/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhidNkEIf7b/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Time is running out to take advantage of our end-of-year savings offer!",
+     "es": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año!"
+    },
+    "summary": {
+     "en": "Time is running out to take advantage of our end-of-year savings offer! As prices will rise with the arrival of the new year, this is your chance to purchase in advance, save on your favorite AA La Viña products and also enjoy FREE shipping on all orders within the United States and Canada! Buy today and take advantage of the discounts before … is finished",
+     "es": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año! Como los precios subirán con la llegada del nuevo año, ¡esta es tu oportunidad para comprar con antelación, ahorrar en tus productos favoritos de AA La Viña y, además, disfrutar de envío GRATIS en todos los pedidos dentro de Estados Unidos y Canadá! Compra hoy mismo y aprovecha los descuentos antes de que se terminen…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhiFKs-oXHK",
    "source": "instagram",
@@ -404,7 +490,7 @@
      "es": "La persona que estaba condenada a muerte por alcoholismo hoy es un ser íntegro y útil en…"
     },
     "summary": {
-     "en": "The person who was sentenced to death for alcoholism today is an integral and useful being in society. LV March / April 2024, Safe Port, Cristian O., Beautiful. Son., MX Daily Quote in www.aalavina.org",
+     "en": "The person who was sentenced to death for alcoholism today is an integral and useful being in society. LV March / April 2024, Safe Harbor, Cristian O., Hermosillo. Son., MX Daily Quote in www.aalavina.org",
      "es": "La persona que estaba condenada a muerte por alcoholismo hoy es un ser íntegro y útil en la sociedad. LV marzo/abril 2024, Puerto Seguro, Cristian O., Hermosillo. Son., MX Cita Diaria en www.aalavina.org"
     }
    },
@@ -576,7 +662,7 @@
      "es": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y…"
     },
     "summary": {
-     "en": "I have no doubt that my recovery has been built through the service in AA, and of course, my recovery begins with the practice of the Twelve Steps in all my affairs. LV March / April 2024, pandemic memories, Martin L., ash, CA Daily Quote in www.aalavina.org",
+     "en": "I have no doubt that my recovery has been built through the service in AA, and of course, my recovery begins with the practice of the Twelve Steps in all my affairs. LV March / April 2024, pandemic memories, Martin L., Fresno, CA Daily Quote in www.aalavina.org",
      "es": "No me queda duda de que mi recuperación se ha edificado por medio del servicio en AA, y claro, mi recuperación se inicia con la practica de los Doce Pasos en todos mis asuntos. LV marzo/abril 2024, Recuerdos de la Pandemia, Martin L., Fresno, CA Cita Diaria en www.aalavina.org"
     }
    },
@@ -1389,11 +1475,11 @@
    },
    "i18n": {
     "title": {
-     "en": "Today I need to give strength and life to the words left by our co-founder, the Dr. Bob …",
+     "en": "Today I need to give strength and life to the words left by our co-founder, Dr. Bob…",
      "es": "Hoy necesito darle fuerza y vida a las palabras que dejó nuestro cofundador, el Dr. Bob…"
     },
     "summary": {
-     "en": "Today I need to give strength and life to the words left by our co-founder, the Dr. Bob: Love and service. By doing this service, if anything else fails us, this guarantees us a next relapse. All our services are important, and I must not forget. LV March / April 2024, remove your hand, Rafael A., Layton, UT Daily Quote in www.aalavina.org",
+     "en": "Today I need to give strength and life to the words left by our co-founder, Dr. Bob: Love and service. By doing this service, if anything else should fail us, this protects us from another relapse. All our services are important, and I must not forget. LV March / April 2024, Extend Your Hand, Rafael A., Layton, UT Daily Quote in www.aalavina.org",
      "es": "Hoy necesito darle fuerza y vida a las palabras que dejó nuestro cofundador, el Dr. Bob: Amor y servicio. Haciendo este servicio, si algo más nos fallara, esto nos garantiza de una próxima recaída. Todos nuestros servicios son importantes, y no debo olvidarlo. LV marzo/abril 2024, Extiéndele la Mano, Rafael A., Layton, UT Cita Diaria en www.aalavina.org"
     }
    },
@@ -1709,7 +1795,7 @@
    "kind": "post",
    "url": "https://www.instagram.com/p/DhItQC4jti9/",
    "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
    "lang": "en",
    "date": "2026-12-19T16:00:17Z",
    "first_seen": "2026-12-19T16:59:28Z",
@@ -1737,8 +1823,8 @@
      "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y el General …"
     },
     "summary": {
-     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
-     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. �www.aagrapevine.org/important-updates"
+     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
+     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. www.aagrapevine.org/important-updates"
     }
    },
    "machine": [
@@ -1866,7 +1952,7 @@
      "es": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un…"
     },
     "summary": {
-     "en": "Today I no longer say that it is a waste of time to go to meetings, today I say that it is a privilege to be part of AA as a whole. LV March / April 2024, a privilege, P.N., from the valley, TX Daily Quote in www.aalavina.org",
+     "en": "Today I no longer say that it is a waste of time to go to meetings, today I say that it is a privilege to be part of AA as a whole. LV March / April 2024, a privilege, P.N., Del Valle, TX Daily Quote in www.aalavina.org",
      "es": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un privilegio poder formar parte de AA como un todo. LV marzo/abril 2024, Un Privilegio, P.N., Del Valle, TX Cita Diaria en www.aalavina.org"
     }
    },
@@ -5516,7 +5602,7 @@
     },
     "summary": {
      "en": "“I am responsible for reporting for duty and making the effort to overcome the adversity, and in so doing to overcome myself.” “Responsibility Is the Name of the Game,” Van Nuys, California, November 1966, Best of the Grapevine, Volume 1 Daily Quote at www.aagrapevine.org",
-     "es": "“Soy responsable de informar sobre el deber y de hacer el esfuerzo por superar la adversidad, y al hacerlo por superarme.” “La responsabilidad es el nombre del juego,” Van Nuys, California, noviembre de 1966, lo mejor del Grapevine, volumen 1 Cita diaria en www.aagrapevine.org"
+     "es": "“Soy responsable de reportar el deber y de hacer el esfuerzo para superar la adversidad, y al hacerlo para superarme.” “La responsabilidad es el nombre del juego,” Van Nuys, California, noviembre de 1966, lo mejor del Grapevine, volumen 1 Cita diaria en www.aagrapevine.org"
     }
    },
    "machine": [
@@ -6736,7 +6822,7 @@
    "kind": "post",
    "url": "https://www.instagram.com/p/DgAm_eEjaQy/",
    "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
    "lang": "en",
    "date": "2026-11-21T16:00:15Z",
    "first_seen": "2026-11-22T15:30:21Z",
@@ -6764,8 +6850,8 @@
      "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y el General …"
     },
     "summary": {
-     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
-     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. �www.aagrapevine.org/important-updates"
+     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
+     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. www.aagrapevine.org/important-updates"
     }
    },
    "machine": [
@@ -7018,11 +7104,11 @@
    },
    "i18n": {
     "title": {
-     "en": "From the article “First Parties”, November / December 2026 edition.",
+     "en": "From the article “First Holidays”, November / December 2026 edition.",
      "es": "Del artículo “Primeras fiestas\", edición de noviembre/diciembre de 2026."
     },
     "summary": {
-     "en": "From the article “First Parties”, November / December 2026 edition. To read more, visit www.aalavina.org/revista",
+     "en": "From the article “First Holidays”, November / December 2026 edition. To read more, visit www.aalavina.org/revista",
      "es": "Del artículo “Primeras fiestas\", edición de noviembre/diciembre de 2026. Para leer más, visite www.aalavina.org/revista"
     }
    },
@@ -13063,7 +13149,7 @@
    "kind": "post",
    "url": "https://www.instagram.com/p/DemYUG8Fz_L/",
    "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
    "lang": "en",
    "date": "2026-10-17T15:00:21Z",
    "first_seen": "2026-10-18T12:07:19Z",
@@ -13091,8 +13177,8 @@
      "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y el General …"
     },
     "summary": {
-     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
-     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. �www.aagrapevine.org/important-updates"
+     "en": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
+     "es": "Manténgase actualizado con actualizaciones importantes de AA Grapevine, AA La Viña, y la Oficina de Servicios Generales. www.aagrapevine.org/important-updates"
     }
    },
    "machine": [

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T16:03:22Z",
+ "updated": "2026-12-29T17:39:37Z",
  "fixture": false,
  "items": [
   {
@@ -6561,6 +6561,69 @@
    "is_new": false
   },
   {
+   "id": "ev:manual:2026-12-16-la-vina-monthly-virtual-workshop-in-spanish",
+   "source": "committee",
+   "kind": "event",
+   "url": "/events/#2026-12-16-la-vina-monthly-virtual-workshop-in-spanish",
+   "title": "La Viña Monthly Virtual Workshop (in Spanish)",
+   "summary": "In Spanish, open to all: La Viña and Grapevine books, event news and General Service Office updates.",
+   "lang": "en",
+   "date": "2026-12-16T20:00:00Z",
+   "first_seen": "2026-12-29T17:37:15Z",
+   "image": null,
+   "tags": [
+    "workshop",
+    "la-vina"
+   ],
+   "category": "manual",
+   "status": "ok",
+   "extra": {
+    "start": "2026-12-16T20:00:00Z",
+    "end": "2026-12-16T21:00:00Z",
+    "all_day": false,
+    "location": null,
+    "online_url": "https://us06web.zoom.us/j/81595931777",
+    "flyer_url": null,
+    "flyer_thumb": null,
+    "city": null,
+    "state": null,
+    "body_md": "In Spanish, open to all: La Viña and Grapevine books, event news and General Service Office updates.",
+    "slug": "2026-12-16-la-vina-monthly-virtual-workshop-in-spanish",
+    "file": "content/events/2026-12-16-la-vina-monthly-virtual-workshop-in-spanish.md",
+    "host": "lv",
+    "meeting_id": "815 9593 1777",
+    "own_i18n": {
+     "title": {
+      "es": "Taller Mensual y Virtual de La Viña"
+     },
+     "summary": {
+      "es": "En español y abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG."
+     },
+     "body_md": {
+      "es": "En español y abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG."
+     }
+    },
+    "platform": "Zoom",
+    "past": true
+   },
+   "i18n": {
+    "title": {
+     "en": "La Viña Monthly Virtual Workshop (in Spanish)",
+     "es": "Taller Mensual y Virtual de La Viña"
+    },
+    "summary": {
+     "en": "In Spanish, open to all: La Viña and Grapevine books, event news and General Service Office updates.",
+     "es": "En español y abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG."
+    },
+    "body_md": {
+     "en": "In Spanish, open to all: La Viña and Grapevine books, event news and General Service Office updates.",
+     "es": "En español y abierto a todos: libros de La Viña y Grapevine, noticias de eventos y novedades de la OSG."
+    }
+   },
+   "machine": [],
+   "is_new": false
+  },
+  {
    "id": "ev:manual:2026-12-12-lv-writing-workshop-fort-worth",
    "source": "committee",
    "kind": "event",
@@ -7376,67 +7439,6 @@
     "body_md": {
      "en": "Learn how to write your story for Grapevine and La Viña, and hear from members who have been published. Hosted by the Primary Purpose Group in Arlington. It was a hybrid workshop: in person and on Zoom.",
      "es": "Aprende a escribir tu historia para Grapevine y La Viña, y escucha a miembros que ya han sido publicados. En el Grupo Primary Purpose de Arlington. Fue un taller híbrido: en persona y por Zoom."
-    }
-   },
-   "machine": [],
-   "is_new": false
-  },
-  {
-   "id": "ev:manual:2026-09-26-lv-writing-workshop-fort-worth",
-   "source": "committee",
-   "kind": "event",
-   "url": "https://neta65.org/event/lv-writing-workshop/",
-   "title": "La Viña Writing Workshop (in Spanish) — Fort Worth",
-   "summary": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo La Nueva Esperanza in Fort Worth.",
-   "lang": "en",
-   "date": "2026-09-27T00:00:00Z",
-   "first_seen": "2026-09-24T11:10:08Z",
-   "image": null,
-   "tags": [
-    "workshop",
-    "la-vina"
-   ],
-   "category": "manual",
-   "status": "ok",
-   "extra": {
-    "start": "2026-09-27T00:00:00Z",
-    "end": "2026-09-27T02:00:00Z",
-    "all_day": false,
-    "location": "Grupo La Nueva Esperanza, 3401 E Belknap, Fort Worth, TX 76111",
-    "online_url": null,
-    "flyer_url": "https://drive.google.com/file/d/1iib2vqUCFpZ-T2oj_EDJU96mSt3P8k0j/view",
-    "flyer_thumb": null,
-    "city": "Fort Worth",
-    "state": "TX",
-    "body_md": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo La Nueva Esperanza in Fort Worth.",
-    "slug": "2026-09-26-lv-writing-workshop-fort-worth",
-    "file": "content/events/2026-09-26-lv-writing-workshop-fort-worth.md",
-    "confirmed": true,
-    "own_i18n": {
-     "title": {
-      "es": "Taller de Escritura de La Viña — Fort Worth"
-     },
-     "summary": {
-      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo La Nueva Esperanza de Fort Worth."
-     },
-     "body_md": {
-      "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo La Nueva Esperanza de Fort Worth."
-     }
-    },
-    "past": true
-   },
-   "i18n": {
-    "title": {
-     "en": "La Viña Writing Workshop (in Spanish) — Fort Worth",
-     "es": "Taller de Escritura de La Viña — Fort Worth"
-    },
-    "summary": {
-     "en": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo La Nueva Esperanza in Fort Worth.",
-     "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo La Nueva Esperanza de Fort Worth."
-    },
-    "body_md": {
-     "en": "A Spanish-language workshop on writing your story for La Viña, hosted by Grupo La Nueva Esperanza in Fort Worth.",
-     "es": "Taller en español para aprender a escribir tu historia para La Viña, en el Grupo La Nueva Esperanza de Fort Worth."
     }
    },
    "machine": [],

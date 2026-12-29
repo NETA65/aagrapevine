@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T08:02:51Z",
+ "updated": "2026-12-29T17:39:37Z",
  "fixture": false,
  "today": "2026-12-29",
  "home_days": 60,
@@ -473,11 +473,11 @@
    },
    "i18n": {
     "title": {
-     "en": "Disarmed",
+     "en": "Unchained",
      "es": "Desencadenado"
     },
     "summary": {
-     "en": "His mother managed to release him from prison; from alcohol, he would have to be released",
+     "en": "His mother managed to free him from jail; from alcohol, he would have to free himself",
      "es": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él"
     },
     "section": {
@@ -640,7 +640,7 @@
      "es": "Por él, por mí"
     },
     "summary": {
-     "en": "Getting away from his son broke his heart, but he knew he had to recover to walk back to his side",
+     "en": "Leaving her son broke her heart, but she knew she had to recover to walk by his side again",
      "es": "Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado"
     },
     "section": {
@@ -717,11 +717,11 @@
    },
    "i18n": {
     "title": {
-     "en": "Down the Floors",
+     "en": "At Rock Bottom",
      "es": "Por los suelos"
     },
     "summary": {
-     "en": "Peace begins when it stops running away from itself",
+     "en": "Peace begins when she stops running from herself",
      "es": "La paz comienza cuando deja de huir de sí misma"
     },
     "section": {
@@ -803,7 +803,7 @@
      "es": "Recién llegada"
     },
     "summary": {
-     "en": "Share helped heal, but also to recognize what I couldn't see before",
+     "en": "Sharing helped her heal, and also recognize what she couldn't see before",
      "es": "Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver"
     },
     "section": {
@@ -1586,7 +1586,7 @@
    },
    "i18n": {
     "title": {
-     "en": "Ejecting Roots",
+     "en": "Putting Down Roots",
      "es": "Echando raíces"
     },
     "summary": {
@@ -1744,7 +1744,7 @@
      "es": "Juntos podemos"
     },
     "summary": {
-     "en": "Getting to a drunk meeting, it was not an impediment to feeling the strength of the group",
+     "en": "Arriving drunk at a meeting didn't keep him from feeling the strength of the group",
      "es": "Llegar a una reunión borracho, no fue impedimento para sentir la fuerza del grupo"
     },
     "section": {
@@ -1898,7 +1898,7 @@
      "es": "Los milagros"
     },
     "summary": {
-     "en": "A desperate mother prayed to the inhabited Christ asking to save her son",
+     "en": "A desperate mother prayed to the Purple Christ, asking him to save her son",
      "es": "Una madre, desesperada, le rezaba al Cristo morado pidiendo que salve a su hijo"
     },
     "section": {
@@ -1975,7 +1975,7 @@
      "es": "Mi elixir y yo"
     },
     "summary": {
-     "en": "Dear readers, I greet you Cirilo S. I am an alcoholic patient. Today I am sober thanks to God and the help of Alcoholics Anonymous.",
+     "en": "Dear readers, greetings from Cirilo S. I am an alcoholic. Today I am sober thanks to God and the help of Alcoholics Anonymous.",
      "es": "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos."
     },
     "section": {
@@ -2356,7 +2356,7 @@
    },
    "i18n": {
     "title": {
-     "en": "Let's Go",
+     "en": "Letting Go",
      "es": "Soltando"
     },
     "summary": {
@@ -2746,7 +2746,7 @@
     },
     "summary": {
      "en": "With willingness and an open mind, an agnostic shares her journey with prayer, belief and “God’s will.” It’s all in the seeking",
-     "es": "Con la voluntad y la mente abierta, un agnóstico comparte su viaje con la oración, la creencia y la voluntad de Dios. Todo está en la búsqueda"
+     "es": "Con buena voluntad y la mente abierta, una agnóstica comparte su camino con la oración, la fe y la «voluntad de Dios». Todo está en la búsqueda"
     },
     "section": {
      "en": "Featured Section",
@@ -2896,7 +2896,7 @@
    "i18n": {
     "title": {
      "en": "Sister Act",
-     "es": "Hermana"
+     "es": "Cambio de hábito"
     },
     "summary": {
      "en": "Even this cloistered nun knows that faith alone is not enough. She needs the love of other drunks",
@@ -2977,7 +2977,7 @@
     },
     "summary": {
      "en": "Empty of hope, he had a moment near 16th & Bridge Streets. Unknown to him, more would be revealed",
-     "es": "Vacía de esperanza, tenía un momento cerca de 16.º y Bridge Streets. Desconocido para él, más sería revelado"
+     "es": "Sin esperanza, vivió un momento especial cerca de las calles 16 y Bridge. Aún no lo sabía, pero más le sería revelado"
     },
     "section": {
      "en": "Featured Section",
@@ -3050,7 +3050,7 @@
    "i18n": {
     "title": {
      "en": "Wakeup Call",
-     "es": "Llamada de despertador"
+     "es": "Una llamada de atención"
     },
     "summary": {
      "en": "A member in India who spent 15 years relapsing shares how he should have listened to his little boy",
@@ -3362,7 +3362,7 @@
     },
     "summary": {
      "en": "Prayer and acceptance guides a longtimer as she tries to help and show love to a dear sibling living on the streets",
-     "es": "Oración y aceptación guía un veterano mientras intenta ayudar y mostrar el amor a un querido hermano que vive en las calles"
+     "es": "La oración y la aceptación guían a una veterana mientras trata de ayudar y mostrar amor a un hermano querido que vive en la calle"
     },
     "section": {
      "en": "Our Personal Stories",
@@ -3439,7 +3439,7 @@
     },
     "summary": {
      "en": "A newcomer gets a crash course in love, service and friendship. And much of it happened on the road to get sober",
-     "es": "Un recién llegado consigue un curso de choque en amor, servicio y amistad. Y gran parte de esto sucedió en el camino para ser sobrio"
+     "es": "Un recién llegado recibe un curso intensivo de amor, servicio y amistad. Y gran parte ocurrió en el camino a la sobriedad"
     },
     "section": {
      "en": "Into Action",
@@ -3512,7 +3512,7 @@
    "i18n": {
     "title": {
      "en": "My Mayflower Moment",
-     "es": "Mi momento de girasol"
+     "es": "Mi momento Mayflower"
     },
     "summary": {
      "en": "Inspired by Bill, he made a momentous decision and found a group of friends from his very first meeting in 1973",
@@ -3589,7 +3589,7 @@
    "i18n": {
     "title": {
      "en": "Putting Down Roots",
-     "es": "Poniendo las raíces"
+     "es": "Echar raíces"
     },
     "summary": {
      "en": "I was living in New York City and going regularly to my home group. I would try to fill in the week with one or two other meetings, but often would go with just one.",
@@ -3666,15 +3666,15 @@
    "i18n": {
     "title": {
      "en": "Sober at 18",
-     "es": "Sobrio a los 18"
+     "es": "Sobria a los 18"
     },
     "summary": {
      "en": "Young, desperate and living in a railyard, she wanted to stop drinking but couldn’t. One day a light came on",
-     "es": "Joven, desesperada y viviendo en un patio, quería dejar de beber pero no podía. Un día vino una luz"
+     "es": "Joven, desesperada y viviendo en un patio de trenes, quería dejar de beber pero no podía. Un día se le encendió una luz"
     },
     "section": {
      "en": "Young & Sober",
-     "es": "Joven y sobrio"
+     "es": "Jóvenes y sobrios"
     },
     "topic": {
      "en": "Spiritual Awakenings",
@@ -3743,7 +3743,7 @@
    "i18n": {
     "title": {
      "en": "Waking Up Free",
-     "es": "Despertar gratis"
+     "es": "Despertar libre"
     },
     "summary": {
      "en": "A member in Minnesota shares a beautiful gratitude list to get the year started on the right foot",
@@ -3958,11 +3958,11 @@
    "i18n": {
     "title": {
      "en": "Reporting For Duty",
-     "es": "Presentación de informes sobre los derechos"
+     "es": "Lista para el servicio"
     },
     "summary": {
      "en": "Sober for half a century, God is always in her life",
-     "es": "Sobrio durante medio siglo, Dios siempre está en su vida"
+     "es": "Sobria desde hace medio siglo, Dios siempre está en su vida"
     },
     "issue_theme": {
      "en": "Sober Holidays and Remote Communities",
@@ -4757,7 +4757,7 @@
    "i18n": {
     "title": {
      "en": "Giving Back",
-     "es": "Dando la vuelta"
+     "es": "Devolver lo ajeno"
     },
     "summary": {
      "en": "A drunken night on the town turned him into a thief. When amends time came, he had to get creative",
@@ -4834,7 +4834,7 @@
    "i18n": {
     "title": {
      "en": "Keeping myself in check",
-     "es": "Mantenerme en el cheque"
+     "es": "Mantenerme a raya"
     },
     "summary": {
      "en": "The concept of principles before personalities is a vital part of our AA program. For me, the principles of this program are arrived at over time.",
@@ -6111,7 +6111,7 @@
    "i18n": {
     "title": {
      "en": "Giving It Away",
-     "es": "Dandole un paso"
+     "es": "Pasarlo a otros"
     },
     "summary": {
      "en": "She discovers the program anew with every sponsee",
@@ -6387,7 +6387,7 @@
    "i18n": {
     "title": {
      "en": "Not Drinking. Not in AA.",
-     "es": "No bebiendo. No en AA."
+     "es": "Sin beber. Sin AA."
     },
     "summary": {
      "en": "She found AA 42 years after her last drink",
@@ -8065,7 +8065,7 @@
    "i18n": {
     "title": {
      "en": "Me & Dude",
-     "es": "Yo y amigo"
+     "es": "Dude y yo"
     },
     "summary": {
      "en": "After years of searching, she found a Higher Power with a twisted sense of humor, one that’s always nearby",
@@ -8295,7 +8295,7 @@
    },
    "i18n": {
     "title": {
-     "en": "Christmas Eve Sobria",
+     "en": "A Sober Christmas Eve",
      "es": "Nochebuena sobria"
     },
     "summary": {
@@ -8680,11 +8680,11 @@
    },
    "i18n": {
     "title": {
-     "en": "First Parties",
+     "en": "First Holidays",
      "es": "Primeras fiestas"
     },
     "summary": {
-     "en": "Your sobriety became your priority, following AA suggestions and the example of your peers",
+     "en": "His sobriety became his priority, following AA's suggestions and the example of his fellow members",
      "es": "Su sobriedad se convirtió en su prioridad, siguiendo las sugerencias de AA y el ejemplo de sus compañeros"
     },
     "section": {
@@ -10218,7 +10218,7 @@
     },
     "summary": {
      "en": "Haunted by drinking and long-held secrets, his journey into AA was a spiritual passage to freedom and truth",
-     "es": "Su viaje a AA fue un pasaje espiritual a la libertad y a la verdad"
+     "es": "Atormentado por la bebida y por secretos guardados durante mucho tiempo, su camino en AA fue un paso espiritual hacia la libertad y la verdad"
     },
     "section": {
      "en": "Featured Section",

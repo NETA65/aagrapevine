@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:27:22Z",
+ "updated": "2026-12-29T17:39:37Z",
  "fixture": false,
  "files": {
   "gv": {
@@ -153,17 +153,15 @@
    "summary": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él",
    "i18n": {
     "title": {
-     "en": "Disarmed",
+     "en": "Unchained",
      "es": "Desencadenado"
     },
     "summary": {
-     "en": "His mother managed to release him from prison; from alcohol, he would have to be released",
+     "en": "His mother managed to free him from jail; from alcohol, he would have to free himself",
      "es": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él"
     }
    },
-   "machine": [
-    "en"
-   ],
+   "machine": [],
    "issue_key": "2027-01",
    "issue_label": "Enero / Febrero 2027",
    "year": 2027,
@@ -308,7 +306,7 @@
      "es": "Por él, por mí"
     },
     "summary": {
-     "en": "Getting away from his son broke his heart, but he knew he had to recover to walk back to his side",
+     "en": "Leaving her son broke her heart, but she knew she had to recover to walk by his side again",
      "es": "Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado"
     }
    },
@@ -358,17 +356,15 @@
    "summary": "La paz comienza cuando deja de huir de sí misma",
    "i18n": {
     "title": {
-     "en": "Down the Floors",
+     "en": "At Rock Bottom",
      "es": "Por los suelos"
     },
     "summary": {
-     "en": "Peace begins when it stops running away from itself",
+     "en": "Peace begins when she stops running from herself",
      "es": "La paz comienza cuando deja de huir de sí misma"
     }
    },
-   "machine": [
-    "en"
-   ],
+   "machine": [],
    "issue_key": "2027-01",
    "issue_label": "Enero / Febrero 2027",
    "year": 2027,
@@ -415,7 +411,7 @@
      "es": "Recién llegada"
     },
     "summary": {
-     "en": "Share helped heal, but also to recognize what I couldn't see before",
+     "en": "Sharing helped her heal, and also recognize what she couldn't see before",
      "es": "Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver"
     }
    },

@@ -1,7 +1,7 @@
 {
  "source": "instagram",
- "updated": "2026-12-29T15:54:52Z",
- "attempted": "2026-12-29T15:54:52Z",
+ "updated": "2026-12-29T17:39:13Z",
+ "attempted": "2026-12-29T17:39:13Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -27,7 +27,7 @@
   "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 30,
+   "checked": 25,
    "missing": [],
    "removed": []
   },
@@ -35,16 +35,76 @@
   "pruned": 0,
   "thumbs_deleted": 0,
   "new": 2,
-  "total": 385,
+  "total": 387,
   "per_account": {
-   "gv": 196,
-   "lv": 189
+   "gv": 197,
+   "lv": 190
   },
-  "requests": 32,
+  "requests": 27,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:DhidNq1IYZh",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhidNq1IYZh/",
+   "title": "End the year on a smart note with savings you can see.",
+   "summary": "End the year on a smart note with savings you can see. This vibrant promo is all about locking in end-of-year deals before the price increase hits, plus free shipping to make it even easier to stock up. www.aagrapevine.org/store",
+   "lang": "en",
+   "date": "2026-12-29T16:00:23Z",
+   "first_seen": "2026-12-29T17:39:13Z",
+   "last_seen": "2026-12-29T17:39:13Z",
+   "image": "/assets/cache/ig/DhidNq1IYZh.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhidNq1IYZh",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhidNq1IYZh.webp",
+    "embed_url": "https://www.instagram.com/p/DhidNq1IYZh/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhidNq1IYZh/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhidNkEIf7b",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhidNkEIf7b/",
+   "title": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año!",
+   "summary": "¡Se acaba el tiempo para aprovechar nuestra oferta de ahorro de fin de año! Como los precios subirán con la llegada del nuevo año, ¡esta es tu oportunidad para comprar con antelación, ahorrar en tus productos favoritos de AA La Viña y, además, disfrutar de envío GRATIS en todos los pedidos dentro de Estados Unidos y Canadá! Compra hoy mismo y aprovecha los descuentos antes de que se terminen…",
+   "lang": "es",
+   "date": "2026-12-29T16:00:22Z",
+   "first_seen": "2026-12-29T17:39:13Z",
+   "last_seen": "2026-12-29T17:39:13Z",
+   "image": "/assets/cache/ig/DhidNkEIf7b.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhidNkEIf7b",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhidNkEIf7b.webp",
+    "embed_url": "https://www.instagram.com/p/DhidNkEIf7b/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhidNkEIf7b/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DhiFKs-oXHK",
    "source": "instagram",
@@ -1221,7 +1281,7 @@
    "kind": "post",
    "url": "https://www.instagram.com/p/DhItQC4jti9/",
    "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
    "lang": "en",
    "date": "2026-12-19T16:00:17Z",
    "first_seen": "2026-12-19T16:59:28Z",
@@ -4737,7 +4797,7 @@
    "kind": "post",
    "url": "https://www.instagram.com/p/DgAm_eEjaQy/",
    "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
    "lang": "en",
    "date": "2026-11-21T16:00:15Z",
    "first_seen": "2026-11-22T15:30:21Z",
@@ -9159,7 +9219,7 @@
    "kind": "post",
    "url": "https://www.instagram.com/p/DemYUG8Fz_L/",
    "title": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General…",
-   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. �www.aagrapevine.org/important-updates",
+   "summary": "Stay updated with important updates from AA Grapevine, AA La Viña, and the General Service Office. www.aagrapevine.org/important-updates",
    "lang": "en",
    "date": "2026-10-17T15:00:21Z",
    "first_seen": "2026-10-18T12:07:19Z",
@@ -11634,9 +11694,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17214,
-   "posts": 4160,
+   "posts": 4161,
    "owner_id": "48108439509",
-   "checked": "2026-12-29T15:53:28Z",
+   "checked": "2026-12-29T17:38:01Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   },
@@ -11646,9 +11706,9 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2444,
-   "posts": 3185,
+   "posts": 3186,
    "owner_id": "48275839129",
-   "checked": "2026-12-29T15:53:31Z",
+   "checked": "2026-12-29T17:38:04Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   }
@@ -11667,7 +11727,7 @@
    "checked": "2026-12-25T14:54:39Z"
   },
   "DdmAc51F06J": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DdmVCAoF2V4": {
    "checked": "2026-12-26T14:18:51Z"
@@ -11802,10 +11862,10 @@
    "checked": "2026-12-28T22:21:31Z"
   },
   "DeRZ6P6l4nY": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DeRZ6Xclylr": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DeSA8RBuGuH": {
    "checked": "2026-12-29T15:53:31Z"
@@ -11838,7 +11898,7 @@
    "checked": "2026-12-25T14:54:39Z"
   },
   "DeZIS5pDA5z": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DeZIS7pDJBn": {
    "checked": "2026-12-25T14:54:39Z"
@@ -12024,25 +12084,25 @@
    "checked": "2026-12-29T02:55:32Z"
   },
   "DfCVA_hjUtr": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfCVA_2jS3t": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfCYcpnjVeP": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfE5z1fjVQP": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfE5z2WDW0Z": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfFR19wjQ4S": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfFR15tjXfn": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfHUeVNg1x4": {
    "checked": "2026-12-25T14:54:39Z"
@@ -12060,10 +12120,10 @@
    "checked": "2026-12-25T14:54:39Z"
   },
   "DfI2-iJu3-8": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfKDZlSl-zh": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfKDZm5F0bN": {
    "checked": "2026-12-25T23:53:45Z"
@@ -12072,10 +12132,10 @@
    "checked": "2026-12-25T23:53:45Z"
   },
   "DfMvD6FDQC3": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfMvD75jbvc": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DfNHKc_PgfC": {
    "checked": "2026-12-29T15:53:31Z"
@@ -12447,10 +12507,10 @@
    "checked": "2026-12-25T14:54:39Z"
   },
   "DgVGfFWja5a": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DgVGc53O_7Y": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DgXOnzNAA3_": {
    "checked": "2026-12-26T14:18:51Z"
@@ -12483,7 +12543,7 @@
    "checked": "2026-12-27T23:44:03Z"
   },
   "DgcjtDziWDk": {
-   "checked": "2026-12-25T00:05:19Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DgcnIylgE4M": {
    "checked": "2026-12-29T15:53:31Z"
@@ -12579,7 +12639,7 @@
    "checked": "2026-12-25T14:54:39Z"
   },
   "Dguos1KIUh2": {
-   "checked": "2026-12-25T14:54:39Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DgxKEELIacF": {
    "checked": "2026-12-25T23:53:45Z"
@@ -12615,10 +12675,10 @@
    "checked": "2026-12-29T15:53:31Z"
   },
   "Dg5JnVRDh9f": {
-   "checked": "2026-12-25T14:54:39Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "Dg5JnQYjlfX": {
-   "checked": "2026-12-25T14:54:39Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "Dg7dPiEDimk": {
    "checked": "2026-12-26T14:18:51Z"
@@ -12663,7 +12723,7 @@
    "checked": "2026-12-29T15:53:31Z"
   },
   "DhB54gyIQ33": {
-   "checked": "2026-12-25T14:54:39Z"
+   "checked": "2026-12-29T17:38:04Z"
   },
   "DhDLoKUDmgd": {
    "checked": "2026-12-25T18:41:39Z"
@@ -12757,6 +12817,15 @@
   },
   "DhVoqygm0Rt": {
    "checked": "2026-12-29T02:55:32Z"
+  },
+  "DhXvB2gAYSm": {
+   "checked": "2026-12-29T17:38:04Z"
+  },
+  "DhXx_P3IZug": {
+   "checked": "2026-12-29T17:38:04Z"
+  },
+  "DhXx_M6IZs0": {
+   "checked": "2026-12-29T17:38:04Z"
   }
  }
 }
