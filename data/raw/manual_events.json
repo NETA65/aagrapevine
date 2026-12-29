@@ -1,7 +1,7 @@
 {
  "source": "manual_events",
- "updated": "2026-12-28T17:56:54Z",
- "attempted": "2026-12-28T17:56:54Z",
+ "updated": "2026-12-29T15:52:44Z",
+ "attempted": "2026-12-29T15:52:44Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -75,7 +75,7 @@
    "lang": "en",
    "date": "2027-10-10T17:00:00Z",
    "first_seen": "2026-10-26T14:35:09Z",
-   "last_seen": "2026-12-22T08:02:49Z",
+   "last_seen": "2026-12-29T15:52:44Z",
    "image": null,
    "tags": [
     "neta65",
@@ -219,7 +219,7 @@
    "lang": "en",
    "date": "2027-07-18T17:00:00Z",
    "first_seen": "2026-10-26T14:35:09Z",
-   "last_seen": "2026-12-22T08:02:49Z",
+   "last_seen": "2026-12-29T15:52:44Z",
    "image": null,
    "tags": [
     "neta65",
@@ -411,7 +411,7 @@
    "lang": "en",
    "date": "2027-04-11T17:00:00Z",
    "first_seen": "2026-10-26T14:35:09Z",
-   "last_seen": "2026-12-22T08:02:49Z",
+   "last_seen": "2026-12-29T15:52:44Z",
    "image": null,
    "tags": [
     "neta65",
@@ -505,7 +505,7 @@
    "lang": "en",
    "date": "2027-02-21T18:00:00Z",
    "first_seen": "2026-10-26T14:35:09Z",
-   "last_seen": "2026-12-22T08:02:49Z",
+   "last_seen": "2026-12-29T15:52:44Z",
    "image": null,
    "tags": [
     "neta65",
@@ -599,7 +599,7 @@
    "lang": "en",
    "date": "2027-01-29",
    "first_seen": "2026-12-15T10:24:57Z",
-   "last_seen": "2026-12-22T15:06:38Z",
+   "last_seen": "2026-12-29T15:52:44Z",
    "image": null,
    "tags": [
     "la-vina",
@@ -1031,7 +1031,7 @@
    "lang": "en",
    "date": "2026-11-11T01:00:00Z",
    "first_seen": "2026-10-26T14:35:09Z",
-   "last_seen": "2026-12-22T08:02:49Z",
+   "last_seen": "2026-12-29T15:52:44Z",
    "image": null,
    "tags": [
     "neta65",

@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-29T08:02:51Z",
+ "updated": "2026-12-29T16:03:22Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhiFKs-oXHK",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhiFKs-oXHK/",
+   "title": "“The core of our AA procedure is one alcoholic talking to another, whether that be…",
+   "summary": "“The core of our AA procedure is one alcoholic talking to another, whether that be sitting on a curbstone, in a home, or at a meeting. It’s the message, not the place; it’s the talk, not the alms.” AA Co-Founder, Bill W., May 1948, “Tradition Six”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-29T12:30:17Z",
+   "first_seen": "2026-12-29T15:54:51Z",
+   "image": "/assets/cache/ig/DhiFKs-oXHK.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhiFKs-oXHK",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhiFKs-oXHK.webp",
+    "embed_url": "https://www.instagram.com/p/DhiFKs-oXHK/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhiFKs-oXHK/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“The core of our AA procedure is one alcoholic talking to another, whether that be…",
+     "es": "“El núcleo de nuestro procedimiento AA es un alcohólico hablando con otro, ya sea …"
+    },
+    "summary": {
+     "en": "“The core of our AA procedure is one alcoholic talking to another, whether that be sitting on a curbstone, in a home, or at a meeting. It’s the message, not the place; it’s the talk, not the alms.” AA Co-Founder, Bill W., May 1948, “Tradition Six”, The Language of the Heart Daily Quote at www.aagrapevine.org",
+     "es": "“El núcleo de nuestro procedimiento AA es un alcohólico hablando con otro, ya sea sentado en una piedra caliza, en un hogar o en una reunión. Es el mensaje, no el lugar; es la charla, no las limosnas.” AA cofundador, Bill W., mayo de 1948, “Sexta Tradición”, El lenguaje del corazón Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-29T12:30:17Z"
+  },
+  {
+   "id": "ig:DhiFK1hoeZT",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhiFK1hoeZT/",
+   "title": "Gracias a AA me puedo ver en el espejo, y en el reflejo enfrente de mi, ver el inmenso…",
+   "summary": "Gracias a AA me puedo ver en el espejo, y en el reflejo enfrente de mi, ver el inmenso cambio de mentalidad, física y espiritual en mi. Poder sonreir a esta nueva vida, aprender de mis errores antiguos, meditar en que fallé para que en la actualidad no se me olvide que no todos tienen una segunda oportunidad, ni la dicha de llegar vivos. LV mayo/junio 2024, El Resucitado, Eduardo C., Sonoma, CA…",
+   "lang": "es",
+   "date": "2026-12-29T12:30:16Z",
+   "first_seen": "2026-12-29T15:54:51Z",
+   "image": "/assets/cache/ig/DhiFK1hoeZT.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhiFK1hoeZT",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhiFK1hoeZT.webp",
+    "embed_url": "https://www.instagram.com/p/DhiFK1hoeZT/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhiFK1hoeZT/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Thanks to AA I can see in the mirror, and in the reflection in front of me, see the immense …",
+     "es": "Gracias a AA me puedo ver en el espejo, y en el reflejo enfrente de mi, ver el inmenso…"
+    },
+    "summary": {
+     "en": "Thanks to AA I can see in the mirror, and in the reflection in front of me, see the immense change of mentality, physical and spiritual in me. Being able to smile on this new life, to learn from my old mistakes, to meditate on that I failed so that today I am not forgotten that not all have a second chance, nor the joy of coming alive. LV May / June 2024, The Risen, Eduardo C., Sonoma, CA …",
+     "es": "Gracias a AA me puedo ver en el espejo, y en el reflejo enfrente de mi, ver el inmenso cambio de mentalidad, física y espiritual en mi. Poder sonreir a esta nueva vida, aprender de mis errores antiguos, meditar en que fallé para que en la actualidad no se me olvide que no todos tienen una segunda oportunidad, ni la dicha de llegar vivos. LV mayo/junio 2024, El Resucitado, Eduardo C., Sonoma, CA…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-29T12:30:16Z"
+  },
   {
    "id": "ev:manual:2027-01-23-grapevine-committee-crash-grand-prairie",
    "source": "committee",
@@ -510,7 +598,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 20,
+    "views": 47,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -554,7 +642,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 44,
+    "views": 117,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2074,7 +2162,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 205,
+    "views": 217,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -2852,7 +2940,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 137,
+    "views": 149,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -3072,7 +3160,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 86,
+    "views": 91,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -3118,7 +3206,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 309,
+    "views": 317,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -3752,7 +3840,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 227,
+    "views": 232,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -4703,7 +4791,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-15T12:30:18Z"
   },
   {
@@ -4747,7 +4835,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-15T12:30:15Z"
   },
   {
@@ -4801,7 +4889,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-15T12:00:00Z"
   },
   {
@@ -4853,7 +4941,7 @@
     }
    },
    "machine": [],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-15T12:00:00Z"
   },
   {
@@ -4922,7 +5010,7 @@
     }
    },
    "machine": [],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-15T10:24:57Z"
   },
   {
@@ -5169,7 +5257,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 216,
+    "views": 219,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -5215,7 +5303,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 354,
+    "views": 364,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -7995,94 +8083,6 @@
    ],
    "is_new": false,
    "wn_date": "2026-12-12T12:30:16Z"
-  },
-  {
-   "id": "ig:DgzyG07g6v6",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/DgzyG07g6v6/",
-   "title": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
-   "summary": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
-   "lang": "en",
-   "date": "2026-12-11T13:03:29Z",
-   "first_seen": "2026-12-12T00:40:21Z",
-   "image": "/assets/cache/ig/DgzyG07g6v6.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "DgzyG07g6v6",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/DgzyG07g6v6.webp",
-    "embed_url": "https://www.instagram.com/p/DgzyG07g6v6/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/DgzyG07g6v6/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
-     "es": "En la reunión de esta semana de 9 de diciembre, Matt da la bienvenida a Ted y Bob. 🍇"
-    },
-    "summary": {
-     "en": "In this week’s meeting from December 9, Matt welcomes Ted and Bob. 🍇",
-     "es": "En la reunión de esta semana de 9 de diciembre, Matt da la bienvenida a Ted y Bob. 🍇"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-11T13:03:29Z"
-  },
-  {
-   "id": "ig:Dgzu3A1IX1k",
-   "source": "instagram",
-   "kind": "post",
-   "url": "https://www.instagram.com/p/Dgzu3A1IX1k/",
-   "title": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me…",
-   "summary": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me to help him, I might remain sober myself. The seed that was to flower as AA began to grow toward the light.” AA Co-Founder, Bill W., January 1951, “Dr. Bob: A Tribute”, The Language of the Heart Daily Quote at www.aagrapevine.org",
-   "lang": "en",
-   "date": "2026-12-11T12:30:17Z",
-   "first_seen": "2026-12-12T00:40:21Z",
-   "image": "/assets/cache/ig/Dgzu3A1IX1k.webp",
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "shortcode": "Dgzu3A1IX1k",
-    "account": "gv",
-    "username": "alcoholicsanonymous_gv",
-    "media_type": "image",
-    "thumb": "/assets/cache/ig/Dgzu3A1IX1k.webp",
-    "embed_url": "https://www.instagram.com/p/Dgzu3A1IX1k/embed/captioned/",
-    "permalink": "https://www.instagram.com/p/Dgzu3A1IX1k/",
-    "is_reel": false,
-    "manual": false,
-    "strategy": "profile_embed",
-    "caption_known": true,
-    "embed_checked": null
-   },
-   "i18n": {
-    "title": {
-     "en": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me…",
-     "es": "“Después de contarle a Dr. Bob mi historia, expliqué lo verdaderamente que le necesitaba. ¿Me permite …"
-    },
-    "summary": {
-     "en": "“After telling Dr. Bob my story, I explained how truly I needed him. Would he allow me to help him, I might remain sober myself. The seed that was to flower as AA began to grow toward the light.” AA Co-Founder, Bill W., January 1951, “Dr. Bob: A Tribute”, The Language of the Heart Daily Quote at www.aagrapevine.org",
-     "es": "“Después de contarle a Dr. Bob mi historia, expliqué lo verdaderamente que le necesitaba. ¿Me permite que lo ayude, podría estar sobrio yo mismo? La semilla que iba a florecer como AA comenzó a crecer hacia la luz.” AA cofundador, Bill W., enero de 1951, “Dr. Bob: un homenaje”, El lenguaje del corazón Cita diaria en www.aagrapevine.org"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-11T12:30:17Z"
   }
  ]
 }

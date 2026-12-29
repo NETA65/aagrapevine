@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T15:08:34Z",
+ "updated": "2026-12-29T16:03:22Z",
  "fixture": false,
  "items": [
   {
@@ -682,7 +682,7 @@
     }
    },
    "machine": [],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ev:manual:2027-01-31-neta65-gsr-dcm-orientation-east",
