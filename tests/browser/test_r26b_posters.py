@@ -153,11 +153,15 @@ def _isolate(wait_for_fit: bool) -> str:
     return ISOLATE if wait_for_fit else ISOLATE.replace('!poster.hasAttribute("data-mp-fit") &&', "false &&")
 
 
-# Shows one part of the masthead (the others keep their place, hidden; "none": all hidden) → the masthead's box.
+# Shows one part of the masthead alone, black on white — its picture and colours are hidden, everything keeps its place
+# ("none": nothing shown) → the masthead's box. (Round 62: with the picture left in, a browser without a graphics card,
+# such as GitHub's, drew the edges of the December trees a little differently in each shot, and those pixels counted as
+# the words'.)
 SHOW = """(only) => {
-  const h = document.querySelector("[data-mp-poster] .mp-head");
-  for (const s of [".mp-mname", ".mp-year", ".mp-tag"]) { const e = h.querySelector(s); if (e) e.style.visibility = only === s ? "visible" : "hidden"; }
-  const r = h.getBoundingClientRect();
+  const css = document.getElementById("one-part") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "one-part" }));
+  css.textContent = "[data-mp-poster], [data-mp-poster] * { visibility: hidden !important; }"
+    + (only === "none" ? "" : ` [data-mp-poster] .mp-head ${only} { visibility: visible !important; color: #000 !important; }`);
+  const r = document.querySelector("[data-mp-poster] .mp-head").getBoundingClientRect();
   return { x: Math.max(0, r.left - 8), y: Math.max(0, r.top - 8), width: Math.min(1080, r.width + 16), height: r.height + 16 };
 }"""
 
@@ -188,6 +192,7 @@ class MastheadClear(unittest.TestCase):
                     for part in (".mp-mname", ".mp-year", ".mp-tag"):
                         page.evaluate(SHOW, part)
                         parts[part] = ink(Image.open(BytesIO(page.screenshot(clip=clip))), bare)
+                        self.assertGreater(sum(parts[part].histogram()[1:]), 100, f"/{path}: {part} is drawn")
                     page.close()
                     for a, b in ((".mp-mname", ".mp-tag"), (".mp-mname", ".mp-year"), (".mp-year", ".mp-tag")):
                         n = touching(parts[a], parts[b])

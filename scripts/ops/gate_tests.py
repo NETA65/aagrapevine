@@ -451,6 +451,14 @@ CONTENT_TESTS: dict[str, str] = {
     "test_r50_content.FortWorthOffice.":
         "config/site.yml, content/events and the code: the office's card (meetings.feeds aaftworthhispano) and the Dec 22 "
         "meeting's Spanish words say \"Oficina Intergrupal Hispana de Fort Worth\", the old name nowhere",
+    # (round 62) the settings and hand-made translations its fixes brought (the module's other classes test the code)
+    "test_r62_fixes.Translations.":
+        "data/translations/overrides.yml and glossary.yml: the titles, theme questions and column name read by hand are "
+        "what the site gives, and the writers' places kept as names",
+    "test_r62_fixes.OwnAddress.":
+        "config/site.yml: the site's address is the committee's own, https://grapevine.neta65.org",
+    "test_r62_fixes.YouTubeOnly.test_the_setting_names_videos":
+        "config/site.yml sources.youtube.no_embed: the videos that play on YouTube only, by their 11-character ids",
 }
 
 # test id prefix → what it checks (these lists; slow: .github/workflows/gate-lists.yml runs them — on every pull
