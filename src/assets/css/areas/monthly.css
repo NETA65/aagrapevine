@@ -5,7 +5,7 @@
    2. The poster canvas — fixed 1080 × 1350, fixed colors (never dark-mode inverted),
       scaled to fit its box with tan(atan2()) (monthly.js sets --mp-s where that is unsupported)
    3. Six layouts: editorial · ticket · split · cork · cover · notebook
-   4. Twelve designs (palette + motif), keyed by calendar month
+   4. Twelve designs (palette, sky and scene), keyed by calendar month; their pictures' short movement
    5. Print: only the poster, fitted to one US Letter page (its own named page, mp-letter)
    6. The hub's posters in miniature (posterMini)
    ===================================================================== */
@@ -127,6 +127,7 @@
   --p-accent2: #1d1a26; --p-on-accent2: #fff; --p-card: #f4efe6; --p-card-ink: var(--p-ink); --p-card-muted: var(--p-muted);
   --p-line: #d9d2c4; --mp-w: 760px; --mp-max: 150px;
   --p-card-accent: var(--p-accent); /* resolved per design; cards read it without a var() cycle */
+  --p-accent3: var(--p-accent); --p-on-accent3: #fff; --p-accent4: var(--p-accent); --p-on-accent4: #fff;
   display: flex; flex-direction: column; gap: 18px; width: 1080px; height: 1350px; box-sizing: border-box; overflow: hidden;
   padding: 44px; background: var(--p-bg); color: var(--p-ink);
   font-family: var(--font-sans); font-size: 23px; line-height: 1.3; font-weight: 400; letter-spacing: 0; text-align: left;
@@ -145,13 +146,20 @@
 .mp-deco { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .mp-deco svg { position: absolute; }
 .mp-i { width: 1.05em; height: 1.05em; flex: none; }
+/* The month's pictures (macros/poster-art.njk): a scene behind the masthead's words and one behind the footer's. They
+   are behind the words of their own block (its own stack: isolation) and take no room, so they never make the fit's
+   type smaller; the masthead's sky (--p-sky, below) is calm at the left, where the month's name is. */
+.mp-poster :is(.mp-head, .mp-mini-head, .mp-foot) { position: relative; isolation: isolate; }
+.mp-scene, .mp-ground { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
 
 /* Header */
 .mp-head { display: block; }
 .mp-kicker { font-size: 0.86em; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--p-accent); }
 .mp-month { margin-top: 6px !important; font-family: var(--font-display); font-weight: 800; line-height: 0.9; letter-spacing: -0.025em; color: var(--p-head, var(--p-ink));
-  font-size: min(var(--mp-max), calc(var(--mp-w) / (0.6 * var(--mp-nlen, 9)))); font-optical-sizing: auto; }
-.mp-year { font-weight: 400; font-style: italic; letter-spacing: -0.01em; color: var(--p-year, var(--p-accent)); font-size: 0.5em; margin-left: 0.15em; }
+  font-size: min(var(--mp-max), calc(var(--mp-w) / (0.6 * var(--mp-nlen, 9)))); font-variation-settings: "opsz" 130; }
+/* (the display type's optical size is set, here and for the year: an engine that does not take it from the size by
+   itself draws the name up to a sixth wider, over the masthead's scene) */
+.mp-year { font-variation-settings: "opsz" 65; font-weight: 400; font-style: italic; letter-spacing: -0.01em; color: var(--p-year, var(--p-accent)); font-size: 0.5em; margin-left: 0.15em; }
 .mp-tag { margin-top: 10px !important; font-size: 1.05em; font-weight: 700; color: var(--p-muted); }
 /* A name with a descender (macros/monthly.njk head: mp-head--desc — the y of July, the p of April, the g of August):
    the line right under it clears the letter — the tagline, or the year where the year has a line of its own (the
@@ -162,9 +170,15 @@
 
 /* Blocks */
 .mp-b, .mp-poster .mp-foot, .mp-poster .mp-head { flex-shrink: 0; }
-.mp-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px !important; font-family: var(--font-sans); font-size: 0.9em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.15; color: var(--p-accent); }
+.mp-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px !important; font-family: var(--font-sans); font-size: 0.9em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.15; color: var(--p-h, var(--p-accent)); }
+/* one colour per kind of block, the same on every poster: the magazines, the Book of the Month, the weekly meetings */
+.mp-issue { --p-h: var(--p-accent3); }
+.mp-botm { --p-h: var(--p-accent4); }
+.mp-weekly { --p-h: var(--p-accent2); }
+.mp-issue .mp-tip-i { background: var(--p-accent3); color: var(--p-on-accent3); }
 .mp-sub { margin: 10px 0 6px !important; font-size: 0.8em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-muted); }
 .mp-note { font-size: 0.95em; color: var(--p-muted); }
+.mp-note--any { margin-top: 12px !important; }
 .mp-theme { font-family: var(--font-display); font-size: 1.85em; line-height: 1.02; font-weight: 700; letter-spacing: -0.01em; }
 .mp-lvline { margin-bottom: 14px !important; font-size: 1em; }
 .mp-lvline .mp-sub { display: block; margin: 0 0 2px !important; }
@@ -196,7 +210,7 @@
 
 .mp-books li { margin-top: 6px; font-size: 0.86em; line-height: 1.25; }
 .mp-books strong { display: block; font-family: var(--font-display); font-size: 1.12em; line-height: 1.12; }
-.mp-off { display: inline-block; margin-top: 2px; font-weight: 800; color: var(--p-accent); }
+.mp-off { display: inline-block; margin-top: 2px; font-weight: 800; color: var(--p-h, var(--p-accent)); }
 .mp-botm > p.mp-off { display: block; margin-top: 8px !important; font-size: 0.92em; }
 
 .mp-dlist li { display: flex; gap: 12px; align-items: flex-start; padding: 5px 0; }
@@ -204,7 +218,10 @@
 .mp-chip-m { font-size: 0.7em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 .mp-chip-d { margin: 2px 0; font-family: var(--font-display); font-size: 1.45em; font-weight: 800; }
 .mp-chip-w { font-size: 0.66em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+/* the chips by kind: our committee's dates, events of others, and the stores' offers and prices */
 .mp-date--committee .mp-chip { background: var(--p-accent2); color: var(--p-on-accent2); }
+.mp-date--event .mp-chip { background: var(--p-accent3); color: var(--p-on-accent3); }
+.mp-dates .mp-chip--icon { background: var(--p-accent4); color: var(--p-on-accent4); }
 /* the month's other happenings after its dates (an offer of the stores, the price change: macros/monthly.njk dates()):
    their icon in a smaller chip of the same colours, level with the title — the title takes the width a date's chip
    would (every layout, the dates in more columns too) */
@@ -230,6 +247,9 @@
 .mp-logo { flex: none; display: block; padding: 6px 10px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
 .mp-logo img { display: block; width: 92px; height: auto; }
 .mp-foot-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+/* (a month with little to show takes larger type; the footer's own stops here, so that the site's address, longer in
+   Spanish, ends before the pictures along the foot, which start at 680 px: macros/poster-art.njk footArt) */
+:is(.mp-l-editorial, .mp-l-cover, .mp-l-notebook) .mp-foot-t { font-size: min(1em, 24px); }
 .mp-committee { font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--p-muted); }
 .mp-url { font-size: 1.1em; font-weight: 800; letter-spacing: -0.01em; color: var(--p-ink); }
 .mp-url > span { white-space: nowrap; }
@@ -247,12 +267,13 @@
 
 /* 3a. EDITORIAL — bold typographic masthead, two columns, rule lines */
 .mp-l-editorial { padding: 42px 54px 34px; gap: 18px; }
-.mp-l-editorial .mp-head { padding-bottom: 14px; border-bottom: 6px solid var(--p-ink); --mp-w: 780px; --mp-max: 136px; }
+.mp-l-editorial .mp-head { margin: -42px -54px 0; padding: 42px 54px 20px; --mp-w: 640px; --mp-max: 136px; }
 .mp-l-editorial .mp-body { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--mp-split, 1.12fr) 1fr; gap: 34px; }
 .mp-l-editorial .mp-col { display: flex; flex-direction: column; gap: 22px; min-height: 0; min-width: 0; }
 .mp-l-editorial .mp-col-b { padding-left: 30px; border-left: 3px solid var(--p-line); }
 .mp-l-editorial .mp-story { padding: 22px 24px; border-radius: 20px; background: var(--p-card); color: var(--p-card-ink); --p-muted: var(--p-card-muted); --p-line: var(--p-card-line, rgb(255 255 255 / 0.3)); --p-accent: var(--p-card-accent); }
-.mp-l-editorial .mp-foot { padding-top: 14px; border-top: 3px solid var(--p-ink); }
+.mp-l-editorial .mp-foot { padding-top: 17px; }
+.mp-l-editorial .mp-ground { inset: 0 -54px -34px; width: 1080px; height: calc(100% + 34px); } /* (the picture runs to the poster's edges; the footer's own box stays inside them, where the fit looks) */
 /* the date band: across the poster under a rule, the dates in three columns — no band when the fit moves the dates
    up into a column (monthly.js) */
 .mp-l-editorial .mp-band { flex: none; padding-top: 16px; border-top: 3px solid var(--p-line); }
@@ -264,16 +285,17 @@
 .mp-l-ticket { padding: 32px; }
 .mp-ticket { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--mp-split, 372px); position: relative; border-radius: 30px; background: var(--p-card); color: var(--p-card-ink);
   --p-ink: var(--p-card-ink); --p-muted: var(--p-card-muted); box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.5); }
-.mp-ticket::before, .mp-ticket::after { content: ""; position: absolute; right: calc(var(--mp-split, 372px) - 26px); width: 52px; height: 52px; border-radius: 999px; background: var(--p-bg); z-index: 2; }
-.mp-ticket::before { top: -26px; }
-.mp-ticket::after { bottom: -26px; }
+.mp-ticket::before, .mp-ticket::after { content: ""; position: absolute; right: calc(var(--mp-split, 372px) - 26px); width: 52px; height: 52px; border-radius: 999px; z-index: 2; }
+.mp-ticket::before { top: -26px; background: var(--p-notch-top, var(--p-bg)); }   /* the holes show what is behind the ticket there */
+.mp-ticket::after { bottom: -26px; background: var(--p-notch-foot, var(--p-bg)); }
 .mp-l-ticket .mp-main { display: flex; flex-direction: column; gap: 18px; min-height: 0; padding: 36px 34px 28px; }
-.mp-l-ticket .mp-head { --mp-w: min(540px, calc(912px - var(--mp-split, 372px))); --mp-max: 130px; }
+.mp-l-ticket .mp-head { --mp-w: min(540px, calc(912px - var(--mp-split, 372px))); --mp-max: 118px; margin: -36px -34px 0; padding: 32px 34px 16px; border-radius: 30px 0 0 0; }
+.mp-l-ticket .mp-scene { border-radius: inherit; }
 .mp-l-ticket .mp-kicker::before { content: "★ "; }
 .mp-l-ticket .mp-year { display: block; margin: 6px 0 0; font-size: 0.55em; }
 .mp-l-ticket .mp-stub { display: flex; flex-direction: column; gap: 18px; font-size: 0.9em; min-height: 0; padding: 32px 26px 28px 30px; border-left: 4px dashed var(--p-line); border-radius: 0 30px 30px 0; background: var(--p-stub); color: var(--p-stub-ink, var(--p-card-ink)); }
-.mp-l-ticket .mp-botm { margin-top: auto; padding: 18px 22px 18px 24px; border: 3px dashed var(--p-accent); border-radius: 16px; background: var(--p-coupon, transparent); position: relative; }
-.mp-l-ticket .mp-botm::after { content: "✂"; position: absolute; top: -20px; left: 24px; padding: 0 6px; font-size: 26px; line-height: 1; color: var(--p-accent); background: var(--p-card); }
+.mp-l-ticket .mp-botm { margin-top: auto; padding: 18px 22px 18px 24px; border: 3px dashed var(--p-accent4); border-radius: 16px; background: var(--p-coupon, transparent); position: relative; }
+.mp-l-ticket .mp-botm::after { content: "✂"; position: absolute; top: -20px; left: 24px; padding: 0 6px; font-size: 26px; line-height: 1; color: var(--p-accent4); background: var(--p-card); }
 .mp-l-ticket .mp-stub .mp-botm::after { background: var(--p-stub); }
 .mp-l-ticket .mp-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
 .mp-l-ticket .mp-foot-t { order: 2; }
@@ -283,8 +305,12 @@
 /* 3c. SPLIT — colored side column with a calendar strip; content column on paper */
 .mp-l-split { flex-direction: row; gap: 0; padding: 0; }
 .mp-l-split .mp-side { width: var(--mp-split, 404px); flex: none; display: flex; flex-direction: column; gap: 22px; padding: 42px 32px 32px 38px; background: var(--p-side); color: var(--p-side-ink);
-  --p-ink: var(--p-side-ink); --p-muted: var(--p-side-muted); --p-accent: var(--p-side-accent); --p-on-accent: var(--p-side-on-accent); --p-accent2: var(--p-side-accent2, #fff); --p-on-accent2: var(--p-side-on-accent2, #111); --p-line: rgb(255 255 255 / 0.25); --p-year: var(--p-side-accent); }
+  --p-ink: var(--p-side-ink); --p-muted: var(--p-side-muted); --p-accent: var(--p-side-accent); --p-on-accent: var(--p-side-on-accent); --p-accent2: var(--p-side-accent2, #fff); --p-on-accent2: var(--p-side-on-accent2, #111); --p-line: rgb(255 255 255 / 0.25); --p-year: var(--p-side-accent);
+  --p-accent3: var(--p-side-accent); --p-on-accent3: var(--p-side-on-accent); --p-accent4: var(--p-side-accent); --p-on-accent4: var(--p-side-on-accent); }
 .mp-l-split .mp-head { --mp-w: min(320px, calc(var(--mp-split, 404px) - 84px)); --mp-max: 120px; }
+/* (its sky and scene run to the column's edges; its box keeps the size the build estimates: monthly.js posterBlocks) */
+.mp-l-split .mp-head::before { content: ""; position: absolute; inset: -42px -32px -12px -38px; z-index: -2; background: var(--p-sky); }
+.mp-l-split .mp-scene { inset: -42px -32px -12px -38px; width: calc(100% + 70px); height: calc(100% + 54px); }
 .mp-l-split .mp-year { display: block; margin: 8px 0 0; font-size: 0.62em; }
 .mp-l-split .mp-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding: 42px 44px 32px 42px; }
 .mp-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-size: 21px; font-weight: 700; text-align: center; }
@@ -304,11 +330,11 @@
 .mp-l-cork { padding: 34px 38px 30px; gap: 22px;
   background-image: radial-gradient(circle at 20% 30%, rgb(0 0 0 / 0.07) 0 1.5px, transparent 2px), radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.1) 0 1.2px, transparent 1.8px), radial-gradient(circle at 45% 60%, rgb(0 0 0 / 0.06) 0 1px, transparent 1.6px);
   background-size: 23px 23px, 31px 31px, 17px 17px; }
-.mp-l-cork .mp-top { display: flex; align-items: flex-start; padding-right: 170px; } /* the right edge shows the month's motif */
+.mp-l-cork .mp-top { display: flex; align-items: flex-start; }
 .mp-l-cork .mp-board { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--mp-split, 1.06fr) 1fr; gap: 26px; }
 .mp-l-cork .mp-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.mp-l-cork .mp-head { position: relative; flex: 1; min-width: 0; margin-top: 12px; padding: 18px 28px 18px; background: var(--p-card); color: var(--p-card-ink); --p-muted: var(--p-card-muted); transform: rotate(-1.2deg); box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.45); --mp-w: 640px; --mp-max: 124px; }
-.mp-l-cork .mp-head::before, .mp-l-cork .mp-head::after { content: ""; position: absolute; top: -14px; width: 110px; height: 34px; background: rgb(255 255 255 / 0.55); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.mp-l-cork .mp-head { position: relative; flex: 1; min-width: 0; margin-top: 12px; padding: 18px 28px 18px; transform: rotate(-1.2deg); box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.45); --mp-w: 640px; --mp-max: 124px; }
+.mp-l-cork .mp-head::before, .mp-l-cork .mp-head::after { content: ""; position: absolute; top: -22px; width: 110px; height: 32px; background: rgb(255 255 255 / 0.55); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
 .mp-l-cork .mp-head::before { left: 26px; transform: rotate(-6deg); }
 .mp-l-cork .mp-head::after { right: 26px; transform: rotate(5deg); }
 .mp-l-cork .mp-b, .mp-l-cork .mp-foot { position: relative; padding: 20px 22px 18px; background: var(--p-card); color: var(--p-card-ink); --p-ink: var(--p-card-ink); --p-muted: var(--p-card-muted); box-shadow: 0 12px 22px -12px rgb(0 0 0 / 0.5); border-radius: 3px; }
@@ -326,8 +352,8 @@
 
 /* 3e. COVER — a magazine cover: masthead, cover story, cover lines, date strip */
 .mp-l-cover { padding: 0; gap: 0; }
-.mp-l-cover .mp-head { padding: 30px 48px 26px; background: var(--p-mast); color: var(--p-mast-ink); --p-accent: var(--p-mast-accent); --p-muted: var(--p-mast-muted); --p-head: var(--p-mast-ink); --p-year: var(--p-mast-accent); --mp-w: 900px; --mp-max: 150px; }
-.mp-l-cover .mp-tag { position: absolute; right: 48px; top: 32px; margin: 0 !important; font-size: 0.8em; letter-spacing: 0.16em; text-transform: uppercase; color: var(--p-mast-muted); }
+.mp-l-cover .mp-head { padding: 30px 48px 26px; --mp-w: 620px; --mp-max: 150px; }
+.mp-l-cover .mp-tag { position: absolute; right: 48px; top: 32px; margin: 0 !important; font-size: 0.8em; letter-spacing: 0.16em; text-transform: uppercase; }
 .mp-l-cover .mp-cover { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--mp-split, 1.3fr) 1fr; gap: 34px; padding: 24px 48px 14px; }
 .mp-l-cover .mp-feature { display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; }
 .mp-l-cover .mp-theme { font-size: 2.9em; line-height: 0.96; margin-bottom: 8px !important; color: var(--p-accent); }
@@ -352,7 +378,7 @@
 .mp-l-notebook .mp-page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
 .mp-l-notebook .mp-row { flex: none; display: grid; grid-template-columns: var(--mp-split, 1fr) 1fr; gap: 32px; align-items: start; }
 .mp-l-notebook .mp-row .mp-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-.mp-l-notebook .mp-botm { padding: 20px 22px; background: var(--p-sticky); color: var(--p-sticky-ink, #2a2418); --p-ink: var(--p-sticky-ink, #2a2418); --p-muted: var(--p-sticky-muted, #4d4535); --p-accent: var(--p-sticky-accent, #9a3412); transform: rotate(1.8deg); box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.45); }
+.mp-l-notebook .mp-botm { padding: 20px 22px; background: var(--p-sticky); color: var(--p-sticky-ink, #2a2418); --p-ink: var(--p-sticky-ink, #2a2418); --p-muted: var(--p-sticky-muted, #4d4535); --p-accent: var(--p-sticky-accent, #9a3412); --p-accent4: var(--p-accent); transform: rotate(1.8deg); box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.45); }
 .mp-l-notebook .mp-row > .mp-dates:only-child { grid-column: 1 / -1; }
 .mp-l-notebook .mp-row > .mp-dates:only-child .mp-dlist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
 .mp-l-notebook .mp-row > .mp-dates--cols:only-child .mp-dlist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
@@ -370,119 +396,126 @@
 .mp-poster.mp-tight.mp-l-ticket .mp-botm::after { top: -16px; }
 .mp-poster.mp-tight .mp-dlist li { padding: 3px 0; }
 
-/* ---------- 4. Designs: palettes + motifs ---------- */
-.mp-m { position: absolute; }
+/* ---------- 4. Designs: palettes, skies and scenes ----------
+   --p-sky: the masthead's colours, dark (or deep) at the left under the month's name and bright at the right under its
+   picture; the words over it are white with the month's own light accent (--p-sky-accent). --p-accent … --p-accent4:
+   four colours of the month — its dates and headings, the committee and the weekly meetings, the magazines and other
+   events, the stores (each ≥ 4.5:1 on its paper and under its chip's words). */
+:is(.mp-l-editorial, .mp-l-ticket, .mp-l-split, .mp-l-cork, .mp-l-cover) .mp-head,
+:is(.mp-mini--editorial, .mp-mini--ticket, .mp-mini--split, .mp-mini--cork, .mp-mini--cover) .mp-mini-head { background: var(--p-sky); color: #fff;
+  --p-head: #fff; --p-ink: #fff; --p-accent: var(--p-sky-accent); --p-year: var(--p-sky-accent); --p-muted: #fff; }
+.mp-l-split .mp-head { background: none; }
 
-/* January — frost (editorial) */
-.mp-d-frost { --p-bg: #eef5fb; --p-ink: #0d2440; --p-muted: #3a5270; --p-accent: #1b5c9e; --p-accent2: #0d2440; --p-line: #b9cde3;
-  --p-card: #0d2440; --p-card-ink: #fff; --p-card-muted: #c6d8ec; --p-card-accent: #9fd0ff; --p-card-line: rgb(255 255 255 / 0.28);
-  background-image: radial-gradient(ellipse at 100% 0%, #d4e6f7 0 30%, transparent 60%); }
-.mp-d-frost .mp-m, .mp-d-holiday .mp-m { color: #1b5c9e; opacity: 0.16; stroke-width: 1.2; }
-.mp-d-frost .mp-m1 { width: 300px; height: 300px; right: -60px; top: -50px; }
-.mp-d-frost .mp-m2 { width: 120px; height: 120px; right: 250px; top: 40px; }
-.mp-d-frost .mp-m3 { width: 70px; height: 70px; right: 200px; top: 190px; }
-.mp-d-frost .mp-m4 { width: 90px; height: 90px; left: 30px; bottom: 210px; opacity: 0.1; }
-.mp-d-frost .mp-m5 { width: 60px; height: 60px; right: 40px; bottom: 260px; opacity: 0.1; }
-.mp-d-frost .mp-m6, .mp-d-frost .mp-m7 { display: none; }
+/* January — frost (editorial): a clear winter evening */
+.mp-d-frost { --p-bg: #eef5fd; --p-ink: #0d2440; --p-muted: #3a5270; --p-accent: #1b5c9e; --p-accent2: #0b6e74; --p-accent3: #7437b0; --p-accent4: #b0246a; --p-line: #b9cde3;
+  --p-sky: linear-gradient(100deg, #0b1f4b, #1d3b86 45%, #6a4fb3 75%, #e77fae); --p-sky-accent: #ffe28a;
+  --p-card: #16306b; --p-card-ink: #fff; --p-card-muted: #cfdcf5; --p-card-accent: #ffe28a; --p-card-line: rgb(255 255 255 / 0.28);
+  background-image: linear-gradient(160deg, #e4f0ff, #f4f0ff 55%, #ffeef6); }
+.mp-d-frost .mp-story { background-image: linear-gradient(150deg, #16306b, #3a2f86); }
 
-/* July — sun (editorial) */
-.mp-d-sun { --p-bg: #fff4e0; --p-ink: #3a1d06; --p-muted: #69411d; --p-accent: #b83d0b; --p-accent2: #0f766e; --p-line: #edc98c;
-  --p-card: #fde0ae; --p-card-ink: #3a1d06; --p-card-muted: #633d1a; --p-card-line: #e9b56b; --p-card-accent: #9c3309; }
-.mp-sunburst { width: 620px; height: 620px; right: -230px; top: -230px; color: #f7b733; opacity: 0.45; }
+/* July — sun (editorial): the big summer sun */
+.mp-d-sun { --p-bg: #fff4e0; --p-ink: #3a1d06; --p-muted: #69411d; --p-accent: #b83d0b; --p-accent2: #0c6e66; --p-accent3: #a3185a; --p-accent4: #1d5c9e; --p-line: #edc98c;
+  --p-sky: linear-gradient(100deg, #7d1a0b, #b8300f 48%, #ee6a12 74%, #ffab2e); --p-sky-accent: #ffe88f;
+  --p-card: #fde0ae; --p-card-ink: #3a1d06; --p-card-muted: #633d1a; --p-card-line: #e9b56b; --p-card-accent: #9c3309;
+  background-image: linear-gradient(160deg, #fff6df, #ffeccc 60%, #ffe3d0); }
+.mp-d-sun .mp-story { background-image: linear-gradient(150deg, #ffe6a8, #ffd2a1); }
 
-/* February — rose (ticket) */
-.mp-d-rose { --p-bg: #7a1f3d; --p-ink: #fff; --p-accent: #b0244d; --p-accent2: #3b0d1c; --p-line: #e2aabb;
-  --p-card: #fff6f8; --p-card-ink: #3b0d1c; --p-card-muted: #6e3346; --p-stub: #fbe4ea; --p-coupon: #fff0f3; }
-.mp-d-rose { background-image: radial-gradient(circle, rgb(255 255 255 / 0.13) 0 2.5px, transparent 3px); background-size: 30px 30px; }
-.mp-d-rose .mp-m { color: #fff; opacity: 0.16; }
-.mp-d-rose .mp-m1 { width: 150px; height: 150px; right: 400px; bottom: -40px; transform: rotate(-18deg); }
-.mp-d-rose .mp-m2 { width: 60px; height: 60px; left: 14px; top: 600px; }
+/* February — rose (ticket): hearts going up */
+.mp-d-rose { --p-notch-top: #9f194b; --p-notch-foot: #ce4128; --p-bg: #8f1243; --p-ink: #fff; --p-accent: #b0244d; --p-accent2: #7a2a8c; --p-accent3: #a11a78; --p-accent4: #b03e08; --p-line: #e2aabb;
+  --p-sky: linear-gradient(155deg, #7d0f3b, #a3134a 45%, #c92a5b 72%, #ff7a8a); --p-sky-accent: #ffe39a;
+  --p-card: #fff6f8; --p-card-ink: #3b0d1c; --p-card-muted: #6e3346; --p-stub: #fde0e8; --p-coupon: #fff1dc;
+  background-image: linear-gradient(150deg, #8f1243, #c2255c 60%, #e8590c); }
+.mp-hearts { inset: 0; width: 100%; height: 100%; color: #ffd0da; opacity: 0.75; }
 
-/* August — shore (ticket) */
-.mp-d-shore { --p-bg: #0e4d64; --p-ink: #fff; --p-accent: #0b6a85; --p-accent2: #9a4a0a; --p-line: #c9d6d2;
-  --p-card: #fffaf0; --p-card-ink: #0c2f3b; --p-card-muted: #3c5963; --p-stub: #f4e5c6; --p-coupon: #eef7f7; }
-.mp-waves { left: 0; bottom: 0; width: 100%; height: 300px; color: #7cc6d6; opacity: 0.55; }
+/* August — shore (ticket): sea, sail and sand */
+.mp-d-shore { --p-notch-top: #ffb16c; --p-notch-foot: #2595ab; --p-bg: #0e4d64; --p-ink: #fff; --p-accent: #0b6a85; --p-accent2: #9a4a0a; --p-accent3: #b0264f; --p-accent4: #1a7046; --p-line: #c9d6d2;
+  --p-sky: linear-gradient(160deg, #083f5a, #0a5775 42%, #1f8fb3 70%, #9adbe6); --p-sky-accent: #ffe39a;
+  --p-card: #fffaf0; --p-card-ink: #0c2f3b; --p-card-muted: #3c5963; --p-stub: #ffe9c2; --p-coupon: #e2f6f3;
+  background-image: linear-gradient(180deg, #ffb26b, #ff8f70 22%, #0e86a5 62%, #0e4d64); }
+.mp-waves { left: 0; bottom: 0; width: 100%; height: 300px; color: #2fb3c9; opacity: 0.8; }
 
-/* March — sprout (split) */
-.mp-d-sprout { --p-bg: #f6fbf3; --p-ink: #17301d; --p-muted: #43604a; --p-accent: #2b7236; --p-accent2: #1f5132; --p-line: #c3dcc0;
+/* March — sprout (split): the first green */
+.mp-d-sprout { --p-bg: #f6fbf3; --p-ink: #17301d; --p-muted: #43604a; --p-accent: #2b7236; --p-accent2: #0c6a74; --p-accent3: #b02a64; --p-accent4: #984700; --p-line: #c3dcc0;
+  --p-sky: linear-gradient(170deg, #0f4d3a, #17663f 60%, #1f7a4d); --p-sky-accent: #ffe98a;
   --p-card: #e3f2de; --p-card-ink: #17301d;
-  --p-side: #1f5132; --p-side-ink: #fff; --p-side-muted: #cfe8d5; --p-side-accent: #c5f28a; --p-side-on-accent: #1a3310; --p-side-accent2: #fff; --p-side-on-accent2: #1f5132; }
-.mp-d-sprout .mp-m, .mp-d-harvest .mp-m { opacity: 0.14; stroke-width: 1.3; }
-.mp-d-sprout .mp-m { color: #2b7236; }
-.mp-d-sprout .mp-m1, .mp-d-harvest .mp-m1 { width: 260px; height: 260px; right: -50px; bottom: -40px; }
-.mp-d-sprout .mp-m2, .mp-d-harvest .mp-m2 { width: 120px; height: 120px; right: 210px; bottom: 30px; transform: rotate(-20deg); }
-.mp-d-sprout .mp-m3, .mp-d-harvest .mp-m3 { width: 110px; height: 110px; right: 40px; top: 40px; transform: rotate(25deg); }
-.mp-d-sprout .mp-m4, .mp-d-harvest .mp-m4 { width: 90px; height: 90px; left: 300px; bottom: 30px; color: #fff; opacity: 0.12; }
-.mp-d-sprout .mp-m5, .mp-d-harvest .mp-m5, .mp-d-sprout .mp-m6, .mp-d-harvest .mp-m6 { display: none; }
+  --p-side: #17553a; --p-side-ink: #fff; --p-side-muted: #d9efde; --p-side-accent: #c5f28a; --p-side-on-accent: #1a3310; --p-side-accent2: #ffd35c; --p-side-on-accent2: #3a2a00;
+  background-image: linear-gradient(160deg, #f2fbec, #fdfbe6 60%, #ffeef3); }
+.mp-d-sprout .mp-side { background-image: linear-gradient(180deg, #17663f, #17553a 45%, #0e4a4c); }
+.mp-d-sprout .mp-issue { background-image: linear-gradient(140deg, #dff3d6, #fdf3c8); }
 
-/* November — harvest (split) */
-.mp-d-harvest { --p-bg: #fbf5ea; --p-ink: #2d1526; --p-muted: #5b3f52; --p-accent: #8a3b12; --p-accent2: #4a1d3f; --p-line: #e2cdab;
+/* November — harvest (split): grapes and the harvest */
+.mp-d-harvest { --p-bg: #fbf5ea; --p-ink: #2d1526; --p-muted: #5b3f52; --p-accent: #8a3b12; --p-accent2: #5d2a80; --p-accent3: #8f1f5c; --p-accent4: #35651f; --p-line: #e2cdab;
+  --p-sky: linear-gradient(170deg, #3a1233, #571c45 60%, #7a2a52); --p-sky-accent: #ffd66b;
   --p-card: #f3e3c6; --p-card-ink: #2d1526;
-  --p-side: #4a1d3f; --p-side-ink: #fff; --p-side-muted: #ecd3e3; --p-side-accent: #f5c451; --p-side-on-accent: #3a1531; --p-side-accent2: #fff; --p-side-on-accent2: #4a1d3f; }
-.mp-d-harvest .mp-m { color: #b4541d; }
+  --p-side: #4a1d3f; --p-side-ink: #fff; --p-side-muted: #f2dcea; --p-side-accent: #f9cb5b; --p-side-on-accent: #3a1531; --p-side-accent2: #ff9d5c; --p-side-on-accent2: #3a1531;
+  background-image: linear-gradient(160deg, #fdf4e0, #ffeacb 60%, #f9e2ee); }
+.mp-d-harvest .mp-side { background-image: linear-gradient(180deg, #571c45, #4a1d3f 45%, #6b2a1c); }
+.mp-d-harvest .mp-issue { background-image: linear-gradient(140deg, #ffe7b8, #f8d9e4); }
 
-/* April — rain (cork) */
-.mp-d-rain { --p-bg: #c9dce8; --p-ink: #10283b; --p-accent: #1b6a9c; --p-accent2: #0f3d5c; --p-line: #c3d3de; --p-pin: #d61f45;
-  --p-card: #ffffff; --p-card-ink: #10283b; --p-card-muted: #3d5364; --p-sticky: #fff3a8; }
-.mp-rain { inset: 0; width: 100%; height: 100%; color: #5b87a6; opacity: 0.45; }
-.mp-umbrella { width: 150px; height: 150px; right: 34px; top: 56px; color: #1b6a9c; opacity: 0.35; transform: rotate(12deg); }
+/* April — rain (cork): showers and a rainbow */
+.mp-d-rain { --p-bg: #a9cfe4; --p-ink: #10283b; --p-accent: #1b659c; --p-accent2: #5b3fa8; --p-accent3: #b0275f; --p-accent4: #22703a; --p-line: #c3d3de; --p-pin: #d61f45;
+  --p-sky: linear-gradient(100deg, #12356b, #1f5597 45%, #2f86bd 72%, #7cc4de); --p-sky-accent: #ffe98a;
+  --p-card: #ffffff; --p-card-ink: #10283b; --p-card-muted: #3d5364; --p-sticky: #fff3a8; background-color: #a9cfe4; }
+.mp-rain { inset: 0; width: 100%; height: 100%; color: #3f7fa8; opacity: 0.4; }
+.mp-d-rain .mp-weekly { --p-card: #dcf5e4; }
+.mp-d-rain .mp-issue { --p-card: #ffe6ef; }
+.mp-d-rain .mp-dates { --p-card: #e4f2ff; }
 
-/* October — autumn (cork) */
-.mp-d-autumn { --p-bg: #b98450; --p-ink: #2b1a0e; --p-accent: #ad4210; --p-accent2: #7c2d12; --p-line: #e7d3bb; --p-pin: #0f766e;
+/* October — autumn (cork): harvest moon, pumpkins and leaves */
+.mp-d-autumn { --p-bg: #b98450; --p-ink: #2b1a0e; --p-accent: #ad4210; --p-accent2: #0f5f59; --p-accent3: #8a2468; --p-accent4: #4a6410; --p-line: #e7d3bb; --p-pin: #0f766e;
+  --p-sky: linear-gradient(100deg, #3d1438, #7a2430 48%, #c04a1c 74%, #f28a1c); --p-sky-accent: #ffd978;
   --p-card: #fffaf0; --p-card-ink: #2b1a0e; --p-card-muted: #5a412d; --p-sticky: #ffe08a; }
-.mp-d-autumn .mp-m { stroke-width: 1.6; opacity: 0.8; }
-.mp-d-autumn .mp-m1 { width: 130px; height: 130px; right: 40px; top: 36px; color: #d9480f; transform: rotate(-25deg); }
-.mp-d-autumn .mp-m2 { width: 96px; height: 96px; right: 104px; top: 176px; color: #f59f00; transform: rotate(40deg); }
-.mp-d-autumn .mp-m3 { width: 72px; height: 72px; right: 24px; top: 250px; color: #a61e4d; transform: rotate(120deg); }
-.mp-d-autumn .mp-m4 { width: 70px; height: 70px; left: 20px; bottom: 20px; color: #e8590c; transform: rotate(200deg); }
-.mp-d-autumn .mp-m5 { width: 60px; height: 60px; left: 480px; bottom: 10px; color: #f59f00; transform: rotate(80deg); }
-.mp-d-autumn .mp-m6 { width: 64px; height: 64px; right: 10px; bottom: 420px; color: #c92a2a; transform: rotate(-60deg); }
-.mp-d-autumn .mp-m7, .mp-d-autumn .mp-m8 { display: none; }
+.mp-d-autumn .mp-weekly { --p-card: #e3f3ec; }
+.mp-d-autumn .mp-issue { --p-card: #ffe6cf; }
+.mp-d-autumn .mp-dates { --p-card: #fff3cf; }
 
-/* May — bloom (cover) */
-.mp-d-bloom { --p-bg: #fff7ef; --p-ink: #3a1420; --p-muted: #683b47; --p-accent: #b8304a; --p-accent2: #1c6655; --p-line: #f0c4b6;
-  --p-mast: #b02d49; --p-mast-ink: #fff; --p-mast-muted: #ffe0e6; --p-mast-accent: #ffe9a8; --p-strip: #ffe4d7; }
-.mp-d-bloom .mp-m { color: #fff; opacity: 0.2; stroke-width: 1.3; }
-.mp-d-bloom .mp-m1 { width: 170px; height: 170px; right: 300px; top: -40px; }
-.mp-d-bloom .mp-m2 { width: 100px; height: 100px; right: 170px; top: 104px; }
-.mp-d-bloom .mp-m3 { width: 76px; height: 76px; right: 480px; top: 128px; }
-/* (motifs stay inside the masthead, ~215px tall: below it is the paper) */
-.mp-d-bloom .mp-m4 { width: 64px; height: 64px; right: 560px; top: 24px; }
-.mp-d-bloom .mp-m5, .mp-d-bloom .mp-m6, .mp-d-bloom .mp-m7 { display: none; }
+/* May — bloom (cover): a garden in full bloom */
+.mp-d-bloom { --p-bg: #fff7ef; --p-ink: #3a1420; --p-muted: #683b47; --p-accent: #b8304a; --p-accent2: #1c6655; --p-accent3: #7437b0; --p-accent4: #a84400; --p-line: #f0c4b6;
+  --p-sky: linear-gradient(160deg, #8e1452, #b01f55 45%, #c42e50 66%, #ff9a5c); --p-sky-accent: #ffe9a8; --p-strip: linear-gradient(90deg, #ffdfe6, #ffeccb);
+  background-image: linear-gradient(180deg, #fff9f0, #fff1f4 70%, #f3fbef); }
 
-/* December — holiday (cover) */
-.mp-d-holiday { --p-bg: #fbf7ee; --p-ink: #1d2a1f; --p-muted: #465548; --p-accent: #a81d1d; --p-accent2: #14532d; --p-line: #d9dfcf;
-  --p-mast: #14532d; --p-mast-ink: #fff; --p-mast-muted: #d6eadb; --p-mast-accent: #f2d27a; --p-strip: #e8eee0; }
-.mp-d-holiday .mp-m { color: #fff; opacity: 0.18; }
-.mp-d-holiday .mp-m1 { width: 150px; height: 150px; right: 330px; top: 20px; }
-.mp-d-holiday .mp-m2 { width: 70px; height: 70px; right: 230px; top: 132px; }
-.mp-d-holiday .mp-m3 { width: 84px; height: 84px; right: 520px; top: 120px; }
-.mp-d-holiday .mp-m4, .mp-d-holiday .mp-m5, .mp-d-holiday .mp-m6, .mp-d-holiday .mp-m7 { display: none; }
-.mp-d-holiday .mp-tree { width: 190px; height: 190px; right: 20px; top: 16px; color: #f2d27a; opacity: 0.3; }
-.mp-d-holiday .mp-star1 { width: 44px; height: 44px; right: 110px; top: 20px; color: #f2d27a; opacity: 0.9; fill: #f2d27a; }
-.mp-d-holiday .mp-star2 { width: 30px; height: 30px; right: 430px; top: 110px; color: #f2d27a; opacity: 0.7; fill: #f2d27a; }
+/* December — holiday (cover): snow and trees with lights */
+.mp-d-holiday { --p-bg: #fbf7ee; --p-ink: #1d2a1f; --p-muted: #465548; --p-accent: #a81d1d; --p-accent2: #14532d; --p-accent3: #1b5c9e; --p-accent4: #835300; --p-line: #d9dfcf;
+  --p-sky: linear-gradient(100deg, #0b3b2a, #14532d 50%, #17624f 76%, #2b8a7a); --p-sky-accent: #ffe08a; --p-strip: linear-gradient(90deg, #ffe3e0, #e2f3e4);
+  background-image: linear-gradient(180deg, #fffaf0, #fbf3e4 70%, #eef6f0); }
 
-/* June — notebook (notebook) */
-.mp-d-notebook { --p-bg: #fffdf6; --p-ink: #1b2850; --p-muted: #465273; --p-accent: #1d4ed8; --p-accent2: #b91c1c; --p-line: #b9c9e6; --p-sticky: #fff08a; --p-hole: #e9e3d4;
+/* June — notebook (notebook): coloured pencils on the ruled page */
+.mp-d-notebook { --p-bg: #fffdf6; --p-ink: #1b2850; --p-muted: #465273; --p-accent: #1d4ed8; --p-accent2: #b91c1c; --p-accent3: #7c2fb5; --p-accent4: #0b6e44; --p-line: #b9c9e6; --p-sticky: #ffe96b; --p-hole: #e9e3d4;
   background-image: linear-gradient(90deg, transparent 108px, #f19c95 108px 111px, transparent 111px), repeating-linear-gradient(180deg, transparent 0 45px, #d3e1f5 45px 47px); background-position: 0 0, 0 20px; }
-.mp-d-notebook .mp-m { color: #b91c1c; opacity: 0.55; stroke-width: 1.5; }
-.mp-d-notebook .mp-m1 { width: 80px; height: 80px; right: 70px; top: 70px; transform: rotate(12deg); }
-.mp-d-notebook .mp-m2 { width: 60px; height: 60px; right: 170px; top: 150px; color: #1d4ed8; }
 
-/* September — chalk (notebook) */
-.mp-d-chalk { --p-bg: #24483b; --p-ink: #f8f6ee; --p-muted: #d6e0d8; --p-accent: #ffd166; --p-on-accent: #23201a; --p-accent2: #ffb3ba; --p-on-accent2: #2a1a1c; --p-line: rgb(255 255 255 / 0.4); --p-hole: #1b362c;
-  --p-sticky: #fff3b0; --p-sticky-ink: #2a2418; --p-sticky-muted: #4d4535; --p-sticky-accent: #9a3412; --p-year: #ffd166;
+/* September — chalk (notebook): coloured chalk on the board */
+.mp-d-chalk { --p-bg: #24483b; --p-ink: #f8f6ee; --p-muted: #d6e0d8; --p-accent: #ffd166; --p-on-accent: #23201a; --p-accent2: #ffb3ba; --p-on-accent2: #2a1a1c; --p-accent3: #9adcff; --p-on-accent3: #10303f; --p-accent4: #b9f0a3; --p-on-accent4: #1c3410; --p-line: rgb(255 255 255 / 0.4); --p-hole: #1b362c;
+  --p-sticky: #fff08a; --p-sticky-ink: #2a2418; --p-sticky-muted: #4d4535; --p-sticky-accent: #9a3412; --p-year: #ffd166;
   border: 22px solid #7a5230; box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.25);
   background-image: radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.06), transparent 60%), radial-gradient(ellipse at 80% 90%, rgb(255 255 255 / 0.05), transparent 55%); }
 .mp-l-notebook.mp-d-chalk { padding: 32px 36px 22px 106px; }
+.mp-l-notebook.mp-d-chalk .mp-head { --mp-w: 560px; }
 .mp-d-chalk .mp-holes { left: 22px; top: 50px; bottom: 50px; }
 .mp-d-chalk .mp-holes span { width: 26px; height: 26px; }
 .mp-d-chalk .mp-logo, .mp-d-chalk .mp-qr { box-shadow: none; }
-.mp-d-chalk .mp-m { color: #fff; opacity: 0.28; stroke-width: 1.4; }
-.mp-d-chalk .mp-m1 { width: 90px; height: 90px; right: 50px; top: 50px; color: #ff9aa2; opacity: 0.5; }
-.mp-d-chalk .mp-m2 { width: 70px; height: 70px; right: 80px; top: 330px; color: #ffd166; opacity: 0.45; }
-.mp-d-chalk .mp-m3 { width: 50px; height: 50px; right: 40px; top: 190px; }
-.mp-d-chalk .mp-m4 { width: 80px; height: 80px; right: 70px; bottom: 220px; transform: rotate(-30deg); }
+
+/* Movement — the pictures come alive for a moment: when the month's poster has taken its final form (data-mp-fit), and
+   on the hub when a miniature is pointed at or has the keyboard's focus. It ends by itself (under 5 seconds) with every
+   shape where it is drawn; never with "Reduce motion" (the system's or the site's), on paper, in the copy the fit
+   measures, or in the PNG and the share picture (mp-still: assets/js/monthly.js, scripts/ops/poster_share.py).
+   (Longhands: the build drops an `animation:` shorthand without a name. The last keyframes leave the opacity out, so a
+   see-through cloud ends as it is drawn.) */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-mp-poster][data-mp-fit] :is(.mp-a-fall, .mp-a-sway, .mp-a-rise, .mp-a-glow, .mp-a-drift),
+  :is(.mp-thumb, .mp-hero-poster, .mp-now-poster):is(:hover, :focus-visible) :is(.mp-a-fall, .mp-a-sway, .mp-a-rise, .mp-a-glow, .mp-a-drift) {
+    transform-box: fill-box; transform-origin: 50% 100%; animation-timing-function: ease-out; }
+  [data-mp-poster][data-mp-fit] .mp-a-fall, :is(.mp-thumb, .mp-hero-poster, .mp-now-poster):is(:hover, :focus-visible) .mp-a-fall { animation-name: mp-fall; animation-duration: 2.6s; }
+  [data-mp-poster][data-mp-fit] .mp-a-sway, :is(.mp-thumb, .mp-hero-poster, .mp-now-poster):is(:hover, :focus-visible) .mp-a-sway { animation-name: mp-sway; animation-duration: 3.4s; animation-timing-function: ease-in-out; }
+  [data-mp-poster][data-mp-fit] .mp-a-rise, :is(.mp-thumb, .mp-hero-poster, .mp-now-poster):is(:hover, :focus-visible) .mp-a-rise { animation-name: mp-rise; animation-duration: 2.4s; }
+  [data-mp-poster][data-mp-fit] .mp-a-glow, :is(.mp-thumb, .mp-hero-poster, .mp-now-poster):is(:hover, :focus-visible) .mp-a-glow { animation-name: mp-glow; animation-duration: 3.2s; animation-timing-function: ease-in-out; }
+  [data-mp-poster][data-mp-fit] .mp-a-drift, :is(.mp-thumb, .mp-hero-poster, .mp-now-poster):is(:hover, :focus-visible) .mp-a-drift { animation-name: mp-drift; animation-duration: 3s; }
+}
+.mp-measure .mp-poster *, .mp-still * { animation: none !important; }
+@keyframes mp-fall { from { transform: translateY(-46px) rotate(-24deg); opacity: 0; } 40% { opacity: 1; } 65% { transform: translateY(0) rotate(7deg); } to { transform: none; } }
+@keyframes mp-sway { 0%, 100% { transform: none; } 20% { transform: rotate(-7deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } 88% { transform: rotate(1deg); } }
+@keyframes mp-rise { from { transform: translateY(60px) scale(0.6); opacity: 0; } 60% { transform: translateY(-6px) scale(1.06); opacity: 1; } to { transform: none; } }
+@keyframes mp-glow { 0%, 100% { opacity: 1; } 25%, 70% { opacity: 0.45; } 48% { opacity: 1; } }
+@keyframes mp-drift { from { transform: translateX(-60px); opacity: 0; } to { transform: none; } }
 
 /* ---------- 5. Print: the poster only, on one US Letter page ----------
    A named page (as community.css cm-letter, report.css rp-letter): this file is part of every page's
@@ -521,6 +554,7 @@
    column when its dates need the room) — a change here goes there too (tests/test_r33c_posterplaces.py compares them;
    the split's columns, below, as well). */
 [data-mp-poster]:not([data-mp-fit])[lang="es"] { font-size: 21px; }
+[data-mp-poster]:not([data-mp-fit]):has(.mp-lvdl) { font-size: 21px; } /* an English one with La Viña's deadline on it: at the density's type July, September and December 2027 were cut */
 [data-mp-poster]:not([data-mp-fit])[lang="es"]:has(.mp-dlist > li:nth-child(9)) { font-size: 18px; }
 
 /* ---------- Hub hero aside (monthly.njk): this month's poster in the hero's right-hand card ----------
@@ -536,10 +570,9 @@
   :root:not([data-text="115"], [data-text="130"], [data-text="150"], [data-spacing="relaxed"]) .mp-now-poster { display: none; }
 }
 /* ---------- 6. The hub's posters in miniature (macros/monthly.njk posterMini) ----------
-   The same 1080 × 1350 canvas, palette and motif as the month's poster, scaled the same way; only the masthead
-   and the issue's theme, in type large enough to read at a fifth of the size. The masthead sits on the layout's
-   own ground: the editorial rule, the ticket, the split's side colour, the cork's pinned card, the cover's
-   masthead band, the notebook's ruled page. */
+   The same 1080 × 1350 canvas, palette and pictures as the month's poster, scaled the same way; only the masthead
+   and the issue's theme, in type large enough to read at a fifth of the size. The masthead sits on the month's sky
+   with its scene (--p-sky, macros/poster-art.njk) — the cork's on a pinned card, the notebook's on its ruled page. */
 .mp-mini { justify-content: space-between; gap: 48px; padding: 80px 76px 88px; font-size: 32px; }
 .mp-mini .mp-mini-head { --mp-w: 860px; --mp-max: 250px; }
 .mp-mini .mp-kicker { font-size: 0.95em; }
@@ -550,37 +583,45 @@
 .mp-mini .mp-tag { margin-top: 18px !important; font-size: 1.3em; }
 .mp-mini-mag { display: flex; flex-direction: column; gap: 16px; }
 .mp-mini .mp-mini-mag .mp-sub { margin: 0 !important; font-size: 0.95em; }
-.mp-mini .mp-theme { font-size: 3.4em; line-height: 1.04; overflow-wrap: anywhere;
+.mp-mini .mp-theme { padding-bottom: 0.14em; margin-bottom: -0.14em; font-size: 3.4em; line-height: 1.04; overflow-wrap: anywhere; /* (room for a g's or a y's foot: the box is clipped) */
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-/* editorial: the masthead over a heavy rule, the theme on the design's card */
-.mp-mini--editorial .mp-mini-head { padding-bottom: 40px; border-bottom: 8px solid var(--p-ink); }
+/* the month's scene stands under the masthead's words here (on the poster it is beside them): the words are larger */
+.mp-mini .mp-scene { inset: auto 0 0; height: var(--mp-scene-h); }
+.mp-mini--editorial { --mp-scene-h: 268px; }
+.mp-mini--ticket { --mp-scene-h: 340px; }
+.mp-mini--split { --mp-scene-h: 330px; }
+.mp-mini--cork { --mp-scene-h: 214px; }
+.mp-mini--cover { --mp-scene-h: 200px; }
+.mp-mini--notebook { --mp-scene-h: 200px; }
+/* editorial: the masthead's sky to the edges, the theme on the design's card */
+.mp-mini--editorial .mp-mini-head { margin: -80px -76px 0; padding: 80px 76px 236px; }
 .mp-mini--editorial .mp-mini-mag { padding: 44px 48px; border-radius: 28px; background: var(--p-card); color: var(--p-card-ink); --p-muted: var(--p-card-muted); }
 /* ticket: one admission ticket — the masthead on it, the theme on its stub below the perforation */
 .mp-mini--ticket { gap: 0; padding: 70px 64px; }
-.mp-mini--ticket .mp-mini-head, .mp-mini--ticket .mp-mini-mag { background: var(--p-card); color: var(--p-card-ink); --p-ink: var(--p-card-ink); --p-muted: var(--p-card-muted); }
-.mp-mini--ticket .mp-mini-head { padding: 60px 56px 48px; border-radius: 30px 30px 0 0; }
+.mp-mini--ticket .mp-mini-mag { color: var(--p-card-ink); --p-ink: var(--p-card-ink); --p-muted: var(--p-card-muted); }
+.mp-mini--ticket .mp-mini-head { padding: 60px 56px 220px; border-radius: 30px 30px 0 0; overflow: hidden; }
 .mp-mini--ticket .mp-kicker::before { content: "★ "; }
 .mp-mini--ticket .mp-mini-mag { flex: 1; justify-content: center; padding: 44px 56px 56px; border-top: 5px dashed var(--p-line); border-radius: 0 0 30px 30px; background: var(--p-stub); }
-/* split: the masthead on the side colour, the theme on the paper */
+/* split: the masthead on the month's sky, the theme on the paper */
 .mp-mini--split { gap: 0; padding: 0; }
-.mp-mini--split .mp-mini-head { padding: 80px 76px 64px; background: var(--p-side); color: var(--p-side-ink);
-  --p-accent: var(--p-side-accent); --p-muted: var(--p-side-muted); --p-head: var(--p-side-ink); --p-year: var(--p-side-accent); }
+.mp-mini--split .mp-mini-head { padding: 80px 76px 250px; }
 .mp-mini--split .mp-mini-mag { flex: 1; justify-content: center; padding: 56px 76px 80px; }
 /* cork: the masthead on a pinned card with tape, the theme on a sticky note */
 .mp-mini--cork { padding: 92px 70px 96px; }
-.mp-mini--cork .mp-mini-head { padding: 48px 52px 44px; background: var(--p-card); color: var(--p-card-ink); --p-muted: var(--p-card-muted); transform: rotate(-1.4deg); box-shadow: 0 14px 28px -12px rgb(0 0 0 / 0.5); }
+.mp-mini--cork .mp-mini-head { padding: 48px 52px 206px; transform: rotate(-1.4deg); box-shadow: 0 14px 28px -12px rgb(0 0 0 / 0.5); }
 .mp-mini--cork .mp-mini-head::before, .mp-mini--cork .mp-mini-head::after { content: ""; position: absolute; top: -18px; width: 140px; height: 42px; background: rgb(255 255 255 / 0.55); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
 .mp-mini--cork .mp-mini-head::before { left: 34px; transform: rotate(-6deg); }
 .mp-mini--cork .mp-mini-head::after { right: 34px; transform: rotate(5deg); }
 .mp-mini--cork .mp-mini-mag { padding: 44px 48px; background: var(--p-sticky); color: #2a2418; --p-muted: #4d4535; --p-accent: #9a3412; transform: rotate(1.2deg); box-shadow: 0 14px 24px -12px rgb(0 0 0 / 0.5); }
 /* cover: the masthead band, the theme as the cover story */
 .mp-mini--cover { gap: 0; padding: 0; }
-.mp-mini--cover .mp-mini-head { padding: 72px 76px 60px; background: var(--p-mast); color: var(--p-mast-ink);
-  --p-accent: var(--p-mast-accent); --p-muted: var(--p-mast-muted); --p-head: var(--p-mast-ink); --p-year: var(--p-mast-accent); }
-.mp-mini--cover .mp-mini-mag { flex: 1; justify-content: center; padding: 56px 76px 80px; border-bottom: 56px solid var(--p-strip); }
+.mp-mini--cover .mp-mini-head { padding: 72px 76px 186px; }
+.mp-mini--cover .mp-mini-mag { flex: 1; justify-content: center; padding: 56px 76px 80px; }
+.mp-mini--cover::after { content: ""; flex: none; height: 56px; background: var(--p-strip); }
 .mp-mini--cover .mp-theme { color: var(--p-accent); }
 /* notebook: hand-lettered on the ruled page (the binder holes on the left) */
 .mp-mini--notebook { padding: 84px 70px 88px 150px; }
+.mp-mini--notebook .mp-mini-head { padding-bottom: 214px; }
 .mp-mini--notebook.mp-d-chalk { padding: 64px 52px 64px 126px; }
 .mp-mini--notebook .mp-month { font-style: italic; font-weight: 700; line-height: 1.02; }
 .mp-mini--notebook .mp-year { font-style: normal; font-weight: 600; }

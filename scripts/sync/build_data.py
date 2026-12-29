@@ -4767,12 +4767,19 @@ def _speaker_reminders(ctx: Ctx, root: Path, today: date) -> list[dict]:
 
 
 def _price_change_reminders(ctx: Ctx, root: Path, today: date) -> list[dict]:
+    """A finished price_changes block — not while an order form or a catalog with the prices of before it is still
+    listed (data/site/pdfs.json extra.old_prices_on, as the last build wrote it): /shop/ marks those by that block."""
     changes, _problems = PC.specs(ctx.cfg)          # (the problems are reported by price_change_specs)
+    try:
+        listed = json.loads((root / "data" / "site" / "pdfs.json").read_text(encoding="utf-8")).get("items") or []
+    except (OSError, ValueError):
+        listed = []
+    old = {(i.get("extra") or {}).get("old_prices_on") for i in listed if isinstance(i, dict)}
     return [_reminder(f"price-change:{c['key']}", "config/site.yml",
                       f"config/site.yml: the price_changes block for {c['key']} can be removed — its notice ended "
                       f"{c['notice_until'].isoformat()} (keep it until the stores show the new prices).",
                       c["notice_until"].isoformat())
-            for c in changes if c["notice_until"] < today]
+            for c in changes if c["notice_until"] < today and c["effective"].isoformat() not in old]
 
 
 REMINDER_CHECKS = (_carry_reminders, _orientation_reminders, _skip_dates_reminders, _events_until_reminders,

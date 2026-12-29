@@ -26,6 +26,7 @@ pageScripts: ["/assets/js/community.js"]
 {%- set chips = items | cmWnChips -%}
 {%- set week = items | cmWnCountRecent(7) -%}
 {%- set month = items | cmWnCountRecent(30) -%}
+{%- set monthSince = db.whatsnew.items | cmWnSince(30, lang) -%}{#- (a busy month: the list starts later than 30 days ago) -#}
 {%- set updated = db.status.generated or db.whatsnew.updated or site.built -%}
 {%- set igProfiles = db.instagram.profiles or {} -%}
 {%- set issues = db.articles.issues or [] -%}
@@ -132,7 +133,7 @@ pageScripts: ["/assets/js/community.js"]
 </div>
 {{ ui.heroStats([
   { value: week | cmNum(lang), label: "community.wn.stat_week" | t(lang) },
-  { value: month | cmNum(lang), label: "community.wn.stat_month" | t(lang) }
+  { value: month | cmNum(lang), label: ("community.wn.stat_since" | t(lang, { date: monthSince })) if monthSince else ("community.wn.stat_month" | t(lang)) }
 ]) }}
 {%- endif %}
 {% endcall %}

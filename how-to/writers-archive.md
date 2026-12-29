@@ -8,7 +8,7 @@ what happens next and when, how a writer is placed in Area 65, where the archive
 what to change in the code.
 
 > **Addresses in this guide are written short.** `/published/` means
-> `https://neta65.github.io/aagrapevine/published/`, and `/es/published/` is the same page in Spanish.
+> `https://grapevine.neta65.org/published/`, and `/es/published/` is the same page in Spanish.
 
 **Contents**
 

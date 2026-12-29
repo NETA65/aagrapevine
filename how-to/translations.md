@@ -138,7 +138,7 @@ Details and every option: [3.7](#37-make-a-bulletin-post-or-an-event-bilingual-b
 Every page template is built twice, once per language in [`src/_data/languages.js`](../src/_data/languages.js)
 (`["en", "es"]`). English pages live at `/…`, Spanish pages at `/es/…`. On GitHub Pages the folder
 `/aagrapevine/` comes first, so the public address of the Spanish Events page is
-`https://neta65.github.io/aagrapevine/es/events/`.
+`https://grapevine.neta65.org/es/events/`.
 
 | Page or file | English | Spanish |
 |---|---|---|

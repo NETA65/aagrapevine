@@ -15,13 +15,11 @@ site:
   committee_es: "Comité de Grapevine y La Viña de NETA 65"
   area: "Northeast Texas Area 65"
   area_es: "Área 65 del Noreste de Texas"
-  # Full public URL of the site (used in feeds, QR codes, share links).
-  # GitHub Pages default: https://<user>.github.io/<repo>/
-  # On GitHub the build uses the address Pages reports (so a rename or a custom domain is picked
-  # up by itself); this one is used by a build on a computer and when that lookup fails.
-  # The live address comes from GitHub Pages: grapevine.neta65.org (README §12). Keep this
-  # github.io address: the Code check builds and tests with it, and it forwards to the live one.
-  url: "https://neta65.github.io/aagrapevine"
+  # Full public URL of the site (used in feeds, QR codes, share links): the committee's own address, the only one
+  # the site shows. On GitHub the build uses the address Pages reports (grapevine.neta65.org, README §12), so a new
+  # custom domain is picked up by itself; this one is used by a build on a computer or in the Code check, by the
+  # sync, and when that lookup fails. Never the github.io address here: the posters and handouts print it.
+  url: "https://grapevine.neta65.org"
   # The GitHub repository (the Status page links to its Actions tab and to content/events/README.md).
   # On GitHub the build uses the repository it runs in; this one is for a build on a computer.
   repository: "https://github.com/NETA65/aagrapevine"
@@ -498,7 +496,9 @@ recurring_events:
 #  and Complete plans keep the stores' prices.
 #  To add the next one: copy the block (from "- key:" down), paste it
 #  under the last one and change the values. Leave a block in place
-#  until the stores show the new prices; after that it may be deleted.
+#  until the stores show the new prices and no order form or catalog
+#  on /shop/ says "Earlier prices" any more; after that it may be
+#  deleted (the run summary says when).
 #  If a block has a mistake, the rest of the site still updates; the
 #  problem is listed in the Actions run summary (and in status.json).
 #  Bulletin posts about a change are written by hand (content/bulletin).
@@ -892,6 +892,10 @@ sources:
       - id: "UCI9uFLJ__aXT3-At0PlPWUQ"
         handle: "@AAGrapevine"
         name: "AA Grapevine & La Viña"
+    # Videos their owner lets play on YouTube only ("Video unavailable … disabled by the video owner" in our player):
+    # their card opens YouTube, and Home, Watch's newest video and the booth take another. One YouTube id per line.
+    no_embed:
+      - "tLWOddnv4GY"      # AA Grapevine … celebrates 75 Years! (checked 2026-12-29: the only one of 570)
   # Podcast shows (/listen/, Home, What's New, the feed, search, the monthly e-mail), read in EVERY update
   # (scripts/sync/podcasts.py; how-to/settings.md "Podcasts"). The first one is Home's featured show.
   #   key: a short id of letters (never change it: it is in every episode's address /listen/?ep=pod:<key>:…;

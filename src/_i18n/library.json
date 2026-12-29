@@ -657,6 +657,7 @@
   },
   "search.browse_meetings": { "en": "Committee, Grapevine & weekly open meetings", "es": "Del comité, de Grapevine y abiertas semanales" },
   "search.browse_wn": { "en": "{n} updates in the last 30 days", "es": "{n} novedades en los últimos 30 días" },
+  "search.browse_wn_since": { "en": "{n} updates since {date}", "es": "{n} novedades desde el {date}" },
   "search.browse_wn_one": { "en": "1 update in the last 30 days", "es": "1 novedad en los últimos 30 días" },
   "search.none_title": {
     "en": "No results for “{q}”",

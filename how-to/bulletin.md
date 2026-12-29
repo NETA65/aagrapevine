@@ -1,7 +1,7 @@
 # The bulletin: post news and notices
 
 The committee's notice board on the website: **`/bulletin/`** in English and **`/es/bulletin/`** in Spanish
-(full address `https://neta65.github.io/aagrapevine/bulletin/`). This guide shows every way to put a post there,
+(full address `https://grapevine.neta65.org/bulletin/`). This guide shows every way to put a post there,
 every option you can use, and every place a post turns up.
 
 **Contents**
@@ -832,7 +832,7 @@ Every workflow, the run summary and manual runs in detail: [Automation and troub
 
 ### 5.1 Every place
 
-All addresses below are under `https://neta65.github.io/aagrapevine/`.
+All addresses below are under `https://grapevine.neta65.org/`.
 
 | Place | English · Spanish | What shows |
 |---|---|---|

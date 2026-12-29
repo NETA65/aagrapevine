@@ -41,6 +41,7 @@ pageStyles: ["/assets/css/library.css"]
 {#- What's New tile: the updates of the last 30 days, counted like the page itself (media twins merged) -#}
 {%- set wnItems = db.whatsnew.items | cmWnPrepare -%}
 {%- set wnMonth = wnItems | cmWnCountRecent(30) -%}
+{%- set wnSince = db.whatsnew.items | cmWnSince(30, lang) -%}{#- "December 11" while the full list reaches back less than that -#}
 {#- The hero's right-hand card from 1024px (the shared hero aside, "hide": not repeated under the hero
     on smaller screens, where the search box comes first): "Just added" — the newest item of three
     different kinds (a story, an episode, a post …) from What's New, each linking to it, with its kind and
@@ -180,7 +181,7 @@ pageStyles: ["/assets/css/library.css"]
           ["/instagram/", "nav.instagram", "instagram", "grape", counts.post or 0],
           ["/events/", "nav.events", "calendar-days", "vine", nEvents, "", "", "", "", eventEnds],
           ["/meetings/", "nav.meetings", "calendar-clock", "gv", 0, "", "", "", "search.browse_meetings"],
-          ["/whats-new/", "nav.whats_new", "sparkles", "vine", wnMonth, "search.browse_wn" if wnMonth else "", 0],
+          ["/whats-new/", "nav.whats_new", "sparkles", "vine", wnMonth, ("search.browse_wn_since" if wnSince else "search.browse_wn") if wnMonth else "", 0, "", "", "", wnSince],
           ["/published/", "nav.published", "award", "lv", spot.n, ("search.browse_pw." + spot.scope) if spot.n else "", spot.days, spot.query]
         ] -%}
         <div class="ss-browse">
@@ -191,7 +192,7 @@ pageStyles: ["/assets/css/library.css"]
               {%- if b[9] and b[4] and not b[5] %} data-gv-expire-count="{{ b[9] | join(' ') }}" data-gv-expire-one="{{ 'search.browse_one' | t(lang) }}" data-gv-expire-n="{{ 'search.browse_n' | t(lang, { n: '{n}' }) }}"{% endif %}>
               {%- if b[8] %}{{ b[8] | t(lang) }}
               {%- elif b[5] and b[4] == 1 %}{{ (b[5] + "_one") | t(lang, {days: b[6]}) }}
-              {%- elif b[5] and b[4] %}{{ b[5] | t(lang, {n: b[4] | libNum(lang), days: b[6]}) }}
+              {%- elif b[5] and b[4] %}{{ b[5] | t(lang, {n: b[4] | libNum(lang), days: b[6], date: b[10]}) }}
               {%- elif b[4] == 1 %}{{ "search.browse_one" | t(lang) }}
               {%- elif b[4] %}{{ "search.browse_n" | t(lang, {n: b[4] | libNum(lang)}) }}
               {%- else %}{{ "common.updates_daily" | t(lang) }}{% endif -%}

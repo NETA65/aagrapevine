@@ -90,9 +90,8 @@ class Built(unittest.TestCase):
     def setUpClass(cls):
         cls.html = {k: (SITE / p).read_text(encoding="utf-8") for k, p in PAGES.items()}
         cls.soup = {k: soup(v) for k, v in cls.html.items()}
-        # the build's path prefix ("/aagrapevine" of a GitHub Pages project build — CI's, else ""), from a canonical
-        canon = cls.soup["stay"].select_one('link[rel="canonical"]')["href"]
-        cls.prefix = re.sub(r"^https?://[^/]+", "", canon)[: -len("/stay-updated/")]
+        # the build's path prefix ("/aagrapevine" of a GitHub Pages project build — CI's, else ""), from the stylesheet's link
+        cls.prefix = re.search(r'<link rel="stylesheet" href="([^"]*)/assets/css/main\.', cls.html["stay"]).group(1)
 
     # ---------------------------------------------------------------- screens-6
     def test_the_speakers_and_show_labels_wrap(self):

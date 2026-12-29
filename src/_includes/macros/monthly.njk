@@ -38,7 +38,9 @@
 {#- mp-head--desc: a month's name with a descender (the y of July, the p of April, the g of August): the line under
     it (the tagline, or the ticket's year) gets the room the letter hangs into (areas/monthly.css, the header) -#}
 {% macro head(m, lang, tid) %}
+{%- import "macros/poster-art.njk" as art -%}
 <header class="mp-head{% if r/[gjpqy]/.test(m.name) %} mp-head--desc{% endif %}" data-mp-order="0">
+  {{ art.headArt(m.design) }}
   <p class="mp-kicker">{{ "monthly.kicker" | t(lang) }}</p>
   <h2 class="mp-month" id="{{ tid }}"><span class="mp-mname">{{ m.name }}</span> <span class="mp-year">{{ m.year }}</span></h2>
   <p class="mp-tag">{{ "monthly.tagline" | t(lang) }}</p>
@@ -55,7 +57,7 @@
   {% if m.lvDeadlines.length %}
   <ul class="mp-dl mp-dl--compact">
     {% for d in m.lvDeadlines %}
-    <li><strong class="mp-dl-theme">{{ d.theme }}</strong> <span class="mp-dl-due">{{ "monthly.for_issue" | t(lang, { issue: d.issueLabel }) }} · {{ "monthly.due" | t(lang, { date: d.dueLabel }) }}</span></li>
+    <li><strong class="mp-dl-theme">{{ d.theme }}</strong> <span class="mp-dl-due">{{ "monthly.for_issue" | t(lang, { issue: d.issueLabel }) }} · {{ "monthly.due" | t(lang, { date: d.dueLabel | dayNoBreak }) }}</span></li>
     {% endfor %}
   </ul>
   {% endif %}
@@ -71,7 +73,7 @@
     <p class="mp-sub">{{ "monthly.gv_english" | t(lang) }}</p>
     <ul class="mp-dl mp-dl--compact">
       {% for d in m.deadlines %}
-      <li><strong class="mp-dl-theme">{{ d.theme }}</strong>{% if d.machine and d.themeEn and d.themeEn != d.theme %} <span class="mp-orig" lang="en">{{ d.themeEn }}</span>{% endif %} <span class="mp-dl-due">{{ "monthly.for_issue" | t(lang, { issue: d.issueLabel }) }} · {{ "monthly.due" | t(lang, { date: d.dueLabel }) }}</span></li>
+      <li><strong class="mp-dl-theme">{{ d.theme }}</strong>{% if d.machine and d.themeEn and d.themeEn != d.theme %} <span class="mp-orig" lang="en">{{ d.themeEn }}</span>{% endif %} <span class="mp-dl-due">{{ "monthly.for_issue" | t(lang, { issue: d.issueLabel }) }} · {{ "monthly.due" | t(lang, { date: d.dueLabel | dayNoBreak }) }}</span></li>
       {% endfor %}
     </ul>
     {#- machine-translated Grapevine titles on this poster: the site's note, once — here, under Grapevine's deadlines,
@@ -83,16 +85,33 @@
 {%- else %}
 <section class="mp-b mp-story" data-mp-order="10"{% if mv %} data-mp-move="{{ mv }}"{% endif %}>
   <h3 class="mp-h">{% icon "pen-line", "mp-i" %}<span>{{ "monthly.share_story" | t(lang) }}</span></h3>
+  {#- La Viña's deadline of the month (Spanish stories: its theme in its own words, then in English) in one compact
+      row, as Grapevine's on the Spanish poster (posterBlocks in eleventy/filters/monthly.js counts it): after
+      Grapevine's deadlines and where to send those — first in a month with hers alone -#}
+  {% set lvRows %}
+  <div class="mp-gvdl mp-lvdl">
+    <p class="mp-sub">{{ "monthly.lv_spanish" | t(lang) }}</p>
+    <ul class="mp-dl mp-dl--compact">
+      {% for d in m.lvDeadlines %}
+      <li><strong class="mp-dl-theme"><span lang="es">{{ d.theme }}</span></strong>{% if d.gloss %} <span class="mp-orig">{{ d.gloss }}</span>{% endif %} <span class="mp-dl-due">{{ "monthly.for_issue" | t(lang, { issue: d.issueLabel }) }} — <strong>{{ "monthly.due" | t(lang, { date: d.dueLabel | dayNoBreak }) }}</strong></span></li>
+      {% endfor %}
+    </ul>
+    <p class="mp-send">{{ "monthly.lv_send" | t(lang, { email: L.lv_email_editorial }) }}</p>
+  </div>
+  {% endset %}
   {% if m.deadlines.length %}
   <ul class="mp-dl">
     {% for d in m.deadlines %}
     <li>
       <p class="mp-dl-theme">{{ d.theme }}</p>
       {% if d.hook %}<p class="mp-dl-hook">{{ d.hook }}</p>{% endif %}
-      <p class="mp-dl-due">{{ "monthly.for_issue" | t(lang, { issue: d.issueLabel }) }} — <strong>{{ "monthly.due" | t(lang, { date: d.dueLabel }) }}</strong></p>
+      <p class="mp-dl-due">{{ "monthly.for_issue" | t(lang, { issue: d.issueLabel }) }} — <strong>{{ "monthly.due" | t(lang, { date: d.dueLabel | dayNoBreak }) }}</strong></p>
     </li>
     {% endfor %}
   </ul>
+  {% elif m.lvDeadlines.length %}
+  {{ lvRows | safe }}
+  <p class="mp-note mp-note--any">{{ "monthly.gv_any_topic" | t(lang) }}</p>
   {% else %}
   <p class="mp-note">{{ "monthly.no_deadlines" | t(lang) }}</p>
   {% endif %}
@@ -107,7 +126,8 @@
   </ul>
   {% endif %}
   <p class="mp-send">{{ "monthly.submit_line" | t(lang, { email: L.gv_email_editorial }) }}</p>
-  {% if m.density == "roomy" %}<p class="mp-send mp-send--lv">{{ "monthly.lv_nudge" | t(lang, { email: L.lv_email_editorial }) }}</p>{% endif %}
+  {% if m.deadlines.length and m.lvDeadlines.length %}{{ lvRows | safe }}{% endif %}
+  {% if m.density == "roomy" and not m.lvDeadlines.length %}<p class="mp-send mp-send--lv">{{ "monthly.lv_nudge" | t(lang, { email: L.lv_email_editorial }) }}</p>{% endif %}
 </section>
 {%- endif %}
 {% endmacro %}
@@ -120,7 +140,7 @@
   <p class="mp-lvline"><span class="mp-sub">{{ "monthly.in_lv" | t(lang) }} · {{ m.lv.label }}</span> <strong>{{ m.lv.theme }}</strong></p>
   {% endif %}
   <h3 class="mp-h">{% icon "book-open-text", "mp-i" %}<span>{{ "monthly.in_gv" | t(lang, { month: m.monthName }) }}</span></h3>
-  <p class="mp-theme">{{ m.gv.theme if m.gv else ("monthly.no_issue" | t(lang)) }}</p>
+  <p class="mp-theme">{% if m.gv %}{% for part in m.gv.theme.split(" / ") %}{{ part }}{% if not loop.last %}&nbsp;/ {% endif %}{% endfor %}{% else %}{{ "monthly.no_issue" | t(lang) }}{% endif %}</p>
   {% if m.gv and m.gv.machine and m.gv.orig %}<p class="mp-orig mp-orig--theme" lang="en">{{ m.gv.orig }}</p>
   {#- the site's note on the Spanish poster (story() has it under Grapevine's deadlines when one of them is machine-
       translated too): beside the original words it explains, never under La Viña's own Spanish topics -#}
@@ -223,6 +243,8 @@
 {%- set shortUrl = shortUrl + ("/es/" if lang == "es" else ("/" if "/" in shortUrl else "")) -%}
 {%- set cut = shortUrl.indexOf("/") -%}
 <footer class="mp-foot" data-mp-order="90">
+  {%- import "macros/poster-art.njk" as art -%}
+  {{ art.footArt(m.design) }}
   <span class="mp-logo"><img src="/assets/img/logo-wide.png" alt="NETA 65" width="128" height="63"></span>
   <span class="mp-foot-t">
     <span class="mp-committee">{{ site | pick(lang, "committee") }}</span>
@@ -241,32 +263,18 @@
 </div>
 {% endmacro %}
 
-{#- Decorative motif per design (inline SVG + Lucide shapes; aria-hidden) -#}
+{#- What stands behind the whole poster (inline SVG, aria-hidden); the scenes of the masthead and the foot are
+    macros/poster-art.njk's -#}
 {% macro deco(design) %}
 <div class="mp-deco" aria-hidden="true">
-{%- if design == "frost" or design == "holiday" %}
-  {% for i in range(1, 8) %}{% icon "snowflake", "mp-m mp-m" + i %}{% endfor %}
-  {% if design == "holiday" %}{% icon "tree-pine", "mp-m mp-tree" %}{% icon "star", "mp-m mp-star1" %}{% icon "star", "mp-m mp-star2" %}{% endif %}
-{%- elif design == "sun" %}
-  <svg class="mp-sunburst" viewBox="0 0 400 400"><g fill="currentColor">{% for a in range(0, 360, 15) %}<path d="M200 200 L{{ 200 + 190 }} {{ 196 }} L{{ 200 + 190 }} {{ 204 }} Z" transform="rotate({{ a }} 200 200)"/>{% endfor %}</g><circle cx="200" cy="200" r="92" fill="currentColor"/></svg>
-{%- elif design == "shore" %}
-  <svg class="mp-waves" viewBox="0 0 1080 220" preserveAspectRatio="none"><path d="M0 60 Q 135 0 270 60 T 540 60 T 810 60 T 1080 60 V220 H0Z" fill="currentColor" opacity=".35"/><path d="M0 110 Q 135 50 270 110 T 540 110 T 810 110 T 1080 110 V220 H0Z" fill="currentColor" opacity=".6"/><path d="M0 160 Q 135 100 270 160 T 540 160 T 810 160 T 1080 160 V220 H0Z" fill="currentColor"/></svg>
+{%- if design == "shore" %}
+  <svg class="mp-waves" viewBox="0 0 1080 220" preserveAspectRatio="none"><path d="M0 60 Q 135 0 270 60 T 540 60 T 810 60 T 1080 60 V220 H0Z" fill="currentColor" opacity=".35"/><path d="M0 110 Q 135 50 270 110 T 540 110 T 810 110 T 1080 110 V220 H0Z" fill="currentColor" opacity=".55"/><path d="M0 160 Q 135 110 270 160 T 540 160 T 810 160 T 1080 160 V220 H0Z" fill="currentColor"/></svg>
 {%- elif design == "rose" %}
-  {% icon "ticket", "mp-m mp-m1" %}{% icon "star", "mp-m mp-m2" %}
-{%- elif design == "sprout" or design == "harvest" %}
-  {% for i in range(1, 7) %}{% set ic = "sprout" if (design == "sprout" and i % 2) else "leaf" %}{% icon ic, "mp-m mp-m" + i %}{% endfor %}
+  <svg class="mp-hearts" viewBox="0 0 1080 1350" preserveAspectRatio="none"><g fill="currentColor">{% for p in [[14,190,0.7,-12],[1062,330,0.8,14],[12,620,0.6,10],[1066,760,0.7,-10],[14,1040,0.8,-14],[1064,1180,0.6,12],[300,1334,0.7,-8],[640,1336,0.6,10],[930,1334,0.7,-12],[420,14,0.6,8],[860,14,0.7,-10]] %}<path transform="translate({{ p[0] }} {{ p[1] }}) rotate({{ p[3] }}) scale({{ p[2] }})" d="M0 18C-34-6-20-28-8-24Q-2-22 0-14Q2-22 8-24C20-28 34-6 0 18z"/>{% endfor %}</g></svg>
 {%- elif design == "rain" %}
-  <svg class="mp-rain" viewBox="0 0 200 200" preserveAspectRatio="none"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">{% for i in range(0, 24) %}<line x1="{{ (i * 37) % 200 }}" y1="{{ (i * 53) % 190 }}" x2="{{ (i * 37) % 200 - 4 }}" y2="{{ (i * 53) % 190 + 12 }}"/>{% endfor %}</g></svg>
-  {% icon "umbrella", "mp-m mp-umbrella" %}
-{%- elif design == "autumn" %}
-  {% for i in range(1, 9) %}{% icon "leaf", "mp-m mp-m" + i %}{% endfor %}
-{%- elif design == "bloom" %}
-  {% for i in range(1, 8) %}{% icon "flower", "mp-m mp-m" + i %}{% endfor %}
+  <svg class="mp-rain" viewBox="0 0 200 200" preserveAspectRatio="none"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">{% for i in range(0, 24) %}<line x1="{{ (i * 37) % 200 }}" y1="{{ (i * 53) % 190 }}" x2="{{ (i * 37) % 200 - 3 }}" y2="{{ (i * 53) % 190 + 9 }}"/>{% endfor %}</g></svg>
 {%- elif design == "notebook" %}
   <span class="mp-holes">{% for i in range(0, 9) %}<span></span>{% endfor %}</span>
-  {% icon "star", "mp-m mp-m1" %}{% icon "sparkles", "mp-m mp-m2" %}
-{%- elif design == "chalk" %}
-  {% icon "apple", "mp-m mp-m1" %}{% icon "star", "mp-m mp-m3" %}
 {%- endif %}
 </div>
 {% endmacro %}
@@ -285,6 +293,8 @@
 <div class="mp-poster mp-mini mp-mini--{{ m.layout }} mp-d-{{ m.design }}" style="--mp-nlen: {{ m.name.length }}" lang="{{ lang }}">
   {{ deco(m.design) }}
   <div class="mp-mini-head">
+    {%- import "macros/poster-art.njk" as art -%}
+    {{ art.headArt(m.design) }}
     <p class="mp-kicker">{{ "monthly.kicker" | t(lang) }}</p>
     <p class="mp-month"><span class="mp-mname">{{ m.name }}</span> <span class="mp-year">{{ m.year }}</span></p>
     <p class="mp-tag">{{ "monthly.tagline" | t(lang) }}</p>

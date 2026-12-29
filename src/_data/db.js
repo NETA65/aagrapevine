@@ -148,6 +148,9 @@ export default function () {
   // (a plain log line, never a build warning: it only means the sync has not run since the settings changed)
   let settings = {};
   try { settings = readSettings(); } catch (e) { console.warn(`[content] could not read config/site.yml: ${e.message}`); }
+  // the videos YouTube plays on its own site only (config/site.yml sources.youtube.no_embed): their cards open YouTube
+  const noEmbed = new Set([settings?.sources?.youtube?.no_embed || []].flat().map(String));
+  for (const v of out.videos.items) if (v && v.extra && noEmbed.has(String(v.extra.video_id || ""))) v.extra.no_embed = true;
   const { kept, dropped } = beforeFirstDate(out.events.items, settings.recurring_events);
   if (dropped.length) {
     out.events.items = kept;

@@ -385,11 +385,11 @@ class CommitteeMeetingLinks(unittest.TestCase):
                 # browser rolls it on (data-tpl); the printed handover sheet keeps the page's short address
                 gvr = p[page_url(lang, "gvr/")]
                 welcome = re.search(r'<div class="read-pass-msg mt-4" x-ref="welcome">(.*?)</div>', gvr, re.S).group(1)
-                full = "https://neta65.github.io/aagrapevine" + want
+                full = "https://grapevine.neta65.org" + want
                 self.assertEqual(welcome.count(full), 2 if "data-tpl=" in welcome else 1, welcome)
                 self.assertNotRegex(welcome, re.escape(full.split("#")[0]) + r"(?!#committee-meeting)")
                 sheet = re.search(r'<div class="read-pass-sheet" data-sheet="handover">.*?</dl>', gvr, re.S).group(0)
-                self.assertIn(" neta65.github.io/aagrapevine" + want.split("#")[0] + "</dd>", sheet)
+                self.assertIn(" grapevine.neta65.org" + want.split("#")[0] + "</dd>", sheet)
                 # and no page here links the bare meetings page for it any more
                 for path in ("", "events/", "contribute/", "gvr/"):
                     self.assertNotRegex(p[page_url(lang, path)],
@@ -405,7 +405,7 @@ class CommitteeMeetingLinks(unittest.TestCase):
         # or share (the page's own canonical and language links in its <head>, and the WebPage of its structured data,
         # are the page's).
         p = built(self, BEFORE)
-        site = "https://neta65.github.io/aagrapevine"
+        site = "https://grapevine.neta65.org"
         for lang in ("en", "es"):
             pre = "/es" if lang == "es" else ""
             full, gm = site + pre + "/meetings/#committee-meeting", site + pre + "/meetings/#grapevine-meeting"
@@ -453,7 +453,7 @@ class CommitteeMeetingLinks(unittest.TestCase):
                 self.assertIn(f'<meta http-equiv="refresh" content="0; url={target}#committee-meeting">', stub)
                 self.assertIn(f'<a id="go" href="{target}#committee-meeting">', stub)
                 self.assertIn('if (location.hash) document.getElementById("go").hash = location.hash;', stub)
-                self.assertIn(f'<link rel="canonical" href="https://neta65.github.io/aagrapevine{target}">', stub)
+                self.assertIn(f'<link rel="canonical" href="https://grapevine.neta65.org{target}">', stub)
 
 
 if __name__ == "__main__":

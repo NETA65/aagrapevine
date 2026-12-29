@@ -40,7 +40,7 @@ next update the site lists it with a title in English and Spanish. Documents go 
 Documents, beside the official Grapevine and La Viña documents — the Portfolio until round 41, whose address
 `/portfolio/` forwards there), pictures and videos to **Photos**.
 
-Where these files show up (site address `https://neta65.github.io/aagrapevine`; Spanish pages add `/es`):
+Where these files show up (site address `https://grapevine.neta65.org`; Spanish pages add `/es`):
 
 | Page | English | Spanish |
 |---|---|---|

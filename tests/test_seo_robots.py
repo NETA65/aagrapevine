@@ -2,7 +2,7 @@
 
 Crawlers read robots.txt only at the root of an address. With the custom domain (grapevine.neta65.org, live since
 November 2026) our own robots.txt (src/robots.njk) IS that root file; on the GitHub Pages project-site address (the
-config's fallback) our /aagrapevine/robots.txt is never read: https://neta65.github.io/robots.txt counts there,
+site's first one) our /aagrapevine/robots.txt is never read: https://neta65.github.io/robots.txt counts there,
 published by the NETA65/neta65.github.io repository from the files in docs/user-site/ (README → "Search engines").
 
   * OurFile     — src/robots.njk builds exactly "User-agent: *", "Allow: /" and the sitemap's full address (an
@@ -47,7 +47,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
 from urllib import robotparser
-from urllib.parse import urlsplit
 
 import yaml
 from protego import Protego
@@ -251,8 +250,7 @@ class UserSite(unittest.TestCase):
     def setUpClass(cls):
         cls.site = yaml.safe_load((ROOT / "config" / "site.yml").read_text(encoding="utf-8"))["site"]
         cls.url = str(cls.site["url"]).rstrip("/")
-        parts = urlsplit(cls.url)
-        cls.host = f"{parts.scheme}://{parts.netloc}"
+        cls.host = "https://neta65.github.io"          # the address these two files are for: the account's other sites
         cls.robots = (USER_SITE / "robots.txt").read_bytes().decode("utf-8")
         cls.index = (USER_SITE / "index.html").read_bytes().decode("utf-8")
 

@@ -37,7 +37,7 @@ make their own version of a deck; it stays on their own device. The committee me
 chair's monthly paperwork: the agenda e-mail, a reminder and the draft notes, from the chair's own details
 (Customize → **Agenda & notes**, [3.22](#322-the-chairs-paperwork-agenda--notes)).
 
-**Where it shows** (full addresses start with `https://neta65.github.io/aagrapevine`):
+**Where it shows** (full addresses start with `https://grapevine.neta65.org`):
 
 | What | English | Spanish |
 |---|---|---|
@@ -829,7 +829,7 @@ those show exactly what you type.
 
 | Key | What it says (example) | Comes from | Nothing to say → |
 |---|---|---|---|
-| `site` / `site_url` | neta65.github.io/aagrapevine / https://neta65.github.io/aagrapevine/ | the site's address (on GitHub: the Pages address) | — |
+| `site` / `site_url` | grapevine.neta65.org / https://grapevine.neta65.org/ | the site's address (on GitHub: the Pages address) | — |
 | `email` | grapevine@neta65.org | `config/site.yml` → `site: contact_email` | — |
 | `panel` | Panel 77 (2027–2028) | the newest Panel folder in the Drive (`2027-2028_Panel77_GVLV`) | — |
 | `as_of` | October 2, 2026 | the day of the build | — |
@@ -1483,7 +1483,7 @@ changes … To keep them, save your version (Save & share)."
 ### 3.21 The JSON file
 
 Each build writes one file per deck: `/orientation/presentations/<id>.json`, for example
-`https://neta65.github.io/aagrapevine/orientation/presentations/orientation-workshop.json`. The player fetches it
+`https://grapevine.neta65.org/orientation/presentations/orientation-workshop.json`. The player fetches it
 when someone opens or prints the deck. It is the deck as written in the YAML file, plus what the build adds. It is
 the same file for both languages, it is not a page (not in the sitemap, the search, the feeds or the digest), and it
 is public: anyone can read the notes in it.
@@ -1496,7 +1496,7 @@ Trimmed real example (build of October 2, 2026):
   "title": "GVR and RLV Orientation Workshop", "short": "Orientation Workshop", "eyebrow": "Welcome",
   "footer": "NETA 65 Grapevine & La Viña Committee · {live:panel}", "minutes": 90,
   "built": "2026-10-02T23:40:50.636Z", "as_of": "October 2, 2026", "version": "3757da8073",
-  "site": { "url": "https://neta65.github.io/aagrapevine/", "host": "neta65.github.io/aagrapevine" },
+  "site": { "url": "https://grapevine.neta65.org/", "host": "grapevine.neta65.org" },
   "drive": { "view": "https://drive.google.com/file/d/…/view", "date": "2026-10-01" },
   "presets": [ { "id": "full", "label": { "en": "Full workshop (about 90 minutes)", "es": "…" }, "minutes": 90,
                  "hide": [], "only": null, "note": null }, … ],

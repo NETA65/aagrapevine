@@ -28,6 +28,10 @@ pageScripts: ["/assets/js/shop.js"]
 {%- set forms = db.pdfs | readForms -%}
 {%- set pubOrder = ["lv", "gv"] if lang == "es" else ["gv", "lv"] -%}
 {%- set shop = db.shop or {} -%}
+{#- order forms / catalogs with the prices of before a change printed in them: from that day each says "Earlier prices",
+    and a note beside them says what to use -#}
+{%- set oldForms = forms.gv.concat(forms.lv) | shopOldForms(shop, lang) -%}
+{%- set oldCatalogs = catalogs | shopOldForms(shop, lang) -%}
 {%- set botm = shop | shopBotm(lang) -%}
 {%- set subs = shop | shopSubs(lang) -%}
 {%- set bulk = shop | shopBulk(lang) -%}
@@ -60,6 +64,14 @@ pageScripts: ["/assets/js/shop.js"]
 {%- endmacro %}
 
 {#- PDF "cover" card (thumbnail if the sync made one, otherwise a styled placeholder) -#}
+{#- (round 62) the mark on ONE order form or catalog that has the earlier prices printed in it — "Earlier prices", as on
+    Documents —, from the moment the new ones start. The magazines replace these files one at a time: a new form beside
+    an old one has no mark. -#}
+{% macro oldPricesMark(p, lang, cls="") %}
+{%- set old = [p] | shopOldForms(db.shop or {}, lang) -%}
+{%- if old %}<span class="badge-muted shop-old-mark{{ ' ' ~ cls if cls }}"{{ ui.when(old.win) }}>{% icon "history", "size-3" %} {{ "library.old_prices" | t(lang) }}</span>{% endif -%}
+{% endmacro %}
+
 {% macro pdfCover(p, lang, aspect="aspect-[4/5]") %}
 {%- set pub = p | readPub -%}
 {%- set info = p | readPdfTitleInfo(lang) -%}
@@ -79,6 +91,7 @@ pageScripts: ["/assets/js/shop.js"]
     <span class="absolute left-3 top-3 flex gap-1.5">
       {% if pub == "lv" %}<span class="badge-lv shadow-sm">La Viña</span>{% else %}<span class="badge-gv shadow-sm">Grapevine</span>{% endif %}
       {% if p.is_new %}<span class="badge-new shadow-sm">{{ "common.new" | t(lang) }}</span>{% endif %}
+      {{ oldPricesMark(p, lang, "shadow-sm") }}
     </span>
   </div>
   <div class="flex flex-1 flex-col gap-1 p-4">
@@ -99,6 +112,13 @@ pageScripts: ["/assets/js/shop.js"]
 </a>
 {% endmacro %}
 
+{#- The note beside the order forms / the catalogs while the prices printed in one of them are the earlier ones
+    (shop.js shopOldForms): written into the page with its window (ui.when), so it appears by itself at midnight
+    Central on the day the new prices start (until then its words are in a span marked data-nosnippet: round 50, ai-6) -#}
+{% macro oldPricesNote(key, note, lang) %}
+<p class="shop-old-prices mt-3 flex items-start gap-2 rounded-xl bg-surface-2 p-3 text-sm leading-relaxed text-ink"{{ ui.when(note.win) }}>{% icon "badge-dollar-sign", "mt-0.5 size-4 shrink-0 text-gv" %}<span{% if note.win and note.win.hidden %} data-nosnippet{% endif %}>{{ key | t(lang, { date: note.date, mark: "library.old_prices" | t(lang) }) }}</span></p>
+{% endmacro %}
+
 {#- Compact PDF row -#}
 {% macro pdfRow(p, lang) %}
 {%- set info = p | readPdfTitleInfo(lang) -%}
@@ -108,7 +128,8 @@ pageScripts: ["/assets/js/shop.js"]
     <span class="min-w-0 flex-1">
       <span class="block text-sm font-medium text-ink group-hover:text-gv" lang="{{ info.lang or p.lang }}">{{ info.title }}</span>
       {% if info.gloss %}{%- set glossNote = ("common.auto_translated" if info.machine else "read.title_translation") | t(lang) -%}
-      <span class="flex min-w-0 items-center gap-1 text-xs text-muted" title="{{ glossNote }}">{% if info.machine %}{% icon "languages", "size-3 shrink-0" %}{% endif %}<span class="sr-only">{{ glossNote }}:</span><span class="min-w-0 truncate" lang="{{ info.glossLang }}">{{ info.gloss }}</span></span>{% endif %}
+      <span class="flex min-w-0 items-start gap-1 text-xs text-muted" title="{{ glossNote }}">{% if info.machine %}{% icon "languages", "mt-0.5 size-3 shrink-0" %}{% endif %}<span class="sr-only">{{ glossNote }}:</span><span class="min-w-0" lang="{{ info.glossLang }}">{{ info.gloss }}</span></span>{% endif %}
+      {{ oldPricesMark(p, lang, "mt-1") }}
     </span>
     {{ docPill(p, lang) }}
     {% icon "arrow-up-right", "size-4 shrink-0 text-faint" %}
@@ -342,6 +363,7 @@ pageScripts: ["/assets/js/shop.js"]
     <span class="flex flex-wrap items-center gap-1.5">
       {% if pub == "lv" %}<span class="badge-lv">La Viña</span>{% else %}<span class="badge-gv">Grapevine</span>{% endif %}
       {% if p.is_new %}<span class="badge-new">{{ "common.new" | t(lang) }}</span>{% endif %}
+      {{ oldPricesMark(p, lang) }}
       {{ docPill(p, lang) }}
     </span>
     <span class="h-card group-hover:text-gv" lang="{{ info.lang or p.lang }}">{{ info.title }}</span>
@@ -954,6 +976,7 @@ pageScripts: ["/assets/js/shop.js"]
   <div class="card card-pad @container mt-8 sm:mt-10" role="region" aria-labelledby="forms-title">
     <h3 id="forms-title" class="card-h"><span>{% icon "clipboard-list", "size-5" %}</span>{{ "read.subs.forms_title" | t(lang) }}</h3>
     <p class="mt-1 text-sm text-muted">{{ "read.subs.forms_sub" | t(lang) }}</p>
+    {% if oldForms %}{{ oldPricesNote("shop.old_forms", oldForms, lang) }}{% endif %}
     {% if forms.gv.length or forms.lv.length %}
     <div class="grid grid-cols-1 gap-x-8 @2xl:grid-cols-2">
     {% for pub in pubOrder %}{% if forms[pub].length %}
@@ -984,6 +1007,7 @@ pageScripts: ["/assets/js/shop.js"]
   <div class="container-page {{ 'layout-aside' if catalogs.length > 3 else ('shop-cat-help' ~ (' is-one' if catalogs.length == 1 else '')) }}">
     <section id="catalogs" class="min-w-0" aria-labelledby="cat-title">
       {% call ui.sectionHead("read.subs.cat_title" | t(lang), "read.subs.cat_sub" | t(lang), "", "", "book-open", { eyebrow: "shop.cat_eyebrow" | t(lang), id: "cat-title", lang: lang }) %}{% if catalogs.length %}{{ ui.freshness(db.pdfs.updated, lang) }}{% endif %}{% endcall %}
+      {% if oldCatalogs %}<div class="mb-5 max-w-2xl lg:max-w-none">{{ oldPricesNote("shop.old_catalogs", oldCatalogs, lang) }}</div>{% endif %}
       {% if fewCats %}
       {#- one: the card fills its column from 1024px · two: side by side on tablets and from 1536px ·
           three: one per row (no orphan on a last row) -#}

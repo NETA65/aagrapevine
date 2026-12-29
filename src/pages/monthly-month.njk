@@ -366,7 +366,7 @@ eleventyComputed:
         </ul>
         {% if m.deadlines | selectattr("machine") | length %}{{ mtNote | safe }}{% endif %}
         {% else %}
-        <p class="mt-2 text-sm text-muted">{{ "monthly.no_deadlines" | t(lang) }}</p>
+        <p class="mt-2 text-sm text-muted">{{ ("monthly.gv_any_topic" if m.lvDeadlines.length else "monthly.no_deadlines") | t(lang) }}</p>
         {% endif %}
         {#- Grapevine's suggested topics (no deadline: its departments, what it always needs), 3 a month as La
             Viña's below — in the page's language (Grapevine's own English words on the English page). A machine

@@ -13,6 +13,7 @@
 //                               announced book price change
 //   shopFromMonthly(shop)     → lowest monthly price in the U.S. stores (for "Subscriptions from $2.99/month"), or null
 //   shopMoney(n, lang)        → "$11.99" (USD, the stores' currency)
+//   shopOldForms(items, shop, lang) → the note beside order forms / catalogs that still show the earlier prices
 //   shopPriceChanges(shop, lang) → the price changes AA Grapevine announced (shop.json price_changes): the
 //                               notices' views, each with the window it shows in (shopWindow)
 //   shopCost(shop, lang)      → "What it would cost" (#group-cost): the U.S. plans' prices, volume tiers and announced
@@ -132,6 +133,18 @@ export function dayLabel(ymd, lang, short = false) {
   } catch (e) {
     return String(ymd);
   }
+}
+
+/** The official subscription forms or catalogs with an earlier price printed in them (extra.old_prices_on, the day the
+ *  new prices start: scripts/sync/pdf_curate.py rule e) → { win, date ("January 1, 2027") }: when the note beside them
+ *  shows — and, asked for one of them alone, its own "Earlier prices" mark (shop.njk oldPricesMark) —: from that
+ *  change's own moment (shop.json price_changes), for as long as one of them is listed, past the end of its "New
+ *  prices" notice too — or null. Forms of before different changes: the newest change in effect, else the next one. */
+export function shopOldForms(items, shop, lang = "en", now = nowDate()) {
+  const days = (Array.isArray(items) ? items : []).map((i) => (i && i.extra && i.extra.old_prices_on) || "").filter(Boolean);
+  const due = [...changeMap(shop).values()].filter((x) => days.includes(x.effective)).sort((x, y) => String(y.effective).localeCompare(String(x.effective)));
+  const c = due.find((x) => passed(x.at.effective, now)) || due[due.length - 1];
+  return c ? { win: shopWindow(c.at.effective, "", now), date: dayLabel(c.effective, lang) } : null;
 }
 
 /** A Book of the Month offer and the announced book price changes (books_more): { stale: its prices were read
@@ -980,6 +993,7 @@ export default function (eleventyConfig, helpers) {
   eleventyConfig.addFilter("shopBotm", (shop, lang) => shopBotm(shop, lang, "", t));
   eleventyConfig.addFilter("shopSubs", (shop, lang) => shopSubs(shop, lang, t));
   eleventyConfig.addFilter("shopPriceChanges", (shop, lang) => shopPriceChanges(shop, lang, t));
+  eleventyConfig.addFilter("shopOldForms", (items, shop, lang) => shopOldForms(items, shop, lang));
   eleventyConfig.addFilter("shopOffers", (site, lang, items) => shopOffers(site, lang, items, t, nowDate(), buildWarning));
   eleventyConfig.addFilter("shopCost", (shop, lang) => shopCost(shop, lang, t));
   eleventyConfig.addFilter("shopBulk", (shop, lang) => shopBulk(shop, lang, t));

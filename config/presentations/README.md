@@ -476,7 +476,7 @@ comes first in a Spanish presentation, Grapevine's first in an English one (the 
 
 | Key | Example | When there is nothing to say |
 |---|---|---|
-| `site`, `site_url` | neta65.github.io/aagrapevine · https://neta65.github.io/aagrapevine/ | — |
+| `site`, `site_url` | grapevine.neta65.org · https://grapevine.neta65.org/ | — |
 | `email` | grapevine@neta65.org | — |
 | `panel` | Panel 77 (2027–2028) | — |
 | `as_of` | October 2, 2026 — the day the facts were read | — |

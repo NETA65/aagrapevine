@@ -75,8 +75,8 @@ What you decide from Drive alone, without touching GitHub:
 | Whether it is published at all | words in its name, its type | `PRIVATE budget.pdf` → never on the site |
 | How a booth slide plays | the booth naming convention | `GV EN Welcome to our table (first) (15s).png` → shown first, 15 seconds |
 
-**Page addresses in this guide** are relative to `https://neta65.github.io/aagrapevine`. Every page has a Spanish
-twin under `/es/`: `/documents/` is `https://neta65.github.io/aagrapevine/documents/`, its Spanish page is
+**Page addresses in this guide** are relative to `https://grapevine.neta65.org`. Every page has a Spanish
+twin under `/es/`: `/documents/` is `https://grapevine.neta65.org/documents/`, its Spanish page is
 `/es/documents/`. The committee's files are listed on the **Documents** page (Committee → Documents), beside the
 official Grapevine and La Viña documents — since round 41; until then on the Portfolio (`/portfolio/`), an address
 that now forwards to `/documents/`. A folder is a **type** there, and every type has an address that opens the list

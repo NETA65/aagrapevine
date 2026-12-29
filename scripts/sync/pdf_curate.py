@@ -37,6 +37,11 @@ the GVR and Shop pages) sees the same list:
      that change's `effective` day ("2027-01-01"). They are not left out (a member may still look up an old price
      sheet); the Documents page marks them and lists them after the current ones. A title that names the year the
      change takes effect, or a later one, is never "old" (a "2027 price list" posted before the announcement).
+     The official subscription forms and catalogs (since round 62; a title with "subscription" + "form",
+     "suscribirme" / "suscripción" or "catalog(ue)" / "catálogo") have prices printed in them too, but they are the
+     forms to use until the magazines post new ones: they get `extra.old_prices_on` instead — the day from which the
+     prices printed in them are old. /shop/ says so beside them from that day (its own words); nothing marks them as
+     an old price sheet, and they keep their place in every list.
 
 Every collapse is logged. Pure functions (no network); build_data.py passes a thumbnail reader.
 Contract: docs/DATA_SCHEMA.md (pdfs).
@@ -81,6 +86,9 @@ _PUB_WORDS = frozenset("grapevine la vina aa aagv gv lv".split())
 # rule e: a title about prices — "Price Increase", "Pricing", "Annual Prices", "Aumento-Precios", "Precios de …"
 # (accents and case ignored: matched on fold(); "-" and "_" count as spaces)
 _PRICE_RE = re.compile(r"(?<![a-z])(?:prices?|pricing|precios?)(?![a-z])")
+# … and one with prices printed in it: a subscription form ("Multiple Subscription Form", "Quiero suscribirme a La
+# Viña", "Regala una suscripción") or a catalog ("Catalog 2026", "2026 Catalog Postcard")
+_PRICED_FORM_RE = re.compile(r"(?<![a-z])(?:subscription(?: order)? form|suscribirme|suscripcion(?:es)?|catalog(?:ue|o)?s?)(?![a-z])")
 
 
 # =========================================================================== small helpers
@@ -510,20 +518,25 @@ def _merge_versions(members: list[dict], same_file: bool) -> dict:
 
 
 # =========================================================================== e) old prices
-def newest_price_change(price_changes: Any, today: str) -> dict | None:
-    """The price change AA Grapevine announced last, by `today` ("YYYY-MM-DD", Central): the config/site.yml
-    `price_changes` block with the newest `announced` day that is not after today, and an `effective` day →
-    {announced, effective} (ISO days), or None (none announced yet, or no usable block)."""
-    best = None
+def announced_price_changes(price_changes: Any, today: str) -> list[dict]:
+    """The price changes AA Grapevine has announced by `today` ("YYYY-MM-DD", Central), oldest announcement first: the
+    config/site.yml `price_changes` blocks with an `announced` day that is not after today and an `effective` day →
+    [{announced, effective}] (ISO days)."""
+    out = []
     for c in price_changes if isinstance(price_changes, (list, tuple)) else []:
         if not isinstance(c, dict):
             continue
         ann, eff = str(c.get("announced") or "")[:10], str(c.get("effective") or "")[:10]
         if not (re.fullmatch(r"\d{4}-\d{2}-\d{2}", ann) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", eff)) or ann > today:
             continue
-        if best is None or ann > best["announced"]:
-            best = {"announced": ann, "effective": eff}
-    return best
+        out.append({"announced": ann, "effective": eff})
+    return sorted(out, key=lambda c: (c["announced"], c["effective"]))
+
+
+def newest_price_change(price_changes: Any, today: str) -> dict | None:
+    """The price change AA Grapevine announced last, by `today` → {announced, effective} (ISO days), or None (none
+    announced yet, or no usable block)."""
+    return next(reversed(announced_price_changes(price_changes, today)), None)
 
 
 def _titles(it: dict) -> list[str]:
@@ -540,24 +553,38 @@ def is_price_document(it: dict) -> bool:
     return any(_PRICE_RE.search(re.sub(r"[-_]+", " ", fold(t))) for t in _titles(it))
 
 
+def is_priced_form(it: dict) -> bool:
+    """Is a document an official subscription form or catalog, with prices printed in it (rule e)?"""
+    return any(_PRICED_FORM_RE.search(re.sub(r"[-_]+", " ", fold(t))) for t in _titles(it))
+
+
 def mark_old_prices(items: list[dict], price_changes: Any, today: str | None = None) -> int:
     """Rule e on the curated entries: `extra.old_prices` = the newest announced change's `effective` day on each
-    document about prices dated before that announcement; any older mark is cleared first (a run decides alone).
+    document about prices dated before that announcement — on a subscription form or a catalog `extra.old_prices_on`
+    instead, the `effective` day of the FIRST change announced after its date (its prices are old from that day on,
+    whatever is announced later) —; any older mark is cleared first (a run decides alone).
     `today`: "YYYY-MM-DD" (default: today in the site's time zone, site_day). → how many were marked."""
     if today is None:
         today = site_day()               # the site's zone (config site.timezone), as every sync script
-    change = newest_price_change(price_changes, today)
+    changes = announced_price_changes(price_changes, today)
     marked = 0
     for it in items:
         if not isinstance(it, dict) or not isinstance(it.get("extra"), dict):
             continue
         it["extra"].pop("old_prices", None)
+        it["extra"].pop("old_prices_on", None)
         day = day_of(it)
-        if not change or not day or day.isoformat() >= change["announced"] or not is_price_document(it):
+        sheet = is_price_document(it)
+        if not day or not (sheet or is_priced_form(it)):
             continue
         # (a title naming the year the change takes effect, or later, is about the new prices)
-        years = [int(y) for t in _titles(it) for y in re.findall(r"(?<!\d)(20\d{2})(?!\d)", t)]
-        if any(y >= int(change["effective"][:4]) for y in years):
+        year = max((int(y) for t in _titles(it) for y in re.findall(r"(?<!\d)(20\d{2})(?!\d)", t)), default=0)
+        change = next((c for c in (changes[-1:] if sheet else changes)
+                       if day.isoformat() < c["announced"] and year < int(c["effective"][:4])), None)
+        if not change:
+            continue
+        if not sheet:
+            it["extra"]["old_prices_on"] = change["effective"]
             continue
         it["extra"]["old_prices"] = change["effective"]
         marked += 1

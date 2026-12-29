@@ -121,7 +121,7 @@ only a row with no `credit_*` shows the link as **Source** / **Fuente**.
 
 > **Owner OK needed:** until now `source_url` was never shown anywhere. Please confirm that the question card may
 > link it (the row's credit line becomes the link) when it points to aa.org, aagrapevine.org, aalavina.org,
-> neta65.org or this site — two rows today point to this site's own pages (`neta65.github.io/aagrapevine/`).
+> neta65.org or this site — two rows today point to this site's own pages.
 
 **What the section looks like.** Under the heading "A booth display for our table" (eyebrow: "For our table at
 assemblies and events"), with **Share**, **Copy link** and a **#** link beside it, there is a 16:9 preview card that

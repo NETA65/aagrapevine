@@ -8,8 +8,8 @@
 //   games.event     the shown games of the "At the event" group (the Prize Wheel, the Raffle number picker,
 //                   Three on the Vine)
 //   games.site      the site's address for a sheet's small print, as Bingo's cards print it: no https://, no www.
-//                   ("grapevine.neta65.org" on the live site — GitHub's SITE_URL —; config/site.yml's site.url
-//                   elsewhere, "neta65.github.io/aagrapevine")
+//                   ("grapevine.neta65.org": GitHub's SITE_URL on the live site, config/site.yml's site.url
+//                   elsewhere)
 //   games.copyright "© 2026 grapevine.neta65.org" (round 43: GVGames.copyright) with the BUILD's year in Central time —
 //                   for the no-JavaScript sample sheets only (mark its line data-lastmod="skip": the year moves with the
 //                   clock, not with the page); the browser works out the year whenever it draws a sheet

@@ -243,7 +243,7 @@ pageScripts: ["/assets/js/community.js"]
           {%- set arc = md.archive.cover if md.archive else 0 -%}
           {% if arc %}<p class="cm-dg-arc mt-2 text-sm leading-relaxed text-muted">{{ ("community.digest.archive_covers_one" if arc == 1 else "community.digest.archive_covers") | t(lang, { n: arc | cmNum(lang) }) }}</p>
           <p class="cm-dg-arc mt-1 text-sm leading-relaxed text-muted" x-show="bi" x-cloak lang="{{ other }}">{{ ("community.digest.archive_covers_one" if arc == 1 else "community.digest.archive_covers") | t(other, { n: arc | cmNum(other) }) }}</p>{% endif %}
-          {% if md.since %}<p class="cm-no-print mt-2 text-sm"><a class="link tap-link inline-flex items-center gap-1" href="{{ '/whats-new/' | lurl(lang) }}">{{ ("community.digest.since_one" if md.since == 1 else "community.digest.since") | t(lang, { n: md.since | cmNum(lang), date: ed.outFirst | fmtDate(lang, "medium") }) }} {% icon "arrow-right", "size-4 shrink-0" %}</a></p>{% endif %}
+          {% if md.since %}<p class="cm-no-print mt-2 text-sm"><a class="link tap-link inline-flex items-center gap-1" href="{{ '/whats-new/' | lurl(lang) }}">{{ ("community.digest.since_more" if md.sinceMore else ("community.digest.since_one" if md.since == 1 else "community.digest.since")) | t(lang, { n: md.since | cmNum(lang), date: ed.outFirst | fmtDate(lang, "medium") }) }} {% icon "arrow-right", "size-4 shrink-0" %}</a></p>{% endif %}
         </div>
 
         {#- The bulletin's posts of P (not over yet) -#}

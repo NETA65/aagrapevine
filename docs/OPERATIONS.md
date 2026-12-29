@@ -1056,6 +1056,15 @@ script's worker half in Node against a pretend graphics card: that it starts as 
 part too far or in jumps whatever a reader does nor lets a bunch hit a stop, that no light, wire or firefly comes over a word,
 nor a falling leaf (on a phone it goes on behind them, faint), that no wire hangs there without lights, that it rests, and gives up when it is too slow or the graphics card is only the processor.)
 
+Round 62 (December 2026) adds two files. `test_r62_posters.py` (5 checks, about a minute on one Windows PC with Chrome): on
+every month's poster in both languages each line of words in the masthead and the foot is readable on what is really
+painted behind it — the month's sky, its scene, the ground (`Readable`) —; the pictures move for a moment, stand still
+within 5 seconds, end exactly where they are drawn, and never move with *Reduce motion* (`Movement`). `test_r62_fixes.py`
+(3 checks): from the first minute of a price change's day the order forms and catalogs from before it say "Earlier prices" on
+`/shop/`, with a note beside them, and no form's name is cut on a phone; the card of a video that plays on YouTube only
+opens YouTube. (Their offline twins: `tests/test_r62_posters.py`, `tests/test_r62_fixes.py` — which also keeps
+`config/site.yml` → `site.url` on grapevine.neta65.org; `tests/test_r43_seo.py` does so for the pages and the posters.)
+
 Job `tests` (45 min since round 40 — about 4,400 tests, 32–33 minutes on a slow runner —, 35 from November 2026, 25 from October 2026, 15 before; about 6 minutes on a quiet runner, 25 on a slow one before round 40, since `GateLists` moved to its own workflow,
 `gate-lists.yml`, in November 2026): Python 3.12,
 `pip install -r requirements.txt`, Node.js 22 + `npm ci` (the tests that run the site's own JavaScript

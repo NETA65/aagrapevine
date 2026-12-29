@@ -41,7 +41,7 @@ Files you put on Google Drive are a different subject: see [The Drive panel fold
 9. [See also](#9-see-also)
 
 > **Addresses in this guide are written short.** `/read/` means
-> `https://neta65.github.io/aagrapevine/read/`, and `/es/read/` is the same page in Spanish.
+> `https://grapevine.neta65.org/read/`, and `/es/read/` is the same page in Spanish.
 
 ---
 
@@ -716,6 +716,18 @@ links:
 An entry with only a `handle` is looked up once and remembered. If no channel can be used, the source
 fails with "no YouTube channel configured/resolved".
 
+**A video that says "Video unavailable" in our player.** Its owner lets it play on YouTube only. Add its id (the last
+part of `youtube.com/watch?v=<id>`) to the `no_embed:` list right under `channels:`. Its card on Watch then opens YouTube, and the site takes the next
+video where one plays in the page itself (the newest video on Watch and on Home, the booth's):
+
+```yaml
+  youtube:
+    channels:
+      - id: "UCI9uFLJ__aXT3-At0PlPWUQ"
+    no_embed:
+      - "tLWOddnv4GY"      # one id per line
+```
+
 **Language.** YouTube's own audio-language tag wins; else the playlists a video is in (Spanish
 playlists, any title with "Viña"); else English — then the title and description are checked. A Spanish
 video counts as La Viña's (`lv`), every other video as Grapevine's (`gv`). On October 2, 2026: 531 videos, 95 of them
@@ -1338,7 +1350,11 @@ price_changes:
   itself in the visitor's browser, even between updates. 2- and 3-year, monthly and other plans keep
   the stores' prices.
 - **Until Jan 31, 2027** (`notice_until`): the notice reads "New prices as of January 1, 2027".
-- **Afterwards:** delete the block once the stores show the new prices. A bulletin post about the
+- **The order forms and catalogs** (since round 62): from January 1 at midnight each official subscription form and
+  catalog on `/shop/` from before the announcement says "Earlier prices", with a note beside them on which price to
+  use — until the magazines post a new one in its place.
+- **Afterwards:** delete the block once the stores show the new prices and no form or catalog on `/shop/` says
+  "Earlier prices" any more (the run summary's reminder waits for that). A bulletin post about the
   change is written by hand ([Bulletin](bulletin.md)).
 
 Also on: each 1-year plan in `#subscriptions`, the Book of the Month cards, the monthly toolkit, the

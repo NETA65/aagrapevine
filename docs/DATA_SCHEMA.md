@@ -159,7 +159,7 @@ round 50 `listThumb` also asks Google for a committee Drive picture — `https:/
 | instagram | post | account key `gv` / `lv` | `shortcode`, `account`, `username`, `media_type` (image/video/carousel), `thumb` (local path or null), `embed_url` |
 | grapevine / lavina | article | publication `gv` / `lv` | `publication`, `issue_label` ("October 2026" / "Septiembre / Octubre 2026"), `issue_key` ("2026-10" / "2026-09"), `topic`, `section`, `author`, `free` (bool\|null) |
 | crawl | pdf | `gvr` `rlv` `catalog` `flyer` `postcard` `news` `guidelines` `order-form` `workbook` `service` `literature` `other` | `host`, `file_url`, `size_bytes`, `pages`, `thumb` (site-relative path or null), `referrers` [{`url`,`title`}], `upload_month` ("2026-02"), `link_texts` [..] |
-| drive | document / slides / photo / video_file / form | `reports` `notes` `slides` `flyers` `photos` `workshops` `announcements` `forms` `booth` `gsc` `other` | `file_id`, `mime`, `panel` (77), `panel_label`, `path` ["photos","WhatsApp"], `album` (sub-folder name or null), `view_url`, `preview_url`, `download_url`, `thumb_url`, `image_url`, `is_image`, `is_video`, `is_pdf`; booth folder files (category `booth`) also `booth` (the file's name read by scripts/sync/booth_names.py), `modified` and, for a message, `body_md` — see *booth.json* in §3 (they are in no other site file); a magazine's front cover also `cover` — see *Magazine covers* below; a General Service Conference folder's file (category `gsc`, round 46: "77gsc", "77th GSC", "GSC 77", "77.ª Conferencia de Servicios Generales" — scripts/sync/drive.py `gsc_number`) also `gsc`, the Conference's number (77; none when the folder name has none): the Documents page's type `gsc-77` (eleventy/conference.js) |
+| drive | document / slides / photo / video_file / form | `reports` `notes` `slides` `flyers` `photos` `workshops` `announcements` `forms` `booth` `gsc` `other` | `file_id`, `mime`, `panel` (77), `panel_label`, `path` ["photos","WhatsApp"], `album` (sub-folder name or null), `view_url`, `preview_url`, `download_url`, `thumb_url`, `image_url`, `is_image`, `is_video`, `is_pdf`; `doc_lang` "es" on a file named with A.A.W.S.'s number of a Spanish pamphlet ("SP-52 …", round 62: `lang` stays the title's); booth folder files (category `booth`) also `booth` (the file's name read by scripts/sync/booth_names.py), `modified` and, for a message, `body_md` — see *booth.json* in §3 (they are in no other site file); a magazine's front cover also `cover` — see *Magazine covers* below; a General Service Conference folder's file (category `gsc`, round 46: "77gsc", "77th GSC", "GSC 77", "77.ª Conferencia de Servicios Generales" — scripts/sync/drive.py `gsc_number`) also `gsc`, the Conference's number (77; none when the folder name has none): the Documents page's type `gsc-77` (eleventy/conference.js) |
 | committee / drive / calendar | event | `committee` `recurring` `flyer` `gv-calendar` `lv-calendar` `manual` `ics` `neta65` | `start` (ISO datetime or date), `end` (for an all-day event: the LAST day, inclusive), `all_day`, `location`, `online_url`, `flyer_url`, `flyer_thumb`, `city`, `state`, `tentative` (present, `true`, only on an event whose details are not final), `cancelled` (present, `true`, only on a cancelled content/events event — since round 37), `cancelled_note`, `type` (+ `recurring`, `series`, `rule`, `recurrence_label` — see §5; manual: `own_i18n`; .ics feeds: `feed`, `uid`) |
 | neta65 | email (the Area's e-mails, `area_emails.json`: scripts/sync/area_emails.py — and, since round 51, `whatsnew.json`: `email_news`) | — | `position` (the row's place on the archive page when first seen, 0 = the top: orders one day's e-mails as the archive does) — see *area_emails.json* in §3 |
 | committee / drive | announcement (a post on `/bulletin/`) | `manual` / `drive` | `body_md` (original-language Markdown), `expires` (date|null), `pinned` (bool), `publish` (date|null — content/bulletin `publish:` or a Drive name's "(from 2027-02-01)" / "(desde …)" / "(publish …)" / "(publicar …)": the post is left out of every site file until that day, Central time; a post without its own date is dated its publish day); content/bulletin: `own_i18n` (below), `link` (the header's `url:`; a file saved next to the post is `/bulletin/files/<name>`); `url` = `/bulletin/#<slug>` unless `url:` names a web page |
@@ -559,6 +559,12 @@ changes only `status.json` (and `updated` stamps).
    over, "z"). A title naming the
    effective year or a later one ("2027 Price List") is never marked; each run decides afresh (an older mark is
    cleared). `build_data.py` passes the settings and its day to `pdf_curate.curate` (`price_changes=`, `today=`).
+   Since round 62 an official subscription form or catalog of before the announcement ("Multiple Subscription Form",
+   "Regala una suscripción", "Catalog 2026") gets `extra.old_prices_on` instead, the same day: the prices printed in
+   it are old from then on, but it is still the form to use, so it is not marked on the Documents page and keeps its
+   place. On `/shop/` each such form or catalog says "Earlier prices" from that change's moment, with one note beside
+   the order forms and one beside the catalogs, for as long as one of them is listed and the `price_changes` block is
+   in the settings (its reminder in `status.json` waits for the last of them) (`shop.js` `shopOldForms`; `shop.old_forms`, `shop.old_catalogs`).
 
 ### spotlight.json — published writers (home page + /published/)
 Grapevine and La Viña stories published in the last 60/90 days, with where each writer is from.
@@ -1430,7 +1436,8 @@ months ahead: set the next panel's last day (events_until: \"2030-12-31\")."; th
 `PANEL_MONTHS`); `neta65-assemblies` — the last
 content/events file whose title, `title_es`, `kind` or `tags` say "assembly" / "asamblea" starts within 60 days or
 is past; `price-change:<key>` — a config/site.yml `price_changes` block whose `notice_until` has passed may be
-removed (once the stores show the new prices); `speaker:<YYYY-MM-DD>` — a guest speaker of config/site.yml
+removed (once the stores show the new prices; since round 62 not while a form or catalog from before it is still
+listed); `speaker:<YYYY-MM-DD>` — a guest speaker of config/site.yml
 `meeting: speakers:` within the next 45 days (`meeting.SPEAKER_CONFIRM_DAYS`) who is not `confirmed: true` yet
 ("config/site.yml meeting: the guest speaker for 2027-02-17 (…) is not confirmed yet — once they say yes, set
 confirmed: true (or change the speaker)."; the site shows every speaker and never says which are confirmed).
@@ -1970,7 +1977,9 @@ since October 2026:
   `lang: "es"` playlists that are not the Weekly Open / Podcast ones, with 3 or more videos that are not Shorts —
   `SPOKEN_MIN`). Nothing new is stored.
 * **Every compact video** (that page JSON and `/videos-index.json`) gains `o`: the title as YouTube shows it, only
-  when the card shows our translation — what a card's Share button sends (`mediaOrigTitle`; `o || t`).
+  when the card shows our translation — what a card's Share button sends (`mediaOrigTitle`; `o || t`). Since round 62
+  `x: 1` on a video YouTube plays on its own site only (`config/site.yml` `sources.youtube.no_embed`): its card opens
+  YouTube, not the page's player.
 * **Since round 50 (December 2026)** Watch's page JSON and `/videos-index.json` may carry `pa`, beside `playlists`
   and in its order: each playlist's title in the other language (`videos.json` `playlists[].i18n.title`), `""` where it
   is the same — never shown, only searched (media.js `videoPage` prep), so "ASL" finds the American Sign Language

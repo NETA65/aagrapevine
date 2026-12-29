@@ -46,6 +46,7 @@ ISOLATE = """async () => {
   if (!poster) return "no poster on the page";
   for (const t0 = Date.now(); !poster.hasAttribute("data-mp-fit") && Date.now() - t0 < FIT_WAIT_MS; )
     await new Promise((done) => setTimeout(done, 50));
+  poster.classList.add("mp-still");          // its shapes at their places (areas/monthly.css "Movement")
   const box = document.createElement("div");
   box.style.cssText = "position:fixed;left:0;top:0;width:1080px;height:1350px;margin:0;padding:0;border:0;"
     + "overflow:hidden;z-index:2147483647;background:#fff";

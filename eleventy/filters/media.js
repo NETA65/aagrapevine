@@ -667,6 +667,7 @@ export default function (eleventyConfig, helpers) {
     if (pl.length) o.p = pl;
     if (item.image && !/i\.ytimg\.com\/vi\//.test(item.image)) o.i = safeUrl(item.image, null);
     if (item.is_new) o.n = 1;
+    if (x.no_embed) o.x = 1; // plays on YouTube only (config/site.yml no_embed): the card's link opens it there
     if (machine(item, lang)) o.m = 1;
     const ot = origTitle(item, lang);
     if (ot && ot !== o.t) o.o = ot; // the title as YouTube shows it, when the card shows ours (a Share sends o || t; origTitle)
@@ -755,7 +756,8 @@ export default function (eleventyConfig, helpers) {
       one: the newest that is not a Short, else the newest. watch.njk asks for it twice — its front matter's lcpImage
       (the poster asked for early) and the page itself — and both must name the same video. */
   eleventyConfig.addFilter("mediaFeaturedVideo", (items) => {
-    const list = items || [];
+    // (never one YouTube plays on its own site only — config/site.yml no_embed: this one plays in the page)
+    const all = items || [], here = all.filter((i) => !(i && i.extra && i.extra.no_embed)), list = here.length ? here : all;
     return list.find((i) => videoKind(i) === "video") || list.find((i) => videoKind(i) !== "short") || list[0] || null;
   });
 

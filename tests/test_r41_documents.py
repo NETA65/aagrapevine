@@ -870,8 +870,8 @@ class Stubs(unittest.TestCase):
 
     def test_never_in_the_sitemap(self):
         sm = self.b["/sitemap.xml"]
-        self.assertIn(f"{PREFIX}documents/</loc>", sm)
-        self.assertIn(f"{PREFIX}es/documents/</loc>", sm)
+        self.assertIn("<loc>https://grapevine.neta65.org/documents/</loc>", sm)
+        self.assertIn("<loc>https://grapevine.neta65.org/es/documents/</loc>", sm)
         self.assertNotRegex(sm, r"/(library|portfolio)/</loc>")
 
 
@@ -2011,7 +2011,7 @@ STUBS = {"library/index.html", "es/library/index.html", "portfolio/index.html", 
 # the text files a build writes (pages, feeds, sitemap, llms.txt, robots.txt, JSON indexes, scripts, styles, the
 # manifest, calendars, captions, icons) — not pictures, fonts or the WebAssembly
 TEXT = {".html", ".xml", ".txt", ".json", ".js", ".mjs", ".css", ".webmanifest", ".ics", ".vtt", ".svg"}
-SITE_HOSTS = ("neta65.github.io", "grapevine.neta65.org")   # config/site.yml site.url; the live address (CNAME)
+SITE_HOSTS = ("neta65.github.io", "grapevine.neta65.org")   # the first address, which forwards; the site's own (site.url)
 
 
 def old_links(site: Path, prefix: str = PREFIX) -> tuple[list[str], list[str]]:

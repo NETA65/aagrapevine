@@ -303,12 +303,18 @@ def norm_media_type(value: Any, is_video: bool | None = None) -> str | None:
 _HASHTAG_RE = re.compile(r"(?<![\w&])#([0-9A-Za-zÀ-ÖØ-öø-ÿ_]{2,40})")
 
 
+def drop_broken(text: str | None) -> str:
+    """`text` without U+FFFD, the "broken character" sign browsers draw as a black diamond with a question mark: some
+    of AA Grapevine's captions have one where an emoji was cut in half ("… Service Office. \ufffdwww.aagrapevine.org")."""
+    return re.sub("\ufffd+", "", text or "")
+
+
 def clean_caption(caption: str | None) -> str:
     """Normalize a caption: unify newlines, drop '.'/'-' spacer lines, drop trailing
     hashtag-only lines (they are kept separately as tags)."""
     if not caption:
         return ""
-    text = str(caption).replace("\r\n", "\n").replace("\r", "\n").replace("\u2028", "\n")
+    text = drop_broken(str(caption)).replace("\r\n", "\n").replace("\r", "\n").replace("\u2028", "\n")
     lines = [ln.strip() for ln in text.split("\n")]
     lines = [ln for ln in lines if not re.fullmatch(r"[.\-_•·⠀\s]*", ln) or ln == ""]
     while lines and (not lines[-1] or re.fullmatch(r"(?:[#@][\w.À-ÿ]+[\s,.]*)+", lines[-1])):
@@ -367,6 +373,9 @@ def rejudge_langs(items: list[dict]) -> list[str]:
     it, and a post already judged this way stays as it is."""
     changed = []
     for it in items:
+        for k in ("title", "summary"):          # (a post an earlier run stored with a broken character: drop_broken)
+            if "\ufffd" in str(it.get(k) or ""):
+                it[k] = clean_text(drop_broken(it[k]))
         ex = it.get("extra") or {}
         if not ex.get("caption_known") or not clean_text(it.get("summary")):
             continue

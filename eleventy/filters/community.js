@@ -561,6 +561,17 @@ function countRecent(prepared, days, now = Date.now()) {
   return (prepared || []).filter((i) => { const t = ms(i._when); return t && now - t <= days * DAY && t <= now + DAY; }).length;
 }
 
+/** What's New holds the newest WN_MAX entries (WHATSNEW_MAX in scripts/sync/build_data.py), and a busy month has more:
+ *  in December 2026 they reached back 18 days. → the day the list starts ("2026-12-11", Central) when it is full and
+ *  starts after `from` ("YYYY-MM-DD"), else "": a count of it then says "since December 11", not "in the last 30 days". */
+export const WN_MAX = 150;
+export function whatsNewStart(items, from) {
+  const all = Array.isArray(items) ? items : [];
+  if (all.length < WN_MAX) return "";
+  const first = all.map((i) => (i && i.wn_date ? ymdChicago(i.wn_date) : "")).filter(Boolean).sort()[0] || "";
+  return first > String(from || "") ? first : "";
+}
+
 /**
  * "New since your last visit" (What's New; remembered on the visitor's device only — the page's own script
  * and community.js whatsNew): when a timeline entry first appeared on What's New, in whole seconds (its
@@ -1086,6 +1097,8 @@ export function buildMonthlyDigest(db, opts = {}) {
   const issues = monthIssues(db, ed, highlights, skip);
   // What's New entries since the edition came out (the page's "since" pointer, never in the texts)
   const since = (db?.whatsnew?.items || []).filter((i) => i && i.status !== "gone" && i.wn_date && ymdChicago(i.wn_date) >= ed.outFirst && ms(i.wn_date) <= now + DAY).length;
+  // … and whether there were more than What's New can hold (its list starts after that day)
+  const sinceMore = !!whatsNewStart(db?.whatsnew?.items, ed.outFirst);
 
   const md = {
     edition: { ...ed, label: { en: monthLabel(ed.key, "en"), es: monthLabel(ed.key, "es") } },
@@ -1107,7 +1120,7 @@ export function buildMonthlyDigest(db, opts = {}) {
     instagramByLang: { en: instagram, es: [...instagram.filter((a) => a.key === "lv"), ...instagram.filter((a) => a.key !== "lv")] },
     writers,
     events: monthEventsHeld(db, ed, site, now),
-    since,
+    since, sinceMore,
     // the ONE pointer to what is current: the toolkit of the month the edition comes out in
     toolkit: {
       path: `/monthly/${ed.out}/`,
@@ -1568,6 +1581,12 @@ export default function (eleventyConfig, helpers) {
   eleventyConfig.addFilter("cmWnSeenList", (days) => wnSeenList(days));
   eleventyConfig.addFilter("cmWnChips", (prepared) => chipList(prepared));
   eleventyConfig.addFilter("cmWnCountRecent", (prepared, days = 7) => countRecent(prepared, days));
+  // {{ db.whatsnew.items | cmWnSince(30, lang) }}: "December 11" / "11 de diciembre" when the full list reaches back
+  // less than `days` days (whatsNewStart), else ""
+  eleventyConfig.addFilter("cmWnSince", (items, days = 30, lang = "en") => {
+    const day = whatsNewStart(items, ymdChicago(new Date(Date.now() - days * DAY)));
+    return day ? fmt(day, lang, { month: "long", day: "numeric" }) : "";
+  });
   // {{ it | cmHref(lang, db, site) }}: its link (hrefOf) — db and site (since round 37) for an event's: its own page
   eleventyConfig.addFilter("cmHref", (item, lang, db, site) => hrefOf(item, lang, db && site ? eventLinkPlan(db, site) : null));
   eleventyConfig.addFilter("cmTeaser", (summary, title) => teaser(summary, title));

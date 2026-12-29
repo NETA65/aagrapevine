@@ -1511,7 +1511,8 @@ const streamVideoItem = (v, mw, c) => liveItem({
  *  (config/site.yml about_videos, as /about/#videos shows them: one with a Drive copy, site.media, streams that copy
  *  — streamVideoItem —, and is left to the booth folder's slide when the folder holds the same file: `usedMedia`,
  *  its site.media keys), then the newest 30 Shorts and videos of 8 minutes or less; never a recording of a weekly
- *  open meeting or a live stream (an AA meeting is not a booth video). A video a CSV row already plays is left to
+ *  open meeting or a live stream (an AA meeting is not a booth video), nor one that YouTube plays on its own site only
+ *  (config/site.yml no_embed: extra.no_embed). A video a CSV row already plays is left to
  *  that row. A title that says a word the booth never shows ("Download Now! Then
  *  Subscribe!") leaves its video out and named (screenLive) — not given another heading: YouTube's player prints the
  *  title in its own top bar, and the video is that call — and the next one takes its place among the 30.
@@ -1544,7 +1545,7 @@ function liveVideos(c, used, usedMedia = []) {
       : videoItem(v.id, { pub: v.pub, lang: v.lang, title: v.title, short: !!(it && it.extra && it.extra.is_short === true) }));
     if (item) out.push(item);
   }
-  const newest = items.filter((it) => /^[A-Za-z0-9_-]{11}$/.test(idOf(it)) && !recording(it) && brief(it))
+  const newest = items.filter((it) => /^[A-Za-z0-9_-]{11}$/.test(idOf(it)) && !recording(it) && brief(it) && !(it.extra && it.extra.no_embed))
     .sort((a, b) => str(b.date).localeCompare(str(a.date)));
   let n = 0;
   for (const it of newest) {

@@ -498,9 +498,13 @@
     blobPromise = Promise.all([loadLib(), fontsReady, fitDone]).then(function (r) {
       var h2i = r[0];
       inlineIcons(poster);
+      poster.classList.add("mp-still");      // the pictures' shapes at their places, not halfway (areas/monthly.css "Movement")
       var opts = {
         width: 1080, height: 1350, canvasWidth: 1080, canvasHeight: 1350, pixelRatio: 1, cacheBust: false,
         backgroundColor: getComputedStyle(poster).backgroundColor || "#ffffff",
+        // (Safari's and Firefox's copy goes property by property: without corner-*-shape, which the newest Safari writes
+        // together with the radii in one word it cannot read back — the chips and cards had square corners in the PNG)
+        includeStyleProperties: Array.prototype.filter.call(getComputedStyle(document.documentElement), function (n) { return !/^corner-/.test(n); }),
         // The on-screen poster is scaled down with a transform: the image is taken unscaled.
         style: { transform: "none", position: "relative", top: "0", left: "0", margin: "0" },
       };

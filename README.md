@@ -2106,11 +2106,10 @@ was approved with that zone still there, so it did not block it). Changes to the
      e-mail links. In the run, job **Build website**, step **Work out the site address**, the line must say
      `Building for https://grapevine.neta65.org with path prefix '/'`. (Without this run the switch comes with the
      next scheduled or Morning-check run, hours later.)
-3. **Keep `config/site.yml` → `site:` → `url:` as it is** (`https://neta65.github.io/aagrapevine`). The live site
-   never uses it: every publish asks GitHub Pages for the address. It is only the address of a build on a
-   computer, of the Code check (which builds the site as a project site under `/aagrapevine/` and tests with that
-   address) and of a publish when that question fails — and it forwards to the live address. Changed, it would
-   make the Code check fail.
+3. **`config/site.yml` → `site:` → `url:` is the same address** (`https://grapevine.neta65.org`). Every
+   publish asks GitHub Pages for the address; this one is used by a build on a computer, by the Code check and by
+   a publish when that question fails. The posters, the handouts and the QR codes print it, so never put the
+   github.io address there. If the site ever gets another address, change it here too.
 
 No `CNAME` file is needed: sites published by GitHub Actions take the domain from the Pages setting. The custom
 domain goes in **this** repository's settings only — never in a `neta65.github.io` repository's, which would move

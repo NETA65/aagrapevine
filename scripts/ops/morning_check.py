@@ -10,7 +10,7 @@ in MORNING mode (update.yml input `morning` → run_all --morning), follows it a
 
     python -m scripts.ops.morning_check                  # on GitHub (GH_TOKEN, GITHUB_REPOSITORY, SITE_URL)
     python -m scripts.ops.morning_check --check-only     # say what is on the site and what would be done
-    python -m scripts.ops.morning_check --check-only --site https://neta65.github.io/aagrapevine
+    python -m scripts.ops.morning_check --check-only --site https://grapevine.neta65.org
                                                          # on a computer: no token needed (nothing is started;
                                                          # the runs on GitHub are not looked at)
 

@@ -42,7 +42,7 @@ Where you see the automation at work:
 | Where | What it tells you |
 |---|---|
 | GitHub → **Actions** tab: <https://github.com/NETA65/aagrapevine/actions> | Every run, with a green ✓ or a red ✗ and a summary of what it did |
-| The website's **Status page**: <https://neta65.github.io/aagrapevine/status/> (Spanish: <https://neta65.github.io/aagrapevine/es/status/>) | When each content source last updated, and when the daily quotes came in |
+| The website's **Status page**: <https://grapevine.neta65.org/status/> (Spanish: <https://grapevine.neta65.org/es/status/>) | When each content source last updated, and when the daily quotes came in |
 | GitHub → **Issues** tab | Five issues the robot opens and closes by itself (section 8) |
 | The footer of every page | "Last updated …" = the time of the last build |
 | The badge at the top of the [README](../README.md) | Green when the last *Website update* run succeeded |
@@ -59,7 +59,7 @@ The big picture:
  YouTube, Instagram, …               3. the robot commits data/ back to the repository
                                      4. build: Eleventy (src/) ──► _site/ (+ the posters' share pictures)
                                         and, at the same time, the tests (only when the code changed)
-                                     5. publish, only if both worked ──► https://neta65.github.io/aagrapevine/
+                                     5. publish, only if both worked ──► https://grapevine.neta65.org/
 ```
 
 ---
@@ -76,7 +76,7 @@ The big picture:
 4. Wait about **3 minutes** until the run shows a green ✓ (refresh the page; about 5 minutes if the code changed
    since the tests last passed, because they then run first: 4.8). GitHub Pages may take up to about **10 more
    minutes** to show the change to every visitor.
-5. Open <https://neta65.github.io/aagrapevine/status/>: *Site last published* now says "… minutes ago".
+5. Open <https://grapevine.neta65.org/status/>: *Site last published* now says "… minutes ago".
 
 This "quick" run (listed as **Quick refresh (started by hand)**) reads Google Drive, `content/bulletin`,
 `content/events`, the podcasts, the daily quote and the writers archive files (`content/archive`). Videos, magazine
@@ -898,7 +898,7 @@ them). The site keeps working either way:
 | skip dates (`config/site.yml` → `recurring_events`) | an event's last skip date is within 90 days, or past | "… add next year's skip dates for lv-monthly-workshop." |
 | how far ahead (`config/site.yml` → `events_until`) | the last day the monthly dates are listed is within 90 days (from October 2, 2028 for "2028-12-31"), or past | "config/site.yml events_until is 2028-12-31 — the Events page and the calendar files list our monthly dates through that month, then only 12 months ahead: set the next panel's last day (events_until: "2030-12-31")." |
 | the NETA 65 assemblies (`content/events`) | the last assembly listed starts within 60 days, or is past | "content/events: the last NETA 65 assembly listed is on … — add the next NETA 65 assemblies." |
-| a price change (`config/site.yml` → `price_changes`) | its `notice_until` has passed | "… the price_changes block for … can be removed — its notice ended … (keep it until the stores show the new prices)." |
+| a price change (`config/site.yml` → `price_changes`) | its `notice_until` has passed and no order form or catalog from before it is listed any more (`/shop/` marks those "Earlier prices" by that block) | "… the price_changes block for … can be removed — its notice ended … (keep it until the stores show the new prices)." |
 
 The Tracker's service panels need no reminder: since Tracker 1.2.0 it works them out itself from the two-year
 rule (`servicePanels` in `src/assets/js/expenses-core.js`; `panels:` in `config/expenses.yml` only overrides one),
@@ -993,8 +993,8 @@ ignore the wrong skip date. The *report* job then opens the issue in 8.1. What t
 
 ## 7. Where it shows on the website: the Status page
 
-**English:** <https://neta65.github.io/aagrapevine/status/> · **Spanish:**
-<https://neta65.github.io/aagrapevine/es/status/>. Every page links to it from the footer (**Update status**,
+**English:** <https://grapevine.neta65.org/status/> · **Spanish:**
+<https://grapevine.neta65.org/es/status/>. Every page links to it from the footer (**Update status**,
 next to "Last updated"). The page is built from `data/site/status.json` by [`src/pages/status.njk`](../src/pages/status.njk)
 (the `statusView` function in [`eleventy/filters/community.js`](../eleventy/filters/community.js) turns the data
 into the badges).
@@ -1062,7 +1062,7 @@ Two things to remember:
 
 ### 7.3 `/build.json`: the note the Morning check reads
 
-<https://neta65.github.io/aagrapevine/build.json> is a small file about the current build. It is not linked from
+<https://grapevine.neta65.org/build.json> is a small file about the current build. It is not linked from
 any page and not in the search or the sitemap. The real copy on 2 October 2026:
 
 ```json
@@ -1525,7 +1525,7 @@ yours instead of its own):
 # .tmp/look.py: phone-size screenshots of a few pages, and any JavaScript errors
 from playwright.sync_api import sync_playwright
 
-BASE = "http://localhost:8080"          # npm start; or "https://neta65.github.io/aagrapevine" for the live site
+BASE = "http://localhost:8080"          # npm start; or "https://grapevine.neta65.org" for the live site
 PAGES = ["/status/", "/es/status/", "/events/", "/es/events/"]
 
 with sync_playwright() as p:
@@ -1574,7 +1574,7 @@ stops it).
 
 ```powershell
 python -m scripts.notify.send_digest --dry-run       # the monthly e-mail → .tmp\digest.html + .tmp\digest.txt; sends nothing
-python -m scripts.ops.morning_check --check-only --site https://neta65.github.io/aagrapevine
+python -m scripts.ops.morning_check --check-only --site https://grapevine.neta65.org
 ```
 
 The second one reads the live `/build.json` and says what the Morning check would do (no token needed; it asks
@@ -1977,7 +1977,7 @@ Status page row, maybe the e-mail). Follow
 | A yellow ⚠ *Sitemap dates*: "N of T pages changed although the code did not" (T: the sitemap's pages) | more than 30 pages got a new sitemap date on a run whose code did not change: either a settings or wording edit really touched them (fine), or a text inside `<main>` that changes by itself every day (a countdown, "today") is not marked `data-lastmod="skip"` | if it comes back on ordinary days: the pages are the ones whose date (`d`) in the live `https://grapevine.neta65.org/lastmod.json` is that run's time (`built` at its top); find the moving text on them and mark it ([Pages and code §6.6](pages-and-code.md#66-what-search-engines-read)); the site is published either way |
 | *Sitemap dates*: "no page got a date this time: the lastmod.json of the last publish could not be read …" (a yellow ⚠ in *Build the website*) | the Actions cache had no sitemap dates (after 7 days without a run, or a cache deleted by hand), so the build asked the live site, which did not answer in time or whose file is broken | nothing: this once the sitemap has no dates, nothing goes to IndexNow and nothing is kept, so the next run compares with the last good one again (no page gets a wrong date). On the very first run "all T pages got this build's date: no lastmod.json was published yet (the first time)" is normal |
 | No *Sitemap dates* line; "No sitemap dates in this build …" | `eleventy/lastmod.js` failed (its `[lastmod] skipped — …` line in *Build the website* says why) | the sitemap has no dates this once and the last publish's `lastmod.json` is published (and kept for the next run) again unchanged; if it repeats, fix what the line names |
-| A yellow ⚠ *IndexNow*: "HTTP 403: key not found yet …" | the engines could not read the key file `/<key>.txt` — normal on the very first send or right after a new key (they read it before it was live) | nothing; if it repeats run after run, check `config/site.yml` → `site.search_engines.indexnow_key` and that `https://neta65.github.io/aagrapevine/<key>.txt` opens |
+| A yellow ⚠ *IndexNow*: "HTTP 403: key not found yet …" | the engines could not read the key file `/<key>.txt` — normal on the very first send or right after a new key (they read it before it was live) | nothing; if it repeats run after run, check `config/site.yml` → `site.search_engines.indexnow_key` and that `https://grapevine.neta65.org/<key>.txt` opens |
 | ⚠ *IndexNow*: HTTP 422, 400 | 422: an address not on the site the key is for (a changed `site.url`?); 400: the request was not in IndexNow's form | if it repeats, look at the step *Work out which pages to tell search engines about (IndexNow)* (4.2) |
 | ⚠ *IndexNow*: HTTP 429, or "could not be sent — HTTP 000" ("no answer or an unexpected one") | IndexNow asked us to slow down, or did not answer | nothing: the site is published, and the next publish sends its own list (search engines also read the sitemap's dates) |
 | ⚠ "build.json is missing — the Morning check cannot see this build." | `src/pages/build-info.11ty.js` was broken by a change | fix or undo the change; the Code check fails on the same thing |

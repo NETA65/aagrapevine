@@ -148,7 +148,8 @@ _SPANISH_HINTS = {"informe", "informes", "reporte", "reportes", "nota", "notas",
                   "folleto", "folletos", "foto", "fotos", "imagen", "imagenes", "galeria", "taller", "talleres",
                   "boletin", "boletines", "anuncio", "anuncios", "aviso", "avisos", "noticias", "formulario", "formularios",
                   "inscripcion", "inscripciones", "mesa", "mesas", "kiosko", "kiosco", "pantalla", "pantallas",
-                  "exhibicion", "exhibiciones", "csg", "conferencia de servicios generales", "la vina", "lavina", "espanol"}
+                  "exhibicion", "exhibiciones", "calendario", "calendarios", "csg", "conferencia de servicios generales",
+                  "la vina", "lavina", "espanol"}
 
 # Never published, whatever the config says: spreadsheets (form responses = personal
 # data), scripts, and junk files that sync clients leave behind.
@@ -920,6 +921,10 @@ def file_type_label(mime: str, name: str) -> str:
     return (mime.split("/")[-1].split(".")[-1] or "File").upper()[:12]
 
 
+# A.A.W.S.'s own number of a pamphlet's Spanish edition ("SP-52" of P-52): the file is in Spanish whatever language
+# the rest of its name is in ("SP-52_AA_Grapevine_Meeting_in_Print_ONLINE.pdf") — extra.doc_lang says so, and the
+# title keeps its own language, so it is still given in both.
+_SPANISH_ITEM_RE = re.compile(r"^\s*SP[-_ ]?\d{1,3}(?![0-9A-Za-z])")
 _SPANISH_HINT_RE = re.compile("|".join(_word_re(h) for h in sorted(_SPANISH_HINTS, key=len, reverse=True)))
 
 
@@ -1060,6 +1065,9 @@ def build_item(f: Found, dcfg: dict) -> dict:
         # + when Drive last saw it changed (an exact time with GOOGLE_API_KEY, else the day): with its size, the
         # stamp of data/site/booth.json that tells the build's media copy a new version from the one it has
         extra.update({"booth": booth, "modified": modified})
+
+    if _SPANISH_ITEM_RE.match(e.name):
+        extra["doc_lang"] = "es"
 
     tags = []
     if panel.number:

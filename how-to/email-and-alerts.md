@@ -28,7 +28,7 @@ The site can send **one e-mail by itself**: the **monthly digest**. It is a bili
 Spanish) of everything that was new on the site **last month**. It goes out once, early each month, to the address
 list you choose. The best choice is one Google Group with every DCM, GVR and RLV. The e-mail is the same edition as
 the **Monthly digest** page:
-[/digest/](https://neta65.github.io/aagrapevine/digest/) and [/es/digest/](https://neta65.github.io/aagrapevine/es/digest/)
+[/digest/](https://grapevine.neta65.org/digest/) and [/es/digest/](https://grapevine.neta65.org/es/digest/)
 (menu **Get involved → Monthly digest**, in Spanish **Participa → Resumen mensual**).
 
 Every other e-mail around the site comes from **GitHub** or from **cron-job.org**, never from the site's code:
@@ -293,7 +293,7 @@ same address. Google Groups usually adds its own unsubscribe line as well.
 | `site.title` | `"Grapevine / La Viña"` | The start of the subject, the masthead and the first line of the text part. | Subject: `Grapevine / La Viña — September 2026 digest · Resumen de septiembre de 2026` |
 | `site.committee` / `site.committee_es` | `"NETA 65 Grapevine & La Viña Committee"` / `"Comité de Grapevine y La Viña de NETA 65"` | The From name, the line under the masthead, and the footer (*"You are receiving this monthly summary from the NETA 65 Grapevine & La Viña Committee."*). | — |
 | `site.contact_email` | `grapevine@neta65.org` | The default Reply-To and unsubscribe address, the mail link in the HTML footer, and the From address when the login has no "@". | — |
-| `site.url` | `https://neta65.github.io/aagrapevine` | The address in every link, but only when GitHub Pages cannot be asked (on GitHub the workflow asks Pages first) and when you build on a computer. | If the site moves to its own domain, the e-mail's links follow by themselves. |
+| `site.url` | `https://grapevine.neta65.org` | The address in every link, but only when GitHub Pages cannot be asked (on GitHub the workflow asks Pages first) and when you build on a computer. | If the site's address ever changes, the e-mail's links follow by themselves. |
 | `digest.per_section` | `5` | How many rows each list shows before *"→ and N more on the website"*. | `8` shows 8 rows. `0`, `-1` or `"many"` fall back to 5. |
 | `digest.highlights` | `3` | How many stories each magazine issue shows. | `2` |
 | `meeting:` (`week_of_month`, `weekday`, `skip_dates`, `speakers`) | 3rd Wednesday | The *"Committee meeting — Wed, Dec 16 · Online"* row under "Events in December", which the code works out from this rule when the events data has no record. The row always says "Online", never the platform: `platform` does not change the e-mail. `speakers:` gives the guest speaker under "Coming up" (row 8 in [3.13](#313-what-is-in-the-e-mail)). | `skip_dates: ["2026-12-16"]` removes December's row. |
@@ -307,7 +307,7 @@ digest:
   per_section: 8       # rows per list before "and N more"
 ```
 
-This changes **both** the e-mail and the [/digest/](https://neta65.github.io/aagrapevine/digest/) page, because they
+This changes **both** the e-mail and the [/digest/](https://grapevine.neta65.org/digest/) page, because they
 read the same keys. Saving `config/site.yml` starts a quick **Website update** run, and the page changes within
 about 10 to 20 minutes. The e-mail uses the new values the next time it is built, whether that is a preview or a
 send. The meaning of every other key is in [Settings](settings.md).
@@ -561,14 +561,14 @@ BULLETIN (1)
 * Grapevine and La Viña — ways to carry the message
   A living list of simple ways members, groups and districts can support Grapevine and La Viña …
   Details: https://drive.google.com/file/d/…/view
-  → https://neta65.github.io/aagrapevine/bulletin/
+  → https://grapevine.neta65.org/bulletin/
 
 EVENTS IN SEPTEMBER
 -------------------
 * GV/LV booth at CityWide Dallas — Sat, Sep 12 · Lovers Lane United Methodist Church, 9200 Inwood Road, Dallas, TX 75220
   https://citywidedallasaa.org
 * Committee meeting — Wed, Sep 16 · Online
-  https://neta65.github.io/aagrapevine/meetings/
+  https://grapevine.neta65.org/meetings/
 …
 
 COMMITTEE UPLOADS (6)
@@ -576,16 +576,16 @@ COMMITTEE UPLOADS (6)
 * [Reports] Grapevine Area Chair Meeting Report (May 12)
   https://drive.google.com/file/d/…/view
   …
-  → and 1 more on the website: https://neta65.github.io/aagrapevine/documents/?src=neta
+  → and 1 more on the website: https://grapevine.neta65.org/documents/?src=neta
 
 …
 
 COMING UP IN OCTOBER
 --------------------
-The committee meeting, events and story deadlines, this month's magazine issues and the Book of the Month. https://neta65.github.io/aagrapevine/monthly/2026-10/
-Grapevine and La Viña prices change on January 1, 2027: https://neta65.github.io/aagrapevine/shop/#price-changes
+The committee meeting, events and story deadlines, this month's magazine issues and the Book of the Month. https://grapevine.neta65.org/monthly/2026-10/
+Grapevine and La Viña prices change on January 1, 2027: https://grapevine.neta65.org/shop/#price-changes
 
-Everything new: https://neta65.github.io/aagrapevine/whats-new/
+Everything new: https://grapevine.neta65.org/whats-new/
 Some titles were translated automatically.
 ```
 
@@ -618,7 +618,7 @@ from *"Build the digest (and decide whether to send it)"* (`send_digest --prepar
 (`send_digest --send-prepared`: everything about the mail server). Between the two, *"Mark the month as being sent"*
 saves the "sending" marker; after them, *"Mark the month as sent"* or *"Mark this try as not sent"*. The run's own job
 is *"Build & send the digest"*. The e-mail digest **never** shows on the
-[/status/](https://neta65.github.io/aagrapevine/status/) page.
+[/status/](https://grapevine.neta65.org/status/) page.
 
 | What the run says | Exit code | Colour | Month marked as sent? | Next scheduled try | What to do |
 |---|---|---|---|---|---|
@@ -852,14 +852,14 @@ paste it into a repository file, an issue or an e-mail.
 
 **See that it works:** each morning, **Actions → Morning check (new day by 5:30 AM)** has a run that says
 *"✅ Today's update is on the site since 4:34 AM CDT — goal 5:30 AM."*. The **Daily quote** row on
-[/status/](https://neta65.github.io/aagrapevine/status/) says when the quotes came in.
+[/status/](https://grapevine.neta65.org/status/) says when the quotes came in.
 
 ### 3.19 What is never e-mailed
 
 - **Notes on green runs**, whether a blue ℹ️ notice (*"Digest waits"*, *"E-mail digest is off"*) or a yellow ⚠️
   warning (one source failing for a day, a late daily quote).
-- The **run summaries** and the [/status/](https://neta65.github.io/aagrapevine/status/) page
-  ([/es/status/](https://neta65.github.io/aagrapevine/es/status/)). You have to look at them.
+- The **run summaries** and the [/status/](https://grapevine.neta65.org/status/) page
+  ([/es/status/](https://grapevine.neta65.org/es/status/)). You have to look at them.
 - Runs that the site starts for itself, which are the bot's runs.
 - **Nothing in the site's pages sends e-mail.** The "Write to the chair" link opens the **visitor's** own mail
   program. "Copy for e-mail" copies the digest's text so the visitor can paste it ([5](#5-where-it-shows-on-the-website)).
@@ -874,10 +874,10 @@ paste it into a repository file, an issue or an e-mail.
 | **Run workflow** with *Preview only* ticked | Monthly e-mail digest, preview | about 1 to 2 minutes, then **digest-preview** is on the run page |
 | **Run workflow** with *Preview only* unticked | Monthly e-mail digest, sends at once (unless that month was already sent: then tick **force** too) | about 1 to 2 minutes for the run, plus a few minutes for the group to deliver it |
 | Nothing (the 1st of the month) | the scheduled tries | usually the **morning of the 1st** (Central), once the month's first full update has run; at the latest from noon on the 3rd |
-| Edit `digest:` or `site:` in `config/site.yml` | a quick **Website update** and a **Code check** (started by the push; it tests the change) | [/digest/](https://neta65.github.io/aagrapevine/digest/) in about 3 minutes, up to 13 before every visitor sees it; the e-mail the next time it is built |
+| Edit `digest:` or `site:` in `config/site.yml` | a quick **Website update** and a **Code check** (started by the push; it tests the change) | [/digest/](https://grapevine.neta65.org/digest/) in about 3 minutes, up to 13 before every visitor sees it; the e-mail the next time it is built |
 | Edit `scripts/notify/send_digest.py` | a **Code check** (all tests plus a preview build) and a quick Website update | the next preview or send uses it straight away |
 | Edit `.github/workflows/monthly-digest.yml` | a **Code check** only | the next run. **If you changed the `cron:` line, the failure e-mails now come to you**, so the NETA65 Disable → Enable step must be done again. |
-| Add content (Drive, bulletin, events) during the month | the daily updates | in **next month's** e-mail; on [/whats-new/](https://neta65.github.io/aagrapevine/whats-new/) right after the next update |
+| Add content (Drive, bulletin, events) during the month | the daily updates | in **next month's** e-mail; on [/whats-new/](https://grapevine.neta65.org/whats-new/) right after the next update |
 | Save a `how-to/*.md` file | nothing | — |
 
 The e-mail reads the data files that are on `main` **when it runs**, and it waits for the first full update after
@@ -897,16 +897,16 @@ by hand after adding it (tick *skip_crawl* for a run of a few minutes), before m
 | Where | What you see |
 |---|---|
 | **The recipients' inboxes** | The e-mail: English first, then Spanish. |
-| [/digest/](https://neta65.github.io/aagrapevine/digest/) and [/es/digest/](https://neta65.github.io/aagrapevine/es/digest/) (menu **Get involved → Monthly digest**) | **The same edition** as a web page. It appears with the first build on the 1st and stays all month, so September's digest is shown all through October. The page has **Copy for WhatsApp**, **Copy for e-mail** and **Print / save a copy** buttons. Printed (that button or Ctrl+P / ⌘P, Letter or A4) it is a two-column newspaper (since round 47; round 46 printed one column and left the right half of the sheet mostly blank): the masthead with the month and the site's address and the month's one-sentence summary across the top of page 1; then the sections in the page's order in two columns — down the first column, then the second, then the next page, the last page's two columns ending level — in a smaller type; then, in the same columns, the toolkit's (and the shop's) row, the QR code and the copyright notice once, the very last (across the page under the columns they took a sheet of their own in most editions). It lays itself out each month — nothing to set: a quiet month fits on one page (one language), November 2026 takes 3 Letter pages (4 in both languages) instead of 4 (5). At 150 % text (the site's text size setting) it prints in one column, as round 46 did; at 130 % text with relaxed spacing the toolkit's row, the QR code and the notice go across the page under the columns (in a column there each grew almost a page tall). No buttons or previews, light colours whatever the screen theme, "+ 34 more" where the screen says "See all", the toolkit's address under its link, the magazines' covers, no section title alone at the foot of a column or a page — in both languages when *Bilingual* is chosen (`community.css` "Digest print"; checked by printing it in Chrome, `tests/browser/test_r46_digest.py` and `tests/browser/test_r47_digest.py`). Its card *"Get it by e-mail — Ask the chair to send it each month"* (on small screens, *"Prefer e-mail? … Write to the chair"*) opens a mail to `meeting.chair_email` (else `site.contact_email`) with the subject *"Please send me the monthly Grapevine / La Viña digest"* (in Spanish, *"Por favor envíenme el resumen mensual de Grapevine / La Viña"*). |
-| [/whats-new/](https://neta65.github.io/aagrapevine/whats-new/) and [/es/whats-new/](https://neta65.github.io/aagrapevine/es/whats-new/) | A *"Prefer e-mail?"* box with the same *"Write to the chair"* link. |
-| The home page's daily quote ([/](https://neta65.github.io/aagrapevine/) and [/es/](https://neta65.github.io/aagrapevine/es/)) | A *"Get it by e-mail"* link (*"Recíbela por correo"*) to the magazine's **own** daily-quote sign-up. The magazines send those e-mails, not this site. |
-| [/feed.xml](https://neta65.github.io/aagrapevine/feed.xml), [/es/feed.xml](https://neta65.github.io/aagrapevine/es/feed.xml), [/events.ics](https://neta65.github.io/aagrapevine/events.ics), [/es/events.ics](https://neta65.github.io/aagrapevine/es/events.ics) | Ways to follow the site without e-mail: a news feed and a calendar. |
-| [/deadlines.ics](https://neta65.github.io/aagrapevine/deadlines.ics), [/es/deadlines.ics](https://neta65.github.io/aagrapevine/es/deadlines.ics) (since October 2026) | The story deadlines calendar: every open Grapevine and La Viña story deadline, each with a reminder at 9 AM the day before. Members subscribe from Share your story (*Get the deadlines in your calendar*, `/contribute/#deadlines-calendar`) or from What's New's "Stay in the loop" (*Story deadlines calendar (.ics)*, with a copy button) ([Flyers and events §11.3](flyers-and-events.md#113-what-goes-into-the-calendar-files)). |
+| [/digest/](https://grapevine.neta65.org/digest/) and [/es/digest/](https://grapevine.neta65.org/es/digest/) (menu **Get involved → Monthly digest**) | **The same edition** as a web page. It appears with the first build on the 1st and stays all month, so September's digest is shown all through October. The page has **Copy for WhatsApp**, **Copy for e-mail** and **Print / save a copy** buttons. Printed (that button or Ctrl+P / ⌘P, Letter or A4) it is a two-column newspaper (since round 47; round 46 printed one column and left the right half of the sheet mostly blank): the masthead with the month and the site's address and the month's one-sentence summary across the top of page 1; then the sections in the page's order in two columns — down the first column, then the second, then the next page, the last page's two columns ending level — in a smaller type; then, in the same columns, the toolkit's (and the shop's) row, the QR code and the copyright notice once, the very last (across the page under the columns they took a sheet of their own in most editions). It lays itself out each month — nothing to set: a quiet month fits on one page (one language), November 2026 takes 3 Letter pages (4 in both languages) instead of 4 (5). At 150 % text (the site's text size setting) it prints in one column, as round 46 did; at 130 % text with relaxed spacing the toolkit's row, the QR code and the notice go across the page under the columns (in a column there each grew almost a page tall). No buttons or previews, light colours whatever the screen theme, "+ 34 more" where the screen says "See all", the toolkit's address under its link, the magazines' covers, no section title alone at the foot of a column or a page — in both languages when *Bilingual* is chosen (`community.css` "Digest print"; checked by printing it in Chrome, `tests/browser/test_r46_digest.py` and `tests/browser/test_r47_digest.py`). Its card *"Get it by e-mail — Ask the chair to send it each month"* (on small screens, *"Prefer e-mail? … Write to the chair"*) opens a mail to `meeting.chair_email` (else `site.contact_email`) with the subject *"Please send me the monthly Grapevine / La Viña digest"* (in Spanish, *"Por favor envíenme el resumen mensual de Grapevine / La Viña"*). |
+| [/whats-new/](https://grapevine.neta65.org/whats-new/) and [/es/whats-new/](https://grapevine.neta65.org/es/whats-new/) | A *"Prefer e-mail?"* box with the same *"Write to the chair"* link. |
+| The home page's daily quote ([/](https://grapevine.neta65.org/) and [/es/](https://grapevine.neta65.org/es/)) | A *"Get it by e-mail"* link (*"Recíbela por correo"*) to the magazine's **own** daily-quote sign-up. The magazines send those e-mails, not this site. |
+| [/feed.xml](https://grapevine.neta65.org/feed.xml), [/es/feed.xml](https://grapevine.neta65.org/es/feed.xml), [/events.ics](https://grapevine.neta65.org/events.ics), [/es/events.ics](https://grapevine.neta65.org/es/events.ics) | Ways to follow the site without e-mail: a news feed and a calendar. |
+| [/deadlines.ics](https://grapevine.neta65.org/deadlines.ics), [/es/deadlines.ics](https://grapevine.neta65.org/es/deadlines.ics) (since October 2026) | The story deadlines calendar: every open Grapevine and La Viña story deadline, each with a reminder at 9 AM the day before. Members subscribe from Share your story (*Get the deadlines in your calendar*, `/contribute/#deadlines-calendar`) or from What's New's "Stay in the loop" (*Story deadlines calendar (.ics)*, with a copy button) ([Flyers and events §11.3](flyers-and-events.md#113-what-goes-into-the-calendar-files)). |
 | **Actions → Monthly e-mail digest → a run** | Whether the e-mail was sent, previewed, waiting or failed ([3.14](#314-every-result-a-digest-run-can-show)). |
 | **Issues** tab | The five automatic issues ([3.17](#317-the-five-automatic-issues)). |
-| [/status/](https://neta65.github.io/aagrapevine/status/) | **Not** the e-mail. It shows the sources and the daily quote only. |
+| [/status/](https://grapevine.neta65.org/status/) | **Not** the e-mail. It shows the sources and the daily quote only. |
 
-> Tip: until the e-mail is switched on, the chair can open [/digest/](https://neta65.github.io/aagrapevine/digest/),
+> Tip: until the e-mail is switched on, the chair can open [/digest/](https://grapevine.neta65.org/digest/),
 > choose **Bilingual EN + ES**, press **Copy for e-mail** (under **More** on a phone) and paste the text into an
 > ordinary e-mail to the group.
 
@@ -1043,7 +1043,7 @@ for the website. To change it:
    ```
 
    No test checks the Spanish sentence, so this is the only test line to change.
-4. Commit all three files together. The e-mail and [/digest/](https://neta65.github.io/aagrapevine/digest/) then say
+4. Commit all three files together. The e-mail and [/digest/](https://grapevine.neta65.org/digest/) then say
    the same thing. Saving `community.json` starts a quick Website update, so the page changes within about 10 to 20
    minutes. Every text in `community.json` needs **both** languages. If the `"es"` text is missing, the page quietly
    shows the English one, and the **Code check** goes red (`tests/test_i18n_keys.py`). If a key is missing

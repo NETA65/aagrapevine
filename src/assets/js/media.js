@@ -1783,7 +1783,8 @@
         open: function (v, ev) {
           if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0)) return;
           var dlg = this.$refs.dlg, frame = this.$refs.frame;
-          if (!v || !v.id || !dlg || typeof dlg.showModal !== "function" || !frame) return; // follow the link
+          // (v.x: a video that plays on YouTube only — config/site.yml sources.youtube.no_embed)
+          if (!v || !v.id || v.x || !dlg || typeof dlg.showModal !== "function" || !frame) return; // follow the link
           if (ev) ev.preventDefault();
           this.opener = ev && ev.currentTarget ? ev.currentTarget : document.activeElement;
           this.pauseFeatured();

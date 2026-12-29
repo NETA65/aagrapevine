@@ -119,7 +119,7 @@ since the tests last passed: they run first). The run is listed as "Quick refres
 box empty for a full update of every source (usually 12 to 25 minutes; at the very most a little over 2 hours, when
 the document search and translation use all their time; "Full update (started by hand)"). Then open the website's
 **Status page**,
-<https://neta65.github.io/aagrapevine/status/>: *Site last published* says when.
+<https://grapevine.neta65.org/status/>: *Site last published* says when.
 
 > **The timetables are set 4 hours early on purpose.** GitHub starts this repository's timed runs hours late
 > (4 to 6 when they were set; 4 to 12 in November 2026), so every schedule in `.github/workflows/` asks for a time about 4 hours before the one it

@@ -315,6 +315,26 @@ def inline_text(el) -> str:
     return clean_text(el.get_text(""))
 
 
+# A word that ends small (or a "!", "?", "…") with a capital right after it: "espiritualHouston", "man!A" — but not a
+# name written that way (McKinney, DeSoto, YouTube).
+_GLUED_HEADING = re.compile(r"^(.{0,60}?[a-zà-öø-ÿ!?…])(?=[A-ZÀ-ÖØ-Þ¿¡])", re.S)
+_CAMEL_NAME = re.compile(r"(?:^|[^\w])(?:Mc|Mac|De|La|Le|Du|Di|Van|You|Whats|Face|Pod|i|e)$")
+
+
+def unglue_heading(text: str | None) -> str:
+    """A department page's description ("Cartas del lector", "At Wit's End") starts with its first piece's heading,
+    and both magazines' own pages run it into the words that follow it ("Hermandad espiritualHouston, Texas", "Drink
+    specialA grasshopper walks into a bar."): their <meta> description drops the line break between the two. The
+    heading gets its full stop back ("Hermandad espiritual. Houston, Texas"; after "!", "?" or "…" a space alone).
+    Only the first place within 60 characters, never inside a name ("McKinney")."""
+    t = clean_text(text)
+    m = _GLUED_HEADING.match(t)
+    if not m or _CAMEL_NAME.search(m.group(1)):
+        return t
+    head = m.group(1)
+    return head + (" " if head[-1] in "!?…" else ". ") + t[len(head):]
+
+
 def public_teaser(text: str, limit: int = 300) -> str:
     """The publisher's own public teaser, trimmed to whole sentences (≤ limit chars)."""
     t = clean_text(text)
@@ -1064,7 +1084,9 @@ def build_item(rec: dict, first_seen: str | None, issues: dict) -> dict:
     seen_day = site_day(first_seen)      # its Central day: a story first seen at 8 PM is that day's, not tomorrow's
     date = issue_date if issue_date and issue_date <= seen_day else seen_day
     title = rec.get("title") or title_from_slug(rec.get("slug") or "")
-    summary = rec.get("subtitle") or rec.get("teaser") or ""
+    # (a department's description runs its first heading into the text: the stored ones are put right here too)
+    teaser = unglue_heading(rec.get("teaser")) if rec.get("department") else rec.get("teaser")
+    summary = rec.get("subtitle") or teaser or ""
     lang = detect_lang(f"{title} {summary}", prior=PUBS[pub]["lang"])
     if lang not in ("en", "es", "fr"):
         lang = PUBS[pub]["lang"]
@@ -1080,7 +1102,7 @@ def build_item(rec: dict, first_seen: str | None, issues: dict) -> dict:
         "author": rec.get("author"),
         "author_location": rec.get("author_location"),
         "subtitle": rec.get("subtitle"),
-        "teaser": rec.get("teaser"),
+        "teaser": teaser,
         "free": rec.get("free"),
         "online_exclusive": bool(rec.get("online_exclusive")),
         "department": bool(rec.get("department")),
@@ -1385,6 +1407,10 @@ def _run(args) -> None:
     # The editor's letter ("Letter from the Editor" / "Carta de Bienvenida") carries the portrait magazine
     # cover as its picture: a letter thumbnail the story-page step made counts as the issue's cover too.
     stats["covers"] += adopt_covers(recs, issues)
+    # a department an earlier run stored with its heading run into the text (unglue_heading) is put right once, here:
+    # an older issue's pages are not asked again
+    touched |= {i for i, r in recs.items()
+                if r.get("department") and unglue_heading(r.get("teaser")) != clean_text(r.get("teaser"))}
     new_items = []
     for iid in touched:
         r = recs[iid]

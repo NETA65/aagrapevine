@@ -397,7 +397,7 @@ export default function (eleventyConfig, helpers) {
   eleventyConfig.addFilter("homeVideos", (items, n = 4, ...shown) => {
     const now = Date.now();
     const skip = new Set(shown.flat().filter(Boolean).map(titleKey));
-    const list = arr(items).filter((v) => alive(v) && v.extra && v.extra.video_id).sort(byNewest);
+    const list = arr(items).filter((v) => alive(v) && v.extra && v.extra.video_id && !v.extra.no_embed).sort(byNewest); // no_embed: YouTube only (config/site.yml)
     const onWatch = (v) => WATCH_DEFAULT_KINDS.includes(videoKind(v));
     const fresh = list.filter((v) => !v.extra.is_short && !skip.has(titleKey(v)));
     let pool = [...fresh.filter(onWatch), ...fresh.filter((v) => !onWatch(v))];

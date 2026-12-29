@@ -150,6 +150,9 @@
   "shop.sheet_decision": { "en": "The group's decision", "es": "Decisión del grupo" },
   "shop.sheet_date": { "en": "Date", "es": "Fecha" },
 
+  "shop.old_forms": { "en": "The forms marked “{mark}” were printed before the prices changed on {date}. For a 1-year subscription, use the price on this page or in the store.", "es": "Los formularios marcados «{mark}» se imprimieron antes del cambio de precios del {date}. Para una suscripción de 1 año, usa el precio de esta página o de la tienda." },
+  "shop.old_catalogs": { "en": "A catalog marked “{mark}” was printed before the prices changed on {date}. For subscriptions and books, use the prices on this page or in the store.", "es": "Un catálogo marcado «{mark}» se imprimió antes del cambio de precios del {date}. Para suscripciones y libros, usa los precios de esta página o de la tienda." },
+
   "shop.nav_special": { "en": "Specialty items", "es": "Artículos especiales" },
   "shop.special_eyebrow": { "en": "Specialty items", "es": "Artículos especiales" },
   "shop.special_title": { "en": "Calendars, planners & cards", "es": "Calendarios, agendas y tarjetas" },

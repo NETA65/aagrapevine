@@ -346,6 +346,8 @@
 # with that one sentence corrected for the new prices of January 1, 2027 ("less than 10 cents a day" — true at $29.99
 # and at $34.00 a year) — so the Spanish page keeps this translation before and after the file on Drive is changed.
 "Grapevine and La Viña — ways to carry the message": { es: "Grapevine y La Viña — formas de llevar el mensaje" }
+? "A living list of simple ways members, groups and districts can support Grapevine and La Viña and carry the message. Take what works for your group, and share what works at the next committee meeting so everyone can learn from it. Why it matters. A meeting in print, every day. Grapevine and La Viña reach millions of people through the magazines, the Daily Quote, the podcast, magazine content on…"
+: { es: "Una lista viva de formas sencillas en que los miembros, los grupos y los distritos pueden apoyar a Grapevine y La Viña y llevar el mensaje. Toma lo que le sirva a tu grupo y comparte lo que funcione en la próxima reunión del comité, para que todos aprendamos." }
 ? "A living list of simple ways members, groups and districts can support Grapevine and La Viña and carry the message. Take what works for your group, and share what works at the next committee meeting so everyone can learn from it. Why it matters A meeting in print, every day. Grapevine and La Viña reach millions of people through the magazines, the Daily Quote, the podcast, magazine content on…"
 : { es: "Una lista viva de formas sencillas en que los miembros, los grupos y los distritos pueden apoyar a Grapevine y La Viña y llevar el mensaje. Toma lo que le sirva a tu grupo y comparte lo que funcione en la próxima reunión del comité, para que todos aprendamos." }
 ? "A living list of simple ways members, groups and districts can support Grapevine and La Viña and carry the message. Take what works for your group, and share what works at the next committee meeting so everyone can learn from it. Why it matters **A meeting in print, every day.** Grapevine and La Viña reach millions of people through the magazines, the Daily Quote, the podcast, magazine content on…"
@@ -732,7 +734,7 @@
 "Poster de la App (8.5 x 11)": { en: "App Poster (8.5 x 11)" }
 "Aplicaciones de La Viña y Grapevine": { en: "La Viña and Grapevine Apps" }
 "Descarga de Audios": { en: "Audio Downloads" }
-"Libro Bajo el Mismo Techo": { en: "Book: Under the Same Roof" }
+"Libro Bajo el Mismo Techo": { en: "Book: One Big Tent" }
 # Twelve Steps and Twelve Traditions quotes on La Viña stories: the official English wording and the
 # English-edition page (Step Seven p. 73, Step Eight p. 79 — checked against aa.org's PDFs 2026-09-24)
 "“Nos enfrentamos con aquellos graves defectos de carácter que originalmente nos convirtieron en bebedores problema, defectos que tenemos que intentar remediar...” -Doce Pasos y Doce Tradiciones, pág. 71": { en: "“…we reluctantly come to grips with those serious character flaws that made problem drinkers of us in the first place, flaws which must be dealt with…” -Twelve Steps and Twelve Traditions, p. 73" }
@@ -746,3 +748,83 @@
 # What's New, the district and Area reports (report.js), the RSS feeds; the monthly e-mail: send_digest.py
 # tidy_brackets)
 "XLII REUNIÓN DE A.A. ZONA NORTE DE TEXAS ( A.A. Un Camino a la vida )": { en: "XLII North Texas Zone A.A. Gathering (A.A. A Way of Life)", es: "XLII Reunión de A.A. Zona Norte de Texas ( A.A. Un camino a la vida )" }
+
+# --- Round 62: checked by hand 2026-12-29 (whole-site review) -----------------------------------------------------
+# The questions of Grapevine's 2027 themes on /contribute/ (its editorial calendar)
+? "What are some challenges you have getting older in AA? Are you in assisted living? How do you get to AA meetings? How do you stay connected to the Fellowship? Did you get sober later in life? Do you do service reaching out to senior members? Share your experiences"
+: { es: "¿Qué desafíos tienes al envejecer en AA? ¿Vives en una residencia con asistencia? ¿Cómo llegas a las reuniones de AA? ¿Cómo te mantienes conectado con la Comunidad? ¿Lograste la sobriedad ya mayor? ¿Haces servicio para acercarte a los miembros mayores? Comparte tus experiencias." }
+? "Did you come into AA at an early age? What was that like? What were the challenges? Do you go to Young People’s AA (YPAA) meetings, dances or conferences? How have they helped you?"
+: { es: "¿Llegaste a AA siendo muy joven? ¿Cómo fue? ¿Cuáles fueron los desafíos? ¿Vas a reuniones, bailes o conferencias de jóvenes en AA (YPAA)? ¿Cómo te han ayudado?" }
+? "Did you ever serve in the military sober? Were you ever stationed overseas or on a ship while trying to stay sober? What were AA meetings like in the military? What were some of the challenges? Did you find AA while serving? Tell us about being in AA while serving your country."
+: { es: "¿Hiciste alguna vez el servicio militar estando sobrio? ¿Te destinaron al extranjero o a un barco mientras tratabas de mantenerte sobrio? ¿Cómo eran las reuniones de AA en las fuerzas armadas? ¿Cuáles fueron algunos de los desafíos? ¿Encontraste AA mientras servías? Cuéntanos cómo es estar en AA mientras sirves a tu país." }
+? "Do you live far from AA meetings? Are you a loner? Stationed far away? Do you have a language or cultural barrier? Are you homebound? Do you use online meetings? Are you involved in Remote Community service? Tell us how you stay sober."
+: { es: "¿Vives lejos de las reuniones de AA? ¿Eres un miembro solitario? ¿Estás destinado en un lugar lejano? ¿Tienes una barrera de idioma o cultural? ¿No puedes salir de casa? ¿Usas reuniones en línea? ¿Participas en el servicio de Comunidades Remotas? Cuéntanos cómo te mantienes sobrio." }
+? "December is a great time of year to reach out to alcoholics and help others. What are the ways you stay sane and grateful during the holidays and New Year’s? Share your best sober holiday stories!"
+: { es: "Diciembre es una excelente época para tender la mano a los alcohólicos y ayudar a otros. ¿Qué haces para mantener la cordura y la gratitud durante las fiestas y el Año Nuevo? ¡Comparte tus mejores historias de fiestas sobrias!" }
+"Young & Sober": { es: "Jóvenes y sobrios" }
+? "Have thoughtful ideas about meetings, sponsorship, sobriety, Traditions or anything AA? Tell us how you really feel. “What’s On Your mind?” is one of our most popular columns. This is your chance to share exactly what’s on your mind. We want to know."
+: { es: "¿Tienes ideas sobre las reuniones, el padrinazgo, la sobriedad, las Tradiciones o cualquier tema de AA? Dinos lo que de verdad piensas. «¿En qué estás pensando?» es una de nuestras columnas más populares. Esta es tu oportunidad de contar exactamente lo que piensas. Queremos saberlo." }
+"What’s on Your Mind?": { es: "¿En qué estás pensando?" }
+"What's On Your Mind?": { es: "¿En qué estás pensando?" }
+"Longtime Members!": { es: "¡Miembros con muchos años en AA!" }
+# La Viña's suggested topics (the Ninth Step's "reparación" is an amends)
+"Una reparación de Noveno Paso que cambió mi vida": { en: "A Ninth Step Amends That Changed My Life" }
+"Una anécdota de tus primeros 90 días": { en: "An Anecdote from Your First 90 Days" }
+# Grapevine stories, January 2027
+"Fake it till you make it": { es: "Fíngelo hasta que lo logres" }
+"Waking Up Free": { es: "Despertar libre" }
+"My Mayflower Moment": { es: "Mi momento Mayflower" }
+"Wakeup Call": { es: "Una llamada de atención" }
+"Sister Act": { es: "Cambio de hábito" }
+"Sober at 18": { es: "Sobria a los 18" }
+"Sober at 16": { es: "Sobria a los 16" }
+"Putting Down Roots": { es: "Echar raíces" }
+"With willingness and an open mind, an agnostic shares her journey with prayer, belief and “God’s will.” It’s all in the seeking": { es: "Con buena voluntad y la mente abierta, una agnóstica comparte su camino con la oración, la fe y la «voluntad de Dios». Todo está en la búsqueda" }
+"Prayer and acceptance guides a longtimer as she tries to help and show love to a dear sibling living on the streets": { es: "La oración y la aceptación guían a una veterana mientras trata de ayudar y mostrar amor a un hermano querido que vive en la calle" }
+"Haunted by drinking and long-held secrets, his journey into AA was a spiritual passage to freedom and truth": { es: "Atormentado por la bebida y por secretos guardados durante mucho tiempo, su camino en AA fue un paso espiritual hacia la libertad y la verdad" }
+"Empty of hope, he had a moment near 16th & Bridge Streets. Unknown to him, more would be revealed": { es: "Sin esperanza, vivió un momento especial cerca de las calles 16 y Bridge. Aún no lo sabía, pero más le sería revelado" }
+"Young, desperate and living in a railyard, she wanted to stop drinking but couldn’t. One day a light came on": { es: "Joven, desesperada y viviendo en un patio de trenes, quería dejar de beber pero no podía. Un día se le encendió una luz" }
+"A newcomer gets a crash course in love, service and friendship. And much of it happened on the road to get sober": { es: "Un recién llegado recibe un curso intensivo de amor, servicio y amistad. Y gran parte ocurrió en el camino a la sobriedad" }
+# La Viña stories, January–February 2027
+"Soltando": { en: "Letting Go" }
+"Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado": { en: "Leaving her son broke her heart, but she knew she had to recover to walk by his side again" }
+"Desencadenado": { en: "Unchained" }
+"Echando raíces": { en: "Putting Down Roots" }
+"Por los suelos": { en: "At Rock Bottom" }
+"Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver": { en: "Sharing helped her heal, and also recognize what she couldn't see before" }
+"Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él": { en: "His mother managed to free him from jail; from alcohol, he would have to free himself" }
+"La paz comienza cuando deja de huir de sí misma": { en: "Peace begins when she stops running from herself" }
+"Llegar a una reunión borracho, no fue impedimento para sentir la fuerza del grupo": { en: "Arriving drunk at a meeting didn't keep him from feeling the strength of the group" }
+"Una madre, desesperada, le rezaba al Cristo morado pidiendo que salve a su hijo": { en: "A desperate mother prayed to the Purple Christ, asking him to save her son" }
+? "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos."
+: { en: "Dear readers, greetings from Cirilo S. I am an alcoholic. Today I am sober thanks to God and the help of Alcoholics Anonymous." }
+# Titles of older 2026 stories
+"Reporting For Duty": { es: "Lista para el servicio" }
+"Sober for half a century, God is always in her life": { es: "Sobria desde hace medio siglo, Dios siempre está en su vida" }
+"Keeping myself in check": { es: "Mantenerme a raya" }
+"Giving Back": { es: "Devolver lo ajeno" }
+"Giving It Away": { es: "Pasarlo a otros" }
+"Relapse At 58": { es: "Recaída a los 58" }
+"Priceless": { es: "No tiene precio" }
+"Not Drinking. Not in AA.": { es: "Sin beber. Sin AA." }
+"Me & Dude": { es: "Dude y yo" }
+"Nochebuena sobria": { en: "A Sober Christmas Eve" }
+"Primeras fiestas": { en: "First Holidays" }
+'Del artículo “Primeras fiestas", edición de noviembre/diciembre de 2026.': { en: "From the article “First Holidays”, November / December 2026 edition." }
+"Su sobriedad se convirtió en su prioridad, siguiendo las sugerencias de AA y el ejemplo de sus compañeros": { en: "His sobriety became his priority, following AA's suggestions and the example of his fellow members" }
+# Documents (La Viña's own edition of One Big Tent is "Bajo el Mismo Techo")
+"One Big Tent": { es: "Bajo el Mismo Techo" }
+"Sold-out book is Back in stock!": { es: "¡El libro que estaba agotado ya está disponible de nuevo!" }
+# (the Spanish P-52 on our Drive, in its own cover's words)
+"SP-52 AA Grapevine Meeting in Print ONLINE": { es: "SP-52 Grapevine y La Viña: nuestras reuniones impresas y en otros medios" }
+"Pautas para Colaborar con LV": { en: "Guidelines for Contributing to LV" }
+# AA Grapevine's podcast, Season 11, Episodes 24 and 26 (the whole summaries, as the sync stores them)
+"Sobriety Squabble": { es: "Concurso de sobriedad" }
+? "A special treat for the last episode of 2026: A game show of AA trivia. Don is the game show host and the Ink Stained Wretches go up against the Pod People — Chris, Jon and Paola from Grapevine and La Viña magazines vs. Olis, Sam and Bob from the Half Hour Variety Hour podcast. Play along. If you enjoy this podcast, please tell at least one friend. Word of mouth is the best way to communicate…"
+: { es: "Un regalo especial para el último episodio de 2026: un concurso de preguntas sobre AA. Don es el presentador, y los «Ink Stained Wretches» se enfrentan a los «Pod People»: Chris, Jon y Paola, de las revistas Grapevine y La Viña, contra Olis, Sam y Bob, del podcast Half Hour Variety Hour. Juega con ellos. Si te gusta este podcast, cuéntaselo al menos a un amigo. El boca a boca es la mejor manera de comunicar…" }
+? "Robert's drinking turned to just maintenance, trying to avoid the shakes and feeling sick. Helpless and exhausted he sought medical help and was gently introduced to AA. He tells Olis and Sam that though he \"drunked out\" of college, in sobriety he's been able to earn a master degree. The three talk about living amends as well. In Listener Feedback we hear from Brad, Trevor, Anne, Barbara and Don…"
+: { es: "Robert ya solo bebía para mantenerse, para evitar los temblores y no sentirse enfermo. Desesperado y agotado, buscó ayuda médica y allí le presentaron AA con delicadeza. Les cuenta a Olis y Sam que, aunque dejó la universidad por la bebida, en sobriedad ha podido obtener una maestría. Los tres hablan también de las enmiendas vivas. En los comentarios de los oyentes escuchamos a Brad, Trevor, Anne, Barbara y Don…" }
+# La Viña's Daily Quotes of December 2026 on Instagram (single sentences: "garantiza de" is "protects from")
+"Haciendo este servicio, si algo más nos fallara, esto nos garantiza de una próxima recaída.": { en: "By doing this service, if anything else should fail us, this protects us from another relapse." }
+"Hoy necesito darle fuerza y vida a las palabras que dejó nuestro cofundador, el Dr. Bob: Amor y servicio.": { en: "Today I need to give strength and life to the words left by our co-founder, Dr. Bob: Love and service." }
+"Hoy necesito darle fuerza y vida a las palabras que dejó nuestro cofundador, el Dr. Bob…": { en: "Today I need to give strength and life to the words left by our co-founder, Dr. Bob…" }

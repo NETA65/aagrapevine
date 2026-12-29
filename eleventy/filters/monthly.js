@@ -163,6 +163,8 @@ export function monthLabel(key, lang) {
   const y = key.slice(0, 4);
   return lang === "es" ? `${monthName(key, "es")} de ${y}` : `${monthName(key, "en")} ${y}`;
 }
+/** A date that never breaks between its month and its day ("stories due Dec | 15"): the posters' deadlines */
+export const dayNoBreak = (s) => String(s ?? "").replace(/(\p{Lu}\p{L}{2,}) (?=\d{1,2}\b)/gu, "$1\u00a0").replace(/(\d{1,2}(?:\.º)?) de (?=\p{L})/gu, "$1\u00a0de\u00a0");
 /** "Oct 1" / "1 de octubre" (+ year when it is not `year`) */
 export function shortDate(ymd, lang, year) {
   if (!ymd) return "";
@@ -756,8 +758,8 @@ export function monthModel(key, db = {}, carry = {}, site = {}, lang = "en", now
 
   /* Density: how much the poster holds (the CSS tightens type for busy months; every date of the month is on the
      poster — round 26b —, and the page's fit, assets/js/monthly.js, sizes the type and places the blocks so they
-     all fit). La Viña's deadlines are on the Spanish poster only (one compact line each), with its topics;
-     Grapevine's topics on the English poster
+     all fit). La Viña's deadlines are on both posters (one compact row each; its topics on the Spanish one
+     only); Grapevine's topics on the English poster
      (posterGvTopics: macros/monthly.njk story()) where its deadlines leave room — fewer than two (each comes with
      its prompt) — and the poster stays "roomy" with them: three more lines on a fuller poster would make all of
      its type smaller (the poster's fit, assets/js/monthly.js: December 2026's 21.75px → 18.25px), and a "snug" one
@@ -769,7 +771,7 @@ export function monthModel(key, db = {}, carry = {}, site = {}, lang = "en", now
   const isCurrent = key === today.slice(0, 7);
   const extras = offers.filter((o) => !(isCurrent && o.past)).length + (price ? 1 : 0);
   const base = deadlines.length * 3 + Math.min(tips.length, 3) * 2 + botm.length * 1.5 + (dates.length + extras) * 1.2 + weekly.length
-    + (L === "es" ? 2 + lvDeadlines.length * 2 : 0);
+    + (L === "es" ? 2 + lvDeadlines.length * 2 : lvDeadlines.length * 2);
   const posterGvTopics = L !== "es" && gvTopicList.length > 0 && deadlines.length < 2 && base + 2 <= 15;
   const load = base + (posterGvTopics ? 2 : 0);
   const density = load > 20 ? "dense" : load > 15 ? "snug" : "roomy";
@@ -1054,7 +1056,7 @@ export function posterEm(s, x) {
     if (c >= 97 && c <= 122) w += F.low[c - 97] * F.wLow[x.wt];
     else if (c >= 65 && c <= 90) w += F.up[c - 65] * F.wUp[x.wt];
     else if (c >= 48 && c <= 57) w += F.digit * F.wLow[x.wt];
-    else if (ch === " ") w += F.space[x.wt];
+    else if (ch === " " || ch === "\u00a0") w += F.space[x.wt];
     else w += F.marks[ch] || F.narrow;
     n++;
   }
@@ -1065,7 +1067,7 @@ export function posterEm(s, x) {
  *  a line broken at a space or after a hyphen or a dash (where Chrome breaks "lending-library" too); a word longer than
  *  the line (an e-mail address: overflow-wrap) on as many lines as it needs. 0 for no text. */
 export function posterLines(s, width, x, T) {
-  const text = clean(s);
+  const text = String(s ?? "").split("\u00a0").map(clean).join("\u00a0");   // (a no-break space stays one: dayNoBreak)
   if (!text) return 0;
   const px = x.size * T * (x.face === "display" && x.size * T < 30 ? 1.02 : 1);
   const space = (POSTER_FACES[x.face].space[x.wt] / 1000 + (x.ls || 0)) * px;
@@ -1119,7 +1121,7 @@ export function posterBlocks(m, site, t, T) {
   // rule between two; the theme, Grapevine's own words under a machine-translated one, the issue and the day
   const compact = (rows, w) => rows.map((r, i) => ({ h: (i ? 9 : 2) + 7 + text(r.theme, w, X.cTheme)
     + (r.orig ? 1 + text(r.orig, w, X.cOrig) : 0) + 6 + text(r.due, w, X.cDue) }));
-  const dueLine = (d, sep) => `${tt("monthly.for_issue", { issue: d.issueLabel })}${sep}${tt("monthly.due", { date: d.dueLabel })}`;
+  const dueLine = (d, sep) => `${tt("monthly.for_issue", { issue: d.issueLabel })}${sep}${tt("monthly.due", { date: dayNoBreak(d.dueLabel) })}`;
   const machineNote = (w) => ({ mt: 10, h: text(tt("read.mt_note_en"), w, X.mtnote) });
 
   const story = (w) => {
@@ -1138,10 +1140,17 @@ export function posterBlocks(m, site, t, T) {
       if ((m.deadlines || []).length) {
         items.push(...m.deadlines.map((d, i) => ({ h: (i ? 14 : 2) + text(d.theme, w, X.dlTheme)
           + (d.hook ? 4 + text(d.hook, w, X.dlLine) : 0) + 6 + text(dueLine(d, " — "), w, X.dlLine) + 12 })));
-      } else items.push({ h: text(tt("monthly.no_deadlines"), w, X.note) });
+      } else if (!(m.lvDeadlines || []).length) items.push({ h: text(tt("monthly.no_deadlines"), w, X.note) });
+      // La Viña's of the month in one compact row (as Grapevine's on the Spanish poster), its English words under its
+      // theme and its address after it: first in a month with hers alone (then that Grapevine has none, 12px above it),
+      // else after Grapevine's and where to send those
+      const lv = (m.lvDeadlines || []).length ? [sub(tt("monthly.lv_spanish"), w), ...compact(m.lvDeadlines.map((d) => ({ theme: d.theme,
+        orig: d.gloss || "", due: dueLine(d, " — ") })), w), { mt: 10, h: text(tt("monthly.lv_send", { email: links.lv_email_editorial }), w, X.send) }] : [];
+      if (lv.length && !(m.deadlines || []).length) items.push(...lv, { mt: 12, h: text(tt("monthly.gv_any_topic"), w, X.note) });
       if (m.posterGvTopics) items.push(sub(tt("monthly.gv_topics"), w), ...topics((m.gvTopics || []).map((x) => x.text), w));
       items.push({ mt: 10, h: text(tt("monthly.submit_line", { email: links.gv_email_editorial }), w, X.send) });
-      if (m.density === "roomy") items.push({ mt: 10, h: text(tt("monthly.lv_nudge", { email: links.lv_email_editorial }), w, X.nudge) });
+      if (lv.length && (m.deadlines || []).length) items.push(...lv);
+      if (m.density === "roomy" && !(m.lvDeadlines || []).length) items.push({ mt: 10, h: text(tt("monthly.lv_nudge", { email: links.lv_email_editorial }), w, X.nudge) });
     }
     return posterStack(items);
   };
@@ -1258,6 +1267,7 @@ export function posterBlocks(m, site, t, T) {
 export const POSTER_START_PX = { roomy: 25, snug: 23, dense: 21.5, es: 21, esBusy: 18, esBusyRows: 9 };
 export function posterStartPx(m, t) {
   if (m && m.lang === "es") return ((m.dates || []).length + posterExtras(m, t).length >= POSTER_START_PX.esBusyRows ? POSTER_START_PX.esBusy : POSTER_START_PX.es);
+  if (m && (m.lvDeadlines || []).length) return POSTER_START_PX.es;   // (an English poster with La Viña's deadline: .mp-lvdl)
   return POSTER_START_PX[m && m.density] || POSTER_START_PX.snug;
 }
 
@@ -1816,6 +1826,7 @@ export default function (eleventyConfig, helpers) {
   // noviembre…" — {{ meeting.next.start | fmtDate(lang, "long") | midSentence(lang) }} (app.js GV.meetingLines
   // writes it the same way when it rolls the line on)
   eleventyConfig.addFilter("midSentence", (s, lang) => midSentence(s, lang));
+  eleventyConfig.addFilter("dayNoBreak", dayNoBreak);
   eleventyConfig.addFilter("mpMonths", (db, carry, site, lang) => months(db, carry, site, lang));
   eleventyConfig.addFilter("mpMonth", (key, db, carry, site, lang) => model(key, db, carry, site, lang));
   // This month's live extras (the hub's "This month" card, the current month's page): {% set nx = db | mpNow(site, lang) %}

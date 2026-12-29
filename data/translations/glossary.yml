@@ -88,6 +88,11 @@ keep:
   - University Park
   - Mesquite
   - Longview
+  # Places of La Viña's writers that are also everyday Spanish words ("Hermosillo" became "Beautiful",
+  # "Fresno, CA" became "ash, CA", "Del Valle, TX" became "from the valley, TX")
+  - Hermosillo
+  - Fresno
+  - Del Valle, TX
   # Co-founders (anonymity: first name + initial only)
   - Bill W.
   - Dr. Bob
@@ -133,6 +138,9 @@ terms:
   - { en: "sponsee", es: "ahijado" }
   - { en: "sponsee", es: "ahijada", only: en }
   - { en: "newcomer", es: "recién llegado" }
+  # titles of La Viña stories its Daily Quotes name ("remove your hand", "safe port")
+  - { en: "Extend Your Hand", es: "Extiéndele la Mano", only: en, exact: true }
+  - { en: "Safe Harbor", es: "Puerto Seguro", only: en, exact: true }
   - { en: "newcomers", es: "recién llegados" }
   - { en: "experience, strength and hope", es: "experiencia, fortaleza y esperanza" }
   - { en: "experience, strength, and hope", es: "experiencia, fortaleza y esperanza", only: es }

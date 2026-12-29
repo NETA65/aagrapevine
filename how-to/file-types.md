@@ -70,7 +70,7 @@ Three facts explain most of this page:
   `PRIVATE`, `PRIVADO`, `(Responses)`, `(Respuestas)` or `wrong size`, and the leftovers computers make
   (`desktop.ini`, `Thumbs.db`, `~$…` lock files).
 
-Where Drive files show up (site address `https://neta65.github.io/aagrapevine`; the Spanish pages add `/es`):
+Where Drive files show up (site address `https://grapevine.neta65.org`; the Spanish pages add `/es`):
 
 | Page | English | Spanish |
 |---|---|---|

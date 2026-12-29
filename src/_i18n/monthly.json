@@ -26,6 +26,7 @@
   "monthly.gv_topics": { "en": "Any time, Grapevine is looking for stories about", "es": "En cualquier momento, Grapevine busca historias en inglés sobre" },
   "monthly.lv_send": { "en": "Send it to {email}", "es": "Envíala a {email}" },
   "monthly.lv_nudge": { "en": "Writing in Spanish? La Viña wants your story too: {email}", "es": "¿Escribes en español? La Viña también quiere tu historia: {email}" },
+  "monthly.gv_any_topic": { "en": "No Grapevine theme closes this month: the magazine welcomes stories on any AA topic all year.", "es": "Este mes no cierra ningún tema de Grapevine: la revista recibe historias sobre cualquier tema de AA todo el año." },
   "monthly.gv_english": { "en": "Grapevine", "es": "Grapevine (en inglés)" },
   "monthly.lv_spanish": { "en": "La Viña (in Spanish)", "es": "La Viña" },
   "monthly.botm": { "en": "Book of the Month", "es": "Libro del mes" },

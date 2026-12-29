@@ -827,7 +827,8 @@ class Built(unittest.TestCase):
         xml = (SITE_DIR / "sitemap.xml").read_text(encoding="utf-8")
         locs = [html.unescape(u) for u in re.findall(r"<loc>([^<]*)</loc>", xml)]
         cls.base = min(locs, key=len).rstrip("/")                      # (the English home page's address)
-        cls.prefix = re.sub(r"^https?://[^/]+", "", cls.base)          # ("/aagrapevine" of a project site, else "")
+        home = (SITE_DIR / "index.html").read_text(encoding="utf-8")   # the folder the build is for ("/aagrapevine", the
+        cls.prefix = re.search(r'<link rel="stylesheet" href="([^"]*)/assets/css/main\.', home).group(1)      # Code check's; else "")
         cls.locs = [u[len(cls.base):] for u in locs]
         cls.pages = {}
         for f in SITE_DIR.rglob("*.html"):
@@ -944,6 +945,17 @@ class Built(unittest.TestCase):
                            *(rf'<meta name="{k}" content="([^"]*)"' for k in ("twitter:card", "twitter:title", "twitter:description", "twitter:image"))):
                     self.assertTrue(self.tag(u, rx), rx)
                     self.assertEqual(self.tag(u, rx), self.tag(target, rx), rx)
+
+    def test_no_page_and_no_poster_gives_the_github_address(self):
+        """(round 62) The site's address is grapevine.neta65.org: a page's own address and the one a poster prints never
+        say github.io (a post may name any address in its words)."""
+        posters = 0
+        for u, page in self.pages.items():
+            on_posters = re.findall(r'<span class="mp-url">(.*?)<span class="mp-scan">', page, re.S)
+            posters += len(on_posters)
+            for own in re.findall(r'<link rel="canonical" href="([^"]*)"', page) + on_posters:
+                self.assertNotIn("github.io", own, u)
+        self.assertGreater(posters, 20)
 
     def test_the_names_of_the_pages(self):
         """(round 43) og:title is the page's name in its tab, the site's name aside (the tail, after the last " · "); the tail
