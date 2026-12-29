@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29T02:57:03Z",
- "updated": "2026-12-29T02:57:03Z",
+ "generated": "2026-12-29T08:02:52Z",
+ "updated": "2026-12-29T08:02:52Z",
  "fixture": false,
  "sources": [
   {
@@ -8,8 +8,8 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2026-12-29T02:55:25Z",
-   "attempted": "2026-12-29T02:55:25Z",
+   "updated": "2026-12-29T08:02:28Z",
+   "attempted": "2026-12-29T08:02:28Z",
    "count": 1246,
    "new_7d": 1,
    "error": null,
@@ -137,8 +137,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2026-12-29T02:55:25Z",
-   "attempted": "2026-12-29T02:55:25Z",
+   "updated": "2026-12-29T08:02:28Z",
+   "attempted": "2026-12-29T08:02:28Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -161,8 +161,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2026-12-29T02:55:25Z",
-   "attempted": "2026-12-29T02:55:25Z",
+   "updated": "2026-12-29T08:02:28Z",
+   "attempted": "2026-12-29T08:02:28Z",
    "count": 29,
    "new_7d": 2,
    "error": null,
@@ -216,8 +216,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2026-12-29T02:56:46Z",
-   "attempted": "2026-12-29T02:56:46Z",
+   "updated": "2026-12-29T08:02:50Z",
+   "attempted": "2026-12-29T08:02:50Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -373,8 +373,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2026-12-29T02:55:29Z",
-   "attempted": "2026-12-29T02:55:29Z",
+   "updated": "2026-12-29T08:02:47Z",
+   "attempted": "2026-12-29T08:02:47Z",
    "count": 331,
    "new_7d": 3,
    "error": null,
@@ -391,28 +391,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 276,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2026-12-29T02:55:29Z"
+      "updated": "2026-12-29T08:02:47Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 47,
       "latest": "2026-12-25T05:15:00Z",
-      "updated": "2026-12-29T02:55:29Z"
+      "updated": "2026-12-29T08:02:47Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 8,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2026-12-29T02:55:29Z"
+      "updated": "2026-12-29T08:02:47Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-27T14:42:24Z",
     "discovered_feeds": [],
-    "seconds": 3.9,
+    "seconds": 3.7,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -652,8 +652,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2026-12-29T02:57:01Z",
-   "attempted": "2026-12-29T02:57:01Z",
+   "updated": "2026-12-29T08:02:44Z",
+   "attempted": "2026-12-29T08:02:44Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -661,12 +661,12 @@
     "fetched": 2,
     "parsed": 2,
     "requests": 2,
-    "today": "2026-12-28",
-    "new": 0
+    "today": "2026-12-29",
+    "new": 2
    },
    "changes": {
-    "added": 0,
-    "removed": 0,
+    "added": 2,
+    "removed": 2,
     "held": 0
    },
    "held": null
@@ -683,6 +683,12 @@
  "quote_days": {
   "goal": "05:30",
   "days": [
+   {
+    "day": "2026-12-29",
+    "goal_at": "2026-12-29T11:30:00Z",
+    "gv": "2026-12-29T08:02:33Z",
+    "lv": "2026-12-29T08:02:44Z"
+   },
    {
     "day": "2026-12-28",
     "goal_at": "2026-12-28T11:30:00Z",
@@ -718,12 +724,6 @@
     "goal_at": "2026-12-23T11:30:00Z",
     "gv": "2026-12-23T08:02:36Z",
     "lv": "2026-12-23T08:02:47Z"
-   },
-   {
-    "day": "2026-12-22",
-    "goal_at": "2026-12-22T11:30:00Z",
-    "gv": "2026-12-22T08:19:39Z",
-    "lv": "2026-12-22T08:03:04Z"
    }
   ]
  },
@@ -731,7 +731,7 @@
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2026-12-29T02:55:25Z",
+  "drive_attempted": "2026-12-29T08:02:28Z",
   "articles_attempted": "2026-12-28T18:00:58Z",
   "unrecognized": 0,
   "issues": [
@@ -1127,7 +1127,7 @@
  ],
  "items": [],
  "spotlight": {
-  "today": "2026-12-28",
+  "today": "2026-12-29",
   "home_days": 60,
   "list_days": [
    60,
