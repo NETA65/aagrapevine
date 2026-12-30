@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T08:11:46Z",
+ "updated": "2026-12-30T15:19:08Z",
  "fixture": false,
  "items": [
   {
@@ -154,6 +154,66 @@
    },
    "machine": [],
    "is_new": false
+  },
+  {
+   "id": "drive:13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB/view",
+   "title": "Temas de LV 2027 2026",
+   "summary": "",
+   "lang": "es",
+   "date": "2026-12-30",
+   "first_seen": "2026-12-30T15:19:08Z",
+   "image": "https://lh3.googleusercontent.com/d/13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB",
+    "mime": "application/pdf",
+    "name": "Temas_de_LV_2027_2026.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB/view",
+    "preview_url": "https://drive.google.com/file/d/13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB",
+    "thumb_url": "https://lh3.googleusercontent.com/d/13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "3:34 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "Topics of LV 2027 2026",
+     "es": "Temas de LV 2027 2026"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
   },
   {
    "id": "drive:1pSmuvQZm543HBf9I7Qbauk3GH0nBbjid",
@@ -1317,7 +1377,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "drive:16elK1_dUFIgveN9WjUkh6-riQGFtizmu",
@@ -1377,7 +1437,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "drive:1Gq0XacElT4okZODEkjPJ2jxMncOnT4EC",

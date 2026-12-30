@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:19:45Z",
+ "updated": "2026-12-30T15:21:16Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17214,
-   "posts": 4161,
+   "followers": 17221,
+   "posts": 4163,
    "owner_id": "48108439509",
-   "checked": "2026-12-30T01:18:34Z",
+   "checked": "2026-12-30T15:19:53Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -18,14 +18,186 @@
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2444,
-   "posts": 3186,
+   "followers": 2446,
+   "posts": 3188,
    "owner_id": "48275839129",
-   "checked": "2026-12-30T01:18:37Z",
+   "checked": "2026-12-30T15:19:55Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhktZOhjrUE",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhktZOhjrUE/",
+   "title": "Each week, AA Grapevine holds an open virtual AA meeting with a host and two speakers.",
+   "summary": "Each week, AA Grapevine holds an open virtual AA meeting with a host and two speakers. To join the meeting live on Wednesdays at Noon Eastern, use Zoom code 871 2036 8287 with password 238047 Wednesday's not a good time? Catch the meeting on our new podcast and on YouTube. The podcast respects anonymity and is available on major platforms. To support the Grapevine Weekly Open AA Meeting Podcast…",
+   "lang": "en",
+   "date": "2026-12-30T13:00:23Z",
+   "first_seen": "2026-12-30T15:21:16Z",
+   "image": "/assets/cache/ig/DhktZOhjrUE.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhktZOhjrUE",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhktZOhjrUE.webp",
+    "embed_url": "https://www.instagram.com/p/DhktZOhjrUE/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhktZOhjrUE/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Each week, AA Grapevine holds an open virtual AA meeting with a host and two speakers.",
+     "es": "Cada semana, AA Grapevine celebra una reunión virtual de AA abierta con un anfitrión y dos oradores."
+    },
+    "summary": {
+     "en": "Each week, AA Grapevine holds an open virtual AA meeting with a host and two speakers. To join the meeting live on Wednesdays at Noon Eastern, use Zoom code 871 2036 8287 with password 238047 Wednesday's not a good time? Catch the meeting on our new podcast and on YouTube. The podcast respects anonymity and is available on major platforms. To support the Grapevine Weekly Open AA Meeting Podcast…",
+     "es": "Cada semana, AA Grapevine celebra una reunión virtual de AA abierta con un anfitrión y dos oradores. Para unirse a la reunión en vivo los miércoles al mediodía (hora del Este), utilice el código Zoom 871 2036 8287 con contraseña 238047 ¿El miércoles no es un buen momento? No te pierdas la reunión en nuestro nuevo podcast y en YouTube. El podcast respeta el anonimato y está disponible en las principales plataformas. Para apoyar el Grapevine Weekly Open AA Meeting Podcast …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhktZN0jgI_",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhktZN0jgI_/",
+   "title": "Cada semana, La Viña realiza una reunión virtual abierta de AA con un anfitrión y dos…",
+   "summary": "Cada semana, La Viña realiza una reunión virtual abierta de AA con un anfitrión y dos oradores. Para unirse a la reunión en vivo los jueves a las 12:00 p. m. (hora del Este), use el código de Zoom 871 2036 8287 con la contraseña 238047. ¿El jueves no es un buen momento? Escuche la reunión en nuestro nuevo podcast y en YouTube. El podcast respeta el anonimato y está disponible en las principales…",
+   "lang": "es",
+   "date": "2026-12-30T13:00:14Z",
+   "first_seen": "2026-12-30T15:21:16Z",
+   "image": "/assets/cache/ig/DhktZN0jgI_.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhktZN0jgI_",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhktZN0jgI_.webp",
+    "embed_url": "https://www.instagram.com/p/DhktZN0jgI_/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhktZN0jgI_/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Each week, La Viña performs an open virtual meeting of AA with a host and two …",
+     "es": "Cada semana, La Viña realiza una reunión virtual abierta de AA con un anfitrión y dos…"
+    },
+    "summary": {
+     "en": "Each week, La Viña holds an open virtual meeting of AA with a host and two speakers. To join the live meeting on Thursdays at 12:00 p.m. (Eastern time), use the Zoom 871 2036 8287 code with password 238047. Is Thursday not a good time? Listen to the meeting at our new podcast and YouTube. Podcast respects anonymity and is available in the main …",
+     "es": "Cada semana, La Viña realiza una reunión virtual abierta de AA con un anfitrión y dos oradores. Para unirse a la reunión en vivo los jueves a las 12:00 p. m. (hora del Este), use el código de Zoom 871 2036 8287 con la contraseña 238047. ¿El jueves no es un buen momento? Escuche la reunión en nuestro nuevo podcast y en YouTube. El podcast respeta el anonimato y está disponible en las principales…"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dhkp9ryjn79",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhkp9ryjn79/",
+   "title": "Los amo a todos y cada uno de mis compañeros. Siempre llevo en mente el bonito nombre de…",
+   "summary": "Los amo a todos y cada uno de mis compañeros. Siempre llevo en mente el bonito nombre de mi grupo \"Volver a vivir\", porque hoy para mi, el que no vive para servir no sirve para vivir, Solo por hoy, estos días no los cambio por nada. LV mayo/junio 2024, Presa Fácil, Melquiades V. Santa Ana, CA Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-30T12:30:16Z",
+   "first_seen": "2026-12-30T15:21:16Z",
+   "image": "/assets/cache/ig/Dhkp9ryjn79.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhkp9ryjn79",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhkp9ryjn79.webp",
+    "embed_url": "https://www.instagram.com/p/Dhkp9ryjn79/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhkp9ryjn79/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "I love you all and every one of my partners. I always keep in mind the beautiful name of …",
+     "es": "Los amo a todos y cada uno de mis compañeros. Siempre llevo en mente el bonito nombre de…"
+    },
+    "summary": {
+     "en": "I love you all and every one of my partners. I always bear in mind the beautiful name of my group \"Back to live\", because today for me, the one who does not live to serve is not good to live, Only for today, these days I do not change them for anything. LV May / June 2024, Easy Presa, Melquiades V. Santa Ana, CA Daily Quote in www.aalavina.org",
+     "es": "Los amo a todos y cada uno de mis compañeros. Siempre llevo en mente el bonito nombre de mi grupo \"Volver a vivir\", porque hoy para mi, el que no vive para servir no sirve para vivir, Solo por hoy, estos días no los cambio por nada. LV mayo/junio 2024, Presa Fácil, Melquiades V. Santa Ana, CA Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:Dhkp9neDrxE",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhkp9neDrxE/",
+   "title": "“Sobriety in AA is the first thing in my life that has really worked.”",
+   "summary": "“Sobriety in AA is the first thing in my life that has really worked.” “The Beauty of Tradition Ten,” Brooklyn, New York, July 1991, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-30T12:30:16Z",
+   "first_seen": "2026-12-30T15:21:16Z",
+   "image": "/assets/cache/ig/Dhkp9neDrxE.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhkp9neDrxE",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhkp9neDrxE.webp",
+    "embed_url": "https://www.instagram.com/p/Dhkp9neDrxE/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhkp9neDrxE/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Sobriety in AA is the first thing in my life that has really worked.”",
+     "es": "“Sobriedad en AA es la primera cosa en mi vida que realmente ha funcionado”."
+    },
+    "summary": {
+     "en": "“Sobriety in AA is the first thing in my life that has really worked.” “The Beauty of Tradition Ten,” Brooklyn, New York, July 1991, The Home Group: Heartbeat of AA Daily Quote at www.aagrapevine.org",
+     "es": "“Sobriedad en AA es la primera cosa en mi vida que realmente ha funcionado”. “La belleza de Décima Tradición”, Brooklyn, Nueva York, julio de 1991, el grupo base: latido del corazón de AA Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhidNq1IYZh",
    "source": "instagram",
@@ -2260,7 +2432,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DhAqQ_XIa2v",
@@ -2303,7 +2475,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DhAnz7wA0LD",
@@ -2346,7 +2518,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DhAm1bzIQt9",
@@ -2389,7 +2561,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:Dg_DRUTI3mG",

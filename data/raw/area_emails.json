@@ -1,7 +1,7 @@
 {
  "source": "area_emails",
- "updated": "2026-12-28T18:04:40Z",
- "attempted": "2026-12-28T18:04:40Z",
+ "updated": "2026-12-30T15:25:25Z",
+ "attempted": "2026-12-30T15:25:25Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -63,7 +63,7 @@
    "lang": "en",
    "date": "2026-12-15",
    "first_seen": "2026-12-16T03:08:04Z",
-   "last_seen": "2026-12-23T15:06:17Z",
+   "last_seen": "2026-12-30T15:25:25Z",
    "image": null,
    "tags": [],
    "category": null,
