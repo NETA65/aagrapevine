@@ -828,3 +828,76 @@
 "Haciendo este servicio, si algo más nos fallara, esto nos garantiza de una próxima recaída.": { en: "By doing this service, if anything else should fail us, this protects us from another relapse." }
 "Hoy necesito darle fuerza y vida a las palabras que dejó nuestro cofundador, el Dr. Bob: Amor y servicio.": { en: "Today I need to give strength and life to the words left by our co-founder, Dr. Bob: Love and service." }
 "Hoy necesito darle fuerza y vida a las palabras que dejó nuestro cofundador, el Dr. Bob…": { en: "Today I need to give strength and life to the words left by our co-founder, Dr. Bob…" }
+
+# --- the Bulletin's list of Panel 77 officers and committee chairs (the owner's file in the Drive folder "bulletin"),
+# translated by hand 2026-12-31: the machine wrote "Silla" (a seat) for "Chair" and lost the Alternate Chair's name.
+# Three keys: its title, its summary and its whole text (spaces and line breaks don't matter for a match). When the file
+# on Drive is edited (a new name), the changed text goes back to the machine translation until it is changed here too.
+"NETA 65 Panel 77 Officers and Committee Chairs": { es: "Oficiales y coordinadores de comités del Panel 77 de NETA 65" }
+"NETA 65's trusted servants for Panel 77, January 2027 through December 2028. Officers. Committee chairs": { es: "Servidores de confianza de NETA 65 para el Panel 77, de enero de 2027 a diciembre de 2028. Oficiales. Coordinadores de comités" }
+? |-
+  NETA 65's trusted servants for Panel 77, January 2027 through December 2028.
+
+  # Officers
+
+  | Position | Name |
+  |---------------------|------------|
+  | Delegate | Brandy H. |
+  | Alternate Delegate | Joe P. |
+  | Chair | Victor R. |
+  | Alternate Chair | Dave H. |
+  | Secretary | Shelley T. |
+  | Alternate Secretary | Jenny L. |
+  | Treasurer | Phyllis B. |
+  | Alternate Treasurer | Chuck G. |
+
+  # Committee chairs
+
+  | Committee | Chair |
+  |-----------------------------------------|--------------|
+  | Accessibilities | Keri S. |
+  | Archives | Mark G. |
+  | Cooperation with the Professional Community | Hayley H. |
+  | Conventions | Chris B. |
+  | Corrections | Holley C. |
+  | Grapevine / La Viña | Mack P. |
+  | Intergroup | Jason T. |
+  | Literature / AV | Johnathan J. |
+  | Newsletter | J. Dennis I. |
+  | Public Information | Jess D. |
+  | Technology | Barrett A. |
+  | Translations | Abel M. |
+  | Treatment | Barry P. |
+: es: |-
+    Servidores de confianza de NETA 65 para el Panel 77, de enero de 2027 a diciembre de 2028.
+
+    # Oficiales
+
+    | Puesto | Nombre |
+    |---------------------|------------|
+    | Delegado(a) | Brandy H. |
+    | Delegado(a) suplente | Joe P. |
+    | Coordinador(a) | Victor R. |
+    | Coordinador(a) suplente | Dave H. |
+    | Secretario(a) | Shelley T. |
+    | Secretario(a) suplente | Jenny L. |
+    | Tesorero(a) | Phyllis B. |
+    | Tesorero(a) suplente | Chuck G. |
+
+    # Coordinadores de comités
+
+    | Comité | Coordinador(a) |
+    |-----------------------------------------|--------------|
+    | Accesibilidades | Keri S. |
+    | Archivos históricos | Mark G. |
+    | Cooperación con la Comunidad Profesional | Hayley H. |
+    | Convenciones | Chris B. |
+    | Correccionales | Holley C. |
+    | La Viña / Grapevine | Mack P. |
+    | Intergrupo | Jason T. |
+    | Literatura / AV | Johnathan J. |
+    | Boletín informativo | J. Dennis I. |
+    | Información Pública | Jess D. |
+    | Tecnología | Barrett A. |
+    | Traducciones | Abel M. |
+    | Tratamiento | Barry P. |
