@@ -1,7 +1,7 @@
 {
  "source": "podcasts",
- "updated": "2026-12-31T07:20:40Z",
- "attempted": "2026-12-31T07:20:40Z",
+ "updated": "2026-12-31T11:20:11Z",
+ "attempted": "2026-12-31T11:20:11Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -22,28 +22,28 @@
     "name": "AA Grapevine's Podcast",
     "episodes": 276,
     "latest": "2026-12-28T05:15:00Z",
-    "updated": "2026-12-31T07:20:40Z"
+    "updated": "2026-12-31T11:20:11Z"
    },
    "wo": {
     "ok": true,
     "name": "Grapevine Weekly Open AA Meeting",
     "episodes": 47,
     "latest": "2026-12-25T05:15:00Z",
-    "updated": "2026-12-31T07:20:40Z"
+    "updated": "2026-12-31T11:20:11Z"
    },
    "lvo": {
     "ok": true,
     "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
     "episodes": 8,
     "latest": "2026-12-28T05:15:00Z",
-    "updated": "2026-12-31T07:20:40Z"
+    "updated": "2026-12-31T11:20:11Z"
    }
   },
   "missing_from_feed": 0,
   "gone_checks": 0,
   "discovery_checked": "2026-12-27T14:42:24Z",
   "discovered_feeds": [],
-  "seconds": 3.8,
+  "seconds": 3.4,
   "artwork": 4,
   "artwork_missing": 0,
   "artwork_removed": 0
@@ -129,7 +129,7 @@
    "kind": "episode",
    "url": "https://player.captivate.fm/episode/4015d76c-7952-486e-805b-eaefe2c27b7c",
    "title": "Grapevine Weekly Open AA Meeting, December 23, 2026 [Season 2, Episode 26]",
-   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tm, who share their experience, strength…",
+   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tim, who share their experience…",
    "lang": "en",
    "date": "2026-12-25T05:15:00Z",
    "first_seen": "2026-12-25T05:34:01Z",

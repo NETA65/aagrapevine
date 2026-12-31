@@ -1,7 +1,36 @@
 {
- "updated": "2026-12-31T07:21:01Z",
+ "updated": "2026-12-31T11:20:32Z",
  "fixture": false,
  "items": [
+  {
+   "id": "gmail-group:grapevine_neta65/Xo3zhf5uirU",
+   "source": "committee",
+   "kind": "email",
+   "url": "https://groups.google.com/g/grapevine_neta65/c/Xo3zhf5uirU",
+   "title": "Along the Vines: January 2027 Dates & Updates",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-30",
+   "first_seen": "2026-12-31T09:09:07Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {},
+   "i18n": {
+    "title": {
+     "en": "Along the Vines: January 2027 Dates & Updates",
+     "es": "Along the Vines: January 2027 Dates & Updates"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "wn_date": "2026-12-30T19:59:20Z",
+   "is_new": true
+  },
   {
    "id": "ig:DhktZOhjrUE",
    "source": "instagram",
@@ -221,7 +250,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
     ],
-    "modified_text": "3:34 am"
+    "modified_text": "Dec 30"
    },
    "i18n": {
     "title": {
@@ -2576,7 +2605,7 @@
    "kind": "episode",
    "url": "https://player.captivate.fm/episode/4015d76c-7952-486e-805b-eaefe2c27b7c",
    "title": "Grapevine Weekly Open AA Meeting, December 23, 2026 [Season 2, Episode 26]",
-   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tm, who share their experience, strength…",
+   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tim, who share their experience…",
    "lang": "en",
    "date": "2026-12-25T05:15:00Z",
    "first_seen": "2026-12-25T05:34:01Z",
@@ -2613,8 +2642,8 @@
      "es": "Grapevine Weekly Open AA Meeting, 23 de diciembre de 2026 [Temporada 2, Episodio 26]"
     },
     "summary": {
-     "en": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tm, who share their experience, strength…",
-     "es": "En este AA Grapevine Podcast, usted escuchará una grabación de la reunión abierta AA de Grapevine, celebrada el 23 de diciembre de 2026. Nos reunimos cada miércoles al mediodía (hora del Este) y esperamos que se una a nosotros. El código de Zoom es 871 2036 8287 y la contraseña es 238047. Cada reunión se graba y distribuye como podcast. Esta semana el líder de la reunión Matt da la bienvenida a los oradores Beth y Tm, que comparten su experiencia, fuerza …"
+     "en": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tim, who share their experience…",
+     "es": "En este AA Grapevine Podcast, usted escuchará una grabación de la reunión abierta AA de Grapevine, celebrada el 23 de diciembre de 2026. Nos reunimos cada miércoles al mediodía (hora del Este) y esperamos que se una a nosotros. El código de Zoom es 871 2036 8287 y la contraseña es 238047. Cada reunión se graba y distribuye como podcast. Esta semana el líder de la reunión Matt da la bienvenida a los oradores Beth y Tim, que comparten su experiencia …"
     }
    },
    "machine": [
@@ -7862,84 +7891,6 @@
     "author_location": {
      "en": "Perris, California",
      "es": "Perris, California"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:rumores",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/rumores",
-   "title": "Rumores",
-   "summary": "El chisme causa daño. Aprender a no juzgar y a cuidar nuestras palabras es parte de la sobriedad",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p30-686010340.jpg?itok=PlKKPxpn",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Tradición Uno",
-    "author": "Débora S.",
-    "author_location": "Lawrenceville, Georgia",
-    "subtitle": "El chisme causa daño. Aprender a no juzgar y a cuidar nuestras palabras es parte de la sobriedad",
-    "teaser": "Nunca entendí la importancia de las Tradiciones hasta que las estudié y trabajé.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Lawrenceville",
-     "county": null,
-     "counties": [],
-     "state": "GA",
-     "country": "US",
-     "label_en": "Lawrenceville, Georgia",
-     "label_es": "Lawrenceville, Georgia"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Rumors",
-     "es": "Rumores"
-    },
-    "summary": {
-     "en": "The gossip causes damage. Learning not to judge and care for our words is part of the sobriety",
-     "es": "El chisme causa daño. Aprender a no juzgar y a cuidar nuestras palabras es parte de la sobriedad"
-    },
-    "section": {
-     "en": "Tradition One",
-     "es": "Tradición Uno"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Lawrenceville, Georgia",
-     "es": "Lawrenceville, Georgia"
     }
    },
    "machine": [

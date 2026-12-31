@@ -1,17 +1,17 @@
 {
  "source": "group_emails",
- "updated": "2026-12-31T09:09:07Z",
- "attempted": "2026-12-31T09:09:07Z",
+ "updated": "2026-12-31T11:20:12Z",
+ "attempted": "2026-12-31T11:20:12Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
  "stats": {
   "listed": 1,
-  "new": 1,
+  "new": 0,
   "deleted": 0,
   "kept": 1
  },
