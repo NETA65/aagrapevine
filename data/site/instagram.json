@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:30:46Z",
+ "updated": "2026-12-31T19:49:20Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17225,
-   "posts": 4164,
+   "posts": 4165,
    "owner_id": "48108439509",
-   "checked": "2026-12-31T15:29:21Z",
+   "checked": "2026-12-31T19:48:06Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,99 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2446,
-   "posts": 3190,
+   "posts": 3191,
    "owner_id": "48275839129",
-   "checked": "2026-12-31T15:29:23Z",
+   "checked": "2026-12-31T19:48:09Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhnmyhUjtnv",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhnmyhUjtnv/",
+   "title": "Oración de la Serenidad - Edición de Enero/Febrero 2027",
+   "summary": "Oración de la Serenidad - Edición de Enero/Febrero 2027 www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-31T16:00:15Z",
+   "first_seen": "2026-12-31T19:49:20Z",
+   "image": "/assets/cache/ig/DhnmyhUjtnv.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhnmyhUjtnv",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhnmyhUjtnv.webp",
+    "embed_url": "https://www.instagram.com/p/DhnmyhUjtnv/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhnmyhUjtnv/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Serenity Prayer - January / February 2027 Edition",
+     "es": "Oración de la Serenidad - Edición de Enero/Febrero 2027"
+    },
+    "summary": {
+     "en": "Serenity Prayer - January / February 2027 www.aalavina.org Edition",
+     "es": "Oración de la Serenidad - Edición de Enero/Febrero 2027 www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhnmyctjuyW",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhnmyctjuyW/",
+   "title": "Serenity Prayer - January issue",
+   "summary": "Serenity Prayer - January issue www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-31T16:00:15Z",
+   "first_seen": "2026-12-31T19:49:20Z",
+   "image": "/assets/cache/ig/DhnmyctjuyW.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhnmyctjuyW",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhnmyctjuyW.webp",
+    "embed_url": "https://www.instagram.com/p/DhnmyctjuyW/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhnmyctjuyW/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Serenity Prayer - January issue",
+     "es": "Serenity Prayer - Cuestión de enero"
+    },
+    "summary": {
+     "en": "Serenity Prayer - January issue www.aagrapevine.org",
+     "es": "Serenity Prayer - Número de enero www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:Dhnhl9Kuxx4",
    "source": "instagram",

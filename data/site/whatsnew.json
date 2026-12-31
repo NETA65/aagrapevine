@@ -1,7 +1,95 @@
 {
- "updated": "2026-12-31T15:38:00Z",
+ "updated": "2026-12-31T19:49:45Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhnmyctjuyW",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhnmyctjuyW/",
+   "title": "Serenity Prayer - January issue",
+   "summary": "Serenity Prayer - January issue www.aagrapevine.org",
+   "lang": "en",
+   "date": "2026-12-31T16:00:15Z",
+   "first_seen": "2026-12-31T19:49:20Z",
+   "image": "/assets/cache/ig/DhnmyctjuyW.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhnmyctjuyW",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhnmyctjuyW.webp",
+    "embed_url": "https://www.instagram.com/p/DhnmyctjuyW/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhnmyctjuyW/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Serenity Prayer - January issue",
+     "es": "Serenity Prayer - Cuestión de enero"
+    },
+    "summary": {
+     "en": "Serenity Prayer - January issue www.aagrapevine.org",
+     "es": "Serenity Prayer - Número de enero www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-31T16:00:15Z"
+  },
+  {
+   "id": "ig:DhnmyhUjtnv",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhnmyhUjtnv/",
+   "title": "Oración de la Serenidad - Edición de Enero/Febrero 2027",
+   "summary": "Oración de la Serenidad - Edición de Enero/Febrero 2027 www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-31T16:00:15Z",
+   "first_seen": "2026-12-31T19:49:20Z",
+   "image": "/assets/cache/ig/DhnmyhUjtnv.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhnmyhUjtnv",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhnmyhUjtnv.webp",
+    "embed_url": "https://www.instagram.com/p/DhnmyhUjtnv/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhnmyhUjtnv/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "Serenity Prayer - January / February 2027 Edition",
+     "es": "Oración de la Serenidad - Edición de Enero/Febrero 2027"
+    },
+    "summary": {
+     "en": "Serenity Prayer - January / February 2027 www.aalavina.org Edition",
+     "es": "Oración de la Serenidad - Edición de Enero/Febrero 2027 www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-31T16:00:15Z"
+  },
   {
    "id": "ig:Dhnhl9Kuxx4",
    "source": "instagram",
@@ -7617,167 +7705,6 @@
     "author_location": {
      "en": "El Bronx, New York",
      "es": "El Bronx, Nueva York"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:pasos-firmes",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/pasos-firmes",
-   "title": "Pasos firmes",
-   "summary": "El crecimiento espiritual le permite enfrentar los desafíos de la vida con un corazón ligero",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p37-1477190623.jpg?itok=bi2Z_hSY",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Experiencia, Fortaleza y Esperanza",
-    "author": "Audencio S.",
-    "author_location": "Fresno, California",
-    "subtitle": "El crecimiento espiritual le permite enfrentar los desafíos de la vida con un corazón ligero",
-    "teaser": "Buenas tardes, mi nombre es Audencio S. y soy un alcohólico anónimo. Estoy muy contento y lleno de gratitud, primero por estar vivo y también por pertenecer a AA.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Fresno",
-     "county": null,
-     "counties": [],
-     "state": "CA",
-     "country": "US",
-     "label_en": "Fresno, California",
-     "label_es": "Fresno, California"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Firm Steps",
-     "es": "Pasos firmes"
-    },
-    "summary": {
-     "en": "Spiritual growth allows you to face the challenges of life with a light heart",
-     "es": "El crecimiento espiritual le permite enfrentar los desafíos de la vida con un corazón ligero"
-    },
-    "section": {
-     "en": "Experience, Strength and Hope",
-     "es": "Experiencia, Fortaleza y Esperanza"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Fresno, California",
-     "es": "Fresno, California"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:por-el-por-mi",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/por-el-por-mi",
-   "title": "Por él, por mí",
-   "summary": "Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p14-485006352%20copy.jpg?itok=G4qX2e7-",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Sección Especial",
-    "author": "Sonia",
-    "author_location": "Austin, Texas",
-    "subtitle": "Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado",
-    "teaser": "Soy Sonia y quiero compartirles un poco sobre mi carrera alcohólica. Recuerdo aquel momento cuando el señor alcohol susurraba: “O te rindes o acabo contigo”. Me tuve que rendir.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "texas",
-     "city": "Austin",
-     "county": "Travis",
-     "counties": [
-      "Bastrop",
-      "Hays",
-      "Travis",
-      "Williamson"
-     ],
-     "state": "TX",
-     "country": "US",
-     "label_en": "Austin, Texas",
-     "label_es": "Austin, Texas"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "For Him, for Me",
-     "es": "Por él, por mí"
-    },
-    "summary": {
-     "en": "Leaving her son broke her heart, but she knew she had to recover to walk by his side again",
-     "es": "Alejarse de su hijo le rompió el corazón, pero sabía que tenía que recuperarse para volver a caminar a su lado"
-    },
-    "section": {
-     "en": "Special Section",
-     "es": "Sección Especial"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Austin, Texas",
-     "es": "Austin, Texas"
     }
    },
    "machine": [
