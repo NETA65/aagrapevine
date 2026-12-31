@@ -1343,7 +1343,8 @@ until it is fixed). For example `way: "newcomers"` (there is no such way) →
 ### 3.16 `config/expenses.yml` — the Tracker's starting lists
 
 The Tracker (`/tracker/`, `/es/tracker/`) keeps each visitor's entries and settings in their own browser.
-This file gives the lists everyone starts with.
+This file gives the lists everyone starts with. The names of the categories, the service activities and the payment
+methods also print on each visitor's **service expense report** ([README, The Tracker](../README.md#print-the-service-expense-report-with-graphs)).
 
 | Key | Rules |
 |---|---|
@@ -1352,7 +1353,7 @@ This file gives the lists everyone starts with.
 | `categories` | `id` (lower-case letters, digits and `_`, **no dashes**; never rename one: exported CSV files map by it), `type` (`expense`, `mileage`, `received`, `giveaway`, `stock` — each type needs at least one category), `template` (`general`, `books`, `subscription`, `lodging`, `meal`, `printing`, `travel`, `mileage`, `received`, `giveaway`, `stock`), `icon`, `color` (a tone), `label` `{en, es}`; optional `default_funder`, `default_claim` (`none` / `to_request`), `giveaway_default: true`. |
 | `funders` | `id`, `kind` (`self`, `area`, `district`, `group`, `committee`, `person`, `other`), `name` `{en, es}`. `me` with kind `self` is required. |
 | `methods` | `id`, `name` `{en, es}`. `direct` = paid by the funder directly (left out of "my spending"). |
-| `activities` | `id`, `name` `{en, es}`: the service report's sections, in this order. |
+| `activities` | `id`, `name` `{en, es}`: the service report's sections, in this order in its tables. Its graphs (since December 2026) put the largest amount first instead. The same goes for `categories`. |
 | `rates`, `default_rate` | Each rate: `id`, `name` `{en, es}` and `rate` as text with up to 3 decimals (`"0.14"`), or `""` for the visitor to fill in. `default_rate` is a rate id (today `irs_charity`). |
 | `defaults` | `funder`, `method`, `round_trip`. |
 | `panels` | `{id, from, to}` dates, `from` not after `to`. Since October 2026 (Tracker 1.2.0) the Tracker works the panels out by itself: Area 65's terms start on January 1 of an odd year, and Panel N starts in 1950 + N (Panel 75: 2025–2026, Panel 77: 2027–2028, Panel 79: 2029–2030). The period filters and the report offer the current panel, the panel of every year that has an entry, and every panel listed here. An entry here only changes a panel's dates or adds one: **nothing needs adding every two years**. Today it lists Panel 75 and Panel 77. |

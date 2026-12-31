@@ -412,11 +412,18 @@ pageStyles: ["/assets/css/expenses.css"]
               <h3 class="card-h"><span>{% icon "chart-column", "size-5" %}</span>{{ "expenses.sum.title" | t(lang) }}</h3>
               <p class="mt-1 text-sm text-muted">{{ "expenses.sum.sub" | t(lang) }}</p>
             </div>
-            <div class="xp-f xp-f-inline">
-              <label class="xp-label" for="xp-s-period">{{ "expenses.f.period" | t(lang) }}</label>
-              <select id="xp-s-period" class="input xp-select" @change="setPeriod($event.target.value)">
-                <template x-for="p in periods()" :key="p.id"><option :value="p.id" :selected="p.id === f.period" x-text="p.label"></option></template>
-              </select>
+            {#- the period, and the service report of it on paper (sumPrint: Requests opens at the report, then the print
+                dialog); its whole name says which sheet it prints. A period with nothing to print says so beside the grey
+                button, and offers the newest year that has something (January 1: the year that is over) -#}
+            <div class="xp-head-acts">
+              <div class="xp-f xp-f-inline">
+                <label class="xp-label" for="xp-s-period">{{ "expenses.f.period" | t(lang) }}</label>
+                <select id="xp-s-period" class="input xp-select" @change="setPeriod($event.target.value)">
+                  <template x-for="p in periods()" :key="p.id"><option :value="p.id" :selected="p.id === f.period" x-text="p.label"></option></template>
+                </select>
+              </div>
+              <button type="button" id="xp-s-print" class="btn-secondary" :disabled="!sumHasReport()" aria-describedby="xp-s-print-why" @click="sumPrint()">{% icon "printer", "size-4" %} <span>{{ "expenses.sum.print" | t(lang) }}<span class="sr-only" x-text="t('sum.print_what', { period: sumPeriodLabel() })"></span></span></button>
+              <p id="xp-s-print-why" class="xp-hint xp-print-why" x-show="!sumHasReport()"><span>{{ "expenses.sum.print_none" | t(lang) }}</span> <button type="button" class="link" x-show="sumOther()" @click="sumPrint('y:' + sumOther())" x-text="t('sum.print_other', { year: sumOther() })"></button></p>
             </div>
           </div>
           <div class="xp-custom-dates" x-show="f.period === 'custom'">
@@ -922,15 +929,15 @@ pageStyles: ["/assets/css/expenses.css"]
             </div>
           </div>
 
-          {#- the service report (printable): what your service cost, set out as a GVR's own expense report is —
-              the money by category, the miles by service activity, every entry if you like, and the total cost
-              of service; giveaways and subscriptions counted. For your records, your district or the next GVR:
-              a record, not a request (GVX.serviceReport). "Prepared for" and the note are kept with the
-              settings; names and notes stay out unless asked, as on a request. -#}
-          <div class="xp-box xp-rp-box mt-8" id="xp-report">
+          {#- the service report (printable): what your service cost, on a sheet the page makes by itself
+              (GVX.serviceReport and reportFigures): first a page of number tiles, sentences and graphs, then the
+              figures and the signatures — the whole report —, then every entry, if you like, as the record behind
+              it. For your records, your district or the next GVR: a record, not a request. "Prepared for" and the
+              note are kept with the settings; names and notes stay out unless asked, as on a request. -#}
+          <div class="xp-box xp-rp-box mt-8" id="xp-report" role="region" aria-labelledby="xp-report-h" tabindex="-1">
             <div class="xp-head">
               <div class="min-w-0 max-w-3xl">
-                <h4 class="card-h"><span>{% icon "calendar-range", "size-5" %}</span>{{ "expenses.rep.title" | t(lang) }}</h4>
+                <h4 class="card-h" id="xp-report-h"><span>{% icon "calendar-range", "size-5" %}</span>{{ "expenses.rep.title" | t(lang) }}</h4>
                 <p class="mt-1 text-sm leading-relaxed text-muted">{{ "expenses.rep.sub" | t(lang) }}</p>
               </div>
             </div>
@@ -957,8 +964,9 @@ pageStyles: ["/assets/css/expenses.css"]
                   <textarea id="xp-rp-note" class="input xp-textarea" rows="3" maxlength="2000" :value="repField('note')" @change="setReport('note', $event.target.value)" aria-describedby="xp-rp-note-hint"></textarea>
                   <p id="xp-rp-note-hint" class="xp-hint">{{ "expenses.rep.note_hint" | t(lang) }}</p>
                 </div>
-                <fieldset class="xp-f">
+                <fieldset class="xp-f xp-rp-opts">
                   <legend class="xp-label">{{ "expenses.req.options" | t(lang) }}</legend>
+                  <label class="xp-check-line"><input type="checkbox" x-model="rp.graphs"><span>{{ "expenses.rep.graphs" | t(lang) }}</span></label>
                   <label class="xp-check-line"><input type="checkbox" x-model="rp.detail"><span>{{ "expenses.rep.detail" | t(lang) }}</span></label>
                   <label class="xp-check-line"><input type="checkbox" x-model="rp.names"><span>{{ "expenses.req.names" | t(lang) }}</span></label>
                   <label class="xp-check-line"><input type="checkbox" x-model="rp.notes"><span>{{ "expenses.rep.notes" | t(lang) }}</span></label>
@@ -972,14 +980,17 @@ pageStyles: ["/assets/css/expenses.css"]
                   <button type="button" class="btn-primary btn-sm" :disabled="rpView().empty" @click="rpPrint()">{% icon "printer", "size-4" %} {{ "expenses.rep.print" | t(lang) }}</button>
                   <button type="button" class="btn-secondary btn-sm" :disabled="rpView().empty" @click="rpCsv()">{% icon "file-spreadsheet", "size-4" %} {{ "expenses.req.csv" | t(lang) }}</button>
                 </div>
-                <article class="xp-doc xp-doc-report" id="xp-report-doc" aria-labelledby="xp-rep-title">
+                <article class="xp-doc xp-doc-report" id="xp-report-doc" :class="{ 'is-short': !rp.graphs && !rp.detail }" aria-labelledby="xp-rep-title">
+                  {#- the head: which report, of what period (large), then who it is from and for, in one or two rows; a
+                      field with nothing in it is left out. (The committee's mark is drawn here, not pointed at in the page's
+                      icon sprite: Safari prints an icon of a sprite that is hidden on paper as an empty space) -#}
                   <header class="xp-doc-head">
-                    <p class="xp-doc-site">{{ site | pick(lang, "title") }} — NETA 65</p>
-                    <h5 id="xp-rep-title" class="xp-doc-title" x-text="t('rep.doc_title') + ' — ' + rpPeriodLabel()"></h5>
+                    <p class="xp-doc-site"><span class="xp-rep-mark" aria-hidden="true">{% include "icons/grapes.svg" %}</span>{{ site | pick(lang, "title") }} — NETA 65</p>
+                    <h5 id="xp-rep-title" class="xp-doc-title xp-rep-title"><span>{{ "expenses.rep.doc_title" | t(lang) }}</span> <span class="xp-rep-period" :class="{ 'is-long': rpPeriodLabel().length > 16 }" x-text="rpPeriodLabel()"></span></h5>
                     <dl class="xp-doc-meta">
-                      <div><dt>{{ "expenses.rep.submitted_by" | t(lang) }}</dt><dd x-text="profileLine() || '—'"></dd></div>
+                      <div x-show="profileLine()"><dt>{{ "expenses.rep.submitted_by" | t(lang) }}</dt><dd x-text="profileLine()"></dd></div>
                       <div x-show="repField('prepared_for')"><dt>{{ "expenses.rep.prepared_for" | t(lang) }}</dt><dd x-text="repField('prepared_for')"></dd></div>
-                      <div><dt>{{ "expenses.req.period" | t(lang) }}</dt><dd x-text="rpView().period"></dd></div>
+                      <div x-show="!rpView().empty"><dt>{{ "expenses.rep.covers" | t(lang) }}</dt><dd x-text="rpView().period"></dd></div>
                       <div><dt>{{ "expenses.rep.prepared" | t(lang) }}</dt><dd x-text="todayLong()"></dd></div>
                       <div x-show="rpView().rates"><dt>{{ "expenses.field.rate" | t(lang) }}</dt><dd x-text="rpView().rates"></dd></div>
                     </dl>
@@ -988,65 +999,97 @@ pageStyles: ["/assets/css/expenses.css"]
                   <p class="xp-none" x-show="rpView().empty">{{ "expenses.rep.empty" | t(lang) }}</p>
                   <template x-if="!rpView().empty">
                   <div>
-                    {#- the summary: a line per category of spending and per service activity, the mileage total and
-                        the total cost of service -#}
-                    <div class="xp-doc-sec">
-                      <h6 class="xp-doc-h" id="xp-rep-sum-h">{{ "expenses.rep.summary" | t(lang) }}</h6>
-                      <div class="xp-table-wrap" role="region" x-xp-scroll aria-labelledby="xp-rep-sum-h">
-                        <table class="xp-table xp-doc-table xp-rep-sum">
-                          <thead><tr><th scope="col">{{ "expenses.rep.col_section" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col">{{ "expenses.field.miles" | t(lang) }}</th><th scope="col" class="xp-num xp-amt-col">{{ "expenses.field.amount" | t(lang) }}</th></tr></thead>
-                          <tbody><template x-for="x in rpView().rows" :key="x.key"><tr :class="'is-' + x.kind"><th scope="row"><span x-text="x.label"></span><span class="xp-rep-sub xp-wide-only" x-show="x.trips" x-text="x.trips"></span><span class="xp-doc-sub" x-text="[x.miles, x.trips].filter(Boolean).join(' · ')"></span><span class="xp-amt-line" x-text="x.amount"></span></th><td class="xp-num xp-wide-col" x-text="x.miles || '—'"></td><td class="xp-num xp-amt-col" x-text="x.amount"></td></tr></template></tbody>
-                        </table>
+                    {#- 1. the summary: the numbers, what they say, and the graphs. Every word is HTML text; only the marks are
+                        drawn (an <svg> each, .xp-mk: they print without "Background graphics"), hidden from screen
+                        readers, which get every value in words. The second series of a graph is striped: it reads
+                        without colour (one wide dashed line turned 45° — sharp on paper, where Chrome prints an SVG
+                        <pattern> as a coarse picture). -#}
+                    <dl class="xp-tiles" :class="{ 'is-long': rpView().longTile }">
+                      <template x-for="x in rpView().tiles" :key="x.key"><div class="xp-tile" :class="{ 'is-lead': x.lead }"><dt x-text="x.label"></dt><dd><span class="xp-tile-v" x-text="x.value"></span> <span class="xp-tile-n" x-text="x.note"></span></dd></div></template>
+                    </dl>
+                    <template x-if="rp.graphs && rpView().facts.length">
+                      <div class="xp-glance">
+                        <h6 class="xp-doc-h">{{ "expenses.rep.glance" | t(lang) }}</h6>
+                        <ul role="list"><template x-for="(f, i) in rpView().facts" :key="i"><li x-text="f"></li></template></ul>
                       </div>
-                    </div>
-
-                    {#- every entry: a table per category of spending, then a mileage log per service activity (on a
-                        narrow sheet the secondary columns go under the first one, as on a request: expenses.css). A
-                        table's box is a Tab stop only while it scrolls sideways (x-xp-scroll) -#}
-                    <template x-if="rp.detail">
-                    <div>
-                      <template x-for="s in rpView().money" :key="'m:' + s.key">
-                        <div class="xp-doc-sec">
-                          <h6 class="xp-doc-h"><span x-text="s.label"></span><span class="xp-doc-h-sum" x-text="s.total"></span></h6>
-                          <div class="xp-table-wrap" role="region" x-xp-scroll :aria-label="s.label">
-                            <table class="xp-table xp-doc-table xp-rep-money">
-                              <thead><tr><th scope="col" class="xp-wide-col">{{ "expenses.rep.col_dates" | t(lang) }}</th><th scope="col">{{ "expenses.field.description" | t(lang) }}</th><th scope="col" class="xp-wide-col">{{ "expenses.rep.col_where" | t(lang) }}</th><th scope="col" class="xp-wide-col">{{ "expenses.rep.col_paid" | t(lang) }}</th><th scope="col" class="xp-num xp-amt-col">{{ "expenses.field.amount" | t(lang) }}</th></tr></thead>
-                              <tbody><template x-for="l in s.lines" :key="l.key"><tr>
-                                <td class="xp-wide-col xp-rep-dates" x-text="l.dates"></td>
-                                <td><span x-text="l.what"></span><span class="xp-rep-sub" x-show="l.event" x-text="l.event"></span><span class="xp-doc-sub" x-text="[l.dates, l.where, l.paid].filter(Boolean).join(' · ')"></span><span class="xp-rep-sub xp-rep-notes" x-show="l.notes" x-text="l.notes"></span><span class="xp-amt-line" x-text="l.amount"></span></td>
-                                <td class="xp-wide-col" x-text="l.where"></td>
-                                <td class="xp-wide-col" x-text="l.paid"></td>
-                                <td class="xp-num xp-amt-col" x-text="l.amount"></td>
-                              </tr></template></tbody>
-                            </table>
-                          </div>
-                        </div>
+                    </template>
+                    <template x-if="rp.graphs">
+                    <div class="xp-graphs">
+                      {%- for g in [["cats", "expenses.rep.g_category"], ["acts", "expenses.sum.by_activity"]] %}
+                      <template x-if="rpView().{{ g[0] }}.on">
+                        <figure class="xp-graph" :class="{ 'is-wide': rpView().{{ g[0] }}.wide }" aria-labelledby="xp-g-{{ g[0] }}">
+                          <h6 class="xp-doc-h" id="xp-g-{{ g[0] }}">{{ g[1] | t(lang) }}</h6>
+                          <ul class="xp-gb" role="list" :style="rpView().{{ g[0] }}.room">
+                            <template x-for="b in rpView().{{ g[0] }}.bars" :key="b.key"><li><span class="xp-gb-l" x-text="b.label"></span> <span class="xp-gb-m"><svg class="xp-mk" aria-hidden="true" focusable="false" :style="'--v:' + b.v"><rect/></svg><span class="xp-gb-v" x-text="b.amount"></span></span></li></template>
+                          </ul>
+                        </figure>
                       </template>
-                      <template x-for="s in rpView().miles" :key="'t:' + s.key">
-                        <div class="xp-doc-sec">
-                          <h6 class="xp-doc-h"><span x-text="s.label"></span><span class="xp-doc-h-sum" x-text="[s.miles, s.trips, s.total].join(' · ')"></span></h6>
-                          <div class="xp-table-wrap" role="region" x-xp-scroll :aria-label="s.label">
-                            <table class="xp-table xp-doc-table xp-rep-miles">
-                              <thead><tr><th scope="col" class="xp-wide-col">{{ "expenses.rep.col_dates" | t(lang) }}</th><th scope="col">{{ "expenses.field.event" | t(lang) }}</th><th scope="col" class="xp-wide-col">{{ "expenses.req.route" | t(lang) }}</th><th scope="col" class="xp-wide-col">{{ "expenses.field.role" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col">{{ "expenses.rep.col_trips" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col">{{ "expenses.rep.col_one_way" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col">{{ "expenses.field.miles" | t(lang) }}</th><th scope="col" class="xp-num xp-amt-col">{{ "expenses.field.amount" | t(lang) }}</th></tr></thead>
-                              <tbody><template x-for="l in s.lines" :key="l.key"><tr>
-                                <td class="xp-wide-col xp-rep-dates" x-text="l.dates"></td>
-                                <td><span x-text="l.what"></span><span class="xp-doc-sub" x-text="[l.dates, l.route, l.role, l.tripLine, l.milesText].filter(Boolean).join(' · ')"></span><span class="xp-rep-sub xp-rep-notes" x-show="l.notes" x-text="l.notes"></span><span class="xp-amt-line" x-text="l.amount"></span></td>
-                                <td class="xp-wide-col" x-text="l.route"></td>
-                                <td class="xp-wide-col" x-text="l.role"></td>
-                                <td class="xp-num xp-wide-col" x-text="l.trips"></td>
-                                <td class="xp-num xp-wide-col" x-text="l.oneWay"></td>
-                                <td class="xp-num xp-wide-col" x-text="l.miles"></td>
-                                <td class="xp-num xp-amt-col" x-text="l.amount"></td>
-                              </tr></template></tbody>
-                            </table>
+                      {%- endfor %}
+                      <template x-if="rpView().months.on">
+                        <figure class="xp-graph xp-graph-wide xp-graph-months" :class="{ 'is-two': rpView().months.two, 'is-many': rpView().months.many }" aria-labelledby="xp-g-months">
+                          <div class="xp-graph-head">
+                            <h6 class="xp-doc-h" id="xp-g-months" x-text="rpView().months.title"></h6>
+                            <p class="xp-g-key" aria-hidden="true" x-show="rpView().months.two">
+                              <span><svg class="xp-mk xp-mk-key" focusable="false"><rect/></svg>{{ "expenses.sum.spent_short" | t(lang) }}</span>
+                              <span><svg class="xp-mk xp-mk-key is-received" focusable="false"><path d="M0 0H1000" transform="rotate(45)"/></svg>{{ "expenses.sum.received_short" | t(lang) }}</span>
+                            </p>
                           </div>
-                        </div>
+                          {#- columns where the sheet is wide enough (and on paper), else a row for each month: the same marks.
+                              Up to 12 columns say their amounts; more get a few gridlines, and the highest its amount -#}
+                          <div class="xp-mos" :style="rpView().months.room">
+                            <div class="xp-mos-side" aria-hidden="true">
+                              <template x-for="k in rpView().months.ticks" :key="k.key"><span class="xp-mo-tick" :style="'--v:' + k.v"><span x-text="k.label"></span></span></template>
+                              <span class="xp-mo-series"><svg class="xp-mk xp-mk-key" focusable="false"><rect/></svg>{{ "expenses.sum.spent_short" | t(lang) }}</span>
+                              <span class="xp-mo-series"><svg class="xp-mk xp-mk-key is-received" focusable="false"><path d="M0 0H1000" transform="rotate(45)"/></svg>{{ "expenses.sum.received_short" | t(lang) }}</span>
+                            </div>
+                            <ol class="xp-mos-list" role="list">
+                              <template x-for="m in rpView().months.cols" :key="m.key">
+                                <li class="xp-mo">
+                                  <span class="sr-only" x-text="m.say"></span>
+                                  <span class="xp-mo-plot" aria-hidden="true">
+                                    <span class="xp-mo-bar" :class="{ 'is-top': m.topS }" x-show="m.s"><svg class="xp-mk" focusable="false" :style="{ '--v': m.s }"><rect/></svg><span class="xp-mo-v" x-text="m.spent"></span></span>
+                                    <span class="xp-mo-bar" :class="{ 'is-top': m.topR }" x-show="m.r"><svg class="xp-mk is-received" focusable="false" :style="{ '--v': m.r }"><path d="M0 0H1000" transform="rotate(45)"/></svg><span class="xp-mo-v" x-text="m.received"></span></span>
+                                  </span>
+                                  <span class="xp-mo-l" aria-hidden="true"><span x-text="m.label"></span> <span class="xp-mo-y" :class="{ 'is-again': m.again }" x-show="m.year" x-text="m.year"></span></span>
+                                  <span class="xp-mo-two" aria-hidden="true"><span x-text="m.spent"></span><span x-text="m.received"></span></span>
+                                </li>
+                              </template>
+                            </ol>
+                          </div>
+                        </figure>
                       </template>
                     </div>
                     </template>
+                    {#- who covers it: self-supported and asked back (one bar in two parts, when both are something; a sentence
+                        when one of them is all of it), what came back, what is still owed -#}
+                    <template x-if="rpView().cover.on">
+                    <div class="xp-graph xp-cover" role="group" aria-labelledby="xp-g-cover">
+                      <h6 class="xp-doc-h" id="xp-g-cover">{{ "expenses.rep.who_covers" | t(lang) }}</h6>
+                      <template x-if="rp.graphs && rpView().cover.bar">
+                        <div class="xp-split" aria-hidden="true">
+                          <span class="xp-split-p" :style="'flex-grow:' + rpView().cover.self"><svg class="xp-mk" focusable="false"><rect/></svg><span class="xp-split-n" x-text="rpView().cover.selfShare"></span></span>
+                          <span class="xp-split-p" :style="'flex-grow:' + rpView().cover.asked"><svg class="xp-mk is-asked" focusable="false"><path d="M0 0H1000" transform="rotate(45)"/></svg><span class="xp-split-n" x-text="rpView().cover.askedShare"></span></span>
+                        </div>
+                      </template>
+                      <p class="xp-cover-say" x-show="rp.graphs && rpView().cover.say" x-text="rpView().cover.say"></p>
+                      <dl class="xp-cover-n" :class="{ 'has-keys': rp.graphs && rpView().cover.bar }"><template x-for="x in rpView().totals" :key="x.key"><div :class="'is-' + x.key"><dt><template x-if="x.key === 'self'"><span class="xp-cover-k" aria-hidden="true"><svg class="xp-mk xp-mk-key" focusable="false"><rect/></svg></span></template><template x-if="x.key === 'asked'"><span class="xp-cover-k" aria-hidden="true"><svg class="xp-mk xp-mk-key is-asked" focusable="false"><path d="M0 0H1000" transform="rotate(45)"/></svg></span></template><span x-text="x.label"></span></dt><dd><span x-text="x.value"></span> <span class="xp-cover-s" x-show="x.share" x-text="x.share"></span></dd></div></template></dl>
+                      <template x-for="n in rpView().cover.notes" :key="n"><p class="xp-cover-note" x-text="n"></p></template>
+                    </div>
+                    </template>
 
-                    {#- what was given away and the subscriptions bought, counted (no names) -#}
-                    <div class="xp-doc-cols" x-show="rpView().hasGiven || rpView().hasSubs">
+                    {#- 2. the figures: the expenses by category, the miles by service activity, the total cost; what was given
+                        away and the subscriptions bought, counted (no names); the signatures. The whole report is here;
+                        the entries after it are the record behind it -#}
+                    <div class="xp-doc-sec xp-rep-figs">
+                      <h6 class="xp-doc-h" id="xp-rep-sum-h">{{ "expenses.rep.figures" | t(lang) }}</h6>
+                      <div class="xp-table-wrap" role="region" x-xp-scroll aria-labelledby="xp-rep-sum-h">
+                        <table class="xp-table xp-doc-table xp-rep-sum" :class="{ 'has-no-trips': !rpView().hasTrips }">
+                          <thead><tr><th scope="col">{{ "expenses.rep.col_section" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col xp-trip-col">{{ "expenses.rep.col_trips" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col xp-trip-col">{{ "expenses.field.miles" | t(lang) }}</th><th scope="col" class="xp-num xp-amt-col">{{ "expenses.field.amount" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col">{{ "expenses.rep.col_share" | t(lang) }}</th></tr></thead>
+                          <tbody><template x-for="x in rpView().figs" :key="x.key"><tr :class="'is-' + x.kind"><th :scope="x.kind === 'head' ? 'rowgroup' : 'row'"><span x-text="x.label"></span><span class="xp-doc-sub" x-show="x.kind !== 'head'" x-text="(x.line || []).concat(x.kind === 'total' ? [] : [x.share]).filter(Boolean).join(' · ')"></span><span class="xp-amt-line" x-text="x.amount"></span></th><td class="xp-num xp-wide-col xp-trip-col" x-text="x.trips"></td><td class="xp-num xp-wide-col xp-trip-col" x-text="x.miles"></td><td class="xp-num xp-amt-col" x-text="x.amount"></td><td class="xp-num xp-wide-col" x-text="x.share"></td></tr></template></tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="xp-doc-cols" x-show="rpView().hasGiven || rpView().hasSubs" :class="{ 'is-one': !(rpView().hasGiven && rpView().hasSubs) }">
                       <div class="xp-doc-sec" x-show="rpView().hasGiven">
                         <h6 class="xp-doc-h">{{ "expenses.rep.given" | t(lang) }}</h6>
                         <dl class="xp-totals">
@@ -1062,19 +1105,65 @@ pageStyles: ["/assets/css/expenses.css"]
                         </dl>
                       </div>
                     </div>
-
-                    {#- who covers it: what you gave yourself, what you asked back, what came back, what is still owed -#}
-                    <div class="xp-doc-sec">
-                      <h6 class="xp-doc-h">{{ "expenses.rep.who_covers" | t(lang) }}</h6>
-                      <dl class="xp-totals"><template x-for="x in rpView().totals" :key="x.key"><div><dt x-text="x.label"></dt><dd x-text="x.value"></dd></div></template></dl>
+                    <div class="xp-doc-sign xp-doc-sign-pairs">
+                      {%- for k in ["req.sign_submitted", "req.sign_date", "rep.sign_received", "req.sign_date"] %}
+                      <p><span class="xp-sign-line"></span>{{ ("expenses." + k) | t(lang) }}</p>
+                      {%- endfor %}
                     </div>
+
+                    {#- 3. every entry: one table for the money (each category a heading row with its total) and one mileage log
+                        (each service activity a heading row). On paper a group's name repeats on each page it runs over to,
+                        its total does not: it is printed over the group's first line (data-sum; expenses.css). On a narrow
+                        sheet the secondary columns go under the first one, as on a request. A table's box is a Tab stop
+                        only while it scrolls sideways (x-xp-scroll) -#}
+                    <template x-if="rp.detail && rpView().money.length">
+                      <div class="xp-doc-sec xp-rep-every">
+                        <h6 class="xp-doc-h" id="xp-rep-money-h">{{ "expenses.rep.every" | t(lang) }}</h6>
+                        <div class="xp-table-wrap" role="region" x-xp-scroll aria-labelledby="xp-rep-money-h">
+                          <table class="xp-table xp-doc-table xp-rep-money" :class="{ 'has-no-where': !rpView().hasWhere, 'has-no-paid': !rpView().hasPaid, 'has-years': rpView().years, 'has-big': rpView().big }">
+                            <thead><tr><th scope="col" class="xp-wide-col">{{ "expenses.rep.col_dates" | t(lang) }}</th><th scope="col">{{ "expenses.field.description" | t(lang) }}</th><th scope="col" class="xp-wide-col">{{ "expenses.rep.col_where" | t(lang) }}</th><th scope="col" class="xp-wide-col">{{ "expenses.rep.col_paid" | t(lang) }}</th><th scope="col" class="xp-num xp-amt-col">{{ "expenses.field.amount" | t(lang) }}</th></tr></thead>
+                            <template x-for="s in rpView().money" :key="s.key">
+                              <tbody :class="{ 'is-few': s.few }">
+                                <tr class="is-group"><th scope="rowgroup" colspan="5"><span class="xp-grp"><span x-text="s.label"></span> <span class="xp-grp-n" x-text="s.sum"></span></span></th></tr>
+                                <template x-for="(l, i) in s.lines" :key="l.key"><tr>
+                                  <td class="xp-wide-col xp-rep-dates" x-text="l.when"></td>
+                                  <td><span x-text="l.what"></span><span class="xp-rep-sub" x-show="l.event" x-text="l.event"></span><span class="xp-doc-sub" x-text="[l.when, l.where, l.paid].filter(Boolean).join(' · ')"></span><span class="xp-rep-sub xp-rep-notes" x-show="l.notes" x-text="l.notes"></span><span class="xp-amt-line" x-text="l.amount"></span></td>
+                                  <td class="xp-wide-col" x-text="l.where"></td>
+                                  <td class="xp-wide-col" x-text="l.paid"></td>
+                                  <td class="xp-num xp-amt-col" :data-sum="i ? null : s.sum" x-text="l.amount"></td>
+                                </tr></template>
+                              </tbody>
+                            </template>
+                          </table>
+                        </div>
+                      </div>
+                    </template>
+                    <template x-if="rp.detail && rpView().miles.length">
+                      <div class="xp-doc-sec xp-rep-every">
+                        <h6 class="xp-doc-h" id="xp-rep-miles-h">{{ "expenses.req.mileage" | t(lang) }}</h6>
+                        <p class="xp-rep-start" x-show="rpView().start" x-text="t('rep.starts', { place: rpView().start })"></p>
+                        <div class="xp-table-wrap" role="region" x-xp-scroll aria-labelledby="xp-rep-miles-h">
+                          <table class="xp-table xp-doc-table xp-rep-miles" :class="{ 'has-years': rpView().years, 'has-big': rpView().big }">
+                            <thead><tr><th scope="col" class="xp-wide-col">{{ "expenses.rep.col_dates" | t(lang) }}</th><th scope="col">{{ "expenses.field.event" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col">{{ "expenses.rep.col_trips" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col">{{ "expenses.rep.col_one_way" | t(lang) }}</th><th scope="col" class="xp-num xp-wide-col">{{ "expenses.field.miles" | t(lang) }}</th><th scope="col" class="xp-num xp-amt-col">{{ "expenses.field.amount" | t(lang) }}</th></tr></thead>
+                            <template x-for="s in rpView().miles" :key="s.key">
+                              <tbody :class="{ 'is-few': s.few }">
+                                <tr class="is-group"><th scope="rowgroup" colspan="6"><span class="xp-grp"><span x-text="s.label"></span> <span class="xp-grp-n" x-text="s.sum"></span></span></th></tr>
+                                <template x-for="(l, i) in s.lines" :key="l.key"><tr>
+                                  <td class="xp-wide-col xp-rep-dates" x-text="l.when"></td>
+                                  <td><span class="xp-rep-name" x-text="l.name"></span><span class="xp-rep-sub" x-show="l.way || l.role" x-text="[l.way, l.role].filter(Boolean).join('\u00a0· ')"></span><span class="xp-doc-sub" x-text="[l.when, l.tripLine, l.milesText].filter(Boolean).join(' · ')"></span><span class="xp-rep-sub xp-rep-notes" x-show="l.notes" x-text="l.notes"></span><span class="xp-amt-line" x-text="l.amount"></span></td>
+                                  <td class="xp-num xp-wide-col" x-text="l.trips"></td>
+                                  <td class="xp-num xp-wide-col" x-text="l.oneWay"></td>
+                                  <td class="xp-num xp-wide-col" x-text="l.miles"></td>
+                                  <td class="xp-num xp-amt-col" :data-sum="i ? null : s.sum" x-text="l.amount"></td>
+                                </tr></template>
+                              </tbody>
+                            </template>
+                          </table>
+                        </div>
+                      </div>
+                    </template>
                   </div>
                   </template>
-                  <div class="xp-doc-sign xp-doc-sign-pairs">
-                    {%- for k in ["req.sign_submitted", "req.sign_date", "rep.sign_received", "req.sign_date"] %}
-                    <p><span class="xp-sign-line"></span>{{ ("expenses." + k) | t(lang) }}</p>
-                    {%- endfor %}
-                  </div>
                 </article>
               </div>
             </div>

@@ -630,6 +630,10 @@ What the newer pages do:
   screen at the table, offline too; and, since round 52, **Three on the Vine** (`/games/tic-tac-toe/`, *Tres en
   racimo*: tic-tac-toe with question cards about Grapevine, La Viña and AA, 1 or 2 players, a table set to print too)
   ([Games](#games-committee--games); guide: [how-to/games.md](how-to/games.md)).
+- **Tracker** (`/tracker/`, in the menu under **Committee → Tracker**): what a service member's service costs and
+  gives, kept only on their own device. Since December 2026 one button, **Summary → Print this report**, prints a
+  finished report of a year, a panel or any dates: a first page of totals and graphs, then the figures, then every
+  entry ([The Tracker](#the-tracker-service-expenses)).
 - **Grapevine & La Viña Bingo** (`/games/bingo/` — under Games since round 40; `/gvr/bingo/` forwards there —, and
   the corner's **Bingo** section, `/gvr/#bingo`): printable bingo
   cards for GVRs and RLVs to take to a home group, a district meeting, an assembly, a workshop, our table or an
@@ -3122,7 +3126,7 @@ Mac's Dock, counts only its own days), the backup reminder and the row come afte
 **Not now** waits 6 days, and the hero, the line at the foot of the app and Settings → Data say why — with "Yes, but
 not from the 7-day rule" when the browser agreed to keep the data (`expenses.js` `sevenKind`, a copy of the Area
 report's check in `report.js`; since round 39). Chrome, Edge and Firefox keep the 30 days.
-This describes Tracker 1.2.0 (October 2026).
+This describes Tracker 1.2.0 (October 2026), with the printed report of December 2026.
 
 **What to tell your GVRs**
 
@@ -3150,18 +3154,9 @@ This describes Tracker 1.2.0 (October 2026).
 - **Giveaways → Literature** follows the period at the top: given away, bought, received and on hand at
   its end (Grapevine · La Viña), each item's count (*At the start* + bought + received − given = on hand)
   and what went out at each event.
-- **Requests → Service expense report:** what the service cost for a year, a panel or any dates, set out
-  as a GVR's own expense report: the money by category, the miles by service activity (with the trips),
-  the mileage total and the **total cost of service**; every entry if wanted (dates, hotel and
-  confirmation, route, role, trips, one-way and total miles); literature given away and subscriptions
-  bought, counted; who covers it (self-supported, asked back, received, still owed). The periods offered include
-  the **service panels**, worked out by themselves (Area 65's two-year terms start on January 1 of an odd year:
-  Panel 75 is 2025–2026, Panel 77 2027–2028), so nothing needs adding every two years. *Prepared for* and a
-  note at the top ("This is a record, not a request for payment") are kept with the settings. People's
-  names and the notes appear only when ticked. **Print or save as a document**, or **Download CSV** for a
-  treasurer's spreadsheet. On screen, a table that has no room for all its columns (a phone, a tablet,
-  larger text) puts its dates, routes and roles under the words, the amount always in sight; paper gets
-  every column.
+- **The service expense report** (*Informe de gastos de servicio*): what the service cost in a year, a panel or any
+  dates, on paper, with graphs. The page makes it by itself. **Summary → Print this report** (*Resumen → Imprimir
+  este informe*) prints it. The steps, and what is on the sheets, are [just below](#print-the-service-expense-report-with-graphs).
 - **Who owes you** (Summary) and **Owed to you** count everything **up to the end** of the period shown: a
   hotel asked back in December and repaid in January shows "Even" in January's views ("Where things stand at the
   end of the period: …"), and still "Owes you" in December's — also once the request is marked **Paid**, as its
@@ -3230,17 +3225,107 @@ This describes Tracker 1.2.0 (October 2026).
   entry was deleted in another tab. Saving it adds it again." and counts as unsaved; the other tab's **Undo** stays
   on screen.
 
+#### Print the service expense report, with graphs
+
+New in December 2026. There is nothing to fill in: the totals, the sentences and the graphs are worked out from the
+entries. The report is for the visitor's own records, their district or the next GVR. It is a record, not a request.
+
+**The quick way**
+
+1. Open the Tracker and choose **Summary** (*Resumen*).
+2. Choose the **Period** (*Periodo*): **This year**, **Last year**, a panel, **All dates**, or **Choose dates**.
+3. Press **Print this report** (*Imprimir este informe*). The report opens, and the print window with it.
+4. Choose the printer. To keep a file instead, choose **Save as PDF**: the file already has its name, such as
+   "Service expense report — 2026".
+
+The button is grey when the period has no expense and no trip of the visitor's own. A line beside it says so, and
+offers the newest year that has something: on January 1, **Print the 2026 report** (*Imprimir el informe de 2026*).
+
+**To change something first**
+
+Open **Requests** (*Solicitudes*) and go down to **Service expense report** (*Informe de gastos de servicio*). The
+report is on the screen, and changes at once with what is chosen beside it:
+
+| English | Español | What it does |
+|---|---|---|
+| **Period** | *Periodo* | a year with entries, a service panel, all dates, or dates of one's own |
+| **Prepared for** | *Preparado para* | for example the district treasurer; kept on the device for the next time |
+| **A note at the top (optional)** | *Una nota arriba (opcional)* | for example "This is a record, not a request for payment"; kept too |
+| **Graphs and highlights** | *Gráficas y datos destacados* | ticked at first; without it the graphs and the sentences stay out |
+| **List every entry** | *Mostrar cada registro* | ticked at first; without it the report ends after the totals and the signature lines |
+| **Include people's names** | *Incluir los nombres de las personas* | not ticked, and off again each time the page is opened |
+| **Include the notes** | *Incluir las notas* | the same |
+
+Then press **Print or save as a document** (*Imprimir o guardar como documento*), or **Download CSV** (*Descargar CSV*)
+for a treasurer's spreadsheet. The name, service position and district at the top come from **Settings → Your details**
+(*Ajustes → Tus datos*).
+
+**What is on the sheets**
+
+- **The first page is the summary.** Boxes with the **Total cost of service**, the miles, the expenses and what is
+  **Still owed** (or **Self-supported**, when nothing was asked back). **At a glance**: a few sentences, such as "The
+  month that cost the most was October: $286.84." Then the graphs: **Where the money went**, **By service activity**, **Month by
+  month** (**Year by year** when the period is longer than 24 months) and **Who covers it**.
+- **The figures**: the money by category, the miles by service activity with the trips, and each one's share of the
+  total. Then the literature given away and the subscriptions bought, counted, and the lines to sign. The report is
+  complete here.
+- **Every entry**, as the record behind it: **Every expense**, by category, and the **Mileage log**, by service
+  activity. A category or an activity that runs over to another page has its name there again; its total stands once,
+  over its first line.
+
+An ordinary year is about 3 or 4 pages; without the list of entries, 2; without the graphs too,
+usually 1: one sheet to sign.
+
+**Good to know**
+
+- **Use the button, not Ctrl+P.** Ctrl+P (or Print in the browser's menu) prints the web page, with its menus. Only when
+  the report itself fills the window, under **Requests**, does Ctrl+P print the report too.
+- **Anonymity.** With *Include people's names* off, the names under **For whom** (*Para quién*) and **Who you rode with**
+  (*Con quién fuiste*) stay out. But a name typed in a description, an event, a store or a place prints as it was typed.
+  So does the address a trip starts at: "Home" says enough.
+- **"Still owed"** (*Pendiente de reembolso*) is what is still to be paid back on the last day of the period, older
+  requests too. It can be more than what was asked back in the period. While the period still runs, the box then says
+  "earlier requests included"; once it is over, the box names its last day instead ("on Dec 31, 2026"), and the line
+  under the four figures says that earlier requests count too. A request goes by its entry's date (a hotel: the stay):
+  one for later is not in it yet, or, once it is paid back, it is there together with its money.
+- **"All paid back since"** (*ya reembolsado*) comes after that day once every request up to that day is marked
+  **Reimbursed** (*Reembolsado*). A check under **Money received** is not enough: it does not say which request it was
+  for (money from a person you helped marks their purchases by itself). The list's **Mark as reimbursed** (*Marcar como
+  reembolsados*) writes the day you press it: if the money came earlier, open the entry and correct **Reimbursed on**
+  (*Reembolsado el*), under **More details** (*Más detalles*), or what was still owed on the year's last day is not right.
+- **Asked back less received is not always what is still owed.** An advance not used up yet, a request marked *Reimbursed*
+  (or a purchase marked paid back) with no money received on record, an earlier request, or a hotel for next year that
+  is paid back already makes the difference. The report then says so in a line under the four figures.
+- **A ride with someone** counts as a trip, with no miles and no money.
+- **On January 1** the new year is still empty. The report under Requests then opens on the year before, until the new
+  year has its first expense or trip. In the Summary, press **Print the 2026 report** beside the grey button, or choose
+  **Last year** (*El año pasado*).
+- **The service panels** come by themselves (Area 65's two-year terms start on January 1 of an odd year: Panel 75 is
+  2025–2026, Panel 77 is 2027–2028). Nothing needs adding every two years.
+- **A graph that would have one bar only** is left out: the boxes say it already.
+- **Percentages are rounded**, so they may not add up to exactly 100.
+- **On paper:** made for US Letter; A4 loses nothing. The graphs print as they are, in color or in black and white (the
+  second one in a graph is striped); *Background graphics* in the print window does not matter.
+- **Chrome or Edge prints it best.** They print the foot of each page (the report's name and "Page 1 of 3") and end a page
+  where it reads well. Another browser may leave the foot out, and in Firefox a title or a category's name can stand last
+  on a page, its entries on the next one. The rest is the same report.
+- **The date or the report's name above the sheet?** Turn off **Headers and footers** in the print window.
+- **On a phone or with larger text** the screen puts a table's dates, routes and roles under the words, with the amount
+  always in sight. Paper gets every column that has something in it.
+- **Nothing is sent anywhere.** The browser makes the report on the device.
+
 **For maintainers**
 
 | File | What it does |
 |---|---|
-| `src/pages/tracker.njk` | the page: hero, the five views (Entries · Summary · Giveaways · Requests · Settings), the add / edit dialog, the privacy promises |
-| `src/assets/js/expenses-core.js` | `window.GVX`, no DOM: the data model, the money math, summaries, subscriptions and the calendar file, the service report, CSV and backups. Its header comment is the **contract**: CSV columns are never renamed or reordered, a new one goes at the end (1.1.0 added `activity, activity_label, role, trips, no_miles, ref`), and files written before still import as they did |
+| `src/pages/tracker.njk` | the page: hero, the five views (Entries · Summary · Giveaways · Requests · Settings), the add / edit dialog, the privacy promises. The report's sheet is `#xp-report-doc`: every word is HTML text, only the bars are drawn (small inline `<svg>` marks, hidden from screen readers) |
+| `src/assets/js/expenses-core.js` | `window.GVX`, no DOM: the data model, the money math, summaries, subscriptions and the calendar file, the service report (`serviceReport`: its lines and totals; `reportFigures`: what its boxes, sentences and graphs need, from the same entries, so every total agrees), CSV and backups. Its header comment is the **contract**: CSV columns are never renamed or reordered, a new one goes at the end (1.1.0 added `activity, activity_label, role, trips, no_miles, ref`), and files written before still import as they did |
 | `src/assets/js/expenses-files.js` | `window.GVF` (Tracker 1.2.0), no DOM: the `.zip` backups (writing, and reading with a CRC check), `.xlsx` sheets, large `.json` backups read in slices |
-| `src/assets/js/expenses.js` | the Alpine app `xpApp`: storage (localStorage + IndexedDB photos; the keys `gv-expenses:v1`, `…:undo` for photos a pending undo still needs, `…:unreadable-YYYY-MM-DD` for a stored copy that could not be read; the entry open in the edit form also protects its photo — an in-memory copy, stored again on save when missing, and spared by `dropPhotos` / `cleanPhotos`), the views, the form, print and downloads |
+| `src/assets/js/expenses.js` | the Alpine app `xpApp`: storage (localStorage + IndexedDB photos; the keys `gv-expenses:v1`, `…:undo` for photos a pending undo still needs, `…:unreadable-YYYY-MM-DD` for a stored copy that could not be read; the entry open in the edit form also protects its photo — an in-memory copy, stored again on save when missing, and spared by `dropPhotos` / `cleanPhotos`), the views, the form, print and downloads. The report: `rpView` (what the sheet shows), `rpPrint`, `ownPrint` (Ctrl+P while the report is in sight), and `sumPrint` (the Summary's button: it hands its period over) |
 | `config/expenses.yml` | the defaults every visitor starts from (categories, who pays, payment methods, service activities, mileage rates, reminder days; `panels` only overrides or adds to the panels the Tracker works out itself). A built-in id is permanent: see its header |
-| `src/_i18n/expenses.json`, `src/assets/css/areas/expenses.css` | the words (English and Spanish) and the look, print included |
+| `src/_i18n/expenses.json`, `src/assets/css/areas/expenses.css` | the words (English and Spanish; the report's are `expenses.rep.*`) and the look, print included: the request prints on the named page `xp-letter`, the report on `xp-report`, whose page foot is made of `@page` margin boxes (their words are set on the page only while it prints: `asSheet`). On paper each group of the two lists is a table of its own (`display`), so that its name repeats on every page it runs over to; its total does not (it is printed from `data-sum`, on the group's first line). Where a page may end is a few rules that hold together — try a change on many made-up reports, not on one: Chrome breaks badly when too many "do not break here" follow each other |
 | `tests/test_expenses_core.py`, `test_expenses_app.py`, `test_expenses_files.py`, `test_expenses_page.py` | the logic (a GVR's 2026 report rebuilt number for number — modeled on a real one, its names, references and distances invented: a public repository holds no one's booking numbers or home; `tests/fixtures/expenses/`: files written before 1.1.0 must import identically), the screen in Node.js, the page and its strings |
+| `tests/browser/test_r65_report.py` | the service expense report in a real browser: its graphs on the screen and on paper (Chrome's own PDF, *Background graphics* off), where its pages end, and the Summary's button |
 
 **Many entries, a slow phone (since round 39).** Each of the five views is built on its first visit and then kept
 (`tracker.njk`: `x-if="view === '…' || seen.…"` inside the panel's `x-show`), so going back to a view does not build

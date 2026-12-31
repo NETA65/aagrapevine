@@ -44,7 +44,8 @@
    recorded check is never counted twice. A balance on a day (a period's end: range.to) takes each claim as
    it stood that day (statusOn, settledOn): one marked paid — or repaid — whose paid_date is after that day
    was still open then, "submitted"; one asked for after that day (claim_date), paid or not, was still
-   "to_request" then; with no paid_date it counts as settled, as before.
+   "to_request" then; with no paid_date it counts as settled, as before. A booking dated after that day (the
+   stay) but paid back by then is in the balance with its money (countsBy).
 
    CSV CONTRACT (toCSV / parseCSV / planImport) — the file is the visitor's own, so it has everything
    we wrote (less any column deleted in a spreadsheet):
@@ -84,6 +85,26 @@
    * a .json: the ledger alone (receipts: [] — "Back up without photos"), or, as every full backup was before
      1.2.0, with the photos inside as data: URLs (receipts: [{id, type, dataUrl}]). Those keep restoring, at any size.
    readBackup also takes the stored state itself and an older plain list of entries.
+
+   THE SERVICE REPORT — two functions over the same entries (reportEntries: the period's spending of the visitor's own,
+   isSpent), so every total on the sheet agrees with every other:
+   * serviceReport: the lines (money by category, trips by service activity), the summary table, the totals.
+   * reportFigures: what its graphs, number tiles and sentences need, as numbers and names (the page draws and words
+     them). With T = the total cost: the categories add up to T (every trip together is one of them, "miles"), the
+     activities add up to T, the months' spent add up to T, self_cents + claimable_cents = T.
+       - bars, largest first: BARS (8) by name, the rest summed as "Other (3)" — never "Other (1)": a ninth alone keeps
+         its name, and the lists' own "Other" is one of the rest when there is a rest —, "no activity chosen" always
+         last; a category or activity with no money has no bar.
+       - months: the months of the PERIOD, from its first one (none: the first with an entry) to its last — but no month
+         after today's, unless it has an entry; with no end, to the last with an entry. Over 24 months: by year (over 24
+         years: only the years with an entry). Money with no date (only "All dates" has it) is a last one, key "".
+         Over 12 of them: ticks, two to four round amounts for the gridlines (one when the highest column is $1.00 or
+         less; the last one ≥ the highest column).
+       - over: the period ended before today. What is still owed is a balance on its last day (summary's owed_cents);
+         settled_since: all of it was paid back after that day (a report of 2026 made in February), said by the marks
+         alone (settledSince): whom a check of January was for, nobody can tell from the check.
+       - facts: only what is true and worth a sentence — nothing on a tie, on one category, activity or month alone,
+         nor that "Other" was the largest.
 
    SERVICE PANELS (servicePanels): Area 65's two-year terms, worked out by a rule — a term starts on January 1 of
    an odd year, and Panel N starts in 1950 + N (Panel 75: 2025–2026, Panel 77: 2027–2028). config/expenses.yml
@@ -795,6 +816,12 @@
     if (!isISO(e.date)) return false;
     return (!o.from || e.date >= o.from) && (!o.to || e.date <= o.to);
   }
+  // What a balance on the day o.to counts: everything dated by then, and what was paid back by then though it is dated
+  // later (a booking has the date of the stay) or not at all: its check is in the money received, and must not look
+  // like money for another request.
+  function countsBy(e, o) {
+    return inRange(e, o) || (!!o && !o.from && isISO(o.to) && isMoney(e) && isISO(e.paid_date) && settledOn(e, o.to));
+  }
   function list(entries) { return arr(entries).filter(isObj); }
   function qty(e) { var q = Number(e.quantity); return isFinite(q) && q > 0 ? q : 0; }
   // a magazine subscription: an expense in a category of the "subscription" template, or one that has
@@ -865,9 +892,7 @@
       if (e.type === "expense" && e.giveaway) r.items_bought += qty(e);
     });
     r.miles = Math.round(r.miles * 10) / 10;
-    var upTo = { to: opts.to };
-    funderBalances(entries, S, upTo).forEach(function (b) { if (b.balance_cents < 0) r.owed_cents -= b.balance_cents; });
-    peopleOwed(entries, S, upTo).forEach(function (p) { if (!p.funder) r.owed_cents += p.owed_cents; }); // helped purchases left on "me"
+    r.owed_cents = owedOn(entries, S, opts.to);
     inventory(entries, { to: opts.to }).forEach(function (it) { if (it.on_hand > 0) r.items_on_hand += it.on_hand; });
     r.items_on_hand = Math.round(r.items_on_hand * 1000) / 1000;
     r.by_category = Object.keys(cats).map(function (k) { var c = cats[k]; c.items = Math.round(c.items * 1000) / 1000; return c; })
@@ -890,6 +915,25 @@
     return r;
   }
 
+  // what is still owed at the end of the day `to` ("" or left out: as it is now): each funder's open balance, and each person's
+  function owedOn(entries, S, to) {
+    var c = 0, upTo = { to: to };
+    funderBalances(entries, S, upTo).forEach(function (b) { if (b.balance_cents < 0) c -= b.balance_cents; });
+    peopleOwed(entries, S, upTo).forEach(function (p) { if (!p.funder) c += p.owed_cents; }); // helped purchases left on "me"
+    return c;
+  }
+
+  /* Is every request dated up to the day `to` marked paid (or repaid) by `today`? Then what was still owed that day (owedOn)
+     was paid back since. Only the visitor's own marks say so, whoever pays: money received can't tell which request it was
+     for — one of January's can be for January's own, and one of December's for a hotel still ahead. */
+  function settledSince(entries, S, to, today) {
+    return list(entries).every(function (e) {
+      if (!inRange(e, { to: to })) return true;
+      if (e.funder && !isSelf(S, e.funder)) return !isClaimed(e) || settledOn(e, today);
+      return !(isMoney(e) && e.sub_kind === "helped" && e.person && e.repaid !== "forgiven") || (e.repaid === "repaid" && settledOn(e, today)); // (a helped purchase left on "me")
+    });
+  }
+
   /* Per funder (not "me"), in the settings' order: what was asked of them, by status, what they sent,
      and the balance (see "MONEY OWED" at the top): < 0 they owe you, > 0 you hold their money. With range.to,
      each claim counts as it stood at the end of that day (statusOn: paid after it = still submitted then). */
@@ -905,7 +949,7 @@
       return rows[id];
     };
     list(entries).forEach(function (e) {
-      if (!e.funder || isSelf(S, e.funder) || !inRange(e, range)) return;
+      if (!e.funder || isSelf(S, e.funder) || !countsBy(e, range)) return;
       var a = Number(e.amount_cents) || 0;
       if (e.type === "received") { var x = row(e.funder); x.received_cents += a; x.count += 1; return; }
       if (!isMoney(e) || e.method === DIRECT) return;
@@ -944,7 +988,7 @@
     // a helped purchase left on "me" with a person's name: grouped by the name
     var byName = {};
     all.forEach(function (e) {
-      if (isMoney(e) && e.sub_kind === "helped" && isSelf(S, e.funder) && e.person && e.repaid !== "forgiven" && inRange(e, range)) {
+      if (isMoney(e) && e.sub_kind === "helped" && isSelf(S, e.funder) && e.person && e.repaid !== "forgiven" && countsBy(e, range)) {
         var k = norm(e.person), g = byName[k] || (byName[k] = { funder: "", person: e.person, claimed_cents: 0, received_cents: 0, settled_cents: 0, open: [] });
         g.claimed_cents += e.amount_cents;
         if (e.repaid === "repaid" && settledOn(e, to)) g.settled_cents += e.amount_cents; else g.open.push(e);
@@ -1574,6 +1618,35 @@
   }
 
   /* ------------------------------------------------------------------ the service report */
+  // The entries a report of a period counts: your own spending (isSpent: not what a funder paid directly) in its dates
+  function reportEntries(entries, range) { return list(entries).filter(function (e) { return isSpent(e) && inRange(e, range); }); }
+  /* Where most trips start: the place (as first written) that more than half of the drives with a place on record
+     start at, two at least — the mileage log says it once, and those lines say only where they went. "" when there is none. */
+  function commonStart(groups) {
+    var n = 0, by = {}, best = null;
+    groups.forEach(function (g) {
+      g.lines.forEach(function (l) {
+        if (l.no_miles || !(l.from || l.to)) return;
+        n += 1;
+        var k = norm(l.from);
+        if (!k || !l.to) return;
+        var x = by[k] || (by[k] = { place: l.from, n: 0 });
+        x.n += 1;
+        if (!best || x.n > best.n) best = x;
+      });
+    });
+    return best && best.n > 1 && best.n * 2 > n ? best.place : "";
+  }
+  /* How a line was paid, as the sheet says it: the method and the reference — but not the method twice when the
+     reference begins with it ("Check #101"), in either language. A whole word: "Cardinal Printing 12" keeps its "Card". */
+  function paidWords(S, e, lang) {
+    var method = e.method ? methodName(S, e.method, lang) : "", ref = norm(e.ref);
+    var said = ["en", "es"].some(function (l) {
+      var m = e.method ? norm(methodName(S, e.method, l)) : "";
+      return !!m && ref.indexOf(m) === 0 && !/^-?[a-z]/.test(ref.slice(m.length));
+    });
+    return [said ? "" : method, str(e.ref)].filter(Boolean).join(" · ");
+  }
   /* What a period of service cost, set out as a GVR's own expense report does it (the Requests view
      prints it): the money spent by category, the miles by service activity, the totals.
      opts: {from, to (inclusive; either may be left out), lang, strings (the page's: rep.*, claim.term,
@@ -1588,10 +1661,13 @@
           {kind: "miles", id, label, miles, cents, trips, count} per activity, {kind: "miles_total", …},
           {kind: "total", label, cents} — the total cost of service,
         money: [{id, label, cents, count, items, lines: [{id, date, end_date, nights, description, event,
-          activity, vendor, place, method, ref, quantity, amount_cents, notes}]}] in the categories' order,
+          activity, vendor, place, method, ref, paid (both in one, as the sheet says it), quantity, amount_cents, notes}]}] in
+          the categories' order,
         miles: [{id, label, miles, cents, trips, count, lines: [{id, date, end_date, description, event,
-          from, to, role, round_trip, trips, one_way, odometer, miles, rate, amount_cents, no_miles, ride,
-          notes}]}] in the activities' order (none last),
+          from, to, role, round_trip, trips ("" for a ride), times (driven, or ridden along: they add up to the
+          group's trips), one_way, odometer, miles, rate, amount_cents, no_miles, ride, notes}]}] in the
+          activities' order (none last),
+        start: the place most trips start at (commonStart; "" for none),
         totals: {spent_cents, money_cents, mileage_cents, miles, trips, self_cents, claimable_cents,
           received_cents, owed_cents},
         giveaways: {given, bought, received, cost_cents, by_format, events: [{event, total_qty}]},
@@ -1603,7 +1679,7 @@
     var range = { from: isISO(opts.from) ? opts.from : "", to: isISO(opts.to) ? opts.to : "" };
     var r1 = function (n) { return Math.round(n * 10) / 10; };
     var money = {}, miles = {}, rates = {}, first = "", last = "";
-    list(entries).filter(function (e) { return isSpent(e) && inRange(e, range); }).sort(byDate).forEach(function (e) {
+    reportEntries(entries, range).sort(byDate).forEach(function (e) {
       var a = Number(e.amount_cents) || 0;
       if (isISO(e.date)) {
         var end = isISO(e.end_date) && e.end_date > e.date ? e.end_date : e.date;
@@ -1620,7 +1696,7 @@
         // the person you rode with is a name: out unless names are in (the description may say it too)
         var hide = !names && !!e.person;
         g.lines.push({ id: e.id, date: e.date, end_date: e.end_date, description: hide ? "" : e.description, event: e.event, from: e.from, to: e.to,
-          role: e.role, round_trip: !!e.round_trip, trips: e.no_miles ? "" : tr, one_way: odo || e.no_miles ? "" : oneWayMiles(e.miles, e.round_trip, e.trips),
+          role: e.role, round_trip: !!e.round_trip, trips: e.no_miles ? "" : tr, times: tr, one_way: odo || e.no_miles ? "" : oneWayMiles(e.miles, e.round_trip, e.trips),
           odometer: odo, miles: Number(e.miles) || 0, rate: e.rate, amount_cents: a, no_miles: !!e.no_miles,
           ride: !e.no_miles ? "" : names && e.person ? fmt(word(strings, "rep.rode_with", "Rode with {name}"), { name: e.person }) : word(strings, "rep.no_miles", "Rode with someone: no miles"),
           notes: notes ? e.notes : "" });
@@ -1629,7 +1705,7 @@
         c.cents += a; c.count += 1; c.items += itemsOf(S, e);
         c.lines.push({ id: e.id, date: e.date, end_date: e.end_date, nights: e.nights, description: lineWords(S, e, lang, strings, names), event: e.event,
           activity: e.activity ? activityName(S, e.activity, lang) : "", vendor: e.vendor, place: e.place, method: e.method ? methodName(S, e.method, lang) : "",
-          ref: e.ref, quantity: e.quantity, amount_cents: a, notes: notes ? e.notes : "" });
+          ref: e.ref, paid: paidWords(S, e, lang), quantity: e.quantity, amount_cents: a, notes: notes ? e.notes : "" });
       }
     });
     var moneyList = Object.keys(money).map(function (k) { var c = money[k]; c.items = Math.round(c.items * 1000) / 1000; return c; }).sort(byListOrder(orderOf(S, "categories")));
@@ -1650,11 +1726,116 @@
       header: { from: range.from, to: range.to, first: first, last: last, name: oneLine(p.name), position: oneLine(p.position), district: oneLine(p.district),
         email: oneLine(p.email), prepared_for: oneLine(rp.prepared_for), note: multiLine(rp.note), rates: Object.keys(rates).sort(), lang: lang,
         includeNames: names, includeNotes: notes },
-      rows: rows, money: moneyList, miles: milesList, totals: totals,
+      rows: rows, money: moneyList, miles: milesList, start: commonStart(milesList), totals: totals,
       giveaways: { given: gl.given, bought: gl.bought, received: gl.received, cost_cents: gl.cost_cents, by_format: gl.by_format,
         events: eventGiveaways(entries, range).map(function (x) { return { event: x.event, total_qty: x.total_qty }; }) },
       subscriptions: subscriptionCounts(subscriptions(entries, S, opts.today, S.renewal_days), range),
     };
+  }
+
+  var BARS = 8, MONTHS = 24, LABELLED = 12;
+  // groups → a graph's bars: the largest first, at most BARS by name and the rest summed ("" and "other"), then "none"
+  function barsOf(groups) {
+    var named = groups.filter(function (g) { return g.kind !== "none" && g.cents > 0; })
+      .sort(function (a, b) { return b.cents - a.cents || b.count - a.count || (a.id < b.id ? -1 : 1); });
+    if (named.length > BARS + 1) {
+      // (the lists' own catch-all goes with the rest: never an "Other" beside an "Other (3)")
+      var own = named.filter(isOther), rest;
+      named = named.filter(function (g) { return !isOther(g); });
+      rest = named.splice(BARS).concat(own);
+      var o = { id: "", kind: "other", label: "", cents: 0, count: 0, n: rest.length };
+      rest.forEach(function (g) { o.cents += g.cents; o.count += g.count; });
+      named.push(o);
+    }
+    return named.concat(groups.filter(function (g) { return g.kind === "none" && g.cents > 0; }));
+  }
+  // the default lists' "Other" (config/expenses.yml), whatever the visitor calls it: it says nothing by its name
+  function isOther(g) { return g.id === "other"; }
+  // the largest of a list by its cents — null on a tie, when it is the only one, or when it is "Other"
+  function largest(rows) {
+    var l = rows.filter(function (x) { return x.cents > 0; }).sort(function (a, b) { return b.cents - a.cents; });
+    return l.length > 1 && l[0].cents > l[1].cents && !isOther(l[0]) ? l[0] : null;
+  }
+  // two to four round amounts for a graph's gridlines, in cents: whole dollars, evenly spaced, the last one ≥ max (one
+  // alone, $1, when max is no more than that)
+  function gridTicks(max) {
+    var raw = max / 100 / 4, mag = Math.pow(10, Math.max(0, Math.floor(Math.log(raw > 0 ? raw : 1) / Math.LN10 + 1e-9)));
+    var step = [1, 2, 2.5, 5, 10].filter(function (k) { return k * mag >= raw && (k * mag) % 1 === 0; })[0] * mag * 100, out = [];
+    for (var t = step; ; t += step) { out.push(t); if (t >= max) break; }
+    return out;
+  }
+  function ymNumber(ym) { return Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1; }
+  function ymText(n) { return String(Math.floor(n / 12)).padStart(4, "0") + "-" + pad2(n % 12 + 1); }
+
+  /* What the service report's tiles, sentences and graphs say, in numbers (THE SERVICE REPORT, at the top). opts as
+     serviceReport's {from, to, lang, strings, today}.
+     → {counts: {entries, expenses, trips, miles, months (with an entry)},
+        totals: {spent_cents, money_cents, mileage_cents, self_cents, claimable_cents, received_cents, owed_cents},
+        over: the period ended before today,
+        settled_since: all of owed_cents was paid back after the period, by the marks (false while it is not over),
+        categories: [{id, kind: "money" | "miles" (every trip) | "other" (n: how many it sums), label, cents, count}],
+        activities: [{id, kind: "activity" | "other" | "none" (none chosen), label, cents, count}] — label "" for
+          miles, other and none: the page's words,
+        months: {unit: "month" | "year", list: [{key: "2026-03" | "2026" | "" (no date), spent_cents, received_cents}],
+          max_cents, ticks (cents; [] up to 12 columns)},
+        facts: [{id: "service", trips, expenses, miles, months} | {id: "cost", kind, label, cents} |
+          {id: "activity", label, cents} | {id: "month", ym, cents}]} */
+  function reportFigures(entries, settings, opts) {
+    var S = isObj(settings) ? settings : {};
+    opts = opts || {};
+    var lang = langOf(opts.lang), range = { from: isISO(opts.from) ? opts.from : "", to: isISO(opts.to) ? opts.to : "" };
+    var today = isISO(opts.today) ? opts.today : todayISO(), now = today.slice(0, 7), over = !!range.to && range.to < today;
+    var sum = summary(entries, S, range);
+    var counts = { entries: 0, expenses: 0, trips: 0, miles: 0, months: 0 }, cats = {}, acts = {}, cols = {}, served = {};
+    var totals = { spent_cents: sum.spent_cents, money_cents: 0, mileage_cents: 0, self_cents: sum.self_cents, claimable_cents: sum.claimable_cents,
+      received_cents: sum.received_cents, owed_cents: sum.owed_cents };
+    var since = over && sum.owed_cents > 0 && settledSince(entries, S, range.to, today);
+    var group = function (by, key, id, kind, name) { return by[key] || (by[key] = { id: id, kind: kind, label: name, cents: 0, count: 0 }); };
+    var col = function (e) { var k = isISO(e.date) ? e.date.slice(0, 7) : ""; return cols[k] || (cols[k] = { key: k, spent_cents: 0, received_cents: 0 }); };
+    reportEntries(entries, range).forEach(function (e) {
+      var a = Number(e.amount_cents) || 0, mil = e.type === "mileage", act = e.activity || "", c = col(e);
+      var g = mil ? group(cats, "miles", "mileage", "miles", "") : group(cats, "c:" + e.category, e.category, "money", categoryLabel(S, e.category, lang));
+      var s = act ? group(acts, "a:" + act, act, "activity", activityName(S, act, lang)) : group(acts, "none", "", "none", "");
+      g.cents += a; g.count += 1; s.cents += a; s.count += 1; c.spent_cents += a;
+      counts.entries += 1;
+      if (c.key) served[c.key] = 1;
+      if (mil) { counts.trips += tripCount(e.trips); counts.miles += Number(e.miles) || 0; totals.mileage_cents += a; }
+      else { counts.expenses += 1; totals.money_cents += a; }
+    });
+    counts.miles = Math.round(counts.miles * 10) / 10;
+    counts.months = Object.keys(served).length;
+    list(entries).forEach(function (e) { if (e.type === "received" && inRange(e, range)) col(e).received_cents += Number(e.amount_cents) || 0; });
+
+    // the columns: the period's months, or its years
+    var keys = Object.keys(cols).filter(Boolean).sort(), months = { unit: "month", list: [], max_cents: 0, ticks: [] };
+    if (keys.length) {
+      var last = keys[keys.length - 1], a = ymNumber(range.from ? range.from.slice(0, 7) : keys[0]), b = ymNumber(last);
+      if (range.to) b = Math.min(ymNumber(range.to.slice(0, 7)), Math.max(b, ymNumber(now)));
+      if (b - a < MONTHS) for (; a <= b; a++) months.list.push(cols[ymText(a)] || { key: ymText(a), spent_cents: 0, received_cents: 0 });
+      else {
+        var ys = {}, y0 = Math.floor(a / 12), y1 = Math.floor(b / 12);
+        months.unit = "year";
+        keys.forEach(function (k) {
+          var y = k.slice(0, 4), t = ys[y] || (ys[y] = { key: y, spent_cents: 0, received_cents: 0 });
+          t.spent_cents += cols[k].spent_cents; t.received_cents += cols[k].received_cents;
+        });
+        if (y1 - y0 < MONTHS) for (; y0 <= y1; y0++) { var y = ymText(y0 * 12).slice(0, 4); ys[y] = ys[y] || { key: y, spent_cents: 0, received_cents: 0 }; }
+        Object.keys(ys).sort().forEach(function (y) { months.list.push(ys[y]); });
+      }
+    }
+    if (cols[""] && (cols[""].spent_cents || cols[""].received_cents)) months.list.push(cols[""]);
+    months.list.forEach(function (m) { months.max_cents = Math.max(months.max_cents, m.spent_cents, m.received_cents); });
+    if (months.list.length > LABELLED && months.max_cents > 0) months.ticks = gridTicks(months.max_cents);
+
+    var values = function (o) { return Object.keys(o).map(function (k) { return o[k]; }); };
+    // the sentences: the service itself, then what cost the most
+    var facts = [], c1 = largest(values(cats)), a1 = largest(values(acts).filter(function (x) { return x.kind !== "none"; }));
+    var m1 = largest(keys.map(function (k) { return { ym: k, cents: cols[k].spent_cents }; }));
+    if (counts.months > 1) facts.push({ id: "service", trips: counts.trips, expenses: counts.expenses, miles: counts.miles, months: counts.months });
+    if (c1) facts.push({ id: "cost", kind: c1.kind, label: c1.label, cents: c1.cents });
+    if (a1 && !(acts.none && acts.none.cents >= a1.cents)) facts.push({ id: "activity", label: a1.label, cents: a1.cents });
+    if (m1) facts.push({ id: "month", ym: m1.ym, cents: m1.cents });
+    return { counts: counts, totals: totals, over: over, settled_since: since, categories: barsOf(values(cats)), activities: barsOf(values(acts)), months: months, facts: facts };
   }
 
   /* The report's lines as a CSV, for a treasurer's spreadsheet: one row per line (the money, then the
@@ -2387,8 +2568,8 @@
     helped: ["Subscription bought for a sponsee (paying me back)", "Suscripción comprada para un ahijado (me la va a pagar)"],
     hotel: ["Hotel for the Fall Assembly", "Hotel para la Asamblea de otoño"],
     meal: ["Pizza for the Grapevine workshop volunteers", "Pizza para los voluntarios del taller de Grapevine"],
-    printing: ["GVR report copies for the district meeting", "Copias del informe del GVR para la reunión del distrito"],
-    report: ["GVR report", "Informe del GVR"],
+    printing: ["GVR report copies for the district meeting", "Copias del informe del RLV para la reunión del distrito"],
+    report: ["GVR report", "Informe del RLV"],
     parking: ["Parking at the Assembly", "Estacionamiento en la Asamblea"],
     registration: ["Fall Assembly registration", "Inscripción a la Asamblea de otoño"],
     seventh: ["Seventh Tradition at the district meeting", "Séptima Tradición en la reunión del distrito"],
@@ -2499,7 +2680,7 @@
     eventGiveaways: eventGiveaways, subscriptions: subscriptions, subscriptionCounts: subscriptionCounts, subscriptionsICS: subscriptionsICS,
     renewals: renewals, budgets: budgets, staleClaims: staleClaims, filterEntries: filterEntries, sortEntries: sortEntries,
     claimLines: claimLines, claimEntries: claimEntries, claimText: claimText, claimCSV: claimCSV, settleRepayments: settleRepayments,
-    serviceReport: serviceReport, reportCSV: reportCSV, servicePanels: servicePanels, panelById: panelById,
+    serviceReport: serviceReport, reportFigures: reportFigures, reportCSV: reportCSV, servicePanels: servicePanels, panelById: panelById,
     // CSV
     toCSV: toCSV, parseCSV: parseCSV, planImport: planImport, applyImport: applyImport, decodeText: decodeText, fingerprint: fingerprint,
     // backup and settings

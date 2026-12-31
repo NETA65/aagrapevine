@@ -22,6 +22,10 @@ People's money: every amount is checked against numbers worked out by hand (in t
   * 1.2.0                — what is owed is the balance at a period's end; Area 65's service panels by rule;
                            UTF-16 text; the .zip backup's receipts by file name (expenses-files.js has its own
                            tests: tests/test_expenses_files.py)
+  * the report's figures — (round 65) what the service report's tiles, sentences and graphs say, on a year added up
+                           by hand: the bars (eight and the rest), the months of a period (never one to come), by year
+                           over 24 of them, the gridlines, the sentences left out rather than odd; every total agrees
+                           with every other on 2,000 entries; the place most trips start at
   * examples             — a realistic GVR season, first names only, one of each kind
 The file runs in a vm context, as tests/test_pwa_worker.py runs sw-core.js. Skipped without Node.js.
 
@@ -1267,7 +1271,7 @@ class Examples(unittest.TestCase):
                 statuses: [...new Set(ex.map((e) => e.claim_status))].sort(), cats: ex.map((e) => e.category),
                 owed: G.peopleOwed(ex, S).map((p) => [p.person, p.owed_cents]), owedTotal: G.summary(ex, S, {}).owed_cents,
                 inv: G.inventory(ex).map((i) => [i.item, i.on_hand]), events: G.eventGiveaways(ex).map((e) => e.event),
-                renew: G.renewals(ex, today, 60).map((x) => x.entry.person), stale: G.staleClaims(ex, today, 30).length,
+                gvr: JSON.stringify(exEs).split("GVR").length - 1, renew: G.renewals(ex, today, 60).map((x) => x.entry.person), stale: G.staleClaims(ex, today, 30).length,
                 received: ex.filter((e) => e.type === "received").map((e) => e.category), es: exEs[0].description, en: ex[0].description,
                 ids: new Set(ex.map((e) => e.id)).size, roundTrip: JSON.stringify(plan.add.map((e) => ({ ...e, example: true }))) === JSON.stringify(ex),
                 photo: ex.filter((e) => e.receipt === "photo").length,
@@ -1302,6 +1306,7 @@ class Examples(unittest.TestCase):
         self.assertEqual(r["received"], ["reimbursement", "advance"])
         self.assertNotEqual(r["es"], r["en"])
         self.assertIn("Grapevine", r["es"])
+        self.assertEqual(r["gvr"], 0, "a GVR is an RLV in Spanish")
         self.assertEqual(r["ids"], 21)
         self.assertTrue(r["roundTrip"])
         self.assertEqual(r["photo"], 0)                                         # no photo that isn't on the device
@@ -1817,6 +1822,357 @@ class TheServiceReport(unittest.TestCase):
         self.assertIn("Her birthday", r["csvShown"])
         self.assertTrue(r["csvShown"].split("\r\n")[0].endswith(",Amount,Notes"))
         self.assertEqual(r["junk"], ["", [{"kind": "total", "id": "", "label": "Total cost of service", "cents": 0}]])
+
+    def test_how_a_line_was_paid_is_said_once(self):
+        # the sheet's Payment column: "Check · Check #101" is "Check #101" (the reference begins with the method, in either
+        # language, as a whole word); the CSV keeps its two columns as they are
+        cases = [("check", "Check #101"), ("check", "CHEQUE 101"), ("check", "check"), ("check", "Check-101"), ("check", "Check101"), ("check", "#101"), ("check", ""), ("check", "Checks 7, 8"),
+                 ("check", "Paid by check 101"), ("card", "Cardinal Printing 12"), ("card", "Card-holder: J."), ("card", "tarjeta terminada en 12"), ("cash", "Efectívo"), ("app", "Zelle 5"), ("", "Check 9"), ("mine", "Mine 4")]
+        r = core(self, OWNERS_REPORT + r"""
+          const M = plain(S);
+          M.methods = [["cash", "Cash", "Efectivo"], ["card", "Card", "Tarjeta"], ["check", "Check", "Cheque"], ["app", "App (Zelle / Venmo / PayPal)", "App (Zelle / Venmo / PayPal)"]].map(([id, en, es]) => ({ id, name: { en, es } }));
+          M.methods.push({ id: "mine", name: "Mine" });
+          const rows = input.cases.map(([method, ref], i) => N({ id: "m" + i, type: "expense", date: "2026-09-01", category: "books", description: "Books", amount_cents: 100 + i, funder: "me", method, ref }, M));
+          const rep = (lang) => G.serviceReport(rows, M, { ...YEAR, lang }), by = (lang) => Object.fromEntries(rep(lang).money[0].lines.map((l) => [l.id, [l.paid, l.method, l.ref]]));
+          const en = by("en"), es = by("es"), csv = G.reportCSV(rep("en"), {}, "en").split("\r\n");
+          out({ en: rows.map((e) => en[e.id][0]), es: rows.map((e) => es[e.id][0]), parts: en.m0.slice(1), csv: csv.find((l) => l.includes("#101")) });""", {"cases": cases})
+        self.assertEqual(r["en"], ["Check #101", "CHEQUE 101", "check", "Check-101", "Check101", "Check · #101", "Check", "Check · Checks 7, 8", "Check · Paid by check 101",
+                                   "Card · Cardinal Printing 12", "Card · Card-holder: J.", "tarjeta terminada en 12", "Efectívo", "App (Zelle / Venmo / PayPal) · Zelle 5", "Check 9", "Mine 4"])
+        self.assertEqual(r["es"], ["Check #101", "CHEQUE 101", "check", "Check-101", "Check101", "Cheque · #101", "Cheque", "Cheque · Checks 7, 8", "Cheque · Paid by check 101",
+                                   "Tarjeta · Cardinal Printing 12", "Tarjeta · Card-holder: J.", "tarjeta terminada en 12", "Efectívo", "App (Zelle / Venmo / PayPal) · Zelle 5", "Check 9", "Mine 4"])
+        self.assertEqual(r["parts"], ["Check", "Check #101"])
+        self.assertTrue(r["csv"].endswith(",Check,Check #101,1.00"), r["csv"])
+
+
+# Round 65: a year of service, made up, small enough to add up by hand. At $0.30 a mile:
+#   Jan 15  a room for the Assembly $120.00 (own), the drive there 100 mi = $30.00            assembly
+#   Mar 10  two trips to the district's meeting, 50 mi in all = $15.00                        district
+#   Mar 20  books for the table $45.50 — the district is asked for them                       table
+#   Jul  4  a meal $12.25, no service activity chosen                                          (none)
+#   Jul  5  rode with someone to a workshop: a trip, no miles, no money                       workshop
+#   Jul  9  a hotel the Area paid itself $200.00: not the visitor's spending, nowhere in the report
+#   Aug  1  $20.00 came from the district
+# = 120.00 + 45.50 + 12.25 = $177.75 of expenses + $45.00 of mileage = $222.75, of which $45.50 is asked back;
+# and outside of the year: Dec 30, 2025 books $9.00 (table), and copies for $5.00 with no date on record.
+YEAR_OF_SERVICE = r"""
+const A = plain(S);
+let n = 0;
+const X = (type, date, more) => N(Object.assign({ id: "x" + (++n), type, date, funder: "me" }, more), A);
+const buy = (date, category, cents, activity, more) => X("expense", date, Object.assign({ category, activity: activity || "", description: "Bought", amount_cents: cents }, more || {}));
+const drive = (date, miles, activity, more) => X("mileage", date, Object.assign({ activity: activity || "", miles, rate: "0.30", from: "Home", to: "Somewhere" }, more || {}));
+const got = (date, cents, funder) => X("received", date, { category: "reimbursement", description: "A check", amount_cents: cents, funder: funder || "district" });
+const L = [
+  buy("2026-01-15", "lodging", 12000, "assembly"), drive("2026-01-15", 100, "assembly"),
+  drive("2026-03-10", 50, "district", { trips: 2 }), buy("2026-03-20", "books", 4550, "table", { funder: "district", claim_status: "to_request" }),
+  buy("2026-07-04", "meals", 1225), X("mileage", "2026-07-05", { activity: "workshop", no_miles: true, person: "Rosa T.", event: "Workshop" }),
+  buy("2026-07-09", "lodging", 20000, "assembly", { funder: "area", method: "direct" }), got("2026-08-01", 2000),
+  buy("2025-12-30", "books", 900, "table"), buy("", "printing", 500),
+];
+const Y = { from: "2026-01-01", to: "2026-12-31", lang: "en", today: "2026-10-06" };
+const fig = (E, o) => G.reportFigures(E, A, Object.assign({}, Y, o || {}));
+const bars = (list) => list.map((b) => [b.kind, b.id, b.label, b.cents, b.count]);
+const cols = (f) => f.months.list.map((m) => [m.key, m.spent_cents, m.received_cents]);
+"""
+
+
+class TheReportsFigures(unittest.TestCase):
+    """Round 65: what the report's tiles, sentences and graphs say (GVX.reportFigures), from the entries the report
+    itself counts."""
+
+    def test_a_year_added_up_by_hand(self):
+        r = core(self, YEAR_OF_SERVICE + "const f = fig(L); out({ f, cats: bars(f.categories), acts: bars(f.activities), cols: cols(f) });")
+        f = r["f"]
+        # (six entries: the Area's own $200 and the check are not among them; the ride is one of the 1 + 2 + 1 trips)
+        self.assertEqual(f["counts"], {"entries": 6, "expenses": 3, "trips": 4, "miles": 150, "months": 3})
+        # owed: $45.50 asked, $20.00 of it came
+        self.assertEqual(f["totals"], {"spent_cents": 22275, "money_cents": 17775, "mileage_cents": 4500, "self_cents": 17725,
+                                       "claimable_cents": 4550, "received_cents": 2000, "owed_cents": 2550})
+        # every trip together is one of the categories; the largest first
+        self.assertEqual(r["cats"], [["money", "lodging", "Hotel & lodging", 12000, 1], ["money", "books", "Books & literature", 4550, 1],
+                                     ["miles", "mileage", "", 4500, 3], ["money", "meals", "Meals", 1225, 1]])
+        # an activity's trips and its expenses in one bar; the workshop cost nothing (no bar); "none chosen" last
+        self.assertEqual(r["acts"], [["activity", "assembly", "Assemblies & Area committee meetings", 15000, 2],
+                                     ["activity", "table", "Information tables & conventions", 4550, 1],
+                                     ["activity", "district", "District meetings", 1500, 1], ["none", "", "", 1225, 1]])
+        # January to the page's today (October 6), the months with nothing too
+        self.assertEqual(r["cols"], [["2026-01", 15000, 0], ["2026-02", 0, 0], ["2026-03", 6050, 0], ["2026-04", 0, 0], ["2026-05", 0, 0],
+                                     ["2026-06", 0, 0], ["2026-07", 1225, 0], ["2026-08", 0, 2000], ["2026-09", 0, 0], ["2026-10", 0, 0]])
+        self.assertEqual((f["months"]["unit"], f["months"]["max_cents"], f["months"]["ticks"]), ("month", 15000, []))
+        self.assertEqual(f["facts"], [
+            {"id": "service", "trips": 4, "expenses": 3, "miles": 150, "months": 3},
+            {"id": "cost", "kind": "money", "label": "Hotel & lodging", "cents": 12000},
+            {"id": "activity", "label": "Assemblies & Area committee meetings", "cents": 15000},
+            {"id": "month", "ym": "2026-01", "cents": 15000}])
+
+    def test_all_dates_and_another_year(self):
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const all = fig(L, { from: "", to: "" }), old = fig(L, { from: "2025-01-01", to: "2025-12-31" });
+          out({ all, cats: bars(all.categories), acts: bars(all.activities), cols: cols(all),
+                old: [old.counts, old.totals.spent_cents, bars(old.categories), old.months.list.length, cols(old)[11], old.facts] });""")
+        a = r["all"]
+        # the year's $222.75 + December's $9.00 + the undated $5.00; what has no date is in no month of service
+        self.assertEqual((a["totals"]["spent_cents"], a["totals"]["money_cents"], a["totals"]["self_cents"]), (23675, 19175, 19125))
+        self.assertEqual(a["counts"], {"entries": 8, "expenses": 5, "trips": 4, "miles": 150, "months": 4})
+        self.assertEqual([[c[1], c[3], c[4]] for c in r["cats"]],
+                         [["lodging", 12000, 1], ["books", 5450, 2], ["mileage", 4500, 3], ["meals", 1225, 1], ["printing", 500, 1]])
+        self.assertEqual([[c[1], c[3], c[4]] for c in r["acts"]], [["assembly", 15000, 2], ["table", 5450, 2], ["district", 1500, 1], ["", 1725, 2]])
+        # the first to the last month with an entry (the check of August), then the money with no date
+        self.assertEqual(r["cols"], [["2025-12", 900, 0], ["2026-01", 15000, 0], ["2026-02", 0, 0], ["2026-03", 6050, 0], ["2026-04", 0, 0], ["2026-05", 0, 0],
+                                     ["2026-06", 0, 0], ["2026-07", 1225, 0], ["2026-08", 0, 2000], ["", 500, 0]])
+        # one entry in the year before: twelve months, no sentence to say about it
+        self.assertEqual(r["old"], [{"entries": 1, "expenses": 1, "trips": 0, "miles": 0, "months": 1}, 900,
+                                    [["money", "books", "Books & literature", 900, 1]], 12, ["2025-12", 900, 0], []])
+
+    def test_the_months_of_the_period(self):
+        # [the period, today, the days with an entry] → the first and the last column, how many
+        cases = [
+            [["2026-01-01", "2026-12-31"], "2026-10-06", ["2026-03-01"], ["2026-01", "2026-10", 10]],     # never a month to come
+            [["2026-01-01", "2026-12-31"], "2026-10-06", ["2026-11-20"], ["2026-01", "2026-11", 11]],     # …unless it has an entry
+            [["2026-01-01", "2026-12-31"], "2026-01-01", ["2026-01-01"], ["2026-01", "2026-01", 1]],
+            [["2026-01-01", "2026-12-31"], "2027-02-03", ["2026-03-01"], ["2026-01", "2026-12", 12]],     # a year that is over: all of it
+            [["2025-01-01", "2026-12-31"], "2026-03-31", ["2025-05-05"], ["2025-01", "2026-03", 15]],     # a panel: from its first month
+            [["2025-01-01", "2026-12-31"], "2027-01-01", ["2025-05-05"], ["2025-01", "2026-12", 24]],     # its 24 months are still months
+            [["2026-10-15", "2026-12-05"], "2026-12-31", ["2026-11-02"], ["2026-10", "2026-12", 3]],      # dates of their own
+            [["", ""], "2026-12-31", ["2026-02-10", "2026-05-10"], ["2026-02", "2026-05", 4]],            # all dates: first to last entry
+            [["2026-02-01", ""], "2026-12-31", ["2026-04-10"], ["2026-02", "2026-04", 3]],                # no end: to the last entry
+            [["", "2026-06-30"], "2026-12-31", ["2026-04-10"], ["2026-04", "2026-06", 3]],                # no start: from the first
+            [["2024-12-01", "2026-12-31"], "2027-01-01", ["2025-05-05"], ["2024", "2026", 3]],            # 25 months: by year
+            [["", ""], "2026-12-31", ["2003-07-01", "2026-07-01"], ["2003", "2026", 24]],                 # 24 years, the empty ones too
+            [["", ""], "2026-12-31", ["2002-07-01", "2026-07-01"], ["2002", "2026", 2]],                  # 25: only those with an entry
+            [["2027-01-01", "2027-12-31"], "2027-01-01", ["2026-12-31"], [None, None, 0]],                # January 1: nothing yet
+        ]
+        got = core(self, YEAR_OF_SERVICE + r"""
+          out(input.cases.map(([p, today, days]) => {
+            const f = fig(days.map((d) => buy(d, "books", 1000)), { from: p[0], to: p[1], today }), k = f.months.list.map((m) => m.key);
+            return [k[0] ?? null, k[k.length - 1] ?? null, k.length, f.months.unit];
+          }));""", {"cases": cases})
+        for (period, today, days, want), g in zip(cases, got):
+            self.assertEqual(g[:3], want, f"{period} on {today}, entries {days}")
+            self.assertEqual(g[3], "year" if want[0] and len(want[0]) == 4 else "month")
+
+    def test_paid_back_since_the_period_goes_by_the_marks(self):
+        # the report of 2026 is printed when the year is over, and the money often comes in between: what was still owed on
+        # December 31 stays the balance of that day, and settled_since says that every request open then is marked paid by
+        # today. Money received never says it: a check of January can be for January's own request, or an advance
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const ask = (date, cents, more) => buy(date, "lodging", cents, "assembly", { funder: "district", claim_status: "submitted", ...more });
+          const paid = (on, asked) => ({ claim_status: "paid", claim_date: asked === undefined ? "2026-12-01" : asked, paid_date: on });
+          const since = (E, today, o) => { const f = fig(E, { today: today || "2027-02-10", ...(o || {}) }); return [f.over, f.totals.owed_cents, f.settled_since]; };
+          const room = ask("2026-11-14", 45000), back = ask("2026-11-14", 45000, paid("2027-01-09")), check = got("2027-01-08", 45000);
+          const helped = (repaid, on) => buy("2026-11-02", "books", 1200, "", { sub_kind: "helped", person: "Ann B.", repaid, paid_date: on || "" });
+          out({
+            yes: { marked: since([back]), withCheck: since([back, check]), older: since([ask("2025-03-01", 9000, paid("2027-01-09")), back]), helped: since([helped("repaid", "2027-01-08"), back]),
+                   // one marked paid in the year, one nobody was asked for or that was denied: nothing to wait for
+                   others: since([back, ask("2026-10-01", 9000, paid("2026-11-01")), ask("2026-12-02", 10000, { claim_status: "denied" }), ask("2026-12-03", 700, { claim_status: "none" })]),
+                   // a request of the new year, open or paid, changes nothing
+                   newer: since([back, ask("2027-01-20", 10000)]) },
+            no: { open: since([room]), check: since([room, check]), advance: since([room, { ...check, category: "advance" }]), one: since([back, ask("2026-12-02", 10000)]), older: since([ask("2025-03-01", 9000), back]),
+                  another: since([back, ask("2026-12-02", 10000, { funder: "area" })]), helped: since([helped("owed"), back]),
+                  // the money of January was for January's own requests: marked with or without the day they were asked for, the stay behind or still ahead
+                  own: since([room, ask("2027-01-05", 45000, paid("2027-01-20", "2027-01-05")), got("2027-01-20", 45000)]), booked: since([room, ask("2027-03-19", 45000, paid("2027-01-25", "")), got("2027-01-20", 45000)]),
+                  // the Area is marked, the district's hotel is open; its December check was for January's hotel, marked later or not at all
+                  two: since([room, ask("2027-01-15", 45000, paid("2027-01-02")), got("2026-12-20", 45000), ask("2026-11-20", 10000, { funder: "area", ...paid("2027-01-09") })]),
+                  twoUnmarked: since([room, ask("2027-01-15", 45000), got("2026-12-20", 45000), ask("2026-11-20", 10000, { funder: "area", ...paid("2027-01-09") })]),
+                  // a check alone, not marked: a check does not say
+                  even: since([back, ask("2026-10-01", 9000, { funder: "area" }), got("2026-11-01", 9000, "area")]),
+                  // marked for a day still to come
+                  ahead: since([back], "2027-01-08"), helpedAhead: since([helped("repaid", "2027-03-01"), back]) },
+            never: { notOver: since([back], "2026-12-31"), allDates: since([back], "", { from: "", to: "" }), nothing: since([ask("2026-11-14", 45000, paid("2026-12-20"))]) } });""")
+        self.assertEqual(r["yes"], {"marked": [True, 45000, True], "withCheck": [True, 45000, True], "older": [True, 54000, True], "helped": [True, 46200, True],
+                                    "others": [True, 45000, True], "newer": [True, 45000, True]})
+        self.assertEqual(r["no"], {"open": [True, 45000, False], "check": [True, 45000, False], "advance": [True, 45000, False], "one": [True, 55000, False], "older": [True, 54000, False],
+                                   "another": [True, 55000, False], "helped": [True, 46200, False], "own": [True, 45000, False], "booked": [True, 45000, False],
+                                   "two": [True, 10000, False], "twoUnmarked": [True, 10000, False], "even": [True, 45000, False], "helpedAhead": [True, 46200, False], "ahead": [True, 45000, False]})
+        # (today is the year's last day: marked for January 9, it is still owed)
+        self.assertEqual(r["never"], {"notOver": [False, 45000, False], "allDates": [False, 0, False], "nothing": [True, 0, False]})
+
+    def test_a_booking_ahead_paid_back_before_the_period_ends(self):
+        # a hotel's date is the stay: one for January, paid back in December, is in December's balance with its check — else that
+        # check looks like money for the October hotel, which nobody has paid
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const ask = (date, cents, more) => buy(date, "lodging", cents, "assembly", { funder: "district", claim_status: "submitted", ...more });
+          const room = ask("2026-10-05", 45000), jan = (cents, on, more) => ask("2027-01-15", cents, { claim_status: "paid", claim_date: "2026-12-01", paid_date: on, ...more });
+          const owed = (...E) => { const f = fig(E, { today: "2027-01-25" }); return [f.totals.owed_cents, G.summary(E, A, { to: "" }).owed_cents]; };
+          const row = (E, range) => G.funderBalances(E, A, range).map((b) => [b.funder, b.claimed_cents, b.received_cents, b.settled_cents, b.balance_cents]);
+          const ann = (date, more) => buy(date, "books", 1200, "", { sub_kind: "helped", person: "Ann B.", repaid: "owed", ...more }), hers = { ...got("2026-12-20", 1200, "me"), category: "repayment", person: "Ann B." };
+          out({ same: owed(room, jan(45000, "2026-12-20"), got("2026-12-20", 45000)), small: owed(room, jan(3000, "2026-12-20"), got("2026-12-20", 3000)), noCheck: owed(room, jan(45000, "2026-12-20")),
+                alone: owed(jan(45000, "2026-12-20"), got("2026-12-20", 45000)),
+                // paid back in January: nothing of it is in December's balance; no day on record: as before, by its own date
+                later: owed(room, jan(45000, "2027-01-05"), got("2027-01-05", 45000)), noDay: owed(room, jan(45000, ""), got("2026-12-20", 45000)),
+                undated: owed(room, { ...jan(45000, "2026-12-20"), date: "" }, got("2026-12-20", 45000)),
+                helped: owed(ann("2026-11-02"), ann("2027-01-15", { repaid: "repaid", paid_date: "2026-12-20" }), hers),
+                row: row([jan(45000, "2026-12-20"), got("2026-12-20", 45000)], { to: "2026-12-31" }), month: row([ask("2027-03-19", 45000, { claim_status: "paid", paid_date: "2026-12-20" })], { from: "2027-01-01", to: "2027-01-31" }), direct: row([jan(45000, "2026-12-20", { method: "direct" }), room], { to: "2026-12-31" }) });""")
+        self.assertEqual({k: v for k, v in r.items() if k not in ("row", "month", "direct")},
+                         {"same": [45000, 45000], "small": [45000, 45000], "noCheck": [45000, 45000], "alone": [0, 0], "later": [45000, 45000], "noDay": [0, 45000], "undated": [45000, 45000], "helped": [1200, 1200]})
+        self.assertEqual(r["row"], [["district", 45000, 45000, 45000, 0]], "even, not “you hold $450.00 of theirs”")
+        self.assertEqual(r["month"], [], "what a month itself holds: nothing of a booking for March")
+        self.assertEqual(r["direct"], [["district", 45000, 0, 0, -45000]])
+
+    def test_the_trips_of_a_group_add_up(self):
+        # a ride with somebody is a trip with no miles: its line counts it (times), and so the lines add up to their group;
+        # in the CSV its trips stay empty, as the entry's own (trips)
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const rep = G.serviceReport([...L, drive("2026-07-06", 10, "workshop", { trips: 3 })], A, Y);
+          out(rep.miles.map((s) => [s.id, s.trips, s.lines.map((l) => l.times), s.lines.map((l) => l.trips)]));""")
+        self.assertEqual(r, [["assembly", 1, [1], [1]], ["district", 2, [2], [2]], ["workshop", 4, [1, 3], ["", 3]]])
+
+    def test_years_carry_their_months(self):
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const f = fig([buy("2023-02-01", "books", 1000), buy("2023-11-01", "meals", 250), got("2024-05-01", 700), drive("2026-01-31", 10, "")], { from: "", to: "" });
+          out([f.months.unit, cols(f), f.months.max_cents, f.facts]);""")
+        # 2023: 10.00 + 2.50; 2025: nothing, still a column; 2026: 10 mi = $3.00. The busiest month is a month all the same
+        self.assertEqual(r[:3], ["year", [["2023", 1250, 0], ["2024", 0, 700], ["2025", 0, 0], ["2026", 300, 0]], 1250])
+        self.assertEqual(r[3][-1], {"id": "month", "ym": "2023-02", "cents": 1000})
+
+    def test_eight_bars_then_the_rest(self):
+        # 11 kinds of cost: books 11.00, giveaways 10.00 … contributions 3.00, "Other" 12.00, 2.00 of mileage = $77.00
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const ids = ["books", "giveaways", "subscriptions", "lodging", "meals", "printing", "registration", "travel", "contributions"];
+          const nine = ids.map((id, i) => buy("2026-02-02", id, 1100 - i * 100)), other = buy("2026-02-03", "other", 1200), miles = drive("2026-02-04", 6.7, "", { rate: "", amount_cents: 200 });
+          const f = (E) => fig(E), line = (x) => x.categories.map((b) => [b.kind, b.id, b.cents, b.n || 0]);
+          const all = f([...nine, other, miles]);
+          out({ all: line(all), count: all.categories[8].count, facts: all.facts, nine: line(f(nine)), ten: line(f([...nine, miles])), withOther: line(f([...nine.slice(0, 8), other])), hidden: line(f([...nine, other])) });""")
+        eight = [["money", i, 1100 - k * 100, 0] for k, i in enumerate(["books", "giveaways", "subscriptions", "lodging", "meals", "printing", "registration", "travel"])]
+        # the list's own "Other" ($12.00, the largest) goes with the rest: 3.00 + 2.00 + 12.00 = $17.00, three of them
+        self.assertEqual(r["all"], eight + [["other", "", 1700, 3]])
+        self.assertEqual(r["count"], 3)
+        self.assertEqual(sum(b[2] for b in r["all"]), 7700)
+        self.assertEqual(r["facts"], [], "nothing to say of an “Other” that was the largest, of no activity, of one month")
+        # a ninth alone keeps its name — "Other (1)" would only hide it —, and so does the list's own "Other" among nine
+        self.assertEqual(r["nine"], eight + [["money", "contributions", 300, 0]])
+        self.assertEqual(r["withOther"], [["money", "other", 1200, 0]] + eight)
+        # ten: two in the rest
+        self.assertEqual(r["ten"], eight + [["other", "", 500, 2]])
+        self.assertEqual(r["hidden"], eight + [["other", "", 1500, 2]])
+
+    def test_no_activity_chosen_is_last_after_the_rest(self):
+        r = core(self, YEAR_OF_SERVICE + r"""
+          for (let i = 0; i < 4; i++) A.activities.push({ id: "own" + i, name: { en: "Own " + i, es: "Propia " + i }, builtin: false, hidden: false, order: 20 + i });
+          const ids = ["assembly", "district", "table", "workshop", "committee", "group", "own0", "own1", "own2", "own3"];
+          const f = fig([...ids.map((id, i) => buy("2026-02-02", "books", 2000 - i * 100, id)), buy("2026-02-02", "books", 9900)]);
+          out(f.activities.map((b) => [b.kind, b.id, b.cents, b.n || 0]).slice(-3));""")
+        # the ninth and the tenth (12.00 + 11.00), then what has no activity — however large
+        self.assertEqual(r, [["activity", "own1", 1300, 0], ["other", "", 2300, 2], ["none", "", 9900, 0]])
+
+    def test_the_gridlines(self):
+        # thirteen columns or more: round amounts, evenly spaced, the last one over the highest column
+        cases = [[15000, [5000, 10000, 15000]], [15001, [5000, 10000, 15000, 20000]], [999, [500, 1000]], [101, [100, 200]], [40000, [10000, 20000, 30000, 40000]],
+                 [100000, [25000, 50000, 75000, 100000]], [123456789, [50000000, 100000000, 150000000]]]
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const ticks = (cents) => fig([buy("2025-03-01", "books", cents)], { from: "2025-01-01", to: "2026-12-31" }).months;
+          const bad = [];
+          for (let c = 1; c < 3e6; c = Math.ceil(c * 1.013)) {
+            const t = ticks(c).ticks, step = t[0];
+            if (t.length < (c > 100 ? 2 : 1) || t.length > 4 || t.some((x, i) => x !== step * (i + 1) || x % 100) || t[t.length - 1] < c || t[t.length - 1] - step >= c) bad.push([c, t]);
+          }
+          out({ got: input.cases.map(([c]) => ticks(c).ticks), columns: ticks(15000).list.length, bad,
+                twelve: fig([buy("2026-03-01", "books", 15000)], { today: "2027-01-01" }).months, money: fig([got("2025-03-01", 15000), buy("2025-04-01", "books", 0)], { from: "2025-01-01", to: "2026-12-31" }).months.ticks });""",
+                 {"cases": cases})
+        for (cents, want), g in zip(cases, r["got"]):
+            self.assertEqual(g, want, cents)
+        self.assertEqual(r["bad"], [])
+        self.assertEqual(r["columns"], 22)
+        self.assertEqual((len(r["twelve"]["list"]), r["twelve"]["ticks"]), (12, []), "twelve columns say their own amounts")
+        self.assertEqual(r["money"], [5000, 10000, 15000], "what was received counts for the height too")
+
+    def test_nothing_is_said_rather_than_something_odd(self):
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const say = (...E) => fig(E).facts.map((f) => [f.id, f.kind || f.ym || "", f.cents === undefined ? [f.trips, f.expenses, f.miles, f.months] : f.cents]);
+          out({
+            tie: say(buy("2026-01-02", "books", 1000, "table"), buy("2026-02-02", "meals", 1000, "group")),
+            one: say(buy("2026-01-02", "books", 1000, "table")),
+            oneMonth: say(buy("2026-01-02", "books", 1000, "table"), buy("2026-01-09", "meals", 400, "group")),
+            noMoney: say(drive("2026-01-02", 10, "group", { rate: "" }), X("mileage", "2026-02-02", { no_miles: true, activity: "table" })),
+            miles: say(drive("2026-01-02", 100, "group"), buy("2026-02-02", "books", 500, "table")),
+            // most of the money has no activity: no activity "took the most" — nor when it is as much
+            none: say(buy("2026-01-02", "books", 3000), buy("2026-01-03", "books", 500, "table"), buy("2026-01-03", "books", 200, "group")),
+            even: say(buy("2026-01-02", "books", 500), buy("2026-01-03", "books", 500, "table"), buy("2026-01-03", "books", 200, "group")),
+            less: say(buy("2026-01-02", "books", 499), buy("2026-01-03", "books", 500, "table"), buy("2026-01-03", "books", 200, "group")),
+            // the lists' own "Other" says nothing by its name
+            other: say(buy("2026-01-02", "other", 3000, "other"), buy("2026-01-03", "books", 500, "table")),
+            undated: fig([buy("", "books", 9000), buy("2026-01-03", "meals", 500), buy("2026-02-03", "meals", 400)], { from: "", to: "" }).facts.filter((f) => f.id === "month"),
+          });""")
+        self.assertEqual(r["tie"], [["service", "", [0, 2, 0, 2]]])
+        self.assertEqual(r["one"], [])
+        self.assertEqual(r["oneMonth"], [["cost", "money", 1000], ["activity", "", 1000]])
+        self.assertEqual(r["noMoney"], [["service", "", [2, 0, 10, 2]]])
+        self.assertEqual(r["miles"], [["service", "", [1, 1, 100, 2]], ["cost", "miles", 3000], ["activity", "", 3000], ["month", "2026-01", 3000]])
+        self.assertEqual((r["none"], r["even"], r["less"]), ([], [], [["activity", "", 500]]))
+        self.assertEqual(r["other"], [])
+        self.assertEqual(r["undated"], [{"id": "month", "ym": "2026-01", "cents": 500}], "what has no date is no month")
+
+    def test_every_total_agrees_with_every_other(self):
+        # 2,000 made-up entries over ten years — undated ones, no amount, paid directly, an activity and a category that were
+        # deleted since, very large — in ten periods: bars, columns and shares each add up to the total the report's own
+        # table gives (and that is the sum of the entries, added up here)
+        r = core(self, YEAR_OF_SERVICE + r"""
+          let seed = 65; const rnd = (k) => (seed = (seed * 48271) % 2147483647) % k, pick = (l) => l[rnd(l.length)];
+          const cat = ["books", "giveaways", "subscriptions", "lodging", "meals", "printing", "registration", "travel", "contributions", "other", "gone_category"];
+          const act = ["assembly", "district", "table", "workshop", "committee", "group", "other", "gone_activity", ""];
+          const E = [];
+          for (let i = 0; i < 2000; i++) {
+            const date = rnd(50) ? G.addDays("2017-01-01", rnd(3650)) : "", k = rnd(10);
+            const more = { activity: pick(act), funder: pick(["me", "me", "district", "area", "group"]), claim_status: pick(["none", "to_request", "submitted", "paid", "denied"]), method: pick(["cash", "card", "check", "direct"]) };
+            if (k < 4) E.push(X("mileage", date, { ...more, miles: rnd(4000) / 10, rate: pick(["0.14", "0.30", "0.655"]), trips: 1 + rnd(4), no_miles: !rnd(15) }));
+            else if (k < 9) E.push(X("expense", date, { ...more, category: pick(cat), description: "Bought " + i, amount_cents: rnd(40) ? rnd(30000) : pick([0, 9999999999]) }));
+            else E.push(got(date, rnd(20000), pick(["district", "area"])));
+          }
+          const sum = (l, f) => l.reduce((t, x) => t + f(x), 0), bad = [], seen = [];
+          const periods = [["", ""], ["2026-01-01", "2026-12-31"], ["2025-01-01", "2026-12-31"], ["2017-01-01", "2017-12-31"], ["2018-03-10", "2018-04-20"], ["2020-06-01", ""], ["", "2019-06-30"], ["2024-02-29", "2024-02-29"], ["2017-01-01", "2026-12-31"], ["2030-01-01", "2030-12-31"]];
+          for (const [from, to] of periods) {
+            const f = fig(E, { from, to, today: "2026-10-06" }), rep = G.serviceReport(E, A, { ...Y, from, to }), t = f.totals;
+            const mine = E.filter((e) => e.type !== "received" && e.method !== "direct" && (!(from || to) || (e.date && (!from || e.date >= from) && (!to || e.date <= to))));
+            const T = sum(mine, (e) => e.amount_cents);
+            const says = { total: t.spent_cents, table: rep.totals.spent_cents, last: rep.rows[rep.rows.length - 1].cents, categories: sum(f.categories, (b) => b.cents), activities: sum(f.activities, (b) => b.cents),
+                           months: sum(f.months.list, (m) => m.spent_cents), who: t.self_cents + t.claimable_cents, kinds: t.money_cents + t.mileage_cents };
+            for (const k in says) if (says[k] !== T) bad.push([from, to, k, says[k], T]);
+            for (const k in t) if (t[k] !== rep.totals[k]) bad.push([from, to, "totals." + k, t[k], rep.totals[k]]);
+            const same = { entries: [f.counts.entries, mine.length], miles: [f.counts.miles, rep.totals.miles], trips: [f.counts.trips, rep.totals.trips], received: [sum(f.months.list, (m) => m.received_cents), t.received_cents],
+                           lines: [f.counts.entries, sum(rep.money, (s) => s.lines.length) + sum(rep.miles, (s) => s.lines.length)] };
+            for (const k in same) if (same[k][0] !== same[k][1]) bad.push([from, to, k, ...same[k]]);
+            if (f.categories.length > 9 || f.activities.length > 10) bad.push([from, to, "too many bars"]);
+            seen.push(mine.length);
+          }
+          out({ bad, seen });""")
+        self.assertEqual(r["bad"], [])
+        self.assertGreater(r["seen"][0], 1000)
+        self.assertGreater(min(r["seen"][:7]), 5, "every period but the last three has entries")
+        self.assertEqual(r["seen"][-1], 0)
+
+    def test_the_words_as_they_were_typed_and_nothing_at_all(self):
+        r = core(self, YEAR_OF_SERVICE + r"""
+          A.categories.find((c) => c.id === "books").label = { en: '<b>"Books" & co</b>', es: "Libros <i>" };
+          const es = fig(L, { lang: "es" }), E = [buy("2026-01-02", "books", 9999999999, "gone"), buy("2026-02-02", "gone_too", 100)];
+          const f = fig(E), empty = [G.reportFigures(null, null, null), G.reportFigures([], A, Y), G.reportFigures([null, 7, {}, { type: "expense" }], A, Y)];
+          out({ es: [bars(es.categories).map((b) => b[2]), bars(es.activities).map((b) => b[2]), es.facts[2].label], f: [bars(f.categories), bars(f.activities)],
+                empty: empty.map((x) => [x.counts, x.totals.spent_cents, x.categories, x.activities, x.months, x.facts]), people: JSON.stringify([fig(L), es]).includes("Rosa") });""")
+        self.assertEqual(r["es"], [["Hotel y hospedaje", "Libros <i>", "", "Comidas"],
+                                   ["Asambleas y reuniones del comité de Área", "Mesas de información y convenciones", "Reuniones del distrito", ""],
+                                   "Asambleas y reuniones del comité de Área"])
+        # a category or an activity that is gone shows its id, as the report's table does; the text is never markup (the page
+        # puts it in as text)
+        self.assertEqual(r["f"], [[["money", "books", '<b>"Books" & co</b>', 9999999999, 1], ["money", "gone_too", "gone_too", 100, 1]],
+                                  [["activity", "gone", "gone", 9999999999, 1], ["none", "", "", 100, 1]]])
+        nothing = [{"entries": 0, "expenses": 0, "trips": 0, "miles": 0, "months": 0}, 0, [], [], {"unit": "month", "list": [], "max_cents": 0, "ticks": []}, []]
+        self.assertEqual(r["empty"], [nothing] * 3)
+        self.assertFalse(r["people"], "whom they rode with is no part of the figures")
+
+    def test_where_most_trips_start(self):
+        # said once over the mileage log when more than half of the trips with a place on record start there, two at least
+        r = core(self, YEAR_OF_SERVICE + r"""
+          const start = (...trips) => G.serviceReport(trips.map(([from, to, more]) => drive("2026-02-02", 10, "group", { from, to, ...(more || {}) })), A, Y).start;
+          out([
+            start(["Home (12 Maple St)", "Tyler"], ["home  (12 maple st)", "Dallas"], ["Plano", "Dallas"]),       // 2 of 3, however it is typed
+            start(["Home", "Tyler"], ["Home", "Dallas"], ["Plano", "Dallas"], ["Plano", "Tyler"]),                  // a tie
+            start(["Home", "Tyler"], ["Home", "Dallas"], ["Plano", "Dallas"], ["Allen", "Tyler"]),                  // half is not most
+            start(["Home", "Tyler"]),                                                                               // once is no rule
+            start(["Home", "Tyler"], ["Home", "Dallas"], ["", "Dallas"]),                                           // no start on record: one of the three
+            start(["Home", "Tyler"], ["Home", ""], ["", "Dallas"]),                                                 // no end: its line shows its start itself
+            start(["Home", "Tyler"], ["Home", "Dallas"], ["", ""], ["", ""], ["", ""]),                             // no place at all: not asked
+            start(["Home", "Tyler"], ["Home", "Dallas"], ["Plano", "Dallas", { no_miles: true }], ["Plano", "Dallas", { no_miles: true }]),   // a ride is no drive
+            start(),
+          ]);""")
+        self.assertEqual(r, ["Home (12 Maple St)", "", "", "", "Home", "", "Home", "Home", ""])
 
 
 class OlderFiles(unittest.TestCase):

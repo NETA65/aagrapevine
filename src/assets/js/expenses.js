@@ -7,7 +7,8 @@
      · Giveaways: the literature of a period (on hand at its start and end) and, below it, every
        subscription with where it stands (ending soon, ended, renewed …) and its calendar file (.ics);
      · the reimbursement request (print / copy / share / CSV / "mark as submitted") and the service
-       report (what the service cost: money by category, miles by service activity; print / CSV);
+       report (what the service cost, on a sheet made by itself: number tiles, sentences and graphs, the
+       figures, then every entry; print / CSV — the Summary has a button for it too);
      · import (a CSV, an Excel workbook or a backup: preview first, then merge or replace) and export
        (CSV; the full backup, a .zip with each receipt photo as a file — expenses-files.js; or the ledger
        alone, a .json "without photos"), with the backup's size worked out first;
@@ -110,6 +111,9 @@
     return mac && safari ? "mac" : "";
   }
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+  // an entry asked back again (it was marked paid by mistake, or by another payer): its paid day and its pay-back go, or a
+  // balance would still count it as paid
+  function unpaid(e) { e.paid_date = ""; if (e.repaid === "repaid") e.repaid = "owed"; }
   function str(v) { return v == null ? "" : String(v); }
   function clean(s) { return str(s).replace(/\s+/g, " ").trim(); }
   // case-, accent- and space-insensitive (matching names typed on different devices)
@@ -170,7 +174,8 @@
      noon UTC: the same day everywhere, as GV.fmtDate shows them. */
   var NUM_OPTS = { count: { maximumFractionDigits: 1 }, exact: { maximumFractionDigits: 6 } };
   var DAY_OPTS = { short: { month: "short", day: "numeric" }, mid: { month: "short", day: "numeric", year: "numeric" },
-                   long: { month: "long", day: "numeric", year: "numeric" }, month: { month: "short", year: "numeric" } };
+                   long: { month: "long", day: "numeric", year: "numeric" }, month: { month: "short", year: "numeric" },
+                   mon: { month: "short" }, monLong: { month: "long" }, monthLong: { month: "long", year: "numeric" } };
   var FMT = {};
   function fmtOf(kind, lang) {
     var k = kind + "|" + lang;
@@ -202,6 +207,8 @@
     if (el.offsetParent !== null || el.getClientRects().length) { el.focus(); return; }
     if ((tries || 0) < 10) requestAnimationFrame(function () { focusShown(el, (tries || 0) + 1); });
   }
+  // a text as a CSS string: a quote or a backslash in it stays a character (the printed report's page foot)
+  function cssText(s) { return '"' + String(s).replace(/[\\"]/g, "\\$&").replace(/[\r\n\f]+/g, " ") + '"'; }
   function safeName(s) { return norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32); }
 
   /* The date range of a period: this / last month, this / last year, a service panel ("panel:77": the
@@ -377,8 +384,8 @@
     });
     // x-xp-scroll on a table's box (role=region): a stop for the keyboard (tabindex 0, so a sideways scroll
     // can be reached without a mouse) only while its table is wider than the box — the service report's
-    // fourteen tables, all in sight, are not fourteen Tab stops. Checked again whenever the box or its
-    // table changes size (the window, the text size, the rows).
+    // tables, all in sight, are not a Tab stop each. Checked again whenever the box or its table changes
+    // size (the window, the text size, the rows).
     Alpine.directive("xp-scroll", function (el, d, u) {
       var check = function () {
         if (el.scrollWidth > el.clientWidth + 1) el.setAttribute("tabindex", "0");
@@ -400,7 +407,9 @@
                 askResolve: null, opener: null, formSnap: "", formPerson: "", photo: null, photoUrl: "", rqUrls: [], persistTried: false,
                 siteEvents: [], photoKeep: null, formEntry: null, formGone: false, unsaved: false,
                 // (the views kept: what each view's lists last showed, the view open now, the change each was left at)
-                kept: {}, keptKey: {}, view: "", leftRev: {}, stale: {} };
+                kept: {}, keptKey: {}, view: "", leftRev: {}, stale: {},
+                rpAuto: "",     // (the report's period, while it is the one the page chose: rpFresh)
+                sheet: null };  // (the page is one sheet now, about to print: what turns it back — asSheet)
 
       return {
         L: pageLang === "es" ? "es" : "en",
@@ -457,9 +466,9 @@
         // Requests
         rq: { funder: "", period: "this_year", from: "", to: "", st: { to_request: true, submitted: false, paid: false, denied: false }, names: false, photos: false, ref: "" },
         rqPhotos: [],
-        // the service report: a year ("y:2026"), a panel, all dates or the visitor's own; every entry
-        // listed or the totals only; names and notes left out unless asked (as on a request)
-        rp: { period: "y:" + new Date().getFullYear(), from: "", to: "", detail: true, names: false, notes: false },
+        // the service report: a year ("y:2026"), a panel, all dates or the visitor's own; its graphs and
+        // sentences, every entry listed or the totals only; names and notes left out unless asked (as on a request)
+        rp: { period: "y:" + new Date().getFullYear(), from: "", to: "", graphs: true, detail: true, names: false, notes: false },
         // Settings
         setTab: "data",
         open: {},
@@ -493,6 +502,8 @@
           if (u.from) this.f.from = u.from;
           if (u.to) this.f.to = u.to;
           this.rq.period = this.f.period;
+          S.rpAuto = this.rp.period;
+          this.rpFresh();
           this.view = this.hashView() || (VIEWS.indexOf(u.view) !== -1 ? u.view : "entries");
           this.seen[this.view] = true;
           S.view = this.view;
@@ -508,6 +519,7 @@
           var onHash = function () { var v = self.hashView(); if (v && v !== self.view) self.go(v, false); };
           window.addEventListener("hashchange", onHash);
           window.addEventListener("popstate", onHash);
+          window.addEventListener("beforeprint", function () { self.ownPrint(); });
           // table ↔ cards: the width and the text size (the "Aa" panel); the subscriptions' table has a width of
           // its own that follows the text size, so any resize is checked (once a frame)
           if (window.matchMedia) {
@@ -824,6 +836,7 @@
           this.view = v;
           S.view = v;
           if (v === "requests" && !this.rq.funder) this.rq.funder = this.rqBestFunder();
+          if (v === "requests") this.rpFresh();
           if (push !== false) {
             try { history.pushState(null, "", "#" + v); } catch (e) { /* file:// or sandboxed */ }
           }
@@ -1003,6 +1016,7 @@
           var n = this.patch(this.selIds(), function (e) {
             if ((e.type !== "expense" && e.type !== "mileage") || self.isSelf(e.funder)) return false;
             e.claim_status = to;
+            if (to === "submitted") unpaid(e);
             if (to === "submitted" && !e.claim_date) e.claim_date = d;
             if (to === "paid" && !e.paid_date) e.paid_date = d;
             // a purchase made for someone who pays it back: paid means repaid (the two never disagree)
@@ -1018,7 +1032,7 @@
             e.funder = to;
             if (e.type === "expense" || e.type === "mileage") {
               if (self.isSelf(to)) e.claim_status = "none";
-              else if (!e.claim_status || e.claim_status === "none") e.claim_status = "to_request";
+              else if (!e.claim_status || e.claim_status === "none") { e.claim_status = "to_request"; unpaid(e); }
             }
           });
           this.bulkFunder = "";
@@ -1621,6 +1635,8 @@
           if (t === "stock") e.amount_cents = 0;
           if (this.isSelf(e.funder) && e.sub_kind !== "helped") e.claim_status = "none";
           if (S.photo === "remove" && e.receipt === "photo") e.receipt = "none";
+          // set back from "Reimbursed" here (or never it): no paid day — the form shows that field with the mark alone
+          if (e.claim_status !== "paid" && e.repaid !== "repaid") e.paid_date = "";
           // a request status chosen in this form (a new entry, or one whose status changed here): "Submitted" is dated
           // today, "Paid" paid today, unless the form has a date for it — as the list's bulk change does. The overdue
           // reminder then counts from the day it was sent (and says it); an entry whose status stays keeps its dates.
@@ -1822,12 +1838,16 @@
         // a part of another view (the Summary's "See every subscription" → Giveaways · Subscriptions): open
         // the view, then bring the part to the top and give it the focus (its heading has tabindex -1)
         jump: function (view, id) {
-          if (view && view !== this.view) this.go(view);
-          var tries = 0, run = function () {
+          var go = !!view && view !== this.view, tries = 0, settle = 2;
+          if (go) this.go(view);
+          var run = function () {
             var el = document.getElementById(id);
             if (!el || !el.getClientRects().length) { if (tries++ < 10) requestAnimationFrame(run); return; }
-            el.scrollIntoView({ block: "start" });
+            el.scrollIntoView(go ? { block: "start", behavior: "instant" } : { block: "start" });
             el.focus({ preventScroll: true });
+            // in a view just opened: at once, and again a moment later — a sheet above it gets its real height only
+            // once in sight (content-visibility), so a smooth scroll went past it
+            if (go && settle--) requestAnimationFrame(run);
           };
           this.$nextTick(run);
         },
@@ -2269,13 +2289,39 @@
           var self = this;
           this.rqLoadPhotos().then(function () { self.printPart("request", self.t("req.doc_title") + " — " + self.funderName(self.rq.funder)); });
         },
-        printPart: function (kind, title) {
-          var root = document.documentElement, was = document.title;
+        // vars: custom properties of the page while it prints ({"--xp-foot": …}: the report's page foot, areas/expenses.css)
+        printPart: function (kind, title, vars) {
+          var done = this.asSheet(kind, title, vars);
+          this.$nextTick(function () {
+            if (S.sheet === done) done.t = setTimeout(function () { window.print(); if (!("onafterprint" in window)) done(); }, 60);
+          });
+        },
+        // The page as one sheet until it has printed → the way back. One at a time: pressed twice before the print window
+        // opens, the first is undone first (its title is not the page's own), and only the second prints.
+        asSheet: function (kind, title, vars) {
+          if (S.sheet) S.sheet();
+          var root = document.documentElement, was = document.title, css = root.style, names = css && css.setProperty ? Object.keys(vars || {}) : [];
           root.setAttribute("data-xp-print", kind);
           document.title = title;   // the file name "Save as PDF" suggests
-          var done = function () { root.removeAttribute("data-xp-print"); document.title = was; window.removeEventListener("afterprint", done); };
+          names.forEach(function (k) { css.setProperty(k, vars[k]); });
+          var done = function () {
+            clearTimeout(done.t);
+            window.removeEventListener("afterprint", done);
+            if (S.sheet !== done) return;
+            S.sheet = null;
+            root.removeAttribute("data-xp-print"); document.title = was;
+            names.forEach(function (k) { css.removeProperty(k); });
+          };
+          S.sheet = done;
           window.addEventListener("afterprint", done);
-          this.$nextTick(function () { setTimeout(function () { window.print(); if (!("onafterprint" in window)) done(); }, 60); });
+          return done;
+        },
+        // The browser's own Print (Ctrl+P, a phone's menu) while the report is what the window shows — it covers the middle
+        // of it: the report's sheet, as its button prints it. Anywhere else the browser prints the page, as it always did.
+        ownPrint: function () {
+          if (S.sheet || this.view !== "requests" || this.rpView().empty || document.querySelector("dialog[open]")) return;
+          var el = document.getElementById("xp-report"), r = el && el.getBoundingClientRect(), mid = window.innerHeight / 2;
+          if (r && r.top < mid && r.bottom > mid) this.rpSheet(this.asSheet);
         },
         profileLine: function () {
           var p = this.st().profile || {};
@@ -2299,6 +2345,20 @@
           out.push({ id: "all", label: this.t("period.all") }, { id: "custom", label: this.t("period.custom") });
           return out;
         },
+        /* The year the report opens on: this one — or, while it has nothing the report would show (on January 1, every
+           year), the newest that has. rpFresh looks again each time Requests opens (the first entry of the year, an
+           import), as long as the visitor chose no period: S.rpAuto is the one the page chose. */
+        rpFirst: function () { return "y:" + (this.rpNewest() || new Date().getFullYear()); },
+        // the newest year with something the report would show, this one at most (else the nearest one ahead); 0 for none
+        rpNewest: function () {
+          var X = S.X, y = new Date().getFullYear(), past = 0, next = 0;
+          S.state.entries.forEach(function (e) {
+            var k = X.isSpent(e) && X.isISO(e.date) ? Number(e.date.slice(0, 4)) : 0;
+            if (k && k <= y) past = Math.max(past, k); else if (k) next = next ? Math.min(next, k) : k;
+          });
+          return past || next;
+        },
+        rpFresh: function () { if (this.rp.period === S.rpAuto) this.rp.period = S.rpAuto = this.rpFirst(); },
         rpRange: function () {
           var m = /^y:(\d{4})$/.exec(this.rp.period);
           return m ? { from: m[1] + "-01-01", to: m[1] + "-12-31" } : periodRange(this.rp.period, this.panels(), this.rp.from, this.rp.to);
@@ -2310,24 +2370,154 @@
               includeNotes: !!rp.notes, today: today() });
           }) || { header: {}, rows: [], money: [], miles: [], totals: {}, giveaways: {}, subscriptions: {} };
         },
+        // …and what its tiles, sentences and graphs need (GVX.reportFigures: the same entries, so the same totals)
+        repFigures: function () {
+          var r = this.rpRange(), day = today();
+          return this.memo("repFig", [r.from, r.to, day, this.L].join("|"), function () {
+            return S.X.reportFigures(S.state.entries, this.st(), { from: r.from, to: r.to, lang: this.L, strings: S.ui, today: day });
+          }) || { counts: {}, totals: {}, categories: [], activities: [], months: { list: [], ticks: [] }, facts: [] };
+        },
         // a date, or a stay / a trip over several days: "Mar 20 – Mar 22, 2026" (the year once when it is the same).
         // A date keeps its words together (no-break spaces: never "Jul / 18, / 2026" in a narrow column); a
-        // range breaks at its dash
-        days: function (a, b) {
+        // range breaks at its dash. noYear: "Mar 20–22" ("20–22 mar"), "Mar 30 – Apr 2"
+        days: function (a, b, noYear) {
           if (!a) return "";
           var nb = function (s) { return String(s).replace(/ /g, "\u00a0"); };
+          if (noYear) {
+            var d1 = fmtDay(a, "short", this.L), d2 = b && b > a ? fmtDay(b, "short", this.L) : "";
+            if (!d2) return nb(d1);
+            // (U+2060, a word joiner: a line would break after the dash)
+            if (a.slice(0, 7) === b.slice(0, 7)) return nb(this.L === "es" ? Number(a.slice(8)) + "–\u2060" + d2 : d1 + "–\u2060" + Number(b.slice(8)));
+            return nb(d1 + " –") + " " + nb(d2);
+          }
           if (!(b && b > a)) return nb(this.day(a, "mid"));
           var first = a.slice(0, 4) === b.slice(0, 4) ? fmtDay(a, "short", this.L) : "";
           return nb(first || this.day(a, "mid")) + " – " + nb(this.day(b, "mid"));
         },
+        // a part of a total, in whole percent ("63%"); never "0%" for something, nor "100%" for less than all of it
+        share: function (c, total) {
+          var n = total > 0 ? Math.round(c / total * 100) : 0;
+          return (n === 0 && c > 0 ? "<" : n === 100 && c < total ? ">" : "") + this.t("sum.share", { n: n === 0 && c > 0 ? 1 : n === 100 && c < total ? 99 : n }).replace(" ", "\u00a0");
+        },
+        // an amount on a graph, in whole dollars: "$1,227" ("$123K", "$1.2M": a longer one is wider than its column)
+        dollars: function (c) {
+          var d = Math.round(c / 100);
+          if (!d) return c > 0 ? "<$1" : "$0";
+          return "$" + (d >= 999500 ? this.count(Math.round(d / 1e5) / 10) + "M" : d >= 100000 ? this.count(Math.round(d / 1e3)) + "K" : this.count(d));
+        },
+        /* The first page's tiles, sentences and graphs, ready to show (GVX.reportFigures has the numbers). A graph's
+           marks are sizes in percent (v); its words say every value: a bar's own, and for each month one line for
+           screen readers (say) — on paper a crowded graph shows only its highest amount. */
+        rpGraphs: function () {
+          var self = this, F = this.repFigures(), t = F.totals, c = F.counts, M = F.months, T = t.spent_cents || 0;
+          var at = function (v, top) { return top > 0 ? Math.round(v / top * 1e4) / 100 : 0; };
+          var bars = function (list) {
+            var top = list.reduce(function (m, b) { return Math.max(m, b.cents); }, 0);
+            return list.map(function (b, i) {
+              var name = b.kind === "miles" ? self.t("rep.mileage") : b.kind === "other" ? self.t("rep.other", { n: self.count(b.n) }) : b.kind === "none" ? self.t("sum.no_activity") : b.label;
+              return { key: i, label: name, amount: self.money(b.cents), v: at(b.cents, top) };
+            });
+          };
+          // the room the longest amount takes beside its bar, in characters (the bars of a graph share one scale)
+          var room = function (words) { return "--w:" + (words.reduce(function (m, x) { return Math.max(m, x.length); }, 0) + 1) + "ch"; };
+          var amount = function (b) { return b.amount; };
+          var cats = bars(F.categories), acts = bars(F.activities);
+          // (names of a sentence's length: four lines each in half the sheet — the two graphs then take its whole width)
+          var wide = cats.concat(acts).some(function (b) { return b.label.length > 45; });
+
+          var list = M.list, year = M.unit === "year", many = list.length > 12, top = many ? M.ticks[M.ticks.length - 1] : M.max_cents;
+          var two = list.some(function (m) { return m.received_cents > 0; }), years = {}, high = false;
+          list.forEach(function (m) { if (m.key) years[m.key.slice(0, 4)] = 1; });
+          var cols = list.map(function (m, i) {
+            var when = !m.key ? self.t("rep.no_date") : year ? m.key : fmtDay(m.key, "month", self.L), max = Math.max(m.spent_cents, m.received_cents);
+            var is = many && !high && max === M.max_cents, prev = i ? list[i - 1].key : "";
+            if (is) high = true;
+            return { key: m.key || "-", label: !m.key || year ? when : fmtDay(m.key, "mon", self.L), year: !year && m.key && Object.keys(years).length > 1 ? m.key.slice(0, 4) : "",
+                     again: !!m.key && prev.slice(0, 4) === m.key.slice(0, 4), say: self.t(two ? "rep.g_two" : "rep.g_one", { when: when, spent: self.money(m.spent_cents), received: self.money(m.received_cents) }),
+                     s: at(m.spent_cents, top), r: at(m.received_cents, top), spent: m.spent_cents ? self.dollars(m.spent_cents) : "", received: m.received_cents ? self.dollars(m.received_cents) : "",
+                     topS: is && m.spent_cents === max, topR: is && m.spent_cents < max };
+          });
+          var used = list.filter(function (m) { return m.spent_cents || m.received_cents; }).length;
+
+          var oneYear = Object.keys(years).length < 2;
+          var facts = F.facts.map(function (f) {
+            var m = self.money(f.cents), k = f.id, trips = self.plural(f.trips, "sum.trips_one", "sum.trips");
+            if (k === "service") return f.miles ? self.t("rep.say_service_miles", { what: trips, miles: self.plural(f.miles, "rep.miles_one", "rep.miles"), n: self.count(f.months) })
+              : self.t("rep.say_service", { what: f.trips ? trips : self.plural(f.expenses, "rep.expenses_one", "rep.expenses"), n: self.count(f.months) });
+            if (k === "cost") return self.t(f.kind === "miles" ? "rep.say_miles" : "rep.say_cost", { what: f.label, amount: m, share: self.share(f.cents, T) });
+            if (k === "activity") return self.t("rep.say_activity", { what: f.label, amount: m });
+            return self.t("rep.say_month", { month: fmtDay(f.ym, oneYear ? "monLong" : "monthLong", self.L), amount: m });
+          });
+
+          // the tiles: the total, the miles and the expenses (each only when there are some), then who covers it
+          var asked = t.claimable_cents > 0, trips = this.plural(c.trips, "sum.trips_one", "sum.trips"), bought = this.plural(c.expenses, "rep.expenses_one", "rep.expenses");
+          var tiles = [{ key: "total", label: this.t("rep.total"), value: this.money(T), note: c.trips && c.expenses ? this.t("rep.made_of", { trips: trips, expenses: bought }) : c.trips ? trips : bought, lead: true }];
+          // (rides with someone alone: no miles to say, only how many)
+          if (c.miles) tiles.push({ key: "miles", label: this.t("sum.miles"), value: this.t("list.miles", { n: this.count(c.miles) }), note: this.t("rep.worth", { trips: trips, amount: this.money(t.mileage_cents) }) });
+          else if (c.trips) tiles.push({ key: "miles", label: this.t("rep.col_trips"), value: this.count(c.trips), note: this.t("list.miles", { n: this.count(0) }) });
+          if (c.expenses) tiles.push({ key: "money", label: this.t("req.lines"), value: this.money(t.money_cents), note: bought });
+          // What is still owed is a balance on the period's last day. Once that day is past, the tile and the figure say
+          // which day, and that all of it was paid back since, once every request open then is marked so (GVX.reportFigures):
+          // who reads the report of 2026 in February may have paid it in January
+          var due = F.over && t.owed_cents > 0, lastDay = this.rpRange().to;
+          var onDay = due ? this.t("rep.owed_on", { date: this.days(lastDay) }) : "";
+          tiles.push(asked ? { key: "owed", label: this.t("rep.owed"), value: this.money(t.owed_cents),
+                               note: due ? onDay + (F.settled_since ? " · " + this.t("rep.back_all") : "")
+                                 : t.owed_cents > t.claimable_cents ? this.t("rep.owed_before") : this.t("rep.asked_note", { amount: this.money(t.claimable_cents) }) }
+                           : { key: "self", label: this.t("rep.self"), value: this.money(t.self_cents), note: this.t("rep.own") });
+          // under the four figures, what a reader who checks them would ask: what came back after the last day; why asked back
+          // less received is not what is still owed; what money received was for when nothing was asked back. With no first day
+          // ("All dates") there is no request before the period: other words
+          var notes = [], dated = !!this.rpRange().from;
+          if (F.settled_since) notes.push(this.t("rep.note_back_all", { date: this.day(lastDay, true) }));
+          if (!asked && t.received_cents) notes.push(this.t(dated ? "rep.note_received" : "rep.note_received_all"));
+          if ((asked || t.owed_cents) && t.claimable_cents - t.received_cents !== t.owed_cents) notes.push(this.t(dated ? "rep.note_balance" : "rep.note_balance_all"));
+          return {
+            tiles: tiles, facts: facts,
+            // a graph with fewer than two bars (or columns with something) is left out: the tiles say it
+            cats: { on: cats.length > 1, room: room(cats.map(amount)), bars: cats, wide: wide },
+            acts: { on: acts.length > 1, room: room(acts.map(amount)), bars: acts, wide: wide },
+            months: { on: used > 1, title: this.t(year ? "rep.g_year" : "rep.g_month"), two: two, many: many, room: room(cols.map(function (m) { return m.spent.length > m.received.length ? m.spent : m.received; })), cols: cols,
+                      ticks: M.ticks.map(function (x) { return { key: x, label: self.dollars(x), v: at(x, top) }; }) },
+            // who covers it: one bar in two parts when both are something, else a sentence
+            cover: { on: !!(T || t.received_cents || t.owed_cents), bar: t.self_cents > 0 && asked, self: at(t.self_cents, T), asked: at(t.claimable_cents, T),
+                     selfShare: this.share(t.self_cents, T), askedShare: this.share(t.claimable_cents, T),
+                     say: !T ? "" : asked ? (t.self_cents > 0 ? "" : this.t("rep.all_asked")) : t.received_cents || t.owed_cents ? "" : this.t("rep.all_self"),
+                     onDay: onDay, notes: notes },
+          };
+        },
         // what the report says, ready for the screen and the paper
         rpView: function () {
           var self = this, r = this.rpRange(), rp = this.rp;
-          return this.memo("rpView", [r.from, r.to, !!rp.names, !!rp.notes, this.L].join("|"), function () {
-            var R = this.rep(), t = R.totals || {}, g = R.giveaways || {}, sc = R.subscriptions || {}, h = R.header || {};
+          return this.memo("rpView", [r.from, r.to, !!rp.names, !!rp.notes, today(), this.L].join("|"), function () {
+            var R = this.rep(), t = R.totals || {}, g = R.giveaways || {}, sc = R.subscriptions || {}, h = R.header || {}, G = this.rpGraphs();
             var mi = function (n) { return self.t("list.miles", { n: self.count(n || 0) }); };
-            var bf = g.by_format || {}, bm = sc.by_magazine || {};
+            var bf = g.by_format || {}, bm = sc.by_magazine || {}, T = t.spent_cents || 0;
+            // the lines' dates without the year when it is the same on every line (the sheet's head says it)
+            var one = !!h.first && !!h.last && h.first.slice(0, 4) === h.last.slice(0, 4) && !(R.money || []).concat(R.miles || []).some(function (s) { return s.lines.some(function (l) { return !l.date; }); });
+            var any = function (k) { return (R.money || []).some(function (s) { return s.lines.some(function (l) { return !!l[k]; }); }); };
+            var when = function (l) { return one ? self.days(l.date, l.end_date, true) : self.days(l.date, l.end_date); };
+            // the figures' table: rows, with a heading over the expenses and over the miles (and the expenses' total) when both are there
+            var figs = [], kinds = (R.rows || []).reduce(function (n, x) { n[x.kind] = (n[x.kind] || 0) + 1; return n; }, {});
+            // the trips by service activity: more than one, or one that was chosen. Trips with none are "No activity chosen", as in
+            // the graph (alone: "Mileage")
+            var byMiles = kinds.miles > 1 || (R.miles || []).some(function (s) { return !!s.id; });
+            var actName = function (id, name) { return id ? name : byMiles ? self.t("sum.no_activity") : self.t("rep.mileage"); };
+            (R.rows || []).forEach(function (x, i) {
+              var before = i ? R.rows[i - 1].kind : "", both = kinds.money && kinds.miles;
+              // (one expense row over one "Mileage" row needs no heading: "Expenses" would seem to hold both)
+              if (both && x.kind !== before && x.kind === "money" && (kinds.money > 1 || byMiles)) figs.push({ key: "h1", kind: "head", label: self.t("req.lines"), trips: "", miles: "", amount: "", share: "", line: [] });
+              if (x.kind === "miles" && x.kind !== before) {
+                if (kinds.money > 1) figs.push({ key: "mt", kind: "sub", label: self.t("rep.money_total"), trips: "", miles: "", amount: self.money(t.money_cents), share: T ? self.share(t.money_cents, T) : "", line: [] });
+                if (byMiles) figs.push({ key: "h2", kind: "head", label: self.t("rep.by_miles"), trips: "", miles: "", amount: "", share: "", line: [] });
+              }
+              if (x.kind === "miles_total" && kinds.miles < 2) return;     // (one activity: its row is the total)
+              figs.push({ key: i, kind: x.kind === "miles_total" ? "sub" : x.kind, label: x.kind === "miles" ? actName(x.id, x.label) : x.label, trips: x.trips ? self.count(x.trips) : "", miles: x.miles ? self.count(x.miles) : "",
+                          amount: self.money(x.cents), share: T ? self.share(x.cents, T) : "", line: [x.miles ? mi(x.miles) : "", x.trips ? self.plural(x.trips, "sum.trips_one", "sum.trips") : ""].filter(Boolean) });
+            });
             return {
+              tiles: G.tiles, longTile: G.tiles.some(function (x) { return x.value.length > 10; }), facts: G.facts, cats: G.cats, acts: G.acts, months: G.months, cover: G.cover, figs: figs, hasTrips: !!kinds.miles,
+              start: R.start || "", hasWhere: any("vendor") || any("place"), hasPaid: any("method") || any("ref"),
               empty: !(R.rows || []).some(function (x) { return x.kind !== "total"; }),
               period: h.first ? this.days(h.first, h.last) : this.rpPeriodLabel(),
               rates: (h.rates || []).map(function (x) { return self.t("form.rate_value", { rate: x }); }).join(" · "),
@@ -2335,33 +2525,44 @@
                 return { key: i, kind: x.kind, label: x.label, miles: x.kind === "miles" || x.kind === "miles_total" ? mi(x.miles) : "",
                          trips: x.trips ? self.plural(x.trips, "sum.trips_one", "sum.trips") : "", amount: self.money(x.cents) };
               }),
+              // (amounts of $10,000.00 and more: their column on paper is a little wider)
+              big: (R.money || []).concat(R.miles || []).some(function (s) { return s.lines.some(function (l) { return Math.abs(l.amount_cents) >= 1e6; }); }), years: !one,
               money: (R.money || []).map(function (s) {
-                return { key: s.id, label: s.label, total: self.money(s.cents), lines: s.lines.map(function (l) {
-                  return { key: l.id, dates: self.days(l.date, l.end_date), what: l.description, event: l.event && norm(l.description).indexOf(norm(l.event)) === -1 ? l.event : "",
-                           where: [l.vendor, l.place].filter(Boolean).join(", "), paid: [l.method, l.ref].filter(Boolean).join(" · "), amount: self.money(l.amount_cents), notes: l.notes };
+                return { key: s.id, label: s.label, total: self.money(s.cents), sum: self.money(s.cents), few: s.lines.length < 7, lines: s.lines.map(function (l) {
+                  // (a description the Tracker made begins with the category: its heading says it already)
+                  var what = l.description.indexOf(s.label + " · ") === 0 ? l.description.slice(s.label.length + 3) : l.description;
+                  return { key: l.id, dates: self.days(l.date, l.end_date), when: when(l), what: what, event: l.event && norm(l.description).indexOf(norm(l.event)) === -1 ? l.event : "",
+                           where: [l.vendor, l.place].filter(Boolean).join(", "), paid: l.paid, amount: self.money(l.amount_cents), notes: l.notes };
                 }) };
               }),
+              // (sum: what a group's heading row says at its end)
               miles: (R.miles || []).map(function (s) {
-                return { key: s.id || "-", label: s.label, total: self.money(s.cents), miles: mi(s.miles), trips: self.plural(s.trips, "sum.trips_one", "sum.trips"),
+                var total = self.money(s.cents), miles = mi(s.miles), trips = self.plural(s.trips, "sum.trips_one", "sum.trips");
+                return { key: s.id || "-", label: actName(s.id, s.label), total: total, miles: miles, trips: trips, sum: [miles, trips, total].join(" · "), few: s.lines.length < 5,
                          lines: s.lines.map(function (l) {
                   var route = [l.from, l.to].filter(Boolean).join(" → "), what = l.event || l.description || route;
+                  // where the trip went: from the place most trips start at (said once over the log), only where to;
+                  // no start on record is said, not taken for that place
+                  var usual = !!R.start && !!l.to && norm(l.from) === norm(R.start), way = !R.start || !l.to ? route : usual ? "→ " + l.to : l.from ? route : self.t("rep.no_start", { to: l.to });
                   // how the miles were worked out, for the phone's line under the event: "3 round trips · 58.7 mi
                   // one way" (the one-way miles exact: they multiply back to the miles beside them)
                   var n = Number(l.trips) || 1, ow = l.one_way === "" ? "" : self.oneWayText(l.one_way);
                   var tripLine = l.no_miles || !ow ? "" : n > 1 ? self.t(l.round_trip ? "rep.line_round_trips" : "rep.line_trips", { n: self.count(n), mi: ow })
                     : l.round_trip ? self.t("rep.line_round_trip", { mi: ow }) : "";
-                  return { key: l.id, dates: self.days(l.date, l.end_date), what: what, route: l.no_miles ? l.ride : route === what ? "" : route, role: l.role,
-                           trips: l.no_miles ? "—" : self.count(l.trips), oneWay: ow || "—", miles: self.count(l.miles), tripLine: tripLine,
+                  return { key: l.id, dates: self.days(l.date, l.end_date), when: when(l), what: what, name: what === route ? way : what, way: l.no_miles ? l.ride : route === what ? "" : way,
+                           route: l.no_miles ? l.ride : route === what ? "" : route, role: l.role,
+                           trips: self.count(l.times), oneWay: ow || "—", miles: self.count(l.miles), tripLine: tripLine,
                            milesText: l.no_miles ? "" : mi(l.miles),
                            amount: self.money(l.amount_cents), notes: l.notes, rode: l.no_miles };
                 }) };
               }),
-              // who covers it: your own contribution, what you asked back, what came back, what is still owed
+              // who covers it: your own contribution, what you asked back (and the part each is, when both are something),
+              // what came back, what is still owed (and on what day, once the period is over)
               totals: [
-                { key: "self", label: this.t("rep.self"), value: this.money(t.self_cents) },
-                { key: "asked", label: this.t("rep.asked"), value: this.money(t.claimable_cents) },
+                { key: "self", label: this.t("rep.self"), value: this.money(t.self_cents), share: G.cover.bar ? G.cover.selfShare : "" },
+                { key: "asked", label: this.t("rep.asked"), value: this.money(t.claimable_cents), share: G.cover.bar ? G.cover.askedShare : "" },
                 { key: "received", label: this.t("sum.received"), value: this.money(t.received_cents) },
-                { key: "owed", label: this.t("sum.owed"), value: this.money(t.owed_cents) },
+                { key: "owed", label: this.t("rep.owed"), value: this.money(t.owed_cents), share: G.cover.onDay },
               ],
               hasGiven: !!g.given,
               given: { total: this.count(g.given || 0), split: bf.gv || bf.lv ? this.t("give.split", { gv: this.count(bf.gv ? bf.gv.given : 0), lv: this.count(bf.lv ? bf.lv.given : 0) }) : "",
@@ -2372,13 +2573,20 @@
               subsSplit: bm.gv || bm.lv ? this.t("give.split", { gv: this.count(bm.gv || 0), lv: this.count(bm.lv || 0) }) : "",
               subs: ["gift", "helped", "group", "self"].filter(function (k) { return (sc.by_kind || {})[k]; }).map(function (k) { return { key: k, label: self.t("sub_kind." + k), n: self.count(sc.by_kind[k]) }; }),
             };
-          }, "requests") || { rows: [], money: [], miles: [], totals: [], given: { events: [] }, subs: [], empty: true };
+          }, "requests") || { rows: [], money: [], miles: [], totals: [], given: { events: [] }, subs: [], empty: true, tiles: [], facts: [], figs: [],
+                              cats: { bars: [] }, acts: { bars: [] }, months: { cols: [], ticks: [] }, cover: { notes: [] } };
         },
-        // the period's name: "2026", "Panel 77", "All dates", or the dates chosen
-        rpPeriodLabel: function () {
-          var self = this, p = this.rp.period, hit = this.rpPeriods().filter(function (x) { return x.id === p; })[0], r = this.rpRange();
-          if (p === "custom") return r.from || r.to ? this.t("req.dates", { from: r.from ? self.day(r.from, true) : "…", to: r.to ? self.day(r.to, true) : "…" }) : this.t("req.all_dates");
-          return hit ? hit.label : "";
+        // the period's name: "2026", "Panel 77", "All dates", a month, a day, or the dates chosen ("From March 1, 2026" with no end)
+        rpPeriodLabel: function () { return this.periodName(this.rp.period, this.rpRange()); },
+        periodName: function (p, r) {
+          if (/^y:/.test(p)) return p.slice(2);
+          if (/^panel:/.test(p)) return this.t("period.panel", { n: p.slice(6) });
+          if (p === "all" || !(r.from || r.to)) return this.t("period.all");
+          // (one whole month, as "This month" on the Summary gives it: "December 2026")
+          if (r.from && r.from.slice(8) === "01" && r.to === S.X.addDays(S.X.addMonths(r.from, 1), -1)) return fmtDay(r.from, "monthLong", this.L);
+          if (!r.to) return this.t("rep.from", { date: this.day(r.from, true) });
+          if (!r.from) return this.t("rep.through", { date: this.day(r.to, true) });
+          return r.from === r.to ? this.day(r.from, true) : this.t("req.dates", { from: this.day(r.from, true), to: this.day(r.to, true) });
         },
         // "Prepared for" and the note at the top: the visitor's own words, kept with the settings
         repField: function (k) { this.rev; return (this.st().report || {})[k] || ""; },
@@ -2388,7 +2596,30 @@
           s.report[k] = k === "note" ? String(v || "").replace(/\r\n?/g, "\n").trim().slice(0, 2000) : clean(v).slice(0, 120);
           this.save();
         },
-        rpPrint: function () { this.printPart("report", this.t("rep.doc_title") + " — " + this.rpPeriodLabel()); },
+        // the page foot: the report's name and period on the left, "Page 1 of 4" on the right (the words around the two numbers)
+        rpPrint: function () { this.rpSheet(this.printPart); },
+        rpSheet: function (make) {
+          var title = this.t("rep.doc_title") + " — " + this.rpPeriodLabel(), pg = this.t("rep.page").split(/\{n\}|\{total\}/);
+          make.call(this, "report", title, { "--xp-foot": cssText(title), "--xp-pg-a": cssText(pg[0] || ""), "--xp-pg-b": cssText(pg[1] || ""), "--xp-pg-c": cssText(pg[2] || "") });
+        },
+        /* The Summary's "Print this report": the service report of the Summary's own period, opened in Requests and
+           printed. A month becomes its own dates: the report offers years, panels and dates. */
+        sumHasReport: function () { return (this.sum().by_category || []).length > 0; },   // (spending of your own in the period: what makes a report)
+        sumPeriod: function () {
+          var p = this.f.period, y = new Date().getFullYear();
+          return p === "this_year" ? "y:" + y : p === "last_year" ? "y:" + (y - 1) : p === "all" || /^panel:/.test(p) ? p : "custom";
+        },
+        // the year to offer beside the grey button when the Summary's period has nothing to print ("This year" on January 1)
+        sumOther: function () { this.rev; return this.sumHasReport() ? 0 : this.rpNewest(); },
+        sumPeriodLabel: function () { return this.periodName(this.sumPeriod(), this.range()); },
+        sumPrint: function (period) {
+          var r = this.range();
+          this.rp.period = period || this.sumPeriod();
+          if (this.rp.period === "custom") { this.rp.from = r.from; this.rp.to = r.to; }
+          S.rpAuto = "";     // (the visitor's choice now: rpFresh leaves it)
+          this.jump("requests", "xp-report");
+          this.rpPrint();
+        },
         // the report's lines as a CSV (GVX.reportCSV): names and notes as the report shows them
         rpCsv: function () {
           var R = this.rep();

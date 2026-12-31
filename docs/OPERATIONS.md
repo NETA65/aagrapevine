@@ -1074,6 +1074,18 @@ e-mail group's own card, `/stay-updated/#group-email` (at the top of a phone's w
 *Past e-mails* back, the hero's jump, 320 and 390 px at 150 % text, the Spanish page, contrast in both themes, paper. (Its offline twins: `tests/test_r64_group_mail.py`, the robot's part — a made-up
 group's page read, what is kept and what goes, what is never kept, What's New, the settings and the guides —, and `tests/test_r64_group_mail_pages.py`, the filter, the built pages, the feeds, the search and `/status/`.)
 
+Round 65 (December 2026) adds `test_r65_report.py`: the Tracker's service expense report, with its graphs, on a made-up year
+added up by hand. On the screen, in both languages: the numbers, the sentences and each bar's length, nothing
+sideways from 320 px up nor at 150 % text, the marks in both themes and in high contrast. On paper, in Chrome's own PDF with
+"Background graphics" off: the marks are really there and can be told apart without colour, the summary is whole on the first
+page, the signatures stand on the page of the total, each page has its foot ("Page 1 of N"), no text is under 8 pt
+(with a pasted link in an entry too), a category that runs over to another page has its name there again and its total only
+once, no line is cut in two, no page ends with a title or a group's name, a long category leaves no last line alone on the
+next page, no page in the middle stays a quarter blank, the scale of a long graph keeps its "$" from $10,000 up, and A4 loses
+no word. Then the Summary's **Print this report**, the browser's own Print (Ctrl+P), and January 1. (Its offline twins:
+`tests/test_expenses_core.py` `TheReportsFigures`, `tests/test_expenses_app.py` `TheReportsSheet` and
+`tests/test_expenses_page.py` `ReportSheet`.)
+
 Job `tests` (45 min since round 40 — about 4,400 tests, 32–33 minutes on a slow runner —, 35 from November 2026, 25 from October 2026, 15 before; about 6 minutes on a quiet runner, 25 on a slow one before round 40, since `GateLists` moved to its own workflow,
 `gate-lists.yml`, in November 2026): Python 3.12,
 `pip install -r requirements.txt`, Node.js 22 + `npm ci` (the tests that run the site's own JavaScript

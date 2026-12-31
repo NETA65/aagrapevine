@@ -233,6 +233,10 @@
 /* ---------- 4. Summary ---------- */
 .xp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem; margin-bottom: 1.25rem; }
 .xp-f-inline { flex: 0 1 15rem; }
+/* the Summary's period with its "Print this report" (a phone: one under the other, each as wide as the sheet) */
+.xp-head-acts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; min-width: 0; }
+.xp-head-acts > .xp-f-inline { flex: none; width: 15rem; max-width: 100%; }
+@media (width < 40rem) { .xp-head-acts, .xp-head-acts > :is(.xp-f-inline, button) { flex: 1 1 100%; width: auto; } }
 .xp-custom-dates { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
 .xp-custom-dates > .xp-f { flex: 1 1 10rem; }
 .xp-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0.75rem; }
@@ -324,6 +328,8 @@
 @media (width < 40rem), (pointer: coarse) { .xp-check-line { min-height: 2.75rem; } }
 .xp-hint { margin-top: 0.375rem; font-size: 0.8125rem; line-height: 1.45; color: var(--c-muted); }
 .xp-hint:empty { display: none; }
+/* why the Summary's print button is grey, under it: as wide as the period and the button above, never wider */
+.xp-print-why { flex: 1 1 100%; width: 0; min-width: 100%; margin: 0; }
 /* a hint that warns (a backup too big for e-mail): the error colour, without an error's weight of alarm */
 .xp-hint-warn { color: var(--c-danger); font-weight: 600; }
 /* the notice over the app: what it says, then what to do about it */
@@ -361,58 +367,58 @@
    to the right. It goes by the sheet's own width (a container query), not the window's: the sheet is
    narrower than the window beside the request's choices, inside the report's box, at larger text. The
    widths are in rem, so they grow with the text size (115–150 %), and relaxed spacing asks a sixth more.
-   Each is a little over the narrowest its table can be with every column, in Spanish (the longer words):
-   a request 33.8rem, the report's summary 20.7, its money by category 39.2, its mileage logs 43.8 (relaxed:
-   39.4, 24.4, 46.9, 51.1). Paper always gets every column (screen only). Folded, the line under the words
+   Each is over the narrowest its table can be with every column, in Spanish (the longer words): a request
+   33.8rem, the report's figures 27.5, its expenses 31.8, its mileage log 30.6 (relaxed: 39.4, 31.9, 37.6,
+   35.4) — the last two by more, so that the visitor's own words have room beside the numbers. Paper always gets every column (screen only). Folded, the line under the words
    breaks a long one ("aagrapevine.org", a confirmation number) rather than push the amount out of sight;
    the headings wrap too, and the cells keep less to their sides. */
 .xp-doc-sub { display: none; margin-top: 0.125rem; font-size: 0.8125rem; color: var(--c-muted); }
 @media screen {
   .xp-doc { container: xp-doc / inline-size; }
-  @container xp-doc (width < 23rem) {
-    .xp-rep-sum :is(.xp-wide-col, .xp-wide-only) { display: none; }
+  @container xp-doc (width < 31rem) {
+    .xp-rep-sum .xp-wide-col { display: none; }
     .xp-rep-sum .xp-doc-sub { display: block; }
     .xp-rep-sum :is(.xp-doc-sub, .xp-rep-sub) { overflow-wrap: anywhere; }
     .xp-rep-sum thead th { white-space: normal; }
     .xp-rep-sum :is(th, td) { padding-inline: 0.5rem; }
   }
-  @container xp-doc (width < 27rem) {
-    :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-sum :is(.xp-wide-col, .xp-wide-only) { display: none; }
+  @container xp-doc (width < 36rem) {
+    :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-sum .xp-wide-col { display: none; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-sum .xp-doc-sub { display: block; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-sum :is(.xp-doc-sub, .xp-rep-sub) { overflow-wrap: anywhere; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-sum thead th { white-space: normal; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-sum :is(th, td) { padding-inline: 0.5rem; }
   }
   @container xp-doc (width < 36rem) {
-    #xp-request .xp-doc-table :is(.xp-wide-col, .xp-wide-only) { display: none; }
+    #xp-request .xp-doc-table .xp-wide-col { display: none; }
     #xp-request .xp-doc-table .xp-doc-sub { display: block; }
     #xp-request .xp-doc-table :is(.xp-doc-sub, .xp-rep-sub) { overflow-wrap: anywhere; }
     #xp-request .xp-doc-table thead th { white-space: normal; }
     #xp-request .xp-doc-table :is(th, td) { padding-inline: 0.5rem; }
   }
   @container xp-doc (width < 42rem) {
-    :is(.xp-rep-money, :root:where(.gv-prefs)[data-spacing="relaxed"] #xp-request .xp-doc-table) :is(.xp-wide-col, .xp-wide-only) { display: none; }
+    :is(.xp-rep-money, :root:where(.gv-prefs)[data-spacing="relaxed"] #xp-request .xp-doc-table) .xp-wide-col { display: none; }
     :is(.xp-rep-money, :root:where(.gv-prefs)[data-spacing="relaxed"] #xp-request .xp-doc-table) .xp-doc-sub { display: block; }
     :is(.xp-rep-money, :root:where(.gv-prefs)[data-spacing="relaxed"] #xp-request .xp-doc-table) :is(.xp-doc-sub, .xp-rep-sub) { overflow-wrap: anywhere; }
     :is(.xp-rep-money, :root:where(.gv-prefs)[data-spacing="relaxed"] #xp-request .xp-doc-table) thead th { white-space: normal; }
     :is(.xp-rep-money, :root:where(.gv-prefs)[data-spacing="relaxed"] #xp-request .xp-doc-table) :is(th, td) { padding-inline: 0.5rem; }
   }
-  @container xp-doc (width < 47rem) {
-    .xp-rep-miles :is(.xp-wide-col, .xp-wide-only) { display: none; }
+  @container xp-doc (width < 38rem) {
+    .xp-rep-miles .xp-wide-col { display: none; }
     .xp-rep-miles .xp-doc-sub { display: block; }
     .xp-rep-miles :is(.xp-doc-sub, .xp-rep-sub) { overflow-wrap: anywhere; }
     .xp-rep-miles thead th { white-space: normal; }
     .xp-rep-miles :is(th, td) { padding-inline: 0.5rem; }
   }
   @container xp-doc (width < 50rem) {
-    :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-money :is(.xp-wide-col, .xp-wide-only) { display: none; }
+    :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-money .xp-wide-col { display: none; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-money .xp-doc-sub { display: block; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-money :is(.xp-doc-sub, .xp-rep-sub) { overflow-wrap: anywhere; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-money thead th { white-space: normal; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-money :is(th, td) { padding-inline: 0.5rem; }
   }
-  @container xp-doc (width < 54rem) {
-    :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-miles :is(.xp-wide-col, .xp-wide-only) { display: none; }
+  @container xp-doc (width < 45rem) {
+    :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-miles .xp-wide-col { display: none; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-miles .xp-doc-sub { display: block; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-miles :is(.xp-doc-sub, .xp-rep-sub) { overflow-wrap: anywhere; }
     :root:where(.gv-prefs)[data-spacing="relaxed"] .xp-rep-miles thead th { white-space: normal; }
@@ -422,8 +428,8 @@
 /* Narrower still (a phone at larger text), even a folded table's two columns leave a word no room: the
    amounts go on their own line under the words (.xp-amt-line) and their column steps aside (.xp-amt-col) —
    in every table of the sheet at once, so its amounts line up one way. Just over the narrowest a folded
-   table can be with its amount column, in Spanish: the report's summary 14.4rem (its long category names
-   in bold), a request's 10.2 (relaxed: 17.1, 11.8). A word longer than the whole line may break then. */
+   table can be with its amount column, in Spanish: the report's figures 14.1rem (long category names), a
+   request's 10.2 (relaxed: 16.9, 11.8). A word longer than the whole line may break then. */
 .xp-amt-line { display: none; margin-top: 0.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--c-ink); }
 @media screen {
   @container xp-doc (width < 11rem) {
@@ -447,16 +453,13 @@
     :root:where(.gv-prefs)[data-spacing="relaxed"] #xp-report-doc .xp-doc-table :is(th, td, th *, td *) { overflow-wrap: anywhere; }
   }
 }
-/* the service report's tables: the same share of the width for each column in every section, so they line
-   up down the sheet as far as their words allow (a hint to the browser, never narrower than a word) */
-@media print, (width >= 40rem) {
-  :is(.xp-rep-money, .xp-rep-miles) th:first-child { width: 15%; }
-  :is(.xp-rep-money, .xp-rep-miles) th:last-child { width: 11%; }
-  .xp-rep-money th:nth-child(3) { width: 22%; }
-  .xp-rep-money th:nth-child(4) { width: 20%; }
-  .xp-rep-miles th:nth-child(3) { width: 18%; }
-  .xp-rep-miles th:nth-child(4) { width: 12%; }
-  .xp-rep-miles th:is(:nth-child(5), :nth-child(6), :nth-child(7)) { width: 7%; }
+/* the service report's two lists: the number columns as narrow as their words, the rest for the visitor's own words
+   (a hint to the browser, never narrower than a word; paper has its own: the print rules at the end) */
+@media screen and (width >= 40rem) {
+  :is(.xp-rep-money, .xp-rep-miles) thead th:is(:first-child, :last-child) { width: 11%; }
+  .xp-rep-money thead th:nth-child(3) { width: 22%; }
+  .xp-rep-money thead th:nth-child(4) { width: 17%; }
+  .xp-rep-miles thead th:is(:nth-child(3), :nth-child(4), :nth-child(5)) { width: 6%; }
 }
 /* the report's sheet needs the width: its choices sit above it until 1280px (in two or three columns) */
 @media (64rem <= width < 80rem) { .xp-rq.xp-rp { grid-template-columns: minmax(0, 1fr); } }
@@ -464,6 +467,8 @@
 /* the report's options sit straight in its box (a panel of the same colour inside it would only take room),
    and at larger text on a phone the box gives most of its sides back to the words */
 .xp-rp .xp-rq-setup { padding: 0; background: none; }
+/* (its options side by side on a computer: more room between two of them than between a box and its own words) */
+.xp-rp-opts .xp-check-line { margin-inline-end: 1.5rem; }
 @media screen and (width < 40rem) { :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .xp-rp-box { padding-inline: 0.625rem; } }
 /* the report's signatures in pairs: who, and when */
 .xp-doc-sign-pairs { grid-template-columns: minmax(0, 1fr); }
@@ -479,21 +484,167 @@
   :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .xp-pad .card-h { font-size: 1.0625rem; }
 }
 .xp-doc-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2rem; }
-@media (width >= 48rem) { .xp-doc-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* the service report: the visitor's note at the top (their line breaks kept), a section's total beside its
-   heading, a second line in a cell (the event, a section's trips, the notes), the summary's totals in bold */
+@media print, (width >= 48rem) { .xp-doc-cols:not(.is-one) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* the service report: the visitor's note at the top (their line breaks kept), a second line in a cell (the event,
+   where a trip went, the notes) */
 .xp-doc-note { margin: 0 0 1rem; padding: 0.625rem 0.875rem; border-left: 3px solid var(--c-gv); background: var(--c-surface-2); white-space: pre-line;
   font-size: 0.9375rem; line-height: 1.55; color: var(--c-ink); overflow-wrap: anywhere; }
 .xp-doc-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.125rem 1rem; }
-.xp-doc-h-sum { font-weight: 600; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; color: var(--c-muted); }
 .xp-rep-sub { display: block; margin-top: 0.125rem; font-size: 0.8125rem; font-weight: 400; color: var(--c-muted); }
 .xp-rep-notes { font-style: italic; overflow-wrap: anywhere; }
 /* a date keeps its words together (no-break spaces: expenses.js days()); a range breaks at its dash
    ("Jul 18 –" / "Jul 20, 2026") */
 .xp-rep-dates { text-wrap: balance; }
-.xp-rep-sum tr:is(.is-miles_total, .is-total) > * { border-top: 2px solid var(--c-ink); font-weight: 700; }
-.xp-rep-sum tr.is-total > * { font-size: 1rem; }
-.xp-rep-sum td:first-of-type { color: var(--c-muted); }
+.xp-rep-name { font-weight: 600; }
+.xp-doc-report .xp-totals > div { flex-wrap: nowrap; }
+.xp-doc-report .xp-totals dt { overflow-wrap: anywhere; }
+.xp-rep-start { margin: -0.125rem 0 0.5rem; font-size: 0.8125rem; color: var(--c-muted); overflow-wrap: anywhere; }
+/* the figures: a heading over the expenses and over the miles, each one's total, the total cost of service */
+.xp-rep-sum tbody th { font-weight: 400; }
+.xp-rep-sum td { font-variant-numeric: tabular-nums; }
+.xp-rep-sum .is-head th { padding-bottom: 0.25rem; font-weight: 700; }
+.xp-rep-sum tbody .is-head + tr > * { border-top: 0; }
+.xp-rep-sum tr:is(.is-sub, .is-total) > * { font-weight: 700; }
+.xp-rep-sum tr.is-total > * { border-top: 2px solid var(--c-ink); font-size: 1rem; }
+.xp-rep-sum.has-no-trips .xp-trip-col { display: none; }
+/* (no line says where, or how it was paid: that column goes, its room for the descriptions) */
+.xp-rep-money.has-no-where :is(th, td):nth-child(3), .xp-rep-money.has-no-paid :is(th, td):nth-child(4) { display: none; }
+/* a category's or an activity's heading row in the lists, its total at the right */
+.xp-table .is-group > th { border-top: 1px solid var(--c-line); background: var(--c-surface-2); font-weight: 700; }
+.xp-grp { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+.xp-grp > span { min-width: 0; overflow-wrap: anywhere; }
+.xp-grp-n { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* The report's first page: its head, the number tiles, the sentences, the graphs. The colours follow the thing, as on
+   the Summary view: spent = Grapevine blue, received = vine green, asked back = La Viña orange; the last two are
+   striped besides. (The dark theme's own accents are too light for a filled bar: a step down there, the same hues.) */
+.xp-doc-report { --xg-spent: var(--c-gv); --xg-received: var(--c-vine); --xg-asked: var(--c-lv); }
+:root[data-theme="dark"]:not([data-contrast="high"]) .xp-doc-report { --xg-spent: #559bdb; --xg-received: #66a862; --xg-asked: #d9773a; }
+.xp-doc-report .xp-doc-head { border-bottom-color: var(--c-grape); }
+.xp-rep-mark { display: inline-block; width: 1.25rem; height: 1.25rem; margin-right: 0.375rem; vertical-align: -0.3em; color: var(--c-grape); }
+.xp-rep-mark > svg { display: block; width: 100%; height: 100%; }
+.xp-rep-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; }
+.xp-rep-title > span { min-width: 0; overflow-wrap: anywhere; }
+.xp-rep-period { font-size: 2.125rem; line-height: 1.1; }
+.xp-rep-period.is-long { font-size: 1.25rem; line-height: 1.3; }
+.xp-doc-report .xp-doc-meta { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.xp-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.75rem; margin: 0; }
+.xp-tile { min-width: 0; padding: 0.625rem 0.75rem; border: 1px solid var(--c-line); border-radius: 0.5rem; }
+.xp-tile.is-lead { border: 2px solid var(--c-ink); }
+.xp-tile dt { font-size: 0.8125rem; font-weight: 600; line-height: 1.35; color: var(--c-muted); }
+.xp-tile dd { margin: 0; }
+.xp-tile-v { display: block; margin-top: 0.125rem; font-size: 1.375rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--c-ink); overflow-wrap: anywhere; }
+/* (a tile with a very large amount in it: smaller, and one under another on a phone — a number is never broken) */
+.xp-tiles.is-long .xp-tile-v { font-size: 1.125rem; }
+.xp-tile-n { display: block; margin-top: 0.125rem; font-size: 0.75rem; line-height: 1.35; color: var(--c-muted); }
+.xp-glance { margin-top: 1.25rem; }
+.xp-glance ul { display: grid; gap: 0.25rem; margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.xp-glance li { position: relative; padding-left: 0.875rem; overflow-wrap: anywhere; }
+.xp-glance li::before { content: ""; position: absolute; left: 0.0625rem; top: 0.55em; border: 0.1875rem solid var(--c-grape); border-radius: 50%; }
+.xp-graphs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+.xp-graph { min-width: 0; margin: 1.25rem 0 0; }
+.xp-graph:is(.xp-graph-wide, .is-wide), .xp-graphs:not(:has(> .xp-graph:not(.xp-graph-wide) ~ .xp-graph:not(.xp-graph-wide))) > .xp-graph { grid-column: 1 / -1; }
+.xp-graph-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+/* a mark: an <svg> as large as the value, square at its baseline and round at its end, never more than 24px thick */
+.xp-mk { display: block; flex: none; overflow: hidden; }
+.xp-mk rect { width: 100%; height: 100%; fill: var(--xg-spent); }
+.xp-mk path { fill: none; stroke: var(--xg-received); stroke-width: 1400px; stroke-dasharray: 3px 2.6px; }
+.xp-mk.is-asked path { stroke: var(--xg-asked); }
+.xp-mk-key { display: inline-block; width: 0.875rem; height: 0.625rem; margin-right: 0.375rem; border-radius: 2px; }
+.xp-g-key { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0 0 0.5rem; font-size: 0.8125rem; color: var(--c-muted); }
+/* bars: the label, the bar, its amount at the bar's end (--w: the room the longest amount takes, so that all share one scale;
+   --ws: relaxed spacing takes more) */
+:root:where(.gv-prefs)[data-spacing="relaxed"] .xp-doc-report { --ws: 1.3; }
+/* (the labels' column as wide as the longest label, no more than --l; without subgrid, --l) */
+.xp-gb { --l: 42%; display: grid; grid-template-columns: fit-content(var(--l)) minmax(0, 1fr); gap: 0.5rem 0.75rem; margin: 0; font-size: 0.8125rem; line-height: 1.3; }
+.is-wide > .xp-gb { --l: 60%; }
+.xp-gb > li { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, var(--l)) minmax(0, 1fr); grid-template-columns: subgrid; align-items: center; }
+.xp-gb-l { min-width: 0; overflow-wrap: anywhere; color: var(--c-ink); }
+.xp-gb-m { display: flex; align-items: center; gap: 0.375rem; min-width: 0; }
+.xp-gb-m > .xp-mk { width: calc((100% - var(--w) * var(--ws, 1)) * var(--v) / 100); min-width: 2px; height: 0.875rem; border-radius: 0 4px 4px 0; }
+.xp-gb-v, .xp-mo-v { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--c-ink); }
+/* month by month: columns (--ph: the plot's height, --cap: the room over it for an amount, --side: the room at its left for
+   the scale of more than 12 columns — "$95,000", the widest: narrower, paper cut off its "$") */
+.xp-mos { --ph: 6rem; --cap: 1.375rem; --side: 4.25em; position: relative; display: flex; gap: 0 0.5rem; font-size: 0.75rem; line-height: 1.4; color: var(--c-muted); }
+.xp-mos-side { display: none; flex: none; }
+.xp-mos-list { position: relative; flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-width: 0; margin: 0; }
+.xp-mo { position: relative; min-width: 0; text-align: center; }
+.xp-mo-plot { display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: calc(var(--ph) + var(--cap)); padding-inline: 1px; border-bottom: 1px solid var(--c-faint); }
+.xp-mo-bar { display: flex; flex: 0 1 24px; flex-direction: column-reverse; align-items: center; min-width: 0; }
+.xp-mo-bar > .xp-mk { width: 100%; height: calc(var(--ph) * var(--v) / 100); min-height: 2px; border-radius: 4px 4px 0 0; }
+/* two series: 2px between a month's two columns, 6 to the next month's — which green goes with which blue */
+.is-two .xp-mo-bar { max-width: calc(50% - 4px); }
+.xp-mo-v { padding: 0 2px 1px; }
+.xp-mo-l { display: block; padding-top: 0.125rem; }
+.xp-mo-l > .xp-mo-y { display: block; margin-inline: -1rem; white-space: nowrap; }
+.xp-mo:last-child > .xp-mo-l > .xp-mo-y { margin-right: 0; text-align: right; }   /* (nothing past the sheet's edge: paper would shrink it all) */
+.xp-mo-l > .xp-mo-y.is-again { display: none; }
+.xp-mo-two { display: none; }
+/* two series: each month's two amounts under it, in two lines that say which (the legend) */
+.is-two:not(.is-many) :is(.xp-g-key, .xp-mo-v) { display: none; }
+.is-two:not(.is-many) .xp-mos { --cap: 0.25rem; }
+.is-two:not(.is-many) .xp-mos-side { display: flex; flex-direction: column; justify-content: flex-end; }
+.is-two:not(.is-many) .xp-mo-two { display: block; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.is-two:not(.is-many) :is(.xp-mo-two > span, .xp-mo-series) { display: block; height: 1.4em; white-space: nowrap; }
+/* more than 12 columns: a few gridlines with round amounts, and only the highest column says its own */
+.is-many .xp-mos-side { display: block; width: var(--side); }
+:root:where(.gv-prefs)[data-spacing="relaxed"] .xp-mos { --side: 5em; }
+.is-many .xp-mo-series, .is-many .xp-mo-bar:not(.is-top) .xp-mo-v { display: none; }
+.is-many .xp-mo-bar.is-top .xp-mo-v { position: relative; z-index: 1; background: var(--c-surface); }
+/* (over the last column it grows to the left, or the sheet's edge would cut it; over the first one to the right, off the scale) */
+.is-many .xp-mo:last-child .xp-mo-bar.is-top { align-items: flex-end; }
+.is-many .xp-mo:first-of-type .xp-mo-bar.is-top { align-items: flex-start; }
+.xp-mo-tick { position: absolute; left: calc(var(--side) + 0.5rem); right: 0; top: calc(var(--cap) + var(--ph) * (100 - var(--v)) / 100); border-top: 1px solid var(--c-line); }
+.xp-mo-tick > span { position: absolute; right: calc(100% + 0.375rem); top: -0.7em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* who covers it: one bar in two parts, each one's share on a plate of its own, then the four amounts */
+.xp-split { display: flex; gap: 2px; height: 1.5rem; margin-bottom: 0.75rem; }
+.xp-split-p { position: relative; container-type: inline-size; display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-width: 3px; }
+.xp-split-p > .xp-mk { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xp-split-p:last-child > .xp-mk { border-radius: 0 4px 4px 0; }
+.xp-split-n { position: relative; padding: 0 0.375rem; border-radius: 0.25rem; background: var(--c-surface); font-size: 0.75rem; font-weight: 700; line-height: 1.35; color: var(--c-ink); }
+@container (width < 3.25rem) { .xp-split-n { display: none; } }   /* (no room for it: its share is said below) */
+.xp-cover-say { margin: 0 0 0.625rem; font-size: 0.9375rem; line-height: 1.5; }
+.xp-cover-n { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem 1.25rem; margin: 0; }
+.xp-cover-n > div { min-width: 0; }
+.xp-cover-n dt { font-size: 0.8125rem; line-height: 1.35; color: var(--c-muted); overflow-wrap: break-word; }
+.xp-cover-n dd { margin: 0; font-weight: 700; color: var(--c-ink); overflow-wrap: anywhere; }
+.xp-cover-n:not(.has-keys) .xp-cover-k { display: none; }
+.xp-cover-s { font-size: 0.8125rem; font-weight: 400; color: var(--c-muted); }
+.xp-cover-note { margin: 0.5rem 0 0; font-size: 0.8125rem; line-height: 1.45; color: var(--c-muted); }
+/* a sheet too narrow for them side by side: the graphs one under another, the tiles two by two, the months as rows */
+@media screen {
+  @container xp-doc (width < 44rem) {
+    .xp-graphs { grid-template-columns: minmax(0, 1fr); }
+    .xp-tiles { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xp-tiles:has(> .xp-tile:nth-of-type(3):last-of-type) > .is-lead { grid-column: 1 / -1; }
+    .xp-tile-v { font-size: clamp(1.0625rem, 6.25cqi, 1.375rem); }
+    .xp-mos-list { grid-auto-flow: row; gap: 0.5rem; }
+    .xp-mo { display: grid; grid-template-columns: minmax(0, 4.75rem) minmax(0, 1fr); align-items: center; gap: 0 0.5rem; text-align: left; }
+    .xp-mo-l { order: -1; padding: 0; font-size: 0.8125rem; color: var(--c-ink); }
+    .xp-mo > .xp-mo-l > .xp-mo-y { display: inline; margin: 0; }
+    .xp-mo-plot { display: grid; justify-content: stretch; height: auto; min-height: 0.875rem; padding: 0; border: 0; }
+    .xp-graph-months .xp-mo-bar { flex-direction: row; gap: 0.375rem; max-width: none; font-size: 0.8125rem; font-weight: 600; }
+    .xp-graph-months.xp-graph .xp-mo-plot .xp-mo-bar.is-top { align-items: center; }
+    .xp-mo-bar > .xp-mk { width: calc((100% - var(--w) * var(--ws, 1)) * var(--v) / 100); min-width: 2px; height: 0.75rem; min-height: 0; border-radius: 0 4px 4px 0; }
+    .xp-graph-months.xp-graph .xp-mo-plot .xp-mo-v { display: inline; padding: 0; background: none; line-height: 1.2; }
+    .xp-graph-months.is-two .xp-g-key { display: flex; }
+    .xp-graph-months.xp-graph :is(.xp-mos-side, .xp-mo-two) { display: none; }
+  }
+  @container xp-doc (width < 32rem) {
+    .xp-cover-n { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container xp-doc (width < 26rem) {
+    .xp-tiles.is-long { grid-template-columns: minmax(0, 1fr); }
+    .xp-gb { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+    .xp-gb > li { grid-template-columns: minmax(0, 1fr); gap: 0.125rem; }
+  }
+  @container xp-doc (width < 17rem) {
+    .xp-tiles, .xp-cover-n { grid-template-columns: minmax(0, 1fr); }
+  }
+  @container xp-doc (width < 11rem) {
+    .xp-mo { grid-template-columns: minmax(0, 1fr); }
+  }
+}
 
 /* ---------- 6. Settings ---------- */
 /* The ten tabs: one row that scrolls sideways on a phone or a tablet (chip-row). From 1024px, where a chip
@@ -680,8 +831,15 @@
 /* ---------- 9. Print: only the request, or only the service report ----------
    expenses.js sets html[data-xp-print="request" | "report"] just before window.print() and removes it
    afterwards. Everything that is not the sheet or one of its ancestors is hidden; the ancestors lose
-   their boxes; the sheet prints on US Letter in black on white. */
+   their boxes; the sheet prints on US Letter in black on white. The report's pages have a foot of their own in the
+   bottom margin: its name and period, and "Page 1 of 4" (expenses.js rpPrint puts the words on <html> while it prints;
+   Chrome and Edge print page margin boxes, other browsers leave them out). */
 @page xp-letter { size: letter; margin: 1.5cm 1.6cm; }
+@page xp-report {
+  size: letter; margin: 1.5cm 1.6cm;
+  @bottom-left { content: var(--xp-foot, ""); font: 8pt/1.2 var(--font-sans); color: #333; }
+  @bottom-right { content: var(--xp-pg-a, "") counter(page) var(--xp-pg-b, "") counter(pages) var(--xp-pg-c, ""); font: 8pt/1.2 var(--font-sans); color: #333; }
+}
 @media print {
   .xp-card, .xp-table-wrap, .xp-doc-sec { content-visibility: visible; contain-intrinsic-size: none; }
   html[data-xp-print="request"] body :not(:has(#xp-request)):not(#xp-request, #xp-request *),
@@ -704,9 +862,122 @@
   html[data-xp-print] :is(#xp-request, #xp-report-doc) .xp-sign-line { border-color: #000 !important; }
   html[data-xp-print] #xp-request .xp-receipts { break-before: page; }
   html[data-xp-print] #xp-request .xp-receipt img { max-height: 11.5cm; border: 0.5pt solid #999; }
-  html[data-xp-print] #xp-report-doc :is(.xp-doc-note, .xp-rep-sub, .xp-doc-h-sum, .xp-rep-sum td:first-of-type) { color: #222 !important; background: none !important; }
-  html[data-xp-print] #xp-report-doc .xp-doc-note { border-color: #000 !important; }
-  html[data-xp-print] #xp-report-doc .xp-rep-sum tr:is(.is-miles_total, .is-total) > * { border-top: 1.5pt solid #000 !important; }
-  html[data-xp-print] #xp-report-doc .xp-doc-sec { break-inside: auto; }
+  /* the service report: a first page of numbers and graphs, then the figures, then every entry. Nothing here needs
+     "Background graphics": the marks are drawings, and what has a background has none on paper (but the plate under a
+     share and under the highest amount: white, always printed). No text under 8pt. */
+  /* (the page around the sheet has the same page name: where it changes, Firefox starts a new page — an empty last one.
+     And it is no longer as high as a window at least: in Firefox a sheet of one page had an empty second one) */
+  html[data-xp-print="report"] body { page: xp-report; min-height: 0 !important; }
+  html[data-xp-print] #xp-report-doc { page: xp-report; font-size: 9.5pt; line-height: 1.35;
+    --xg-spent: #0a5fa8; --xg-received: #2f6e2c; --xg-asked: #b8430b; }
+  html[data-xp-print] #xp-report-doc :is(dt, dd, li, p, span):not(.xp-doc-site, .xp-rep-mark, .xp-split-n) { color: inherit; }
+  html[data-xp-print] #xp-report-doc :is(.xp-tile-n, .xp-tile dt, .xp-doc-meta dt, .xp-cover-n dt, .xp-cover-s, .xp-cover-note, .xp-rep-sub, .xp-rep-start, .xp-mos, .xp-g-key, .text-muted) { color: #333 !important; }
+  html[data-xp-print] #xp-report-doc.xp-doc-report > .xp-doc-head { margin-bottom: 10pt; padding-bottom: 6pt; border-color: #5b2a86 !important; border-bottom-width: 1.5pt; }
+  html[data-xp-print] #xp-report-doc .xp-doc-site { font-size: 8pt; }
+  html[data-xp-print] #xp-report-doc .xp-rep-mark { width: 13pt; height: 13pt; margin-right: 4pt; color: #5b2a86; }
+  html[data-xp-print] #xp-report-doc .xp-doc-title { margin-top: 2pt; font-size: 17pt; line-height: 1.15; }
+  html[data-xp-print] #xp-report-doc .xp-rep-period { font-size: 24pt; line-height: 1; }
+  html[data-xp-print] #xp-report-doc .xp-rep-period.is-long { font-size: 14pt; line-height: 1.2; }
+  html[data-xp-print] #xp-report-doc .xp-doc-meta { display: flex; flex-wrap: wrap; gap: 3pt 18pt; margin-top: 6pt; }
+  html[data-xp-print] #xp-report-doc .xp-doc-meta dt { font-size: 8pt; letter-spacing: 0; text-transform: none; font-weight: 400; }
+  html[data-xp-print] #xp-report-doc .xp-doc-meta dd { margin: 0; font-size: 9.5pt; }
+  html[data-xp-print] #xp-report-doc .xp-doc-note { margin: 0 0 8pt; padding: 1pt 0 1pt 8pt; border-left: 1.5pt solid #000 !important; background: none !important; font-size: 9.5pt; line-height: 1.35; }
+  html[data-xp-print] #xp-report-doc .xp-doc-h { margin-bottom: 4pt; font-size: 9.5pt; letter-spacing: 0; text-transform: none; }
+  html[data-xp-print] #xp-report-doc .xp-tiles { gap: 6pt; margin-right: 0.75pt; break-inside: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-tile { padding: 5pt 7pt; border: 0.5pt solid #777; border-radius: 4pt; }
+  html[data-xp-print] #xp-report-doc .xp-tile.is-lead { border: 1.5pt solid #000; }
+  html[data-xp-print] #xp-report-doc :is(.xp-tile dt, .xp-tile-n) { font-size: 8pt; }
+  html[data-xp-print] #xp-report-doc .xp-tile-v { margin-top: 0; font-size: 14pt; }
+  html[data-xp-print] #xp-report-doc .xp-tiles.is-long .xp-tile-v { font-size: 11.5pt; }
+  html[data-xp-print] #xp-report-doc .xp-glance { margin-top: 10pt; break-inside: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-glance ul { gap: 1.5pt; font-size: 9.5pt; line-height: 1.35; }
+  html[data-xp-print] #xp-report-doc .xp-glance li { padding-left: 10.5pt; }
+  html[data-xp-print] #xp-report-doc .xp-glance li::before { border-color: #5b2a86; border-width: 1.75pt; }
+  html[data-xp-print] #xp-report-doc .xp-graphs { gap: 0 18pt; }
+  html[data-xp-print] #xp-report-doc .xp-graph { margin-top: 10pt; break-inside: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-gb { gap: 3.5pt 7pt; font-size: 8.5pt; line-height: 1.2; }
+  html[data-xp-print] #xp-report-doc .xp-gb-m > .xp-mk { height: 10pt; }
+  html[data-xp-print] #xp-report-doc .xp-mos { --ph: 76pt; --cap: 13pt; font-size: 8pt; line-height: 1.3; }
+  html[data-xp-print] #xp-report-doc .is-two:not(.is-many) .xp-mos { --cap: 2pt; }
+  html[data-xp-print] #xp-report-doc .xp-g-key { margin-bottom: 0; font-size: 8pt; }
+  html[data-xp-print] #xp-report-doc .xp-mk-key { width: 10.5pt; height: 7.5pt; margin-right: 4pt; }
+  /* (on some sheets Chrome drew a column a hair above the base line: it reaches past it, and is cut at the line) */
+  html[data-xp-print] #xp-report-doc .xp-mo-plot { overflow-y: clip; border-bottom: 0.5pt solid #000; }
+  html[data-xp-print] #xp-report-doc .xp-mo-bar { margin-bottom: -0.75pt; }
+  html[data-xp-print] #xp-report-doc .xp-mo-bar > .xp-mk { min-height: 2.25pt; }
+  html[data-xp-print] #xp-report-doc .xp-mo-tick { border-top: 0.5pt solid #bbb; }
+  html[data-xp-print] #xp-report-doc :is(.xp-split-n, .is-top .xp-mo-v) { background: #fff; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html[data-xp-print] #xp-report-doc .xp-split { height: 13pt; margin-bottom: 5pt; }
+  html[data-xp-print] #xp-report-doc .xp-split-n { font-size: 8pt; line-height: 1.2; }
+  html[data-xp-print] #xp-report-doc .xp-cover-say { margin-bottom: 4pt; font-size: 9.5pt; line-height: 1.35; }
+  html[data-xp-print] #xp-report-doc .xp-cover-n { gap: 4pt 12pt; }
+  html[data-xp-print] #xp-report-doc :is(.xp-cover-n dt, .xp-cover-s, .xp-cover-note) { font-size: 8.5pt; }
+  html[data-xp-print] #xp-report-doc .xp-cover-note { margin-top: 4pt; line-height: 1.3; }
+  html[data-xp-print] #xp-report-doc .xp-doc-sec { margin-top: 14pt; break-inside: auto; }
+  html[data-xp-print] #xp-report-doc .xp-table { font-size: 9pt; }
+  html[data-xp-print] #xp-report-doc .xp-table :is(th, td) { padding: 2.5pt 5pt; border-width: 0.5pt 0 0 !important; border-color: #aaa !important; }
+  html[data-xp-print] #xp-report-doc .xp-table thead th { padding-top: 0; border-width: 0 0 1pt !important; border-color: #000 !important; background: none !important; font-size: 8.5pt; }
+  html[data-xp-print] #xp-report-doc .xp-table :is(th, td):first-child { padding-left: 0; }
+  html[data-xp-print] #xp-report-doc .xp-table :is(th, td):last-child { padding-right: 0; }
+  html[data-xp-print] #xp-report-doc .xp-table thead { break-inside: avoid; }
+  /* a long word of the visitor's own (a link pasted as the store or the address) breaks: a table wider than the paper
+     would have all of it shrunk, and cut off its last columns */
+  html[data-xp-print] #xp-report-doc .xp-table :is(td, th):not(.xp-num, .xp-rep-dates) { overflow-wrap: anywhere; }
+  /* The two lists: a page that starts in the middle of a category or an activity says which one again, under the
+     columns' names. Only a table's head repeats, so on paper each group is a table of its own inside the list, its
+     heading row that table's head, and the columns' names one line more over them all (the markup stays one table).
+     Each has the same widths, in percent, so the columns line up; the words get what is left. The line under the
+     columns' names is the first group's own (two tables: their lines would stand one under the other). */
+  html[data-xp-print] #xp-report-doc .xp-rep-every :is(thead > tr, tbody) { display: table; width: 100%; border-collapse: collapse; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every .is-group { display: table-header-group; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every tr:not(.is-group) > :first-child { width: 10%; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every .has-years tr:not(.is-group) > :first-child { width: 13.5%; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every tr:not(.is-group) > :last-child { width: 9.5%; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every .has-big tr:not(.is-group) > :last-child { width: 13.5%; }
+  html[data-xp-print] #xp-report-doc .xp-rep-money tr:not(.is-group) > :nth-child(3) { width: 23%; }
+  html[data-xp-print] #xp-report-doc .xp-rep-money tr:not(.is-group) > :nth-child(4) { width: 18%; }
+  html[data-xp-print] #xp-report-doc .xp-rep-miles tr:not(.is-group) > :is(:nth-child(3), :nth-child(4), :nth-child(5)) { width: 7%; padding-inline: 4pt; }
+  html[data-xp-print] #xp-report-doc .xp-rep-miles tr:not(.is-group) > :nth-child(4) { width: 9%; }
+  html[data-xp-print] #xp-report-doc .xp-rep-miles tr:not(.is-group) > :nth-child(5) { width: 8%; }
+  html[data-xp-print] #xp-report-doc .xp-rep-miles thead th { white-space: normal; vertical-align: bottom; }   /* ("One way / (mi)": the event gets the room) */
+  /* …with its name only: the total stands once, over the first of its lines (its place in the heading stays empty, so
+     nothing moves). Its words are that line's data-sum: a head cannot tell its first time from a repeat. */
+  html[data-xp-print] #xp-report-doc .xp-rep-every .xp-grp-n { visibility: hidden; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every td[data-sum] { position: relative; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every td[data-sum]::before { content: attr(data-sum); position: absolute; right: 0; bottom: calc(100% + 3.2pt); font-weight: 700; white-space: nowrap; }
+  /* Where a page may end (tried on more than a thousand made-up ledgers): never after a group's name, nor after the first
+     of its lines while there are more; the last one of four or more goes over with the one before it. No more than that:
+     a longer row of "no break here" (groups of one line tied to the next, a few lines kept whole) left pages half blank,
+     and Chrome then broke where it must not. (Alpine leaves its <template> between the heading row and the lines) */
+  html[data-xp-print] #xp-report-doc :is(.is-group, .is-group + template + tr:not(:last-of-type)) { break-after: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every tbody > tr:nth-of-type(n + 5):last-of-type { break-before: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-rep-every thead th { border-bottom: 0 !important; }
+  html[data-xp-print] #xp-report-doc .is-group > th { padding-top: 5pt; border-top: 1pt solid #000 !important; }
+  /* (Firefox and Safari do not keep a line with the one after it: there a group of a few lines stays whole instead. The
+     query names a property that only Chrome and Edge have, for apps' windows; nothing here uses it. The one before it asked
+     for two that Safari lacked, until it learned them) */
+  html[data-xp-print] #xp-report-doc .is-few { break-inside: avoid; }
+  @supports (app-region: drag) { html[data-xp-print] #xp-report-doc .is-few { break-inside: auto; } }
+  /* the figures on one page, the counts too (the signatures with them: .xp-doc-sign) */
+  html[data-xp-print] #xp-report-doc :is(.xp-rep-figs, .xp-doc-cols) { break-inside: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-rep-sum .is-head > * { padding-bottom: 1pt; }
+  html[data-xp-print] #xp-report-doc .xp-rep-sum .is-head + tr > * { border-top: 0 !important; }
+  html[data-xp-print] #xp-report-doc .xp-rep-sum .is-head { break-after: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-rep-sum tr:is(.is-sub, .is-total) { break-before: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-rep-sum .is-total > * { border-top: 1pt solid #000 !important; font-size: 10.5pt; }
+  html[data-xp-print] #xp-report-doc :is(.xp-rep-sub, .xp-rep-start) { margin-top: 0; font-size: 8.5pt; line-height: 1.3; }
+  html[data-xp-print] #xp-report-doc .xp-rep-start { margin-bottom: 4pt; break-inside: avoid; break-after: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-totals { font-size: 9pt; }
+  html[data-xp-print] #xp-report-doc .xp-totals > div { padding: 2pt 0; border-bottom: 0.5pt solid #aaa; }
+  html[data-xp-print] #xp-report-doc .xp-doc-sign { gap: 8pt 24pt; margin-top: 10pt; break-before: avoid; }
+  html[data-xp-print] #xp-report-doc .xp-doc-sign p { font-size: 8pt; }
+  html[data-xp-print] #xp-report-doc .xp-sign-line { height: 20pt; margin-bottom: 2pt; border-bottom-width: 0.5pt; }
+  /* the graphs and the entries both left out: the one sheet to sign, a little closer together so that it is one */
+  html[data-xp-print] #xp-report-doc.is-short .xp-table { line-height: 1.25; }
+  html[data-xp-print] #xp-report-doc.is-short .xp-table :is(th, td) { padding-block: 1.75pt; }
+  html[data-xp-print] #xp-report-doc.is-short .xp-table thead th { padding-top: 0; }
+  html[data-xp-print] #xp-report-doc.is-short .xp-doc-sec { margin-top: 11pt; }
+  html[data-xp-print] #xp-report-doc.is-short .xp-totals > div { padding: 1.5pt 0; }
+  html[data-xp-print] #xp-report-doc.is-short .xp-sign-line { height: 18pt; }
   html[data-xp-print] .xp-toast { display: none !important; }
 }
