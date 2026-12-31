@@ -1,11 +1,11 @@
 {
  "source": "drive",
- "updated": "2026-12-30T19:27:34Z",
- "attempted": "2026-12-30T19:27:34Z",
+ "updated": "2026-12-31T07:20:36Z",
+ "attempted": "2026-12-31T07:20:36Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
@@ -27,9 +27,9 @@
   "loose_skipped": 1,
   "skipped_panels": [],
   "folders": 115,
-  "files": 1247,
-  "fetched": 1247,
-  "new": 0,
+  "files": 1248,
+  "fetched": 1248,
+  "new": 1,
   "returned": 0,
   "removed": 0,
   "kept_unverified": 0,
@@ -38,7 +38,7 @@
    "flyers": 35,
    "booth": 19,
    "slides": 15,
-   "reports": 7,
+   "reports": 8,
    "notes": 6,
    "announcements": 2,
    "gsc": 2,
@@ -46,7 +46,7 @@
   },
   "by_kind": {
    "photo": 1204,
-   "document": 23,
+   "document": 24,
    "slides": 15,
    "video_file": 3,
    "announcement": 2
@@ -293,6 +293,53 @@
    }
   },
   {
+   "id": "drive:1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY/view",
+   "title": "2026 Outreach Report by GV Office Manager & GVR Coordinator",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-30",
+   "first_seen": "2026-12-31T07:20:36Z",
+   "last_seen": "2026-12-31T07:20:36Z",
+   "image": "https://lh3.googleusercontent.com/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "reports",
+   "status": "ok",
+   "extra": {
+    "file_id": "1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY",
+    "mime": "application/pdf",
+    "name": "2026 Outreach Report by GV Office Manager & GVR Coordinator.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "reports"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY/view",
+    "preview_url": "https://drive.google.com/file/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_url": "https://drive.google.com/drive/folders/1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
+    ],
+    "modified_text": "5:20 pm"
+   }
+  },
+  {
    "id": "drive:1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk",
    "source": "drive",
    "kind": "announcement",
@@ -492,7 +539,7 @@
    "lang": "en",
    "date": "2026-12-27",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1uU4-lI69ra01qRMw7CQzpX5datG7yYi4=w600",
    "tags": [
     "panel-77",
@@ -539,7 +586,7 @@
    "lang": "en",
    "date": "2026-12-27",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1prfso9s0mvmoUIEiCvHnfasKOTodut-X=w600",
    "tags": [
     "panel-77",
@@ -1244,7 +1291,7 @@
    "lang": "es",
    "date": "2026-12-16",
    "first_seen": "2026-12-17T00:39:51Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/16elK1_dUFIgveN9WjUkh6-riQGFtizmu=w600",
    "tags": [
     "panel-77",
@@ -7139,7 +7186,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1kCoHls3jjpkfJkn1rOjY4-3i2RbQ_4co=w600",
    "tags": [
     "panel-77",
@@ -7186,7 +7233,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1Fr7pXyHeQk83cv6xxkhiGJ71XwDiWPaK=w600",
    "tags": [
     "panel-77",
@@ -7234,7 +7281,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1slpJ74uuuNhnDWLZuW0AhcWHIFuOfxqj=w600",
    "tags": [
     "panel-77",
@@ -7282,7 +7329,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1zl6KZLk0Cz8kMJrKi07N8Frfe5wIE9Si=w600",
    "tags": [
     "panel-77",
@@ -7329,7 +7376,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1p9pwm0yRjK3WmyG1BmtMsLeNU6kS095b=w600",
    "tags": [
     "panel-77",
@@ -7377,7 +7424,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/18Ksg0cdmCUpTba1LlM6EcxTGvvKt9Qxm=w600",
    "tags": [
     "panel-77",
@@ -7472,7 +7519,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1doh-IWrEX1aIg9mI4TT6SGBYu7R4ZiNy=w600",
    "tags": [
     "panel-77",
@@ -7520,7 +7567,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1k3YymU2KZ7yABMeelycHCYgNtHKTN5UA=w600",
    "tags": [
     "panel-77",
@@ -7568,7 +7615,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1jPzqF04nuS8dsiMVzWqv-KWS4cPwcYGq=w600",
    "tags": [
     "panel-77",
@@ -7616,7 +7663,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1FpiUeq1mx55p2ckXw-90gA9uYjVZw3sP=w600",
    "tags": [
     "panel-77",
@@ -7664,7 +7711,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1jcz_aZzTQc3EQhj8AaTl902yH7KklsbO=w600",
    "tags": [
     "panel-77",
@@ -7712,7 +7759,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:53:41Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1jfUKQKntKLFSYUq1a0uNoDwBJ60Pdr_R=w600",
    "tags": [
     "panel-77",
@@ -7760,7 +7807,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1Ca4tdzlc-IokPY3w-ynhhijWURCpjzVQ=w600",
    "tags": [
     "panel-77",
@@ -7855,7 +7902,7 @@
    "lang": "en",
    "date": "2026-11-12",
    "first_seen": "2026-11-11T08:42:45Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1WrBipT0UH0dAG2QbO__idbg1igNam49v=w600",
    "tags": [
     "panel-77",
@@ -8051,7 +8098,7 @@
    "lang": "en",
    "date": "2026-11-11",
    "first_seen": "2026-11-04T09:29:20Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1lEdAVEDDOykjq7JXztKb90DsW6-0r9z6=w600",
    "tags": [
     "panel-77",
@@ -8699,7 +8746,7 @@
    "lang": "en",
    "date": "2026-10-06",
    "first_seen": "2026-10-07T05:07:40Z",
-   "last_seen": "2026-12-24T03:58:33Z",
+   "last_seen": "2026-12-31T07:20:36Z",
    "image": "https://lh3.googleusercontent.com/d/1w99vMZxsm2saZc8bs9b2RiOR5swvN0TG=w600",
    "tags": [
     "panel-77",

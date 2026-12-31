@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:02:10Z",
+ "updated": "2026-12-31T07:21:01Z",
  "fixture": false,
  "items": [
   {
@@ -235,6 +235,67 @@
    },
    "machine": [
     "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-30T12:00:00Z"
+  },
+  {
+   "id": "drive:1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY/view",
+   "title": "2026 Outreach Report by GV Office Manager & GVR Coordinator",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-30",
+   "first_seen": "2026-12-31T07:20:36Z",
+   "image": "https://lh3.googleusercontent.com/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "reports",
+   "status": "ok",
+   "extra": {
+    "file_id": "1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY",
+    "mime": "application/pdf",
+    "name": "2026 Outreach Report by GV Office Manager & GVR Coordinator.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "reports"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY/view",
+    "preview_url": "https://drive.google.com/file/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_url": "https://drive.google.com/drive/folders/1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
+    ],
+    "modified_text": "5:20 pm"
+   },
+   "i18n": {
+    "title": {
+     "en": "2026 Outreach Report by GV Office Manager & GVR Coordinator",
+     "es": "2026 Informe de divulgación por el director de oficina de GV y el coordinador de GVR"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
    ],
    "is_new": true,
    "wn_date": "2026-12-30T12:00:00Z"
@@ -7879,84 +7940,6 @@
     "author_location": {
      "en": "Lawrenceville, Georgia",
      "es": "Lawrenceville, Georgia"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:salvo",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/salvo",
-   "title": "A salvo",
-   "summary": "Llegó a AA por miedo a la cárcel, pero el cariño que encontró le dio una razón para quedarse",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p61-451966303.jpg?itok=kbC--3fb",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "AA en la cárcel",
-    "author": "Luis A.",
-    "author_location": "Delano, California",
-    "subtitle": "Llegó a AA por miedo a la cárcel, pero el cariño que encontró le dio una razón para quedarse",
-    "teaser": "Mi nombre es Luis y soy un miembro de la comunidad de Alcohólicos Anónimos.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Delano",
-     "county": null,
-     "counties": [],
-     "state": "CA",
-     "country": "US",
-     "label_en": "Delano, California",
-     "label_es": "Delano, California"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Safe",
-     "es": "A salvo"
-    },
-    "summary": {
-     "en": "He came to AA for fear of jail, but the affection he found gave him a reason to stay",
-     "es": "Llegó a AA por miedo a la cárcel, pero el cariño que encontró le dio una razón para quedarse"
-    },
-    "section": {
-     "en": "AA in Prison",
-     "es": "AA en la cárcel"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Delano, California",
-     "es": "Delano, California"
     }
    },
    "machine": [

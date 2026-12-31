@@ -1,82 +1,95 @@
 {
  "source": "quote",
- "updated": "2026-12-30T15:25:35Z",
- "attempted": "2026-12-30T15:25:35Z",
+ "updated": "2026-12-31T07:20:59Z",
+ "attempted": "2026-12-31T07:20:59Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
-  "removed": 0,
+  "added": 2,
+  "removed": 2,
   "held": 0
  },
  "stats": {
   "fetched": 2,
   "parsed": 2,
   "requests": 2,
-  "today": "2026-12-30",
-  "new": 0
+  "today": "2026-12-31",
+  "new": 2
  },
  "items": [
   {
-   "id": "quote:gv:2026-12-30",
+   "id": "quote:gv:2026-12-31",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-   "title": "Grapevine Daily Quote December 30",
+   "title": "Grapevine Daily Quote December 31",
    "summary": "",
    "lang": "en",
-   "date": "2026-12-30",
-   "first_seen": "2026-12-30T08:12:02Z",
-   "last_seen": "2026-12-30T08:12:02Z",
+   "date": "2026-12-31",
+   "first_seen": "2026-12-31T07:20:59Z",
+   "last_seen": "2026-12-31T07:20:59Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "gv",
-    "text": "Sobriety in AA is the first thing in my life that has really worked.",
-    "attribution": "“The Beauty of Tradition Ten,” Brooklyn, New York, July 1991, The Home Group: Heartbeat of AA",
+    "text": "Instead of debating why so many old-timers are leaving, maybe our time would be better spent in taking more responsibility and letting the old-timers know how much AA wants and needs them ... creating and maintaining environments and meetings that are attractive to their recovery.",
+    "attribution": "“Rekindling the Fire,” Vancouver, Washington, August 1992, The Home Group: Heartbeat of AA",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "date_label": "December 30",
+    "date_label": "December 31",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84787"
+    "node": "node-84788"
    }
   },
   {
-   "id": "quote:lv:2026-12-30",
+   "id": "quote:lv:2026-12-31",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aalavina.org/#quote-of-the-day",
-   "title": "Cita Diaria con La Viña Diciembre 30",
+   "title": "Cita Diaria con La Viña Diciembre 31",
    "summary": "",
    "lang": "es",
-   "date": "2026-12-30",
-   "first_seen": "2026-12-30T08:12:02Z",
-   "last_seen": "2026-12-30T08:12:02Z",
+   "date": "2026-12-31",
+   "first_seen": "2026-12-31T07:20:59Z",
+   "last_seen": "2026-12-31T07:20:59Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "lv",
-    "text": "Los amo a todos y cada uno de mis compañeros. Siempre llevo en mente el bonito nombre de mi grupo \"Volver a vivir\", porque hoy para mí, el que no vive para servir no sirve para vivir, Solo por hoy, estos días no los cambio por nada.",
-    "attribution": "LV mayo/junio 2024, Presa Fácil, Melquiades V. Santa Ana, CA",
+    "text": "Dejé de ir al grupo y después de trece años sin tomar volví a beber. Bebí por tres o cuatro años y en marzo del 2002, no convencido aún, los compañeros me regalaron su dolor para que yo pudiera ver el mío.",
+    "attribution": "LV mayo/junio 2024, Borrachera Seca, José R., Blue Mound, TX",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "date_label": "30 de diciembre",
+    "date_label": "31 de diciembre",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84795"
+    "node": "node-84796"
    }
   }
  ],
  "first_harvest": "2026-09-25T14:14:34Z",
  "history": {
   "gv": [
+   {
+    "pub": "gv",
+    "lang": "en",
+    "date": "2026-12-31",
+    "heading": "Grapevine Daily Quote December 31",
+    "text": "Instead of debating why so many old-timers are leaving, maybe our time would be better spent in taking more responsibility and letting the old-timers know how much AA wants and needs them ... creating and maintaining environments and meetings that are attractive to their recovery.",
+    "attribution": "“Rekindling the Fire,” Vancouver, Washington, August 1992, The Home Group: Heartbeat of AA",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aagrapevine.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
+    "seen": "2026-12-31T07:20:49Z"
+   },
    {
     "pub": "gv",
     "lang": "en",
@@ -245,22 +258,22 @@
     "url": "https://www.aagrapevine.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
     "seen": "2026-12-18T08:02:55Z"
-   },
-   {
-    "pub": "gv",
-    "lang": "en",
-    "date": "2026-12-17",
-    "heading": "Grapevine Daily Quote December 17",
-    "text": "Now that my spiritual eyes have begun to open, the world is much fuller.",
-    "attribution": "“The Faint Ember,” Westfield, Massachusetts, July 1997, AA Grapevine",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "seen": "2026-12-17T08:02:35Z"
    }
   ],
   "lv": [
+   {
+    "pub": "lv",
+    "lang": "es",
+    "date": "2026-12-31",
+    "heading": "Cita Diaria con La Viña Diciembre 31",
+    "text": "Dejé de ir al grupo y después de trece años sin tomar volví a beber. Bebí por tres o cuatro años y en marzo del 2002, no convencido aún, los compañeros me regalaron su dolor para que yo pudiera ver el mío.",
+    "attribution": "LV mayo/junio 2024, Borrachera Seca, José R., Blue Mound, TX",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aalavina.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
+    "seen": "2026-12-31T07:20:59Z"
+   },
    {
     "pub": "lv",
     "lang": "es",
@@ -429,19 +442,6 @@
     "url": "https://www.aalavina.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
     "seen": "2026-12-18T08:03:05Z"
-   },
-   {
-    "pub": "lv",
-    "lang": "es",
-    "date": "2026-12-17",
-    "heading": "Cita Diaria con La Viña Diciembre 17",
-    "text": "Gracias a todos los Pasos que tanto me ayudaron, pero en especial al Cuarto Paso. Para mi todos los Pasos de AA son importantes, pero el que me dio mi libertad fue el Cuarto Pasos de AA.",
-    "attribution": "LV enero/febrero 2024, Mi sentencia, Gilberto, San Jose, CA",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aalavina.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "seen": "2026-12-17T08:02:45Z"
    }
   ]
  }
