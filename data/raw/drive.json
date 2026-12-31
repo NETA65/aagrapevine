@@ -1,12 +1,12 @@
 {
  "source": "drive",
- "updated": "2026-12-31T13:52:26Z",
- "attempted": "2026-12-31T13:52:26Z",
+ "updated": "2026-12-31T14:06:33Z",
+ "attempted": "2026-12-31T14:06:33Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
-  "removed": 1,
+  "added": 0,
+  "removed": 0,
   "held": 0
  },
  "stats": {
@@ -29,9 +29,9 @@
   "folders": 115,
   "files": 1248,
   "fetched": 1248,
-  "new": 1,
+  "new": 0,
   "returned": 0,
-  "removed": 1,
+  "removed": 0,
   "kept_unverified": 0,
   "by_category": {
    "photos": 1160,
@@ -108,11 +108,10 @@
   "depth_limited": 0,
   "shortcuts_resolved": 0,
   "announcements": {
-   "fetched": 1,
-   "reused": 1
+   "reused": 2
   },
   "forms": {},
-  "requests": 116,
+  "requests": 115,
   "truncated": false,
   "warnings": [
    "booth folder: 2 file(s) the booth display cannot show — AA’S TWELFTH STEP TOOLS GRAPEVINE AND LA VIÑA.en.vtt, La Viña Su historia y el impacto en la Comunidad Hispana de AA.es.vtt (data/site/booth.json → problems says why)"

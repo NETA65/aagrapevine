@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:52:54Z",
+ "updated": "2026-12-31T14:07:01Z",
  "fixture": false,
  "items": [
   {
@@ -52,20 +52,18 @@
    "i18n": {
     "title": {
      "en": "NETA 65 Panel 77 Officers and Committee Chairs",
-     "es": "Grupo NETA 65 77 oficiales y presidentes del Comité"
+     "es": "Oficiales y coordinadores de comités del Panel 77 de NETA 65"
     },
     "summary": {
      "en": "NETA 65's trusted servants for Panel 77, January 2027 through December 2028. Officers. Committee chairs",
-     "es": "NETA 65 servidores de confianza para Panel 77, enero de 2027 a diciembre de 2028. Oficiales. Presidentes del Comité"
+     "es": "Servidores de confianza de NETA 65 para el Panel 77, de enero de 2027 a diciembre de 2028. Oficiales. Coordinadores de comités"
     },
     "body_md": {
      "en": "NETA 65's trusted servants for Panel 77, January 2027 through December 2028.\n\n# Officers\n\n| Position | Name |\n|---------------------|------------|\n| Delegate | Brandy H. |\n| Alternate Delegate | Joe P. |\n| Chair | Victor R. |\n| Alternate Chair | Dave H. |\n| Secretary | Shelley T. |\n| Alternate Secretary | Jenny L. |\n| Treasurer | Phyllis B. |\n| Alternate Treasurer | Chuck G. |\n\n# Committee chairs\n\n| Committee | Chair |\n|-----------------------------------------|--------------|\n| Accessibilities | Keri S. |\n| Archives | Mark G. |\n| Cooperation with the Professional Community | Hayley H. |\n| Conventions | Chris B. |\n| Corrections | Holley C. |\n| Grapevine / La Viña | Mack P. |\n| Intergroup | Jason T. |\n| Literature / AV | Johnathan J. |\n| Newsletter | J. Dennis I. |\n| Public Information | Jess D. |\n| Technology | Barrett A. |\n| Translations | Abel M. |\n| Treatment | Barry P. |",
-     "es": "NETA 65 servidores de confianza para Panel 77, enero de 2027 a diciembre de 2028.\n\n# Oficiales\n\n| Posición | nombre |\n|---------------------|------------|\n| Delegado | Brandy H. |\n| Delegado Suplente | Joe P. |\n| Silla | Victor R. |\nSilla alternativa | | Dave H. |\n| Secretary | Shelley T. |\n| Secretario suplente | Jenny L. |\n| Tesorero | Phyllis B. |\n| Tesorero Alternado | Chuck G. |\n\n# Presidentes del Comité\n\n| Comité | presidente |\n|-----------------------------------------|--------------|\n| Accessibilities | Keri S. |\n| Archivo | Mark G. |\n| Cooperación con la Comunidad Profesional | Hayley H. |\n| Convenios | Chris B. |\n| Correcciones | Holley C. |\n| Grapevine / La Viña | Mack P. |\n| Intergrupo | Jason T. |\n| Literatura / AV | Johnathan J. |\n| Newsletter | J. Dennis I. |\n| Información pública | Jess D. |\n| Technology | Barrett A. |\n| Traducciones | Abel M. |\n| Tratamiento | Barry P. |"
+     "es": "Servidores de confianza de NETA 65 para el Panel 77, de enero de 2027 a diciembre de 2028.\n\n# Oficiales\n\n| Puesto | Nombre |\n|---------------------|------------|\n| Delegado(a) | Brandy H. |\n| Delegado(a) suplente | Joe P. |\n| Coordinador(a) | Victor R. |\n| Coordinador(a) suplente | Dave H. |\n| Secretario(a) | Shelley T. |\n| Secretario(a) suplente | Jenny L. |\n| Tesorero(a) | Phyllis B. |\n| Tesorero(a) suplente | Chuck G. |\n\n# Coordinadores de comités\n\n| Comité | Coordinador(a) |\n|-----------------------------------------|--------------|\n| Accesibilidades | Keri S. |\n| Archivos históricos | Mark G. |\n| Cooperación con la Comunidad Profesional | Hayley H. |\n| Convenciones | Chris B. |\n| Correccionales | Holley C. |\n| La Viña / Grapevine | Mack P. |\n| Intergrupo | Jason T. |\n| Literatura / AV | Johnathan J. |\n| Boletín informativo | J. Dennis I. |\n| Información Pública | Jess D. |\n| Tecnología | Barrett A. |\n| Traducciones | Abel M. |\n| Tratamiento | Barry P. |"
     }
    },
-   "machine": [
-    "es"
-   ],
+   "machine": [],
    "is_new": true,
    "wn_date": "2026-12-31T12:00:00Z"
   },
