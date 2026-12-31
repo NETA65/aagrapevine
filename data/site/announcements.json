@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:39:37Z",
+ "updated": "2026-12-31T13:52:54Z",
  "fixture": false,
  "items": [
   {
@@ -60,41 +60,41 @@
    "is_new": false
   },
   {
-   "id": "drive:1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk",
+   "id": "drive:1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0",
    "source": "drive",
    "kind": "announcement",
-   "url": "https://drive.google.com/file/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk/view",
-   "title": "NETA 65 Panel 77",
-   "summary": "",
+   "url": "https://drive.google.com/file/d/1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0/view",
+   "title": "NETA 65 Panel 77 Officers and Committee Chairs",
+   "summary": "NETA 65's trusted servants for Panel 77, January 2027 through December 2028. Officers. Committee chairs",
    "lang": "en",
-   "date": "2026-12-28",
-   "first_seen": "2026-12-28T15:08:10Z",
-   "image": "https://lh3.googleusercontent.com/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk=w600",
+   "date": "2026-12-31",
+   "first_seen": "2026-12-31T13:52:26Z",
+   "image": null,
    "tags": [
     "panel-77",
-    "png"
+    "md"
    ],
    "category": "announcements",
    "status": "ok",
    "extra": {
-    "file_id": "1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk",
-    "mime": "image/png",
-    "name": "NETA 65 Panel 77.png",
+    "file_id": "1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0",
+    "mime": "text/markdown",
+    "name": "NETA 65 Panel 77 Officers and Committee Chairs.md",
     "panel": 77,
     "panel_label": "Panel 77 (2027–2028)",
     "path": [
      "bulletin"
     ],
     "album": null,
-    "view_url": "https://drive.google.com/file/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk/view",
-    "preview_url": "https://drive.google.com/file/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk=w600",
-    "image_url": "https://lh3.googleusercontent.com/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk=w1600",
-    "is_image": true,
+    "view_url": "https://drive.google.com/file/d/1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0/view",
+    "preview_url": "https://drive.google.com/file/d/1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0=w600",
+    "image_url": null,
+    "is_image": false,
     "is_video": false,
     "is_pdf": false,
-    "file_type": "PNG",
+    "file_type": "MD",
     "folder_id": "1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7",
     "folder_url": "https://drive.google.com/drive/folders/1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7",
     "folder_chain": [
@@ -102,25 +102,27 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7"
     ],
-    "modified_text": "Dec 28",
-    "body_md": "",
+    "modified_text": "5:46 am",
+    "body_md": "NETA 65's trusted servants for Panel 77, January 2027 through December 2028.\n\n# Officers\n\n| Position | Name |\n|---------------------|------------|\n| Delegate | Brandy H. |\n| Alternate Delegate | Joe P. |\n| Chair | Victor R. |\n| Alternate Chair | Dave H. |\n| Secretary | Shelley T. |\n| Alternate Secretary | Jenny L. |\n| Treasurer | Phyllis B. |\n| Alternate Treasurer | Chuck G. |\n\n# Committee chairs\n\n| Committee | Chair |\n|-----------------------------------------|--------------|\n| Accessibilities | Keri S. |\n| Archives | Mark G. |\n| Cooperation with the Professional Community | Hayley H. |\n| Conventions | Chris B. |\n| Corrections | Holley C. |\n| Grapevine / La Viña | Mack P. |\n| Intergroup | Jason T. |\n| Literature / AV | Johnathan J. |\n| Newsletter | J. Dennis I. |\n| Public Information | Jess D. |\n| Technology | Barrett A. |\n| Translations | Abel M. |\n| Treatment | Barry P. |",
     "pinned": false
    },
    "i18n": {
     "title": {
-     "en": "NETA 65 Panel 77",
-     "es": "NETA 65 Panel 77"
+     "en": "NETA 65 Panel 77 Officers and Committee Chairs",
+     "es": "Grupo NETA 65 77 oficiales y presidentes del Comité"
     },
     "summary": {
-     "en": "",
-     "es": ""
+     "en": "NETA 65's trusted servants for Panel 77, January 2027 through December 2028. Officers. Committee chairs",
+     "es": "NETA 65 servidores de confianza para Panel 77, enero de 2027 a diciembre de 2028. Oficiales. Presidentes del Comité"
     },
     "body_md": {
-     "en": "",
-     "es": ""
+     "en": "NETA 65's trusted servants for Panel 77, January 2027 through December 2028.\n\n# Officers\n\n| Position | Name |\n|---------------------|------------|\n| Delegate | Brandy H. |\n| Alternate Delegate | Joe P. |\n| Chair | Victor R. |\n| Alternate Chair | Dave H. |\n| Secretary | Shelley T. |\n| Alternate Secretary | Jenny L. |\n| Treasurer | Phyllis B. |\n| Alternate Treasurer | Chuck G. |\n\n# Committee chairs\n\n| Committee | Chair |\n|-----------------------------------------|--------------|\n| Accessibilities | Keri S. |\n| Archives | Mark G. |\n| Cooperation with the Professional Community | Hayley H. |\n| Conventions | Chris B. |\n| Corrections | Holley C. |\n| Grapevine / La Viña | Mack P. |\n| Intergroup | Jason T. |\n| Literature / AV | Johnathan J. |\n| Newsletter | J. Dennis I. |\n| Public Information | Jess D. |\n| Technology | Barrett A. |\n| Translations | Abel M. |\n| Treatment | Barry P. |",
+     "es": "NETA 65 servidores de confianza para Panel 77, enero de 2027 a diciembre de 2028.\n\n# Oficiales\n\n| Posición | nombre |\n|---------------------|------------|\n| Delegado | Brandy H. |\n| Delegado Suplente | Joe P. |\n| Silla | Victor R. |\nSilla alternativa | | Dave H. |\n| Secretary | Shelley T. |\n| Secretario suplente | Jenny L. |\n| Tesorero | Phyllis B. |\n| Tesorero Alternado | Chuck G. |\n\n# Presidentes del Comité\n\n| Comité | presidente |\n|-----------------------------------------|--------------|\n| Accessibilities | Keri S. |\n| Archivo | Mark G. |\n| Cooperación con la Comunidad Profesional | Hayley H. |\n| Convenios | Chris B. |\n| Correcciones | Holley C. |\n| Grapevine / La Viña | Mack P. |\n| Intergrupo | Jason T. |\n| Literatura / AV | Johnathan J. |\n| Newsletter | J. Dennis I. |\n| Información pública | Jess D. |\n| Technology | Barrett A. |\n| Traducciones | Abel M. |\n| Tratamiento | Barry P. |"
     }
    },
-   "machine": [],
+   "machine": [
+    "es"
+   ],
    "is_new": true
   },
   {

@@ -1,12 +1,12 @@
 {
  "source": "drive",
- "updated": "2026-12-31T11:20:07Z",
- "attempted": "2026-12-31T11:20:07Z",
+ "updated": "2026-12-31T13:52:26Z",
+ "attempted": "2026-12-31T13:52:26Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
-  "removed": 0,
+  "added": 1,
+  "removed": 1,
   "held": 0
  },
  "stats": {
@@ -29,9 +29,9 @@
   "folders": 115,
   "files": 1248,
   "fetched": 1248,
-  "new": 0,
+  "new": 1,
   "returned": 0,
-  "removed": 0,
+  "removed": 1,
   "kept_unverified": 0,
   "by_category": {
    "photos": 1160,
@@ -108,11 +108,11 @@
   "depth_limited": 0,
   "shortcuts_resolved": 0,
   "announcements": {
-   "file_only": 1,
+   "fetched": 1,
    "reused": 1
   },
   "forms": {},
-  "requests": 115,
+  "requests": 116,
   "truncated": false,
   "warnings": [
    "booth folder: 2 file(s) the booth display cannot show — AA’S TWELFTH STEP TOOLS GRAPEVINE AND LA VIÑA.en.vtt, La Viña Su historia y el impacto en la Comunidad Hispana de AA.es.vtt (data/site/booth.json → problems says why)"
@@ -246,6 +246,55 @@
    }
   },
   {
+   "id": "drive:1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0",
+   "source": "drive",
+   "kind": "announcement",
+   "url": "https://drive.google.com/file/d/1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0/view",
+   "title": "NETA 65 Panel 77 Officers and Committee Chairs",
+   "summary": "NETA 65's trusted servants for Panel 77, January 2027 through December 2028. Officers. Committee chairs",
+   "lang": "en",
+   "date": "2026-12-31",
+   "first_seen": "2026-12-31T13:52:26Z",
+   "last_seen": "2026-12-31T13:52:26Z",
+   "image": null,
+   "tags": [
+    "panel-77",
+    "md"
+   ],
+   "category": "announcements",
+   "status": "ok",
+   "extra": {
+    "file_id": "1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0",
+    "mime": "text/markdown",
+    "name": "NETA 65 Panel 77 Officers and Committee Chairs.md",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "bulletin"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0/view",
+    "preview_url": "https://drive.google.com/file/d/1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": false,
+    "file_type": "MD",
+    "folder_id": "1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7",
+    "folder_url": "https://drive.google.com/drive/folders/1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7"
+    ],
+    "modified_text": "5:46 am",
+    "body_md": "NETA 65's trusted servants for Panel 77, January 2027 through December 2028.\n\n# Officers\n\n| Position | Name |\n|---------------------|------------|\n| Delegate | Brandy H. |\n| Alternate Delegate | Joe P. |\n| Chair | Victor R. |\n| Alternate Chair | Dave H. |\n| Secretary | Shelley T. |\n| Alternate Secretary | Jenny L. |\n| Treasurer | Phyllis B. |\n| Alternate Treasurer | Chuck G. |\n\n# Committee chairs\n\n| Committee | Chair |\n|-----------------------------------------|--------------|\n| Accessibilities | Keri S. |\n| Archives | Mark G. |\n| Cooperation with the Professional Community | Hayley H. |\n| Conventions | Chris B. |\n| Corrections | Holley C. |\n| Grapevine / La Viña | Mack P. |\n| Intergroup | Jason T. |\n| Literature / AV | Johnathan J. |\n| Newsletter | J. Dennis I. |\n| Public Information | Jess D. |\n| Technology | Barrett A. |\n| Translations | Abel M. |\n| Treatment | Barry P. |",
+    "pinned": false
+   }
+  },
+  {
    "id": "drive:13H9dmTwkaqTG1btJPMLjFVxpSDgpwYkB",
    "source": "drive",
    "kind": "document",
@@ -336,56 +385,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1JIDosA0bb5PWmY5h_H6MYh5XEXjGMD2r"
     ],
-    "modified_text": "5:20 pm"
-   }
-  },
-  {
-   "id": "drive:1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk",
-   "source": "drive",
-   "kind": "announcement",
-   "url": "https://drive.google.com/file/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk/view",
-   "title": "NETA 65 Panel 77",
-   "summary": "",
-   "lang": "en",
-   "date": "2026-12-28",
-   "first_seen": "2026-12-28T15:08:10Z",
-   "last_seen": "2026-12-28T15:08:10Z",
-   "image": "https://lh3.googleusercontent.com/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk=w600",
-   "tags": [
-    "panel-77",
-    "png"
-   ],
-   "category": "announcements",
-   "status": "ok",
-   "extra": {
-    "file_id": "1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk",
-    "mime": "image/png",
-    "name": "NETA 65 Panel 77.png",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "bulletin"
-    ],
-    "album": null,
-    "view_url": "https://drive.google.com/file/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk/view",
-    "preview_url": "https://drive.google.com/file/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk=w600",
-    "image_url": "https://lh3.googleusercontent.com/d/1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk=w1600",
-    "is_image": true,
-    "is_video": false,
-    "is_pdf": false,
-    "file_type": "PNG",
-    "folder_id": "1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7",
-    "folder_url": "https://drive.google.com/drive/folders/1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1Ka4i255epTjiLcbGVzasZR4Xq7cZZ7G7"
-    ],
-    "modified_text": "Dec 28",
-    "body_md": "",
-    "pinned": false
+    "modified_text": "Dec 30"
    }
   },
   {
@@ -74307,6 +74307,11 @@
  ],
  "first_harvest": "2026-09-24T06:47:35Z",
  "removed": {
+  "drive:1Ll6Es67h_tjxhnPz6UETchLgRyzvZuXk": {
+   "first_seen": "2026-12-28T15:08:10Z",
+   "date": "2026-12-28",
+   "removed": "2026-12-31"
+  },
   "drive:1ULD7bwd0GGIIlVxi1sgYFCM7DRCzkFNZ": {
    "first_seen": "2026-11-15T07:57:50Z",
    "date": "2026-11-14",
