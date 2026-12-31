@@ -229,6 +229,10 @@ Settings worth checking in the group (Google Groups behaviour, not this site's c
 - **Who can post:** if only members may post, add the sending address as a member (it can be set to receive no
   e-mail), or allow that address to post. Otherwise the digest is held or bounced.
 - **Moderation:** if messages are held for approval, someone must approve the digest each month.
+- **Who can view conversations:** the committee's own group (`links: google_group` in `config/site.yml`) must stay open to
+  **Anyone on the web**. The Bulletin page lists what is sent to it since round 64 (`/bulletin/#committee-emails`), the
+  digest too when it goes there — once approved: an e-mail under *Pending* is not public, so it is not listed
+  ([Automatic sources §3.15c](automatic-sources.md#315c-the-committees-e-mails-since-december-2026)).
 - **Who can see the members** and **who can join:** "managers only" and "invited only" keep the list private.
 - A green "sent" run means the mail server **accepted** the e-mail. A group that holds the message, or rejects the
   sender, does so afterwards. That shows in the group's pending messages and in bounce mail to the sending account,
@@ -777,15 +781,17 @@ Until someone watches the repository, these issues e-mail nobody. They still sho
 The advice depends on the source. Besides the Google Drive line above: Instagram's (add the token, or list posts by
 hand); the **Texas writers archive**'s: "check the newest file in content/archive: it must keep the archive's
 columns, and a file much smaller than the one used before is not used (the run summary's "CSV file to fix" line says
-which). The archive already on the site stays meanwhile." ([Writers archive](writers-archive.md)); a source **not
-checked** for 7 days: "no run has got to it for N days: the update stops before it (open the latest "Nightly full
+which). The archive already on the site stays meanwhile." ([Writers archive](writers-archive.md)); **the committee's
+e-mails**' (since round 64): open the Google Group in a private browser window — its conversations must open without signing
+in; if they do, Google changed the page or refuses the site's robot (the problem reported then says HTTP 403 or 429); a
+source **not checked** for 7 days: "no run has got to it for N days: the update stops before it (open the latest "Nightly full
 update" run and look for the step that failed or ran out of time), or no longer runs it."; any other source: "the
 other website may have changed or be down. Send this issue to whoever helps with the website."
 
 **Change them.** Since November 2026 the report job of [`update.yml`](../.github/workflows/update.yml) runs
 [`scripts/ops/report_issues.py`](../scripts/ops/report_issues.py), one function per issue: `report_sources` holds
 the first title (`TITLE = "A content source has stopped updating"`), the advice for each source (`HINTS`, which
-today covers `drive`, `instagram`, `area_emails`, `writers_archive` and one podcast show, `podcasts:`) and the "not
+today covers `drive`, `instagram`, `area_emails`, `group_emails`, `writers_archive` and one podcast show, `podcasts:`) and the "not
 checked" advice (`UNCHECKED`); `report_updates` holds the second issue's title (`TITLE = "The website update keeps
 failing"`) and its advice per job (`HINTS`); the missed-mornings issue's title is `MORNING_TITLE` and the
 missing-covers issue's `COVERS_TITLE` (its text: `covers_body`). The 7 days are `STALE_DAYS = 7`, in

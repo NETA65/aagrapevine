@@ -1257,16 +1257,18 @@ class RunAllModes(unittest.TestCase):
         # round 39 (the owner: "make the instagram re-check faster"): a schedule's quick run passes --refresh —
         # the quick sources plus REFRESH_ALSO, Instagram with --quick-sweep (no look-up of each post's own page,
         # a part of the removal re-check); never the morning refresh, a push's or a quick run by hand. Round 46: the
-        # Area's e-mails too (one request: an e-mail sent in the morning is on /bulletin/ the same day)
+        # Area's e-mails too (one request: an e-mail sent in the morning is on /bulletin/ the same day); round 64: the
+        # committee's own, its Google Group's page (one request)
         from scripts.sync import run_all as R
-        self.assertEqual(R.REFRESH_ALSO, ("instagram", "area_emails"))
+        self.assertEqual(R.REFRESH_ALSO, ("instagram", "area_emails", "group_emails"))
         self.assertIn("instagram", R.FULL_ONLY, "still a full-update source for the Morning check's rule")
         self.assertIn("area_emails", R.FULL_ONLY)
+        self.assertIn("group_emails", R.FULL_ONLY)
         order, args, summary, _logs = self.run_all("--refresh")
-        self.assertEqual(order, ["drive", "announcements", "podcasts", "instagram", "area_emails", "writers_archive",
-                                 "quote"])
+        self.assertEqual(order, ["drive", "announcements", "podcasts", "instagram", "area_emails", "group_emails",
+                                 "writers_archive", "quote"])
         self.assertEqual(args["instagram"], ["--quick-sweep", "--max-minutes", "4"])
-        self.assertEqual(args["area_emails"], [], "no quick options: one request either way")
+        self.assertEqual((args["area_emails"], args["group_emails"]), ([], []), "no quick options: one request either way")
         self.assertIn("### Quick refresh", summary)
         self.assertRegex(summary, r"\| crawl \| ⏭️ skipped \| [\d.]+ \|  \|  \| --quick \|")
         order, args, _s, _l = self.run_all("--refresh", "--also", "weekly_open")
@@ -1275,9 +1277,11 @@ class RunAllModes(unittest.TestCase):
             order, _a, _s, _l = self.run_all(*flags)
             self.assertNotIn("instagram", order, flags)
             self.assertNotIn("area_emails", order, flags)
+            self.assertNotIn("group_emails", order, flags)
         order, args, _s, _l = self.run_all("--crawl-minutes", "0")            # the nightly full update
         self.assertIn("instagram", order)
         self.assertIn("area_emails", order)
+        self.assertIn("group_emails", order)
         self.assertEqual(args["instagram"], [], "a full run: enrichment and its own recheck_per_run")
 
     def test_also_never_adds_the_crawl_or_an_unknown_name(self):

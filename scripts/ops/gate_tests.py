@@ -421,6 +421,13 @@ CONTENT_TESTS: dict[str, str] = {
     "test_r46_mail.Docs.":
         "config/site.yml sources.area_emails (its three settings, archive_url a Mailchimp page or \"\") and how-to/settings.md, "
         "how-to/automatic-sources.md and docs/DATA_SCHEMA.md (documentation): what the settings do, the source and its file",
+    # the committee's own e-mails, its Google Group (round 64)
+    "test_r64_group_mail.Docs.":
+        "config/site.yml sources.group_emails (its two settings, right after the Area's) and links.google_group (a Google "
+        "Group's address or \"\"); README.md, how-to/settings.md, bulletin.md, automatic-sources.md, email-and-alerts.md "
+        "and automation-and-troubleshooting.md, docs/DATA_SCHEMA.md and OPERATIONS.md (documentation): what the settings "
+        "do, the source and its file, the owner's questions, a week without the group, the numbers of sources and data "
+        "files",
     # the games' Meetings & contact strip, required (round 44)
     "test_r44_games.Setting.test_the_settings_file_and_the_guide_say_it":
         "config/site.yml and how-to/settings.md (documentation): the games: section has its contact_optional (true or "

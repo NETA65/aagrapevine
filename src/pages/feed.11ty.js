@@ -18,7 +18,9 @@
 // Since round 51 the Area's e-mails are What's New entries too (build_data.email_news): an item each — its subject,
 // its link to the e-mail on Mailchimp, NETA 65 · "Area e-mail" / "Correo del Área" (kind.email: its <category>, as
 // the magazine covers' have theirs), and on the Spanish feed "Correo en inglés" and <dc:language>en</dc:language>:
-// the subject is the Area's own English words, never translated (community.js prep _titleLang).
+// the subject is the Area's own English words, never translated (community.js prep _titleLang). Since round 64 the
+// committee's own e-mails, sent to its Google Group, the same way: "Committee e-mail" / "Correo del comité"
+// (kind.email_committee: community.js kindKey), the link to the group's page.
 import { prepareWhatsNew, hrefOf, escapeXml as x, itemIssueName, eventWhen, eventWhere } from "../../eleventy/filters/community.js";
 import { eventLinkPlan } from "../../eleventy/filters/event-links.js";
 import { meetingTitleParts } from "../../eleventy/filters/media.js";
@@ -103,11 +105,11 @@ export function render(data) {
     const link = abs(site, hrefOf(it, lang, links)) || home;
     const summary = withoutJoinDetails(String(pick(it, "summary", lang) || "")).trim();
     // (the magazine covers added on a day — build_data.cover_news — are the magazines' work, not a committee upload;
-    // an Area e-mail is one, not a bulletin post)
+    // an e-mail is one, the Area's or the committee's own, not a bulletin post)
     const groupLabel = it.extra?.covers ? t("community.wn.covers_kind")
-      : it.kind === "email" ? t("kind.email") : t(`community.group.${it._group}`);
+      : it.kind === "email" ? t(it._kindKey) : t(`community.group.${it._group}`);
     const source = sourceName(it);
-    // a title in another language than the feed's that nobody translates (an Area e-mail's English subject)
+    // a title in another language than the feed's that nobody translates (an e-mail's English subject)
     const ownLang = it._titleLang && it._titleLang !== lang ? it._titleLang : "";
 
     // Description: HTML (escaped) — summary, a context line, auto-translation note.
@@ -164,6 +166,6 @@ function sourceName(it) {
   if (it.source === "podcast") return it.extra?.show_name || "Podcast";
   if (it.source === "youtube") return "YouTube";
   if (it.source === "instagram") return "Instagram";
-  if (it.source === "drive" || it.source === "committee" || it.source === "neta65") return "NETA 65";   // (neta65: the Area's e-mails)
+  if (it.source === "drive" || it.source === "committee" || it.source === "neta65") return "NETA 65";   // (committee: its own e-mails too; neta65: the Area's)
   return "";
 }

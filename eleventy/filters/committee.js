@@ -3605,38 +3605,66 @@ export function announcementList(items, now = new Date()) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  The Area's e-mails (/bulletin/#area-emails, round 46)              */
+/*  The Bulletin's two lists of e-mails: the committee's own           */
+/*  (/bulletin/#committee-emails, round 64) and, under it, the Area's  */
+/*  (/bulletin/#area-emails, round 46)                                 */
 /* ------------------------------------------------------------------ */
-// How many the section lists before "Show all" when config/site.yml sources.area_emails.show is missing or not a
-// number of 1 or more.
-export const AREA_EMAILS_SHOW = 10;
+// How many each section lists before "Show all" when its `show` in config/site.yml (sources.group_emails /
+// sources.area_emails) is missing or not a number of 1 or more.
+export const EMAILS_SHOW = 10;
 
-/**
- * {% set ae = db.area_emails | cmAreaEmails(site) %} → what the Bulletin's "The Area's e-mails" section shows:
- *   list         the newest `show` e-mails, newest first (build_data.build_area_emails orders them)
- *   more         the rest, behind the native "Show all N" (<details>: no script needed)
- *   total        how many there are
- *   subscribeUrl config/site.yml sources.area_emails.subscribe_url ("" = no Subscribe button)
- *   archiveUrl   … archive_url ("" = no link to the Area's archive)
- *   shown        the section has something to show (an e-mail, the button or the link); none → left out
- * Each e-mail: { id, title (the Area's own words, English), url, date ("YYYY-MM-DD" or null), isNew }. An e-mail
- * without a link or a subject is left out (db.js has already checked every link: safeUrl). The two settings are
- * checked the same way (safeUrl: an address pasted without https:// gets it; then only http:// or https:// — anything
- * else is ""), so the page never prints a broken link. `shown` is also what the hero's jump button and the site
- * search's entry for the section follow (bulletin.njk; library.js searchIndex → eleventy/search-sections.js).
- */
-export function areaEmails(data, site) {
-  const cfg = (site && site.sources && site.sources.area_emails) || {};
-  const n = Number.parseInt(cfg.show, 10);
-  const show = Number.isFinite(n) && n >= 1 ? n : AREA_EMAILS_SHOW;
-  const link = (v) => { const u = typeof v === "string" ? safeUrl(v) : ""; return /^https?:\/\//i.test(u) ? u : ""; };
+/** One list's e-mails as its section shows them: { list (the newest `show`), more (the rest, behind the native "Show
+ *  all N"), total }, in the data's order (build_data: newest first). Each: { id, title (the sender's own words, never
+ *  translated), url, date ("YYYY-MM-DD" or null), isNew }. An e-mail without a link or a subject is left out (db.js has
+ *  already checked every link: safeUrl). */
+function emailList(data, cfg) {
+  const n = Number.parseInt(cfg && cfg.show, 10);
+  const show = Number.isFinite(n) && n >= 1 ? n : EMAILS_SHOW;
   const all = (EMPTY ? [] : (data && Array.isArray(data.items) ? data.items : []))
     .filter((it) => it && typeof it.url === "string" && it.url && String(it.title || "").trim())
     .map((it) => ({ id: it.id, title: String(it.title).trim(), url: it.url, date: isYmd(it.date) ? it.date : null,
                     isNew: it.is_new === true }));
-  const subscribeUrl = link(cfg.subscribe_url), archiveUrl = link(cfg.archive_url);
-  return { list: all.slice(0, show), more: all.slice(show), total: all.length, subscribeUrl, archiveUrl,
-           shown: !!(all.length || subscribeUrl || archiveUrl) };
+  return { list: all.slice(0, show), more: all.slice(show), total: all.length };
+}
+
+/** An address of the settings that a section links: http:// or https:// only (safeUrl: one pasted without https://
+ *  gets it), anything else "" — so the page never prints a broken link. */
+function settingsLink(v) {
+  const u = typeof v === "string" ? safeUrl(v) : "";
+  return /^https?:\/\//i.test(u) ? u : "";
+}
+
+/**
+ * {% set ae = db.area_emails | cmAreaEmails(site) %} → what the Bulletin's "The Area's e-mails" section shows:
+ *   list, more, total   the e-mails (emailList: the subjects are the Area's own words, in English)
+ *   subscribeUrl        config/site.yml sources.area_emails.subscribe_url ("" = no Subscribe button)
+ *   archiveUrl          … archive_url ("" = no link to the Area's archive)
+ *   shown               the section has something to show (an e-mail, the button or the link); none → left out
+ * `shown` is also what the hero's jump button and the site search's entry for the section follow (bulletin.njk;
+ * library.js searchIndex → eleventy/search-sections.js).
+ */
+export function areaEmails(data, site) {
+  const cfg = (site && site.sources && site.sources.area_emails) || {};
+  const mails = emailList(data, cfg);
+  const subscribeUrl = settingsLink(cfg.subscribe_url), archiveUrl = settingsLink(cfg.archive_url);
+  return { ...mails, subscribeUrl, archiveUrl, shown: !!(mails.total || subscribeUrl || archiveUrl) };
+}
+
+/**
+ * (Round 64) {% set ge = db.group_emails | cmGroupEmails(site) %} → what the Bulletin's "The committee's e-mails"
+ * section shows — what the committee sent to its own Google Group:
+ *   list, more, total   the e-mails (emailList: the subjects are the committee's own words)
+ *   groupUrl            config/site.yml links.google_group: the group's page, where anyone reads them all ("" = none)
+ *   joinUrl             where to ask for them: "/stay-updated/#group-email", the card that explains the Google account it
+ *                       takes and the way in without one ("" while no group is set: that card is not there then) — the
+ *                       card, not its section #groups: on /es/ La Viña's WhatsApp group is that one's first card
+ *   shown               an e-mail or the group's address; none → the section is left out, as the hero's button to it and
+ *                       the site search's entry are
+ */
+export function groupEmails(data, site) {
+  const mails = emailList(data, site && site.sources && site.sources.group_emails);
+  const groupUrl = settingsLink(site && site.links && site.links.google_group);
+  return { ...mails, groupUrl, joinUrl: groupUrl ? "/stay-updated/#group-email" : "", shown: !!(mails.total || groupUrl) };
 }
 
 /* ------------------------------------------------------------------ */
@@ -4655,6 +4683,8 @@ export default function (eleventyConfig, helpers) {
   eleventyConfig.addFilter("cmAnnouncements", (items) => announcementList(EMPTY ? [] : items));
   // (round 46) the Bulletin's "The Area's e-mails" (#area-emails) and Stay updated's sign-up card: areaEmails
   eleventyConfig.addFilter("cmAreaEmails", (data, site) => areaEmails(data, site));
+  // (round 64) … and "The committee's e-mails" (#committee-emails) right above it, its Google Group's: groupEmails
+  eleventyConfig.addFilter("cmGroupEmails", (data, site) => groupEmails(data, site));
   eleventyConfig.addFilter("cmRule", (cfg, lang) => meetingRuleText(cfg, lang));
   eleventyConfig.addFilter("cmTimeRange", (cfg, lang) => meetingTimeRange(cfg, lang));
   // How to join the committee meeting — {{ site.meeting | cmJoin(lang) }} → { platform, url, id, idKey, idLabel

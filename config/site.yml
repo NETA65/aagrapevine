@@ -1051,6 +1051,30 @@ sources:
     archive_url: "https://us20.campaign-archive.com/home/?u=1934c8a49913df6c549d88bf7&id=c7b789efa3"
     subscribe_url: "https://neta65.us20.list-manage.com/subscribe?u=1934c8a49913df6c549d88bf7&id=c7b789efa3"
     show: 10
+  # -------------------------------------------------------------------
+  #  The committee's e-mails — what we send to our own Google Group
+  #  (Along the Vines every month, the monthly digest, news). They are
+  #  listed on the Bulletin page right above the Area's
+  #  (/bulletin/#committee-emails), newest first, each a link to the
+  #  e-mail in the group, with a button to join it (how-to/settings.md,
+  #  "The committee's e-mails"). The group itself is `google_group:`
+  #  under `links:` below: that one address is both the link on the pages
+  #  and the page the robot reads (anyone must be able to read the group
+  #  without signing in).
+  #    read:          true = the robot reads the group's page in the
+  #                   nightly update and the midday and evening refreshes
+  #                   (one request each) and KEEPS every e-mail it has
+  #                   seen; one deleted in the group leaves the site too.
+  #                   Only the subject, the day and time and the link are
+  #                   kept: never a name, an address or the text.
+  #                   false = stop reading it (the e-mails found before
+  #                   stay on the page).
+  #    show:          how many e-mails the page shows before "Show all";
+  #                   the rest are one tap away (default 10).
+  # -------------------------------------------------------------------
+  group_emails:
+    read: true
+    show: 10
 
 # ---------------------------------------------------------------------
 #  The Grapevine Weekly Open (Wednesdays, English) — the two things
@@ -1474,7 +1498,8 @@ links:
   #                 grapevine_neta65@googlegroups.com — a new group since 2026-12-24: the first one's address,
   #                 …/g/aagrapevine, no longer opens): announcements only — the committee posts; anyone can ask to
   #                 join (a Google account) and anyone can read the past posts. /stay-updated/#groups, the footer's "Stay
-  #                 updated" column, the GVR / RLV checklist (/gvr/#steps "Stay up to date"); the site's
+  #                 updated" column, the GVR / RLV checklist (/gvr/#steps "Stay up to date"), and the page the robot
+  #                 reads the committee's past e-mails from (sources.group_emails: /bulletin/#committee-emails); the site's
   #                 Organization (base.njk JSON-LD sameAs) names it too: it is the committee's own.
   #   lv_whatsapp   "LA VIÑA", a WhatsApp group run by the La Viña office (in Spanish) — its invite link: the same
   #                 three places as the e-mail group (first on the Spanish pages). If the office resets the link,

@@ -31,6 +31,8 @@ Files you put on Google Drive are a different subject: see [The Drive panel fold
    - [3.13 Grapevine meetings from the intergroup lists](#313-grapevine-meetings-from-the-intergroup-lists)
    - [3.14 The committee meeting](#314-the-committee-meeting)
    - [3.15 GV/LV event calendars](#315-gvlv-event-calendars)
+   - [3.15b The Area's e-mails](#315b-the-areas-e-mails-since-december-2026)
+   - [3.15c The committee's e-mails](#315c-the-committees-e-mails-since-december-2026)
    - [3.16 The Texas writers archive (content/archive)](#316-the-texas-writers-archive-contentarchive)
    - [3.17 Safety nets: a bad day at a source](#317-safety-nets-a-bad-day-at-a-source)
 4. [What happens next (which run, how long)](#4-what-happens-next-which-run-how-long)
@@ -72,7 +74,7 @@ Most days there is **nothing to do**. When you want to check or change something
    [3.17](#317-safety-nets-a-bad-day-at-a-source)), **Delayed** (it worked, but not in the last 3 days),
    **Failed** (the last try failed; everything found before stays on the site) or **Not run yet**. The card at the
    top counts only the sources that are **OK** as up to date: with one Delayed or On hold (and none Failed) it shows
-   a clock and "N/17 sources delayed or on hold" instead. The page checks again in your browser, so a copy opened days
+   a clock and "N/18 sources delayed or on hold" instead. The page checks again in your browser, so a copy opened days
    later (the updates stopped, or a saved or offline copy) shows **Delayed** and the clock by itself.
 2. **Find the source** in the table in [3.0](#30-all-sources-at-a-glance). It names the setting that
    controls it.
@@ -133,6 +135,7 @@ also the quick rebuild after you save a file, the midday and evening refreshes a
 | Committee meeting (`meeting.py`) | Nothing online: your `meeting:` block | `meeting:` | Every build | `/meetings/#committee-meeting`, home, `/events/` | — (a wrong skip date shows as a *Settings problem* in the run summary) |
 | GV/LV event calendars (`events_external.py`) | The magazines' shared event calendar | — (only the sites' `base` addresses) | Full + push | `/events/` | GV/LV event calendars |
 | The Area's e-mails (`area_emails.py`) | NETA 65's Mailchimp archive page (one request) | `sources.area_emails` | Full, midday and evening refreshes; push | `/bulletin/#area-emails`, `/whats-new/` and the RSS feeds (since round 51) | The Area's e-mails (NETA 65's Mailchimp archive) |
+| The committee's e-mails (`group_emails.py`) | The public page of our own Google Group (one request) | `links.google_group`, `sources.group_emails` | Full, midday and evening refreshes; push | `/bulletin/#committee-emails`, `/whats-new/` and the RSS feeds | The committee's e-mails (Google Group) |
 | Texas writers archive (`writers_archive.py`) | Nothing online: the two archive files in `content/archive/` | the files; `writers_archive.min_rows_ratio`; `spotlight.neta65_counties` | Every run | `/published/#archive`, search | Texas writers archive (content/archive) |
 
 All code is in [`scripts/sync/`](../scripts/sync/). Each module's opening comment (its *docstring*) is
@@ -2127,6 +2130,57 @@ Area's page lists it; to keep one off for good, ask the Area to remove it from t
 
 ---
 
+### 3.15c The committee's e-mails (since December 2026)
+
+**What it reads.** One page: our own Google Group's (`links.google_group`, the very address the pages link). Anyone can
+read it without signing in, and only the committee posts there. It lists about 30 conversations, the newest first (pinned
+ones on top). [`scripts/sync/group_emails.py`](../scripts/sync/group_emails.py) asks for it ONCE a run (no retry, the
+committee bot's User-Agent, robots.txt respected) and never opens an e-mail. It **keeps every e-mail it has seen**, up to
+300, so one that falls off the group's page stays on ours.
+
+**What it keeps.** The subject, the day and time, and the link — nothing else, because the site's data is public: never who
+sent it, a picture, an e-mail address or a line of the text. (An address written in a subject shows as "…".)
+
+**Settings:** `links.google_group` (the group) and `sources.group_emails` — `read` (`false` stops the reading), `show` (how
+many before **Show all N**) — [Settings §3.6](settings.md#36-sources--what-the-robot-reads). The group itself must let
+**Anyone on the web** view its conversations (Google Groups: *Group settings → Who can view conversations*).
+
+**How often.** Like the Area's: the nightly full update and the midday and evening refreshes, so an e-mail sent in the
+morning is on `/bulletin/` the same day. Not the morning refresh, and not a plain save — except a save that changed
+`links.google_group`, `read` or the module itself.
+
+**An e-mail waiting under Pending is not listed.** When the group holds an e-mail for approval, it is not public yet, and
+the group's page does not show it. Approve it in the group; the next update lists it, with the day and time the group
+gives it. (The monthly digest too, when it goes to this group and the group holds it for approval.)
+
+**Where it shows.** `/bulletin/#committee-emails` · `/es/bulletin/#committee-emails` (**The committee's e-mails** /
+**Correos del comité**), after the posts and right above the Area's, newest first, "New" for 7 days; the subjects stay as
+written (the Spanish page says once that the e-mails are in English, most of them with a part in Spanish). Stay updated
+(`/stay-updated/#groups`) links the list from the e-mail group's card (**Past e-mails**). Each e-mail is also on **What's
+New** (under the **Bulletin** chip: "Committee e-mail" / "Correo del comité", at the time it was sent) and in the RSS
+feeds. Not in the monthly digest's lists. The row **The committee's e-mails (Google Group)** on `/status/`.
+
+**Take one e-mail off.** Delete the conversation in the Google Group (as an owner or manager of it). The next update that
+reads the group takes it off the site too — the Bulletin, What's New and the RSS feeds. Three cases to know:
+
+- **It was the only one:** a page that suddenly lists nothing may also be a bad moment at Google, so the e-mail stays
+  until a read at least 12 hours later says the same (the row on `/status/` shows *Failed* with that reason meanwhile).
+- **You deleted most of a long list at once** (more than half of 10 or more): the site holds them back for 12 hours too
+  ([3.17](#317-safety-nets-a-bad-day-at-a-source)).
+- **It is older than every e-mail the group's page still lists:** the page no longer tells whether it is there. Delete it
+  in the group, then also delete its item from `data/raw/group_emails.json`; it does not come back.
+
+**Another group.** Put the new group's address in `links.google_group`. With the first good read of the new group the old
+one's e-mails leave the site (their links lead to the old group).
+
+**A bad day.** A group that does not answer, asks for a sign-in, or a page in a form the robot does not know deletes
+nothing: the e-mails kept stay on the site, and the row says *failed* with the reason. When it stays so, open the group in
+a private browser window: if it asks you to sign in, its *Who can view conversations* setting was changed. If it opens,
+either Google changed the page, and `parse_group` in the module needs a new look, or Google refuses the site's robot (the
+reason then says HTTP 403 or 429); both are for whoever helps with the website.
+
+---
+
 ### 3.16 The Texas writers archive (content/archive)
 
 **What it reads.** Nothing online. [`scripts/sync/writers_archive.py`](../scripts/sync/writers_archive.py) reads
@@ -2205,9 +2259,9 @@ workflow (*Actions* tab on GitHub) can start in five ways:
 | Run | Started by | Usually | Reads | Until it is live |
 |---|---|---|---|---|
 | **Nightly full update** | GitHub's schedule, set for 07:17 UTC: 2:17 AM Central (1:17 AM in winter). It is set **4 hours early on purpose**: GitHub starts this repository's timed runs hours late. | lately starts about 9:30 AM–1:30 PM Central (4 to 12 hours late in November 2026) | every source, plus up to 40 minutes of document search | usually 12 to 25 minutes, now and then about 45 (the document search, with little left to do, takes about 3); at the very most a little over 2 hours |
-| **Midday refresh** (quick) | GitHub's schedule, set for 7:07 AM Central (6:07 AM in winter), also 4 hours early | lately about 1–6 PM Central | Google Drive, the bulletin and event files, podcasts, the writers archive files, the daily quote; Instagram's removal re-check (its two profile pages and up to `recheck_per_quick_run` look-ups); the Area's e-mails (one page) | a few minutes |
+| **Midday refresh** (quick) | GitHub's schedule, set for 7:07 AM Central (6:07 AM in winter), also 4 hours early | lately about 1–6 PM Central | Google Drive, the bulletin and event files, podcasts, the writers archive files, the daily quote; Instagram's removal re-check (its two profile pages and up to `recheck_per_quick_run` look-ups); the Area's e-mails and the committee's (one page each) | a few minutes |
 | **Evening refresh** (quick) | GitHub's schedule, set for 3:07 PM Central (2:07 PM in winter), also 4 hours early | lately about 6–11 PM Central | the same as the midday refresh | a few minutes |
-| **Quick rebuild after you save** | saving a file in `config/`, `content/`, `src/`, the code, `data/geo/`, `overrides.yml` or `glossary.yml` | right away | the same as the midday refresh but without Instagram's removal re-check and without the Area's e-mails (each unless the save changed that source's own input: for the e-mails `sources.area_emails.archive_url` or `area_emails.py`), **plus** the sources only the full update reads whose own input you changed (YouTube, Instagram, editorial themes, weekly open meetings, record your story, Grapevine meetings, GV/LV event calendars, the Area's e-mails — never the magazine stories, the shop or the document search) | about 3 minutes for settings and content; about 5 when the save changed the code, which the run tests before it publishes ([Automation §4.8](automation-and-troubleshooting.md#48-the-tests-before-publishing)); allow up to 10 more minutes before every copy of the page shows it |
+| **Quick rebuild after you save** | saving a file in `config/`, `content/`, `src/`, the code, `data/geo/`, `overrides.yml` or `glossary.yml` | right away | the same as the midday refresh but without Instagram's removal re-check and without the Area's and the committee's e-mails (each unless the save changed that source's own input: for the Area's `sources.area_emails.archive_url` or `area_emails.py`; for the committee's `links.google_group`, `sources.group_emails.read` or `group_emails.py`), **plus** the sources only the full update reads whose own input you changed (YouTube, Instagram, editorial themes, weekly open meetings, record your story, Grapevine meetings, GV/LV event calendars, the Area's e-mails, the committee's e-mails — never the magazine stories, the shop or the document search) | about 3 minutes for settings and content; about 5 when the save changed the code, which the run tests before it publishes ([Automation §4.8](automation-and-troubleshooting.md#48-the-tests-before-publishing)); allow up to 10 more minutes before every copy of the page shows it |
 | **Morning refresh** | the Morning check (GitHub's hourly schedule, the main way until the 4:30 AM alarm is set up — a run that comes from 8:15 PM waits until 2 AM —; then the alarm) | before 5:30 AM Central (without the alarm, on some mornings later) | Drive (5 minutes at most), the bulletin, then the daily quote, then podcasts and the writers archive files; on the **1st** also the magazines' current-issue pages and the shop; on the **15th** the shop | about 3 minutes |
 | **By hand** | *Actions → Website update → Run workflow* (your MKP715 login can do this) | when you click | all boxes empty = a full run; **skip_crawl** = quick; **morning** = morning | full: usually 12 to 25 minutes; quick: about 3 minutes |
 
@@ -2225,6 +2279,7 @@ On the 1st of the month — and after a day GitHub skipped — the Morning check
 | Instagram | yes | the midday and evening refresh: its two profile pages and a part of the removal re-check (up to `recheck_per_quick_run` look-ups, no other post look-ups); a save: only when it changed Instagram's own input | – |
 | YouTube, editorial themes, weekly open meetings, record your story, Grapevine meetings, GV/LV event calendars | yes | only in the quick run of a save that changed that source's own input | – |
 | The Area's e-mails | yes | the midday and evening refresh (one request); a save: only when it changed `sources.area_emails.archive_url` | – |
+| The committee's e-mails | yes | the midday and evening refresh (one request); a save: only when it changed `links.google_group` or `sources.group_emails.read` | – |
 | Document search | yes (up to 40 minutes) | – | – |
 | Committee meeting, price changes, writer's place, translations (the site data rebuild) | yes | yes | yes |
 
@@ -2245,6 +2300,7 @@ On the 1st of the month — and after a day GitHub skipped — the Morning check
 | `lavina_weekly_open.flyer_match`, `grapevine_weekly_open.flyer_match` | the quick rebuild |
 | the rest of `lavina_weekly_open`, `grapevine_weekly_open.zoom_url`, `sources.grapevine.weekly_open` | the quick rebuild (it reads the weekly open meetings again) |
 | `content/instagram.yml`, `sources.instagram` | the quick rebuild (it reads Instagram again; pictures and captions it could not get: the next full run) |
+| `links.google_group`, `sources.group_emails.read` | the quick rebuild (it reads the group's page) |
 | `sources.youtube` | the quick rebuild (the channels' feeds; the complete listing of older videos: a full run, once a week) |
 | `sources.<pub>.contribute`, `themes_page`, `themes_link` | the quick rebuild (it reads the editorial themes again) |
 | `sources.grapevine.audio_project`, `sources.lavina.record_*` | the quick rebuild (it reads the story lines again) |
@@ -2292,9 +2348,9 @@ More on runs, the Morning check and the run summary: [Automation and troubleshoo
 | `/gvr/` | document collections (GVR kit, RLV kit, catalogs …) |
 | `/monthly/` and `/monthly/YYYY-MM/`, the report `/monthly/#report` | issue themes, story counts, deadlines, the Book of the Month, the daily quote, dates, posters |
 | `/digest/` · `/es/digest/` and the monthly e-mail | last month's stories, writers, podcasts, videos, Instagram posts, documents; price-change notices |
-| `/whats-new/` · `/es/whats-new/`, `/feed.xml` · `/es/feed.xml` | new stories (not back-catalog issues), dated documents, videos, episodes (with audio), Instagram posts — with the bulletin, the Area's e-mails (since round 51) and Drive files; the newest 150 |
+| `/whats-new/` · `/es/whats-new/`, `/feed.xml` · `/es/feed.xml` | new stories (not back-catalog issues), dated documents, videos, episodes (with audio), Instagram posts — with the bulletin, the Area's e-mails (since round 51), the committee's (since round 64) and Drive files; the newest 150 |
 | `/search/` · `/es/search/` | stories, themes, episodes, videos, Instagram posts, documents, the weekly open meetings and the Grapevine meetings (one result per group and place) — not the shop items or the quotes |
-| `/bulletin/` · `/es/bulletin/` | `#area-emails`: the Area's e-mails (NETA 65's Mailchimp archive, every one seen), with the sign-up button (`/stay-updated/` has the button too) |
+| `/bulletin/` · `/es/bulletin/` | `#committee-emails`: the committee's own e-mails (our Google Group, every one seen), with the button to get them (`/stay-updated/#group-email`); `#area-emails`: the Area's e-mails (NETA 65's Mailchimp archive, every one seen), with the sign-up button (`/stay-updated/` has the button too) |
 | `/status/` · `/es/status/` | one row per source: badge, last update, items, new this week |
 
 ---
@@ -2340,6 +2396,7 @@ Rules worth knowing:
 | `meetings.json` | `meetings.json` | `meetings.build_site` | **no** — `EXTRA_KEYS` / `SITE_KEYS` in `meetings.py` |
 | `audio_project.json` | `audio_project.json` | `build_audio_project` | **no** — `AUDIO_FIELDS` |
 | `area_emails.json` | `area_emails.json` | `build_area_emails` | **no** — its row: `id`, `date`, `title`, `url`, `first_seen`, `is_new` |
+| `group_emails.json` | `group_emails.json` | `build_group_emails` | **no** — its row: `id`, `date`, `sent`, `title`, `url`, `first_seen`, `is_new` (never add the sender or the text: the data is public) |
 | `quote.json` | `quote.json` | `quote.build_site` | **no** — its row and `SITE_KEYS` in `quote.py` |
 
 ### 6.2 Hide one item everywhere
@@ -2495,6 +2552,7 @@ reader gives it as `e.get("subtitle")`; checked).
 | Weekly open meetings | `weekly_open.py` → `parse_page` + `build_item`; `lavina_item` | `committee.js` → `cmWeeklyAll`; `meetings.njk` |
 | Record your story | `audio_project.py` → `parse_gv` / `parse_lv` | `AUDIO_FIELDS` → `contribute.njk`, `partials/story-recorder.njk` (the recorder) |
 | The Area's e-mails | `area_emails.py` → `parse_archive`, `to_item` | `build_area_emails` row → `committee.js` → `cmAreaEmails`; `bulletin.njk` — and `email_news` → `whatsnew.json` → `whats-new.njk`, `feed.11ty.js` (round 51) |
+| The committee's e-mails | `group_emails.py` → `parse_group` (`read_row`), `to_item` | `build_group_emails` row → `committee.js` → `cmGroupEmails`; `bulletin.njk` — and `group_email_news` → `whatsnew.json` → `whats-new.njk`, `feed.11ty.js` |
 | Grapevine meetings | `meetings.py` → `to_record` + `EXTRA_KEYS` | `SITE_KEYS` → `committee.js` → `cmGvMeetings`; `meetings.njk` |
 
 ### 6.6 Add a whole new source
@@ -2539,6 +2597,7 @@ should list the new source.
 | Editorial themes | `test_editorial.py` |
 | Record your story | `test_audio_project.py` |
 | The Area's e-mails | `test_r46_mail.py` (a saved archive page), `tests/browser/test_r46_mail.py`; since round 51 `test_r51_whatsnew_mail.py` (each e-mail on What's New and in the RSS feeds) |
+| The committee's e-mails | `test_r64_group_mail.py` (a made-up group's page), `test_r64_group_mail_pages.py` (the pages), `tests/browser/test_r64_group_mail.py` |
 | Grapevine meetings | `test_meetings.py` |
 | Committee meeting | `test_build_times.py`, `test_meeting_rule.py`, `test_recurring_events.py`, `test_events_feeds.py`, `test_central_time.py` |
 | Texas writers archive | `test_writers_archive.py`, `test_published_archive.py` |
@@ -2567,6 +2626,7 @@ should list the new source.
 
 | What you see | Likely cause | What to do |
 |---|---|---|
+| An e-mail sent to our Google Group is not under **The committee's e-mails** | it waits under *Pending* in the group (not public yet); or no update has read the group since; or the row on `/status/` shows *Failed* (the group is closed to visitors, or Google changed its page) | approve it in the group and wait for the next midday, evening or nightly update; else see [3.15c](#315c-the-committees-e-mails-since-december-2026) |
 | A source shows **Failed** for a day | the site was down, slow, or turned the robot away | Nothing: its old items stay and the next run tries again. After 7 days the issue opens. |
 | A source shows **On hold** | it suddenly found far fewer items (or a Drive folder looked empty) | Nothing: the first update at least 12 hours later removes the missing items if they are really gone, or an update that finds them again ends the hold ([3.17](#317-safety-nets-a-bad-day-at-a-source)). Since round 39 running the update again minutes later does not confirm a removal of your own: it leaves about half a day later. |
 | A source shows **Delayed** | it has not succeeded for 3+ days — often only quick runs happened | *Actions*: check that the full daily run ran; run it by hand (all boxes empty). |

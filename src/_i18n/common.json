@@ -468,6 +468,10 @@
     "en": "Area e-mail",
     "es": "Correo del Área"
   },
+  "kind.email_committee": {
+    "en": "Committee e-mail",
+    "es": "Correo del comité"
+  },
   "lang.en": {
     "en": "Originally in English",
     "es": "Original en inglés"

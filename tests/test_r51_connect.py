@@ -301,7 +301,7 @@ class EmptySettings(unittest.TestCase):
             with self.subTest(url=url):
                 page = p[url]
                 sec = self.groups(page)
-                self.assertEqual(sec.count('<li class="card'), 1)
+                self.assertEqual(len(re.findall(r'<li\b[^>]*? class="card\b', sec)), 1)
                 self.assertIn(f'href="{wa}"', sec)
                 self.assertNotIn("groups.google.com", sec)
                 # the words name La Viña's group alone; the digest's head follows a group: "Also by e-mail: …"
@@ -337,7 +337,7 @@ class EmptySettings(unittest.TestCase):
             with self.subTest(url=url):
                 page = p[url]
                 sec = self.groups(page)
-                self.assertEqual(sec.count('<li class="card'), 1)
+                self.assertEqual(len(re.findall(r'<li\b[^>]*? class="card\b', sec)), 1)
                 self.assertIn(f'href="{gg}"', sec)
                 self.assertNotIn("chat.whatsapp.com", sec)
                 # the words name the e-mail group alone; no Area's card: the digest's own line

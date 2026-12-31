@@ -185,7 +185,8 @@ export function whenOf(item, now = Date.now()) {
 
 /** Which What's New group (filter chip) an item belongs to. (Since round 51) one of the Area's e-mails (kind "email",
  *  build_data.email_news) is the Bulletin's: the site lists them on /bulletin/#area-emails, under the committee's
- *  posts — no chip of its own for a few e-mails a month (send_digest.py group_of is the twin). */
+ *  posts — no chip of its own for a few e-mails a month (send_digest.py group_of is the twin). (Since round 64) so is
+ *  one of the committee's own, sent to its Google Group (kind "email" too, source "committee": #committee-emails). */
 export function groupOf(item) {
   const k = item?.kind;
   if (k === "announcement" || k === "event" || k === "article" || k === "episode" || k === "post" || k === "topic") return k;
@@ -265,11 +266,16 @@ export function hrefOf(item, lang, plan = null) {
 
 const isMediaItem = (item) => item?.kind === "episode" || item?.kind === "video";
 
-// (round 51) Kinds whose words are never translated, in their own language on every page: the Area's e-mails — the
-// subject as the Area wrote it, in English (build_data.email_news: the same words in both languages, machine []).
-// Their title gets lang="…" on a page of the other language (prep `_titleLang`: What's New, the search's "Just added").
+// (round 51) Kinds whose words are never translated, in their own language on every page: the Area's e-mails and (round
+// 64) the committee's — the subject as it was sent, in English (build_data.email_news: the same words in both
+// languages, machine []). Their title gets lang="…" on a page of the other language (prep `_titleLang`: What's New, the
+// search's "Just added").
 const OWN_WORDS_KINDS = ["email"];
 
+/** The i18n key of an item's kind in words, "kind.<kind>" (What's New, the RSS feeds, the search's "Just added"). An
+ *  e-mail says whose it is: the Area's, "Area e-mail", or (round 64) our committee's, sent to its Google Group (source
+ *  "committee"), "Committee e-mail". */
+export const kindKey = (item) => (item?.kind === "email" && item.source === "committee" ? "kind.email_committee" : `kind.${item?.kind || ""}`);
 
 /** Shallow copy of an item plus the display helpers templates need. */
 function prep(item, now = Date.now()) {
@@ -281,11 +287,12 @@ function prep(item, now = Date.now()) {
     _when: whenOf(item, now),
     _group: group,
     _tone: toneOf(item, group),
-    // (an Area e-mail: an envelope, beside the bulletin posts' megaphone in the same group)
+    _kindKey: kindKey(item),
+    // (an e-mail, the Area's or the committee's: an envelope, beside the bulletin posts' megaphone in the same group)
     _icon: isGroup ? "images" : item.kind === "email" ? "mail"
       : group === "drive" ? DRIVE_ICONS[item.kind] || "folder-open" : (GROUPS[group] || GROUPS.other).icon,
     // the language the title is written in when no page translates it (OWN_WORDS_KINDS), else "": the pages mark it
-    // (always one of the site's two: the Area writes in English)
+    // (always one of the site's two: the Area and the committee write their subjects in English)
     _titleLang: OWN_WORDS_KINDS.includes(item.kind) ? (item.lang === "es" ? "es" : "en") : "",
     // (an event links to its own page on this site since round 37, whatever its url: hrefOf)
     _ext: item.kind !== "event" && /^https?:/.test(item.url || ""),
@@ -1552,7 +1559,7 @@ export const WN_ICONS = [
   ...new Set([
     ...Object.values(GROUPS).map((g) => g.icon), ...Object.values(DRIVE_ICONS),
     "images", "book-open", "headphones", "youtube", "instagram", "users", "file-text", "grapes", "languages", "lock",
-    "mail", // (round 51: an Area e-mail's entry — prep _icon)
+    "mail", // (round 51: an e-mail's entry, the Area's or the committee's — prep _icon)
   ]),
 ];
 

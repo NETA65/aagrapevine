@@ -14,7 +14,8 @@ pageScripts: ["/assets/js/community.js"]
     posts, the bulletin's posts, the committee's uploads and the events just announced — and (since round 51) the
     Area's e-mails (kind "email", build_data.email_news): under the Bulletin chip with an envelope icon, kind
     "Area e-mail", the NETA 65 badge, the subject linking the e-mail on Mailchimp (a new tab), lang="en" and an
-    "EN" pill on /es/. Filtering / "show more" are progressive
+    "EN" pill on /es/; (since round 64) the committee's own e-mails, sent to its Google Group (source "committee"), the
+    same, kind "Committee e-mail" (community.js kindKey), linking the group's page. Filtering / "show more" are progressive
     enhancements (community.js → whatsNew); without JS the first 10 days render
     with up to 6 entries each (the rest stay x-cloak'ed).
     Page weight: the ~300 repeated icons are ONE sprite (cmIconSprite) plus tiny
@@ -39,7 +40,7 @@ pageScripts: ["/assets/js/community.js"]
 {#- The source badge: podcast / YouTube / Instagram first, then the publisher. An event a content/events file says
     Grapevine or La Viña holds (`host: gv` / `lv` — the four Area Chairs Service Meetings of 2027) is theirs, as its
     /events/ card's badge and its page's "Organized by AA Grapevine" say — not NETA 65's (round 46's final review).
-    The Area's e-mails (source "neta65", round 51) are NETA 65's, like the committee's own files. -#}
+    The Area's e-mails (source "neta65", round 51) are NETA 65's, like the committee's own files and e-mails. -#}
 {% macro badge(item, lang) %}
 {%- set src = item.source -%}
 {%- set isLv = (item.extra and item.extra.host and 'lavina' in item.extra.host) -%}
@@ -60,7 +61,7 @@ pageScripts: ["/assets/js/community.js"]
 {% endmacro %}
 {#- Language of the CONTENT when it differs from the page (a PDF's document language, not its title's). Never on
     the magazine covers' entries (build_data.cover_news: "131 Grapevine covers added" is written in both languages,
-    nothing was translated). One of the Area's e-mails (round 51) is in English and never translated: on /es/ its
+    nothing was translated). One of the Area's e-mails (round 51) or of the committee's (64) is in English and never translated: on /es/ its
     pill says "Correo en inglés" (community.wn.mail_en), not "Original en inglés" — there is no translation of it. -#}
 {% macro langPill(it, lang) %}
 {%- set il = it._docLang -%}
@@ -317,8 +318,8 @@ pageScripts: ["/assets/js/community.js"]
             {%- set href = (("/listen/?ep=" + it.id) | lurl(lang)) if isEp else (it | cmHref(lang, db, site)) -%}
             {%- set ext = it._ext and not isEp -%}
             {%- set ex = it.extra or {} -%}
-            {#- (round 51) a title no page translates — an Area e-mail's subject, in English — in another language than the
-                page's: marked lang="en" (community.js prep _titleLang), as /bulletin/#area-emails marks it -#}
+            {#- (round 51) a title no page translates — an e-mail's subject, in English — in another language than the
+                page's: marked lang="en" (community.js prep _titleLang), as /bulletin/#committee-emails and #area-emails do -#}
             {%- set titleLang = it._titleLang if (it._titleLang and it._titleLang != lang) else "" -%}
             {#- kindLang: the label's language where it can differ from the page's — a show's name is in the show's own
                 language (La Viña's on /en/), the Grapevine Weekly Open's label stays English on /es/ -#}
@@ -339,7 +340,7 @@ pageScripts: ["/assets/js/community.js"]
             {%- elif it.kind == "post" and igProfiles[ex.account] -%}{%- set kindLabel = igProfiles[ex.account].name -%}
             {%- elif it.kind == "article" and ex.section -%}{%- set kindLabel = it | tx("section", lang) -%}
             {%- elif it.kind == "pdf" -%}{%- set kindLabel = ("library.cat." + ((it.tags or []) | first or it.category)) | cmTOr(lang, "kind.pdf" | t(lang)) -%}
-            {%- else -%}{%- set kindLabel = ("kind." + it.kind) | cmTOr(lang, "") -%}{%- endif -%}
+            {%- else -%}{%- set kindLabel = it._kindKey | cmTOr(lang, "") -%}{%- endif -%}
             {%- if it._isGroup -%}{%- set thumb = "group" -%}
             {%- elif it._group in ["video", "post", "article", "pdf"] or it.kind == "photo" -%}{%- set thumb = ex.thumb or it.image -%}
             {%- elif it._twin -%}{%- set thumb = it._twin.image -%}{#- an episode + its YouTube upload: the video's picture -#}

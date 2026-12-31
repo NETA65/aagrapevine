@@ -91,7 +91,7 @@ from git)". The first update that works, even one that finds nothing, ends it. A
 empty, "not run yet" (`ok: null`).
 
 **A site file whose builder fails** (`shop.json`, `meetings.json`, `audio_project.json`, `quote.json`, `booth.json`,
-`writers_archive.json` — a bug, or raw data in a form the builder does not expect): since round 39 the last build's
+`writers_archive.json`, `area_emails.json`, `group_emails.json` — a bug, or raw data in a form the builder does not expect): since round 39 the last build's
 file is kept as it was (`build_data.kept_site_file`; an empty one only when there is no usable last file — none, a
 fixture's, or one in another form), never an empty file under an "up to date" row. Its source's `status.json` row
 (the booth display's: `drive`) gets `ok: false` and "data/site/<x>.json could not be built (<error>) — the last
@@ -116,6 +116,7 @@ Source file names (and `manual_events.json`, the `content/events` files): `drive
 `articles.json`, `pdfs.json`, `events_external.json`, `editorial.json`,
 `weekly_open.json`, `announcements.json`, `shop.json`, `meetings.json`, `quote.json`, `audio_project.json`,
 `area_emails.json` (since December 2026: the Area's e-mails — §3, *area_emails.json*),
+`group_emails.json` (since round 64, December 2026: the committee's own e-mails, its Google Group — §3, *group_emails.json*),
 `writers_archive.json` (its items have their own shape — §2, *writers_archive.json*).
 
 ## 2. Item (common shape for every piece of content)
@@ -162,6 +163,7 @@ round 50 `listThumb` also asks Google for a committee Drive picture — `https:/
 | drive | document / slides / photo / video_file / form | `reports` `notes` `slides` `flyers` `photos` `workshops` `announcements` `forms` `booth` `gsc` `other` | `file_id`, `mime`, `panel` (77), `panel_label`, `path` ["photos","WhatsApp"], `album` (sub-folder name or null), `view_url`, `preview_url`, `download_url`, `thumb_url`, `image_url`, `is_image`, `is_video`, `is_pdf`; `doc_lang` "es" on a file named with A.A.W.S.'s number of a Spanish pamphlet ("SP-52 …", round 62: `lang` stays the title's); booth folder files (category `booth`) also `booth` (the file's name read by scripts/sync/booth_names.py), `modified` and, for a message, `body_md` — see *booth.json* in §3 (they are in no other site file); a magazine's front cover also `cover` — see *Magazine covers* below; a General Service Conference folder's file (category `gsc`, round 46: "77gsc", "77th GSC", "GSC 77", "77.ª Conferencia de Servicios Generales" — scripts/sync/drive.py `gsc_number`) also `gsc`, the Conference's number (77; none when the folder name has none): the Documents page's type `gsc-77` (eleventy/conference.js) |
 | committee / drive / calendar | event | `committee` `recurring` `flyer` `gv-calendar` `lv-calendar` `manual` `ics` `neta65` | `start` (ISO datetime or date), `end` (for an all-day event: the LAST day, inclusive), `all_day`, `location`, `online_url`, `flyer_url`, `flyer_thumb`, `city`, `state`, `tentative` (present, `true`, only on an event whose details are not final), `cancelled` (present, `true`, only on a cancelled content/events event — since round 37), `cancelled_note`, `type` (+ `recurring`, `series`, `rule`, `recurrence_label` — see §5; manual: `own_i18n`; .ics feeds: `feed`, `uid`) |
 | neta65 | email (the Area's e-mails, `area_emails.json`: scripts/sync/area_emails.py — and, since round 51, `whatsnew.json`: `email_news`) | — | `position` (the row's place on the archive page when first seen, 0 = the top: orders one day's e-mails as the archive does) — see *area_emails.json* in §3 |
+| committee | email (since round 64 the committee's own e-mails, `group_emails.json`: scripts/sync/group_emails.py — and `whatsnew.json`: `group_email_news`) | — | `sent` (the time it was sent, ISO, UTC — the item's `date` is its Central day) and nothing else, on purpose — see *group_emails.json* in §3 |
 | committee / drive | announcement (a post on `/bulletin/`) | `manual` / `drive` | `body_md` (original-language Markdown), `expires` (date|null), `pinned` (bool), `publish` (date|null — content/bulletin `publish:` or a Drive name's "(from 2027-02-01)" / "(desde …)" / "(publish …)" / "(publicar …)": the post is left out of every site file until that day, Central time; a post without its own date is dated its publish day); content/bulletin: `own_i18n` (below), `link` (the header's `url:`; a file saved next to the post is `/bulletin/files/<name>`); `url` = `/bulletin/#<slug>` unless `url:` names a web page |
 
 **Magazine covers (since November 2026).** The owner keeps the magazines' front covers in two folders of the panel's
@@ -466,6 +468,14 @@ badge and the kind "Area e-mail" / "Correo del Área" (`kind.email`), its subjec
 /es/ the subject is marked `lang="en"` (community.js prep `_titleLang`) with an "EN" pill "Correo en inglés"
 (`community.wn.mail_en`), as is the search page's "Just added" row (`heroAsideLink` `labelLang`). The RSS feeds give
 it NETA 65 · "Area e-mail" (its `<category>`), and the Spanish feed "Correo en inglés" and `<dc:language>en</dc:language>`.
+**The committee's e-mails** (since round 64): each row of `group_emails.json` (§3, *group_emails.json*) is ONE entry the
+same way (build_data `group_email_news`, from the rows `build_group_emails` made), with these differences: `id`
+"gmail-group:<group>/<conversation>", `source` "committee", `url` the conversation in the Google Group, `raw_source`
+`group_emails`. Its news date (`group_email_news_ts`) is the very time it was sent — Google gives it, to the second —,
+never after now, whenever the site found it; its `date` stays the bare Central day, so the page prints no time. (A row a
+hand edit left without its time: the Area's rule on its day.) The same chip, envelope, badge and language marks, but the
+kind says whose it is: "Committee e-mail" / "Correo del comité" (`kind.email_committee`; community.js `kindKey`), on
+What's New, in the search page's "Just added" and in the RSS feeds.
 Since October 2026 each timeline entry on the What's New page carries `data-seen`: the second (Unix time) it first
 appeared on What's New (eleventy/filters/community.js `wnSeenOf`) — its `first_seen`, not its news date; a scheduled
 bulletin post its `wn_date` when that is later; a folded issue, or an episode with its YouTube upload, the first of
@@ -478,12 +488,13 @@ Files: `episodes.json`, `videos.json`, `instagram.json`, `articles.json`, `pdfs.
 `drive.json`, `events.json` (committee meetings auto-generated for this month and the months after it through config/site.yml `events_until`'s month — at least the 12 after it (`MEETING_MONTHS_AHEAD`), at most 60 (`WINDOW_MONTHS_MAX`); every date the pages list, `meeting.window_months` = `committee.js` `meetingMonthsAhead`: on Nov 13, 2026 with `"2028-12-31"`, 26 dates, Nov 18, 2026 … Dec 20, 2028 — + recurring events from
 `recurring_events:` in the config + Drive flyers + TX calendar events + manual + the optional
 `sources.ics_feeds` calendars — each real event ONCE, see *Events from several places* in §5), `announcements.json`, `editorial.json`, `weekly_open.json`,
-`whatsnew.json` (newest 150 across all sources — since round 51 the Area's e-mails too —, sorted by date desc),
+`whatsnew.json` (newest 150 across all sources — since round 51 the Area's e-mails too, since round 64 the committee's —, sorted by date desc),
 `spotlight.json` (published-writers spotlight, below), `writers_archive.json` (the Texas writers archive, below —
 its own item shape), `status.json` (below),
 `shop.json` (official store data, below — no `items`), `meetings.json` (Grapevine meetings, below),
 `quote.json` (the Grapevine / La Viña daily quote, below), `audio_project.json` (the magazines' story lines, below),
-`booth.json` (the booth display's Drive files, below — their own shape; nothing translated).
+`booth.json` (the booth display's Drive files, below — their own shape; nothing translated),
+`area_emails.json` and `group_emails.json` (the Bulletin page's two lists of e-mails, below — nothing translated).
 
 Each site file is `{ "updated": "...", "fixture": false, <extra top-level keys>, "items": [...] }`,
 items sorted newest first (events: soonest first; episodes out at the same moment — so far AA Grapevine's Podcast
@@ -1116,6 +1127,62 @@ no more: older ones fall off it. The raw file **accumulates**: every e-mail ever
   digest's lists (they read the full files, never this one or whatsnew.json — nothing is listed twice) nor in the site
   search's index (the search has the section itself: `eleventy/search-sections.js`). Without the file the section
   still shows the button and the archive link, with one line: none listed yet (and What's New has no e-mail).
+
+### group_emails.json — the committee's e-mails (/bulletin/#committee-emails)
+Since round 64 (December 31, 2026; the owner: "similar to areas email on bulletin page, can you do commitee mails from
+google groups?"): what the committee sends to its own Google Group — Along the Vines every month, the monthly digest,
+news —, as the group's public page lists it. The group is `config/site.yml` → `links.google_group`, the one address the
+pages link too; `sources.group_emails` has `read` (`false` stops the reading) and `show`. Read by
+`scripts/sync/group_emails.py` — ONE request a run (no retry, 20 s, at most 5 MB, the committee bot's User-Agent,
+robots.txt respected: it allows `/g/`), never a conversation itself, in the nightly full update and the midday and
+evening refreshes (`run_all.REFRESH_ALSO`) and in the push run of a save that changed `links.google_group`,
+`sources.group_emails.read` or the module — then `build_data.py` (`build_group_emails`; nothing is translated). The page
+lists about 30 conversations, the newest activity first, the pinned ones above them. The raw file **accumulates**: an
+e-mail older than the page's oldest one stays, up to 300 (`group_emails.KEEP_MAX`, the oldest dropped first and said in
+`stats.warnings`).
+```json
+{ "updated": "2026-12-31T09:09:07Z", "fixture": false,
+  "items": [                                  // newest first, by `sent`
+    { "id": "gmail-group:grapevine_neta65/Xo3zhf5uirU",   // "gmail-group:" + the group + "/" + the conversation's id
+                                              // (a Google Workspace group: "gmail-group:<domain>/<group>/…")
+      "date": "2026-12-30",                   // the day it was sent, Central time
+      "sent": "2026-12-30T19:59:20Z",         // the time, as the group's page gives it (UTC); null only after a hand edit
+      "title": "Along the Vines: January 2027 Dates & Updates",   // the subject as written, spaces tidied
+      "url": "https://groups.google.com/g/grapevine_neta65/c/Xo3zhf5uirU",
+      "first_seen": "2026-12-31T09:09:07Z",
+      "is_new": true } ] }                    // the Area's rule: sent today or in the 6 days before (Central)
+```
+* **Privacy** (the site's data is public): of a conversation only its id, subject and time are kept, and whether it is
+  pinned is looked at — never the sender's name, picture or account, never the snippet, in no file, log line or error. An
+  e-mail address written in a subject becomes "…".
+* Raw items (kind `email`, source `committee`, lang `en`) carry `extra.sent` alone; `stats`: `listed` (conversations on
+  the page this run), `new`, `deleted` (kept before, deleted in the group since), `kept`, `other_group` (only when there
+  are any: e-mails of the group the settings named before), `warnings` (e-mails without a subject — left out —, the ones
+  the cap left out, a page that was not newest first); `disabled: true` while `links.google_group` is `""` or `read` is
+  `false` (nothing is read; the e-mails kept stay on the page).
+* An e-mail already kept keeps its `date`, `sent` and `first_seen`: a reply moves the conversation's time in Google's list,
+  never ours.
+* **Deleted in the group = gone from the site**: a kept e-mail that a good page does not list although it reaches back to
+  it — the page lists every conversation the group has, or its oldest ordinary row is not newer than the e-mail (a pinned
+  post never counts for that; a page that is not newest first deletes nothing). One older than the page's oldest row
+  stays, deleted in the group or not: the page no longer tells. When the group's address changed, the old group's e-mails
+  go with the first good read of the new one.
+* **Nothing is deleted** by a failed request, an answer that is not this group's page (a sign-in or consent page, a group
+  closed to visitors, another group's list), a row in a form the module does not know, or a page whose data and whose
+  visible rows do not name the same conversations (it says each twice, and both are read): the envelope says `ok: false`
+  with the reason ("The committee's e-mails (Google Group)" on `/status/`) and keeps the last run's `stats`
+  (`area_emails.carried_stats`). Nor by a good page that lists none while the site has some: `ok: false`, and the
+  envelope's own field **`empty_since`** (when a read first said so) — a good read at least 12 hours later
+  (`HOLD_CONFIRM_HOURS`) that still lists none removes them, one that lists some forgets it. A sudden drop from a list of
+  10 or more is the mass-drop guard's (`held`, §1).
+* Only a conversation of a Google Group is a link of an e-mail (`group_emails.email_url`) — the sync and `build_data` both
+  check (a hand-edited raw file's other link is left out, and the build says so on `/status/`).
+* Where it shows: `/bulletin/#committee-emails`, right above the Area's (`eleventy/filters/committee.js`
+  `cmGroupEmails`: `show` before "Show all N"; the button to `/stay-updated/#group-email`, the card that says how to join;
+  the link to the group); that card's *Past e-mails*, while there is one; one **What's New** entry each (§3, *is_new /
+  What's New*), so the RSS feeds and the search page's "Just added" too. Not in the monthly digest's lists nor in the
+  site search's index (the search has the section itself). Without the file the section still shows the button and the
+  link, with one line: none listed yet. With no group address it shows only while e-mails are kept.
 
 ### booth.json — the booth display's Drive files (About page)
 The files of the Drive panel folder's **booth** folder (any of these names: booth, mesa, kiosk / kiosko / kiosco,

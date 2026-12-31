@@ -222,10 +222,10 @@ class BulletinList(unittest.TestCase):
         try:
             page = ctx.new_page()
             page.goto(url("bulletin/"), wait_until="load", timeout=60_000)
-            # the places on the day's Bulletin: its posts still shown, and the Area's e-mails
+            # the places on the day's Bulletin: its posts still shown, the committee's e-mails (round 64) and the Area's
             places = page.evaluate("""() => [...document.querySelectorAll('ol.cm-ann-list article')]
                                          .filter((a) => a.getClientRects().length).length
-                                       + (document.getElementById('area-emails') ? 1 : 0)""")
+                                       + document.querySelectorAll('#committee-emails, #area-emails').length""")
             if places < 2:
                 self.skipTest("fewer than two places on the day's Bulletin")
             nav = page.locator("nav.cm-ann-contents")
@@ -237,7 +237,7 @@ class BulletinList(unittest.TestCase):
             lefts = page.evaluate("""() => [...document.querySelectorAll('nav.cm-ann-contents li:not([hidden])')]
                                         .map((li) => Math.round(li.querySelector('a > span.min-w-0').getBoundingClientRect().left))""")
             self.assertEqual(len(set(lefts)), 1, lefts)
-            first = page.evaluate("""() => { const a = [...document.querySelectorAll('ol.cm-ann-list article, #area-emails')]
+            first = page.evaluate("""() => { const a = [...document.querySelectorAll('ol.cm-ann-list article, #committee-emails, #area-emails')]
                                         .find((e) => e.getClientRects().length); return a.getBoundingClientRect().top; }""")
             box = nav.bounding_box()
             self.assertLess(box["y"], first)

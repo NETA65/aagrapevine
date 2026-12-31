@@ -102,6 +102,9 @@ SETTINGS: dict[str, tuple[str, ...]] = {
     # area_emails.settings(): the Area's e-mail archive page (round 46; its subscribe_url and show are the pages' own:
     # every run rebuilds them)
     "area_emails": ("sources.area_emails.archive_url",),
+    # group_emails.settings(): the committee's Google Group (round 64: the link the pages show is the page it reads) and
+    # its switch (its show is the page's own)
+    "group_emails": ("links.google_group", "sources.group_emails.read"),
 }
 # Files a full-update-only source reads while it syncs (repository paths) — and each one's own script,
 # scripts/sync/<source>.py: a push that changes how a source reads its pages (a parser fixed, a new field) shows it

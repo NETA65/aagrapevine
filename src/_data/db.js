@@ -56,6 +56,12 @@ import readSettings from "./site.js";
 // committee.js cmAreaEmails, with config/site.yml sources.area_emails). Without the file the section still shows the
 // Subscribe button and the link to the Area's archive. (Since round 51 each e-mail is also an entry of db.whatsnew —
 // kind "email", made by build_data.email_news from these rows: What's New and the RSS feeds read it there.)
+// "group_emails" (round 64) = the committee's own e-mails: what it sent to its Google Group (config/site.yml
+// links.google_group), newest first (scripts/sync/group_emails.py → build_data; docs/DATA_SCHEMA.md →
+// "group_emails.json"): db.group_emails.items [{id, date, sent, title, url, first_seen, is_new}] — never who sent one,
+// nor its text —, read by /bulletin/#committee-emails, right above the Area's (committee.js cmGroupEmails, with
+// sources.group_emails), and by /stay-updated/#groups. Without the file the section still shows how to get them.
+// Each is an entry of db.whatsnew too, as the Area's are (kind "email", source "committee").
 const ARCHIVE_FILE = process.env.WRITERS_ARCHIVE || "";
 // SITE_DATA=<folder> reads every file from that folder instead of data/site (tests: a build that must not depend on
 // the day's data; a file missing there is an empty list, as here).
@@ -68,6 +74,7 @@ const FILES = [
   "episodes", "videos", "instagram", "articles", "pdfs", "drive", "events",
   "announcements", "editorial", "weekly_open", "whatsnew", "status",
   "spotlight", "shop", "meetings", "audio_project", "quote", "writers_archive", "area_emails",
+  "group_emails",
 ];
 
 // Field names that hold a link or an image address: url, image, extra.online_url, extra.thumbs[],

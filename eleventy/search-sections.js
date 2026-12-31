@@ -20,13 +20,15 @@
 //   x       the i18n key of the other words it is found by ("" none)
 //   icon    the result's icon (it must be in search.njk's ss-icons, as every icon an entry names)
 //   shown   optional, shown(ctx): false when the page leaves the section out (its heading shows only with data: the
-//           history's with config/history.yml's milestones; the Bulletin's "The Area's e-mails" with an e-mail, its
-//           Subscribe button or its archive link; round 51's groups to join and the Read Aloud note with their links
-//           set) — then it has no entry either, and nothing to check
-// ctx (library.js): { orientation, history, mail, links } — links: config/site.yml `links` (missing — counts as set); src/_data/orientation.js's lessons (their minutes),
+//           history's with config/history.yml's milestones; the Bulletin's "The committee's e-mails" with an e-mail or
+//           the address of the committee's Google Group, "The Area's e-mails" with an e-mail, its Subscribe button or
+//           its archive link; round 51's groups to join and the Read Aloud note with their links set) — then it has no
+//           entry either, and nothing to check
+// ctx (library.js): { orientation, history, mail, groupMail, links } — links: config/site.yml `links` (missing — counts as set); src/_data/orientation.js's lessons (their minutes),
 // src/_data/history.js (config/history.yml: its items; null when it cannot be read — the section then counts as shown),
 // what the Bulletin's e-mails section shows (committee.js areaEmails of db.area_emails and config/site.yml
-// sources.area_emails: `shown`; missing — the section counts as shown).
+// sources.area_emails: `shown`; missing — the section counts as shown), and the same of the committee's own (groupMail:
+// committee.js groupEmails of db.group_emails and links.google_group).
 //
 // Add a section: a line here, its search.sec.<id>.x key in both languages, and — if its icon is new — the icon in
 // src/pages/search.njk's ss-icons. tests/test_r37_search.py checks every line against the built pages: the anchor
@@ -70,7 +72,11 @@ export const SEARCH_SECTIONS = Object.freeze([
   { id: "faq4", page: "/contribute/", anchor: "faq", title: "read.contrib.faq4_q", sub: "read.contrib.faq4_a", x: "search.sec.faq.x", icon: "circle-help" },
   { id: "faq5", page: "/contribute/", anchor: "faq", title: "read.contrib.faq5_q", sub: "read.contrib.faq5_a", x: "search.sec.faq.x", icon: "circle-help" },
   { id: "faq6", page: "/contribute/", anchor: "faq", title: "read.contrib.faq6_q", sub: "read.contrib.faq6_a", x: "search.sec.faq.x", icon: "circle-help" },
-  // Bulletin (round 46: NETA 65's own e-mails and the sign-up for them; bulletin.njk shows the section only with
+  // Bulletin (round 64: the committee's own e-mails, sent to its Google Group; bulletin.njk shows the section only with an
+  // e-mail or the group's address)
+  { id: "bulletin-committee-emails", page: "/bulletin/", anchor: "committee-emails-title", title: "committee.group_mail.title", sub: "committee.group_mail.sub", x: "search.sec.bulletin-committee-emails.x", icon: "mail",
+    subVars: () => ({ name: "Along the Vines" }), shown: (ctx) => !ctx?.groupMail || ctx.groupMail.shown === true },
+  // (round 46: NETA 65's own e-mails and the sign-up for them; bulletin.njk shows the section only with
   // something in it — an e-mail, the Subscribe button or the archive link)
   { id: "bulletin-area-emails", page: "/bulletin/", anchor: "area-emails-title", title: "committee.mail.title", sub: "committee.mail.sub", x: "search.sec.bulletin-area-emails.x", icon: "mail",
     subVars: () => ({ nn: "Notes and Notables" }), shown: (ctx) => !ctx?.mail || ctx.mail.shown === true },

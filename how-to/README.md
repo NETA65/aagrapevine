@@ -179,6 +179,7 @@ the document search and translation use all their time; "Full update (started by
 | post from GitHub, with more options (dates, my own translation, pictures) | [Bulletin §2](bulletin.md#from-github-when-you-want-more-options) and [§3.8](bulletin.md#38-github-the-header--every-option) |
 | pin a post, publish it on a later day, or take it down after a date | [Bulletin §3.13](bulletin.md#313-pin-schedule-and-expire--the-exact-rules-both-kinds) |
 | write a post's other language myself | [Bulletin §3.14](bulletin.md#314-languages-automatic-and-by-hand) |
+| take one of our e-mails off **The committee's e-mails** (what we send to our Google Group), know why one is not listed yet, or stop the list | [Bulletin §5.1](bulletin.md#51-every-place), [Automatic sources §3.15c](automatic-sources.md#315c-the-committees-e-mails-since-december-2026) |
 
 ### The booth display
 

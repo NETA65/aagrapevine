@@ -1,0 +1,40 @@
+{
+ "source": "group_emails",
+ "updated": "2026-12-31T09:09:07Z",
+ "attempted": "2026-12-31T09:09:07Z",
+ "ok": true,
+ "error": null,
+ "changes": {
+  "added": 1,
+  "removed": 0,
+  "held": 0
+ },
+ "stats": {
+  "listed": 1,
+  "new": 1,
+  "deleted": 0,
+  "kept": 1
+ },
+ "items": [
+  {
+   "id": "gmail-group:grapevine_neta65/Xo3zhf5uirU",
+   "source": "committee",
+   "kind": "email",
+   "url": "https://groups.google.com/g/grapevine_neta65/c/Xo3zhf5uirU",
+   "title": "Along the Vines: January 2027 Dates & Updates",
+   "summary": "",
+   "lang": "en",
+   "date": "2026-12-30",
+   "first_seen": "2026-12-31T09:09:07Z",
+   "last_seen": "2026-12-31T09:09:07Z",
+   "image": null,
+   "tags": [],
+   "category": null,
+   "status": "ok",
+   "extra": {
+    "sent": "2026-12-30T19:59:20Z"
+   }
+  }
+ ],
+ "first_harvest": "2026-12-31T09:09:07Z"
+}

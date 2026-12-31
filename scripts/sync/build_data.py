@@ -110,6 +110,7 @@ SOURCES: list[tuple[str, str, str]] = [
     ("weekly_open", "Grapevine Weekly Open meeting", "Reunión Grapevine Weekly Open"),
     ("events_external", "GV/LV event calendars", "Calendarios de eventos de GV/LV"),
     ("area_emails", "The Area's e-mails (NETA 65's Mailchimp archive)", "Correos del Área (archivo de Mailchimp de NETA 65)"),
+    ("group_emails", "The committee's e-mails (Google Group)", "Correos del comité (grupo de Google)"),
     ("shop", "Book of the Month, prices, books & specialty items",
      "Libro del mes, precios, libros y artículos especiales"),
     ("audio_project", "Record your story by phone (Grapevine & La Viña)",
@@ -489,8 +490,9 @@ class Ctx:
         if it.get("kind") in NEVER_NEW_KINDS or self.back_catalog(it):
             return False
         if it.get("kind") == "email":
-            # one of the Area's e-mails (since round 51 in What's New too): sent today or in the 6 days before, Central
-            # time — /bulletin/'s rule (area_email_new), so area_emails.json and whatsnew.json say the same
+            # one of the Area's e-mails (since round 51 in What's New too) or of the committee's (round 64): sent today or
+            # in the 6 days before, Central time — /bulletin/'s rule (area_email_new), so area_emails.json,
+            # group_emails.json and whatsnew.json say the same
             return area_email_new(self, it)
         if is_cover(it):
             # a magazine cover: "New" while the site has had it for less than NEW_DAYS (found_ts: never the first
@@ -3016,11 +3018,12 @@ def plan_translations(ctx: Ctx, cols: dict[str, list[dict]], wn_refs: set[int], 
 def raw_source(it: dict) -> str:
     """The raw file an item comes from. (Since round 51) one of the Area's e-mails (kind "email", source "neta65" —
     What's New lists them: email_news) is data/raw/area_emails.json's: its first harvest (Ctx.births) and, when that
-    file cannot be read, carry_unreadable keeping the last whatsnew.json's e-mail entries go by it."""
+    file cannot be read, carry_unreadable keeping the last whatsnew.json's e-mail entries go by it. (Round 64) one of the
+    committee's own (kind "email", source "committee": group_email_news) is data/raw/group_emails.json's."""
     s, k = it.get("source"), it.get("kind")
     return {"youtube": "youtube", "podcast": "podcasts", "instagram": "instagram", "crawl": "pdfs",
             "drive": "drive", "calendar": "events_external"}.get(s) or (
-        "area_emails" if k == "email" else
+        ("group_emails" if s == "committee" else "area_emails") if k == "email" else
         "editorial" if k == "topic" else "weekly_open" if k == "meeting" else
         "articles" if s in ("grapevine", "lavina") else
         "manual_events" if (s == "committee" and k == "event") else "announcements")
@@ -3158,8 +3161,8 @@ def album_slug(album: str | None) -> str | None:
     return s
 
 
-def plan_whatsnew(ctx: Ctx, cols: dict[str, list[dict]],
-                  emails: Iterable[dict] | None = None) -> list[tuple[float, dict]]:
+def plan_whatsnew(ctx: Ctx, cols: dict[str, list[dict]], emails: Iterable[dict] | None = None,
+                  group_emails: Iterable[dict] | None = None) -> list[tuple[float, dict]]:
     """[(news timestamp, item)] — originals by reference (copied after translation); photo
     groups are new dicts ('N new photos in <album>'). Editorial themes and the Weekly Open
     meeting are never "news" (their date is a deadline or nothing), nor (since round 37) a cancelled event or a Drive
@@ -3169,7 +3172,9 @@ def plan_whatsnew(ctx: Ctx, cols: dict[str, list[dict]],
     per album and day, the magazine covers one entry per magazine and day), the events announced in the last
     RECENT_EVENT_DAYS days — and (since round 51) the Area's e-mails: `emails` = area_emails.json's rows
     (build_area_emails), one new dict each (email_news), news on the day it was sent, at the top of that day when the
-    site found it on a later day (email_news_ts; an undated one from the first harvest is never news)."""
+    site found it on a later day (email_news_ts; an undated one from the first harvest is never news); and (since round
+    64) the committee's own e-mails: `group_emails` = group_emails.json's rows (build_group_emails), one new dict each
+    (group_email_news), news at the very time each was sent (group_email_news_ts)."""
     out: list[tuple[float, dict]] = []
     called_off = cancelled_flyer_ids(cols.get("events", []))
     for name in ("articles", "pdfs", "videos", "episodes", "instagram", "announcements"):
@@ -3182,6 +3187,11 @@ def plan_whatsnew(ctx: Ctx, cols: dict[str, list[dict]],
     for row in emails or ():
         it = email_news(row) if isinstance(row, dict) else None
         wn = email_news_ts(ctx, it) if it else None
+        if wn is not None:
+            out.append((wn, it))
+    for row in group_emails or ():
+        it = group_email_news(row) if isinstance(row, dict) else None
+        wn = group_email_news_ts(ctx, it, row) if it else None
         if wn is not None:
             out.append((wn, it))
     groups: dict[tuple[str, str], list[tuple[float, dict]]] = {}
@@ -4117,7 +4127,7 @@ def empty_area_emails(updated: str | None = None) -> dict:
 def area_email_new(ctx: Ctx, it: dict) -> bool:
     """Is one of the Area's e-mails (a raw item, an area_emails.json row or its What's New entry) "New"? Sent within
     AREA_EMAIL_NEW_DAYS of today, Central time — an undated one by the day the site first had it. The one rule of
-    /bulletin/ and What's New (Ctx.is_new asks this for every item of kind "email")."""
+    /bulletin/ and What's New (Ctx.is_new asks this for every item of kind "email": the committee's own too)."""
     sent = _day_or_none(it.get("date"))
     day = sent or _day_or_none(local_day(ctx, it.get("first_seen")))
     return bool(day and 0 <= (ctx.today_local - day).days < AREA_EMAIL_NEW_DAYS)
@@ -4186,7 +4196,7 @@ def email_news_ts(ctx: Ctx, it: dict) -> float | None:
     Its Central day never moves — the page's day headings, the RSS pubDate (within that day), the "N updates since the
     1st" counts; the page prints no time for it (its `date` has none: community.js prep `_hasTime`). Only noon itself
     can lie ahead of now, as before (an e-mail of today read before noon UTC)."""
-    wn = ctx.effective_ts(it, "area_emails")
+    wn = ctx.effective_ts(it, raw_source(it))
     sent = _day_or_none(it.get("date"))
     if wn is None or sent is None or wn != ts(it.get("date")):
         return wn                          # undated, or a day too far ahead: when the site first had it
@@ -4195,6 +4205,56 @@ def email_news_ts(ctx: Ctx, it: dict) -> float | None:
         return wn
     found = ts(it.get("first_seen")) or ctx.now_ts
     return max(wn, min(found, day_end - 1, ctx.now_ts))
+
+
+# =========================================================================== the committee's e-mails (round 64)
+# The owner, December 31, 2026: "similar to areas email on bulletin page, can you do commitee mails from google groups?".
+# What the committee sends to its own Google Group (config links.google_group), as the group's public page lists it
+# (scripts/sync/group_emails.py: every e-mail ever seen is kept, up to 300 — one deleted in the group leaves the site)
+# → data/site/group_emails.json → /bulletin/#committee-emails, right above the Area's (src/pages/bulletin.njk, through
+# eleventy/filters/committee.js cmGroupEmails), and one What's New entry per e-mail (group_email_news). A subject is
+# the committee's own words: nothing is translated. The sender's name, the snippet and every e-mail address of that page
+# stay out of the site's data (group_emails.py, PRIVACY). Contract: docs/DATA_SCHEMA.md → "group_emails.json".
+def empty_group_emails(updated: str | None = None) -> dict:
+    return {"updated": updated, "fixture": False, "items": []}
+
+
+def build_group_emails(ctx: Ctx) -> dict:
+    """{updated, items: [{id, date, sent, title, url, first_seen, is_new}]}, newest first by the time it was sent
+    (group_emails.sort_key). Each link is checked again (a conversation of a Google Group — group_emails.email_url: a
+    hand-edited raw file's other link is left out and noted on /status/); an e-mail without a subject is left out too.
+    `sent` is the time (ISO, UTC), `date` its Central day; null for one a hand edit left without them. `is_new`: the
+    Area's rule (area_email_new). These rows are also what What's New lists (plan_whatsnew → group_email_news)."""
+    from . import group_emails as GE
+    env = ctx.raw.get("group_emails") or {}
+    rows = []
+    for it in sorted(ctx.items("group_emails"), key=GE.sort_key, reverse=True):
+        url, title = GE.email_url(it.get("url")), GE.tidy_title(it.get("title"))
+        if not url or not title:
+            ctx.note_item("group_emails", f"data/raw/group_emails.json: {it.get('id')} left out — "
+                                          + ("it has no subject" if url else "its link is not a Google Groups one"))
+            continue
+        sent = GE.sent_of(it)
+        day = _day_or_none(it.get("date")) or _day_or_none(local_day(ctx, sent))
+        row = {"id": it["id"], "date": day.isoformat() if day else None, "sent": sent, "title": title, "url": url,
+               "first_seen": it.get("first_seen")}
+        rows.append({**row, "is_new": ctx.is_new({**row, "kind": "email"}, "group_emails")})
+    return {**empty_group_emails(env.get("updated")), "items": rows}
+
+
+def group_email_news(row: dict) -> dict | None:
+    """What's New's entry for one of the committee's e-mails (round 64), from its group_emails.json row: an Area e-mail's
+    entry (email_news: the subject in both languages, `machine` [], lang "en", its `date` the bare day — the page prints
+    no time), but the committee's own: source "committee", url the conversation in the Google Group."""
+    it = email_news(row)
+    return {**it, "source": "committee"} if it else None
+
+
+def group_email_news_ts(ctx: Ctx, it: dict, row: dict) -> float | None:
+    """The news time of one of the committee's e-mails: the time it was sent (Google gives it, to the second) — never after
+    now. One without it (a hand-edited raw file): the Area's rule on its day (email_news_ts)."""
+    sent = ts(row.get("sent"))
+    return min(sent, ctx.now_ts) if sent is not None else email_news_ts(ctx, it)
 
 
 # =========================================================================== the booth display (Drive booth folder)
@@ -4822,7 +4882,8 @@ def clean_private(it: dict) -> dict:
 # row as a PROBLEM with a yellow warning. A kept quote.json keeps its days, so the Morning check still sees that
 # today's quote is not there. (Review N2-3: each wrote an empty file while /status/ said OK.)
 SITE_FILE_SOURCE = {"shop": "shop", "meetings": "meetings", "audio_project": "audio_project", "quote": "quote",
-                    "booth": "drive", "writers_archive": "writers_archive", "area_emails": "area_emails"}
+                    "booth": "drive", "writers_archive": "writers_archive", "area_emails": "area_emails",
+                    "group_emails": "group_emails"}
 
 
 def _site_file_count(name: str, doc: dict) -> int:
@@ -4873,7 +4934,7 @@ WHOLE_FILE_SOURCES: dict[str, tuple[str, ...]] = {
     **{name: (src,) for name, src in SINGLE_SOURCE.items()},
     "shop": ("shop",), "meetings": ("meetings",), "audio_project": ("audio_project",), "quote": ("quote",),
     "booth": ("drive",), "spotlight": ("articles",), "writers_archive": ("writers_archive", "articles"),
-    "area_emails": ("area_emails",),
+    "area_emails": ("area_emails",), "group_emails": ("group_emails",),
 }
 # …and these mix several sources: only that source's items of the last build are put back.
 MIXED_FILES = ("announcements", "events", "whatsnew")
@@ -5005,7 +5066,7 @@ def main(argv: list[str] | None = None) -> int:
     # does a site file whose builder fails (kept_site_file).
     last = {n: read_json(out_dir / f"{n}.json") for n in (*SITE_FILES, "whatsnew", "spotlight", "writers_archive",
                                                           "shop", "meetings", "audio_project", "quote", "booth",
-                                                          "area_emails", "status")}
+                                                          "area_emails", "group_emails", "status")}
     completed = False
     try:
         cols: dict[str, list[dict]] = {
@@ -5048,6 +5109,10 @@ def main(argv: list[str] | None = None) -> int:
             emails = build_area_emails(ctx)
         except Exception as e:  # never breaks the build
             emails, _ = kept_site_file(ctx, "area_emails", e, last.get("area_emails"), empty_area_emails())
+        try:   # the committee's own e-mails (scripts/sync/group_emails.py: its Google Group), never translated
+            group_emails = build_group_emails(ctx)
+        except Exception as e:  # never breaks the build
+            group_emails, _ = kept_site_file(ctx, "group_emails", e, last.get("group_emails"), empty_group_emails())
         try:   # the booth display's Drive files (in booth.json alone — Ctx.items leaves them out): nothing to translate
             # (the last booth.json: an unchanged file keeps its stamp)
             booth = build_booth(ctx, last.get("booth") if isinstance(last.get("booth"), dict) else {})
@@ -5055,8 +5120,10 @@ def main(argv: list[str] | None = None) -> int:
             booth, _ = kept_site_file(ctx, "booth", e, last.get("booth"), empty_booth())
         # (since round 51 the Area's e-mails too: the rows /bulletin/ lists — the last build's when their builder failed,
         # none while their raw file cannot be read: then carry_unreadable keeps the last whatsnew.json's e-mail entries)
-        mail_rows = emails.get("items") if isinstance(emails, dict) else None
-        wn_plan = plan_whatsnew(ctx, cols, mail_rows if isinstance(mail_rows, list) else None)
+        # (since round 64 the committee's own e-mails, group_emails.json's rows, the same way)
+        mail_rows, group_rows = (d["items"] if isinstance(d, dict) and isinstance(d.get("items"), list) else None
+                                 for d in (emails, group_emails))
+        wn_plan = plan_whatsnew(ctx, cols, mail_rows, group_rows)
         spot_items, spot_counts = plan_spotlight(ctx, cols["articles"])
         try:   # the Texas writers archive: only to plan its translations here (built again below)
             archive = plan_writers_archive(ctx, cols["articles"])
@@ -5065,8 +5132,8 @@ def main(argv: list[str] | None = None) -> int:
             archive = []
         # What's New and the spotlight (home page) are translated first, the writers archive last
         plan_translations(ctx, cols, {id(it) for _, it in wn_plan} | {id(it) for it in spot_items}, i18n, archive)
-        # (a What's New photo group's album name is the committee's own: finish_group, never translated; an Area
-        # e-mail's subject neither — email_news wrote both languages, and it is in no `cols` list)
+        # (a What's New photo group's album name is the committee's own: finish_group, never translated; the subject of
+        # an e-mail, the Area's or the committee's, neither — email_news wrote both languages, and it is in no `cols` list)
         log.info("translation: %d texts needed (model %s, budget %.0f min)", len(i18n.jobs),
                  "off" if a.no_translate else "on", a.translate_minutes)
         i18n.run()
@@ -5149,6 +5216,9 @@ def main(argv: list[str] | None = None) -> int:
         emails = write("area_emails", {**emails, "updated": emails.get("updated") or now},
                        own_stamp=bool(emails.get("updated")))
         counts["area_emails"] = len(emails.get("items") or [])
+        group_emails = write("group_emails", {**group_emails, "updated": group_emails.get("updated") or now},
+                             own_stamp=bool(group_emails.get("updated")))
+        counts["group_emails"] = len(group_emails.get("items") or [])
         booth = write("booth", booth)       # `updated` = when the booth folder last changed (build_booth)
         counts["booth"] = len(booth.get("items") or [])
         if ctx.item_notes:      # (the run summary's "Items left out"; each source's are its notes on /status/ too)

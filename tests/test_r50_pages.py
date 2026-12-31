@@ -17,8 +17,9 @@ tests/browser/test_r50_pages.py). Each check names the finding it keeps fixed.
                  screens-4: the story recorder's tails at a readable line (measure).
   * Tracker    — uiux-3: the hero's card draws its facts from the first paint (— until the app has read this device),
                  the app's card keeps its height while the app starts (.is-wait, taken off by Alpine; expenses.css).
-  * Bulletin   — uiux-7: "On this page" before the posts: each post, then the Area's e-mails (#area-emails), each
-                 title after the same 16px column; the list goes once fewer than two of its items are shown.
+  * Bulletin   — uiux-7: "On this page" before the posts: each post, then the e-mails (#area-emails — and, since
+                 round 64, the committee's own before them, #committee-emails), each title after the same 16px
+                 column; the list goes once fewer than two of its items are shown.
   * Read       — uiux-12: every earlier issue the page lists has a cover when the committee's Drive covers album has
                  one for it (Grapevine July–September 2026 had only a coloured bar).
   * Published  — scroll-1: published.js jumps at once to a place below the archive rows (#pw-how).
@@ -187,13 +188,14 @@ class Built(unittest.TestCase):
             self.assertIn(rule, css)
 
     # ---------------------------------------------------------------- uiux-7
-    def test_the_bulletin_lists_its_posts_and_the_area_emails_first(self):
+    def test_the_bulletin_lists_its_posts_and_the_emails_first(self):
         for k in ("bulletin", "bulletin_es"):
             s = self.soup[k]
             posts = [a.get("id") for a in s.select("ol.cm-ann-list article.cm-ann")]
-            mail = s.find(id="area-emails") is not None
+            # (round 64: the committee's own e-mails, right above the Area's)
+            mails = [f"#{i}" for i in ("committee-emails", "area-emails") if s.find(id=i) is not None]
             nav = s.select_one("nav.cm-ann-contents")
-            if len(posts) + (1 if mail else 0) < 2:
+            if len(posts) + len(mails) < 2:
                 self.assertIsNone(nav)
                 continue
             self.assertIsNotNone(nav, k)
@@ -206,7 +208,7 @@ class Built(unittest.TestCase):
                 self.assertTrue(lead is not None and ("size-4" in (lead.get("class") or []) or lead.find("svg") is not None),
                                 a.get_text(strip=True))
             hrefs = [a["href"] for a in nav.select("a")]
-            self.assertEqual(hrefs, ["#" + p for p in posts] + (["#area-emails"] if mail else []))
+            self.assertEqual(hrefs, ["#" + p for p in posts] + mails)
             html = self.html[k]
             self.assertLess(html.index('class="cm-ann-contents'), html.index('class="cm-ann-list'))
 

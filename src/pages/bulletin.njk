@@ -14,9 +14,11 @@ pageScripts: ["/assets/js/committee.js"]
     auto-translated, each with a deep-link anchor (#ann-… or the file's name) and share buttons.
     Below the shared page hero and the committee sub-nav: the posts, one per row at every width (each
     has the page's whole width — two side by side left a long post half as wide, without "In this
-    post", beside an empty column); with none, one solid card written for visitors. Then (round 46) "The
-    Area's e-mails" (#area-emails: NETA 65's own e-mails, newest first, and the button to sign up for them —
-    below), then, collapsed, "For committee members · Post to the bulletin" (ui.memberHelp, #how-to-post).
+    post", beside an empty column); with none, one solid card written for visitors. Then the
+    e-mails, two sections of one kind (the mailSection macro below): (round 64) "The committee's e-mails"
+    (#committee-emails: what we sent to our own Google Group) and, under it, (round 46) "The Area's e-mails"
+    (#area-emails: NETA 65's own), each its newest first with the button to get them; then, collapsed, "For
+    committee members · Post to the bulletin" (ui.memberHelp, #how-to-post).
     The ways to keep up (digest, RSS, calendar) are in the footer.
     A post's text is whatever Markdown the chair wrote (scripts/sync/announcements.py tidies it):
     `md({ h: 3, ids })` makes its "# …" headings h3 and down, under the post's own h2 title, each with
@@ -28,8 +30,9 @@ pageScripts: ["/assets/js/committee.js"]
     the two centred as one block and the aside sticky ("In this post" marks the section being read:
     committee.js annToc); a narrower card (phones, tablets, larger text on a laptop) shows only the
     actions, as a bar under the text — committee.css, "the bulletin".
-    The hero's buttons: "Get the monthly digest" and (round 46) "The Area's e-mails", which jumps to that section
-    (#area-emails: it comes after every post, thousands of pixels down on a phone) — only while the section shows.
+    The hero's buttons: "Get the monthly digest", then (rounds 64 and 46) "The committee's e-mails" and "The Area's
+    e-mails", which jump to those sections (they come after every post, thousands of pixels down on a phone) — each
+    only while its section shows.
     The hero's right-hand card (the shared hero aside, "Coming up"): the next committee meeting and the
     next event, linking to them. With no posts it is the page's first card on smaller screens and at
     larger text too ("below"); with posts it is hidden there (they come first).
@@ -41,8 +44,8 @@ pageScripts: ["/assets/js/committee.js"]
     On paper (round 47; committee.css "the bulletin on paper"): each post is a notice — its address online above its
     date (.cm-ann-paper), the text as this page shows it, each link's address after its words where they differ
     (the md filter's `paper` option: data-paper), "Open the document"'s address instead of the button — one after the
-    other (Ctrl+P), then the Area's e-mails; "Print / save" on a post (committee.js annPrint) prints that post alone,
-    under the committee's logo and name, the site's address and the post's QR code. -#}
+    other (Ctrl+P), then the committee's e-mails and the Area's; "Print / save" on a post (committee.js annPrint)
+    prints that post alone, under the committee's logo and name, the site's address and the post's QR code. -#}
 {% import "macros/ui.njk" as ui with context %}
 {%- set anns = db.announcements.items | cmAnnouncements -%}
 {%- set pageAbs = page.url | siteUrl(site) -%}
@@ -51,9 +54,12 @@ pageScripts: ["/assets/js/committee.js"]
 {%- set homeAbs = '/' | lurl(lang) | siteUrl(site) -%}
 {%- set paperAt = { site: site.url, page: pageAbs } -%}
 {%- set di = db.status | cmDriveInfo(site) -%}
-{#- the Area's e-mails (#area-emails, below the posts — the hero's second button jumps there): committee.js cmAreaEmails;
-    the Area's newsletter by its own name, in English (lang="en" on /es/: a Spanish voice reads it as English) -#}
+{#- the e-mails below the posts (the hero's buttons jump there): the committee's own (#committee-emails: committee.js
+    cmGroupEmails) and the Area's (#area-emails: cmAreaEmails). The committee's monthly e-mail and the Area's newsletter
+    by their own names, in English (lang="en" on /es/: a Spanish voice reads them as English) -#}
+{%- set ge = db.group_emails | cmGroupEmails(site) -%}
 {%- set ae = db.area_emails | cmAreaEmails(site) -%}
+{%- set mailAv = "Along the Vines" if lang == "en" else '<span lang="en">Along the Vines</span>' -%}
 {%- set mailNn = "Notes and Notables" if lang == "en" else '<span lang="en">Notes and Notables</span>' -%}
 
 {%- set nm = site | cmNextMeeting(lang) -%}
@@ -81,6 +87,9 @@ pageScripts: ["/assets/js/committee.js"]
 {%- else %}
   <div class="hero-actions">
     <a class="btn-light" href="{{ '/digest/' | lurl(lang) }}">{% icon "mail-plus", "size-4" %} {{ "committee.ann.get_digest" | t(lang) }}</a>
+    {%- if ge.shown %}
+    <a class="btn-on-dark" href="#committee-emails">{% icon "mail", "size-4" %} {{ "committee.group_mail.title" | t(lang) }}</a>
+    {%- endif %}
     {%- if ae.shown %}
     <a class="btn-on-dark" href="#area-emails">{% icon "mail", "size-4" %} {{ "committee.mail.title" | t(lang) }}</a>
     {%- endif %}
@@ -93,14 +102,15 @@ pageScripts: ["/assets/js/committee.js"]
 <section class="cm-ann-sec container-page section pt-10 sm:pt-12" aria-label="{{ 'nav.bulletin' | t(lang) }}">
   {% if anns | length %}
   {#- (since round 50) "On this page", before the posts (they are shown whole — the owner's design —, thousands of
-      pixels on a phone): each post's title, a link to it, then "The Area's e-mails" (#area-emails, after every post),
-      so where the e-mails are, and what comes before them, can be seen at once — only with two places or more to go to.
+      pixels on a phone): each post's title, a link to it, then "The committee's e-mails" and "The Area's e-mails"
+      (#committee-emails, #area-emails: after every post), so where the e-mails are, and what comes before them, can be
+      seen at once — only with two places or more to go to.
       A post that ends (data-gv-expire, as its own item) leaves this list with it, and the list goes once fewer than two
       places are left in it (the arbitrary variant: no two shown items — GV.expire hides an item with `hidden`; where
       :has() is missing it stays). Each title starts at the same place: the pinned post's pin, a blank of the same
-      width for the others, the e-mails' envelope. Not on paper (print:hidden; one post printed alone hides it too:
+      width for the others, the e-mails' envelopes. Not on paper (print:hidden; one post printed alone hides it too:
       committee.css "the bulletin on paper"). -#}
-  {%- if (anns | length) + (1 if ae.shown else 0) >= 2 %}
+  {%- if (anns | length) + (1 if ge.shown else 0) + (1 if ae.shown else 0) >= 2 %}
   <nav class="cm-ann-contents card mb-6 px-4 py-3 sm:px-5 print:hidden [&:not(:has(li:not([hidden])~li:not([hidden])))]:hidden" aria-labelledby="ann-contents-label">
     <p id="ann-contents-label" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">{% icon "list", "size-4 shrink-0" %} {{ "common.on_this_page" | t(lang) }}</p>
     <ol class="mt-1.5 grid" role="list">
@@ -109,9 +119,11 @@ pageScripts: ["/assets/js/committee.js"]
       {%- set cEnd = (a.extra.expires | fsDayEnd) if (a.extra and a.extra.expires) else "" %}
       <li{% if cEnd %} data-gv-expire="{{ cEnd }}"{% endif %}><a class="tap-link flex min-h-11 items-center gap-2 py-1 font-semibold text-ink no-underline hover:text-gv hover:underline" href="#{{ a._anchor }}"{% if a.lang and a.lang != lang and cTitle == a.title %} lang="{{ a.lang }}"{% endif %}>{% if a._pinned %}<span class="shrink-0 text-lv">{% icon "pin", "size-4" %}</span>{% else %}<span class="size-4 shrink-0" aria-hidden="true"></span>{% endif %}<span class="min-w-0">{{ cTitle }}</span></a></li>
       {%- endfor %}
-      {%- if ae.shown %}
-      <li><a class="tap-link flex min-h-11 items-center gap-2 py-1 font-semibold text-gv no-underline hover:underline" href="#area-emails"><span class="shrink-0">{% icon "mail", "size-4" %}</span><span class="min-w-0">{{ "committee.mail.title" | t(lang) }}</span> <span class="shrink-0" aria-hidden="true">↓</span></a></li>
+      {%- for m in [[ge.shown, "#committee-emails", "committee.group_mail.title"], [ae.shown, "#area-emails", "committee.mail.title"]] %}
+      {%- if m[0] %}
+      <li><a class="tap-link flex min-h-11 items-center gap-2 py-1 font-semibold text-gv no-underline hover:underline" href="{{ m[1] }}"><span class="shrink-0">{% icon "mail", "size-4" %}</span><span class="min-w-0">{{ m[2] | t(lang) }}</span> <span class="shrink-0" aria-hidden="true">↓</span></a></li>
       {%- endif %}
+      {%- endfor %}
     </ol>
   </nav>
   {%- endif %}
@@ -233,21 +245,28 @@ pageScripts: ["/assets/js/committee.js"]
   </div>
 </section>
 
-{#- ---------- The Area's e-mails (#area-emails, round 46) ----------
-    NETA 65's e-mails to its members, as its Mailchimp archive page lists them (scripts/sync/area_emails.py keeps every
-    one it has seen; db.area_emails → committee.js cmAreaEmails, with config/site.yml sources.area_emails): the
-    section's head with the Subscribe button (subscribe_url, a new tab), then one card — the newest `show` e-mails,
-    each its day and its subject linking the e-mail on Mailchimp (a new tab; "New" for one sent in the last 7 days:
-    build_data), the rest behind a native <details> "Show all N" (no script needed), and the link to the Area's own
-    archive. The subjects are the Area's words, in English: on /es/ each carries lang="en" and the line under the
-    heading says once that they are in English (and the newsletter's name in that line is lang="en"). With no
-    e-mails yet: one line, the button and the archive link. Left out only when there is nothing at all to show (no
-    e-mail, no button, no link — and then the hero has no button to it and the site search no entry for it:
-    eleventy/search-sections.js). Print: the list as it is (the button and "Show all" stay on the screen:
-    committee.css "the Area's e-mails"), and instead of the archive link — which cannot be followed on paper, and whose
-    Mailchimp address no one would type — this section's own short address to type in, where every e-mail and the
-    sign-up are ("Read them all and sign up online: grapevine.neta65.org/bulletin/#area-emails"; round 46's final
-    review, UX-6). -#}
+{#- ---------- The e-mails: the committee's own (#committee-emails, round 64) and the Area's (#area-emails, round 46) ----------
+    One kind of section for both (mailSection), the committee's first (the owner: "just above area emails"):
+      #committee-emails  what the committee sent to its own Google Group (config/site.yml links.google_group), as the
+                 group's public page lists it (scripts/sync/group_emails.py keeps every one it has seen; db.group_emails →
+                 committee.js cmGroupEmails, with sources.group_emails). Its button goes to /stay-updated/#group-email
+                 (this tab): the card there says what joining takes, and how to be added without a Google account. Its closing
+                 link opens the group's page.
+      #area-emails       NETA 65's e-mails to its members, as its Mailchimp archive page lists them (area_emails.py;
+                 db.area_emails → cmAreaEmails, with sources.area_emails). Its button is the Area's own sign-up form
+                 (subscribe_url, a new tab), its closing link the Area's archive.
+    Each: the section's head with the button, then one card — the newest `show` e-mails, each its day and its subject
+    linking the e-mail (a new tab; "New" for one sent in the last 7 days: build_data), the rest behind a native <details>
+    "Show all N" (no script needed), and the link to where they all are. The subjects are the sender's words, in English:
+    on /es/ each carries lang="en" and the line under the heading says once that they are in English (the names in that
+    line, Along the Vines and Notes and Notables, are lang="en"). With no e-mails yet: one line, the button and the
+    link. Left out only when there is nothing at all to show (no e-mail, no button, no link — and then the hero has no
+    button to it, "On this page" no line and the site search no entry for it: eleventy/search-sections.js). Told apart by
+    their eyebrows: "Our committee · E-mail" (the committee's green) and "NETA 65 · E-mail" (grape). Print: the lists as
+    they are (the buttons and "Show all" stay on the screen: committee.css "the Bulletin's e-mails"), and instead of the
+    closing link — which cannot be followed on paper, and whose address no one would type — each section's own short
+    address to type in, where every e-mail and the way to get them are ("Read them all and sign up online:
+    grapevine.neta65.org/bulletin/#area-emails"; round 46's final review, UX-6). -#}
 {%- macro mailRows(rows) %}
   {%- for m in rows %}
   <li class="cm-mail-row">
@@ -259,38 +278,58 @@ pageScripts: ["/assets/js/committee.js"]
   </li>
   {%- endfor %}
 {%- endmacro %}
-{% if ae.shown %}
-<section id="area-emails" class="container-page section pt-0 cm-mail" aria-labelledby="area-emails-title">
-  {% call ui.sectionHead("committee.mail.title" | t(lang), ("committee.mail.sub" | t(lang, { nn: mailNn })) + ((" " + ("committee.mail.in_english" | t(lang))) if lang != "en" else ""), "", "", "mail", { eyebrow: "committee.mail.eyebrow" | t(lang), tone: "text-grape", id: "area-emails-title", lang: lang }) %}
-    {%- if ae.subscribeUrl %}<a class="btn-primary cm-mail-sub" href="{{ ae.subscribeUrl }}" target="_blank" rel="noopener">{% icon "mail-plus", "size-4" %} {{ "committee.mail.subscribe" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>{% endif %}
+{#- mails: cmGroupEmails / cmAreaEmails (list, more, total). o: eyebrow, tone (the eyebrow's colour), title, sub (HTML);
+    get, getLabel (the button's address and words; "" none) and getExt (it opens a new tab); all, allLabel (the closing
+    link's: always a new tab; "" none) -#}
+{%- macro mailSection(id, mails, o) %}
+<section id="{{ id }}" class="container-page section pt-0 cm-mail" aria-labelledby="{{ id }}-title">
+  {#- (the eyebrow's "E-mail" is one piece: at larger text on a small phone its hyphen was a line's end, "E-/MAIL") #}
+  {%- set eyebrow = o.eyebrow | replace("E-mail", '<span class="cm-mail-glue">E-mail</span>') | safe %}
+  {% call ui.sectionHead(o.title, o.sub, "", "", "mail", { eyebrow: eyebrow, tone: o.tone, id: id + "-title", lang: lang }) %}
+    {%- if o.get %}<a class="btn-primary cm-mail-sub" href="{{ o.get }}"{% if o.getExt %} target="_blank" rel="noopener"{% endif %}>{% icon "mail-plus", "size-4" %} {{ o.getLabel }}{% if o.getExt %}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span>{% endif %}</a>{% endif %}
   {% endcall %}
   <div class="card cm-mail-card">
-    {%- if ae.total %}
-    <ol class="cm-mail-list" role="list">{{ mailRows(ae.list) }}
+    {%- if mails.total %}
+    <ol class="cm-mail-list" role="list">{{ mailRows(mails.list) }}
     </ol>
-    {%- if ae.more | length %}
+    {%- if mails.more | length %}
     <details class="cm-mail-more group/mail">
-      <summary class="cm-mail-toggle">{% icon "chevron-down", "size-4 shrink-0 transition group-open/mail:rotate-180" %}<span class="group-open/mail:hidden">{{ "committee.mail.show_all" | t(lang, { n: ae.total }) }}</span><span class="hidden group-open/mail:inline">{{ "committee.mail.show_fewer" | t(lang) }}</span></summary>
-      <ol class="cm-mail-list" role="list">{{ mailRows(ae.more) }}
+      <summary class="cm-mail-toggle">{% icon "chevron-down", "size-4 shrink-0 transition group-open/mail:rotate-180" %}<span class="group-open/mail:hidden">{{ "committee.mail.show_all" | t(lang, { n: mails.total }) }}</span><span class="hidden group-open/mail:inline">{{ "committee.mail.show_fewer" | t(lang) }}</span></summary>
+      <ol class="cm-mail-list" role="list">{{ mailRows(mails.more) }}
       </ol>
     </details>
     {%- endif %}
     {%- else %}
     <p class="cm-mail-none">{{ "committee.mail.none" | t(lang) }}</p>
     {%- endif %}
-    {%- if ae.archiveUrl %}
+    {%- if o.all %}
     {#- (the arrow inside the words, glued to the last one — cm-mail-glue, committee.css, as the shop's links do: on a
         phone it never wraps onto a line of its own — a no-break space does not hold it in Chrome; a margin, not a
         space, sets it apart, so the underline stops at the last letter) #}
-    {%- set archWords = ("committee.mail.archive" | t(lang)).split(" ") %}
-    <p class="cm-mail-foot print:hidden"><a class="link tap-link inline-flex items-center gap-1.5" href="{{ ae.archiveUrl }}" target="_blank" rel="noopener">{% icon "archive", "size-4 shrink-0" %}<span>{% if archWords.length > 1 %}{{ archWords.slice(0, -1).join(" ") }} {% endif %}<span class="cm-mail-glue">{{ archWords | last }}{% icon "arrow-up-right", "ml-1 inline-block size-3.5 align-[-0.15em]" %}</span></span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a></p>
+    {%- set allWords = o.allLabel.split(" ") %}
+    <p class="cm-mail-foot print:hidden"><a class="link tap-link inline-flex items-center gap-1.5" href="{{ o.all }}" target="_blank" rel="noopener">{% icon "archive", "size-4 shrink-0" %}<span>{% if allWords.length > 1 %}{{ allWords.slice(0, -1).join(" ") }} {% endif %}<span class="cm-mail-glue">{{ allWords | last }}{% icon "arrow-up-right", "ml-1 inline-block size-3.5 align-[-0.15em]" %}</span></span><span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a></p>
     {%- endif %}
-    {#- on paper only: where to find them all (and the sign-up) — this section's address, to type in -#}
-    {%- set paperAddr = (pageAbs | cmShortUrl) + '#area-emails' %}
-    <p class="cm-mail-foot cm-mail-paper hidden print:block">{{ ("committee.mail.paper_sub" if ae.subscribeUrl else "committee.mail.paper") | t(lang) }} <span class="font-semibold" translate="no">{{ paperAddr }}</span></p>
+    {#- on paper only: where to find them all (and how to get them) — this section's address, to type in -#}
+    <p class="cm-mail-foot cm-mail-paper hidden print:block">{{ ("committee.mail.paper_sub" if o.get else "committee.mail.paper") | t(lang) }} <span class="font-semibold" translate="no">{{ (pageAbs | cmShortUrl) + "#" + id }}</span></p>
   </div>
 </section>
-{% endif %}
+{%- endmacro %}
+{% if ge.shown -%}
+{{ mailSection("committee-emails", ge, {
+  eyebrow: "committee.group_mail.eyebrow" | t(lang), tone: "text-vine", title: "committee.group_mail.title" | t(lang),
+  sub: ("committee.group_mail.sub" | t(lang, { name: mailAv })) + ((" " + ("committee.group_mail.in_english" | t(lang))) if lang != "en" else ""),
+  get: (ge.joinUrl | lurl(lang)) if ge.joinUrl else "", getLabel: "committee.group_mail.get" | t(lang),
+  all: ge.groupUrl, allLabel: "committee.group_mail.archive" | t(lang)
+}) }}
+{%- endif %}
+{% if ae.shown -%}
+{{ mailSection("area-emails", ae, {
+  eyebrow: "committee.mail.eyebrow" | t(lang), tone: "text-grape", title: "committee.mail.title" | t(lang),
+  sub: ("committee.mail.sub" | t(lang, { nn: mailNn })) + ((" " + ("committee.mail.in_english" | t(lang))) if lang != "en" else ""),
+  get: ae.subscribeUrl, getLabel: "committee.mail.subscribe" | t(lang), getExt: true,
+  all: ae.archiveUrl, allLabel: "committee.mail.archive" | t(lang)
+}) }}
+{%- endif %}
 
 {#- ---------- For committee members (collapsed): how to post to the bulletin ---------- -#}
 <div class="container-page">

@@ -535,7 +535,7 @@ class Wiring(unittest.TestCase):
 
     def test_the_pages_read_it(self):
         db = (ROOT / "src" / "_data" / "db.js").read_text(encoding="utf-8")
-        self.assertRegex(db, r'"writers_archive", "area_emails",\n\];')
+        self.assertRegex(db, r'const FILES = \[[^\]]*"area_emails",[^\]]*\];')
         status = (ROOT / "src" / "pages" / "status.njk").read_text(encoding="utf-8")
         self.assertIn('area_emails: "mail"', status, "its icon on /status/")
         from nodejs import run_js
@@ -694,8 +694,8 @@ class Pages(unittest.TestCase):
                              "the newsletter's English name marked on /es/")
 
     def test_the_hero_jumps_there(self):
-        """The section comes after every post (thousands of pixels down on a phone): the hero's second button jumps
-        to it — only while there is a section to jump to."""
+        """The section comes after every post (thousands of pixels down on a phone): a button of the hero's jumps to it —
+        only while there is a section to jump to."""
         for case in ("emails", "none"):
             for pg, lang in self.each(case):
                 hero = pg[pg.index('class="hero-actions"'):]

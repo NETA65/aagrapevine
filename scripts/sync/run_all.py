@@ -17,7 +17,8 @@
     python -m scripts.sync.run_all --refresh             # the midday and evening refreshes (a schedule's quick
                                                          #   run): --quick plus REFRESH_ALSO — Instagram's
                                                          #   removal re-check, with its quick options, and
-                                                         #   the Area's e-mails (one request)
+                                                         #   the Area's and the committee's e-mails (one
+                                                         #   request each)
     python -m scripts.sync.run_all --morning             # the morning refresh the Morning check starts
                                                          #   (new day + daily quote by 5:30 AM Central):
                                                          #   --quick with the quote read second, plus the
@@ -30,7 +31,8 @@ Order: drive, announcements, podcasts, youtube, instagram, articles, editorial, 
 shop (Book of the Month + subscription prices, ~15 requests), audio_project (the record-your-story
 phone lines of Grapevine and La Viña, 3 requests), meetings (Grapevine meetings from
 the intergroups' meeting lists, one request per list), events_external, area_emails (the Area's e-mails: NETA 65's
-Mailchimp archive page, one request), writers_archive (the owner's
+Mailchimp archive page, one request), group_emails (the committee's e-mails: its Google Group's page, one
+request), writers_archive (the owner's
 archive files in content/archive — no request), quote (Grapevine's and La
 Viña's daily quote, one request per home page; as late as possible, so a full run GitHub starts on time
 (07:17 UTC = 1:17 AM CST) is more likely to find the new one — except in the morning refresh, which reads it right after
@@ -61,8 +63,8 @@ from .common import (RAW_DIR, UnreadableRaw, get_logger, load_config, load_raw, 
 log = get_logger("run_all")
 
 MODULES = ["drive", "announcements", "podcasts", "youtube", "instagram", "articles", "editorial",
-           "weekly_open", "shop", "audio_project", "meetings", "events_external", "area_emails", "writers_archive",
-           "quote", "crawl"]
+           "weekly_open", "shop", "audio_project", "meetings", "events_external", "area_emails", "group_emails",
+           "writers_archive", "quote", "crawl"]
 RAW_NAME = {"crawl": "pdfs"}            # module → data/raw/<name>.json it writes (default: same name)
 RAW_ALSO = {"announcements": ("manual_events",)}    # … and the other raw files it writes
 
@@ -88,12 +90,13 @@ QUICK_ARGS = {
 # re-check, so every kept post is looked up about once a week, spread over the day's three runs (config/site.yml
 # sources.instagram says the numbers). The Area's e-mails (round 46): the one archive page — an e-mail the Area sends
 # in the morning is on /bulletin/ the same day (the morning refresh stays lean for its 5:30 AM goal: it never asks
-# an outside site that may be slow; a push asks only when it changed sources.area_emails.archive_url). --refresh
-# itself is never a push's or a morning's run, nor a quick run by hand — but a push whose plan adds `--also
-# instagram` (it changed content/instagram.yml or sources.instagram) gets the same QUICK_ARGS, so it sweeps too (up
-# to recheck_per_quick_run more look-ups). They stay FULL_ONLY sources: their fresh `attempted` never moves
-# status.json full_update (build_data --keep-full-update).
-REFRESH_ALSO = ("instagram", "area_emails")
+# an outside site that may be slow; a push asks only when it changed sources.area_emails.archive_url). The committee's
+# own e-mails (round 64), the same way: the page of its Google Group, one request. --refresh itself is never a push's
+# or a morning's run, nor a quick run by hand — but a push whose plan adds `--also instagram` (it changed
+# content/instagram.yml or sources.instagram) gets the same QUICK_ARGS, so it sweeps too (up to recheck_per_quick_run
+# more look-ups). They stay FULL_ONLY sources: their fresh `attempted` never moves status.json full_update
+# (build_data --keep-full-update).
+REFRESH_ALSO = ("instagram", "area_emails", "group_emails")
 # --morning (Website update's MORNING mode, started by the Morning check so the new day and the daily
 # quote are on the site by 5:30 AM Central): the --quick sources with their quick options — the daily
 # quote, the reason for the run, read right after the bulletin — plus, on these days of the month
@@ -388,8 +391,8 @@ def main(argv: list[str] | None = None) -> int:
                          "never crawl) — a push that changed what they read")
     ap.add_argument("--refresh", action="store_true",
                     help=f"a schedule's midday or evening refresh: --quick, plus {', '.join(REFRESH_ALSO)} "
-                         "with their quick options (Instagram: a part of its removal re-check; the Area's e-mails: "
-                         "one request)")
+                         "with their quick options (Instagram: a part of its removal re-check; the Area's and the "
+                         "committee's e-mails: one request each)")
     ap.add_argument("--morning", action="store_true",
                     help="the morning refresh (the Morning check's): --quick, plus on the 1st and the 15th of "
                          "the month (Central) the monthly sources — " + "; ".join(

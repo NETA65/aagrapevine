@@ -1623,6 +1623,30 @@
     "en": "The committee's announcements are now on our Bulletin:",
     "es": "Los anuncios del comité ahora están en nuestro Boletín:"
   },
+  "committee.group_mail.eyebrow": {
+    "en": "Our committee · E-mail",
+    "es": "Nuestro comité · Correo"
+  },
+  "committee.group_mail.title": {
+    "en": "The committee's e-mails",
+    "es": "Correos del comité"
+  },
+  "committee.group_mail.sub": {
+    "en": "What we send to our e-mail group: {name} every month, the monthly digest and news as it happens.",
+    "es": "Lo que enviamos a nuestro grupo de correo: {name} cada mes, el resumen mensual y noticias en cuanto salen."
+  },
+  "committee.group_mail.in_english": {
+    "en": "They are written in English, most of them with a part in Spanish.",
+    "es": "Están en inglés, casi siempre con una parte en español."
+  },
+  "committee.group_mail.get": {
+    "en": "Get the committee's e-mails",
+    "es": "Recibe los correos del comité"
+  },
+  "committee.group_mail.archive": {
+    "en": "All e-mails in our Google group",
+    "es": "Todos los correos en nuestro grupo de Google"
+  },
   "committee.mail.eyebrow": {
     "en": "NETA 65 · E-mail",
     "es": "NETA 65 · Correo"

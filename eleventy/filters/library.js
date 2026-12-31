@@ -77,7 +77,7 @@ import { meetingTitleParts } from "./media.js"; // a weekly open meeting episode
 import { windowKeys, monthModel, monthLabel, nowDate } from "./monthly.js"; // the month toolkits (/monthly/<YYYY-MM>/)
 import { shopBotm, shopBooks, shopSpecialty, shopOffers, shopPriceChanges } from "./shop.js"; // /shop/'s offers, as the page shows them
 import { pwArchiveItems } from "./published.js"; // the Texas writers archive (/published/#archive), as the page lists it
-import { areaEmails } from "./committee.js"; // the Bulletin's "The Area's e-mails" (#area-emails): its section shows with something in it
+import { areaEmails, groupEmails } from "./committee.js"; // the Bulletin's two lists of e-mails (#committee-emails, #area-emails): each section shows with something in it
 import orientationData from "../../src/_data/orientation.js"; // GVR / RLV 101 lessons (config/orientation.yml)
 import historyData from "../../src/_data/history.js"; // the history's milestones (config/history.yml): /about/'s section shows with them
 import siteLanguages from "../../src/_data/languages.js"; // the site's languages (the event pages' plan pairs them)
@@ -1200,9 +1200,11 @@ export function searchIndex(db, nav, lang, helpers, site, extra = {}) {
   safely("sections", () => {
     let history = null;
     try { history = historyData(); } catch { history = null; } // (a file the build itself refuses: its page says so)
-    // (mail: what the Bulletin's "The Area's e-mails" shows — bulletin.njk leaves the section out when it has nothing)
+    // (mail, groupMail: what the Bulletin's "The Area's e-mails" and "The committee's e-mails" show — bulletin.njk leaves
+    // a section out when it has nothing)
     // (links: config/site.yml `links` — round 51's groups and Read Aloud note show only with theirs set)
-    const ctx = { orientation: orientationData(), history, mail: areaEmails(db && db.area_emails, site), links: site && site.links };
+    const ctx = { orientation: orientationData(), history, mail: areaEmails(db && db.area_emails, site),
+      groupMail: groupEmails(db && db.group_emails, site), links: site && site.links };
     for (const sec of SEARCH_SECTIONS) {
       if (!seenPage.has(sec.page)) continue;
       if (typeof sec.shown === "function" && !sec.shown(ctx)) continue; // (the page leaves it out: nothing to find)

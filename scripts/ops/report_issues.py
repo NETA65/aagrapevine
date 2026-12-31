@@ -103,6 +103,12 @@ def report_sources() -> None:
         "area_emails": "open the Area's e-mail archive page (config/site.yml → sources.area_emails → archive_url) in a "
                        "browser: if the Area moved its Mailchimp list, its webmaster can give the new address to paste "
                        "there. The e-mails found before stay on the Bulletin page; archive_url: \"\" stops the reading.",
+        "group_emails": "open the committee's Google Group (config/site.yml → links → google_group) in a private browser "
+                        "window: its conversations must open without signing in (the group's settings: who can view "
+                        "conversations → anyone on the web). If they do, Google changed the page or refuses the site's "
+                        "robot (the problem reported then says HTTP 403 or 429): send this issue to whoever helps "
+                        "with the website. The e-mails found before stay on the Bulletin page; "
+                        "sources.group_emails → read: false stops the reading.",
         "writers_archive": "check the newest file in content/archive: it must keep the archive's columns, and a "
                            "file much smaller than the one used before is not used (the run summary's \"CSV "
                            "file to fix\" line says which). The archive already on the site stays meanwhile.",

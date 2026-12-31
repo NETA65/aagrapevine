@@ -869,16 +869,17 @@
   .cm-original > summary::-webkit-details-marker { display: none; }
   .cm-original[open] { padding-bottom: 0.75rem; }
 
-  /* ---------- the Area's e-mails (/bulletin/#area-emails, round 46) ----------
-     One card under the section's head (ui.sectionHead, its Subscribe button on the right — under the words on a
+  /* ---------- the Bulletin's e-mails: the committee's (/bulletin/#committee-emails, round 64) and the Area's
+     (#area-emails, round 46), two sections of one kind (bulletin.njk mailSection) ----------
+     One card under the section's head (ui.sectionHead, its button on the right — under the words on a
      phone): a row per e-mail, its day in a column of its own (7.5rem, tabular digits) and its subject beside it;
      where the two do not fit side by side (a phone, larger text) the subject goes under the day (.cm-mail-main
      wraps; the arrow stays beside them, never on a line of its own — on the narrowest cards it steps aside and the
      subject takes the link colour and underline instead). The whole row opens the e-mail (the subject's
      link stretched over it: ::after) and shows that it leads elsewhere (the arrow at its end; "opens a new tab" for
      screen readers is in the link). "Show all N" (a native <details>)
-     puts the rest under the first ones; the link to the Area's archive closes the card. On paper: the rows, without
-     the button, the toggle (a closed "Show all" not at all; an opened one prints its rows) and the archive link — in
+     puts the rest under the first ones; the link to where they all are closes the card. On paper: the rows, without
+     the button, the toggle (a closed "Show all" not at all; an opened one prints its rows) and that link — in
      its place the section's own address to type in (.cm-mail-paper, bulletin.njk), never alone on a sheet. */
   /* (clip: a row's hover colour keeps the card's round corners; the toggle's focus ring is drawn inside it) */
   .cm-mail-card { overflow: clip; container: cm-mail / inline-size; }
@@ -913,8 +914,8 @@
   @media (width >= 40rem) { .cm-mail-toggle { padding-inline: 1.75rem; } }
   .cm-mail-none { padding: 1rem 1.25rem; color: var(--c-muted); }
   .cm-mail-foot { padding: 0.75rem 1.25rem; border-top: 1px solid var(--c-line); font-size: 0.875rem; }
-  /* the archive link's arrow and its last word (bulletin.njk): one unbreakable piece — a class of its own, not the
-     whitespace-nowrap utility, which larger text undoes (main.css) */
+  /* the closing link's arrow and its last word, and "E-mail" in the eyebrow (bulletin.njk): one unbreakable piece each —
+     a class of its own, not the whitespace-nowrap utility, which larger text undoes (main.css) */
   .cm-mail-glue { white-space: nowrap; }
   .cm-mail-card > .cm-mail-foot:first-child { border-top: 0; }
   @media (width >= 40rem) { :is(.cm-mail-none, .cm-mail-foot) { padding-inline: 1.75rem; } }

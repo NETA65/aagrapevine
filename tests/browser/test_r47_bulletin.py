@@ -161,7 +161,7 @@ SAYS_BEFORE = "() => { window.__printed = 0; window.print = function () { window
 STATE = """() => ({ print: document.documentElement.getAttribute('data-print'), title: document.title,
   printing: [...document.querySelectorAll('.cm-ann-printing')].map((li) => li.querySelector('article').id),
   focus: document.activeElement && document.activeElement.getAttribute('data-ann-print') })"""
-HEADS = r"""() => [...document.querySelectorAll('.cm-ann-main > h2, .cm-md :is(h3, h4, h5, h6), #area-emails-title')]
+HEADS = r"""() => [...document.querySelectorAll('.cm-ann-main > h2, .cm-md :is(h3, h4, h5, h6), #committee-emails-title, #area-emails-title')]
   .map((e) => e.textContent.replace(/#\s*$/, '').replace(/\s+/g, ' ').trim())"""
 
 
@@ -427,7 +427,7 @@ class WholePage(Base):
                         titles = [self.title_of(page, a) for a in ANCHORS]
                         heads = page.evaluate(HEADS)
                         wheres = page.evaluate("() => [...document.querySelectorAll('.cm-ann-where-addr')].map((e) => e.textContent)")
-                        mail = page.evaluate("() => !!document.getElementById('area-emails-title')")
+                        mails = page.evaluate("() => ['committee', 'area'].filter((k) => document.getElementById(k + '-emails-title'))")
                         sheets = print_pdf(page, paper)
                         qr = page.evaluate("() => document.querySelectorAll('.cm-ann-qr > svg').length")
                     finally:
@@ -437,8 +437,11 @@ class WholePage(Base):
                     self.assertEqual(at, sorted(at), "every post, one after the other")
                     for w in wheres:
                         self.assertIn(squash(w), every, "each with its own address")
-                    if mail:
-                        self.assertGreater(every.index(squash(t("committee.mail.title", lang))), at[-1], "then the Area's e-mails")
+                    # then the e-mails: the committee's own (round 64), then the Area's (each by its title's place)
+                    for k in mails:
+                        words = t({"committee": "committee.group_mail.title", "area": "committee.mail.title"}[k], lang)
+                        at.append(every.find(squash(words), at[-1]))
+                        self.assertGreater(at[-1], 0, f"then {words}")
                     for key in ("common.copy_link", "committee.ann.print", "committee.ann.how_title"):
                         self.assertNotIn(squash(t(key, lang)), every, key)
                     self.assertNotIn(squash(t("site.tagline", lang)), every, "the one-post head stays off a whole page")

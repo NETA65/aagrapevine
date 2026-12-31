@@ -87,6 +87,11 @@ sources:
     archive_url: "https://us20.campaign-archive.com/home/?u=1&id=2"
     subscribe_url: "https://example.list-manage.com/subscribe?u=1&id=2"
     show: 10
+  group_emails:
+    read: true
+    show: 10
+links:
+  google_group: "https://groups.google.com/g/example-group"
 lavina_weekly_open:
   enabled: true
   day: "thursday"   # every week

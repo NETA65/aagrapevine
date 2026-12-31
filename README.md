@@ -346,7 +346,8 @@ some mornings the quote may arrive after 5:30 AM.
 The **full update** (every source, the PDF search) runs every night on GitHub's own schedule, and two short
 runs, the **midday refresh** and the **evening refresh**, bring the day's Drive files, bulletin posts, podcasts
 and archive files during the day (and each runs a part of Instagram's removal re-check: its two profile pages and a
-few post look-ups — and reads the Area's e-mail archive page for `/bulletin/#area-emails`). GitHub starts timed runs hours late, so all three are scheduled about 4 hours
+few post look-ups — and reads the Area's e-mail archive page for `/bulletin/#area-emails` and our own Google Group's
+page for `/bulletin/#committee-emails`). GitHub starts timed runs hours late, so all three are scheduled about 4 hours
 early — 2:17 AM, 7:07 AM and 3:07 PM Central in summer (CDT; an hour earlier in winter, CST: 1:17 AM, 6:07 AM,
 2:07 PM). In November 2026 GitHub was 4 to 12 hours late: they started around 9:30 AM to 1:30 PM, 1 to 6 PM and
 6 to 11 PM Central.
@@ -379,6 +380,8 @@ update (started by hand)" … (a run started by a saved change carries the chang
 | **Reunión abierta semanal de Alcohólicos Anónimos de La Viña** (La Viña's podcast of its weekly open meeting, in Spanish, from November 2026; `lvo` under `sources.podcasts`) | Every recorded meeting, playable on the site, each called by the meeting's date its description gives ("Reunión del 5 de noviembre de 2026" — the feed's titles carry none) | **Listen** (linked from its card on **Meetings**) |
 | **YouTube** (@AAGrapevine — Grapevine *and* La Viña videos) | Every video, playable on the site | **Watch** (La Viña's Spanish playlists also show on **Listen** as *Spoken stories from La Viña* / *Historias habladas de La Viña* — [Listen and Watch](#listen-and-watch)) |
 | **Instagram** (@alcoholicsanonymous_gv, @alcoholicosanonimos_lv) | Newest posts — see [section 9](#9-instagram-how-the-site-reads-it-please-read) | **Instagram** |
+| **The committee's e-mails** (the public page of our Google Group, `links:` → `google_group`) | The subject, the day and the link of each e-mail we send to the group — never a name, an address or the text ([how to take one off](#the-committees-e-mails-our-google-group)) | **Bulletin** (*The committee's e-mails*), What's New, the RSS feeds |
+| **The Area's e-mails** (NETA 65's Mailchimp archive page) | The subject, the day and the link of each e-mail NETA 65 sends | **Bulletin** (*The Area's e-mails*), What's New, the RSS feeds |
 | **Committee Google Drive** | Reports, notes, slides, workshops, forms, photo albums, the Grapevine and La Viña magazine covers (`photos/AAGrapevine_covers`, `photos/AALavina_covers`); dated flyers → events; docs in *bulletin* → bulletin posts | **Documents · Photos · Events · Bulletin** |
 | **Editorial calendar** (Grapevine), **yearly themes** (La Viña: the "Temas de LV" document on aalavina.org/recursos) and suggested topics (both: La Viña's *temas sugeridos*; the departments and "always in need of" topics Grapevine's /contribute page names) | Upcoming themes and story deadlines of both magazines, and the topics they take any time | **Contribute** (also the monthly toolkit, the district report, Home and the workshop presentations; the story recorder's topic list; the [story deadlines calendar](#calendar-files-story-deadlines-and-reminders), `/deadlines.ics`) |
 | **Grapevine Weekly Open meeting** (web page) | Current day, time and Zoom details (its full join link and its flyer: `grapevine_weekly_open:` in the settings) | **Meetings** (a card on **Events**, with Join on Zoom but without the meeting ID and passcode) |
@@ -1040,6 +1043,7 @@ Common changes:
 | How long the daily PDF search runs | `sources:` → `crawler:` → `minutes_per_run` (default 40; **`0` pauses the PDF search** — everything else keeps updating) |
 | Instagram: official method only | `sources:` → `instagram:` → `anonymous: false` (see [section 9](#9-instagram-how-the-site-reads-it-please-read)) |
 | Another website's calendar on the Events page | `sources:` → `ics_feeds:` (instructions in the comments there) |
+| The committee's e-mails on the Bulletin page (`/bulletin/#committee-emails`, right above the Area's, since the end of December 2026: what we send to our own Google Group, read by the robot; each e-mail is also on What's New and in the RSS feeds) | `sources:` → `group_emails:` → `read` (`false` stops the reading; the e-mails found before stay), `show` (how many before *Show all*); the group itself is `links:` → `google_group` — see [The committee's e-mails](#the-committees-e-mails-our-google-group) and [how-to/settings.md](how-to/settings.md#36-sources--what-the-robot-reads) |
 | The Area's e-mails on the Bulletin page (`/bulletin/#area-emails`, since December 2026: NETA 65's Mailchimp archive, read by the robot; the sign-up button — since round 51 each e-mail is also on What's New and in the RSS feeds) | `sources:` → `area_emails:` → `archive_url` (`""` stops the reading), `subscribe_url` (`""`: no button), `show` (how many before *Show all*) — see [how-to/settings.md](how-to/settings.md#36-sources--what-the-robot-reads) |
 | Monthly digest: stories per magazine issue / items per section | `digest:` → `highlights`, `per_section` |
 | New prices AA Grapevine announced (subscriptions, books) | `price_changes:` — see [below](#when-grapevine-announces-new-prices) |
@@ -1618,6 +1622,27 @@ flyer or one date of a monthly series: [content/events/README.md → Cancelled](
 [content/events/README.md → Its own page](content/events/README.md#its-own-page-automatic) says what it shows for
 each kind of event. When the site takes an event for the wrong kind (the wrong presentation or links on its page),
 add `type:` to the file.
+
+### The committee's e-mails (our Google Group)
+
+Every e-mail we send to our Google Group is listed on the Bulletin page by itself: **The committee's e-mails**
+(`/bulletin/#committee-emails`), under the posts and right above *The Area's e-mails*. Nobody types anything. Each line
+is the day and the subject, and opens the e-mail in the group.
+
+- **When:** the robot looks at the group three times a day (the nightly update, the midday refresh and the evening
+  refresh), so a new e-mail is usually there the same day, else the next. To see it sooner, run the update by hand with every box
+  empty ([section 7](#7-running-the-update-right-now)).
+- **Waiting for your approval:** an e-mail under **Pending** in the group is not public, so it is not on the site. Once
+  you approve it, the next look lists it.
+- **Take one off:** delete the conversation in the Google Group. The next look takes it off the Bulletin, What's New and
+  the RSS feeds. (When nothing is left in the group, or most of a long list goes at once, the site waits 12 hours to be
+  sure. One that is older than everything the group's first page shows needs one more step:
+  [how-to/automatic-sources.md](how-to/automatic-sources.md#315c-the-committees-e-mails-since-december-2026).)
+- **Stop it:** `config/site.yml` → `sources:` → `group_emails:` → `read: false`. The e-mails found before stay on the page.
+- **Keep the group open to read:** in the group's settings, *Who can view conversations* must stay **Anyone on the web**.
+  Otherwise the site cannot read it, and visitors could not open the e-mails either.
+- **What the site keeps:** the subject, the day and time, and the link. Never who sent it, an address or the text — but a
+  subject is public, so keep people's full names out of it.
 
 ### When an assembly's details are final
 
@@ -2840,7 +2865,8 @@ under "Committee", committee shorthand in the menus and about 250 KB of fonts on
 - **Stay updated** (`/stay-updated/`, `/es/stay-updated/`) gathers every way to keep up: since round 51 first the
   two groups to join (`#groups`, La Viña's first on `/es/`) — the committee's own e-mail group on Google Groups
   (announcements only: only the committee posts; anyone can ask to join with a Google account, or write to the
-  committee to be added without one, and anyone can read the past posts) and "LA VIÑA", the WhatsApp group the La
+  committee to be added without one, and anyone can read the past posts — since round 64 its card's *Past e-mails* opens
+  our Bulletin's list of them) and "LA VIÑA", the WhatsApp group the La
   Viña office runs (in Spanish; its card says the other members may see your phone number) —, then the monthly
   digest (read it, or ask the chair to send it each month — a ready-made message to the committee's address; to stop
   it, write to the same address), the calendars to subscribe to (events, story deadlines), this month's dates and the

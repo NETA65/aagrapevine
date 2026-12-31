@@ -86,7 +86,7 @@ empty instead (usually 12 to 25 minutes; listed as **Full update (started by han
 ### Check that everything is healthy (2 minutes)
 
 1. **Actions** tab: the newest *Website update* run has a green ✓.
-2. **Status page**: it says **17/17 sources up to date** (Spanish: *17/17 fuentes al día*).
+2. **Status page**: it says **18/18 sources up to date** (Spanish: *18/18 fuentes al día*).
 3. **Issues** tab: there is no open issue called **"A content source has stopped updating"** or **"The website
    update keeps failing"**. (An open **"A magazine cover is missing"** is no fault of the site: it is a to-do — save
    the new issue's cover in the committee's Drive, as it says (8.6).)
@@ -194,7 +194,7 @@ or more hours late starts after the morning refresh is live, in summer and in wi
 | Schedule (UTC) | Workflow | On time, summer (CDT) | On time, winter (CST) | Really started (November 2026, CST) | What it does |
 |---|---|---|---|---|---|
 | `17 7 * * *` | Website update, **nightly full update** | 2:17 AM | 1:17 AM | ~9:30 AM–1:30 PM | every source + the PDF search |
-| `7 12 * * *` | Website update, **midday refresh** (quick) | 7:07 AM | 6:07 AM | ~1–6 PM | Drive, bulletin, events files, podcasts, daily quote, writers archive files; Instagram's removal re-check (its two profile pages and up to `recheck_per_quick_run` look-ups); the Area's e-mails (one page) |
+| `7 12 * * *` | Website update, **midday refresh** (quick) | 7:07 AM | 6:07 AM | ~1–6 PM | Drive, bulletin, events files, podcasts, daily quote, writers archive files; Instagram's removal re-check (its two profile pages and up to `recheck_per_quick_run` look-ups); the Area's e-mails and the committee's (one page each) |
 | `7 20 * * *` | Website update, **evening refresh** (quick) | 3:07 PM | 2:07 PM | ~6–11 PM | the same as the midday refresh |
 | `25 0-11,19-23 * * *` | Morning check (new day by 5:30 AM): GitHub's schedule, **the main way** while no morning alarm is set up | :25 past every hour, 2:25 PM–6:25 AM | 1:25 PM–5:25 AM | only 2–3 of them a day in November 2026 (GitHub drops the others), mostly late in the evening or after midnight | checks the live site; a run that comes from 8:15 PM Central waits until 2:00 AM (job *wait*), then puts the new day and the quotes up — any one late evening firing is enough; an on-time one in the afternoon finds the work done |
 | `7 8,11,14,17,20 1-3 * *` | Monthly e-mail digest | 3:07 AM–3:07 PM | 2:07 AM–2:07 PM | — | acts only from 7 AM Central on the 1st–3rd, once a month |
@@ -219,8 +219,8 @@ The step *Decide what to sync* (in the first job, after the set-up steps) picks 
 | Mode | Started by | Reads | Translation box | Step box | Typical | Data commit message |
 |---|---|---|---|---|---|---|
 | **morning** | the Morning check, or **morning** ticked | Google Drive (5-minute box), `content/bulletin` + `content/events`, the daily quote (right after the bulletin), the podcasts, the writers archive files. On the 1st also the new magazine issues and the shop; on the 15th the shop (Book of the Month) | 5 min | 20 min | ~3 min | `chore(data): morning refresh with the daily quotes of Oct 6 2026-10-06 [skip ci]` (each magazine whose quote changed, by the quote's own day: `… with the Grapevine quote of Oct 6 and the La Viña quote of Oct 5 2026-10-06 [skip ci]`; no new quote: `chore(data): morning refresh 2026-10-06 [skip ci]`) |
-| **quick** | a push to a watched file; **skip_crawl** ticked; every schedule but `17 7 * * *` (the midday `7 12 * * *` and the evening `7 20 * * *` refresh) | Google Drive, `content/bulletin` + `content/events`, the podcasts (no feed discovery), the writers archive files (`content/archive`), the daily quote; on a schedule (the midday and evening refresh) also Instagram's removal re-check (its two profile pages and up to `recheck_per_quick_run` look-ups) and the Area's e-mails (its one archive page: `run_all --refresh`) — and, for a push, the sources only the full update reads whose own input the push changed (below; Instagram only when the push changed its input) | 40 min | 90 min | ~3 min (~5 when it tests a change of the code) | push: `chore(data): content sync after settings/content change 2026-10-02 [skip ci]`; midday: `chore(data): midday refresh …`; evening: `chore(data): evening refresh …`; by hand: `chore(data): quick refresh …` |
-| **full** | the `17 7 * * *` schedule; *Run workflow* with no box ticked; the Morning check on the 1st or after 30 hours without one | every source: the 15 sync modules plus the PDF search (`crawl`), time-boxed by `crawl_minutes` (normally 40; `0` skips it) | 40 min (10 on a 300-minute crawl) | 130 min with a 40-minute crawl (at most 345) | ~12–25 min | `chore(data): daily content sync 2026-10-02 [skip ci]` |
+| **quick** | a push to a watched file; **skip_crawl** ticked; every schedule but `17 7 * * *` (the midday `7 12 * * *` and the evening `7 20 * * *` refresh) | Google Drive, `content/bulletin` + `content/events`, the podcasts (no feed discovery), the writers archive files (`content/archive`), the daily quote; on a schedule (the midday and evening refresh) also Instagram's removal re-check (its two profile pages and up to `recheck_per_quick_run` look-ups) and the Area's and the committee's e-mails (one page each: `run_all --refresh`) — and, for a push, the sources only the full update reads whose own input the push changed (below; Instagram only when the push changed its input) | 40 min | 90 min | ~3 min (~5 when it tests a change of the code) | push: `chore(data): content sync after settings/content change 2026-10-02 [skip ci]`; midday: `chore(data): midday refresh …`; evening: `chore(data): evening refresh …`; by hand: `chore(data): quick refresh …` |
+| **full** | the `17 7 * * *` schedule; *Run workflow* with no box ticked; the Morning check on the 1st or after 30 hours without one | every source: the 16 sync modules plus the PDF search (`crawl`), time-boxed by `crawl_minutes` (normally 40; `0` skips it) | 40 min (10 on a 300-minute crawl) | 130 min with a 40-minute crawl (at most 345) | ~12–25 min | `chore(data): daily content sync 2026-10-02 [skip ci]` |
 
 The date in the message is the run's Central date, and always the end of the message, before `[skip ci]` (the
 morning refresh names its quotes by their own day before it: the step compares each magazine's quote in
@@ -254,7 +254,7 @@ source). Its log says `Also run, owed since they last ran: …` or `No other sou
 |---|---|
 | `content/instagram.yml` | `instagram` (without the look-ups of each post's own page: a picture or caption the accounts' pages did not give waits for the next full update) |
 | `data/geo/texas_places.json` | `meetings` (which meetings are in our Area) |
-| a source's own script, `scripts/sync/<source>.py` (since October 2026) | that source — `editorial.py` → `editorial`, `meetings.py` → `meetings`, and so on for `youtube`, `instagram`, `weekly_open`, `audio_project`, `events_external`, `area_emails` (a fixed or taught parser shows its result at once; shared code such as `common.py` or `build_data.py` adds nothing) |
+| a source's own script, `scripts/sync/<source>.py` (since October 2026) | that source — `editorial.py` → `editorial`, `meetings.py` → `meetings`, and so on for `youtube`, `instagram`, `weekly_open`, `audio_project`, `events_external`, `area_emails`, `group_emails` (a fixed or taught parser shows its result at once; shared code such as `common.py` or `build_data.py` adds nothing) |
 | `config/site.yml` → `sources.youtube` | `youtube` (the channels' feeds; the full listing of older videos stays in the full update) |
 | `config/site.yml` → `sources.instagram` | `instagram` |
 | `config/site.yml` → `sources.grapevine.contribute`, `sources.lavina.contribute`, `themes_page`, `rlv_resources`, `themes_link` | `editorial` |
@@ -263,6 +263,7 @@ source). Its log says `Also run, owed since they last ran: …` or `No other sou
 | `config/site.yml` → `meetings`, `spotlight.neta65_counties` | `meetings` |
 | `config/site.yml` → `sources.grapevine.base` or `sources.lavina.base` | `editorial`, `weekly_open` (Grapevine's base), `audio_project`, `events_external` |
 | `config/site.yml` → `sources.area_emails.archive_url` | `area_emails` |
+| `config/site.yml` → `links.google_group`, `sources.group_emails.read` | `group_emails` |
 
 Never added: the document search, the magazine stories and the store (`crawl`, `articles`, `shop`: many polite
 requests to the magazine sites; they run every night). Settings only the site data or the pages read need nothing:
@@ -828,7 +829,7 @@ visitor's own time zone, except its daily-quote times, which are Central.
 | # | Section | What it says | When to act |
 |---|---|---|---|
 | 1 | **Full update**, **Quick refresh** or **Morning refresh** (the kind of run) | one row per source module: status (✅ ok, ⏭️ skipped, ⚠️ failed), seconds, items, new, a note; a **total** row ("all ok" or the failed names) | a ⚠️ row: see 14.1 |
-| 2 | **Content sources** | the 17 sources: Status **OK**, **NOT CHECKED** or **PROBLEM**, items, new in 7 days, last success (UTC), the problem | a PROBLEM for many days; a NOT CHECKED row (below) |
+| 2 | **Content sources** | the 18 sources: Status **OK**, **NOT CHECKED** or **PROBLEM**, items, new in 7 days, last success (UTC), the problem | a PROBLEM for many days; a NOT CHECKED row (below) |
 | 3 | **Sync health** (since October 2026) | a table *Source · Added · Removed · Held back*, only the rows with something to say: what each source added and removed in this run ("—" when this run did not read it), and items held back after a sudden drop: "**N held back** since … (found F of P): they stay on the site until a run at least 12 hours later finds the same — e.g. …", for Drive's own empty-folder hold "**N kept** since … (found F of P): removed only when a run at least 12 hours later confirms they are gone", and "removal confirmed (held back since …)" on the run that removes them. Each hold is also a yellow ⚠ *<source>: items held back* | nothing: a hold decides itself on the first run at least 12 hours later (7.1) |
 | 4 | **Main pages of the magazine sites that did not load** | only after a document search this run made that ended normally: each hub or kit page that failed, with its status and since when (below), plus a yellow ⚠ *Document search* | if the same page is listed for days (below) |
 | 5 | **Also run for this push** | only in a push's run that also ran sources the nightly update reads, and why: "instagram (content/instagram.yml); meetings (data/geo/texas_places.json)" (4.2) | — |
@@ -916,7 +917,7 @@ module table of a quick run:
 | announcements   | ✅ ok       | …       | 2     | 0   |                                                    |
 | podcasts        | ✅ ok       | …       | 298   | 0   |                                                    |
 | youtube         | ⏭️ skipped  | 0.0     |       |     | --quick                                            |
-| … (instagram, articles, editorial, weekly_open, shop, audio_project, meetings, events_external, area_emails: skipped, --quick)
+| … (instagram, articles, editorial, weekly_open, shop, audio_project, meetings, events_external, area_emails, group_emails: skipped, --quick)
 | writers_archive | ✅ ok       | …       | 1261  | 0   |                                                    |
 | quote           | ✅ ok       | …       | 2     | 0   |                                                    |
 | crawl           | ⏭️ skipped  | 0.0     |       |     | --quick                                            |
@@ -1003,7 +1004,7 @@ into the badges).
 
 | Part | What it shows (real values of 2 October 2026) |
 |---|---|
-| **At a glance** | "15/15 sources up to date" and "1 optional calendar unavailable" (16/16 since the Texas writers archive joined the sources, 17/17 since the Area's e-mails joined in December 2026); when something failed: "N/17 sources had a problem on the last run" (a "Delayed" source does not count as failed) |
+| **At a glance** | "15/15 sources up to date" and "1 optional calendar unavailable" (16/16 since the Texas writers archive joined the sources, 17/17 since the Area's e-mails joined in December 2026, 18/18 since the committee's own joined at the end of that month); when something failed: "N/18 sources had a problem on the last run" (a "Delayed" source does not count as failed) |
 | Three numbers | *Site last published* (the build time), *Items tracked* (1,372), *Found in the last 7 days* (65). Since the Texas writers archive joined, its rows count in both: in *Found in the last 7 days* all of them for the week after its first import, later only the stories a newer archive file adds |
 | **Sources** | one row per source: a badge, "5 hours ago · 20 items · +14 this week"; a source on hold also says what was not found and since when; a source with notes from the last update has a folded *Notes from the last update (n) — for the site maintainer* (since October 2026; below) |
 | Daily quote row | "The October 2, 2026 quotes came in at 2:05 AM CDT. Goal: on the site by 5:30 AM CDT every day." |
@@ -1261,8 +1262,8 @@ The repository is the database: every run's results are committed, so the histor
 
 | Folder or file | Written by | Edit by hand? | What it is |
 |---|---|---|---|
-| `data/raw/<source>.json` (17 files: announcements, area_emails, articles, audio_project, drive, editorial, events_external, instagram, manual_events, meetings, pdfs, podcasts, quote, shop, weekly_open, writers_archive, youtube), 1.9 MB before the writers archive was added | only the matching sync module | **no** | everything a source ever found: `{source, updated, attempted, first_harvest, ok, error, stats, items}` (`writers_archive.json`: the Texas rows of the archive files in `content/archive`, replaced on every run) |
-| `data/site/*.json` (20 files: announcements, area_emails, articles, audio_project, booth, drive, editorial, episodes, events, instagram, meetings, pdfs, quote, shop, spotlight, status, videos, weekly_open, whatsnew, writers_archive), 3.5 MB before the writers archive was added | only `scripts/sync/build_data.py` | **no** | what the pages read, with translations added (`booth.json`, the booth display's Drive files, has none) |
+| `data/raw/<source>.json` (18 files: announcements, area_emails, articles, audio_project, drive, editorial, events_external, group_emails, instagram, manual_events, meetings, pdfs, podcasts, quote, shop, weekly_open, writers_archive, youtube), 1.9 MB before the writers archive was added | only the matching sync module | **no** | everything a source ever found: `{source, updated, attempted, first_harvest, ok, error, stats, items}` (`writers_archive.json`: the Texas rows of the archive files in `content/archive`, replaced on every run) |
+| `data/site/*.json` (21 files: announcements, area_emails, articles, audio_project, booth, drive, editorial, episodes, events, group_emails, instagram, meetings, pdfs, quote, shop, spotlight, status, videos, weekly_open, whatsnew, writers_archive), 3.5 MB before the writers archive was added | only `scripts/sync/build_data.py` | **no** | what the pages read, with translations added (`booth.json`, the booth display's Drive files, has none) |
 | `data/state/crawl-state.json` (1.4 MB), `data/state/ics_feeds.json`, `data/state/sources-seen.json` | the PDF crawler; `build_data.py`; the step *Remember the commit the full-update sources ran with* | no | the PDF search's progress; the last answer of each outside calendar; the last commit the sources only the full update reads ran with (4.2) |
 | `data/translations/cache.json` (0.8 MB) | the translator | no | every translation made so far (one per line) |
 | `data/translations/overrides.yml`, `glossary.yml` | **people** | **yes** | your translation fixes; saving one rebuilds the site ([Translations](translations.md)) |
@@ -1418,10 +1419,10 @@ What each `run_all` form runs (checked with the real code, with the fetching swi
 | `run_all --quick` | drive, announcements, podcasts (no feed discovery), writers_archive, quote, then `build_data` |
 | `run_all --quick --also instagram,meetings` | the same, plus instagram (no post look-ups) and meetings in their usual places: drive, announcements, podcasts, instagram, meetings, writers_archive, quote, `build_data` (what a push that changed `content/instagram.yml` and `data/geo/texas_places.json` runs; `--also` never runs the crawl, and does nothing without `--quick`) |
 | `run_all --morning` | drive (5-minute box), announcements, quote, podcasts, writers_archive, `build_data`; on the 1st also articles (hub pages only) and shop, before writers_archive; on the 15th shop |
-| `run_all --crawl-minutes 40` | all 15 sources, the PDF crawl for 40 minutes, `build_data` |
-| `run_all --crawl-minutes 0` | all 15 sources, `build_data` (the crawl is skipped; while `sources.crawler.minutes_per_run` is 0 its row says "paused (sources.crawler.minutes_per_run: 0)" and `data/raw/pdfs.json` gets a fresh `attempted`, so the paused search is never "not checked") |
+| `run_all --crawl-minutes 40` | all 16 sources, the PDF crawl for 40 minutes, `build_data` |
+| `run_all --crawl-minutes 0` | all 16 sources, `build_data` (the crawl is skipped; while `sources.crawler.minutes_per_run` is 0 its row says "paused (sources.crawler.minutes_per_run: 0)" and `data/raw/pdfs.json` gets a fresh `attempted`, so the paused search is never "not checked") |
 | `run_all --only youtube,podcasts` | podcasts, youtube, then `build_data` (`--only` still rebuilds the site data) |
-| `run_all --skip crawl --no-translate` | all 15 sources, `build_data` without new translations (saved ones are still used) |
+| `run_all --skip crawl --no-translate` | all 16 sources, `build_data` without new translations (saved ones are still used) |
 | `run_all --no-build --only drive` | drive only |
 | `npm run sync` | the same as `python -m scripts.sync.run_all` with nothing after it: everything, with a 40-minute crawl (too long for a PC) |
 
@@ -1752,10 +1753,10 @@ In [`scripts/sync/run_all.py`](../scripts/sync/run_all.py):
 |---|---|---|
 | `QUICK_MODULES` | `("drive", "announcements", "podcasts", "writers_archive", "quote")` | the sources of every quick run **and** the base of the morning refresh |
 | `QUICK_ARGS` | youtube `--no-backfill`, podcasts `--no-discover`, articles `--no-details`, instagram `--quick-sweep --max-minutes 4` | lighter options in the quick and morning modes |
-| `REFRESH_ALSO` | `("instagram", "area_emails")` | what the midday and evening refreshes (`run_all --refresh`, passed by *Website update* for a schedule's quick run) run on top of `QUICK_MODULES`: Instagram's two profile pages and a part of its removal check (`recheck_per_quick_run`), so a removed post leaves within about a week; since round 46 the Area's e-mails (one archive page: an e-mail sent in the morning is on `/bulletin/` the same day); both stay in `FULL_ONLY` |
+| `REFRESH_ALSO` | `("instagram", "area_emails", "group_emails")` | what the midday and evening refreshes (`run_all --refresh`, passed by *Website update* for a schedule's quick run) run on top of `QUICK_MODULES`: Instagram's two profile pages and a part of its removal check (`recheck_per_quick_run`), so a removed post leaves within about a week; since round 46 the Area's e-mails (one archive page: an e-mail sent in the morning is on `/bulletin/` the same day), since round 64 the committee's own the same way (its Google Group's page); all three stay in `FULL_ONLY` |
 | `MORNING_EXTRA` | `{1: ("shop", "articles"), 15: ("shop",)}` | extra sources of the morning refresh on those days of the month |
 | `MORNING_ARGS` | drive `--max-minutes 5`, articles `--no-archive` | the morning's time boxes |
-| `FULL_ONLY` | worked out by itself: youtube, instagram, editorial, weekly_open, audio_project, meetings, events_external, area_emails | when these last ran = "the last full run" (`status.json` → `full_update`, read by the Morning check); a push that changed their input runs them with `--also` (4.2) without moving `full_update` (`build_data --keep-full-update`) |
+| `FULL_ONLY` | worked out by itself: youtube, instagram, editorial, weekly_open, audio_project, meetings, events_external, area_emails, group_emails | when these last ran = "the last full run" (`status.json` → `full_update`, read by the Morning check); a push that changed their input runs them with `--also` (4.2) without moving `full_update` (`build_data --keep-full-update`) |
 
 Example: refresh the Grapevine Weekly Open meeting details (one page on aagrapevine.org) on every quick run.
 Keep the names in the same order as `MODULES`:

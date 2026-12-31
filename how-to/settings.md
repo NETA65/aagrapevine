@@ -925,6 +925,38 @@ new archive page's and sign-up form's addresses (Mailchimp: *Audience → Signup
 offers): the e-mails kept so far stay. What the robot keeps, and what `/status/` shows for it:
 [automatic-sources.md](automatic-sources.md) ("The Area's e-mails").
 
+**The committee's e-mails (`group_emails`, since round 64, December 2026).** What we send to our own Google Group — Along
+the Vines every month, the monthly digest, news as it happens —, listed on the Bulletin page right above the Area's:
+section **The committee's e-mails** (`/bulletin/#committee-emails`), newest first, each a link that opens the e-mail in the
+group, with a button to get them (to `/stay-updated/#group-email`, the card that says how to join). Each e-mail is also on
+**What's New** (under the **Bulletin** chip, at the time it was sent) and in the RSS feeds. It updates by itself.
+
+```yaml
+  group_emails:
+    read: true
+    show: 10
+```
+
+| Key | What it does | An edit shows |
+|---|---|---|
+| `read` | `true`: the robot reads the group's public page in the nightly update and the midday and evening refreshes (one request each, [`scripts/sync/group_emails.py`](../scripts/sync/group_emails.py)) and **keeps every e-mail it has seen** (up to 300); one deleted in the group leaves the site too. **`false` switches the reading off:** the e-mails found before stay on the page, nothing new comes, `/status/` says so in the source's notes | The push run of your save (with `true` it reads the page) |
+| `show` | How many e-mails the section lists before **Show all N**. With or without quotes; missing, or not a number of 1 or more: 10 | The push run (a rebuild) |
+
+Worth knowing:
+
+- **The group's address is not here:** it is `links: google_group` ([3.11](#311-links--official-links-used-across-the-site)),
+  the one address of the group for the whole site. A new one there makes the robot read the new group, and the old group's
+  e-mails leave the site. `""` there also stops the reading (and takes the group off every page); the section then stays
+  only while there are e-mails to list.
+- **The group must be open to read:** in Google Groups, *Group settings → Who can view conversations* → **Anyone on the
+  web**. Otherwise the source shows **Failed** on `/status/` and visitors would meet a sign-in page.
+- **Take one e-mail off:** delete the conversation in the group; the next update takes it off the site.
+- **An e-mail waiting under *Pending*** in the group is not public, so it is not listed until it is approved.
+- **Only the subject, the day and time, and the link are kept:** never a name, an address or the text.
+
+More, and what happens on a bad day: [automatic-sources.md](automatic-sources.md#315c-the-committees-e-mails-since-december-2026)
+("The committee's e-mails").
+
 ### 3.7 `lavina_weekly_open:` — La Viña's weekly open meeting (and `grapevine_weekly_open:`)
 
 Written from La Viña's official flyer (its page, www.aalavina.org/podcast, is linked, never read). It becomes the second weekly open
@@ -1128,7 +1160,7 @@ these addresses in config/site.yml" in the issue "Broken links found by the week
 | `weekly_open` | The "Details on aagrapevine.org" button of the Grapevine Weekly Open on `/meetings/#weekly-open` |
 | `podcasts_page` | `/listen/` |
 | `youtube_channel` | `/watch/` (subscribe) and the home page |
-| `google_group`, `lv_whatsapp` (since round 51, the owner's links) | The two groups to join. `google_group`: the committee's own e-mail group on Google Groups — announcements only: only the committee posts; anyone can ask to join with a Google account, and anyone can read the past posts. `lv_whatsapp`: the invite link of "LA VIÑA", the WhatsApp group the La Viña office runs (in Spanish). Each shows in three places, in both languages: `/stay-updated/#groups` (a card each with its button — the e-mail group's card also says how to be added without a Google account: a ready-made e-mail to `contact_email`), the footer's **Stay updated** column on every page (right under "All the ways to stay updated") and the **Stay up to date** step of the GVR / RLV checklist (`/gvr/#steps`, before the digest and the RSS feed; the step's words name the groups while both are set). La Viña's comes first on the Spanish pages. `google_group` is also the committee's second `sameAs` in the structured data for search engines (every page, after `site: committee_page`) and a line of the summary in `/llms.txt` · `/es/llms.txt`; `lv_whatsapp` is in neither (the group is La Viña's, not the committee's). The site search finds the #groups section while one of the two is set. **To take one off every page, leave it empty (`""`)** — don't delete the line: the pages read it, and `tests/test_site_links.py` turns the Code check red. With both empty, Stay updated has no #groups section (nor its chip) and starts with *By e-mail* again. **If the La Viña office resets the WhatsApp invite link**, the old one stops working: put the new one here |
+| `google_group`, `lv_whatsapp` (since round 51, the owner's links) | The two groups to join. `google_group`: the committee's own e-mail group on Google Groups — announcements only: only the committee posts; anyone can ask to join with a Google account, and anyone can read the past posts — since round 64 also the page the robot reads for **The committee's e-mails** on the Bulletin (`/bulletin/#committee-emails`; [3.6](#36-sources--what-the-robot-reads), `group_emails`), and the group's card links that list (*Past e-mails*). `lv_whatsapp`: the invite link of "LA VIÑA", the WhatsApp group the La Viña office runs (in Spanish). Each shows in three places, in both languages: `/stay-updated/#groups` (a card each with its button — the e-mail group's card also says how to be added without a Google account: a ready-made e-mail to `contact_email`), the footer's **Stay updated** column on every page (right under "All the ways to stay updated") and the **Stay up to date** step of the GVR / RLV checklist (`/gvr/#steps`, before the digest and the RSS feed; the step's words name the groups while both are set). La Viña's comes first on the Spanish pages. `google_group` is also the committee's second `sameAs` in the structured data for search engines (every page, after `site: committee_page`) and a line of the summary in `/llms.txt` · `/es/llms.txt`; `lv_whatsapp` is in neither (the group is La Viña's, not the committee's). The site search finds the #groups section while one of the two is set. **To take one off every page, leave it empty (`""`)** — don't delete the line: the pages read it, and `tests/test_site_links.py` turns the Code check red. With both empty, Stay updated has no #groups section (nor its chip) and starts with *By e-mail* again. **If the La Viña office resets the WhatsApp invite link**, the old one stops working: put the new one here |
 | `gv_read_aloud` (since round 51) | "Grapevine Read Aloud": the Chrome Web Store page of a free extension for Chrome on a computer that reads aloud the stories a member opens on aagrapevine.org (English only — never aalavina.org), made by the committee's volunteers, not by AA Grapevine, Inc. A note with one button to that page (a new tab), the same on three pages in both languages (`src/_includes/macros/connect.njk` `readAloud`): `/read/` (right under the *Many stories are for subscribers* note), `/listen/#read-aloud` (its own section after the episodes) and `/accessibility/#audio`. Its small print says who made it, that it works only on aagrapevine.org and that it collects nothing — check those words (`connect.ra_fine` in `src/_i18n/connect.json`) if the extension ever changes. `""` takes the note off all three pages (and its site-search entry) |
 | `aa_org`, `aa_org_es` | About (the `_es` one on `/es/about/`), the orientation "traditions" session |
 | `aa_find`, `aa_is_aa_for_you`, `aa_meeting_guide` (and their `_es` twins on `/es/`) (since October 2026) | The *New to AA?* card: "Find AA near you", "Is AA for you?" and "Meeting Guide app" at the top of `/meetings/` (`#new-to-aa`) and on the 404 page. Today `https://www.aa.org/find-aa`, `…/self-assessment`, `…/meeting-guide-app`, and the same pages under `https://www.aa.org/es/…`. A test (`tests/test_r12_u6_newcomers.py`, class `RealSettings`, run by the Code check only) requires aa.org pages, each `_es` one the same page under `/es/`. Delete a line and that one link leaves the card (without its `_es` twin, the Spanish card shows the English page), and the Code check goes red |
@@ -1524,6 +1556,7 @@ search (faster). Write access is enough (MKP715).
 | `sources: podcasts` | Yes | Looking for new feeds |
 | `sources: ics_feeds` | Yes (each calendar is asked at most once in about 20 hours) | — |
 | `sources: area_emails` | Yes (`archive_url`: the push run reads the Area's archive page again; `subscribe_url`, `show`: a rebuild) | — |
+| `sources: group_emails` | Yes (`read` — and `links: google_group` —: the push run reads the group's page; `show`: a rebuild) | — |
 | `grapevine_weekly_open:`, `lavina_weekly_open:` | Yes | — |
 | `meetings:` | Yes (the push run reads the meeting lists again) | — |
 | `spotlight:` | Yes (home, `/published/` and its Texas writers archive; `neta65_counties` also the Meetings page's "Our Area") | — |
@@ -1563,8 +1596,8 @@ search (faster). Write access is enough (MKP715).
 | `/documents/` (the old `/library/` and `/portfolio/` forward here) | `library:` (the official documents); `drive:` (the committee's files; `pinned_flyers`: the flyers shown first in "Flyers to share" and in the list filtered to flyers); `contact_email` ("Ask for upload access") |
 | `/offline/` | `links: app_help_*`, `gv_apps`, `lv_apps` |
 | `/share/` | `meeting:` and `recurring_events:` → `grapevine-meeting` (the poster's two meetings); `site: title`, `contact_email` (on the poster) |
-| `/bulletin/` | `drive:` (the bulletin folder, *For committee members*); `contact_email` (ask for access); `sources: area_emails` (#area-emails: the Area's e-mails, the **Get the Area's e-mails** button, how many before *Show all*) |
-| `/stay-updated/` | `links: google_group`, `lv_whatsapp` (#groups, since round 51: a card for each group that is set; none set, no section); `contact_email` (the digest by e-mail, and asking to be added to the e-mail group without a Google account); `sources: area_emails: subscribe_url` (the Area's e-mails card, #email) |
+| `/bulletin/` | `drive:` (the bulletin folder, *For committee members*); `contact_email` (ask for access); `sources: group_emails` and `links: google_group` (#committee-emails: the committee's own e-mails, the **Get the committee's e-mails** button, how many before *Show all*); `sources: area_emails` (#area-emails: the Area's e-mails, the **Get the Area's e-mails** button, how many before *Show all*) |
+| `/stay-updated/` | `links: google_group`, `lv_whatsapp` (#groups, since round 51: a card for each group that is set; none set, no section — the e-mail group's with *Past e-mails*, since round 64, while the Bulletin lists one); `contact_email` (the digest by e-mail, and asking to be added to the e-mail group without a Google account); `sources: area_emails: subscribe_url` (the Area's e-mails card, #email) |
 | `/instagram/` | `sources: instagram: accounts`; `content/instagram.yml` |
 | `/status/` | `site: repository` (Actions button), `morning_goal` (the daily quote's mornings); `sources: ics_feeds` ("Other calendars") |
 | RSS `/feed.xml`, `/es/feed.xml` | `site: url`, `contact_email` |
@@ -1718,6 +1751,7 @@ update* still publishes it:
 | `tests/test_r12_u5_gvr.py` (class `OfficeAddresses`) | `links: gvr_office_email` and `rlv_office_email` are e-mail addresses (any domain) |
 | `tests/test_r12_u9_meeting.py` (classes `RealDeck`, `Texts`, `NextMonth`) | The committee meeting deck's `paperwork:` block passes the checker, its texts word for word, and what *Start next month* clears and keeps ([presentations.md](presentations.md#322-the-chairs-paperwork-agenda--notes)) |
 | `tests/test_r46_mail.py` (class `Docs`) | `sources: area_emails` has exactly `archive_url` (a Mailchimp page, or `""`), `subscribe_url` and `show` (a number of 1 or more, with or without quotes), and this guide, [automatic-sources.md](automatic-sources.md) and `docs/DATA_SCHEMA.md` describe them |
+| `tests/test_r64_group_mail.py` (class `Docs`) | `sources: group_emails` has exactly `read` (`true` or `false`) and `show` (a number of 1 or more, with or without quotes), right after the Area's; `links: google_group` is a Google Group's address or `""`; the guides describe them, and give the number of sources and data files there are |
 | `tests/test_r46_oiaa.py` (class `RealSettings`) | `meeting: oiaa_listing` is exactly `https://aa-intergroup.org/meetings/neta-65-grapevine-la-via-committee/`, and this guide's row for it names that address, `/meetings/` and OIAA (the pages' own tests use an address of their own: an empty setting only hides the line) |
 | `tests/test_r20_meeting.py` (class `RealSettings`) | The committee meeting on Google Meet (a `meet.google.com` link, its code as `meeting_id`, no `zoom_url` or `passcode`, no `phone_access: committee:`); the Grapevine Meeting on the 1st Wednesday, 7–8 PM, from `2027-01-06`, in that room, linking `/meetings/#grapevine-meeting`; the CityWide booth 5:30–7:30 PM at "Lovers Lane" (no apostrophe); the 12 guest speakers of 2027 on the 3rd Wednesdays ("First L." names, a position and a topic in both languages, no e-mail or phone number, no "A.A."), `speaker_until` 19:30; the Drive flyer names ([3.2](#the-meetings-flyers-flyer_match)) each found by the right `flyer_match` |
 

@@ -1677,7 +1677,7 @@ class RunAllMorning(unittest.TestCase):
     def test_the_sources_only_the_full_update_reads(self):
         # status.json full_update (the newest `attempted` of these) is "when the last full update ran"
         self.assertEqual(set(run_all.FULL_ONLY), {"youtube", "instagram", "editorial", "weekly_open", "audio_project",
-                                                  "meetings", "events_external", "area_emails"})
+                                                  "meetings", "events_external", "area_emails", "group_emails"})
         lean = set(run_all.QUICK_MODULES) | {m for mods in run_all.MORNING_EXTRA.values() for m in mods}
         self.assertFalse(set(run_all.FULL_ONLY) & lean)
         self.assertEqual(set(run_all.FULL_ONLY) | lean | {"crawl"}, set(run_all.MODULES))

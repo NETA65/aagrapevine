@@ -20,8 +20,10 @@ eleventyComputed:
                  the committee's own e-mail group on Google Groups (config/site.yml links.google_group — announcements
                  only: the committee posts; joining asks for a Google account, so the card also says how to be added
                  without one: a ready-made e-mail to the committee's address, as the digest's; anyone can read the past
-                 posts) and "LA VIÑA", the WhatsApp group the La Viña office runs (links.lv_whatsapp — in Spanish; its
-                 card says that the other members of a WhatsApp group may see your phone number: anonymity). A card
+                 posts: "Past e-mails", the Bulletin's list of them, /bulletin/#committee-emails, while it has one; its
+                 own address, #group-email, is where that list's "Get the committee's e-mails" leads: on /es/ this card
+                 is the second one, on a phone below the first screen — round 64) and "LA VIÑA", the WhatsApp group
+                 the La Viña office runs (links.lv_whatsapp — in Spanish; its card says that the other members of a WhatsApp group may see your phone number: anonymity). A card
                  whose setting is empty is left out, and the whole section (and its page-nav chip) with both. Every
                  word stays true whichever is left (config/site.yml: "Leave one empty to take it off every page"): the
                  line under the heading names the groups shown (stay.groups_sub_both / _gg / _wa; the site search's
@@ -70,6 +72,7 @@ eleventyComputed:
 {%- set waText = ("stay.wa_text" | t(lang, { name: siteName })) + " " + homeAbs -%}
 {%- set dlCalOpen = db | mpDeadlineCals(site, lang) | length -%}
 {%- set ae = db.area_emails | cmAreaEmails(site) -%}
+{%- set ge = db.group_emails | cmGroupEmails(site) -%}
 {#- (the Area's newsletter by its own name, in English: lang="en" on /es/) -#}
 {%- set mailNn = "Notes and Notables" if lang == "en" else '<span lang="en">Notes and Notables</span>' -%}
 
@@ -119,8 +122,10 @@ eleventyComputed:
 <div class="container-page page-overlap">{{ ui.pageNav(navItems, lang) }}</div>
 
 {#- ---------- Join a group (round 51): La Viña's WhatsApp group and the committee's e-mail group ----------
-    Two cards side by side from 768px, each: what it is, the line to know BEFORE joining, then ONE button (a new tab),
-    at the card's foot — so the two buttons line up, whatever the length of the words above them. The e-mail group's
+    Two cards side by side from 768px, each: what it is, the line to know BEFORE joining, then its button (a new tab),
+    at the card's foot — so the two cards' buttons line up, whatever the length of the words above them —, and with the
+    e-mail group's (round 64) the past e-mails on our Bulletin, while there is one to read (beside it, or under it
+    where the card has no room for both). The e-mail group's
     card names "Google Groups" (what the visitor will see when the button opens it); the address breaks only after
     its "@" (as the footer's). -#}
 {% if gg or lvwa %}
@@ -131,13 +136,19 @@ eleventyComputed:
   <ul class="grid gap-4 md:grid-cols-2" role="list">
     {%- for k in (["wa", "gg"] if lang == "es" else ["gg", "wa"]) %}
     {%- if k == "gg" and gg %}
-    <li class="card card-pad flex flex-col">
+    <li id="group-email" class="card card-pad flex flex-col">
       <h3 class="card-h"><span>{% icon "mail", "size-5" %}</span>{{ "stay.gg_title" | t(lang) }}</h3>
       <p class="mt-1 text-xs font-semibold tracking-[0.1em] text-faint uppercase">Google Groups</p>
       <p class="mt-2 text-sm leading-relaxed text-muted">{{ "stay.gg_text" | t(lang) }}</p>
       {%- set ggMailLink -%}<a class="link" href="{{ ggMail }}">{{ mail | replace("@", "@<wbr>") | safe }}</a>{%- endset %}
       <p class="mt-3 text-xs leading-relaxed text-muted">{{ "stay.gg_how" | t(lang, { mail: ggMailLink }) | safe }}</p>
-      <p class="mt-auto pt-4"><a class="btn-primary" href="{{ gg }}" target="_blank" rel="noopener">{% icon "mail-plus", "size-4" %} {{ "stay.gg_join" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a></p>
+      <p class="mt-auto flex flex-wrap gap-2.5 pt-4">
+        <a class="btn-primary" href="{{ gg }}" target="_blank" rel="noopener">{% icon "mail-plus", "size-4" %} {{ "stay.gg_join" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
+        {%- if ge.total %}
+        {#- (this page has two "Past e-mails": each says whose they are to screen readers) #}
+        <a class="btn-secondary" href="{{ '/bulletin/' | lurl(lang) }}#committee-emails"><span>{{ "stay.area_past" | t(lang) }}<span class="sr-only">: {{ "committee.group_mail.title" | t(lang) }}</span></span> {% icon "arrow-right", "size-4" %}</a>
+        {%- endif %}
+      </p>
     </li>
     {%- elif k == "wa" and lvwa %}
     <li class="card card-pad flex flex-col">
@@ -189,7 +200,7 @@ eleventyComputed:
     </div>
     <p class="flex flex-wrap gap-2.5">
       <a class="btn-primary" href="{{ ae.subscribeUrl }}" target="_blank" rel="noopener">{% icon "mail-plus", "size-4" %} {{ "committee.mail.subscribe" | t(lang) }}<span class="sr-only"> ({{ "common.external" | t(lang) }})</span></a>
-      <a class="btn-secondary" href="{{ '/bulletin/' | lurl(lang) }}#area-emails">{{ "stay.area_past" | t(lang) }} {% icon "arrow-right", "size-4" %}</a>
+      <a class="btn-secondary" href="{{ '/bulletin/' | lurl(lang) }}#area-emails"><span>{{ "stay.area_past" | t(lang) }}<span class="sr-only">: {{ "committee.mail.title" | t(lang) }}</span></span> {% icon "arrow-right", "size-4" %}</a>
     </p>
   </div>
   {% endif %}

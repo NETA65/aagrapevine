@@ -870,13 +870,36 @@ at the end, right under the post's last lines (in Chrome and Edge it takes a few
 a sheet of its own). Light colours whatever the screen's theme, the text across the sheet's width, headings kept
 with their first lines. The button needs
 JavaScript (without it, it is not shown). The browser's own Print (Ctrl+P, ⌘+P, the menu) prints the **whole
-page** the same way: every post one after the other, each with its own address, then the Area's e-mails.
+page** the same way: every post one after the other, each with its own address, then the committee's e-mails and the
+Area's.
 
-**Also on the Bulletin page (since December 2026): the Area's e-mails.** Under the posts, before *For committee
+**Also on the Bulletin page (since round 64, December 2026): the committee's own e-mails.** Right under the posts, just
+above the Area's, the section **The committee's e-mails** (`/bulletin/#committee-emails` ·
+`/es/bulletin/#committee-emails`, "Correos del comité") lists every e-mail we send to our own Google Group — Along the
+Vines, the monthly digest, news —, newest first, each a link that opens the e-mail in the group. The button **Get the
+committee's e-mails** leads to the e-mail group's card on Stay updated, which says how to join; the button **The
+committee's e-mails** at the top of the page jumps to the list. In plain words:
+
+- **Nobody writes them here.** Send the e-mail to the group as always; the robot looks at the group's public page every
+  night and in the midday and evening refreshes, and lists what is new (usually the same day). Each one is also on
+  **What's New** and in the RSS feeds, under the **Bulletin** chip ("Committee e-mail" / "Correo del comité").
+- **An e-mail under *Pending* in the group is not on the site.** It is not public until someone approves it; after that the
+  next update lists it.
+- **To take one off, delete the conversation in the Google Group.** The next update takes it off the site too. (The only
+  e-mail there is stays about half a day longer, until a second look confirms it; one much older than the group's newest
+  30 needs one more step: [Automatic sources §3.15c](automatic-sources.md#315c-the-committees-e-mails-since-december-2026).)
+- **To stop it,** write `read: false` in `config/site.yml` under `sources: group_emails:` — the e-mails found before stay on
+  the page ([Settings §3.6](settings.md#36-sources--what-the-robot-reads), "The committee's e-mails").
+- **Only the subject, the day and the link are kept** — never who sent it, an address or the text. The subject is public:
+  first names and last initials only, as everywhere.
+
+A printed Bulletin lists the newest ones, with the section's own address to type in, as for the Area's below.
+
+**Also on the Bulletin page (since December 2026): the Area's e-mails.** Under the committee's, before *For committee
 members*, the section **The Area's e-mails** (`/bulletin/#area-emails` · `/es/bulletin/#area-emails`, "Correos del
 Área") lists NETA 65's own e-mails to its members — Notes and Notables, agenda items, orientations —, newest first,
 each a link that opens the e-mail on Mailchimp, with the button **Get the Area's e-mails** to sign up. The button
-**The Area's e-mails** at the top of the page (next to *Get the monthly digest*) jumps there. A printed Bulletin
+**The Area's e-mails** at the top of the page (after *Get the monthly digest* and *The committee's e-mails*) jumps there. A printed Bulletin
 lists the newest e-mails and, instead of links no one can click on paper, the section's own address to type in
 ("Read them all and sign up online: grapevine.neta65.org/bulletin/#area-emails"), always on the same sheet as the
 last e-mail over it. They are not
@@ -958,7 +981,8 @@ The bulletin's own tests are `tests/test_bulletin.py`, `tests/test_bulletin_publ
 `test_send_digest.py`, `test_home.py`, `test_app_expire.py`, `test_translate.py` and `test_sync_pipeline.py` touch it
 too. The Area's e-mails (5.1) have `tests/test_r46_mail.py` (with its browser twin `tests/browser/test_r46_mail.py`)
 and, since round 51, `tests/test_r51_whatsnew_mail.py` (each e-mail on What's New, under the **Bulletin** chip, and in
-the RSS feeds). Some tests run small JavaScript checks with Node.js. On GitHub, the **Code check (tests and test build)**
+the RSS feeds); the committee's own e-mails (round 64) `tests/test_r64_group_mail.py`, `tests/test_r64_group_mail_pages.py`
+and `tests/browser/test_r64_group_mail.py`. Some tests run small JavaScript checks with Node.js. On GitHub, the **Code check (tests and test build)**
 workflow runs all tests after every push that changes code, templates, settings or content — a red ✗ there means the
 change broke something.
 
