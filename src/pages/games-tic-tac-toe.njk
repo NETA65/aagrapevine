@@ -358,9 +358,13 @@ pageStyles: ["/assets/css/tic-tac-toe.css"]
     </section>
 
     {#- ================= Make it yours =================
-        The games' builder frame (areas/games.css: gm-group, gm-seg, gm-chips …), in two columns from 1024px. Every change
-        goes through GVTicTacToe.normalize; before the first move of a series it starts again at once, later the board
-        says the new settings start with the next series. Kept in this browser; a link holds them (never the names). -#}
+        The games' builder frame (areas/games.css: gm-group, gm-seg, gm-chips …). The boxes stand in columns that end on
+        one line, whatever their heights (areas/tic-tac-toe.css "THE SETTINGS"): on a laptop two — 1, 2 | 3, 4, the link —,
+        on a wide screen three — 1 | 2, 3 | 4, the link —, and Print a table set across the page under them; on a phone one
+        under the other. The order here is the order on the screen in every one of them (the Tab key's, a screen
+        reader's). Every change goes through GVTicTacToe.normalize; before the first move of a series it starts again at
+        once, later the board says the new settings start with the next series. Kept in this browser; a link holds them
+        (never the names). -#}
     <section id="setup" class="section section-band ttt-setup-sec" aria-labelledby="setup-title" x-show="!broken">
       <div class="container-page">
         {{ ui.sectionHead("ttt.setup_title" | t(lang), "ttt.setup_sub" | t(lang), "", "", "sliders-horizontal", { eyebrow: "ttt.setup_eyebrow" | t(lang), tone: "text-lv", id: "setup-title", lang: lang }) }}
@@ -371,137 +375,167 @@ pageStyles: ["/assets/css/tic-tac-toe.css"]
           <button type="button" class="btn-secondary btn-sm" @click="newSeries(false)">{{ "ttt.pending_go" | t(lang) }}</button>
         </div>
         <div class="ttt-setup">
-          {#- 1. Who plays -#}
-          <fieldset class="card gm-group">
-            <legend class="gm-legend"><span class="step-num" aria-hidden="true">1</span><span>{{ "ttt.g_players" | t(lang) }}</span></legend>
-            <div class="gm-fields">
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-players-l">{{ "ttt.f_players" | t(lang) }}</p>
-                <div class="gm-seg ttt-seg-wide" role="group" aria-labelledby="ttt-players-l" aria-describedby="ttt-players-help">
-                  <button type="button" :aria-pressed="String(s.players === 1)" @click="set('players', 1)">{% icon "user", "size-4" %} {{ "ttt.players_1" | t(lang) }}</button>
-                  <button type="button" :aria-pressed="String(s.players === 2)" @click="set('players', 2)">{% icon "users", "size-4" %} {{ "ttt.players_2" | t(lang) }}</button>
-                </div>
-                <p id="ttt-players-help" class="gm-help">{{ "ttt.players_help" | t(lang) }}</p>
-              </div>
-              <div class="gm-field-row" x-show="s.players === 1">
-                <p class="gm-label" id="ttt-ai-l">{{ "ttt.f_ai" | t(lang) }}</p>
-                <div class="gm-seg" role="group" aria-labelledby="ttt-ai-l" aria-describedby="ttt-ai-help">
-                  {%- for lv in ["easy", "medium", "hard"] %}
-                  <button type="button" :aria-pressed="String(s.ai === '{{ lv }}')" @click="set('ai', '{{ lv }}')">{{ ("ttt.ui.level_" + lv) | t(lang) }}</button>
-                  {%- endfor %}
-                </div>
-                <p id="ttt-ai-help" class="gm-help">{{ "ttt.ai_help" | t(lang) }}</p>
-              </div>
-              <div class="gm-field-row">
-                <p class="gm-label">{{ "ttt.f_names" | t(lang) }}</p>
-                <div class="ttt-names">
-                  {%- for p in [0, 1] %}
-                  <div class="ttt-name"{% if p == 1 %} x-show="s.players === 2"{% endif %}>
-                    <label class="ttt-name-l" for="ttt-name-{{ p }}"><span class="ttt-mini ttt-pc is-p{{ p }} is-still" aria-hidden="true">{{ pieceIcons() }}</span><span x-text="nameLabel({{ p }})"></span></label>
-                    <input id="ttt-name-{{ p }}" class="input" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ttt-names-help" x-effect="keepName($el, {{ p }})" @input="setName({{ p }}, $event.target.value)">
+          <div class="ttt-setup-col">
+            {#- 1. Who plays -#}
+            <fieldset class="card gm-group ttt-g-players">
+              <legend class="gm-legend"><span class="step-num" aria-hidden="true">1</span><span>{{ "ttt.g_players" | t(lang) }}</span></legend>
+              <div class="gm-fields">
+                <div class="gm-field-row">
+                  <p class="gm-label" id="ttt-players-l">{{ "ttt.f_players" | t(lang) }}</p>
+                  <div class="gm-seg ttt-seg-wide" role="group" aria-labelledby="ttt-players-l" aria-describedby="ttt-players-help">
+                    <button type="button" :aria-pressed="String(s.players === 1)" @click="set('players', 1)">{% icon "user", "size-4" %} {{ "ttt.players_1" | t(lang) }}</button>
+                    <button type="button" :aria-pressed="String(s.players === 2)" @click="set('players', 2)">{% icon "users", "size-4" %} {{ "ttt.players_2" | t(lang) }}</button>
                   </div>
-                  {%- endfor %}
+                  <p id="ttt-players-help" class="gm-help">{{ "ttt.players_help" | t(lang) }}</p>
                 </div>
-                <p id="ttt-names-help" class="gm-anon-note mt-2">{% icon "shield-check", "size-4 shrink-0 text-vine" %}<span>{{ "ttt.names_help" | t(lang) }}</span></p>
-              </div>
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-start-l">{{ "ttt.f_start" | t(lang) }}</p>
-                <div class="gm-seg" role="group" aria-labelledby="ttt-start-l" aria-describedby="ttt-start-help">
-                  <button type="button" :aria-pressed="String(s.start === 'p1')" @click="set('start', 'p1')" x-text="startWord(0)"></button>
-                  <button type="button" :aria-pressed="String(s.start === 'p2')" @click="set('start', 'p2')" x-text="startWord(1)"></button>
-                  <button type="button" :aria-pressed="String(s.start === 'alternate')" @click="set('start', 'alternate')">{{ "ttt.ui.take_turns" | t(lang) }}</button>
+                <div class="gm-field-row" x-show="s.players === 1">
+                  <p class="gm-label" id="ttt-ai-l">{{ "ttt.f_ai" | t(lang) }}</p>
+                  <div class="gm-seg" role="group" aria-labelledby="ttt-ai-l" aria-describedby="ttt-ai-help">
+                    {%- for lv in ["easy", "medium", "hard"] %}
+                    <button type="button" :aria-pressed="String(s.ai === '{{ lv }}')" @click="set('ai', '{{ lv }}')">{{ ("ttt.ui.level_" + lv) | t(lang) }}</button>
+                    {%- endfor %}
+                  </div>
+                  <p id="ttt-ai-help" class="gm-help">{{ "ttt.ai_help" | t(lang) }}</p>
                 </div>
-                <p id="ttt-start-help" class="gm-help">{{ "ttt.start_help" | t(lang) }}</p>
-              </div>
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-best-l">{{ "ttt.f_best" | t(lang) }}</p>
-                <div class="gm-seg" role="group" aria-labelledby="ttt-best-l" aria-describedby="ttt-best-help">
-                  {%- for b in [1, 3, 5] %}
-                  <button type="button" :aria-pressed="String(s.best === {{ b }})" @click="set('best', {{ b }})">{{ ("ttt.best_" + b) | t(lang) }}</button>
-                  {%- endfor %}
+                <div class="gm-field-row">
+                  <p class="gm-label">{{ "ttt.f_names" | t(lang) }}</p>
+                  <div class="ttt-names" :data-pieces="s.pieces">
+                    {%- for p in [0, 1] %}
+                    <div class="ttt-name"{% if p == 1 %} x-show="s.players === 2"{% endif %}>
+                      <label class="ttt-name-l" for="ttt-name-{{ p }}"><span class="ttt-mini ttt-pc is-p{{ p }} is-still" aria-hidden="true">{{ pieceIcons() }}</span><span x-text="nameLabel({{ p }})"></span></label>
+                      <input id="ttt-name-{{ p }}" class="input" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="ttt-names-help" x-effect="keepName($el, {{ p }})" @input="setName({{ p }}, $event.target.value)">
+                    </div>
+                    {%- endfor %}
+                  </div>
+                  <p id="ttt-names-help" class="gm-anon-note mt-2">{% icon "shield-check", "size-4 shrink-0 text-vine" %}<span>{{ "ttt.names_help" | t(lang) }}</span></p>
                 </div>
-                <p id="ttt-best-help" class="gm-help">{{ "ttt.best_help" | t(lang) }}</p>
+                <div class="gm-field-row">
+                  <p class="gm-label" id="ttt-start-l">{{ "ttt.f_start" | t(lang) }}</p>
+                  <div class="gm-seg" role="group" aria-labelledby="ttt-start-l" aria-describedby="ttt-start-help">
+                    <button type="button" :aria-pressed="String(s.start === 'p1')" @click="set('start', 'p1')" x-text="startWord(0)"></button>
+                    <button type="button" :aria-pressed="String(s.start === 'p2')" @click="set('start', 'p2')" x-text="startWord(1)"></button>
+                    <button type="button" :aria-pressed="String(s.start === 'alternate')" @click="set('start', 'alternate')">{{ "ttt.ui.take_turns" | t(lang) }}</button>
+                  </div>
+                  <p id="ttt-start-help" class="gm-help">{{ "ttt.start_help" | t(lang) }}</p>
+                </div>
+                <div class="gm-field-row">
+                  <p class="gm-label" id="ttt-best-l">{{ "ttt.f_best" | t(lang) }}</p>
+                  <div class="gm-seg" role="group" aria-labelledby="ttt-best-l" aria-describedby="ttt-best-help">
+                    {%- for b in [1, 3, 5] %}
+                    <button type="button" :aria-pressed="String(s.best === {{ b }})" @click="set('best', {{ b }})">{{ ("ttt.best_" + b) | t(lang) }}</button>
+                    {%- endfor %}
+                  </div>
+                  <p id="ttt-best-help" class="gm-help">{{ "ttt.best_help" | t(lang) }}</p>
+                </div>
               </div>
-            </div>
-          </fieldset>
+            </fieldset>
 
-          {#- 2. The vineyard -#}
-          <fieldset class="card gm-group">
-            <legend class="gm-legend"><span class="step-num" aria-hidden="true">2</span><span>{{ "ttt.g_board" | t(lang) }}</span></legend>
-            <div class="gm-fields">
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-size-l">{{ "ttt.f_size" | t(lang) }}</p>
-                <div class="gm-seg ttt-seg-wide" role="group" aria-labelledby="ttt-size-l" aria-describedby="ttt-size-help">
-                  {%- for n in [3, 4, 5] %}
-                  <button type="button" :aria-pressed="String(s.size === {{ n }})" @click="set('size', {{ n }})">{{ ("ttt.size_" + n) | t(lang) }}</button>
-                  {%- endfor %}
+            {#- 2. The vineyard -#}
+            <fieldset class="card gm-group ttt-g-board">
+              <legend class="gm-legend"><span class="step-num" aria-hidden="true">2</span><span>{{ "ttt.g_board" | t(lang) }}</span></legend>
+              <div class="gm-fields">
+                <div class="gm-field-row">
+                  <p class="gm-label" id="ttt-size-l">{{ "ttt.f_size" | t(lang) }}</p>
+                  {#- (its words in two parts, "3 × 3" · "three in a row": in a narrow column one over the other, three abreast) -#}
+                  <div class="gm-seg ttt-seg-wide ttt-seg-size" role="group" aria-labelledby="ttt-size-l" aria-describedby="ttt-size-help">
+                    {%- for n in [3, 4, 5] %}
+                    {%- set z = (("ttt.size_" + n) | t(lang)).split(" · ") %}
+                    <button type="button" :aria-pressed="String(s.size === {{ n }})" @click="set('size', {{ n }})"><span>{{ z[0] }}</span>{% if z[1] %}<span class="ttt-size-dot"> · </span><span class="ttt-size-k">{{ z[1] }}</span>{% endif %}</button>
+                    {%- endfor %}
+                  </div>
+                  <p id="ttt-size-help" class="gm-help">{{ "ttt.size_help" | t(lang) }}</p>
                 </div>
-                <p id="ttt-size-help" class="gm-help">{{ "ttt.size_help" | t(lang) }}</p>
-              </div>
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-pieces-l">{{ "ttt.f_pieces" | t(lang) }}</p>
-                <div class="gm-chips" role="group" aria-labelledby="ttt-pieces-l" aria-describedby="ttt-pieces-help">
-                  <button type="button" class="chip" :aria-pressed="String(s.pieces === 'vine')" @click="set('pieces', 'vine')">{% icon "grape", "size-4" %}{% icon "leaf", "size-4" %}{{ "ttt.pieces_vine" | t(lang) }}</button>
-                  <button type="button" class="chip" :aria-pressed="String(s.pieces === 'table')" @click="set('pieces', 'table')">{% icon "coffee", "size-4" %}{% icon "book-open", "size-4" %}{{ "ttt.pieces_table" | t(lang) }}</button>
+                <div class="gm-field-row">
+                  <p class="gm-label" id="ttt-pieces-l">{{ "ttt.f_pieces" | t(lang) }}</p>
+                  <div class="gm-chips" role="group" aria-labelledby="ttt-pieces-l" aria-describedby="ttt-pieces-help">
+                    <button type="button" class="chip" :aria-pressed="String(s.pieces === 'vine')" @click="set('pieces', 'vine')">{% icon "grape", "size-4" %}{% icon "leaf", "size-4" %}{{ "ttt.pieces_vine" | t(lang) }}</button>
+                    <button type="button" class="chip" :aria-pressed="String(s.pieces === 'table')" @click="set('pieces', 'table')">{% icon "coffee", "size-4" %}{% icon "book-open", "size-4" %}{{ "ttt.pieces_table" | t(lang) }}</button>
+                  </div>
+                  <p id="ttt-pieces-help" class="gm-help">{{ "ttt.pieces_help" | t(lang) }}</p>
                 </div>
-                <p id="ttt-pieces-help" class="gm-help">{{ "ttt.pieces_help" | t(lang) }}</p>
               </div>
-            </div>
-          </fieldset>
+            </fieldset>
+          </div>
 
-          {#- 3. Twists -#}
-          <fieldset class="card gm-group">
-            <legend class="gm-legend"><span class="step-num" aria-hidden="true">3</span><span>{{ "ttt.g_twists" | t(lang) }}</span></legend>
-            <div class="gm-fields">
-              <div class="gm-field-row">
-                <label class="gm-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="ttt-q-help" :checked="s.questions" @change="set('questions', $event.target.checked)"><span>{% icon "circle-help", "size-4 inline -mt-0.5 text-grape" %} {{ "ttt.f_questions" | t(lang) }}</span></label>
-                <p id="ttt-q-help" class="gm-help gm-indent">{{ "ttt.questions_help" | t(lang) }}</p>
+          <div class="ttt-setup-col">
+            {#- 3. Twists -#}
+            <fieldset class="card gm-group ttt-g-twists">
+              <legend class="gm-legend"><span class="step-num" aria-hidden="true">3</span><span>{{ "ttt.g_twists" | t(lang) }}</span></legend>
+              <div class="gm-fields">
+                <div class="gm-field-row">
+                  <label class="gm-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="ttt-q-help" :checked="s.questions" @change="set('questions', $event.target.checked)"><span>{% icon "circle-help", "size-4 inline -mt-0.5 text-grape" %} {{ "ttt.f_questions" | t(lang) }}</span></label>
+                  <p id="ttt-q-help" class="gm-help gm-indent">{{ "ttt.questions_help" | t(lang) }}</p>
+                </div>
+                <div class="gm-field-row">
+                  <label class="gm-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="ttt-h-help" :checked="s.harvest" @change="set('harvest', $event.target.checked)"><span>{% icon "sprout", "size-4 inline -mt-0.5 text-vine" %} {{ "ttt.f_harvest" | t(lang) }}</span></label>
+                  <p id="ttt-h-help" class="gm-help gm-indent">{{ "ttt.harvest_help" | t(lang) }}</p>
+                </div>
               </div>
-              <div class="gm-field-row">
-                <label class="gm-switch-row"><input type="checkbox" class="cm-switch" aria-describedby="ttt-h-help" :checked="s.harvest" @change="set('harvest', $event.target.checked)"><span>{% icon "sprout", "size-4 inline -mt-0.5 text-vine" %} {{ "ttt.f_harvest" | t(lang) }}</span></label>
-                <p id="ttt-h-help" class="gm-help gm-indent">{{ "ttt.harvest_help" | t(lang) }}</p>
-              </div>
-            </div>
-          </fieldset>
+            </fieldset>
 
-          {#- 4. Question cards: their language (apart from the page's), level and themes — each chip with its count. With
-              Questions off they still choose the printed cards (5): greyed out only when no card prints -#}
-          <fieldset class="card gm-group" id="ttt-cards" :disabled="!s.questions && s.pwhat === 'board'">
-            <legend class="gm-legend"><span class="step-num" aria-hidden="true">4</span><span>{{ "ttt.g_cards" | t(lang) }}</span></legend>
-            <div class="gm-fields">
-              <p class="gm-help" x-show="!s.questions && s.pwhat === 'board'" x-cloak>{{ "ttt.cards_off" | t(lang) }}</p>
-              <p class="gm-help ttt-cards-print" x-show="!s.questions && s.pwhat !== 'board'" x-cloak>{{ "ttt.cards_print_only" | t(lang) }}</p>
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-qlang-l">{{ "ttt.f_qlang" | t(lang) }}</p>
-                <div class="gm-chips" role="group" aria-labelledby="ttt-qlang-l" aria-describedby="ttt-qlang-help">
-                  {%- for l in [lang, otherLang] %}
-                  <button type="button" class="chip" lang="{{ l }}" :aria-pressed="String(s.qlang === '{{ l }}')" @click="set('qlang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
-                  {%- endfor %}
-                  <button type="button" class="chip" :aria-pressed="String(s.qlang === 'both')" @click="set('qlang', 'both')">{% icon "languages", "size-4" %}{{ "ttt.qlang_both" | t(lang) }}</button>
+            {#- 4. Question cards: their language (apart from the page's), level and themes — each chip with its count. With
+                Questions off they still choose the printed cards (5): greyed out only when no card prints -#}
+            <fieldset class="card gm-group ttt-g-cards" id="ttt-cards" :disabled="!s.questions && s.pwhat === 'board'">
+              <legend class="gm-legend"><span class="step-num" aria-hidden="true">4</span><span>{{ "ttt.g_cards" | t(lang) }}</span></legend>
+              <div class="gm-fields">
+                {#- (one of the two, in one place: "What to print" below changes the words, never the box's height) -#}
+                <div class="ttt-cards-notes" x-show="!s.questions" x-cloak>
+                  <p class="gm-help" :style="{ visibility: s.pwhat === 'board' ? '' : 'hidden' }">{{ "ttt.cards_off" | t(lang) }}</p>
+                  <p class="gm-help ttt-cards-print" :style="{ visibility: s.pwhat === 'board' ? 'hidden' : '' }">{{ "ttt.cards_print_only" | t(lang) }}</p>
                 </div>
-                <p id="ttt-qlang-help" class="gm-help">{{ "ttt.qlang_help" | t(lang) }}</p>
+                <div class="gm-field-row">
+                  <p class="gm-label" id="ttt-qlang-l">{{ "ttt.f_qlang" | t(lang) }}</p>
+                  <div class="gm-chips" role="group" aria-labelledby="ttt-qlang-l" aria-describedby="ttt-qlang-help">
+                    {%- for l in [lang, otherLang] %}
+                    <button type="button" class="chip" lang="{{ l }}" :aria-pressed="String(s.qlang === '{{ l }}')" @click="set('qlang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
+                    {%- endfor %}
+                    <button type="button" class="chip" :aria-pressed="String(s.qlang === 'both')" @click="set('qlang', 'both')">{% icon "languages", "size-4" %}{{ "ttt.qlang_both" | t(lang) }}</button>
+                  </div>
+                  <p id="ttt-qlang-help" class="gm-help">{{ "ttt.qlang_help" | t(lang) }}</p>
+                </div>
+                <div class="gm-field-row">
+                  <p class="gm-label" id="ttt-qlevel-l">{{ "ttt.f_qlevel" | t(lang) }}</p>
+                  <div class="gm-seg" role="group" aria-labelledby="ttt-qlevel-l" aria-describedby="ttt-qlevel-help">
+                    {%- for lv in ["easy", "medium", "hard"] %}
+                    <button type="button" :aria-pressed="String(s.qlevel === '{{ lv }}')" @click="set('qlevel', '{{ lv }}')">{{ ("ttt.qlevel_" + lv) | t(lang) }}</button>
+                    {%- endfor %}
+                  </div>
+                  <p id="ttt-qlevel-help" class="gm-help">{{ "ttt.qlevel_help" | t(lang) }}</p>
+                </div>
+                <div class="gm-field-row">
+                  <p class="gm-label" id="ttt-themes-l">{{ "ttt.f_themes" | t(lang) }}</p>
+                  <div class="gm-chips ttt-themes" role="group" aria-labelledby="ttt-themes-l" aria-describedby="ttt-themes-help ttt-ready">
+                    {%- for t in themeIcons %}
+                    <button type="button" class="chip" data-theme="{{ t[0] }}" :aria-pressed="String(!isOff('{{ t[0] }}'))" :aria-label="themeSr('{{ t[0] }}')" @click="toggleTheme('{{ t[0] }}')">{% icon t[1], "size-4" %}<span>{{ ("ttt.ui.theme_" + t[0]) | t(lang) }}</span><span class="gm-chip-n" x-text="themeCount('{{ t[0] }}')"></span></button>
+                    {%- endfor %}
+                  </div>
+                  <p id="ttt-themes-help" class="gm-help">{{ "ttt.themes_help" | t(lang) }}</p>
+                  <p id="ttt-ready" class="gm-count ttt-ready" :class="readyNow().ok ? '' : 'is-short'" aria-live="polite" x-text="readyLine()"></p>
+                </div>
               </div>
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-qlevel-l">{{ "ttt.f_qlevel" | t(lang) }}</p>
-                <div class="gm-seg" role="group" aria-labelledby="ttt-qlevel-l" aria-describedby="ttt-qlevel-help">
-                  {%- for lv in ["easy", "medium", "hard"] %}
-                  <button type="button" :aria-pressed="String(s.qlevel === '{{ lv }}')" @click="set('qlevel', '{{ lv }}')">{{ ("ttt.qlevel_" + lv) | t(lang) }}</button>
-                  {%- endfor %}
+            </fieldset>
+
+            {#- Keep it, share it: the link (never the names; the printed set's choices too), Start over -#}
+            <div class="card gm-group ttt-keep">
+              <h3 class="gm-legend"><span class="step-num" aria-hidden="true">{% icon "link", "size-4" %}</span><span>{{ "ttt.g_link" | t(lang) }}</span></h3>
+              <div class="gm-fields">
+                <div class="gm-actions">
+                  <button type="button" class="btn-secondary btn-sm" @click="copyLink($el)">{% icon "link", "size-4" %} {{ "games.ui.copy_link" | t(lang) }}</button>
+                  <button type="button" class="btn-ghost btn-sm" x-ref="overBtn" @click="askStartOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.start_over" | t(lang) }}</button>
                 </div>
-                <p id="ttt-qlevel-help" class="gm-help">{{ "ttt.qlevel_help" | t(lang) }}</p>
-              </div>
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-themes-l">{{ "ttt.f_themes" | t(lang) }}</p>
-                <div class="gm-chips ttt-themes" role="group" aria-labelledby="ttt-themes-l" aria-describedby="ttt-themes-help ttt-ready">
-                  {%- for t in themeIcons %}
-                  <button type="button" class="chip" data-theme="{{ t[0] }}" :aria-pressed="String(!isOff('{{ t[0] }}'))" :aria-label="themeSr('{{ t[0] }}')" @click="toggleTheme('{{ t[0] }}')">{% icon t[1], "size-4" %}<span>{{ ("ttt.ui.theme_" + t[0]) | t(lang) }}</span><span class="gm-chip-n" x-text="themeCount('{{ t[0] }}')"></span></button>
-                  {%- endfor %}
+                <label class="sr-only" for="ttt-link">{{ "games.ui.link_field" | t(lang) }}</label>
+                <input id="ttt-link" class="input gm-link-field" type="text" readonly hidden x-ref="linkField">
+                <div class="gm-confirm" x-show="asking" x-cloak role="group" aria-labelledby="ttt-over-q" @keydown.escape.prevent.stop="keepSettings()">
+                  <p id="ttt-over-q" class="gm-confirm-q">{{ "games.ui.over_q" | t(lang) }}</p>
+                  <div class="gm-confirm-btns">
+                    <button type="button" class="btn-ghost btn-sm text-danger" @click="startOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.over_yes" | t(lang) }}</button>
+                    <button type="button" class="btn-secondary btn-sm" x-ref="overNo" @click="keepSettings()">{{ "games.ui.over_no" | t(lang) }}</button>
+                  </div>
                 </div>
-                <p id="ttt-themes-help" class="gm-help">{{ "ttt.themes_help" | t(lang) }}</p>
-                <p id="ttt-ready" class="gm-count ttt-ready" :class="readyNow().ok ? '' : 'is-short'" aria-live="polite" x-text="readyLine()"></p>
+                <p class="gm-saved gm-help">{% icon "lock", "size-3 inline -mt-0.5" %} {{ "games.ui.saved_note" | t(lang) }}</p>
               </div>
             </div>
-          </fieldset>
+          </div>
 
           {#- 5. Print a table set (SPEC §G.4: for a table with no screen) — what prints, the board's size (at first the
               game's), the language (at first the cards'), how many cards and their code (the same code, the same cards),
@@ -513,99 +547,84 @@ pageStyles: ["/assets/css/tic-tac-toe.css"]
             <legend class="gm-legend"><span class="step-num" aria-hidden="true">5</span><span>{{ "ttt.g_print" | t(lang) }}</span></legend>
             <div class="gm-fields">
               <p class="gm-help ttt-print-intro">{{ "ttt.print_intro" | t(lang) }}</p>
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-pwhat-l">{{ "ttt.f_pwhat" | t(lang) }}</p>
-                <div class="gm-seg" role="group" aria-labelledby="ttt-pwhat-l">
-                  {%- for o in ["board", "cards", "both"] %}
-                  <button type="button" :aria-pressed="String(s.pwhat === '{{ o }}')" @click="set('pwhat', '{{ o }}')">{{ ("ttt.pwhat_" + o) | t(lang) }}</button>
-                  {%- endfor %}
+              <div class="ttt-print-cols">
+                <div class="ttt-print-fields" :data-what="s.pwhat">
+                  <div class="gm-field-row">
+                    <p class="gm-label" id="ttt-pwhat-l">{{ "ttt.f_pwhat" | t(lang) }}</p>
+                    <div class="gm-seg" role="group" aria-labelledby="ttt-pwhat-l">
+                      {%- for o in ["board", "cards", "both"] %}
+                      <button type="button" :aria-pressed="String(s.pwhat === '{{ o }}')" @click="set('pwhat', '{{ o }}')">{{ ("ttt.pwhat_" + o) | t(lang) }}</button>
+                      {%- endfor %}
+                    </div>
+                  </div>
+                  <div class="gm-field-row" x-show="s.pwhat !== 'cards'">
+                    <p class="gm-label" id="ttt-psize-l">{{ "ttt.f_psize" | t(lang) }}</p>
+                    <div class="gm-seg" role="group" aria-labelledby="ttt-psize-l" aria-describedby="ttt-psize-help">
+                      {%- for n in [3, 4, 5] %}
+                      <button type="button" :aria-pressed="String(printSize() === {{ n }})" @click="set('psize', {{ n }})">{{ ("ttt.psize_" + n) | t(lang) }}</button>
+                      {%- endfor %}
+                    </div>
+                    <p id="ttt-psize-help" class="gm-help">{{ "ttt.psize_help" | t(lang) }}</p>
+                  </div>
+                  <div class="gm-field-row">
+                    <p class="gm-label" id="ttt-plang-l">{{ "ttt.f_plang" | t(lang) }}</p>
+                    <div class="gm-chips" role="group" aria-labelledby="ttt-plang-l" aria-describedby="ttt-plang-help">
+                      {%- for l in [lang, otherLang] %}
+                      <button type="button" class="chip" lang="{{ l }}" :aria-pressed="String(printLang() === '{{ l }}')" @click="set('plang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
+                      {%- endfor %}
+                      <button type="button" class="chip" :aria-pressed="String(printLang() === 'both')" @click="set('plang', 'both')">{% icon "languages", "size-4" %}{{ "ttt.qlang_both" | t(lang) }}</button>
+                    </div>
+                    <p id="ttt-plang-help" class="gm-help">{{ "ttt.plang_help" | t(lang) }}</p>
+                  </div>
+                  <div class="gm-field-row" x-show="s.pwhat !== 'board'">
+                    <p class="gm-label" id="ttt-pcount-l">{{ "ttt.f_pcount" | t(lang) }}</p>
+                    <div class="gm-seg" role="group" aria-labelledby="ttt-pcount-l" aria-describedby="ttt-pcount-help">
+                      {%- for n in [9, 18, 27, 36] %}
+                      <button type="button" :aria-pressed="String(s.pcount === {{ n }})" @click="set('pcount', {{ n }})">{{ n }}</button>
+                      {%- endfor %}
+                      <button type="button" :aria-pressed="String(s.pcount === 0)" @click="set('pcount', 0)" x-text="allLabel()"></button>
+                    </div>
+                    <p id="ttt-pcount-help" class="gm-help">{{ "ttt.pcount_help" | t(lang) }}</p>
+                  </div>
+                  <div class="gm-field-row" x-show="s.pwhat !== 'board'">
+                    <label class="gm-label" for="ttt-pcode">{{ "games.ui.code" | t(lang) }}</label>
+                    <div class="gm-code-row">
+                      <input id="ttt-pcode" class="input gm-code" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="ttt-pcode-help" :aria-invalid="codeErr ? 'true' : null" :value="codeDraft" @input="codeDraft = $event.target.value" @change="codeDone()" @keydown.enter.prevent="codeDone()">
+                      <button type="button" class="btn-secondary btn-sm" @click="newCode()">{% icon "dices", "size-4" %} {{ "games.ui.new_code" | t(lang) }}</button>
+                    </div>
+                    <p id="ttt-pcode-help" class="gm-help"><span x-show="!codeErr">{{ "games.ui.code_help" | t(lang) }}</span><span class="is-err" x-show="codeErr" x-cloak>{{ "games.ui.code_bad" | t(lang) }}</span></p>
+                  </div>
+                  {{ gm.infoSwitch(lang) }}
                 </div>
-              </div>
-              <div class="gm-field-row" x-show="s.pwhat !== 'cards'">
-                <p class="gm-label" id="ttt-psize-l">{{ "ttt.f_psize" | t(lang) }}</p>
-                <div class="gm-seg" role="group" aria-labelledby="ttt-psize-l" aria-describedby="ttt-psize-help">
-                  {%- for n in [3, 4, 5] %}
-                  <button type="button" :aria-pressed="String(printSize() === {{ n }})" @click="set('psize', {{ n }})">{{ ("ttt.psize_" + n) | t(lang) }}</button>
-                  {%- endfor %}
-                </div>
-                <p id="ttt-psize-help" class="gm-help">{{ "ttt.psize_help" | t(lang) }}</p>
-              </div>
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-plang-l">{{ "ttt.f_plang" | t(lang) }}</p>
-                <div class="gm-chips" role="group" aria-labelledby="ttt-plang-l" aria-describedby="ttt-plang-help">
-                  {%- for l in [lang, otherLang] %}
-                  <button type="button" class="chip" lang="{{ l }}" :aria-pressed="String(printLang() === '{{ l }}')" @click="set('plang', '{{ l }}')">{{ ("games.ui.lang_" + l) | t(lang) }}</button>
-                  {%- endfor %}
-                  <button type="button" class="chip" :aria-pressed="String(printLang() === 'both')" @click="set('plang', 'both')">{% icon "languages", "size-4" %}{{ "ttt.qlang_both" | t(lang) }}</button>
-                </div>
-                <p id="ttt-plang-help" class="gm-help">{{ "ttt.plang_help" | t(lang) }}</p>
-              </div>
-              <div class="gm-field-row" x-show="s.pwhat !== 'board'">
-                <p class="gm-label" id="ttt-pcount-l">{{ "ttt.f_pcount" | t(lang) }}</p>
-                <div class="gm-seg" role="group" aria-labelledby="ttt-pcount-l" aria-describedby="ttt-pcount-help">
-                  {%- for n in [9, 18, 27, 36] %}
-                  <button type="button" :aria-pressed="String(s.pcount === {{ n }})" @click="set('pcount', {{ n }})">{{ n }}</button>
-                  {%- endfor %}
-                  <button type="button" :aria-pressed="String(s.pcount === 0)" @click="set('pcount', 0)" x-text="allLabel()"></button>
-                </div>
-                <p id="ttt-pcount-help" class="gm-help">{{ "ttt.pcount_help" | t(lang) }}</p>
-              </div>
-              <div class="gm-field-row" x-show="s.pwhat !== 'board'">
-                <label class="gm-label" for="ttt-pcode">{{ "games.ui.code" | t(lang) }}</label>
-                <div class="gm-code-row">
-                  <input id="ttt-pcode" class="input gm-code" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="ttt-pcode-help" :aria-invalid="codeErr ? 'true' : null" :value="codeDraft" @input="codeDraft = $event.target.value" @change="codeDone()" @keydown.enter.prevent="codeDone()">
-                  <button type="button" class="btn-secondary btn-sm" @click="newCode()">{% icon "dices", "size-4" %} {{ "games.ui.new_code" | t(lang) }}</button>
-                </div>
-                <p id="ttt-pcode-help" class="gm-help"><span x-show="!codeErr">{{ "games.ui.code_help" | t(lang) }}</span><span class="is-err" x-show="codeErr" x-cloak>{{ "games.ui.code_bad" | t(lang) }}</span></p>
-              </div>
-              {{ gm.infoSwitch(lang) }}
-              <div class="gm-field-row">
-                <p class="gm-label" id="ttt-paper-l">{{ "games.ui.paper" | t(lang) }}</p>
-                <div class="gm-chips" role="group" aria-labelledby="ttt-paper-l">
-                  {%- for p in ["letter", "a4"] %}
-                  <button type="button" class="chip" :aria-pressed="String(s.paper === '{{ p }}')" @click="set('paper', '{{ p }}')">{{ ("games.ui.paper_" + p) | t(lang) }}</button>
-                  {%- endfor %}
-                </div>
-              </div>
-              <div class="ttt-print-go">
-                <div class="gm-actions">
-                  <button type="button" class="btn-primary gm-print-btn ttt-print-btn" x-ref="printBtn" :disabled="!printOk()" :aria-disabled="busy ? 'true' : null" @click="printNow()">{% icon "printer", "size-4" %} {{ "ttt.print_btn" | t(lang) }}</button>
-                </div>
-                <p class="gm-sheet-line" x-show="printOk()" x-text="printLine()"></p>
-                {#- (fewer cards than asked, or none: said when it changes) -#}
-                <p class="gm-help ttt-print-note" role="status" :class="printOk() ? '' : 'is-err'" x-text="printNote()"></p>
-                <p class="gm-busy" x-show="busy" x-cloak role="status">{{ "games.ui.busy" | t(lang) }}</p>
-                <div class="gm-pdf">
-                  <p class="gm-help">{% icon "file-down", "size-4 shrink-0" %}<span>{{ "ttt.print_help" | t(lang) }}</span></p>
-                  <details class="gm-pdf-more">
-                    <summary>{{ "games.ui.print_more" | t(lang) }}</summary>
-                    <p class="gm-help">{{ "games.ui.print_help_more" | t(lang) }}</p>
-                  </details>
+                <div class="ttt-print-side">
+                  <div class="gm-field-row">
+                    <p class="gm-label" id="ttt-paper-l">{{ "games.ui.paper" | t(lang) }}</p>
+                    <div class="gm-chips" role="group" aria-labelledby="ttt-paper-l">
+                      {%- for p in ["letter", "a4"] %}
+                      <button type="button" class="chip" :aria-pressed="String(s.paper === '{{ p }}')" @click="set('paper', '{{ p }}')">{{ ("games.ui.paper_" + p) | t(lang) }}</button>
+                      {%- endfor %}
+                    </div>
+                  </div>
+                  <div class="ttt-print-go">
+                    <div class="gm-actions">
+                      <button type="button" class="btn-primary gm-print-btn ttt-print-btn" x-ref="printBtn" :disabled="!printOk()" :aria-disabled="busy ? 'true' : null" @click="printNow()">{% icon "printer", "size-4" %} {{ "ttt.print_btn" | t(lang) }}</button>
+                    </div>
+                    <p class="gm-sheet-line" x-show="printOk()" x-text="printLine()"></p>
+                    {#- (fewer cards than asked, or none: said when it changes) -#}
+                    <p class="gm-help ttt-print-note" role="status" :class="printOk() ? '' : 'is-err'" x-text="printNote()"></p>
+                    <p class="gm-busy" x-show="busy" x-cloak role="status">{{ "games.ui.busy" | t(lang) }}</p>
+                    <div class="gm-pdf">
+                      <p class="gm-help">{% icon "file-down", "size-4 shrink-0" %}<span>{{ "ttt.print_help" | t(lang) }}</span></p>
+                      <details class="gm-pdf-more">
+                        <summary>{{ "games.ui.print_more" | t(lang) }}</summary>
+                        <p class="gm-help">{{ "games.ui.print_help_more" | t(lang) }}</p>
+                      </details>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </fieldset>
-
-          {#- Keep it, share it: the link (never the names), Start over -#}
-          <div class="card gm-group ttt-keep">
-            <h3 class="gm-legend"><span class="step-num" aria-hidden="true">{% icon "link", "size-4" %}</span><span>{{ "ttt.g_link" | t(lang) }}</span></h3>
-            <div class="gm-fields">
-              <div class="gm-actions">
-                <button type="button" class="btn-secondary btn-sm" @click="copyLink($el)">{% icon "link", "size-4" %} {{ "games.ui.copy_link" | t(lang) }}</button>
-                <button type="button" class="btn-ghost btn-sm" x-ref="overBtn" @click="askStartOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.start_over" | t(lang) }}</button>
-              </div>
-              <label class="sr-only" for="ttt-link">{{ "games.ui.link_field" | t(lang) }}</label>
-              <input id="ttt-link" class="input gm-link-field" type="text" readonly hidden x-ref="linkField">
-              <div class="gm-confirm" x-show="asking" x-cloak role="group" aria-labelledby="ttt-over-q" @keydown.escape.prevent.stop="keepSettings()">
-                <p id="ttt-over-q" class="gm-confirm-q">{{ "games.ui.over_q" | t(lang) }}</p>
-                <div class="gm-confirm-btns">
-                  <button type="button" class="btn-ghost btn-sm text-danger" @click="startOver()">{% icon "rotate-ccw", "size-4" %} {{ "games.ui.over_yes" | t(lang) }}</button>
-                  <button type="button" class="btn-secondary btn-sm" x-ref="overNo" @click="keepSettings()">{{ "games.ui.over_no" | t(lang) }}</button>
-                </div>
-              </div>
-              <p class="gm-saved gm-help">{% icon "lock", "size-3 inline -mt-0.5" %} {{ "games.ui.saved_note" | t(lang) }}</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

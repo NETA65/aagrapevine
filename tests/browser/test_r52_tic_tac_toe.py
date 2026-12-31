@@ -25,6 +25,14 @@ tests/test_r52_tic_tac_toe_core.py; the question cards' file: tests/test_tic_tac
                   before the first move at once, after it for the next series ("Start a new series now", on the board and
                   in #setup); too few cards (every theme off): no game, the board's place says why in so many words, and
                   no "Game 1 of 3"; each theme chip's icon is the core's THEME_ICONS.
+  * Layout      — the boxes of #setup (December 30, 2026: a third of the section stood empty): two columns on a laptop,
+                  three on a wide screen, one on a phone or a tablet held upright, and fewer with larger text; each box
+                  right under the one before it, the columns end on one line, no box with much room to spare; the order on
+                  the screen is the page's own (the Tab key's); Print a table set across the page under them; the board's
+                  sizes three abreast (relaxed spacing too); the print box's choices on one row each and no row of
+                  them half empty, from 540 to 1920px, whatever is to print; one icon beside a name, of the set in play;
+                  what is clicked — the Questions switch, Start over, What to print — stays under the pointer. Both
+                  languages, 1 and 2 players.
   * Who starts  — (review L2) the default game (1 player, Take turns): settings changed before the first move never
                   hand the first move to the computer, and no card comes up over #setup; the computer chosen to start
                   waits until the board is in sight; a change after a move waits, said beside the settings too.
@@ -51,7 +59,7 @@ tests/test_r52_tic_tac_toe_core.py; the question cards' file: tests/test_tic_tac
                   afterprint with the focus still on Print; a print setting — Question cards' level with Questions off
                   too — never restarts the game on the screen. Without JavaScript the build's sample sheet prints alone,
                   on one page.
-No script error and no console error on any page here. About 60 seconds on a Windows PC.
+No script error and no console error on any page here. About 90 seconds on a Windows PC.
 """
 from __future__ import annotations
 
@@ -492,6 +500,202 @@ class Settings(unittest.TestCase):
             ctx.close()
 
 
+class Layout(unittest.TestCase):
+    # the boxes of #setup in the page's order: where they stand, and the room each has left under its last line
+    BOXES = """() => { const o = document.querySelector('.ttt-setup').getBoundingClientRect();
+      return { w: o.width, boxes: [...document.querySelectorAll('.ttt-setup .gm-group')].map((g) => { const r = g.getBoundingClientRect();
+        const end = Math.max(...[...g.querySelectorAll('.gm-fields *')].filter((k) => k.getClientRects().length).map((k) => k.getBoundingClientRect().bottom));
+        return { name: g.querySelector('.gm-legend').textContent.trim().replace(/\\s+/g, ' '), x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height,
+          spare: r.bottom - parseFloat(getComputedStyle(g).paddingBottom) - end, wide: g.scrollWidth - g.clientWidth }; }) }; }"""
+
+    def setup_at(self, width: int, lang: str, players: int = 1, text: int = 100, spacing: str = ""):
+        """#setup in this window: its columns (lists of boxes, left to right) and the print box under them."""
+        errors: list[str] = []
+        ctx = new_context(width, 900, lang=lang, prefs={"text": text, **({"spacing": spacing} if spacing else {})})
+        try:
+            page = opened(ctx, PAGE[lang], errors, f"#ttt=1&players={players}")
+            page.evaluate("() => document.getElementById('setup').scrollIntoView()")
+            page.wait_for_function("() => document.fonts.status === 'loaded'")
+            shown(page, "#ttt-name-1", players == 2)
+            d = page.evaluate(self.BOXES)
+            self.assertEqual(page.evaluate(SIDEWAYS)["moved"], 0, "never sideways")
+            sizes = page.evaluate("() => [...document.querySelectorAll('.ttt-seg-size > button')].map((b) => Math.round(b.getBoundingClientRect().top))")
+            self.assertEqual(len(set(sizes)), 1, "the board's three sizes on one row, never two and one")
+            icons = page.evaluate("() => [...document.querySelectorAll('.ttt-name')].filter((n) => n.getClientRects().length).map((n) => [...n.querySelectorAll('.ttt-mini > svg')].filter((s) => getComputedStyle(s).display !== 'none').length)")
+            self.assertEqual(icons, [1] * players, "one icon beside each name")
+            self.assertEqual(errors, [])
+        finally:
+            ctx.close()
+        *boxes, last = d["boxes"]
+        self.assertTrue(last["name"].endswith(w("ttt.g_print", lang)), last["name"])
+        cols: dict[int, list] = {}
+        for b in boxes:
+            cols.setdefault(round(b["x"]), []).append(b)
+        for b in d["boxes"]:
+            self.assertLessEqual(b["wide"], 0, f"nothing sticks out of {b['name']}")
+        self.assertEqual([b["name"] for x in sorted(cols) for b in sorted(cols[x], key=lambda b: b["y"])], [b["name"] for b in boxes],
+                         "the order on the screen, column by column, is the page's own")
+        ends = [max(b["y"] + b["h"] for b in c) for c in cols.values()]
+        self.assertAlmostEqual(last["w"], d["w"], delta=1, msg="Print a table set goes across the page")
+        self.assertGreater(last["y"], max(ends), "…under every column")
+        if len(cols) > 1:
+            self.assertLessEqual(max(ends) - min(ends), 1.5, f"the columns end on one line: {ends}")
+            for c in cols.values():
+                self.assertAlmostEqual(c[0]["y"], 0, delta=1)
+                for a, b in zip(c, c[1:]):
+                    self.assertAlmostEqual(b["y"] - a["y"] - a["h"], 20 * text / 100, delta=1.5, msg=f"{b['name']} right under {a['name']}")
+        return [cols[x] for x in sorted(cols)]
+
+    def test_columns_without_empty_space(self):
+        for lang in ("en", "es"):
+            for width, want in ((390, [5]), (768, [5]), (1024, [2, 3]), (1255, [2, 3]), (1440, [2, 3]),
+                                (1680, [1, 2, 2]), (1920, [1, 2, 2])):
+                for players in (1, 2):
+                    with self.subTest(lang=lang, width=width, players=players):
+                        cols = self.setup_at(width, lang, players)
+                        self.assertEqual([len(c) for c in cols], want, "boxes in each column")
+                        # (measured: 60px at most for 1 player, 82px for 2 — it was 400px and more, beside the boxes)
+                        for b in [b for c in cols for b in c]:
+                            self.assertLessEqual(b["spare"], 100 if players == 1 else 120, f"{b['name']}: room to spare")
+
+    def test_larger_text_gets_fewer_columns(self):
+        for width, text, want in ((1440, 150, 1), (1920, 150, 2), (1920, 130, 2)):
+            with self.subTest(width=width, text=text):
+                self.assertEqual(len(self.setup_at(width, "es", 1, text)), want)
+
+    def test_relaxed_spacing(self):
+        for width, want in ((1280, 2), (1920, 3)):
+            with self.subTest(width=width):
+                self.assertEqual(len(self.setup_at(width, "en", 1, 100, "relaxed")), want)
+
+    def test_the_print_boxs_choices_stand_on_one_row(self):
+        """(third and fourth review, December 31, 2026) What to print, the sizes, the numbers of cards: each on one row from a
+        phone on its side to a wide screen, and no row of them half empty but the last - whatever is chosen to print (a
+        field hides, the others change places). A few widths looked at one by one had left 690-746, 800, 1280 and 1680 with
+        a choice alone on a second row. One page, its window made wider step by step: every 20px, and every 3px around each
+        limit in areas/tic-tac-toe.css."""
+        # (what is wrong counts only if it is still so 20 frames later: a frame or two after a window's change the page
+        # still stands as before)
+        look = """() => new Promise((done) => {
+          const seen = (e) => e.getClientRects().length > 0;
+          const read = () => {
+            const box = document.querySelector('.ttt-print-fields'), right = box.getBoundingClientRect().right, rows = [], wrong = [];
+            const segs = [...document.querySelectorAll('.ttt-print-group .gm-seg')].filter(seen);
+            for (const s of segs) if (new Set([...s.querySelectorAll('button')].filter(seen).map((b) => Math.round(b.getBoundingClientRect().top))).size !== 1) wrong.push(s.getAttribute('aria-labelledby'));
+            // (the switch's row starts 11px higher than the field beside it: its words are level with the label)
+            for (const f of [...box.children].filter(seen)) { const r = f.getBoundingClientRect(), row = rows[rows.length - 1];
+              if (row && Math.abs(row.top - r.top) < 16) row.right = Math.max(row.right, r.right); else rows.push({ top: r.top, right: r.right }); }
+            if (rows.slice(0, -1).some((r) => r.right < right - 1)) wrong.push('a row half empty');
+            return { groups: segs.length, wrong }; };
+          let n = 0; const frame = () => { const got = read(); got.wrong.length && ++n < 20 ? requestAnimationFrame(frame) : done(got); };
+          requestAnimationFrame(frame); })"""
+        limits = (690, 757, 809, 1136, 1256, 1351, 1618, 1773)
+        widths = sorted({*range(540, 1921, 20), *(w for at in limits for w in range(at - 9, at + 10, 3))})
+        for lang in ("en", "es"):
+            errors: list[str] = []
+            ctx = new_context(540, 900, lang=lang)
+            try:
+                page = opened(ctx, PAGE[lang], errors, "#ttt=1&players=1")
+                page.wait_for_function("() => document.fonts.status === 'loaded'")
+                for n, what, groups in ((3, "both", 3), (1, "board", 2), (2, "cards", 2)):
+                    with self.subTest(lang=lang, what=what):
+                        page.click(f'[aria-labelledby="ttt-pwhat-l"] button:nth-child({n})')
+                        shown(page, '[aria-labelledby="ttt-psize-l"]', what != "cards")
+                        shown(page, '[aria-labelledby="ttt-pcount-l"]', what != "board")
+                        broken: dict[str, list[int]] = {}
+                        for width in widths:
+                            page.set_viewport_size({"width": width, "height": 900})
+                            got = page.evaluate(look)
+                            self.assertEqual(got["groups"], groups, width)
+                            for name in got["wrong"]:
+                                broken.setdefault(name, []).append(width)
+                        self.assertEqual(broken, {}, "in which windows")
+                self.assertEqual(errors, [])
+            finally:
+                ctx.close()
+
+    def test_the_names_icons_are_the_set_in_play(self):
+        errors: list[str] = []
+        ctx = new_context(1280, 900)
+        try:
+            page = opened(ctx, PAGE["en"], errors, "#ttt=1&players=2&pieces=table")
+            icons = page.evaluate("() => [...document.querySelectorAll('.ttt-names .ttt-mini > svg')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.getAttribute('class'))")
+            self.assertEqual(len(icons), 2, icons)
+            for cls in icons:
+                self.assertIn("is-table", cls)
+            self.assertEqual(errors, [])
+        finally:
+            ctx.close()
+
+    def test_what_is_clicked_stays_under_the_pointer(self):
+        """(review, December 30, 2026) A click that opens a note or a question in one box must not move the clicked
+        control away: the first three-column layout moved the Questions switch 20-49px, so a second click missed it."""
+        top = "(el) => el.getBoundingClientRect().top"
+        for width in (1024, 1440, 1680, 1920):
+            for lang in ("en", "es"):
+                with self.subTest(width=width, lang=lang):
+                    errors: list[str] = []
+                    ctx = new_context(width, 900, lang=lang)
+                    try:
+                        page = opened(ctx, PAGE[lang], errors, "#ttt=1&players=1&best=5")
+                        page.wait_for_function("() => document.fonts.status === 'loaded'")
+
+                        def click_there(sel: str, then: str):
+                            """A real click in the middle of `sel`, 350px under the window's top; `then` comes true; how far it moved."""
+                            el = page.locator(sel)
+                            el.evaluate("(el) => window.scrollBy(0, el.getBoundingClientRect().top - 350)")
+                            box = el.bounding_box()
+                            x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+                            page.mouse.click(x, y)
+                            page.wait_for_function(then, timeout=3000)
+                            page.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                            return x, y, abs(el.evaluate(top) - box["y"])
+
+                        q = "#setup .ttt-g-twists .gm-field-row:first-child input"
+                        x, y, moved = click_there(q, "() => !!document.querySelector('.ttt-cards-print').getClientRects().length")
+                        self.assertLessEqual(moved, 4, "the Questions switch, turned off")
+                        page.mouse.click(x, y)
+                        self.assertTrue(page.is_checked(q), "a second click in the same place turns Questions on again")
+                        page.mouse.click(x, y)
+                        self.assertFalse(page.is_checked(q))
+                        shown(page, ".ttt-cards-print")
+                        what = '[aria-labelledby="ttt-pwhat-l"] button:nth-child(%d)'
+                        for n, on in ((1, False), (2, True)):  # Board & pieces, then Question cards
+                            moved = click_there(what % n, f"() => (getComputedStyle(document.querySelector('.ttt-cards-print')).visibility === 'visible') === {str(on).lower()}")[2]
+                            self.assertLessEqual(moved, 4, f"What to print, choice {n}")
+                        moved = click_there(".ttt-keep .gm-actions button:last-child", "() => !!document.querySelector('.ttt-keep .gm-confirm').getClientRects().length")[2]
+                        self.assertLessEqual(moved, 4, "Start over, its question open")
+                        self.assertEqual(errors, [])
+                    finally:
+                        ctx.close()
+
+    def test_the_game_above_never_moves_the_settings(self):
+        """(second review) The settings reached with the wheel, part of the game still in sight above: Questions adds the
+        key to the themes under the board, a change in the middle of a game a notice — the switch stays where it is."""
+        q = "#setup .ttt-g-twists .gm-field-row:first-child input"
+        for hash_, played in (("#ttt=1&players=2&questions=1", False), ("#ttt=1&players=2&questions=0", True)):
+            with self.subTest(played=played):
+                errors: list[str] = []
+                ctx = new_context(1366, 768)
+                try:
+                    page = opened(ctx, PAGE["en"], errors, hash_)
+                    page.wait_for_function("() => document.fonts.status === 'loaded'")
+                    if played:
+                        page.click(sq(0))
+                    page.evaluate("() => window.scrollBy(0, document.getElementById('setup').getBoundingClientRect().top - 130)")
+                    box = page.locator(q).bounding_box()
+                    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+                    was = page.is_checked(q)
+                    for n in (1, 2):
+                        page.mouse.click(x, y)
+                        self.assertEqual(page.is_checked(q), was if n == 2 else not was, f"click {n} in the same place")
+                        page.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
+                        self.assertAlmostEqual(page.locator(q).bounding_box()["y"], box["y"], delta=4, msg=f"after click {n}")
+                    self.assertEqual(errors, [])
+                finally:
+                    ctx.close()
+
+
 class WhoStarts(unittest.TestCase):
     def test_settings_before_the_first_move_never_hand_the_computer_the_board(self):
         """(review L2) The default game: 1 player, Take turns, Questions on. Settings changed in #setup before the first
@@ -519,7 +723,7 @@ class WhoStarts(unittest.TestCase):
             self.assertEqual((s["st"]["turn"], s["st"]["turns"], s["q"]), (1, 0, None))
             self.assertFalse(page.evaluate(DLG_OPEN))
             # still untouched: another change starts again at once (4 × 4)
-            page.click(f"#setup button:text-is('{w('ttt.size_4')}')")
+            page.click(f"#setup button:has-text('{w('ttt.size_4')}')")
             self.assertEqual(page.evaluate("document.querySelectorAll('.ttt-app .ttt-sq').length"), 16)
             self.assertFalse(state(page)["pending"])
             # the board in sight: the computer opens the game (its card, then Continue)
@@ -529,7 +733,7 @@ class WhoStarts(unittest.TestCase):
             page.wait_for_function(DLG_SHUT)
             # a move was made: a change now waits, and #setup says so (in sight under the header)
             page.evaluate("() => document.getElementById('setup').scrollIntoView()")
-            page.click(f"#setup button:text-is('{w('ttt.size_5')}')")
+            page.click(f"#setup button:has-text('{w('ttt.size_5')}')")
             self.assertTrue(state(page)["pending"])
             page.wait_for_selector("#setup .ttt-pending", state="visible", timeout=3000)
             box = page.evaluate("() => { const r = document.querySelector('#setup .ttt-pending').getBoundingClientRect(); return [r.top, r.bottom, innerHeight]; }")
@@ -546,8 +750,8 @@ class WhoStarts(unittest.TestCase):
         ctx = new_context(1280, 900)
         try:
             page = opened(ctx, PAGE["en"], errors, "#ttt=1&players=2&questions=0&start=alternate&best=3")
-            page.click(f"#setup button:text-is('{w('ttt.size_4')}')")
-            page.click(f"#setup button:text-is('{w('ttt.size_3')}')")
+            page.click(f"#setup button:has-text('{w('ttt.size_4')}')")
+            page.click(f"#setup button:has-text('{w('ttt.size_3')}')")
             self.assertEqual(state(page)["st"]["starter"], 0, "the grapes start the first game, however many changes")
             for cell in (0, 3, 1, 4, 2):
                 page.click(sq(cell))

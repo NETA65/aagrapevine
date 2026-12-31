@@ -120,8 +120,8 @@
   },
   "ttt.g_cards": { "en": "Question cards", "es": "Tarjetas de preguntas" },
   "ttt.cards_off": {
-    "en": "Turn on Questions (above) to use the cards.",
-    "es": "Activa Preguntas (arriba) para usar las tarjetas."
+    "en": "Turn on Questions (in Twists) to use the cards.",
+    "es": "Activa Preguntas (en Variantes) para usar las tarjetas."
   },
   "ttt.cards_print_only": {
     "en": "Questions are off in the game on the screen: these choices are for the printed cards only (Print a table set, below).",

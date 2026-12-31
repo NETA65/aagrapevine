@@ -95,6 +95,11 @@ Under the board, **Make it yours** has five groups and the link:
    no card prints (**What to print**: *Board & pieces*).
 5. **Print a table set** — the board & pieces page and the question cards on paper ([§6](#6-print-a-table-set)).
 
+On a phone, or on most tablets held upright, the boxes come one under the other. On a computer, or a tablet on its side,
+they stand side by side — in two columns, or in three on a wide screen (fewer with larger text in the "Aa" panel) —
+with **Print a table set** across the page under them; **Keep it, share it** (the link and **Start over**) comes right
+after **Question cards**.
+
 **When a change takes effect:** before the first move of a series, at once. Once a game is under way, the board — and
 the top of **Make it yours**, in sight while the settings scroll by — says *Your new settings start with the next
 series* and offers **Start a new series now**. Names and the pieces' look change at once, whenever.

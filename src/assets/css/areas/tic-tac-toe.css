@@ -18,7 +18,7 @@
      · PRESENTATION MODE — .ttt-play full screen (:fullscreen) or the page's own full view (.ttt-play.is-own, fixed over
        the page, z 70): a column with the board as big as the room left by the words and the buttons (a size
        container); on a short landscape screen (a phone on its side) the board on the left, the rest beside it.
-     · THE SETTINGS and THE RULES — two columns of option groups from 1024px; the rules as cards; the no-JS sample.
+     · THE SETTINGS and THE RULES — the option groups in columns that end on one line; the rules as cards; the no-JS sample.
    ===================================================================== */
 
 /* ================= THE GAME ================= */
@@ -40,7 +40,7 @@
 }
 /* the pieces' colours, and the ink of their icons */
 .ttt-play, .ttt-sample, .ttt-names { --p0: var(--c-grape); --p1: var(--c-vine); --pc-ink: var(--c-surface); }
-:is(.ttt-play, .ttt-sample)[data-pieces="table"] { --p0: var(--c-lv); --p1: var(--c-gv); }
+:is(.ttt-play, .ttt-sample, .ttt-names)[data-pieces="table"] { --p0: var(--c-lv); --p1: var(--c-gv); }
 /* (the board's width — the scoreboard and the turn line take the same: on a laptop the whole board in one screen with
    the header, the scoreboard and the turn line above it and its buttons under it — about 25rem in all —, never under
    17rem) */
@@ -368,22 +368,106 @@ html.ttt-own-view, html.ttt-own-view body { overflow: hidden; }
 }
 
 /* ================= THE SETTINGS ================= */
-.ttt-setup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
-@media (width >= 64rem) { .ttt-setup { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
-@media (64rem <= width < 96rem) {
-  :root:where(.gv-prefs):is([data-text="130"], [data-text="150"]) .ttt-setup { grid-template-columns: minmax(0, 1fr); }
+/* The boxes are of very different heights (Who plays is more than twice The vineyard), so they share no rows: a row is as
+   tall as its tallest box, and a third of the section stood empty. They stand in columns, each box right under the one
+   before it, and the columns end on one line (the shorter one's boxes grow a little):
+     · one column — phones, tablets held upright;
+     · two, from 58rem of room (a 1024px window) — 1 Who plays, 2 The vineyard | 3 Twists, 4 Question cards, the link;
+     · three, from 94rem (a 1620px window) — 1 | 2, 3 | 4, the link: the whole game's settings in one look.
+   Print a table set, a stage of its own, goes across under them: its choices side by side, the paper and Print in a
+   panel under them or, with the room, beside them. The room is the section's own (a container query): its rem grow with
+   the text size of the "Aa" panel, so larger text gets fewer, wider columns by itself.
+   What is clicked stays under the pointer: a note or a question that opens in a box may only move what is under it, so
+   the right column's spare room is its last box's (the link's), and the browser keeps the page still (overflow-anchor;
+   Safari only from version 27, September 2026) by the boxes that do not grow with their neighbours — and, while the pointer or the keyboard
+   is in the settings, never by the game above or the heading: a setting can change their height too (the key to the
+   themes under the board, "your new settings start with the next series"). */
+.ttt-setup-sec > .container-page { container: ttt-setup / inline-size; }
+.ttt-app:has(.ttt-setup-sec:is(:hover, :focus-within)) .ttt-play-sec,
+.ttt-setup-sec:is(:hover, :focus-within) > .container-page > :not(.ttt-setup) { overflow-anchor: none; }
+.ttt-setup, .ttt-setup-col, .ttt-print-cols, .ttt-print-fields, .ttt-print-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.ttt-print-fields, .ttt-print-side { align-content: start; }
+@container ttt-setup (width >= 40rem) {
+  .ttt-print-side { grid-template-columns: auto minmax(0, 1fr); column-gap: 2rem; padding: 1rem 1.125rem 1.125rem; border-radius: 1rem;
+    background: var(--c-surface-2); }
+  .ttt-print-side > .ttt-print-go { margin: 0; padding: 0; border: 0; }
+  .ttt-print-side .gm-actions { margin-top: 0.25rem; }
 }
-.ttt-setup > .gm-group:disabled { opacity: 0.7; }
+/* (from here the numbers of cards fit on one line beside the language, in Spanish too) */
+@container ttt-setup (width >= 44rem) {
+  .ttt-print-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+  /* (the switch's row is 2.75rem high to tap: its words level with the label beside it) */
+  .ttt-print-fields .gm-switch-row { margin-top: -0.6875rem; }
+}
+/* (What to print and the Meetings & contact switch across the box, the choices between them two by two: beside
+   another one its three choices do not fit on one line — in Spanish up to a wider window, and again from 73rem, where
+   the paper and Print step in beside them. With Question cards alone three are left between them, the board's size gone:
+   the switch then stands beside the third) */
+@container ttt-setup (44rem <= width < 47rem) { .ttt-print-fields > :is(:first-child, :last-child) { grid-column: 1 / -1; } }
+@container ttt-setup (46rem <= width < 66rem) { .ttt-print-fields:lang(es) > :is(:first-child, :last-child) { grid-column: 1 / -1; } }
+@container ttt-setup (width >= 58rem) {
+  .ttt-setup { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .ttt-setup-col { display: flex; flex-direction: column; gap: 1.25rem; }
+  .ttt-setup-col > .gm-group { flex: 1 0 auto; }
+  .ttt-setup-col > :is(.ttt-g-twists, .ttt-g-cards) { flex-grow: 0; }
+  .ttt-setup-col:first-child > .gm-group { overflow-anchor: none; }
+  .ttt-print-group { grid-column: 1 / -1; }
+}
+@container ttt-setup (width >= 73rem) {
+  .ttt-print-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 1.5rem; }
+  .ttt-print-side { grid-template-columns: minmax(0, 1fr); align-self: start; }
+}
+@container ttt-setup (73rem <= width < 78.5rem) {
+  .ttt-print-fields:lang(es) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ttt-print-fields:lang(es) > :is(:first-child, :last-child) { grid-column: 1 / -1; }
+}
+.ttt-print-fields[data-what="cards"] > :last-child { grid-column: auto; }
+/* (from here to 94rem two abreast, What to print the wider) */
+@container ttt-setup (width >= 78rem) { .ttt-print-fields { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+/* (three columns: the two .ttt-setup-col step aside and the boxes stand in the grid themselves, Who plays over its first
+   three rows, the others over one or two: The vineyard | Twists under it, Question cards | the link under them. The third
+   row takes the spare room, for Twists and the link alike. The vineyard has a height of its own, a little more than its
+   lines need — so not all of that room is Twists' —, whatever opens beside it: the Questions switch never moves from
+   under the pointer. The middle column is a little narrower: its choices are short, the players' and the themes' long) */
+@container ttt-setup (width >= 94rem) {
+  .ttt-setup { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(0, 1.05fr); grid-template-rows: auto auto 1fr auto; }
+  .ttt-setup-col { display: contents; }
+  .ttt-g-players { grid-area: 1 / 1 / 4 / 2; }
+  .ttt-g-board { grid-area: 1 / 2 / 2 / 3; min-height: 23.5rem; }
+  .ttt-g-twists { grid-area: 2 / 2 / 4 / 3; }
+  .ttt-g-cards { grid-area: 1 / 3 / 3 / 4; }
+  .ttt-keep { grid-area: 3 / 3 / 4 / 4; }
+  .ttt-print-group { grid-area: 4 / 1 / 5 / 4; }
+  .ttt-print-cols { gap: 2rem; }
+  .ttt-print-fields { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+/* (three abreast, What to print is too narrow for its Spanish words until here) */
+@container ttt-setup (94rem <= width < 103rem) { .ttt-print-fields:lang(es) { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+.ttt-setup .gm-group:disabled { opacity: 0.7; }
+.ttt-keep .gm-actions { margin-top: 0; }
 .ttt-seg-wide > button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; }
 .ttt-names { display: grid; gap: 0.75rem; }
 @media (width >= 40rem) { .ttt-names { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* (beside another column the two names one over the other: Who plays keeps about its height with 1 player and with 2) */
+@container ttt-setup (width >= 58rem) { .ttt-names { grid-template-columns: minmax(0, 24rem); } }
+/* the board's size: "3 × 3 · three in a row" on one line, or — where the three do not fit side by side so — its two parts
+   one over the other, still three abreast (never two and one); on the narrowest phones a line each */
+.ttt-g-board > .gm-fields { container: ttt-board-box / inline-size; }
+.ttt-seg-size > button { gap: 0.25rem; }
+@container ttt-board-box (19rem <= width < 43rem) {
+  .ttt-seg-size { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ttt-seg-size > button { flex-direction: column; gap: 0; padding-inline: 0.25rem; }
+  .ttt-size-dot { display: none; }
+  .ttt-size-k { font-size: 0.75rem; }
+}
 .ttt-name { min-width: 0; }
 .ttt-name-l { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.375rem; font-size: 0.875rem; font-weight: 600; color: var(--c-ink); }
 .ttt-name-l > .ttt-mini { width: 1.5rem; height: 1.5rem; }
 .ttt-name-l > .ttt-mini > svg { width: 0.875rem !important; height: 0.875rem !important; }
-.ttt-names .ttt-pc { --p0: var(--c-grape); }
 .ttt-themes > .chip { gap: 0.375rem; }
 .ttt-ready { margin-top: 0.5rem; }
+.ttt-cards-notes { display: grid; }
+.ttt-cards-notes > p { grid-area: 1 / 1; }
 .ttt-keep .gm-legend > .step-num { display: inline-grid; place-items: center; }
 .ttt-app .gm-switch-row { flex-wrap: wrap; row-gap: 0.25rem; }
 .ttt-app .gm-switch-row > span { flex: 1 1 0%; }

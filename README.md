@@ -1915,15 +1915,25 @@ It goes out **once**, on the **1st from 7 AM Central**, as soon as the site's fi
 has run (the Morning check starts it early on the 1st), so the month's last items are in it — usually on the
 1st. If that update is late, it tries again later that day and on the 2nd; from **noon on the 3rd** it goes
 out with the data there is. (GitHub starts these scheduled runs late, sometimes by hours — that is normal.)
+GitHub sometimes skips scheduled runs altogether, so this is not guaranteed: if no run says *"E-mail digest sent"*
+by the evening of the 3rd, send it by hand (step 6 below).
 
 Send it to one **Google Group** that includes all DCMs / GVRs / RLVs, and the districts get it
 without anyone lifting a finger.
+
+**The group must let the sending address post.** If it holds messages for approval, someone has to open the group's
+**Pending** messages and approve the digest every month. GitHub says *"sent"* either way: it only knows that the
+mail server took the e-mail.
+
+These are the short steps. [how-to/email-and-alerts.md](how-to/email-and-alerts.md) has the long ones, also for
+sending from a neta65.org mailbox.
 
 **With a Gmail account** (for example the committee's):
 
 1. Turn on **2-Step Verification** for that Google account.
 2. Go to <https://myaccount.google.com/apppasswords>, create an app password named
-   `grapevine digest`, and copy the 16-letter password.
+   `grapevine digest`, and copy the 16-letter password. Google shows it in four groups: leave out the spaces,
+   because the site uses the password exactly as it is saved.
 3. Add these GitHub secrets:
 
 | Secret | Value |
@@ -1931,8 +1941,8 @@ without anyone lifting a finger.
 | `SMTP_SERVER` | `smtp.gmail.com` |
 | `SMTP_PORT` | `587` *(optional — 587 is the default; use 465 if your provider says "SSL")*. The password is only ever sent over an encrypted connection: on 587 the mail server must offer STARTTLS (Gmail does), otherwise the run stops without sending it |
 | `SMTP_USERNAME` | the full Gmail address |
-| `SMTP_PASSWORD` | the 16-letter **app password** (not the normal password) |
-| `DIGEST_TO` | where to send it — ideally one Google Group address; several addresses can be separated by commas (they are sent as **Bcc**, so nobody sees the others) |
+| `SMTP_PASSWORD` | the 16-letter **app password**, without spaces (not the normal password) |
+| `DIGEST_TO` | where to send it — best **one address only**, the Google Group's. Several can be separated by commas, and nobody sees the others, but then the To line shows everyone the **sending account's own address** instead of the group's; and if the mail server refuses them all, the run's log, which is public, lists them |
 | `DIGEST_FROM` | *(optional)* the "From" address, if different from `SMTP_USERNAME` |
 | `DIGEST_REPLY_TO` | *(optional)* where replies go (default: `contact_email` in the settings) |
 
@@ -1940,18 +1950,27 @@ without anyone lifting a finger.
    open the finished run → **Artifacts** → download **digest-preview** → open `digest.html`. The *month* box
    is the month the digest **covers**: empty = last month; `2026-09` = the September digest (the one sent on
    October 1). Write it exactly like that: a month typed any other way — `2026-9`, `Oct` — stops the run,
-   and nothing is sent.
-5. To send one right away, run it again with *Preview only* **unticked**. A manual send goes at once (with the
+   and nothing is sent. A preview does not use the password or the addresses, so it cannot show whether they are
+   right: step 5 does.
+5. **Then test it on yourself.** Set `DIGEST_TO` to your own address. Run the workflow with *Preview only*
+   **unticked**, **force** ticked (the box "Send it AGAIN even if …") and an **older month** in the *month* box
+   (in December 2026: `2026-10` or earlier). If the e-mail arrives, the password and the server are right. **Then
+   put the group's address back in `DIGEST_TO`**, before the 1st. Don't test with last month: a test counts as that
+   month's e-mail, so the group might never get it. Whether the group accepts the digest shows only when the first
+   one goes there.
+6. To send one right away, run it again with *Preview only* **unticked**. A manual send goes at once (with the
    data there is — it does not wait for the update) and counts as that month's e-mail, so the scheduled tries
    then skip it. Like a scheduled try, it sends nothing when nothing was new that month. A month that already went
    out is **not sent twice**: the run only shows *"Already sent"*. To send it again on purpose, tick **force** as
-   well (the run is titled "SEND AGAIN (forced, started by hand)").
-6. If a run ever fails with **"It MAY have been sent"**, the connection broke while the e-mail was being
+   well (the run is titled "SEND AGAIN (forced, started by hand)"). The record of what was sent is kept with the
+   run: don't delete a *Monthly e-mail digest* run on the 1st to the 3rd, or the next try sends the month again.
+7. If a run ever fails with **"It MAY have been sent"**, the connection broke while the e-mail was being
    handed over. The month is marked as done, so the later tries do not send it again: check the Google Group (or
    a district's inbox), and only if it did not arrive send it with **Run workflow** (*Preview only* unticked,
    **force** ticked). If a run was cut off while sending, every later try shows a yellow *"Digest send not
    confirmed"* and sends nothing by itself: check the same way. Other failures (wrong password, server not
-   reachable, e-mail refused) send nothing; the next try sends it.
+   reachable, e-mail refused) send nothing: correct the cause. On the 1st to the 3rd the next scheduled try then
+   sends last month's digest; at any other time run it again by hand.
 
 How many stories each magazine issue shows and how many items each list shows before "and N more" are
 set in `config/site.yml` → `digest:` (`highlights`, `per_section`). If nothing was new last month, no
@@ -2738,7 +2757,7 @@ For a later move, follow
 | An issue "A magazine cover is missing" appeared | A new Grapevine or La Viña issue has been online for a day, and its cover is not in the committee's Drive covers folders yet (or the website could not read the newest cover itself) | Open the issue: save the full-size picture it links under the exact name it gives, in the Drive folder it gives. It closes itself at the next update ([Automation and troubleshooting §8.6](how-to/automation-and-troubleshooting.md#86-a-magazine-cover-is-missing)). |
 | Yellow ⚠ "Translation models missing" or "Translation is not working" | The free translation models could not be downloaded (their website was down or moved) | New titles stay in their original language; nothing else is affected. If it lasts more than a few days, send the run's log to whoever helps with the website. |
 | Run fails at "Publish to GitHub Pages" with *environment protection* | The `github-pages` environment only allows certain branches | **Settings → Environments → github-pages** → allow the `main` branch. |
-| The monthly e-mail did not arrive | Secrets missing, wrong app password, nothing new last month, or it is still waiting for the month's first full update (it goes out on the 1st from 7 AM Central once the site has updated — at the latest from noon on the 3rd) | Open the latest **Monthly e-mail digest** run: its summary says exactly which ("waiting for the data" means a later try sends it; "Digest send not confirmed" means a send was cut off: check the group). Gmail needs an **app password**. To send it now, run it with *Preview only* unticked (and **force** ticked if the month was marked as sent). |
+| The monthly e-mail did not arrive | Secrets missing, wrong app password, nothing new last month, the Google Group is holding it for approval, GitHub skipped the scheduled runs, or it is still waiting for the month's first full update (it goes out on the 1st from 7 AM Central once the site has updated — at the latest from noon on the 3rd) | Open the latest **Monthly e-mail digest** run: its summary says exactly which ("waiting for the data" means a later try sends it; "Digest send not confirmed" means a send was cut off: check the group). If it says "E-mail digest sent", look under **Pending** in the Google Group. Gmail needs an **app password**. To send it now, run it with *Preview only* unticked (and **force** ticked if the month was marked as sent). |
 | Someone installed the site, but it opens in the browser (a small Chrome badge on its icon, or it opens in Safari) | It was added as a shortcut or a bookmark, not as the app | Send them `/offline/#steps`: on Android, remove the icon and choose **Install** (not "Create shortcut"); on iPhone, remove it and add it again with **Open as Web App** on. |
 | A member says the site won't install as an app on their phone | The link was opened inside another app (WhatsApp, Facebook …); an iPhone has no Install button (it is **Share** → **Add to Home Screen**); the phone blocks new icons (Xiaomi, Redmi, POCO: the browser's **Home screen shortcuts** permission); the app is on the phone already; or their phone is set to the other language and they never answered the "View in English / Ver en español" suggestion (the install notice waits for it — 3 pages at most) | Send them `/offline/#steps`: it opens the guide for their phone and browser, with these cases in its tips. Then the checklist in [Install the app, offline use and Data saver](#install-the-app-offline-use-and-data-saver) → *If it won't install*. |
 | A member's recording on *Share your story* is gone, or a take says **Not saved on this device yet** | Recorded in a private tab that was then closed (on an iPhone, also one left in the background long enough for iOS to clear it: the take then says "The browser removed this take from this device …" if the page had no copy of it); recorded in Safari and looked for in the Home Screen app (or the other way round), or in Facebook's or Instagram's own browser; Safari removed it after 7 days of using Safari without tapping anything on the site; or the device is out of room (the box under *Your takes* says so). Until mid-October 2026 a link from an iPhone's Private tab also lost it | Open the page where the take was made. Right after a good take, **Download the MP3** (iPhone: **Save to Files**) or send it: a copy outside the browser is the only one the browser can't remove. With **Not saved on this device yet**, stay on the page, delete takes you don't need or free up space, then **Try again**. Ask the member to open **Having trouble? Check this device** (at the bottom of the recorder) and send you the report (**Copy the report** or **Email it to the committee**). Details: [The story recorder](#the-story-recorder-share-your-story). |
