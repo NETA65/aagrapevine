@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T01:01:44Z",
+ "updated": "2026-12-31T15:30:46Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -7,10 +7,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17221,
-   "posts": 4163,
+   "followers": 17225,
+   "posts": 4164,
    "owner_id": "48108439509",
-   "checked": "2026-12-31T01:00:32Z",
+   "checked": "2026-12-31T15:29:21Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,140 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2446,
-   "posts": 3188,
+   "posts": 3190,
    "owner_id": "48275839129",
-   "checked": "2026-12-31T01:00:35Z",
+   "checked": "2026-12-31T15:29:23Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:Dhnhl9Kuxx4",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhnhl9Kuxx4/",
+   "title": "La Viña en Instagram",
+   "summary": "",
+   "lang": "es",
+   "date": "2026-12-31T15:14:47Z",
+   "first_seen": "2026-12-31T15:30:46Z",
+   "image": "/assets/cache/ig/Dhnhl9Kuxx4.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhnhl9Kuxx4",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhnhl9Kuxx4.webp",
+    "embed_url": "https://www.instagram.com/p/Dhnhl9Kuxx4/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhnhl9Kuxx4/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "La Viña on Instagram",
+     "es": "La Viña en Instagram"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhnOwaTobBD",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhnOwaTobBD/",
+   "title": "“Instead of debating why so many old-timers are leaving, maybe our time would be better…",
+   "summary": "“Instead of debating why so many old-timers are leaving, maybe our time would be better spent in taking more responsibility and letting the old-timers know how much AA wants and needs them ... creating and maintaining environments and meetings that are attractive to their recovery.” “Rekindling the Fire,” Vancouver, Washington, August 1992, The Home Group: Heartbeat of AA Daily Quote at…",
+   "lang": "en",
+   "date": "2026-12-31T12:30:17Z",
+   "first_seen": "2026-12-31T15:30:46Z",
+   "image": "/assets/cache/ig/DhnOwaTobBD.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhnOwaTobBD",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhnOwaTobBD.webp",
+    "embed_url": "https://www.instagram.com/p/DhnOwaTobBD/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhnOwaTobBD/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Instead of debating why so many old-timers are leaving, maybe our time would be better…",
+     "es": "“En lugar de debatir por qué tantos veteranos se van, tal vez nuestro tiempo sería mejor …"
+    },
+    "summary": {
+     "en": "“Instead of debating why so many old-timers are leaving, maybe our time would be better spent in taking more responsibility and letting the old-timers know how much AA wants and needs them ... creating and maintaining environments and meetings that are attractive to their recovery.” “Rekindling the Fire,” Vancouver, Washington, August 1992, The Home Group: Heartbeat of AA Daily Quote at…",
+     "es": "“En lugar de debatir por qué tantos veteranos se van, tal vez nuestro tiempo se gastaría mejor en asumir más responsabilidad y dejar que los veteranos sepa cuánto AA quiere y las necesita... crear y mantener entornos y reuniones que son atractivos para su recuperación”. “Reaviviendo el fuego,” Vancouver, Washington, agosto de 1992, el grupo base: latido del corazón de AA Cita diaria en …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhnOwZWoYgE",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhnOwZWoYgE/",
+   "title": "Dejé de ir al grupo y después de trece años sin tomar volvi a beber. Bebi por tres o…",
+   "summary": "Dejé de ir al grupo y después de trece años sin tomar volvi a beber. Bebi por tres o cuatro años y en marzo del 2002, no convencido aun, los compañeros me regalaron su dolor para que yo pudiera ver el mío. LV mayo/junio 2024, Borrachera Seca, José R., Blue Mound, TX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-31T12:30:16Z",
+   "first_seen": "2026-12-31T15:30:46Z",
+   "image": "/assets/cache/ig/DhnOwZWoYgE.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhnOwZWoYgE",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhnOwZWoYgE.webp",
+    "embed_url": "https://www.instagram.com/p/DhnOwZWoYgE/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhnOwZWoYgE/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "I stopped going to the group and after thirteen years without drinking again. Drink for three or …",
+     "es": "Dejé de ir al grupo y después de trece años sin tomar volvi a beber. Bebi por tres o…"
+    },
+    "summary": {
+     "en": "I stopped going to the group and after thirteen years without drinking again. I drank for three or four years and in March 2002, not yet convinced, the companions gave me their pain so that I could see mine. LV May / June 2024, dry drunk, José R., Blue Mound, TX Daily Quote in www.aalavina.org",
+     "es": "Dejé de ir al grupo y después de trece años sin tomar volvi a beber. Bebi por tres o cuatro años y en marzo del 2002, no convencido aun, los compañeros me regalaron su dolor para que yo pudiera ver el mío. LV mayo/junio 2024, Borrachera Seca, José R., Blue Mound, TX Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhktZOhjrUE",
    "source": "instagram",

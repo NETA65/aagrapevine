@@ -1,7 +1,137 @@
 {
- "updated": "2026-12-31T14:07:01Z",
+ "updated": "2026-12-31T15:38:00Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:Dhnhl9Kuxx4",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhnhl9Kuxx4/",
+   "title": "La Viña en Instagram",
+   "summary": "",
+   "lang": "es",
+   "date": "2026-12-31T15:14:47Z",
+   "first_seen": "2026-12-31T15:30:46Z",
+   "image": "/assets/cache/ig/Dhnhl9Kuxx4.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhnhl9Kuxx4",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhnhl9Kuxx4.webp",
+    "embed_url": "https://www.instagram.com/p/Dhnhl9Kuxx4/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhnhl9Kuxx4/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "La Viña on Instagram",
+     "es": "La Viña en Instagram"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "is_new": true,
+   "wn_date": "2026-12-31T15:14:47Z"
+  },
+  {
+   "id": "ig:DhnOwaTobBD",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhnOwaTobBD/",
+   "title": "“Instead of debating why so many old-timers are leaving, maybe our time would be better…",
+   "summary": "“Instead of debating why so many old-timers are leaving, maybe our time would be better spent in taking more responsibility and letting the old-timers know how much AA wants and needs them ... creating and maintaining environments and meetings that are attractive to their recovery.” “Rekindling the Fire,” Vancouver, Washington, August 1992, The Home Group: Heartbeat of AA Daily Quote at…",
+   "lang": "en",
+   "date": "2026-12-31T12:30:17Z",
+   "first_seen": "2026-12-31T15:30:46Z",
+   "image": "/assets/cache/ig/DhnOwaTobBD.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhnOwaTobBD",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhnOwaTobBD.webp",
+    "embed_url": "https://www.instagram.com/p/DhnOwaTobBD/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhnOwaTobBD/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“Instead of debating why so many old-timers are leaving, maybe our time would be better…",
+     "es": "“En lugar de debatir por qué tantos veteranos se van, tal vez nuestro tiempo sería mejor …"
+    },
+    "summary": {
+     "en": "“Instead of debating why so many old-timers are leaving, maybe our time would be better spent in taking more responsibility and letting the old-timers know how much AA wants and needs them ... creating and maintaining environments and meetings that are attractive to their recovery.” “Rekindling the Fire,” Vancouver, Washington, August 1992, The Home Group: Heartbeat of AA Daily Quote at…",
+     "es": "“En lugar de debatir por qué tantos veteranos se van, tal vez nuestro tiempo se gastaría mejor en asumir más responsabilidad y dejar que los veteranos sepa cuánto AA quiere y las necesita... crear y mantener entornos y reuniones que son atractivos para su recuperación”. “Reaviviendo el fuego,” Vancouver, Washington, agosto de 1992, el grupo base: latido del corazón de AA Cita diaria en …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-31T12:30:17Z"
+  },
+  {
+   "id": "ig:DhnOwZWoYgE",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhnOwZWoYgE/",
+   "title": "Dejé de ir al grupo y después de trece años sin tomar volvi a beber. Bebi por tres o…",
+   "summary": "Dejé de ir al grupo y después de trece años sin tomar volvi a beber. Bebi por tres o cuatro años y en marzo del 2002, no convencido aun, los compañeros me regalaron su dolor para que yo pudiera ver el mío. LV mayo/junio 2024, Borrachera Seca, José R., Blue Mound, TX Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2026-12-31T12:30:16Z",
+   "first_seen": "2026-12-31T15:30:46Z",
+   "image": "/assets/cache/ig/DhnOwZWoYgE.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhnOwZWoYgE",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhnOwZWoYgE.webp",
+    "embed_url": "https://www.instagram.com/p/DhnOwZWoYgE/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhnOwZWoYgE/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "I stopped going to the group and after thirteen years without drinking again. Drink for three or …",
+     "es": "Dejé de ir al grupo y después de trece años sin tomar volvi a beber. Bebi por tres o…"
+    },
+    "summary": {
+     "en": "I stopped going to the group and after thirteen years without drinking again. I drank for three or four years and in March 2002, not yet convinced, the companions gave me their pain so that I could see mine. LV May / June 2024, dry drunk, José R., Blue Mound, TX Daily Quote in www.aalavina.org",
+     "es": "Dejé de ir al grupo y después de trece años sin tomar volvi a beber. Bebi por tres o cuatro años y en marzo del 2002, no convencido aun, los compañeros me regalaron su dolor para que yo pudiera ver el mío. LV mayo/junio 2024, Borrachera Seca, José R., Blue Mound, TX Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2026-12-31T12:30:16Z"
+  },
   {
    "id": "drive:1q85yzcNJFxKEkY9lG2AAhcsLhZtVSwg0",
    "source": "drive",
@@ -1013,7 +1143,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 64,
+    "views": 77,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -1057,7 +1187,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 157,
+    "views": 179,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2557,7 +2687,7 @@
    "kind": "video",
    "url": "https://www.youtube.com/watch?v=C5pEAB0THak",
    "title": "Grapevine Weekly Open AA Meeting, December 23, 2026 [Season 2, Episode 26]",
-   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tm, who share their experience, strength…",
+   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tim, who share their experience…",
    "lang": "en",
    "date": "2026-12-25T05:26:18Z",
    "first_seen": "2026-12-25T14:54:36Z",
@@ -2577,7 +2707,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 233,
+    "views": 248,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -2589,8 +2719,8 @@
      "es": "Grapevine Weekly Open AA Meeting, 23 de diciembre de 2026 [Temporada 2, Episodio 26]"
     },
     "summary": {
-     "en": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tm, who share their experience, strength…",
-     "es": "En este AA Grapevine Podcast, usted escuchará una grabación de la reunión abierta AA de Grapevine, celebrada el 23 de diciembre de 2026. Nos reunimos cada miércoles al mediodía (hora del Este) y esperamos que se una a nosotros. El código de Zoom es 871 2036 8287 y la contraseña es 238047. Cada reunión se graba y distribuye como podcast. Esta semana el líder de la reunión Matt da la bienvenida a los oradores Beth y Tm, que comparten su experiencia, fuerza …"
+     "en": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 23, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Beth and Tim, who share their experience…",
+     "es": "En este AA Grapevine Podcast, usted escuchará una grabación de la reunión abierta AA de Grapevine, celebrada el 23 de diciembre de 2026. Nos reunimos cada miércoles al mediodía (hora del Este) y esperamos que se una a nosotros. El código de Zoom es 871 2036 8287 y la contraseña es 238047. Cada reunión se graba y distribuye como podcast. Esta semana el líder de la reunión Matt da la bienvenida a los oradores Beth y Tim, que comparten su experiencia …"
     }
    },
    "machine": [
@@ -3355,7 +3485,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 156,
+    "views": 159,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -3575,7 +3705,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 95,
+    "views": 99,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -3621,7 +3751,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 322,
+    "views": 324,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -4255,7 +4385,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 236,
+    "views": 239,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -5718,7 +5848,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 365,
+    "views": 367,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -7648,249 +7778,6 @@
     "author_location": {
      "en": "Austin, Texas",
      "es": "Austin, Texas"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:por-los-suelos",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/por-los-suelos",
-   "title": "Por los suelos",
-   "summary": "La paz comienza cuando deja de huir de sí misma",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/P50-1388358980.jpg?itok=gQuHZEp7",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Jóvenes",
-    "author": "Frida G.",
-    "author_location": "San Antonio, Texas",
-    "subtitle": "La paz comienza cuando deja de huir de sí misma",
-    "teaser": "Mi nombre es Frida y soy una alcohólica. Llegué a AA por medio de un centro de rehabilitación en México.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "texas",
-     "city": "San Antonio",
-     "county": "Bexar",
-     "counties": [
-      "Bexar",
-      "Comal",
-      "Medina"
-     ],
-     "state": "TX",
-     "country": "US",
-     "label_en": "San Antonio, Texas",
-     "label_es": "San Antonio, Texas"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "At Rock Bottom",
-     "es": "Por los suelos"
-    },
-    "summary": {
-     "en": "Peace begins when she stops running from herself",
-     "es": "La paz comienza cuando deja de huir de sí misma"
-    },
-    "section": {
-     "en": "Young",
-     "es": "Jóvenes"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "San Antonio, Texas",
-     "es": "San Antonio, Texas"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:recien-llegada",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/recien-llegada",
-   "title": "Recién llegada",
-   "summary": "Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/P22-2233842623.jpg?itok=C0xVhhPy",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Sección Especial",
-    "author": "Araceli V.",
-    "author_location": "Houston, Texas",
-    "subtitle": "Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver",
-    "teaser": "Mi nombre es Araceli V. Soy una alcohólica y recién llegada al programa de AA.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "texas",
-     "city": "Houston",
-     "county": "Harris",
-     "counties": [
-      "Fort Bend",
-      "Harris",
-      "Montgomery",
-      "Waller"
-     ],
-     "state": "TX",
-     "country": "US",
-     "label_en": "Houston, Texas",
-     "label_es": "Houston, Texas"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Just Arrived",
-     "es": "Recién llegada"
-    },
-    "summary": {
-     "en": "Sharing helped her heal, and also recognize what she couldn't see before",
-     "es": "Compartir ayudó a sanar, pero también a reconocer aquello que antes no podía ver"
-    },
-    "section": {
-     "en": "Special Section",
-     "es": "Sección Especial"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Houston, Texas",
-     "es": "Houston, Texas"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:rlv",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/rlv",
-   "title": "RLV",
-   "summary": "Como servidor, entendió la importancia de conocer los recursos de LV y mantenerse informado sobre las herramientas disponibles",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p46-914595622.jpg?itok=vqVNIYmi",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Servicio",
-    "author": "Luis J.",
-    "author_location": "Perris, California",
-    "subtitle": "Como servidor, entendió la importancia de conocer los recursos de LV y mantenerse informado sobre las herramientas disponibles",
-    "teaser": "Buenos días tengan todos, soy un enfermo alcohólico con pocas 24 horas de sobriedad, pero el tiempo que llevo en el programa me ha ayudado bastante.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Perris",
-     "county": null,
-     "counties": [],
-     "state": "CA",
-     "country": "US",
-     "label_en": "Perris, California",
-     "label_es": "Perris, California"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "RLV",
-     "es": "RLV"
-    },
-    "summary": {
-     "en": "As a server, he understood the importance of knowing LV resources and staying informed about available tools",
-     "es": "Como servidor, entendió la importancia de conocer los recursos de LV y mantenerse informado sobre las herramientas disponibles"
-    },
-    "section": {
-     "en": "Service",
-     "es": "Servicio"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Perris, California",
-     "es": "Perris, California"
     }
    },
    "machine": [

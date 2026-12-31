@@ -1,7 +1,7 @@
 {
  "source": "events_external",
- "updated": "2026-12-29T15:58:59Z",
- "attempted": "2026-12-29T15:58:59Z",
+ "updated": "2026-12-31T15:35:10Z",
+ "attempted": "2026-12-31T15:35:10Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -15,7 +15,7 @@
   "upcoming_urls": 14,
   "kept_from_cache": 0,
   "fetched": 0,
-  "refreshed": 0,
+  "refreshed": 1,
   "failed": 0,
   "pending": 0,
   "missing": 0,
@@ -24,7 +24,7 @@
   "online_es": 0,
   "items": 3,
   "new": 0,
-  "requests": 37
+  "requests": 38
  },
  "items": [
   {
@@ -224,7 +224,7 @@
    "fails": 0
   },
   "https://www.aagrapevine.org/get-involved/events/2027-01-29/47th-hilton-head-midwinter-conference": {
-   "at": "2026-12-17T14:35:54Z",
+   "at": "2026-12-31T15:35:05Z",
    "ev": {
     "title": "47th Hilton Head Midwinter Conference",
     "date_text": "January 29, 2027 - January 31, 2027",

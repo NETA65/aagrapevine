@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:23:04Z",
+ "updated": "2026-12-31T15:32:37Z",
  "fixture": false,
  "items": [
   {
@@ -29,7 +29,7 @@
     "start_local": "12:00",
     "timezone": "America/New_York",
     "time_central": "11 AM Central",
-    "next_start": "2026-12-30T17:00:00Z"
+    "next_start": "2027-01-06T17:00:00Z"
    },
    "i18n": {
     "title": {
