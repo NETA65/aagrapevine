@@ -1,19 +1,19 @@
 {
  "source": "podcasts",
- "updated": "2027-01-01T01:22:19Z",
- "attempted": "2027-01-01T01:22:19Z",
+ "updated": "2027-01-01T08:42:03Z",
+ "attempted": "2027-01-01T08:42:03Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 1,
   "removed": 0,
   "held": 0
  },
  "stats": {
-  "fetched": 331,
-  "new": 0,
-  "total": 331,
-  "active": 331,
+  "fetched": 332,
+  "new": 1,
+  "total": 332,
+  "active": 332,
   "gone": 0,
   "spanish": 8,
   "shows": {
@@ -22,21 +22,21 @@
     "name": "AA Grapevine's Podcast",
     "episodes": 276,
     "latest": "2026-12-28T05:15:00Z",
-    "updated": "2027-01-01T01:22:19Z"
+    "updated": "2027-01-01T08:42:03Z"
    },
    "wo": {
     "ok": true,
     "name": "Grapevine Weekly Open AA Meeting",
-    "episodes": 47,
-    "latest": "2026-12-25T05:15:00Z",
-    "updated": "2027-01-01T01:22:19Z"
+    "episodes": 48,
+    "latest": "2027-01-01T05:15:00Z",
+    "updated": "2027-01-01T08:42:03Z"
    },
    "lvo": {
     "ok": true,
     "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
     "episodes": 8,
     "latest": "2026-12-28T05:15:00Z",
-    "updated": "2027-01-01T01:22:19Z"
+    "updated": "2027-01-01T08:42:03Z"
    }
   },
   "missing_from_feed": 0,
@@ -49,6 +49,45 @@
   "artwork_removed": 0
  },
  "items": [
+  {
+   "id": "pod:wo:58cf5fb4e42f",
+   "source": "podcast",
+   "kind": "episode",
+   "url": "https://player.captivate.fm/episode/45aac094-b90f-4256-ae5a-0a2f5bd8952e",
+   "title": "Grapevine Weekly Open AA Meeting, December 30, 2026 [Season 3, Episode 1]",
+   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 30, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Diane and April, who share their experience…",
+   "lang": "en",
+   "date": "2027-01-01T05:15:00Z",
+   "first_seen": "2027-01-01T08:42:03Z",
+   "last_seen": "2027-01-01T08:42:03Z",
+   "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
+   "tags": [
+    "season-3"
+   ],
+   "category": "wo",
+   "status": "ok",
+   "extra": {
+    "audio_url": "https://episodes.captivate.fm/episode/45aac094-b90f-4256-ae5a-0a2f5bd8952e.mp3",
+    "audio_type": "audio/mpeg",
+    "audio_bytes": 79014283,
+    "duration_sec": 3292,
+    "season": 3,
+    "episode": 1,
+    "episode_type": "full",
+    "show": "wo",
+    "show_name": "Grapevine Weekly Open AA Meeting",
+    "link": "https://www.aagrapevine.org/grapevine-weekly-open",
+    "player_url": "https://player.captivate.fm/episode/45aac094-b90f-4256-ae5a-0a2f5bd8952e",
+    "show_web": "https://www.aagrapevine.org/grapevine-weekly-open",
+    "apple": "https://podcasts.apple.com/us/podcast/grapevine-weekly-open-aa-meeting/id1874809908",
+    "spotify": "https://open.spotify.com/show/2jk469TmDC31spPqf8L0SF",
+    "amazon": "https://music.amazon.com/podcasts/8dfb5269-8733-42f3-b075-2d9e596bf4c5/grapevine-weekly-open-aa-meeting",
+    "weekly_open": "grapevine",
+    "meeting_date": "2026-12-30",
+    "generic_title": false,
+    "thumb": "/assets/cache/pod/3e3cd0ac7162b7fe.webp"
+   }
+  },
   {
    "id": "pod:gv:3f12eb7ff7cc",
    "source": "podcast",
@@ -133,7 +172,7 @@
    "lang": "en",
    "date": "2026-12-25T05:15:00Z",
    "first_seen": "2026-12-25T05:34:01Z",
-   "last_seen": "2026-12-25T05:34:01Z",
+   "last_seen": "2027-01-01T08:42:03Z",
    "image": "https://artwork.captivate.fm/6b1f80c3-b80e-4988-bb2d-959fbec5e005/81444FEF-9557-4996-B7AB-9949DD0BA6C3-1-102-o.jpeg",
    "tags": [
     "season-2"
@@ -12156,7 +12195,7 @@
    "apple": "https://podcasts.apple.com/us/podcast/grapevine-weekly-open-aa-meeting/id1874809908",
    "spotify": "https://open.spotify.com/show/2jk469TmDC31spPqf8L0SF",
    "amazon": "https://music.amazon.com/podcasts/8dfb5269-8733-42f3-b075-2d9e596bf4c5/grapevine-weekly-open-aa-meeting",
-   "episodes": 47,
+   "episodes": 48,
    "thumb": "/assets/cache/pod/3e3cd0ac7162b7fe.webp"
   },
   {

@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T01:23:52Z",
- "updated": "2027-01-01T01:23:52Z",
+ "generated": "2027-01-01T08:43:29Z",
+ "updated": "2027-01-01T08:43:29Z",
  "fixture": false,
  "sources": [
   {
@@ -8,8 +8,8 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2027-01-01T01:22:15Z",
-   "attempted": "2027-01-01T01:22:15Z",
+   "updated": "2027-01-01T08:41:44Z",
+   "attempted": "2027-01-01T08:41:44Z",
    "count": 1248,
    "new_7d": 3,
    "error": null,
@@ -112,16 +112,16 @@
     "depth_limited": 0,
     "shortcuts_resolved": 0,
     "announcements": {
-     "reused": 2
+     "fetched": 2
     },
     "forms": {},
-    "requests": 115,
+    "requests": 119,
     "truncated": false,
     "warnings": [
      "booth folder: 2 file(s) the booth display cannot show — AA’S TWELFTH STEP TOOLS GRAPEVINE AND LA VIÑA.en.vtt, La Viña Su historia y el impacto en la Comunidad Hispana de AA.es.vtt (data/site/booth.json → problems says why)"
     ],
     "booth_texts": {
-     "reused": 2
+     "fetched": 2
     }
    },
    "changes": {
@@ -136,8 +136,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2027-01-01T01:22:15Z",
-   "attempted": "2027-01-01T01:22:15Z",
+   "updated": "2027-01-01T08:41:44Z",
+   "attempted": "2027-01-01T08:41:44Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -160,8 +160,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2027-01-01T01:22:15Z",
-   "attempted": "2027-01-01T01:22:15Z",
+   "updated": "2027-01-01T08:41:44Z",
+   "attempted": "2027-01-01T08:41:44Z",
    "count": 30,
    "new_7d": 2,
    "error": null,
@@ -183,8 +183,8 @@
    "label": "Grapevine & La Viña articles",
    "label_es": "Artículos de Grapevine y La Viña",
    "ok": true,
-   "updated": "2026-12-31T15:32:11Z",
-   "attempted": "2026-12-31T15:32:11Z",
+   "updated": "2027-01-01T08:42:09Z",
+   "attempted": "2027-01-01T08:42:09Z",
    "count": 391,
    "new_7d": 0,
    "error": null,
@@ -193,15 +193,10 @@
     "details_fetched": 0,
     "details_failed": 0,
     "thumbs": 0,
-    "archive_pages": 12,
-    "archive_new": 0,
     "covers": 0,
-    "details_pending": 0,
-    "byline_pending": 0,
-    "details_left": 0,
     "new": 0,
     "total": 391,
-    "requests": 14
+    "requests": 4
    },
    "changes": {
     "added": 0,
@@ -215,8 +210,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2027-01-01T01:23:35Z",
-   "attempted": "2027-01-01T01:23:35Z",
+   "updated": "2027-01-01T08:43:26Z",
+   "attempted": "2027-01-01T08:43:26Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -369,16 +364,16 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2027-01-01T01:22:19Z",
-   "attempted": "2027-01-01T01:22:19Z",
-   "count": 331,
+   "updated": "2027-01-01T08:42:03Z",
+   "attempted": "2027-01-01T08:42:03Z",
+   "count": 332,
    "new_7d": 3,
    "error": null,
    "stats": {
-    "fetched": 331,
-    "new": 0,
-    "total": 331,
-    "active": 331,
+    "fetched": 332,
+    "new": 1,
+    "total": 332,
+    "active": 332,
     "gone": 0,
     "spanish": 8,
     "shows": {
@@ -387,21 +382,21 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 276,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2027-01-01T01:22:19Z"
+      "updated": "2027-01-01T08:42:03Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
-      "episodes": 47,
-      "latest": "2026-12-25T05:15:00Z",
-      "updated": "2027-01-01T01:22:19Z"
+      "episodes": 48,
+      "latest": "2027-01-01T05:15:00Z",
+      "updated": "2027-01-01T08:42:03Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 8,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2027-01-01T01:22:19Z"
+      "updated": "2027-01-01T08:42:03Z"
      }
     },
     "missing_from_feed": 0,
@@ -414,7 +409,7 @@
     "artwork_removed": 0
    },
    "changes": {
-    "added": 0,
+    "added": 1,
     "removed": 0,
     "held": 0
    },
@@ -581,8 +576,8 @@
    "label": "Book of the Month, prices, books & specialty items",
    "label_es": "Libro del mes, precios, libros y artículos especiales",
    "ok": true,
-   "updated": "2026-12-31T15:33:59Z",
-   "attempted": "2026-12-31T15:33:59Z",
+   "updated": "2027-01-01T08:43:22Z",
+   "attempted": "2027-01-01T08:43:22Z",
    "count": 121,
    "new_7d": 0,
    "error": null,
@@ -674,8 +669,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2027-01-01T01:23:51Z",
-   "attempted": "2027-01-01T01:23:51Z",
+   "updated": "2027-01-01T08:41:59Z",
+   "attempted": "2027-01-01T08:41:59Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -683,28 +678,27 @@
     "fetched": 2,
     "parsed": 2,
     "requests": 2,
-    "today": "2026-12-31",
-    "new": 0
+    "today": "2027-01-01",
+    "new": 2
    },
    "changes": {
-    "added": 0,
-    "removed": 0,
+    "added": 2,
+    "removed": 2,
     "held": 0
    },
    "held": null
   }
  ],
- "scheduled": [
-  {
-   "publish": "2027-01-01",
-   "title": "New Grapevine and La Viña prices are now in effect",
-   "source": "committee",
-   "file": "content/bulletin/2027-01-01-new-prices-in-effect.md"
-  }
- ],
+ "scheduled": [],
  "quote_days": {
   "goal": "05:30",
   "days": [
+   {
+    "day": "2027-01-01",
+    "goal_at": "2027-01-01T11:30:00Z",
+    "gv": "2027-01-01T08:41:49Z",
+    "lv": "2027-01-01T08:41:59Z"
+   },
    {
     "day": "2026-12-31",
     "goal_at": "2026-12-31T11:30:00Z",
@@ -740,12 +734,6 @@
     "goal_at": "2026-12-26T11:30:00Z",
     "gv": "2026-12-26T08:02:40Z",
     "lv": "2026-12-26T08:02:51Z"
-   },
-   {
-    "day": "2026-12-25",
-    "goal_at": "2026-12-25T11:30:00Z",
-    "gv": "2026-12-25T08:02:39Z",
-    "lv": "2026-12-25T08:02:49Z"
    }
   ]
  },
@@ -753,8 +741,8 @@
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2027-01-01T01:22:15Z",
-  "articles_attempted": "2026-12-31T15:32:11Z",
+  "drive_attempted": "2027-01-01T08:41:44Z",
+  "articles_attempted": "2027-01-01T08:42:09Z",
   "unrecognized": 0,
   "issues": [
    {
@@ -1047,16 +1035,16 @@
   "updated": "2026-12-31T15:37:57Z"
  },
  "translations": {
-  "cached": 4644,
+  "cached": 4646,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 0,
+  "translated_this_run": 2,
   "from_cache": 4644,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 0.2,
-  "model_seconds": 0.0,
-  "texts_per_second": null,
+  "seconds": 0.8,
+  "model_seconds": 0.3,
+  "texts_per_second": 2.4,
   "glossary_entries": 275,
   "problems": [],
   "file_notes": [],
@@ -1107,7 +1095,7 @@
  },
  "counts": {
   "videos": 570,
-  "episodes": 331,
+  "episodes": 332,
   "instagram": 396,
   "articles": 391,
   "pdfs": 104,
@@ -1140,8 +1128,8 @@
    "http_status": 403,
    "error": "neta65.org answered with a bot check (HTTP 403) — nothing is wrong on our side; there is no good copy of it yet",
    "last_success": null,
-   "last_attempt": "2026-12-25T08:02:58Z",
-   "checked_this_run": false,
+   "last_attempt": "2027-01-01T08:43:26Z",
+   "checked_this_run": true,
    "from_copy": false,
    "events_count": 0,
    "duplicates": 0,
@@ -1150,7 +1138,7 @@
  ],
  "items": [],
  "spotlight": {
-  "today": "2026-12-31",
+  "today": "2027-01-01",
   "home_days": 60,
   "list_days": [
    60,
@@ -1160,7 +1148,7 @@
    "60": {
     "neta65": 1,
     "texas": 10,
-    "all": 82
+    "all": 72
    },
    "90": {
     "neta65": 4,
@@ -1194,5 +1182,12 @@
   "capture_only": 16,
   "both": 16
  },
- "reminders": []
+ "reminders": [
+  {
+   "id": "carry-tips",
+   "file": "config/carry.yml",
+   "message": "config/carry.yml has monthly tips only through 2027-12; the /monthly/ pages look 12 months ahead — add tips for the next months.",
+   "due": "2028-01"
+  }
+ ]
 }
