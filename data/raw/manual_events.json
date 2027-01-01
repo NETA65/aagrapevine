@@ -1,7 +1,7 @@
 {
  "source": "manual_events",
- "updated": "2027-01-01T08:41:44Z",
- "attempted": "2027-01-01T08:41:44Z",
+ "updated": "2027-01-01T15:55:39Z",
+ "attempted": "2027-01-01T15:55:39Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -124,7 +124,7 @@
    "lang": "en",
    "date": "2027-09-17",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "assembly",
@@ -268,7 +268,7 @@
    "lang": "en",
    "date": "2027-06-25",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "assembly",
@@ -460,7 +460,7 @@
    "lang": "en",
    "date": "2027-03-19",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "assembly",
@@ -891,7 +891,7 @@
    "lang": "en",
    "date": "2026-12-23T00:00:00Z",
    "first_seen": "2026-11-19T21:00:34Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "intergroup",
@@ -1123,7 +1123,7 @@
    "lang": "en",
    "date": "2026-11-08T01:00:00Z",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "workshop",
@@ -1167,7 +1167,7 @@
    "lang": "en",
    "date": "2026-10-27T00:00:00Z",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "workshop",
@@ -1255,7 +1255,7 @@
    "lang": "en",
    "date": "2026-10-18T00:00:00Z",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "workshop",
@@ -1299,7 +1299,7 @@
    "lang": "en",
    "date": "2026-10-08T01:00:00Z",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "workshop",
@@ -1343,7 +1343,7 @@
    "lang": "en",
    "date": "2026-10-03T19:00:00Z",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "workshop",
@@ -1388,7 +1388,7 @@
    "lang": "en",
    "date": "2026-09-27T00:00:00Z",
    "first_seen": "2026-09-24T11:10:08Z",
-   "last_seen": "2026-12-25T12:08:43Z",
+   "last_seen": "2027-01-01T15:55:39Z",
    "image": null,
    "tags": [
     "workshop",

@@ -1,11 +1,11 @@
 {
  "source": "youtube",
- "updated": "2027-01-01T08:48:09Z",
- "attempted": "2027-01-01T08:48:09Z",
+ "updated": "2027-01-01T15:56:32Z",
+ "attempted": "2027-01-01T15:56:32Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 1,
+  "added": 0,
   "removed": 0,
   "held": 0
  },
@@ -23,7 +23,7 @@
   "gone_checks": 0,
   "gone_marked": 0,
   "fetched": 257,
-  "new": 1,
+  "new": 0,
   "total": 571,
   "active": 571,
   "gone": 0,
@@ -31,7 +31,7 @@
   "shorts": 18,
   "approx_dates": 1,
   "playlists": 32,
-  "seconds": 41.2,
+  "seconds": 49.4,
   "warnings": [
    "details stopped: YouTube answered with a bot check (“confirm you’re not a bot”) — nothing is wrong on our side; videos keep their last known details"
   ]
@@ -64,7 +64,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 11,
+    "views": 54,
     "is_live_recording": true,
     "date_approx": false,
     "season": 3,
@@ -94,7 +94,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 82,
+    "views": 85,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -124,7 +124,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 197,
+    "views": 205,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -141,7 +141,7 @@
    "lang": "en",
    "date": "2026-12-25T05:26:18Z",
    "first_seen": "2026-12-25T14:54:36Z",
-   "last_seen": "2026-12-25T14:54:36Z",
+   "last_seen": "2027-01-01T15:56:32Z",
    "image": "https://i.ytimg.com/vi/C5pEAB0THak/hqdefault.jpg",
    "tags": [
     "season-2",
@@ -158,7 +158,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 262,
+    "views": 267,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -191,7 +191,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 162,
+    "views": 164,
     "is_live_recording": true,
     "date_approx": false
    }
@@ -270,7 +270,7 @@
    "lang": "en",
    "date": "2026-12-18T05:25:37Z",
    "first_seen": "2026-12-18T14:02:38Z",
-   "last_seen": "2026-12-25T14:54:36Z",
+   "last_seen": "2027-01-01T15:56:32Z",
    "image": "https://i.ytimg.com/vi/05DQqOVaWoc/hqdefault.jpg",
    "tags": [
     "season-2",
@@ -673,7 +673,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 151,
+    "views": 152,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -900,7 +900,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 343,
+    "views": 344,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -4354,7 +4354,7 @@
     "duration_sec": 65,
     "playlists": [],
     "is_short": true,
-    "views": 1690,
+    "views": 1691,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -5202,7 +5202,7 @@
     "duration_sec": 55,
     "playlists": [],
     "is_short": true,
-    "views": 1221,
+    "views": 1222,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -15862,7 +15862,7 @@
      "Many Roads to Spirituality"
     ],
     "is_short": false,
-    "views": 2316,
+    "views": 2317,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -15890,7 +15890,7 @@
      "Many Roads to Spirituality"
     ],
     "is_short": false,
-    "views": 1952,
+    "views": 1953,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -16112,7 +16112,7 @@
      "From Relapse to Recovery"
     ],
     "is_short": false,
-    "views": 2166,
+    "views": 2167,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -16168,7 +16168,7 @@
      "From Relapse to Recovery"
     ],
     "is_short": false,
-    "views": 2732,
+    "views": 2733,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -16196,7 +16196,7 @@
      "From Relapse to Recovery"
     ],
     "is_short": false,
-    "views": 2453,
+    "views": 2454,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -16252,7 +16252,7 @@
      "From Relapse to Recovery"
     ],
     "is_short": false,
-    "views": 1034,
+    "views": 1035,
     "is_live_recording": false,
     "date_approx": false
    }
@@ -17284,7 +17284,7 @@
      "Sponsorship: “Willing to go to any length.”"
     ],
     "is_short": false,
-    "views": 642,
+    "views": 643,
     "is_live_recording": false,
     "date_approx": false
    }

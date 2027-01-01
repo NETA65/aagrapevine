@@ -1,11 +1,11 @@
 {
  "source": "instagram",
- "updated": "2027-01-01T08:49:37Z",
- "attempted": "2027-01-01T08:49:37Z",
+ "updated": "2027-01-01T15:58:00Z",
+ "attempted": "2027-01-01T15:58:00Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
+  "added": 3,
   "removed": 0,
   "held": 0
  },
@@ -31,19 +31,110 @@
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 3,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 396,
+  "new": 3,
+  "total": 399,
   "per_account": {
-   "gv": 201,
-   "lv": 195
+   "gv": 203,
+   "lv": 196
   },
   "requests": 32,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
+  {
+   "id": "ig:Dhp-n86Al7P",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhp-n86Al7P/",
+   "title": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy…",
+   "summary": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy New Year from Grapevine 🍇",
+   "lang": "en",
+   "date": "2027-01-01T14:11:16Z",
+   "first_seen": "2027-01-01T15:58:00Z",
+   "last_seen": "2027-01-01T15:58:00Z",
+   "image": "/assets/cache/ig/Dhp-n86Al7P.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhp-n86Al7P",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhp-n86Al7P.webp",
+    "embed_url": "https://www.instagram.com/p/Dhp-n86Al7P/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhp-n86Al7P/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhpzjTmjsK3",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhpzjTmjsK3/",
+   "title": "“I go to lots of meetings. I get there early and help set up. I stay late and help clean…",
+   "summary": "“I go to lots of meetings. I get there early and help set up. I stay late and help clean up. I extend my hand as it was extended to me ... I’ve been given a second chance and I’m here to be of service.” “Staying in the Momentum,” Blacksburg, Virginia, August 1995, In Our Own Words: Stories of Young AAs in Recovery Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2027-01-01T12:30:16Z",
+   "first_seen": "2027-01-01T15:58:00Z",
+   "last_seen": "2027-01-01T15:58:00Z",
+   "image": "/assets/cache/ig/DhpzjTmjsK3.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhpzjTmjsK3",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhpzjTmjsK3.webp",
+    "embed_url": "https://www.instagram.com/p/DhpzjTmjsK3/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhpzjTmjsK3/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhpzjRhDvVA",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhpzjRhDvVA/",
+   "title": "\"Trato de practicar el programa lo mejor que puedo. Pero lo más importante, estoy…",
+   "summary": "\"Trato de practicar el programa lo mejor que puedo. Pero lo más importante, estoy liberado de la obsesión por el alcohol. Vivo una vida de paz y tranquilidad en mi hogar, en mi trabajo y en la sociedad. Y todo eso se lo debo a mi recuperación en AA”. \"Julio/Agosto 1997, Caracas, Venezuela “Un doctor en Caracas” Lo Mejor de La Viña\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2027-01-01T12:30:15Z",
+   "first_seen": "2027-01-01T15:58:00Z",
+   "last_seen": "2027-01-01T15:58:00Z",
+   "image": "/assets/cache/ig/DhpzjRhDvVA.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhpzjRhDvVA",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhpzjRhDvVA.webp",
+    "embed_url": "https://www.instagram.com/p/DhpzjRhDvVA/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhpzjRhDvVA/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
   {
    "id": "ig:DhnmyctjuyW",
    "source": "instagram",
@@ -11962,10 +12053,10 @@
    "name": "AA Grapevine",
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
-   "followers": 17225,
-   "posts": 4165,
+   "followers": 17220,
+   "posts": 4167,
    "owner_id": "48108439509",
-   "checked": "2027-01-01T08:48:10Z",
+   "checked": "2027-01-01T15:56:34Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   },
@@ -11974,10 +12065,10 @@
    "name": "La Viña",
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
-   "followers": 2446,
-   "posts": 3191,
+   "followers": 2448,
+   "posts": 3192,
    "owner_id": "48275839129",
-   "checked": "2027-01-01T08:48:13Z",
+   "checked": "2027-01-01T15:56:37Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   }
@@ -12068,10 +12159,10 @@
    "checked": "2026-12-31T19:48:09Z"
   },
   "DeEh79gF1a3": {
-   "checked": "2026-12-27T23:44:03Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DeE39M0gIn8": {
-   "checked": "2026-12-27T23:44:03Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DeE5-A2l9Mg": {
    "checked": "2027-01-01T08:48:13Z"
@@ -12125,7 +12216,7 @@
    "checked": "2026-12-28T22:21:31Z"
   },
   "DeO1HeJDJa6": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DeO1HexjHK2": {
    "checked": "2026-12-28T22:21:31Z"
@@ -12251,16 +12342,16 @@
    "checked": "2026-12-31T15:29:23Z"
   },
   "Derh5HJF8Pr": {
-   "checked": "2026-12-27T23:44:03Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "Derh5O8l7Ms": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "Detup7GFy91": {
    "checked": "2027-01-01T08:48:13Z"
   },
   "Detup87FzKQ": {
-   "checked": "2026-12-27T23:44:03Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DeuGtQiCc4j": {
    "checked": "2027-01-01T08:48:13Z"
@@ -12299,7 +12390,7 @@
    "checked": "2026-12-28T22:21:31Z"
   },
   "De1dCpIjQSb": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "De1dClCjWPr": {
    "checked": "2027-01-01T08:48:13Z"
@@ -12632,10 +12723,10 @@
    "checked": "2026-12-28T22:21:31Z"
   },
   "Df4kAmQjZJ4": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "Df4kAkuja_6": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "Df7FXrgjepx": {
    "checked": "2027-01-01T08:48:13Z"
@@ -12680,19 +12771,19 @@
    "checked": "2026-12-29T02:55:32Z"
   },
   "DgCzwn7Df3N": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgDE63EjWEl": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgDE6_DjYcO": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgFN5hVu6oL": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgFOX_AgVdh": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgFYjKzDTnm": {
    "checked": "2027-01-01T08:48:13Z"
@@ -12743,7 +12834,7 @@
    "checked": "2026-12-28T22:21:31Z"
   },
   "DgPruqGDSl1": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgPrurlDajk": {
    "checked": "2026-12-28T22:21:31Z"
@@ -12794,16 +12885,16 @@
    "checked": "2026-12-30T15:19:55Z"
   },
   "DgZ-6LjljZ5": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgZ-6JOoU_T": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgaQGHYvw67": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgaCa2fSoQp": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgaRPo5RAhQ": {
    "checked": "2027-01-01T08:48:13Z"
@@ -12893,10 +12984,10 @@
    "checked": "2027-01-01T01:22:22Z"
   },
   "DgsAeWnITLi": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "Dgs7cHfyJsA": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DgulRL7oUpC": {
    "checked": "2026-12-29T02:55:32Z"
@@ -12929,13 +13020,13 @@
    "checked": "2026-12-31T15:29:23Z"
   },
   "Dg2TpzYDuZv": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "Dg2TpyGjorm": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "Dg2YtHmgQ--": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "Dg44cqVDpBV": {
    "checked": "2026-12-29T15:53:31Z"
@@ -12977,7 +13068,7 @@
    "checked": "2027-01-01T01:22:22Z"
   },
   "Dg_DRUTI3mG": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DhAm1bzIQt9": {
    "checked": "2026-12-29T02:55:32Z"
@@ -13019,7 +13110,7 @@
    "checked": "2027-01-01T08:48:13Z"
   },
   "DhItQC4jti9": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-01T15:56:37Z"
   },
   "DhK6AzGDjz4": {
    "checked": "2026-12-28T22:21:31Z"
@@ -13119,6 +13210,18 @@
   },
   "DhdTm_KjgF9": {
    "checked": "2027-01-01T01:22:22Z"
+  },
+  "Dhfb_OcAjmo": {
+   "checked": "2027-01-01T15:56:37Z"
+  },
+  "DhfdAwdOVd_": {
+   "checked": "2027-01-01T15:56:37Z"
+  },
+  "DhfgXzbDq5E": {
+   "checked": "2027-01-01T15:56:37Z"
+  },
+  "DhfgX7GDgJg": {
+   "checked": "2027-01-01T15:56:37Z"
   }
  }
 }

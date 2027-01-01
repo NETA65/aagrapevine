@@ -1,7 +1,139 @@
 {
- "updated": "2027-01-01T08:54:06Z",
+ "updated": "2027-01-01T16:04:44Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:Dhp-n86Al7P",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/Dhp-n86Al7P/",
+   "title": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy…",
+   "summary": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy New Year from Grapevine 🍇",
+   "lang": "en",
+   "date": "2027-01-01T14:11:16Z",
+   "first_seen": "2027-01-01T15:58:00Z",
+   "image": "/assets/cache/ig/Dhp-n86Al7P.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "Dhp-n86Al7P",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/Dhp-n86Al7P.webp",
+    "embed_url": "https://www.instagram.com/p/Dhp-n86Al7P/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/Dhp-n86Al7P/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy…",
+     "es": "Esta semana (temporada 3, episodio 1) líder Matt da la bienvenida a los oradores Dianne y abril. Feliz …"
+    },
+    "summary": {
+     "en": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy New Year from Grapevine 🍇",
+     "es": "Esta semana (temporada 3, episodio 1) líder Matt da la bienvenida a los oradores Dianne y abril. Feliz año nuevo de Grapevine 🍇"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-01T14:11:16Z"
+  },
+  {
+   "id": "ig:DhpzjTmjsK3",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhpzjTmjsK3/",
+   "title": "“I go to lots of meetings. I get there early and help set up. I stay late and help clean…",
+   "summary": "“I go to lots of meetings. I get there early and help set up. I stay late and help clean up. I extend my hand as it was extended to me ... I’ve been given a second chance and I’m here to be of service.” “Staying in the Momentum,” Blacksburg, Virginia, August 1995, In Our Own Words: Stories of Young AAs in Recovery Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2027-01-01T12:30:16Z",
+   "first_seen": "2027-01-01T15:58:00Z",
+   "image": "/assets/cache/ig/DhpzjTmjsK3.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhpzjTmjsK3",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhpzjTmjsK3.webp",
+    "embed_url": "https://www.instagram.com/p/DhpzjTmjsK3/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhpzjTmjsK3/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“I go to lots of meetings. I get there early and help set up. I stay late and help clean…",
+     "es": "“Iré a un montón de reuniones. Llego temprano y ayudo a prepararme. Me quedo hasta tarde y ayudo a limpiar …"
+    },
+    "summary": {
+     "en": "“I go to lots of meetings. I get there early and help set up. I stay late and help clean up. I extend my hand as it was extended to me ... I’ve been given a second chance and I’m here to be of service.” “Staying in the Momentum,” Blacksburg, Virginia, August 1995, In Our Own Words: Stories of Young AAs in Recovery Daily Quote at www.aagrapevine.org",
+     "es": "“Iré a un montón de reuniones. Llego temprano y ayudo a prepararme. Me quedo hasta tarde y ayudo a limpiar. Extiendo mi mano mientras se extendió a mí ... Me han dado una segunda oportunidad y estoy aquí para ser de servicio”. “Staying in the Momentum,” Blacksburg, Virginia, agosto de 1995, En Nuestras propias palabras: historias de AAs jóvenes en recuperación Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-01T12:30:16Z"
+  },
+  {
+   "id": "ig:DhpzjRhDvVA",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhpzjRhDvVA/",
+   "title": "\"Trato de practicar el programa lo mejor que puedo. Pero lo más importante, estoy…",
+   "summary": "\"Trato de practicar el programa lo mejor que puedo. Pero lo más importante, estoy liberado de la obsesión por el alcohol. Vivo una vida de paz y tranquilidad en mi hogar, en mi trabajo y en la sociedad. Y todo eso se lo debo a mi recuperación en AA”. \"Julio/Agosto 1997, Caracas, Venezuela “Un doctor en Caracas” Lo Mejor de La Viña\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2027-01-01T12:30:15Z",
+   "first_seen": "2027-01-01T15:58:00Z",
+   "image": "/assets/cache/ig/DhpzjRhDvVA.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhpzjRhDvVA",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhpzjRhDvVA.webp",
+    "embed_url": "https://www.instagram.com/p/DhpzjRhDvVA/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhpzjRhDvVA/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "\"I try to practice the program as best I can. But most importantly, I'm …",
+     "es": "\"Trato de practicar el programa lo mejor que puedo. Pero lo más importante, estoy…"
+    },
+    "summary": {
+     "en": "\"I try to practice the program as best I can. But most importantly, I'm free from alcohol obsession. I live a life of peace and tranquility in my home, in my work and in society. And all that I owe to my recovery in AA.” \"July / August 1997, Caracas, Venezuela \"A Doctor in Caracas\" The Best of La Viña\" Daily Quote in www.aalavina.org",
+     "es": "\"Trato de practicar el programa lo mejor que puedo. Pero lo más importante, estoy liberado de la obsesión por el alcohol. Vivo una vida de paz y tranquilidad en mi hogar, en mi trabajo y en la sociedad. Y todo eso se lo debo a mi recuperación en AA”. \"Julio/Agosto 1997, Caracas, Venezuela “Un doctor en Caracas” Lo Mejor de La Viña\" Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-01T12:30:15Z"
+  },
   {
    "id": "ann:2027-01-01-new-prices-in-effect",
    "source": "committee",
@@ -84,7 +216,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 11,
+    "views": 54,
     "is_live_recording": true,
     "date_approx": false,
     "season": 3,
@@ -1388,7 +1520,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 82,
+    "views": 85,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -1432,7 +1564,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 197,
+    "views": 205,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2952,7 +3084,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 262,
+    "views": 267,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3730,7 +3862,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 162,
+    "views": 164,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -4513,7 +4645,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-18T13:25:14Z"
   },
   {
@@ -4557,7 +4689,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-18T12:30:20Z"
   },
   {
@@ -4601,7 +4733,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-18T12:30:17Z"
   },
   {
@@ -7398,240 +7530,6 @@
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:juntos-podemos",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/juntos-podemos",
-   "title": "Juntos podemos",
-   "summary": "Llegar a una reunión borracho, no fue impedimento para sentir la fuerza del grupo",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p48-1139236814.jpg?itok=Id6SCdb_",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Servicio",
-    "author": "Javier V.",
-    "author_location": "Bakersfield, California",
-    "subtitle": "Llegar a una reunión borracho, no fue impedimento para sentir la fuerza del grupo",
-    "teaser": "Mi nombre es Javier y soy alcohólico. Llegué al grupo un domingo quince de abril cayéndome de borracho.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Bakersfield",
-     "county": null,
-     "counties": [],
-     "state": "CA",
-     "country": "US",
-     "label_en": "Bakersfield, California",
-     "label_es": "Bakersfield, California"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Together We Can",
-     "es": "Juntos podemos"
-    },
-    "summary": {
-     "en": "Arriving drunk at a meeting didn't keep him from feeling the strength of the group",
-     "es": "Llegar a una reunión borracho, no fue impedimento para sentir la fuerza del grupo"
-    },
-    "section": {
-     "en": "Service",
-     "es": "Servicio"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Bakersfield, California",
-     "es": "Bakersfield, California"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:llave-de-confianza",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/llave-de-confianza",
-   "title": "Llave de confianza",
-   "summary": "Sin saberlo, al abrir las reuniones terminó abriendo también un nuevo camino en su vida",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p20-1300135739.jpg?itok=6hVIr7Ux",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Sección Especial",
-    "author": "Elfego S.",
-    "author_location": "Filadelfia, Pennsylvania",
-    "subtitle": "Sin saberlo, al abrir las reuniones terminó abriendo también un nuevo camino en su vida",
-    "teaser": "La primera vez que llegué a un grupo de AA estaba en estado de ebriedad. No tenía ningún interés en dejar de beber; asistía porque me obligaban a hacerlo.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Filadelfia",
-     "county": null,
-     "counties": [],
-     "state": "PA",
-     "country": "US",
-     "label_en": "Filadelfia, Pennsylvania",
-     "label_es": "Filadelfia, Pensilvania"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Confidence Key",
-     "es": "Llave de confianza"
-    },
-    "summary": {
-     "en": "Unknowingly, opening the meetings ended by also opening a new path in his life",
-     "es": "Sin saberlo, al abrir las reuniones terminó abriendo también un nuevo camino en su vida"
-    },
-    "section": {
-     "en": "Special Section",
-     "es": "Sección Especial"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Filadelfia, Pennsylvania",
-     "es": "Filadelfia, Pensilvania"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:los-milagros",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/los-milagros",
-   "title": "Los milagros",
-   "summary": "Una madre, desesperada, le rezaba al Cristo morado pidiendo que salve a su hijo",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p35-2240555661.jpg?itok=c9VVNmp8",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Experiencia, Fortaleza y Esperanza",
-    "author": "Eduard E.",
-    "author_location": "Berlín",
-    "subtitle": "Una madre, desesperada, le rezaba al Cristo morado pidiendo que salve a su hijo",
-    "teaser": "Mi primer contacto con la bebida empezó a los catorce años. Me considero un “alcohólico en potencia”, como lo define el Primer Paso.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Berlín",
-     "county": null,
-     "counties": [],
-     "state": null,
-     "country": null,
-     "label_en": "Berlín",
-     "label_es": "Berlín"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Miracles",
-     "es": "Los milagros"
-    },
-    "summary": {
-     "en": "A desperate mother prayed to the Purple Christ, asking him to save her son",
-     "es": "Una madre, desesperada, le rezaba al Cristo morado pidiendo que salve a su hijo"
-    },
-    "section": {
-     "en": "Experience, Strength and Hope",
-     "es": "Experiencia, Fortaleza y Esperanza"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Berlín",
-     "es": "Berlín"
     }
    },
    "machine": [
