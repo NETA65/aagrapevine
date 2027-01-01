@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T15:55:39Z",
+ "updated": "2027-01-01T19:46:45Z",
  "fixture": false,
  "items": [
   {
@@ -154,6 +154,66 @@
    },
    "machine": [],
    "is_new": false
+  },
+  {
+   "id": "drive:1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT/view",
+   "title": "Spirit of Rotation from AAGrapevine Inc",
+   "summary": "",
+   "lang": "en",
+   "date": "2027-01-01",
+   "first_seen": "2027-01-01T19:46:45Z",
+   "image": "https://lh3.googleusercontent.com/d/1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT",
+    "mime": "application/pdf",
+    "name": "Spirit of Rotation from AAGrapevine Inc.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT/view",
+    "preview_url": "https://drive.google.com/file/d/1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "10:41 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "Spirit of Rotation from AAGrapevine Inc",
+     "es": "Espíritu de rotación de Aagrapevine Inc"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
   },
   {
    "id": "drive:1ip02uiFJnAAWkfysjfcKQgfYQBcM4VtY",

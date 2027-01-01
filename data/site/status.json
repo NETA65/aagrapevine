@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T16:04:45Z",
- "updated": "2027-01-01T16:04:45Z",
+ "generated": "2027-01-01T19:47:34Z",
+ "updated": "2027-01-01T19:47:34Z",
  "fixture": false,
  "sources": [
   {
@@ -8,10 +8,10 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2027-01-01T15:55:39Z",
-   "attempted": "2027-01-01T15:55:39Z",
-   "count": 1248,
-   "new_7d": 3,
+   "updated": "2027-01-01T19:46:45Z",
+   "attempted": "2027-01-01T19:46:45Z",
+   "count": 1249,
+   "new_7d": 4,
    "error": null,
    "stats": {
     "mode": "html",
@@ -31,9 +31,9 @@
     "loose_skipped": 1,
     "skipped_panels": [],
     "folders": 115,
-    "files": 1248,
-    "fetched": 1248,
-    "new": 0,
+    "files": 1249,
+    "fetched": 1249,
+    "new": 1,
     "returned": 0,
     "removed": 0,
     "kept_unverified": 0,
@@ -43,14 +43,14 @@
      "booth": 19,
      "slides": 15,
      "reports": 8,
-     "notes": 6,
+     "notes": 7,
      "announcements": 2,
      "gsc": 2,
      "workshops": 1
     },
     "by_kind": {
      "photo": 1204,
-     "document": 24,
+     "document": 25,
      "slides": 15,
      "video_file": 3,
      "announcement": 2
@@ -125,7 +125,7 @@
     }
    },
    "changes": {
-    "added": 0,
+    "added": 1,
     "removed": 0,
     "held": 0
    },
@@ -136,8 +136,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2027-01-01T15:55:39Z",
-   "attempted": "2027-01-01T15:55:39Z",
+   "updated": "2027-01-01T19:46:45Z",
+   "attempted": "2027-01-01T19:46:45Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -160,8 +160,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2027-01-01T15:55:39Z",
-   "attempted": "2027-01-01T15:55:39Z",
+   "updated": "2027-01-01T19:46:45Z",
+   "attempted": "2027-01-01T19:46:45Z",
    "count": 30,
    "new_7d": 2,
    "error": null,
@@ -215,8 +215,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2027-01-01T16:02:08Z",
-   "attempted": "2027-01-01T16:02:08Z",
+   "updated": "2027-01-01T19:47:16Z",
+   "attempted": "2027-01-01T19:47:16Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -372,8 +372,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2027-01-01T15:55:43Z",
-   "attempted": "2027-01-01T15:55:43Z",
+   "updated": "2027-01-01T19:46:49Z",
+   "attempted": "2027-01-01T19:46:49Z",
    "count": 332,
    "new_7d": 3,
    "error": null,
@@ -390,28 +390,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 276,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2027-01-01T15:55:43Z"
+      "updated": "2027-01-01T19:46:49Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 48,
       "latest": "2027-01-01T05:15:00Z",
-      "updated": "2027-01-01T15:55:43Z"
+      "updated": "2027-01-01T19:46:49Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 8,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2027-01-01T15:55:43Z"
+      "updated": "2027-01-01T19:46:49Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-27T14:42:24Z",
     "discovered_feeds": [],
-    "seconds": 4.0,
+    "seconds": 3.5,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -427,49 +427,59 @@
    "source": "instagram",
    "label": "Instagram posts",
    "label_es": "Publicaciones de Instagram",
-   "ok": true,
+   "ok": false,
    "updated": "2027-01-01T15:58:00Z",
-   "attempted": "2027-01-01T15:58:00Z",
+   "attempted": "2027-01-01T19:47:09Z",
    "count": 399,
    "new_7d": 28,
-   "error": null,
+   "error": "No new posts for @alcoholicsanonymous_gv, @alcoholicosanonimos_lv (redirected to login; HTTP 429 (rate-limited)). Posts already on the site are kept. Usually temporary; if it lasts, see the optional API setup in scripts/sync/instagram.py.",
    "stats": {
     "strategy": {
-     "gv": "profile_embed",
-     "lv": "profile_embed"
+     "gv": null,
+     "lv": null
     },
     "attempts": {
      "gv": [
       "graph_api: skipped — not configured (optional GitHub secrets IG_ACCESS_TOKEN + IG_BUSINESS_ID)",
-      "profile_embed: 6 posts"
+      "profile_embed: redirected to login",
+      "web_profile_info: i.instagram.com: HTTP 429 (rate-limited); www.instagram.com: HTTP 429 (rate-limited)",
+      "profile_html: redirected to login",
+      "rsshub: skipped — no rsshub_instances configured",
+      "embed_hovercard: redirected to login"
      ],
      "lv": [
       "graph_api: skipped — not configured (optional GitHub secrets IG_ACCESS_TOKEN + IG_BUSINESS_ID)",
-      "profile_embed: 6 posts"
+      "profile_embed: redirected to login",
+      "web_profile_info: i.instagram.com: skipped (api:i.instagram.com HTTP 429 (rate-limited) earlier this run); www.instagram.com: skipped (api:www.instagram.com HTTP 429 (rate-limited) earlier this run)",
+      "profile_html: redirected to login",
+      "rsshub: skipped — no rsshub_instances configured",
+      "embed_hovercard: redirected to login"
      ]
     },
-    "fetched": 12,
+    "warnings": [
+     "removal re-check stopped: redirected to login"
+    ],
+    "fetched": 0,
     "manual": 0,
     "removal": {
-     "checked": 30,
+     "checked": 0,
      "missing": [],
      "removed": []
     },
-    "thumbs_downloaded": 3,
     "pruned": 0,
     "thumbs_deleted": 0,
-    "new": 3,
+    "new": 0,
     "total": 399,
     "per_account": {
      "gv": 203,
      "lv": 196
     },
-    "requests": 32,
+    "requests": 9,
     "anonymous": true,
     "graph_api": false
    },
    "changes": {
-    "added": 3,
+    "added": 0,
     "removed": 0,
     "held": 0
    },
@@ -540,8 +550,8 @@
    "label": "The Area's e-mails (NETA 65's Mailchimp archive)",
    "label_es": "Correos del Área (archivo de Mailchimp de NETA 65)",
    "ok": true,
-   "updated": "2027-01-01T16:02:01Z",
-   "attempted": "2027-01-01T16:02:01Z",
+   "updated": "2027-01-01T19:47:12Z",
+   "attempted": "2027-01-01T19:47:12Z",
    "count": 23,
    "new_7d": 2,
    "error": null,
@@ -562,8 +572,8 @@
    "label": "The committee's e-mails (Google Group)",
    "label_es": "Correos del comité (grupo de Google)",
    "ok": true,
-   "updated": "2027-01-01T16:02:02Z",
-   "attempted": "2027-01-01T16:02:02Z",
+   "updated": "2027-01-01T19:47:13Z",
+   "attempted": "2027-01-01T19:47:13Z",
    "count": 1,
    "new_7d": 1,
    "error": null,
@@ -675,8 +685,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2027-01-01T16:02:13Z",
-   "attempted": "2027-01-01T16:02:13Z",
+   "updated": "2027-01-01T19:47:32Z",
+   "attempted": "2027-01-01T19:47:32Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -747,7 +757,7 @@
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2027-01-01T15:55:39Z",
+  "drive_attempted": "2027-01-01T19:46:45Z",
   "articles_attempted": "2027-01-01T15:59:16Z",
   "unrecognized": 0,
   "issues": [
@@ -1041,16 +1051,16 @@
   "updated": "2027-01-01T16:04:41Z"
  },
  "translations": {
-  "cached": 4650,
+  "cached": 4651,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 6,
-  "from_cache": 4644,
+  "translated_this_run": 1,
+  "from_cache": 4650,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 2.1,
-  "model_seconds": 1.3,
-  "texts_per_second": 2.9,
+  "seconds": 1.0,
+  "model_seconds": 0.1,
+  "texts_per_second": 1.0,
   "glossary_entries": 275,
   "problems": [],
   "file_notes": [],
@@ -1105,7 +1115,7 @@
   "instagram": 399,
   "articles": 391,
   "pdfs": 104,
-  "drive": 1227,
+  "drive": 1228,
   "editorial": 53,
   "weekly_open": 2,
   "announcements": 3,
