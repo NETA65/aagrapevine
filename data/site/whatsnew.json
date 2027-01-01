@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:43:28Z",
+ "updated": "2027-01-01T08:54:06Z",
  "fixture": false,
  "items": [
   {
@@ -57,6 +57,54 @@
    "machine": [],
    "is_new": true,
    "wn_date": "2027-01-01T12:00:00Z"
+  },
+  {
+   "id": "yt:7HfsOvbDyMU",
+   "source": "youtube",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=7HfsOvbDyMU",
+   "title": "Grapevine Weekly Open AA Meeting, December 30, 2026 [Season 3, Episode 1]",
+   "summary": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 30, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Diane and April, who share their experience…",
+   "lang": "en",
+   "date": "2027-01-01T05:29:12Z",
+   "first_seen": "2027-01-01T08:48:09Z",
+   "image": "https://i.ytimg.com/vi/7HfsOvbDyMU/hqdefault.jpg",
+   "tags": [
+    "season-3",
+    "weekly-open",
+    "live"
+   ],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "video_id": "7HfsOvbDyMU",
+    "channel_id": "UCI9uFLJ__aXT3-At0PlPWUQ",
+    "duration_sec": null,
+    "playlists": [
+     "Grapevine Weekly Open AA Meeting"
+    ],
+    "is_short": false,
+    "views": 11,
+    "is_live_recording": true,
+    "date_approx": false,
+    "season": 3,
+    "episode": 1
+   },
+   "i18n": {
+    "title": {
+     "en": "Grapevine Weekly Open AA Meeting, December 30, 2026 [Season 3, Episode 1]",
+     "es": "Grapevine Weekly Open AA Meeting, 30 de diciembre de 2026 [Temporada 3, Episodio 1]"
+    },
+    "summary": {
+     "en": "In this AA Grapevine podcast, you'll hear a recording of Grapevine's open AA meeting, held on December 30, 2026. We meet every Wednesday at Noon Eastern and hope that you will join us. The code on Zoom is 871 2036 8287 and the password is 238047. Each meeting is recorded and distributed as a podcast. This week meeting leader Matt welcomes speakers Diane and April, who share their experience…",
+     "es": "En este AA Grapevine Podcast, usted escuchará una grabación de la reunión abierta AA de Grapevine, celebrada el 30 de diciembre de 2026. Nos reunimos cada miércoles al mediodía (hora del Este) y esperamos que se una a nosotros. El código de Zoom es 871 2036 8287 y la contraseña es 238047. Cada reunión se graba y distribuye como podcast. Esta semana el líder de la reunión Matt da la bienvenida a los oradores Diane y abril, que comparten su experiencia …"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-01T05:29:12Z"
   },
   {
    "id": "pod:wo:58cf5fb4e42f",
@@ -1340,7 +1388,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 77,
+    "views": 82,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -1384,7 +1432,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 179,
+    "views": 197,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -2904,7 +2952,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 248,
+    "views": 262,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -3682,7 +3730,7 @@
      "American Sign Language"
     ],
     "is_short": false,
-    "views": 159,
+    "views": 162,
     "is_live_recording": true,
     "date_approx": false
    },
@@ -3902,7 +3950,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 99,
+    "views": 100,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -3948,7 +3996,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 324,
+    "views": 328,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -5999,7 +6047,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 219,
+    "views": 221,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -6045,7 +6093,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 367,
+    "views": 373,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -7584,84 +7632,6 @@
     "author_location": {
      "en": "Berlín",
      "es": "Berlín"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:mi-elixir-y-yo",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/mi-elixir-y-yo",
-   "title": "Mi elixir y yo",
-   "summary": "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos.",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p39-2190215602%20copy.jpg?itok=iDQEs0l6",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Experiencia, Fortaleza y Esperanza",
-    "author": "Cirilo S.",
-    "author_location": "Ambler, Pennsylvania",
-    "subtitle": null,
-    "teaser": "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Ambler",
-     "county": null,
-     "counties": [],
-     "state": "PA",
-     "country": "US",
-     "label_en": "Ambler, Pennsylvania",
-     "label_es": "Ambler, Pensilvania"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "My Elixir and I",
-     "es": "Mi elixir y yo"
-    },
-    "summary": {
-     "en": "Dear readers, greetings from Cirilo S. I am an alcoholic. Today I am sober thanks to God and the help of Alcoholics Anonymous.",
-     "es": "Queridos lectores, les saluda Cirilo S. Soy un enfermo alcohólico. Hoy estoy sobrio gracias a Dios y a la ayuda de Alcohólicos Anónimos."
-    },
-    "section": {
-     "en": "Experience, Strength and Hope",
-     "es": "Experiencia, Fortaleza y Esperanza"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Ambler, Pennsylvania",
-     "es": "Ambler, Pensilvania"
     }
    },
    "machine": [

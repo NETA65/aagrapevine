@@ -1,19 +1,19 @@
 {
  "source": "editorial",
- "updated": "2026-12-28T18:01:21Z",
- "attempted": "2026-12-28T18:01:21Z",
+ "updated": "2027-01-01T08:51:22Z",
+ "attempted": "2027-01-01T08:51:22Z",
  "ok": true,
  "error": null,
  "changes": {
   "added": 0,
-  "removed": 0,
+  "removed": 2,
   "held": 0
  },
  "stats": {
   "gv": {
    "parsed": 34,
-   "kept": 23,
-   "with_deadline": 14,
+   "kept": 21,
+   "with_deadline": 12,
    "open": 5,
    "topics": 8
   },
@@ -1319,62 +1319,6 @@
     "theme": "Spiritual Awakenings",
     "evergreen": false,
     "due_text": "June 1, 2026",
-    "pdf_url": "https://www.aagrapevine.org/sites/default/files/2026-02/Editorial_Calendar_GV_2026_27.pdf",
-    "submit_url": "https://www.aagrapevine.org/submit-your-story",
-    "guidelines_url": "https://www.aagrapevine.org/guidelines-contributing-grapevine"
-   }
-  },
-  {
-   "id": "ed:gv:2026-12:remote-communities",
-   "source": "grapevine",
-   "kind": "topic",
-   "url": "https://www.aagrapevine.org/contribute",
-   "title": "Remote Communities",
-   "summary": "Are you involved in Remote Community service? Do you live far from AA meetings? Are you a loner? Stationed far away? Do you have a language or cultural barrier? Are you homebound? Do you use online meetings? Is it difficult to find AA meetings where you live? Tell us how you stay sober.",
-   "lang": "en",
-   "date": "2026-05-01",
-   "first_seen": "2026-09-23T16:30:40Z",
-   "last_seen": "2026-12-27T14:46:01Z",
-   "image": null,
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "deadline": "2026-05-01",
-    "theme": "Remote Communities",
-    "evergreen": false,
-    "due_text": "May 1, 2026",
-    "pdf_url": "https://www.aagrapevine.org/sites/default/files/2026-02/Editorial_Calendar_GV_2026_27.pdf",
-    "submit_url": "https://www.aagrapevine.org/submit-your-story",
-    "guidelines_url": "https://www.aagrapevine.org/guidelines-contributing-grapevine"
-   }
-  },
-  {
-   "id": "ed:gv:2026-12:sober-holidays",
-   "source": "grapevine",
-   "kind": "topic",
-   "url": "https://www.aagrapevine.org/contribute",
-   "title": "Sober Holidays!",
-   "summary": "December is a great time of year to reach out to alcoholics and help others. What are the ways you stay sane and grateful during the holidays and New Year’s? How do you navigate holiday parties and family gatherings? Share your best sober holiday stories!",
-   "lang": "en",
-   "date": "2026-05-01",
-   "first_seen": "2026-09-23T16:30:40Z",
-   "last_seen": "2026-12-27T14:46:01Z",
-   "image": null,
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "deadline": "2026-05-01",
-    "theme": "Sober Holidays!",
-    "evergreen": false,
-    "due_text": "May 1, 2026",
     "pdf_url": "https://www.aagrapevine.org/sites/default/files/2026-02/Editorial_Calendar_GV_2026_27.pdf",
     "submit_url": "https://www.aagrapevine.org/submit-your-story",
     "guidelines_url": "https://www.aagrapevine.org/guidelines-contributing-grapevine"

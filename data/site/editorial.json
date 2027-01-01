@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:32:32Z",
+ "updated": "2027-01-01T08:51:22Z",
  "fixture": false,
  "items": [
   {
@@ -2002,96 +2002,6 @@
     "issue_label": {
      "en": "January 2027",
      "es": "Enero 2027"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "ed:gv:2026-12:sober-holidays",
-   "source": "grapevine",
-   "kind": "topic",
-   "url": "https://www.aagrapevine.org/contribute",
-   "title": "Sober Holidays!",
-   "summary": "December is a great time of year to reach out to alcoholics and help others. What are the ways you stay sane and grateful during the holidays and New Year’s? How do you navigate holiday parties and family gatherings? Share your best sober holiday stories!",
-   "lang": "en",
-   "date": "2026-05-01",
-   "first_seen": "2026-09-23T16:30:40Z",
-   "image": null,
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "deadline": "2026-05-01",
-    "theme": "Sober Holidays!",
-    "evergreen": false,
-    "due_text": "May 1, 2026",
-    "pdf_url": "https://www.aagrapevine.org/sites/default/files/2026-02/Editorial_Calendar_GV_2026_27.pdf",
-    "submit_url": "https://www.aagrapevine.org/submit-your-story",
-    "guidelines_url": "https://www.aagrapevine.org/guidelines-contributing-grapevine"
-   },
-   "i18n": {
-    "title": {
-     "en": "Sober Holidays!",
-     "es": "¡Fiestas sobrias!"
-    },
-    "summary": {
-     "en": "December is a great time of year to reach out to alcoholics and help others. What are the ways you stay sane and grateful during the holidays and New Year’s? How do you navigate holiday parties and family gatherings? Share your best sober holiday stories!",
-     "es": "Diciembre es un gran momento del año para llegar a los alcohólicos y ayudar a otros. ¿Cuáles son las formas de permanecer sano y agradecido durante las fiestas y Año Nuevo? ¿Cómo navegas fiestas y reuniones familiares? ¡Comparte tus mejores historias de fiestas sobrias!"
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
-    }
-   },
-   "machine": [
-    "es"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "ed:gv:2026-12:remote-communities",
-   "source": "grapevine",
-   "kind": "topic",
-   "url": "https://www.aagrapevine.org/contribute",
-   "title": "Remote Communities",
-   "summary": "Are you involved in Remote Community service? Do you live far from AA meetings? Are you a loner? Stationed far away? Do you have a language or cultural barrier? Are you homebound? Do you use online meetings? Is it difficult to find AA meetings where you live? Tell us how you stay sober.",
-   "lang": "en",
-   "date": "2026-05-01",
-   "first_seen": "2026-09-23T16:30:40Z",
-   "image": null,
-   "tags": [],
-   "category": "gv",
-   "status": "ok",
-   "extra": {
-    "publication": "gv",
-    "issue_label": "December 2026",
-    "issue_key": "2026-12",
-    "deadline": "2026-05-01",
-    "theme": "Remote Communities",
-    "evergreen": false,
-    "due_text": "May 1, 2026",
-    "pdf_url": "https://www.aagrapevine.org/sites/default/files/2026-02/Editorial_Calendar_GV_2026_27.pdf",
-    "submit_url": "https://www.aagrapevine.org/submit-your-story",
-    "guidelines_url": "https://www.aagrapevine.org/guidelines-contributing-grapevine"
-   },
-   "i18n": {
-    "title": {
-     "en": "Remote Communities",
-     "es": "Comunidades remotas"
-    },
-    "summary": {
-     "en": "Are you involved in Remote Community service? Do you live far from AA meetings? Are you a loner? Stationed far away? Do you have a language or cultural barrier? Are you homebound? Do you use online meetings? Is it difficult to find AA meetings where you live? Tell us how you stay sober.",
-     "es": "¿Está involucrado en el servicio de la comunidad remota? ¿Vives lejos de las reuniones de AA? ¿Eres un solitario? ¿Estado lejos? ¿Tiene un idioma o una barrera cultural? ¿Estás en casa? ¿Usas reuniones en línea? ¿Es difícil encontrar reuniones de AA donde vives? Cuéntanos cómo te mantienes sobrio."
-    },
-    "issue_label": {
-     "en": "December 2026",
-     "es": "Diciembre 2026"
     }
    },
    "machine": [
