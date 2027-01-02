@@ -1,7 +1,7 @@
 {
  "source": "editorial",
- "updated": "2027-01-01T15:59:37Z",
- "attempted": "2027-01-01T15:59:37Z",
+ "updated": "2027-01-02T14:44:43Z",
+ "attempted": "2027-01-02T14:44:43Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -14,7 +14,7 @@
    "parsed": 34,
    "kept": 21,
    "with_deadline": 12,
-   "open": 5,
+   "open": 4,
    "topics": 8
   },
   "lv": {

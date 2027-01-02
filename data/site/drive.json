@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T08:02:31Z",
+ "updated": "2027-01-02T14:40:28Z",
  "fixture": false,
  "items": [
   {
@@ -7,10 +7,10 @@
    "source": "drive",
    "kind": "document",
    "url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
-   "title": "2004 P-52 AAGrapevine",
+   "title": "2007 P-52 AAGrapevine",
    "summary": "",
    "lang": "en",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "first_seen": "2027-01-02T01:11:41Z",
    "image": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
    "tags": [
@@ -22,7 +22,7 @@
    "extra": {
     "file_id": "1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
     "mime": "application/pdf",
-    "name": "2004 P-52_AAGrapevine.pdf",
+    "name": "2007 P-52_AAGrapevine.pdf",
     "panel": 77,
     "panel_label": "Panel 77 (2027–2028)",
     "path": [
@@ -45,12 +45,12 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
     ],
-    "modified_text": "12:12 pm"
+    "modified_text": "6:02 am"
    },
    "i18n": {
     "title": {
-     "en": "2004 P-52 AAGrapevine",
-     "es": "2004 P-52 AAGrapevine"
+     "en": "2007 P-52 AAGrapevine",
+     "es": "2007 P-52 AAGrapevine"
     },
     "summary": {
      "en": "",
@@ -58,6 +58,66 @@
     }
    },
    "machine": [],
+   "is_new": true
+  },
+  {
+   "id": "drive:16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA/view",
+   "title": "2013 P-52 AAGrapevine",
+   "summary": "",
+   "lang": "en",
+   "date": "2027-01-02",
+   "first_seen": "2027-01-02T14:40:28Z",
+   "image": "https://lh3.googleusercontent.com/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA",
+    "mime": "application/pdf",
+    "name": "2013 P-52_AAGrapevine.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA/view",
+    "preview_url": "https://drive.google.com/file/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA",
+    "thumb_url": "https://lh3.googleusercontent.com/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "6:03 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "2013 P-52 AAGrapevine",
+     "es": "2013 Aagrapevina P-52"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
    "is_new": true
   },
   {
@@ -256,7 +316,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
     ],
-    "modified_text": "12:14 pm"
+    "modified_text": "Jan 1"
    },
    "i18n": {
     "title": {

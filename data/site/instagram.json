@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:12:57Z",
+ "updated": "2027-01-02T14:43:00Z",
  "fixture": false,
  "profiles": {
   "gv": {
@@ -8,9 +8,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17220,
-   "posts": 4168,
+   "posts": 4169,
    "owner_id": "48108439509",
-   "checked": "2027-01-02T01:11:46Z",
+   "checked": "2027-01-02T14:41:31Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp"
   },
   "lv": {
@@ -19,13 +19,99 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2448,
-   "posts": 3193,
+   "posts": 3194,
    "owner_id": "48275839129",
-   "checked": "2027-01-02T01:11:48Z",
+   "checked": "2027-01-02T14:41:34Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp"
   }
  },
  "items": [
+  {
+   "id": "ig:DhsYWTUjAh6",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhsYWTUjAh6/",
+   "title": "\"Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y…",
+   "summary": "\"Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y mantenerme así en armonía y equilibrado”. \"Mayo/Junio de 2000, Montreal, Canadá “Soy quien soy” Lo Mejor de La Viña\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2027-01-02T12:30:16Z",
+   "first_seen": "2027-01-02T14:42:59Z",
+   "image": "/assets/cache/ig/DhsYWTUjAh6.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhsYWTUjAh6",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhsYWTUjAh6.webp",
+    "embed_url": "https://www.instagram.com/p/DhsYWTUjAh6/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhsYWTUjAh6/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "\"My desire is to live within the circle of the Three Laws of Alcoholics Anonymous, and …",
+     "es": "\"Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y…"
+    },
+    "summary": {
+     "en": "\"My desire is to live within the circle of the Three Laws of Alcoholics Anonymous, and to keep me in harmony and balanced.\" \"May / June 2000, Montreal, Canada \"I am who I am\" The Best of La Viña\" Daily Quote in www.aalavina.org",
+     "es": "\"Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y mantenerme así en armonía y equilibrado”. \"Mayo/Junio de 2000, Montreal, Canadá “Soy quien soy” Lo Mejor de La Viña\" Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "ig:DhsYWIiju4s",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhsYWIiju4s/",
+   "title": "“I no longer pray to have my fear removed. Today, I pray that my love grows bigger than…",
+   "summary": "“I no longer pray to have my fear removed. Today, I pray that my love grows bigger than my fear and that my humility becomes greater than my shame.” “Firm Bedrock,” May 1999, In Our Own Words: Stories of Young AAs in Recovery Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2027-01-02T12:30:15Z",
+   "first_seen": "2027-01-02T14:42:59Z",
+   "image": "/assets/cache/ig/DhsYWIiju4s.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhsYWIiju4s",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhsYWIiju4s.webp",
+    "embed_url": "https://www.instagram.com/p/DhsYWIiju4s/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhsYWIiju4s/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“I no longer pray to have my fear removed. Today, I pray that my love grows bigger than…",
+     "es": "“Ya no rezo para que mi miedo sea removido. Hoy, rezo para que mi amor crezca más grande que …"
+    },
+    "summary": {
+     "en": "“I no longer pray to have my fear removed. Today, I pray that my love grows bigger than my fear and that my humility becomes greater than my shame.” “Firm Bedrock,” May 1999, In Our Own Words: Stories of Young AAs in Recovery Daily Quote at www.aagrapevine.org",
+     "es": "“Ya no rezo para que me quiten mi miedo. Hoy, rezo para que mi amor crezca más que mi miedo y que mi humildad se haga mayor que mi vergüenza. “Firm Bedrock”, mayo de 1999, en nuestras propias palabras: historias de AAs jóvenes en recuperación Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true
+  },
   {
    "id": "ig:DhqLruFyWEb",
    "source": "instagram",
@@ -2516,7 +2602,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DhIVN9VDhKr",
@@ -2559,7 +2645,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ig:DhF2cZqg3Tr",

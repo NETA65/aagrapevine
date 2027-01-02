@@ -1,7 +1,215 @@
 {
- "updated": "2027-01-02T08:02:54Z",
+ "updated": "2027-01-02T14:50:01Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhsYWTUjAh6",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhsYWTUjAh6/",
+   "title": "\"Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y…",
+   "summary": "\"Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y mantenerme así en armonía y equilibrado”. \"Mayo/Junio de 2000, Montreal, Canadá “Soy quien soy” Lo Mejor de La Viña\" Cita Diaria en www.aalavina.org",
+   "lang": "es",
+   "date": "2027-01-02T12:30:16Z",
+   "first_seen": "2027-01-02T14:42:59Z",
+   "image": "/assets/cache/ig/DhsYWTUjAh6.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhsYWTUjAh6",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhsYWTUjAh6.webp",
+    "embed_url": "https://www.instagram.com/p/DhsYWTUjAh6/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhsYWTUjAh6/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "\"My desire is to live within the circle of the Three Laws of Alcoholics Anonymous, and …",
+     "es": "\"Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y…"
+    },
+    "summary": {
+     "en": "\"My desire is to live within the circle of the Three Laws of Alcoholics Anonymous, and to keep me in harmony and balanced.\" \"May / June 2000, Montreal, Canada \"I am who I am\" The Best of La Viña\" Daily Quote in www.aalavina.org",
+     "es": "\"Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y mantenerme así en armonía y equilibrado”. \"Mayo/Junio de 2000, Montreal, Canadá “Soy quien soy” Lo Mejor de La Viña\" Cita Diaria en www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-02T12:30:16Z"
+  },
+  {
+   "id": "ig:DhsYWIiju4s",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhsYWIiju4s/",
+   "title": "“I no longer pray to have my fear removed. Today, I pray that my love grows bigger than…",
+   "summary": "“I no longer pray to have my fear removed. Today, I pray that my love grows bigger than my fear and that my humility becomes greater than my shame.” “Firm Bedrock,” May 1999, In Our Own Words: Stories of Young AAs in Recovery Daily Quote at www.aagrapevine.org",
+   "lang": "en",
+   "date": "2027-01-02T12:30:15Z",
+   "first_seen": "2027-01-02T14:42:59Z",
+   "image": "/assets/cache/ig/DhsYWIiju4s.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhsYWIiju4s",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "image",
+    "thumb": "/assets/cache/ig/DhsYWIiju4s.webp",
+    "embed_url": "https://www.instagram.com/p/DhsYWIiju4s/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhsYWIiju4s/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "“I no longer pray to have my fear removed. Today, I pray that my love grows bigger than…",
+     "es": "“Ya no rezo para que mi miedo sea removido. Hoy, rezo para que mi amor crezca más grande que …"
+    },
+    "summary": {
+     "en": "“I no longer pray to have my fear removed. Today, I pray that my love grows bigger than my fear and that my humility becomes greater than my shame.” “Firm Bedrock,” May 1999, In Our Own Words: Stories of Young AAs in Recovery Daily Quote at www.aagrapevine.org",
+     "es": "“Ya no rezo para que me quiten mi miedo. Hoy, rezo para que mi amor crezca más que mi miedo y que mi humildad se haga mayor que mi vergüenza. “Firm Bedrock”, mayo de 1999, en nuestras propias palabras: historias de AAs jóvenes en recuperación Cita diaria en www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-02T12:30:15Z"
+  },
+  {
+   "id": "drive:16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA/view",
+   "title": "2013 P-52 AAGrapevine",
+   "summary": "",
+   "lang": "en",
+   "date": "2027-01-02",
+   "first_seen": "2027-01-02T14:40:28Z",
+   "image": "https://lh3.googleusercontent.com/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA",
+    "mime": "application/pdf",
+    "name": "2013 P-52_AAGrapevine.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA/view",
+    "preview_url": "https://drive.google.com/file/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA",
+    "thumb_url": "https://lh3.googleusercontent.com/d/16p7cojd8d2chJOuKR9cTEP4kAJxVKqWA=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "6:03 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "2013 P-52 AAGrapevine",
+     "es": "2013 Aagrapevina P-52"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-02T12:00:00Z"
+  },
+  {
+   "id": "drive:1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
+   "title": "2007 P-52 AAGrapevine",
+   "summary": "",
+   "lang": "en",
+   "date": "2027-01-02",
+   "first_seen": "2027-01-02T01:11:41Z",
+   "image": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+    "mime": "application/pdf",
+    "name": "2007 P-52_AAGrapevine.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
+    "preview_url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "6:02 am"
+   },
+   "i18n": {
+    "title": {
+     "en": "2007 P-52 AAGrapevine",
+     "es": "2007 P-52 AAGrapevine"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
+   "is_new": true,
+   "wn_date": "2027-01-02T12:00:00Z"
+  },
   {
    "id": "ig:DhqLruFyWEb",
    "source": "instagram",
@@ -321,7 +529,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
     ],
-    "modified_text": "12:14 pm"
+    "modified_text": "Jan 1"
    },
    "i18n": {
     "title": {
@@ -336,65 +544,6 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
-   "wn_date": "2027-01-01T12:00:00Z"
-  },
-  {
-   "id": "drive:1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
-   "source": "drive",
-   "kind": "document",
-   "url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
-   "title": "2004 P-52 AAGrapevine",
-   "summary": "",
-   "lang": "en",
-   "date": "2027-01-01",
-   "first_seen": "2027-01-02T01:11:41Z",
-   "image": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
-   "tags": [
-    "panel-77",
-    "pdf"
-   ],
-   "category": "notes",
-   "status": "ok",
-   "extra": {
-    "file_id": "1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
-    "mime": "application/pdf",
-    "name": "2004 P-52_AAGrapevine.pdf",
-    "panel": 77,
-    "panel_label": "Panel 77 (2027–2028)",
-    "path": [
-     "notes"
-    ],
-    "album": null,
-    "view_url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
-    "preview_url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/preview",
-    "download_url": "https://drive.google.com/uc?export=download&id=1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
-    "thumb_url": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
-    "image_url": null,
-    "is_image": false,
-    "is_video": false,
-    "is_pdf": true,
-    "file_type": "PDF",
-    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
-    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
-    "folder_chain": [
-     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
-     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
-     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
-    ],
-    "modified_text": "12:12 pm"
-   },
-   "i18n": {
-    "title": {
-     "en": "2004 P-52 AAGrapevine",
-     "es": "2004 P-52 AAGrapevine"
-    },
-    "summary": {
-     "en": "",
-     "es": ""
-    }
-   },
-   "machine": [],
    "is_new": true,
    "wn_date": "2027-01-01T12:00:00Z"
   },
@@ -424,7 +573,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 54,
+    "views": 113,
     "is_live_recording": true,
     "date_approx": false,
     "season": 3,
@@ -1728,7 +1877,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 85,
+    "views": 89,
     "is_live_recording": false,
     "date_approx": false
    },
@@ -1772,7 +1921,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 205,
+    "views": 228,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -3292,7 +3441,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 267,
+    "views": 270,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -4290,7 +4439,7 @@
      "Reunión abierta semanal de Alcohólicos Anónimos de La Viña"
     ],
     "is_short": false,
-    "views": 100,
+    "views": 101,
     "is_live_recording": false,
     "date_approx": false,
     "season": 1,
@@ -4765,7 +4914,7 @@
    "machine": [
     "es"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-19T12:30:17Z"
   },
   {
@@ -4809,7 +4958,7 @@
    "machine": [
     "en"
    ],
-   "is_new": true,
+   "is_new": false,
    "wn_date": "2026-12-19T12:30:16Z"
   },
   {
@@ -4970,7 +5119,7 @@
      "Grapevine Weekly Open AA Meeting"
     ],
     "is_short": false,
-    "views": 239,
+    "views": 253,
     "is_live_recording": true,
     "date_approx": false,
     "season": 2,
@@ -6433,7 +6582,7 @@
      "AA Grapevine's Podcast"
     ],
     "is_short": false,
-    "views": 373,
+    "views": 374,
     "is_live_recording": false,
     "date_approx": false,
     "season": 11,
@@ -7194,238 +7343,6 @@
     "issue_label": {
      "en": "January / February 2027",
      "es": "Enero / Febrero 2027"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:cartas-del-lector",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/cartas-del-lector",
-   "title": "Cartas del lector",
-   "summary": "Hermandad espiritual. Houston, Texas",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": null,
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "En cada edición",
-    "author": null,
-    "author_location": null,
-    "subtitle": null,
-    "teaser": "Hermandad espiritual. Houston, Texas",
-    "free": false,
-    "online_exclusive": false,
-    "department": true,
-    "geo": {
-     "scope": "unknown",
-     "city": null,
-     "county": null,
-     "counties": [],
-     "state": null,
-     "country": null,
-     "label_en": null,
-     "label_es": null
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Letters From the Reader",
-     "es": "Cartas del lector"
-    },
-    "summary": {
-     "en": "Spiritual brotherhood. Houston, Texas",
-     "es": "Hermandad espiritual. Houston, Texas"
-    },
-    "section": {
-     "en": "In Every Edition",
-     "es": "En cada edición"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:con-corona",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/con-corona",
-   "title": "Con corona",
-   "summary": "Su orgullo le hacía creer que podía emborracharse sin límites ni consecuencias",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p56-2262239813.jpg?itok=0S0-G6CI",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Aceptación",
-    "author": "Domingo V.",
-    "author_location": "Silver Spring, Maryland",
-    "subtitle": "Su orgullo le hacía creer que podía emborracharse sin límites ni consecuencias",
-    "teaser": "Hola compañeras y compañeros, mi nombre es Domingo y soy un miembro más de Alcohólicos Anónimos.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Silver Spring",
-     "county": null,
-     "counties": [],
-     "state": "MD",
-     "country": "US",
-     "label_en": "Silver Spring, Maryland",
-     "label_es": "Silver Spring, Maryland"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "With Crown",
-     "es": "Con corona"
-    },
-    "summary": {
-     "en": "His pride made him believe he could get drunk without limits or consequences",
-     "es": "Su orgullo le hacía creer que podía emborracharse sin límites ni consecuencias"
-    },
-    "section": {
-     "en": "Acceptance",
-     "es": "Aceptación"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Silver Spring, Maryland",
-     "es": "Silver Spring, Maryland"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:desencadenado",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/desencadenado",
-   "title": "Desencadenado",
-   "summary": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p52_2176694742%20copy.jpg?itok=v7XoPWaH",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Jóvenes",
-    "author": "Carlos S.",
-    "author_location": "Rosenberg, Texas",
-    "subtitle": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él",
-    "teaser": "Mi nombre es Carlos S. Nací en la ciudad de Morelia, Michoacán, México. Ingresé a las salas de AA a los veinte años.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "texas",
-     "city": "Rosenberg",
-     "county": "Fort Bend",
-     "counties": [
-      "Fort Bend"
-     ],
-     "state": "TX",
-     "country": "US",
-     "label_en": "Rosenberg, Texas",
-     "label_es": "Rosenberg, Texas"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Unchained",
-     "es": "Desencadenado"
-    },
-    "summary": {
-     "en": "His mother managed to free him from jail; from alcohol, he would have to free himself",
-     "es": "Su madre logró liberarlo de la cárcel; del alcohol, tendría que liberarse él"
-    },
-    "section": {
-     "en": "Young",
-     "es": "Jóvenes"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Rosenberg, Texas",
-     "es": "Rosenberg, Texas"
     }
    },
    "machine": [
