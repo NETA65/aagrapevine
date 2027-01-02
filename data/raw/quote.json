@@ -1,82 +1,95 @@
 {
  "source": "quote",
- "updated": "2027-01-01T08:53:54Z",
- "attempted": "2027-01-01T08:53:54Z",
+ "updated": "2027-01-02T08:02:46Z",
+ "attempted": "2027-01-02T08:02:46Z",
  "ok": true,
  "error": null,
  "changes": {
-  "added": 0,
-  "removed": 0,
+  "added": 2,
+  "removed": 2,
   "held": 0
  },
  "stats": {
   "fetched": 2,
   "parsed": 2,
   "requests": 2,
-  "today": "2027-01-01",
-  "new": 0
+  "today": "2027-01-02",
+  "new": 2
  },
  "items": [
   {
-   "id": "quote:gv:2027-01-01",
+   "id": "quote:gv:2027-01-02",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-   "title": "Grapevine Daily Quote January 1",
+   "title": "Grapevine Daily Quote January 2",
    "summary": "",
    "lang": "en",
-   "date": "2027-01-01",
-   "first_seen": "2027-01-01T08:41:59Z",
-   "last_seen": "2027-01-01T08:41:59Z",
+   "date": "2027-01-02",
+   "first_seen": "2027-01-02T08:02:46Z",
+   "last_seen": "2027-01-02T08:02:46Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "gv",
-    "text": "I go to lots of meetings. I get there early and help set up. I stay late and help clean up. I extend my hand as it was extended to me ... I’ve been given a second chance and I’m here to be of service.",
-    "attribution": "“Staying in the Momentum,” Blacksburg, Virginia, August 1995, In Our Own Words: Stories of Young AAs in Recovery",
+    "text": "I no longer pray to have my fear removed. Today, I pray that my love grows bigger than my fear and that my humility becomes greater than my shame.",
+    "attribution": "“Firm Bedrock,” May 1999, In Our Own Words: Stories of Young AAs in Recovery",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "date_label": "January 1",
+    "date_label": "January 2",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84802"
+    "node": "node-84803"
    }
   },
   {
-   "id": "quote:lv:2027-01-01",
+   "id": "quote:lv:2027-01-02",
    "source": "quote",
    "kind": "quote",
    "url": "https://www.aalavina.org/#quote-of-the-day",
-   "title": "Cita Diaria con La Viña Enero 1",
+   "title": "Cita Diaria con La Viña Enero 2",
    "summary": "",
    "lang": "es",
-   "date": "2027-01-01",
-   "first_seen": "2027-01-01T08:41:59Z",
-   "last_seen": "2027-01-01T08:41:59Z",
+   "date": "2027-01-02",
+   "first_seen": "2027-01-02T08:02:46Z",
+   "last_seen": "2027-01-02T08:02:46Z",
    "image": null,
    "tags": [],
    "category": null,
    "status": "ok",
    "extra": {
     "pub": "lv",
-    "text": "Trato de practicar el programa lo mejor que puedo. Pero lo más importante, estoy liberado de la obsesión por el alcohol. Vivo una vida de paz y tranquilidad en mi hogar, en mi trabajo y en la sociedad. Y todo eso se lo debo a mi recuperación en AA.",
-    "attribution": "Julio/Agosto 1997, Caracas, Venezuela. “Un doctor en Caracas”. Lo mejor de La Viña",
+    "text": "Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y mantenerme así en armonía y equilibrado.",
+    "attribution": "Mayo/Junio de 2000, Montreal, Canadá. “Soy quien soy”. Lo Mejor de La Viña",
     "source": "",
     "source_lang": null,
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "date_label": "1 de enero",
+    "date_label": "2 de enero",
     "date_from_heading": true,
     "block": "teaser",
-    "node": "node-84806"
+    "node": "node-84807"
    }
   }
  ],
  "first_harvest": "2026-09-25T14:14:34Z",
  "history": {
   "gv": [
+   {
+    "pub": "gv",
+    "lang": "en",
+    "date": "2027-01-02",
+    "heading": "Grapevine Daily Quote January 2",
+    "text": "I no longer pray to have my fear removed. Today, I pray that my love grows bigger than my fear and that my humility becomes greater than my shame.",
+    "attribution": "“Firm Bedrock,” May 1999, In Our Own Words: Stories of Young AAs in Recovery",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aagrapevine.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
+    "seen": "2027-01-02T08:02:36Z"
+   },
    {
     "pub": "gv",
     "lang": "en",
@@ -245,22 +258,22 @@
     "url": "https://www.aagrapevine.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
     "seen": "2026-12-20T08:02:32Z"
-   },
-   {
-    "pub": "gv",
-    "lang": "en",
-    "date": "2026-12-19",
-    "heading": "Grapevine Daily Quote December 19",
-    "text": "As I peel away the layers of day-to-day expediency, I realize that my zigzag, erratic, and inconsistent course was in the general direction of progress all the time.",
-    "attribution": "“A Slob’s Guide to Spiritual Growth,” Fairfield, Connecticut, April 1982, AA Grapevine",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aagrapevine.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/manage/optin?v=001oGSL6wu1SRbyFplJFVXhsJmfiAwT9-c8UsT0fdV_rGWo0nkmyqyZNeqCr7gepkDIDRIYDlBrj6ttjM9WOm4EDDB8yJl8CthuzoJnKQ3qUlp0CvlcGgRGoOKITxJOzyVP1RIKrqxIgSXuW3sVMidP0w0o3wKFt4t9",
-    "seen": "2026-12-19T08:02:39Z"
    }
   ],
   "lv": [
+   {
+    "pub": "lv",
+    "lang": "es",
+    "date": "2027-01-02",
+    "heading": "Cita Diaria con La Viña Enero 2",
+    "text": "Mi deseo es vivir dentro del círculo de los Tres Legados de Alcohólicos Anónimos, y mantenerme así en armonía y equilibrado.",
+    "attribution": "Mayo/Junio de 2000, Montreal, Canadá. “Soy quien soy”. Lo Mejor de La Viña",
+    "source": "",
+    "source_lang": null,
+    "url": "https://www.aalavina.org/#quote-of-the-day",
+    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
+    "seen": "2027-01-02T08:02:46Z"
+   },
    {
     "pub": "lv",
     "lang": "es",
@@ -429,19 +442,6 @@
     "url": "https://www.aalavina.org/#quote-of-the-day",
     "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
     "seen": "2026-12-20T08:02:42Z"
-   },
-   {
-    "pub": "lv",
-    "lang": "es",
-    "date": "2026-12-19",
-    "heading": "Cita Diaria con La Viña Diciembre 19",
-    "text": "Hoy ya no digo que es una pérdida de tiempo ir a las reuniones, hoy digo que es un privilegio poder formar parte de AA como un todo.",
-    "attribution": "LV marzo/abril 2024, Un Privilegio, P.N., Del Valle, TX",
-    "source": "",
-    "source_lang": null,
-    "url": "https://www.aalavina.org/#quote-of-the-day",
-    "signup_url": "https://visitor.r20.constantcontact.com/d.jsp?llr=bxlrwznab&p=oi&m=bxlrwznab&sit=kh8qe8aib&f=1296d075-37d3-4fbc-99e3-4c207bededf1",
-    "seen": "2026-12-19T08:02:49Z"
    }
   ]
  }
