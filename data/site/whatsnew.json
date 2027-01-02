@@ -1,14 +1,102 @@
 {
- "updated": "2027-01-01T19:47:34Z",
+ "updated": "2027-01-02T01:13:22Z",
  "fixture": false,
  "items": [
+  {
+   "id": "ig:DhqLruFyWEb",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhqLruFyWEb/",
+   "title": "The January Issue of Grapevine Is Here!",
+   "summary": "The January Issue of Grapevine Is Here! January’s issue theme is Spiritual Awakenings. One of the most personal and powerful experiences an AA member can have is finding and connecting with a Higher Power of their understanding. A great way to start the new year. Visit www.aagrapevine.org",
+   "lang": "en",
+   "date": "2027-01-01T16:00:11Z",
+   "first_seen": "2027-01-02T01:12:57Z",
+   "image": "/assets/cache/ig/DhqLruFyWEb.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhqLruFyWEb",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "video",
+    "thumb": "/assets/cache/ig/DhqLruFyWEb.webp",
+    "embed_url": "https://www.instagram.com/p/DhqLruFyWEb/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhqLruFyWEb/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "The January Issue of Grapevine Is Here!",
+     "es": "¡El número de enero de Grapevine está aquí!"
+    },
+    "summary": {
+     "en": "The January Issue of Grapevine Is Here! January’s issue theme is Spiritual Awakenings. One of the most personal and powerful experiences an AA member can have is finding and connecting with a Higher Power of their understanding. A great way to start the new year. Visit www.aagrapevine.org",
+     "es": "¡El número de enero de Grapevine está aquí! El tema de la edición de enero es despertares espirituales. Una de las experiencias más personales y poderosas que un miembro de AA puede tener es encontrar y conectar con un Poder Superior de su comprensión. Una gran manera de empezar el nuevo año. Visita www.aagrapevine.org"
+    }
+   },
+   "machine": [
+    "es"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-01T16:00:11Z"
+  },
+  {
+   "id": "ig:DhqLoetP5L_",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhqLoetP5L_/",
+   "title": "La edición de enero/febrero de La Viña: Nuevos",
+   "summary": "La edición de enero/febrero de La Viña: Nuevos Comenzamos el año escuchando las voces de quienes dan sus primeros pasos en AA. En esta edición especial de “Nuevos\", sus historias nos recuerdan que siempre hay esperanza y que, con la ayuda de un Poder Superior, podemos encontrar una solución y una nueva forma de vivir. Visita www.aalavina.org",
+   "lang": "es",
+   "date": "2027-01-01T16:00:05Z",
+   "first_seen": "2027-01-02T01:12:57Z",
+   "image": "/assets/cache/ig/DhqLoetP5L_.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhqLoetP5L_",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "video",
+    "thumb": "/assets/cache/ig/DhqLoetP5L_.webp",
+    "embed_url": "https://www.instagram.com/p/DhqLoetP5L_/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhqLoetP5L_/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   },
+   "i18n": {
+    "title": {
+     "en": "The January/February edition of La Viña: New",
+     "es": "La edición de enero/febrero de La Viña: Nuevos"
+    },
+    "summary": {
+     "en": "The January/February edition of La Viña: New We begin the year listening to the voices of those who take their first steps in AA. In this special edition of “Newcomers”, his stories remind us that there is always hope and that, with the help of a Higher Power, we can find a solution and a new way of living. Visit www.aalavina.org",
+     "es": "La edición de enero/febrero de La Viña: Nuevos Comenzamos el año escuchando las voces de quienes dan sus primeros pasos en AA. En esta edición especial de “Nuevos\", sus historias nos recuerdan que siempre hay esperanza y que, con la ayuda de un Poder Superior, podemos encontrar una solución y una nueva forma de vivir. Visita www.aalavina.org"
+    }
+   },
+   "machine": [
+    "en"
+   ],
+   "is_new": true,
+   "wn_date": "2027-01-01T16:00:05Z"
+  },
   {
    "id": "ig:Dhp-n86Al7P",
    "source": "instagram",
    "kind": "post",
    "url": "https://www.instagram.com/p/Dhp-n86Al7P/",
-   "title": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy…",
-   "summary": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy New Year from Grapevine 🍇",
+   "title": "This week (season 3, episode 1) leader Matt welcomes speakers Diane and April. Happy New…",
+   "summary": "This week (season 3, episode 1) leader Matt welcomes speakers Diane and April. Happy New Year from Grapevine 🍇",
    "lang": "en",
    "date": "2027-01-01T14:11:16Z",
    "first_seen": "2027-01-01T15:58:00Z",
@@ -32,12 +120,12 @@
    },
    "i18n": {
     "title": {
-     "en": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy…",
-     "es": "Esta semana (temporada 3, episodio 1) líder Matt da la bienvenida a los oradores Dianne y abril. Feliz …"
+     "en": "This week (season 3, episode 1) leader Matt welcomes speakers Diane and April. Happy New…",
+     "es": "Esta semana (temporada 3, episodio 1) líder Matt da la bienvenida a los oradores Diane y abril. Nuevo …"
     },
     "summary": {
-     "en": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy New Year from Grapevine 🍇",
-     "es": "Esta semana (temporada 3, episodio 1) líder Matt da la bienvenida a los oradores Dianne y abril. Feliz año nuevo de Grapevine 🍇"
+     "en": "This week (season 3, episode 1) leader Matt welcomes speakers Diane and April. Happy New Year from Grapevine 🍇",
+     "es": "Esta semana (temporada 3, episodio 1) líder Matt da la bienvenida a los oradores Diane y abril. Feliz año nuevo de Grapevine 🍇"
     }
    },
    "machine": [
@@ -233,7 +321,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
     ],
-    "modified_text": "10:41 am"
+    "modified_text": "12:14 pm"
    },
    "i18n": {
     "title": {
@@ -248,6 +336,65 @@
    "machine": [
     "es"
    ],
+   "is_new": true,
+   "wn_date": "2027-01-01T12:00:00Z"
+  },
+  {
+   "id": "drive:1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
+   "title": "2004 P-52 AAGrapevine",
+   "summary": "",
+   "lang": "en",
+   "date": "2027-01-01",
+   "first_seen": "2027-01-02T01:11:41Z",
+   "image": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+    "mime": "application/pdf",
+    "name": "2004 P-52_AAGrapevine.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
+    "preview_url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "12:12 pm"
+   },
+   "i18n": {
+    "title": {
+     "en": "2004 P-52 AAGrapevine",
+     "es": "2004 P-52 AAGrapevine"
+    },
+    "summary": {
+     "en": "",
+     "es": ""
+    }
+   },
+   "machine": [],
    "is_new": true,
    "wn_date": "2027-01-01T12:00:00Z"
   },
@@ -7279,244 +7426,6 @@
     "author_location": {
      "en": "Rosenberg, Texas",
      "es": "Rosenberg, Texas"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:echando-raices",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/echando-raices",
-   "title": "Echando raíces",
-   "summary": "La lucha por recuperar su vida se convirtió en una oportunidad para ayudar a otras mujeres",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/P42-503047566.jpg?itok=uDpD-Jih",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Mujeres en AA",
-    "author": "Mónica E.",
-    "author_location": "Los Banos, California",
-    "subtitle": "La lucha por recuperar su vida se convirtió en una oportunidad para ayudar a otras mujeres",
-    "teaser": "Hola, mi nombre es Mónica y soy alcohólica anónima en vías de recuperación. Llegué a AA destruida, insegura y llena de miedos. Me encontraba frustrada, irritada y resentida.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Los Banos",
-     "county": null,
-     "counties": [],
-     "state": "CA",
-     "country": "US",
-     "label_en": "Los Banos, California",
-     "label_es": "Los Banos, California"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "Putting Down Roots",
-     "es": "Echando raíces"
-    },
-    "summary": {
-     "en": "The struggle to recover her life became an opportunity to help other women",
-     "es": "La lucha por recuperar su vida se convirtió en una oportunidad para ayudar a otras mujeres"
-    },
-    "section": {
-     "en": "Women in AA",
-     "es": "Mujeres en AA"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Los Banos, California",
-     "es": "Los Banos, California"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:el-tiempo-de-dios",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/el-tiempo-de-dios",
-   "title": "El tiempo de Dios",
-   "summary": "Nunca imaginó lo que encontraría en esa primera reunión virtual de AA",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p25-1325277177.jpg?itok=dVAYGE5o",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Paso uno",
-    "author": "Nelson C.",
-    "author_location": "Santiago",
-    "subtitle": "Nunca imaginó lo que encontraría en esa primera reunión virtual de AA",
-    "teaser": "El seis de abril de 2023, un Jueves Santo, se convirtió en un día inolvidable en mi vida. Estaba parado en la puerta de mi casa, sumido en una desesperación profunda.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "other",
-     "city": "Santiago",
-     "county": null,
-     "counties": [],
-     "state": null,
-     "country": null,
-     "label_en": "Santiago",
-     "label_es": "Santiago"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "The Time of God",
-     "es": "El tiempo de Dios"
-    },
-    "summary": {
-     "en": "He never imagined what he would find at that first virtual meeting of AA",
-     "es": "Nunca imaginó lo que encontraría en esa primera reunión virtual de AA"
-    },
-    "section": {
-     "en": "Step One",
-     "es": "Paso uno"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "Santiago",
-     "es": "Santiago"
-    }
-   },
-   "machine": [
-    "en"
-   ],
-   "is_new": false,
-   "wn_date": "2026-12-13T12:00:00Z"
-  },
-  {
-   "id": "lv:2027-01:falsa-valentia",
-   "source": "lavina",
-   "kind": "article",
-   "url": "https://www.aalavina.org/revista/enerofebrero-2027/falsa-valentia",
-   "title": "Falsa valentía",
-   "summary": "Un trago le dio el valor que creía necesitar, pero encontró en la recuperación una fuerza que el alcohol no podía darle",
-   "lang": "es",
-   "date": "2026-12-13",
-   "first_seen": "2026-12-13T23:49:31Z",
-   "image": "https://www.aalavina.org/sites/default/files/styles/card_image/public/2026-12/p54-2256534349.jpg?itok=Ayu8xyqI",
-   "tags": [],
-   "category": "lv",
-   "status": "ok",
-   "extra": {
-    "publication": "lv",
-    "issue_label": "Enero / Febrero 2027",
-    "issue_key": "2027-01",
-    "issue_date": "2027-01-01",
-    "issue_theme": "Nuevos",
-    "issue_url": "https://www.aalavina.org/edicion-de-revista/enerofebrero-2027",
-    "topic": "Nuevos",
-    "section": "Recaídas",
-    "author": "Miguel A. S.",
-    "author_location": "San Antonio, Texas",
-    "subtitle": "Un trago le dio el valor que creía necesitar, pero encontró en la recuperación una fuerza que el alcohol no podía darle",
-    "teaser": "Mi nombre es Miguel A. S., soy alcohólico. Empecé a beber cuando tenía catorce años.",
-    "free": false,
-    "online_exclusive": false,
-    "department": false,
-    "geo": {
-     "scope": "texas",
-     "city": "San Antonio",
-     "county": "Bexar",
-     "counties": [
-      "Bexar",
-      "Comal",
-      "Medina"
-     ],
-     "state": "TX",
-     "country": "US",
-     "label_en": "San Antonio, Texas",
-     "label_es": "San Antonio, Texas"
-    },
-    "pub_date": "2026-12-13"
-   },
-   "i18n": {
-    "title": {
-     "en": "False Bravery",
-     "es": "Falsa valentía"
-    },
-    "summary": {
-     "en": "A drink gave him the courage he thought he needed, but he found in recovery a force that alcohol couldn't give him",
-     "es": "Un trago le dio el valor que creía necesitar, pero encontró en la recuperación una fuerza que el alcohol no podía darle"
-    },
-    "section": {
-     "en": "Relapses",
-     "es": "Recaídas"
-    },
-    "topic": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_theme": {
-     "en": "Newcomers",
-     "es": "Nuevos"
-    },
-    "issue_label": {
-     "en": "January / February 2027",
-     "es": "Enero / Febrero 2027"
-    },
-    "author_location": {
-     "en": "San Antonio, Texas",
-     "es": "San Antonio, Texas"
     }
    },
    "machine": [

@@ -1,7 +1,7 @@
 {
  "source": "drive",
- "updated": "2027-01-01T19:46:45Z",
- "attempted": "2027-01-01T19:46:45Z",
+ "updated": "2027-01-02T01:11:41Z",
+ "attempted": "2027-01-02T01:11:41Z",
  "ok": true,
  "error": null,
  "changes": {
@@ -27,8 +27,8 @@
   "loose_skipped": 1,
   "skipped_panels": [],
   "folders": 115,
-  "files": 1249,
-  "fetched": 1249,
+  "files": 1250,
+  "fetched": 1250,
   "new": 1,
   "returned": 0,
   "removed": 0,
@@ -38,15 +38,15 @@
    "flyers": 35,
    "booth": 19,
    "slides": 15,
+   "notes": 8,
    "reports": 8,
-   "notes": 7,
    "announcements": 2,
    "gsc": 2,
    "workshops": 1
   },
   "by_kind": {
    "photo": 1204,
-   "document": 25,
+   "document": 26,
    "slides": 15,
    "video_file": 3,
    "announcement": 2
@@ -122,6 +122,53 @@
  },
  "items": [
   {
+   "id": "drive:1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+   "source": "drive",
+   "kind": "document",
+   "url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
+   "title": "2004 P-52 AAGrapevine",
+   "summary": "",
+   "lang": "en",
+   "date": "2027-01-01",
+   "first_seen": "2027-01-02T01:11:41Z",
+   "last_seen": "2027-01-02T01:11:41Z",
+   "image": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
+   "tags": [
+    "panel-77",
+    "pdf"
+   ],
+   "category": "notes",
+   "status": "ok",
+   "extra": {
+    "file_id": "1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+    "mime": "application/pdf",
+    "name": "2004 P-52_AAGrapevine.pdf",
+    "panel": 77,
+    "panel_label": "Panel 77 (2027–2028)",
+    "path": [
+     "notes"
+    ],
+    "album": null,
+    "view_url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/view",
+    "preview_url": "https://drive.google.com/file/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB/preview",
+    "download_url": "https://drive.google.com/uc?export=download&id=1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB",
+    "thumb_url": "https://lh3.googleusercontent.com/d/1uPBMpEYolReAwHPY6u_wxHofHxcYIoCB=w600",
+    "image_url": null,
+    "is_image": false,
+    "is_video": false,
+    "is_pdf": true,
+    "file_type": "PDF",
+    "folder_id": "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_url": "https://drive.google.com/drive/folders/1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL",
+    "folder_chain": [
+     "1cTCFxTujRm-m8Xn0OobJGH2EIWI753S1",
+     "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
+     "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
+    ],
+    "modified_text": "12:12 pm"
+   }
+  },
+  {
    "id": "drive:1F6Wbcn4dCeQzCGnBsqhfqQjr82abTlBT",
    "source": "drive",
    "kind": "document",
@@ -165,7 +212,7 @@
      "1bebd9TAz1L3LHhbeKUSlcENndtqas5O0",
      "1jVTdPsLhBK4RUsHqnxuWsrJF0qg9BSnL"
     ],
-    "modified_text": "10:41 am"
+    "modified_text": "12:14 pm"
    }
   },
   {

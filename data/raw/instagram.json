@@ -1,67 +1,117 @@
 {
  "source": "instagram",
- "updated": "2027-01-01T15:58:00Z",
- "attempted": "2027-01-01T19:47:09Z",
- "ok": false,
- "error": "No new posts for @alcoholicsanonymous_gv, @alcoholicosanonimos_lv (redirected to login; HTTP 429 (rate-limited)). Posts already on the site are kept. Usually temporary; if it lasts, see the optional API setup in scripts/sync/instagram.py.",
+ "updated": "2027-01-02T01:12:57Z",
+ "attempted": "2027-01-02T01:12:57Z",
+ "ok": true,
+ "error": null,
  "changes": {
-  "added": 0,
+  "added": 2,
   "removed": 0,
   "held": 0
  },
  "stats": {
   "strategy": {
-   "gv": null,
-   "lv": null
+   "gv": "profile_embed",
+   "lv": "profile_embed"
   },
   "attempts": {
    "gv": [
     "graph_api: skipped — not configured (optional GitHub secrets IG_ACCESS_TOKEN + IG_BUSINESS_ID)",
-    "profile_embed: redirected to login",
-    "web_profile_info: i.instagram.com: HTTP 429 (rate-limited); www.instagram.com: HTTP 429 (rate-limited)",
-    "profile_html: redirected to login",
-    "rsshub: skipped — no rsshub_instances configured",
-    "embed_hovercard: redirected to login"
+    "profile_embed: 6 posts"
    ],
    "lv": [
     "graph_api: skipped — not configured (optional GitHub secrets IG_ACCESS_TOKEN + IG_BUSINESS_ID)",
-    "profile_embed: redirected to login",
-    "web_profile_info: i.instagram.com: skipped (api:i.instagram.com HTTP 429 (rate-limited) earlier this run); www.instagram.com: skipped (api:www.instagram.com HTTP 429 (rate-limited) earlier this run)",
-    "profile_html: redirected to login",
-    "rsshub: skipped — no rsshub_instances configured",
-    "embed_hovercard: redirected to login"
+    "profile_embed: 6 posts"
    ]
   },
-  "warnings": [
-   "removal re-check stopped: redirected to login"
-  ],
-  "fetched": 0,
+  "fetched": 12,
   "manual": 0,
   "removal": {
-   "checked": 0,
+   "checked": 25,
    "missing": [],
    "removed": []
   },
+  "thumbs_downloaded": 2,
   "pruned": 0,
   "thumbs_deleted": 0,
-  "new": 0,
-  "total": 399,
+  "new": 2,
+  "total": 401,
   "per_account": {
-   "gv": 203,
-   "lv": 196
+   "gv": 204,
+   "lv": 197
   },
-  "requests": 9,
+  "requests": 27,
   "anonymous": true,
   "graph_api": false
  },
  "items": [
   {
+   "id": "ig:DhqLruFyWEb",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhqLruFyWEb/",
+   "title": "The January Issue of Grapevine Is Here!",
+   "summary": "The January Issue of Grapevine Is Here! January’s issue theme is Spiritual Awakenings. One of the most personal and powerful experiences an AA member can have is finding and connecting with a Higher Power of their understanding. A great way to start the new year. Visit www.aagrapevine.org",
+   "lang": "en",
+   "date": "2027-01-01T16:00:11Z",
+   "first_seen": "2027-01-02T01:12:57Z",
+   "last_seen": "2027-01-02T01:12:57Z",
+   "image": "/assets/cache/ig/DhqLruFyWEb.webp",
+   "tags": [],
+   "category": "gv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhqLruFyWEb",
+    "account": "gv",
+    "username": "alcoholicsanonymous_gv",
+    "media_type": "video",
+    "thumb": "/assets/cache/ig/DhqLruFyWEb.webp",
+    "embed_url": "https://www.instagram.com/p/DhqLruFyWEb/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhqLruFyWEb/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
+   "id": "ig:DhqLoetP5L_",
+   "source": "instagram",
+   "kind": "post",
+   "url": "https://www.instagram.com/p/DhqLoetP5L_/",
+   "title": "La edición de enero/febrero de La Viña: Nuevos",
+   "summary": "La edición de enero/febrero de La Viña: Nuevos Comenzamos el año escuchando las voces de quienes dan sus primeros pasos en AA. En esta edición especial de “Nuevos\", sus historias nos recuerdan que siempre hay esperanza y que, con la ayuda de un Poder Superior, podemos encontrar una solución y una nueva forma de vivir. Visita www.aalavina.org",
+   "lang": "es",
+   "date": "2027-01-01T16:00:05Z",
+   "first_seen": "2027-01-02T01:12:57Z",
+   "last_seen": "2027-01-02T01:12:57Z",
+   "image": "/assets/cache/ig/DhqLoetP5L_.webp",
+   "tags": [],
+   "category": "lv",
+   "status": "ok",
+   "extra": {
+    "shortcode": "DhqLoetP5L_",
+    "account": "lv",
+    "username": "alcoholicosanonimos_lv",
+    "media_type": "video",
+    "thumb": "/assets/cache/ig/DhqLoetP5L_.webp",
+    "embed_url": "https://www.instagram.com/p/DhqLoetP5L_/embed/captioned/",
+    "permalink": "https://www.instagram.com/p/DhqLoetP5L_/",
+    "is_reel": false,
+    "manual": false,
+    "strategy": "profile_embed",
+    "caption_known": true,
+    "embed_checked": null
+   }
+  },
+  {
    "id": "ig:Dhp-n86Al7P",
    "source": "instagram",
    "kind": "post",
    "url": "https://www.instagram.com/p/Dhp-n86Al7P/",
-   "title": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy…",
-   "summary": "This week (season 3, episode 1) leader Matt welcomes speakers Dianne and April. Happy New Year from Grapevine 🍇",
+   "title": "This week (season 3, episode 1) leader Matt welcomes speakers Diane and April. Happy New…",
+   "summary": "This week (season 3, episode 1) leader Matt welcomes speakers Diane and April. Happy New Year from Grapevine 🍇",
    "lang": "en",
    "date": "2027-01-01T14:11:16Z",
    "first_seen": "2027-01-01T15:58:00Z",
@@ -12064,9 +12114,9 @@
    "url": "https://www.instagram.com/alcoholicsanonymous_gv/",
    "full_name": "AA Grapevine Magazine",
    "followers": 17220,
-   "posts": 4167,
+   "posts": 4168,
    "owner_id": "48108439509",
-   "checked": "2027-01-01T15:56:34Z",
+   "checked": "2027-01-02T01:11:46Z",
    "avatar": "/assets/cache/ig/_avatar_gv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   },
@@ -12076,9 +12126,9 @@
    "url": "https://www.instagram.com/alcoholicosanonimos_lv/",
    "full_name": "Revista La Viña",
    "followers": 2448,
-   "posts": 3192,
+   "posts": 3193,
    "owner_id": "48275839129",
-   "checked": "2027-01-01T15:56:37Z",
+   "checked": "2027-01-02T01:11:48Z",
    "avatar": "/assets/cache/ig/_avatar_lv.webp",
    "_avatar_checked": "2026-12-26T14:20:15Z"
   }
@@ -12184,7 +12234,7 @@
    "checked": "2027-01-01T08:48:13Z"
   },
   "DeHGu2Yl-6l": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DeHMGIfANDj": {
    "checked": "2027-01-01T08:48:13Z"
@@ -12199,25 +12249,25 @@
    "checked": "2026-12-31T19:48:09Z"
   },
   "DeJrhtXF7XV": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DeMQUqWjINJ": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DeMQUmZjL_1": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DeMTwPXjMKc": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DeMghbFR3oI": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DeMg_x2A8zs": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DeMhgvov9lB": {
-   "checked": "2026-12-28T17:58:02Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DeNAYtXjHk1": {
    "checked": "2026-12-29T02:55:32Z"
@@ -12436,10 +12486,10 @@
    "checked": "2026-12-29T15:53:31Z"
   },
   "De9LbN9DR-M": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "De9LbMcjfh1": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "De_wOH8jVeC": {
    "checked": "2026-12-29T02:55:32Z"
@@ -12727,10 +12777,10 @@
    "checked": "2026-12-31T01:00:35Z"
   },
   "Df4gk0xjW3q": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "Df4gkx1DRZe": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "Df4kAmQjZJ4": {
    "checked": "2027-01-01T15:56:37Z"
@@ -12838,16 +12888,16 @@
    "checked": "2026-12-29T02:55:32Z"
   },
   "DgNe96yjYXK": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DgNj-m0O5XU": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DgPruqGDSl1": {
    "checked": "2027-01-01T15:56:37Z"
   },
   "DgPrurlDajk": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DgQ0AWrA8QC": {
    "checked": "2026-12-29T15:53:31Z"
@@ -12859,10 +12909,10 @@
    "checked": "2026-12-29T15:53:31Z"
   },
   "DgSojsBDTTI": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DgSojuCjfyC": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DgU1UagDdFS": {
    "checked": "2026-12-29T19:54:47Z"
@@ -13084,10 +13134,10 @@
    "checked": "2026-12-29T02:55:32Z"
   },
   "DhAnz7wA0LD": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DhAqRDsoaVV": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DhAqQ_XIa2v": {
    "checked": "2026-12-29T15:53:31Z"
@@ -13123,10 +13173,10 @@
    "checked": "2027-01-01T15:56:37Z"
   },
   "DhK6AzGDjz4": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DhK6A0vDoHH": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DhLSJKXPuRt": {
    "checked": "2026-12-29T15:53:31Z"
@@ -13171,16 +13221,16 @@
    "checked": "2027-01-01T01:22:22Z"
   },
   "DhVMd6RArOx": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DhVNMcJDvtx": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DhVNMTADpGe": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DhVNiwwOvCk": {
-   "checked": "2026-12-28T22:21:31Z"
+   "checked": "2027-01-02T01:11:48Z"
   },
   "DhVoqJ-m-NN": {
    "checked": "2026-12-29T02:55:32Z"

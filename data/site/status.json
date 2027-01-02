@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T19:47:34Z",
- "updated": "2027-01-01T19:47:34Z",
+ "generated": "2027-01-02T01:13:22Z",
+ "updated": "2027-01-02T01:13:22Z",
  "fixture": false,
  "sources": [
   {
@@ -8,10 +8,10 @@
    "label": "Google Drive (committee uploads)",
    "label_es": "Google Drive (archivos del comité)",
    "ok": true,
-   "updated": "2027-01-01T19:46:45Z",
-   "attempted": "2027-01-01T19:46:45Z",
-   "count": 1249,
-   "new_7d": 4,
+   "updated": "2027-01-02T01:11:41Z",
+   "attempted": "2027-01-02T01:11:41Z",
+   "count": 1250,
+   "new_7d": 5,
    "error": null,
    "stats": {
     "mode": "html",
@@ -31,8 +31,8 @@
     "loose_skipped": 1,
     "skipped_panels": [],
     "folders": 115,
-    "files": 1249,
-    "fetched": 1249,
+    "files": 1250,
+    "fetched": 1250,
     "new": 1,
     "returned": 0,
     "removed": 0,
@@ -42,15 +42,15 @@
      "flyers": 35,
      "booth": 19,
      "slides": 15,
+     "notes": 8,
      "reports": 8,
-     "notes": 7,
      "announcements": 2,
      "gsc": 2,
      "workshops": 1
     },
     "by_kind": {
      "photo": 1204,
-     "document": 25,
+     "document": 26,
      "slides": 15,
      "video_file": 3,
      "announcement": 2
@@ -136,8 +136,8 @@
    "label": "Bulletin (content/bulletin)",
    "label_es": "Boletín (content/bulletin)",
    "ok": true,
-   "updated": "2027-01-01T19:46:45Z",
-   "attempted": "2027-01-01T19:46:45Z",
+   "updated": "2027-01-02T01:11:41Z",
+   "attempted": "2027-01-02T01:11:41Z",
    "count": 2,
    "new_7d": 0,
    "error": null,
@@ -160,8 +160,8 @@
    "label": "Events (content/events)",
    "label_es": "Eventos (content/events)",
    "ok": true,
-   "updated": "2027-01-01T19:46:45Z",
-   "attempted": "2027-01-01T19:46:45Z",
+   "updated": "2027-01-02T01:11:41Z",
+   "attempted": "2027-01-02T01:11:41Z",
    "count": 30,
    "new_7d": 2,
    "error": null,
@@ -215,8 +215,8 @@
    "label": "Texas writers archive (content/archive)",
    "label_es": "Archivo de escritores de Texas (content/archive)",
    "ok": true,
-   "updated": "2027-01-01T19:47:16Z",
-   "attempted": "2027-01-01T19:47:16Z",
+   "updated": "2027-01-02T01:13:05Z",
+   "attempted": "2027-01-02T01:13:05Z",
    "count": 1261,
    "new_7d": 0,
    "error": null,
@@ -372,8 +372,8 @@
    "label": "Podcasts",
    "label_es": "Pódcasts",
    "ok": true,
-   "updated": "2027-01-01T19:46:49Z",
-   "attempted": "2027-01-01T19:46:49Z",
+   "updated": "2027-01-02T01:11:45Z",
+   "attempted": "2027-01-02T01:11:45Z",
    "count": 332,
    "new_7d": 3,
    "error": null,
@@ -390,28 +390,28 @@
       "name": "AA Grapevine's Podcast",
       "episodes": 276,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2027-01-01T19:46:49Z"
+      "updated": "2027-01-02T01:11:45Z"
      },
      "wo": {
       "ok": true,
       "name": "Grapevine Weekly Open AA Meeting",
       "episodes": 48,
       "latest": "2027-01-01T05:15:00Z",
-      "updated": "2027-01-01T19:46:49Z"
+      "updated": "2027-01-02T01:11:45Z"
      },
      "lvo": {
       "ok": true,
       "name": "Reunión abierta semanal de Alcohólicos Anónimos de La Viña",
       "episodes": 8,
       "latest": "2026-12-28T05:15:00Z",
-      "updated": "2027-01-01T19:46:49Z"
+      "updated": "2027-01-02T01:11:45Z"
      }
     },
     "missing_from_feed": 0,
     "gone_checks": 0,
     "discovery_checked": "2026-12-27T14:42:24Z",
     "discovered_feeds": [],
-    "seconds": 3.5,
+    "seconds": 3.2,
     "artwork": 4,
     "artwork_missing": 0,
     "artwork_removed": 0
@@ -427,59 +427,49 @@
    "source": "instagram",
    "label": "Instagram posts",
    "label_es": "Publicaciones de Instagram",
-   "ok": false,
-   "updated": "2027-01-01T15:58:00Z",
-   "attempted": "2027-01-01T19:47:09Z",
-   "count": 399,
-   "new_7d": 28,
-   "error": "No new posts for @alcoholicsanonymous_gv, @alcoholicosanonimos_lv (redirected to login; HTTP 429 (rate-limited)). Posts already on the site are kept. Usually temporary; if it lasts, see the optional API setup in scripts/sync/instagram.py.",
+   "ok": true,
+   "updated": "2027-01-02T01:12:57Z",
+   "attempted": "2027-01-02T01:12:57Z",
+   "count": 401,
+   "new_7d": 30,
+   "error": null,
    "stats": {
     "strategy": {
-     "gv": null,
-     "lv": null
+     "gv": "profile_embed",
+     "lv": "profile_embed"
     },
     "attempts": {
      "gv": [
       "graph_api: skipped — not configured (optional GitHub secrets IG_ACCESS_TOKEN + IG_BUSINESS_ID)",
-      "profile_embed: redirected to login",
-      "web_profile_info: i.instagram.com: HTTP 429 (rate-limited); www.instagram.com: HTTP 429 (rate-limited)",
-      "profile_html: redirected to login",
-      "rsshub: skipped — no rsshub_instances configured",
-      "embed_hovercard: redirected to login"
+      "profile_embed: 6 posts"
      ],
      "lv": [
       "graph_api: skipped — not configured (optional GitHub secrets IG_ACCESS_TOKEN + IG_BUSINESS_ID)",
-      "profile_embed: redirected to login",
-      "web_profile_info: i.instagram.com: skipped (api:i.instagram.com HTTP 429 (rate-limited) earlier this run); www.instagram.com: skipped (api:www.instagram.com HTTP 429 (rate-limited) earlier this run)",
-      "profile_html: redirected to login",
-      "rsshub: skipped — no rsshub_instances configured",
-      "embed_hovercard: redirected to login"
+      "profile_embed: 6 posts"
      ]
     },
-    "warnings": [
-     "removal re-check stopped: redirected to login"
-    ],
-    "fetched": 0,
+    "fetched": 12,
     "manual": 0,
     "removal": {
-     "checked": 0,
+     "checked": 25,
      "missing": [],
      "removed": []
     },
+    "thumbs_downloaded": 2,
     "pruned": 0,
     "thumbs_deleted": 0,
-    "new": 0,
-    "total": 399,
+    "new": 2,
+    "total": 401,
     "per_account": {
-     "gv": 203,
-     "lv": 196
+     "gv": 204,
+     "lv": 197
     },
-    "requests": 9,
+    "requests": 27,
     "anonymous": true,
     "graph_api": false
    },
    "changes": {
-    "added": 0,
+    "added": 2,
     "removed": 0,
     "held": 0
    },
@@ -550,8 +540,8 @@
    "label": "The Area's e-mails (NETA 65's Mailchimp archive)",
    "label_es": "Correos del Área (archivo de Mailchimp de NETA 65)",
    "ok": true,
-   "updated": "2027-01-01T19:47:12Z",
-   "attempted": "2027-01-01T19:47:12Z",
+   "updated": "2027-01-02T01:13:00Z",
+   "attempted": "2027-01-02T01:13:00Z",
    "count": 23,
    "new_7d": 2,
    "error": null,
@@ -572,8 +562,8 @@
    "label": "The committee's e-mails (Google Group)",
    "label_es": "Correos del comité (grupo de Google)",
    "ok": true,
-   "updated": "2027-01-01T19:47:13Z",
-   "attempted": "2027-01-01T19:47:13Z",
+   "updated": "2027-01-02T01:13:01Z",
+   "attempted": "2027-01-02T01:13:01Z",
    "count": 1,
    "new_7d": 1,
    "error": null,
@@ -685,8 +675,8 @@
    "label": "Daily quote",
    "label_es": "Cita del día",
    "ok": true,
-   "updated": "2027-01-01T19:47:32Z",
-   "attempted": "2027-01-01T19:47:32Z",
+   "updated": "2027-01-02T01:13:20Z",
+   "attempted": "2027-01-02T01:13:20Z",
    "count": 2,
    "new_7d": 2,
    "error": null,
@@ -757,7 +747,7 @@
  "morning_alarm_since": null,
  "covers_watch": {
   "drive_complete": true,
-  "drive_attempted": "2027-01-01T19:46:45Z",
+  "drive_attempted": "2027-01-02T01:11:41Z",
   "articles_attempted": "2027-01-01T15:59:16Z",
   "unrecognized": 0,
   "issues": [
@@ -1051,16 +1041,16 @@
   "updated": "2027-01-01T16:04:41Z"
  },
  "translations": {
-  "cached": 4651,
+  "cached": 4654,
   "engine": "argos1.0-ct2/v6",
   "model_enabled": true,
-  "translated_this_run": 1,
-  "from_cache": 4650,
+  "translated_this_run": 3,
+  "from_cache": 4649,
   "pending": 0,
   "rejected_by_guard": 0,
-  "seconds": 1.0,
-  "model_seconds": 0.1,
-  "texts_per_second": 1.0,
+  "seconds": 1.1,
+  "model_seconds": 0.4,
+  "texts_per_second": 2.7,
   "glossary_entries": 275,
   "problems": [],
   "file_notes": [],
@@ -1112,10 +1102,10 @@
  "counts": {
   "videos": 571,
   "episodes": 332,
-  "instagram": 399,
+  "instagram": 401,
   "articles": 391,
   "pdfs": 104,
-  "drive": 1228,
+  "drive": 1229,
   "editorial": 53,
   "weekly_open": 2,
   "announcements": 3,
